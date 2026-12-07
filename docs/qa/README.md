@@ -68,3 +68,5 @@ See [first foundation review](first-foundation-review.md), [expanded fixture rev
 - [Real friendly/report HTTP proof](api006-friendly-http-review.md): reviewed coordinator85checks with25sourcehashes; oneauthoritativefriendly/headadvance, no native/fulljourneyacceptance.
 
 - [Native Foundation realHTTP handshake](native004-live-http-review.md): coordinator14wirechecks andindependentcompile/source/hashreview; mockstoreonly, actualKeychain/WK/devicegatesopen.
+
+- [Native read-only bridge checkpoint](native-bridge-review.md): independent103native/211client checks, build andSDKsourcechecks; actualWK/Keychain/customscheme/nativeUI gatesopen.
