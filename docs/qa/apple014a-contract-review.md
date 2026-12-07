@@ -1,0 +1,9 @@
+# APPLE014A standalone native contract review
+
+PASS for the frozen narrow DTO/coordinator preparation subset. The approved source fingerprint and independently reproduced three synthetic nonce vectors are in [the evidence](evidence/apple014a-contract-review.json). This is a source contract review, not Apple authentication acceptance.
+
+The revision resolves exact challenge ID spelling, nonce text hashing, strict expiry, generation supersession, nullable profile, identity-bound once-only grant reference and wallet-failure semantics. A successful exchange plus matching active identity followed by wallet failure retains confirmed authentication with an explicit account/context-bound free wallet retry; it cannot assume500, infer registration rollback or repeat the code. Returning balances remain authoritative. The wallet shape matches the actual controller's four fields/history; strict booleans/integers are explicit.
+
+The authorized core contains only typed-object DTO constructors, private transient credentials and an injected-driver coordinator. Every awaited result binds attempt/server/client/epoch/scene; cancellation after dispatch remains uncertain. Safe phase/error descriptions must never expose injected provider text or secrets, and no domain-journal release API belongs to this core.
+
+Dictionary validation cannot prove raw duplicate-key rejection or encoded response/request limits; those remain future real HTTP codec gates. No broker, route, network, AuthenticationServices UI, capability, Keychain, dependency or provider change is approved by this QA record. Server key/cache verification, once-only registration transaction, privacy/deletion retention and actual signed-target authorization require separate evidence. Public [Apple key metadata](https://appleid.apple.com/auth/keys) advertised RSA signing/RS256 during review; that observation is not a successful provider exchange.
