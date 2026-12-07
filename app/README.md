@@ -59,3 +59,7 @@ Independent QA records its own build, browser and native outcomes. No physical-d
 ## Ownership and next integration
 
 The iOS worktree owns `.gitignore`, `app/` and frontend tests. `fixtures/` was copied byte-for-byte from the backend agent's immutable generated reports; integrate its canonical generator/provenance with the backend packet. No files under `docs/reference/` or the live web checkout were edited. Next work is native/browser runtime verification, measured shell comparison, platform boundaries and agreed account/API integration, preserving the authoritative server and current batch replay semantics.
+
+## Disconnected API transport slice
+
+`client/src/platform/careerTransport.ts` adds the [explicit platform/API boundary and saved-state recovery contract](client/src/platform/README.md). It is not connected to this preview. Its injected-adapter tests cover at-most-one mutation, lost responses, stale/known errors and free refresh plus explicit reconciliation. This is preparation for safe real integration, not evidence of native authentication, actual ledger settlement or release-ready command recovery.
