@@ -1,0 +1,669 @@
+{
+  "schema_version": 1,
+  "scope": "guarded connected-read test infrastructure; not native/UI acceptance",
+  "fixture_config": {
+    "application_base": "http://127.0.0.1:18766/",
+    "api_base": "http://127.0.0.1:18766/api/v1/",
+    "session_cookie_name": "gaffer_probe_session",
+    "scenarios": {
+      "owner_a": {
+        "email": "read_owner_a@session-probe.example.test",
+        "account_id": 9,
+        "career_id": 1,
+        "career_name": "Connected read owner_a",
+        "club_name": "My Club",
+        "opening_balance": 2,
+        "opening_version": 1
+      },
+      "owner_b": {
+        "email": "read_owner_b@session-probe.example.test",
+        "account_id": 10,
+        "career_id": 2,
+        "career_name": "Connected read owner_b",
+        "club_name": "Arsenal",
+        "opening_balance": 2,
+        "opening_version": 1
+      }
+    }
+  },
+  "source": {
+    "revision": "da3d2502cb3f3a89bed4940b493e8a4d99532e2e",
+    "sha256": {
+      "tools/session_probe.php": "160bbfacc00d65cf617ffb4f19ed6a40da20f35ae545ed491707d3ca8c915516",
+      "tools/test_real_session.py": "9641f1cb575b9ec3860bd7caa9ab8b896d5a95e3f5f41881cb50b811dfa41f00",
+      "backend/routes/web.php": "59c5f71e61d1ec78ff577f8f090a0a85010b604e754f4e3ab248b5f73e8ace8d",
+      "backend/app/Http/Controllers/Api/V1/Auth/LoginController.php": "2a8ce6da8fc096350f77bb3d9eaa194a3523bf60d1bdb95edc18df920ba5be4a",
+      "backend/app/Http/Controllers/Api/V1/Auth/LogoutController.php": "461f8d7c9fcddb3d4957ec7c5df170a987397389194920cb7c017d83150afa90",
+      "backend/app/Http/Middleware/EnsureActiveAccount.php": "c91ee32c9215703d7b79c26476f377c4fe14cd5e6caceca05d883f807e24158b",
+      "backend/app/Application/Identity/SessionRevoker.php": "83ce466d0e792f22ae0353a029b56667eaa777a026db84b9c50edc360eea506a",
+      "backend/config/session.php": "64272cfbef6f47c65bf857f1c5b1e853700c0d0278de46b86663fd83ef4aeed8",
+      "backend/bootstrap/app.php": "de886cc1e8e09d9d3d81ca43c292eb32a8fda2472690edd2bbd5a2c4db9f21ba",
+      "backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestForgery.php": "d636885af0f2c06d244a2dfb9ae754af89694c8e9f099ca94946cf5e37bbf04d",
+      "tools/native_load_fixture.py": "d44c77756f8ff024e81f2961d911cb3c38617bb3749c5b3825729e615850c458",
+      "tools/native_load_relay.py": "b04c4fceefe545f7fa5eb93030413560ca3f244e5d9a2d6363b2fabc78b4cc5b",
+      "backend/app/Application/Careers/CareerService.php": "08ef418bc9f23ebc267c3c7243610b22754a8e6f866343c45994b8dbc982a5bb",
+      "backend/app/Application/Credits/CreditService.php": "44183b6c65cb250d8095ab72fa5f49c4cecbe80cdca1e12924fbf663de9ab7f2",
+      "backend/app/Http/Controllers/Api/V1/CareerLoadController.php": "3af3165e0159ccbc1ea1c7b0d97d803269e39d6d3f3bb4ec611a5acb51414364",
+      "backend/app/Http/Controllers/Api/V1/FootballWorldController.php": "ab06ea03dffb1e7a76987ad69c16ce300be7e14e9a4060054bba0f93813da092",
+      "backend/app/Http/Controllers/Api/V1/EconomyController.php": "8a8fa45e589c35d31a80392735cad77d3e10ef2138278bf03d1a552ee4bd1c95",
+      "backend/app/Http/Controllers/Api/V1/LivingCareerController.php": "8783b6e1c4a154b9f0c3faa195cd4ba4b24e39f544fe944b1c278df2549894c7",
+      "frontend/src/PlayerGame.tsx": "c650687fed7d1d5e9c4933efabb0028c1a61dfd09a2ba6788ab4f02ed49d86d1"
+    }
+  },
+  "baseline": {
+    "owner_a": {
+      "balance": 2,
+      "unlimited": false,
+      "ledger": [
+        {
+          "type": "administrator_adjustment",
+          "amount": 2,
+          "balance_after": 2
+        }
+      ],
+      "careers": [
+        {
+          "id": 1,
+          "version": 1,
+          "head_version": 1,
+          "snapshot_count": 1,
+          "manual_slots": []
+        }
+      ]
+    },
+    "owner_b": {
+      "balance": 2,
+      "unlimited": false,
+      "ledger": [
+        {
+          "type": "administrator_adjustment",
+          "amount": 2,
+          "balance_after": 2
+        }
+      ],
+      "careers": [
+        {
+          "id": 2,
+          "version": 1,
+          "head_version": 1,
+          "snapshot_count": 1,
+          "manual_slots": []
+        }
+      ]
+    }
+  },
+  "relay": {
+    "calls": [
+      {
+        "sequence": 1,
+        "label": "bootstrap",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 2,
+        "label": "login",
+        "scenario": "owner_a",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 3,
+        "label": "identity",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 4,
+        "label": "library",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 5,
+        "label": "credits",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 6,
+        "label": "catalogue",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 7,
+        "label": "setup",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 8,
+        "label": "career",
+        "scenario": "owner_a",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 9,
+        "label": "projection",
+        "scenario": "owner_a",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 10,
+        "label": "projection",
+        "scenario": "owner_b",
+        "forwarded": true,
+        "status": 404,
+        "drop": null
+      },
+      {
+        "sequence": 11,
+        "label": "projection",
+        "scenario": "owner_a",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 12,
+        "label": "projection",
+        "scenario": "owner_b",
+        "forwarded": true,
+        "status": 404,
+        "drop": null
+      },
+      {
+        "sequence": 13,
+        "label": "projection",
+        "scenario": "owner_a",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 14,
+        "label": "projection",
+        "scenario": "owner_b",
+        "forwarded": true,
+        "status": 404,
+        "drop": null
+      },
+      {
+        "sequence": 15,
+        "label": "projection",
+        "scenario": "owner_a",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 16,
+        "label": "projection",
+        "scenario": "owner_b",
+        "forwarded": true,
+        "status": 404,
+        "drop": null
+      },
+      {
+        "sequence": 17,
+        "label": "projection",
+        "scenario": "owner_a",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 18,
+        "label": "projection",
+        "scenario": "owner_b",
+        "forwarded": true,
+        "status": 404,
+        "drop": null
+      },
+      {
+        "sequence": 19,
+        "label": "projection",
+        "scenario": "owner_a",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 20,
+        "label": "projection",
+        "scenario": "owner_b",
+        "forwarded": true,
+        "status": 404,
+        "drop": null
+      },
+      {
+        "sequence": 21,
+        "label": "projection",
+        "scenario": "owner_a",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 22,
+        "label": "projection",
+        "scenario": "owner_b",
+        "forwarded": true,
+        "status": 404,
+        "drop": null
+      },
+      {
+        "sequence": 23,
+        "label": "career",
+        "scenario": "owner_b",
+        "forwarded": true,
+        "status": 404,
+        "drop": null
+      },
+      {
+        "sequence": 24,
+        "label": "denied",
+        "scenario": null,
+        "forwarded": false,
+        "status": null,
+        "drop": null
+      },
+      {
+        "sequence": 25,
+        "label": "denied",
+        "scenario": null,
+        "forwarded": false,
+        "status": null,
+        "drop": null
+      },
+      {
+        "sequence": 26,
+        "label": "denied",
+        "scenario": null,
+        "forwarded": false,
+        "status": null,
+        "drop": null
+      },
+      {
+        "sequence": 27,
+        "label": "denied",
+        "scenario": null,
+        "forwarded": false,
+        "status": null,
+        "drop": null
+      },
+      {
+        "sequence": 28,
+        "label": "denied",
+        "scenario": null,
+        "forwarded": false,
+        "status": null,
+        "drop": null
+      },
+      {
+        "sequence": 29,
+        "label": "denied",
+        "scenario": null,
+        "forwarded": false,
+        "status": null,
+        "drop": null
+      },
+      {
+        "sequence": 30,
+        "label": "denied",
+        "scenario": null,
+        "forwarded": false,
+        "status": null,
+        "drop": null
+      },
+      {
+        "sequence": 31,
+        "label": "logout",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 32,
+        "label": "bootstrap",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 33,
+        "label": "login",
+        "scenario": "owner_b",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 34,
+        "label": "identity",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 35,
+        "label": "library",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 36,
+        "label": "credits",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 37,
+        "label": "catalogue",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 38,
+        "label": "setup",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 39,
+        "label": "career",
+        "scenario": "owner_b",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 40,
+        "label": "projection",
+        "scenario": "owner_b",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 41,
+        "label": "projection",
+        "scenario": "owner_a",
+        "forwarded": true,
+        "status": 404,
+        "drop": null
+      },
+      {
+        "sequence": 42,
+        "label": "projection",
+        "scenario": "owner_b",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 43,
+        "label": "projection",
+        "scenario": "owner_a",
+        "forwarded": true,
+        "status": 404,
+        "drop": null
+      },
+      {
+        "sequence": 44,
+        "label": "projection",
+        "scenario": "owner_b",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 45,
+        "label": "projection",
+        "scenario": "owner_a",
+        "forwarded": true,
+        "status": 404,
+        "drop": null
+      },
+      {
+        "sequence": 46,
+        "label": "projection",
+        "scenario": "owner_b",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 47,
+        "label": "projection",
+        "scenario": "owner_a",
+        "forwarded": true,
+        "status": 404,
+        "drop": null
+      },
+      {
+        "sequence": 48,
+        "label": "projection",
+        "scenario": "owner_b",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 49,
+        "label": "projection",
+        "scenario": "owner_a",
+        "forwarded": true,
+        "status": 404,
+        "drop": null
+      },
+      {
+        "sequence": 50,
+        "label": "projection",
+        "scenario": "owner_b",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 51,
+        "label": "projection",
+        "scenario": "owner_a",
+        "forwarded": true,
+        "status": 404,
+        "drop": null
+      },
+      {
+        "sequence": 52,
+        "label": "projection",
+        "scenario": "owner_b",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 53,
+        "label": "projection",
+        "scenario": "owner_a",
+        "forwarded": true,
+        "status": 404,
+        "drop": null
+      },
+      {
+        "sequence": 54,
+        "label": "career",
+        "scenario": "owner_a",
+        "forwarded": true,
+        "status": 404,
+        "drop": null
+      },
+      {
+        "sequence": 55,
+        "label": "denied",
+        "scenario": null,
+        "forwarded": false,
+        "status": null,
+        "drop": null
+      },
+      {
+        "sequence": 56,
+        "label": "denied",
+        "scenario": null,
+        "forwarded": false,
+        "status": null,
+        "drop": null
+      },
+      {
+        "sequence": 57,
+        "label": "denied",
+        "scenario": null,
+        "forwarded": false,
+        "status": null,
+        "drop": null
+      },
+      {
+        "sequence": 58,
+        "label": "denied",
+        "scenario": null,
+        "forwarded": false,
+        "status": null,
+        "drop": null
+      },
+      {
+        "sequence": 59,
+        "label": "denied",
+        "scenario": null,
+        "forwarded": false,
+        "status": null,
+        "drop": null
+      },
+      {
+        "sequence": 60,
+        "label": "denied",
+        "scenario": null,
+        "forwarded": false,
+        "status": null,
+        "drop": null
+      },
+      {
+        "sequence": 61,
+        "label": "denied",
+        "scenario": null,
+        "forwarded": false,
+        "status": null,
+        "drop": null
+      },
+      {
+        "sequence": 62,
+        "label": "logout",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      }
+    ],
+    "loads": {
+      "owner_a": {
+        "caller_attempts": 0,
+        "upstream_forwards": 0,
+        "fault_drops": 0,
+        "unexpected_resends": 0,
+        "upstream_statuses": [],
+        "withheld_bytes": 0
+      },
+      "owner_b": {
+        "caller_attempts": 0,
+        "upstream_forwards": 0,
+        "fault_drops": 0,
+        "unexpected_resends": 0,
+        "upstream_statuses": [],
+        "withheld_bytes": 0
+      }
+    }
+  },
+  "backend_effects": {
+    "owner_a": {
+      "balance": 2,
+      "unlimited": false,
+      "ledger": [
+        {
+          "type": "administrator_adjustment",
+          "amount": 2,
+          "balance_after": 2
+        }
+      ],
+      "careers": [
+        {
+          "id": 1,
+          "version": 1,
+          "head_version": 1,
+          "snapshot_count": 1,
+          "manual_slots": []
+        }
+      ]
+    },
+    "owner_b": {
+      "balance": 2,
+      "unlimited": false,
+      "ledger": [
+        {
+          "type": "administrator_adjustment",
+          "amount": 2,
+          "balance_after": 2
+        }
+      ],
+      "careers": [
+        {
+          "id": 2,
+          "version": 1,
+          "head_version": 1,
+          "snapshot_count": 1,
+          "manual_slots": []
+        }
+      ]
+    }
+  },
+  "smoke_result": "PASS",
+  "smoke_executor": "Coordinator /root executed the frozen candidate on host; backend child reviewed source/effects, did not execute HTTP.",
+  "validation_summary": {
+    "pure_policy_cases": 8,
+    "php_syntax": "PASS",
+    "python_ast": "PASS",
+    "scoped_pint": "PASS",
+    "relay_calls": 62,
+    "forwarded": 48,
+    "domain_posts_denied": 14,
+    "cross_owner_backend_404": 16,
+    "durable_effects_unchanged": true,
+    "limits": "Python HTTP test-infrastructure proof only; not native, WKWebView, UI or game-command acceptance."
+  }
+}

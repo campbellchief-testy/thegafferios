@@ -1,0 +1,39 @@
+{
+  "result": "READ012A bounded fixture source/purepolicy/HTTPsmoke PASS",
+  "candidate_five_source_sha256": {
+    "web/tools/session_probe.php": "160bbfacc00d65cf617ffb4f19ed6a40da20f35ae545ed491707d3ca8c915516",
+    "web/tools/test_real_session.py": "9641f1cb575b9ec3860bd7caa9ab8b896d5a95e3f5f41881cb50b811dfa41f00",
+    "web/tools/native_load_fixture.py": "d44c77756f8ff024e81f2961d911cb3c38617bb3749c5b3825729e615850c458",
+    "web/tools/native_load_relay.py": "b04c4fceefe545f7fa5eb93030413560ca3f244e5d9a2d6363b2fabc78b4cc5b",
+    "web/tools/test_native_load_relay.py": "5c31f17962cb3c57f52ca616e419a929698777029bb23cc4b8dff664724dd17a"
+  },
+  "all_five_frozen_hashes_match": true,
+  "recorded_runtime_source_hashes_verified": 19,
+  "independent_pure_policy_cases": 8,
+  "pure_exit_code": 0,
+  "HTTP_execution": "Coordinator actual Python HTTP smoke, notQA/nativeUI",
+  "relay_calls": 62,
+  "actual_upstream_200": 32,
+  "actual_owner_404": 16,
+  "intentional_relay_denied_domain_POSTs": 14,
+  "upstream_domain_POSTs": 0,
+  "baseline_equals_after": true,
+  "balances_and_head_snapshot_counts": {
+    "wallets": [
+      2,
+      2
+    ],
+    "load_ledger_entries": 0,
+    "heads_and_snapshots": [
+      1,
+      1
+    ]
+  },
+  "source_review": "Explicitreadmodeonly;globalGETcatalogue/setup andexactseededcareerprojections;ownerchecksupstream;onlyauthPOST;legacyloadmodesguardedunchanged;teardownpreserved",
+  "limits": [
+    "Thisinfrastructuremode deliberatelyattempts14negativePOSTs; itdoesnotproveUIattemptcountzero.",
+    "No nativecurrenttargetsignin/library/Keychain/WK/Inspector/connectedcareernavigation acceptance."
+  ],
+  "coordinator_record_sha256": "3e065e3e4be0967ae5911e902c5c21da482fd6cda102aa934a6d6a1520c050fd",
+  "packaged_record_sha256": "5950a7c9ceb52e2015cedf2f496d0c715dbbc3f92a0d75276b83e047997a1b80"
+}
