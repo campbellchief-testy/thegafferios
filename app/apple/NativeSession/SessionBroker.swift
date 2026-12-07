@@ -3,7 +3,14 @@ import CoreFoundation
 
 public struct VerifiedAccount: Codable, Equatable {
     public let id: Int
-    public let email: String
+    public let email: String?
+    enum CodingKeys: String, CodingKey { case id, email, role, account_state }
+    public func encode(to encoder: Encoder) throws {
+        var values = encoder.container(keyedBy: CodingKeys.self)
+        try values.encode(id, forKey: .id)
+        if let email { try values.encode(email, forKey: .email) } else { try values.encodeNil(forKey: .email) }
+        try values.encode(role, forKey: .role); try values.encode(account_state, forKey: .account_state)
+    }
     public let role: String
     public let account_state: String
 }
@@ -33,7 +40,8 @@ public enum SessionAction {
 
 public enum NativeLoadFailure: Error { case beforeDispatch, unknown }
 public enum NativeLoadResult { case responseReceived, explicitRejection }
-private enum RequestPurpose { case read, authentication, careerLoad }
+public enum NativeAppleFailure: String, Error { case beforeDispatch, knownRejected, uncertain }
+private enum RequestPurpose { case read, authenticationPreparation, authentication, careerLoad }
 
 public actor NativeSessionBroker {
     public let configuration: SessionConfiguration
@@ -46,6 +54,7 @@ public actor NativeSessionBroker {
     private var domainDispatched = false
     private var uncertainAuthentication = false
     private var epoch = 0
+    private var appleChallenge: AppleChallenge?
 
     public init(configuration: SessionConfiguration, http: SessionHTTPClient, store: SessionSecretStore) {
         self.configuration = configuration; self.http = http; self.store = store
@@ -104,7 +113,7 @@ public actor NativeSessionBroker {
         if method == "POST", result.response.statusCode >= 500 { throw SessionFailure.unknownOutcome }
         return result
     }
-    private func resetVerifiedIdentity() { account = nil; epoch += 1 }
+    private func resetVerifiedIdentity() { account = nil; appleChallenge = nil; epoch += 1 }
     private func discardLocalSession() throws {
         resetVerifiedIdentity()
         jar.clear()
@@ -135,27 +144,28 @@ public actor NativeSessionBroker {
               number.doubleValue.rounded() == number.doubleValue else { return nil }
         return number.intValue
     }
-    private func verifyIdentity(expectedID: Int? = nil, expectedEmail: String? = nil) async throws -> BrokerReply {
+    private func verifyIdentity(expectedID: Int? = nil, expectedEmail: String? = nil, strictApple: Bool = false) async throws -> BrokerReply {
         _ = try jar.session(configuration: configuration)
         let result = try await request(path: "/auth/me")
+        // Apple parsing must precede Foundation's general envelope coercion.
+        let checked = strictApple ? try nativeAppleData(result) : nil
         let reply = try apiReply(result)
+        if result.response.statusCode == 401, let checked, !appleRejection(checked, status: 401) { throw SessionFailure.unreadableResponse }
         guard result.response.statusCode == 200 else {
             resetVerifiedIdentity()
             if result.response.statusCode == 401 { try discardLocalSession(); uncertainAuthentication = false }
             else if authDispatched { throw SessionFailure.unknownOutcome }
             return BrokerReply(status: reply.status, headers: reply.headers, body: reply.body, epoch: epoch)
         }
-        guard let envelope = try JSONSerialization.jsonObject(with: result.data) as? [String: Any],
-              let data = envelope["data"] as? [String: Any], let id = positiveID(data["id"]),
-              let email = data["email"] as? String, !email.isEmpty, email.utf8.count <= 254,
-              let role = data["role"] as? String, ["player", "administrator"].contains(role),
-              data["account_state"] as? String == "active" else { throw SessionFailure.unreadableResponse }
+        guard let envelope = try? AppleAuthWire.envelope(result.data, contentType: result.response.value(forHTTPHeaderField: "Content-Type"), maximumBytes: 4096),
+              let data = envelope["data"] as? [String: Any], let decoded = try? AppleAccount(object: data) else { throw SessionFailure.unreadableResponse }
+        let id = decoded.id; let email = decoded.email
         guard expectedID.map({ $0 == id }) ?? true,
-              expectedEmail.map({ $0.lowercased() == email.lowercased() }) ?? true else {
+              expectedEmail.map({ expected in email.map { $0.lowercased() == expected.lowercased() } ?? false }) ?? true else {
             try discardLocalSession()
             throw SessionFailure.accountMismatch
         }
-        let verified = VerifiedAccount(id: id, email: email, role: role, account_state: "active")
+        let verified = VerifiedAccount(id: id, email: email, role: decoded.role, account_state: decoded.accountState)
         try store.save(SavedSession(scope: configuration.scope, accountID: id, session: jar.session(configuration: configuration)))
         account = verified
         uncertainAuthentication = false
@@ -176,6 +186,76 @@ public actor NativeSessionBroker {
             }
             throw error
         }
+    }
+
+    private func nativeAppleData(_ result: SessionHTTPResponse) throws -> [String: Any] {
+        try AppleAuthWire.envelope(result.data, contentType: result.response.value(forHTTPHeaderField: "Content-Type"), maximumBytes: 4096, requireMetadata: true)
+    }
+    private func appleRejection(_ envelope: [String: Any], status: Int) -> Bool {
+        guard let error = envelope["error"] as? [String: Any], let code = error["code"] as? String,
+              let message = error["message"] as? String, !message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              message.utf8.count <= 4096 else { return false }
+        let expected: [Int: Set<String>] = [401: ["unauthenticated"], 403: ["forbidden"], 422: ["validation_failed", "apple_sign_in_failed"], 429: ["too_many_requests"]]
+        return expected[status]?.contains(code) == true
+    }
+    // These typed methods are deliberately absent from SessionAction and the WebKit message policy.
+    public func prepareNativeApple(expectedEpoch: Int) async throws -> AppleChallenge {
+        guard !pending, account == nil, !uncertainAuthentication, epoch == expectedEpoch,
+              let clientID = configuration.appleClientID else { throw NativeAppleFailure.beforeDispatch }
+        pending = true; appleChallenge = nil
+        defer { pending = false }
+        let result = try await send(url: configuration.nativeAppleURL(exchange: false), method: "POST", body: ["client_id": clientID], purpose: .authenticationPreparation)
+        let envelope = try nativeAppleData(result)
+        guard result.response.statusCode == 201, let data = envelope["data"] as? [String: Any] else {
+            if appleRejection(envelope, status: result.response.statusCode) { throw NativeAppleFailure.knownRejected }
+            throw SessionFailure.unreadableResponse
+        }
+        let challenge = try AppleChallenge(object: data)
+        try challenge.requireLive(at: Date())
+        guard epoch == expectedEpoch, account == nil else { throw SessionFailure.staleReply }
+        appleChallenge = challenge
+        return challenge
+    }
+    public func signInWithApple(challengeID: String, credential: AppleCredential, expectedEpoch: Int) async throws -> VerifiedAccount {
+        guard !pending, account == nil, !uncertainAuthentication, epoch == expectedEpoch,
+              let challenge = appleChallenge, challenge.id == challengeID else { throw NativeAppleFailure.beforeDispatch }
+        pending = true; authDispatched = false
+        defer { pending = false; authDispatched = false; appleChallenge = nil }
+        do {
+            let object = try credential.exchangeObject(challenge: challenge, now: Date())
+            guard let body = object as? [String: String] else { throw NativeAppleFailure.beforeDispatch }
+            // Consume locally before dispatch. A new explicit authorization is required after any failure.
+            resetVerifiedIdentity()
+            let result = try await send(url: configuration.nativeAppleURL(exchange: true), method: "POST", body: body, purpose: .authentication)
+            let envelope = try nativeAppleData(result)
+            guard result.response.statusCode == 200, let data = envelope["data"] as? [String: Any] else {
+                if result.response.statusCode == 422, appleRejection(envelope, status: 422) { throw NativeAppleFailure.knownRejected }
+                throw SessionFailure.unknownOutcome
+            }
+            let exchange = try AppleExchange(object: data)
+            let identity = try await verifyIdentity(expectedID: exchange.accountID, strictApple: true)
+            // A missing app session does not prove that registration/grant rolled back.
+            if identity.status == 401 { throw SessionFailure.unknownOutcome }
+            guard identity.status == 200, let account else { throw SessionFailure.unknownOutcome }
+            return account
+        } catch {
+            if (error as? NativeAppleFailure) == .knownRejected { uncertainAuthentication = false; throw NativeAppleFailure.knownRejected }
+            if authDispatched { resetVerifiedIdentity(); uncertainAuthentication = true; throw NativeAppleFailure.uncertain }
+            throw NativeAppleFailure.beforeDispatch
+        }
+    }
+
+    public func readNativeAppleWallet(accountID: Int, expectedEpoch: Int) async throws -> AppleWallet {
+        guard !pending, account?.id == accountID, epoch == expectedEpoch, !uncertainAuthentication else { throw SessionFailure.staleReply }
+        pending = true; defer { pending = false }
+        let result = try await request(path: "/me/credits")
+        let envelope = try AppleAuthWire.envelope(result.data, contentType: result.response.value(forHTTPHeaderField: "Content-Type"), maximumBytes: configuration.maximumReplyBytes, requireMetadata: true)
+        if result.response.statusCode == 401, appleRejection(envelope, status: 401) { try discardLocalSession(); throw SessionFailure.notSignedIn }
+        guard result.response.statusCode == 200, account?.id == accountID, epoch == expectedEpoch,
+              let data = envelope["data"] as? [String: Any] else { throw SessionFailure.unreadableResponse }
+        let wallet = try AppleWallet(object: data)
+        try store.save(SavedSession(scope: configuration.scope, accountID: accountID, session: jar.session(configuration: configuration)))
+        return wallet
     }
 
     private func normalizedLoadError(_ envelope: [String: Any], status: Int) -> Bool {

@@ -70,7 +70,7 @@ struct NativeConnectionPanel: View {
             Text("Native connection test").font(.headline)
             Text(connection.message).font(.callout)
             if let status = connection.status, let account = status.account {
-                Text("Connected: \(account.email)")
+                Text("Connected: \(account.email ?? "Player")")
                 Button("Sign out") { Task { await connection.run(.logout) } }
             } else if connection.broker != nil {
                 TextField("Email", text: $form.email).textContentType(.username)

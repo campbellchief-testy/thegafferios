@@ -2,7 +2,7 @@ import { ApiRequestError } from "../game/apiRequestError";
 import { createReadOnlyPlayerGame, type PlayerGamePlatform } from "./playerGamePlatform";
 
 export type NativeBridge = { readonly version: 1; request: (message: Record<string, unknown>) => Promise<unknown> };
-export type NativeIdentity = { id: number; email: string; role: string; account_state: "active" };
+export type NativeIdentity = { id: number; email: string | null; role: string; account_state: "active" };
 export type NativeStatus = { account: NativeIdentity | null; epoch: number; uncertainAuthentication: boolean; domainWritesEnabled: false };
 export function nativeBridge(value: unknown): NativeBridge | undefined {
   if (typeof value !== "object" || value === null || !("version" in value) || value.version !== 1 || !("request" in value) || typeof value.request !== "function") return;
@@ -14,7 +14,7 @@ function status(value: unknown): NativeStatus {
   if (!Number.isSafeInteger(data.epoch) || (data.epoch as number) < 0 || typeof data.uncertainAuthentication !== "boolean" || data.domainWritesEnabled !== false) throw new ApiRequestError(502, "The native connection returned an unreadable status.");
   if (data.account != null) {
     const account = data.account as Partial<NativeIdentity>;
-    if (!Number.isSafeInteger(account.id) || account.id! <= 0 || typeof account.email !== "string" || !["player", "administrator"].includes(account.role ?? "") || account.account_state !== "active") throw new ApiRequestError(502, "The native connection returned an unreadable identity.");
+    if (!Number.isSafeInteger(account.id) || account.id! <= 0 || (account.email !== null && typeof account.email !== "string") || !["player", "administrator"].includes(account.role ?? "") || account.account_state !== "active") throw new ApiRequestError(502, "The native connection returned an unreadable identity.");
   }
   if (!("account" in data)) throw new ApiRequestError(502, "The native connection returned an unreadable status.");
   return data as NativeStatus;

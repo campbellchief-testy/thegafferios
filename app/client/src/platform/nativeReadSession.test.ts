@@ -27,6 +27,16 @@ describe("native read connection", () => {
     for (const path of ["/careers/1/loads", "/commerce/orders", "https://attacker.test/"]) await expect(p.request(path)).rejects.toMatchObject({ status: 403 });
     expect(f.bridge.request).not.toHaveBeenCalled();
   });
+  it("accepts explicit null Apple profile email without enabling writes", async () => {
+    const f = fixture(); f.set({ account: { id: 1, email: null, role: "player", account_state: "active" } });
+    const session = createNativeReadSession(f.bridge);
+    await expect(session.current()).resolves.toMatchObject({ account: { id: 1, email: null }, domainWritesEnabled: false });
+    await expect(session.platform.request("/careers")).resolves.toEqual({ data: { careers: [] } });
+  });
+  it.each([undefined, 1, false])("rejects missing or mistyped Apple profile email %#", async (email) => {
+    const f = fixture(); f.set({ account: { id: 1, email: email as unknown as string, role: "player", account_state: "active" } });
+    await expect(createNativeReadSession(f.bridge).current()).rejects.toMatchObject({ status: 502 });
+  });
   it("serializes legitimate concurrent screen reads without retrying them", async () => {
     const f = fixture(); let active = 0; let maximum = 0;
     f.reader(async () => { active++; maximum = Math.max(maximum, active); await tick(); active--; return { status: 200, epoch: 3, body: '{"data":{}}' }; });

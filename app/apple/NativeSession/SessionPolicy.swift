@@ -24,13 +24,14 @@ public struct SessionConfiguration {
     public let applicationBase: URL
     public let apiBase: URL
     public let sessionCookieName: String
+    public let appleClientID: String?
     public let timeout: TimeInterval
     public let maximumReplyBytes: Int
     public let allowsInsecureLoopback: Bool
     public var scope: String { applicationBase.absoluteString }
 
     public init(applicationBase: URL, sessionCookieName: String, allowDebugLoopbackHTTP: Bool = false,
-                timeout: TimeInterval = 30, maximumReplyBytes: Int = 8 * 1024 * 1024) throws {
+                appleClientID: String? = nil, timeout: TimeInterval = 30, maximumReplyBytes: Int = 8 * 1024 * 1024) throws {
         guard var parts = URLComponents(url: applicationBase, resolvingAgainstBaseURL: false),
               let host = parts.host?.lowercased(), !host.isEmpty,
               parts.user == nil, parts.password == nil, parts.query == nil, parts.fragment == nil,
@@ -53,6 +54,10 @@ public struct SessionConfiguration {
         if parts.path.isEmpty { parts.path = "/" }
         if !parts.path.hasSuffix("/") { parts.path += "/" }
         guard let base = parts.url, let api = URL(string: "api/v1/", relativeTo: base)?.absoluteURL else { throw SessionFailure.invalidConfiguration }
+        if let appleClientID {
+            guard !appleClientID.isEmpty, appleClientID.utf8.count <= 255, appleClientID.utf8.allSatisfy({ $0 >= 33 && $0 <= 126 }) else { throw SessionFailure.invalidConfiguration }
+        }
+        self.appleClientID = appleClientID
         self.applicationBase = base
         self.apiBase = api
         self.sessionCookieName = sessionCookieName
@@ -78,6 +83,13 @@ public struct SessionConfiguration {
     public func nativeLoadURL(_ target: NativeLoadTarget, receipt: Bool) throws -> URL {
         let path = "careers/\(target.careerID)/loads" + (receipt ? "/" + target.idempotencyKey : "")
         guard let url = URL(string: path, relativeTo: apiBase)?.absoluteURL,
+              matchesOrigin(url), url.path.hasPrefix(apiBase.path) else { throw SessionFailure.forbiddenRequest }
+        return url
+    }
+
+    public func nativeAppleURL(exchange: Bool) throws -> URL {
+        guard appleClientID != nil,
+              let url = URL(string: "auth/apple/" + (exchange ? "exchange" : "challenges"), relativeTo: apiBase)?.absoluteURL,
               matchesOrigin(url), url.path.hasPrefix(apiBase.path) else { throw SessionFailure.forbiddenRequest }
         return url
     }

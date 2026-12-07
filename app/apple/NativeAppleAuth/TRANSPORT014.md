@@ -1,0 +1,26 @@
+# Private native Apple transport preparation
+
+This slice compiles the approved native models into the current app target and connects them to the existing private URLSession/cookie/CSRF/Keychain session owner. It does not add Apple routes to Laravel, invoke AuthenticationServices, configure a developer account/capability, or enable game commands. The app still has no default server or Apple client ID. Native configuration must explicitly supply `SessionConfiguration.appleClientID`; its default nil rejects Apple transport before dispatch. The actual app configuration/button is the next separate slice.
+
+Native-only broker methods:
+
+- `prepareNativeApple(expectedEpoch:)`: requires signed-out local context, current epoch, configured audience and the shared admission gate; sends the exact client selector with current private CSRF. Preparation loss/malformed data cannot become uncertain app registration. Stores one validated five-minute challenge only in native memory.
+- `signInWithApple(challengeID:credential:expectedEpoch:)`: requires that exact current local challenge and state/expiry before consuming it locally and sending one exchange. Validates the exchange account ID, then requires the same active `/auth/me` identity, including nullable email, and persists the existing scoped session. No response or local failure automatically repeats a code. After dispatch, lost/malformed/oversized/5xx/cookie/storage/mismatched identity responses lock uncertain authentication. Only the reviewed normalized422 errors prove no app commit. Dispatched403/429 remain uncertain pending actual middleware proof. Even exchange200 followed by definitive `/auth/me`401 means no usable app session; it does **not** prove the registration/grant rolled back, and overall authentication remains uncertain.
+- `readNativeAppleWallet(accountID:expectedEpoch:)`: explicit free private GET with current identity/epoch, strict actual four-field credits/history DTO and fresh server balance. Failed/malformed wallet reads keep already confirmed identity; definitive normalized401 clears the local app session. No balance500 inference, registration retry or domain-journal release occurs.
+
+All methods remain absent from `SessionAction`, the generic API URL allowlist and the WebKit message policy. No caller-selected URL, method, cookie, token header or arbitrary POST is accepted. Existing TLS, redirect refusal, private cookie/cache storage, request/reply limits and CSRF rules remain in force. Apple challenge/exchange responses are capped at4KiB; the encoded POST remains capped at16KiB. An Apple `/auth/me` reply is similarly bounded before general Foundation parsing; wallet uses the existing configured response cap.
+
+`AppleAuthWire` scans raw UTF-8 before Foundation can coalesce object keys or normalize numbers. It rejects duplicate decoded keys at every nesting level (including escaped names), malformed strings/grammar/trailing input, depth64+, and fractional/exponent numeric spelling. These app envelopes use integer numeric fields; JWTs and timestamps remain strings. The Apple-native envelope requires exactly data-or-error with the actual `meta.request_id` shape. Existing legacy identity parsing retains its previous optional metadata seam; successful identity DTO fields are still strict and nullable-email aware. Error bodies/provider text are not surfaced from the native typed methods. DTO/raw scanner failures contain safe enum codes only.
+
+`VerifiedAccount` now encodes absent email explicitly as JSON null; the read-only client accepts that exact null and continues to reject missing/mistyped email. Native account presentation falls back to Player. Existing web game files, styling, renderer/provenance and general command denials are unchanged. Four standalone broker runners include the shared native model sources, and the Xcode project includes all three native Apple source files; SDK checks therefore cover the complete host source graph.
+
+Developer checks for this slice:181 focused raw-wire/Foundation URLProtocol broker checks passed. The test driver consumes Foundation's bounded `httpBodyStream` when supplied; an initial test-harness force-unwrap of absent `httpBody` was corrected without changing the production sender. Previous development passes:103 existing session compatibility checks,90 load-port regressions,134 unchanged pure-model checks,215 client tests and production build. Final shared compatibility/SDK checks and independent QA attribution are recorded in the handoff manifest.
+
+Run serially with the selected Xcode:
+
+```sh
+DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer ./app/apple/test-native-apple-transport.sh
+DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer ./app/apple/test-native-core.sh
+```
+
+This is mocked Foundation transport proof, not actual Apple provider authentication, native button/presentation, Keychain runtime persistence, actual Laravel Apple-route wire proof or first-playable acceptance. Stored application cookies remain native; no Apple code/token/nonce/state is persisted or bridged to JavaScript. Native Apple user-ID persistence, credential-state restore and signed target capability proof remain part of the next native UI/configuration packet. Domain journals and load permits are untouched.
