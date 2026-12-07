@@ -5,21 +5,36 @@ import UniformTypeIdentifiers
 @main
 struct TheGafferApp: App {
     var body: some Scene {
-        WindowGroup { GameWebView().ignoresSafeArea() }
+        WindowGroup { NativeGameRoot() }
     }
 }
 
-// This is a packaging spike, not the selected production shell or an API bridge.
+private struct NativeGameRoot: View {
+    @StateObject private var connection = NativeConnection()
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack {
+                Text("The Gaffer · read-only preview").font(.caption)
+                Spacer()
+                Button("Connection test") { connection.showPanel = true }
+            }.padding(8)
+            GameWebView(connection: connection)
+        }
+        .sheet(isPresented: $connection.showPanel) { NativeConnectionPanel(connection: connection) }
+    }
+}
+
+// Bundled assets only; this handler never proxies a remote URL.
 private final class BundledGame: NSObject, WKURLSchemeHandler {
     func webView(_ webView: WKWebView, start urlSchemeTask: WKURLSchemeTask) {
         guard let requestURL = urlSchemeTask.request.url,
               requestURL.host == "app",
-              let root = Bundle.main.resourceURL?.appendingPathComponent("Web") else {
+              let root = Bundle.main.resourceURL?.appendingPathComponent("Web").resolvingSymlinksInPath() else {
             urlSchemeTask.didFailWithError(URLError(.badURL))
             return
         }
         let relativePath = requestURL.path == "/" ? "index.html" : String(requestURL.path.dropFirst())
-        let file = root.appendingPathComponent(relativePath).standardizedFileURL
+        let file = root.appendingPathComponent(relativePath).standardizedFileURL.resolvingSymlinksInPath()
         guard file.path.hasPrefix(root.path + "/") else {
             urlSchemeTask.didFailWithError(URLError(.noPermissionsToReadFile))
             return
@@ -38,22 +53,58 @@ private final class BundledGame: NSObject, WKURLSchemeHandler {
     func webView(_ webView: WKWebView, stop urlSchemeTask: WKURLSchemeTask) {}
 }
 
-private func makeGameWebView() -> WKWebView {
+@MainActor
+private func makeGameWebView(connection: NativeConnection, bridge: ReadOnlyWebBridge) -> WKWebView {
     let configuration = WKWebViewConfiguration()
+    configuration.websiteDataStore = .nonPersistent()
+    configuration.preferences.javaScriptCanOpenWindowsAutomatically = false
     configuration.setURLSchemeHandler(BundledGame(), forURLScheme: "gaffer")
+    configuration.userContentController.addScriptMessageHandler(bridge, contentWorld: .page, name: ReadOnlyWebBridge.handler)
+    configuration.userContentController.addUserScript(bridge.injection)
     let view = WKWebView(frame: .zero, configuration: configuration)
+    bridge.view = view
+    view.navigationDelegate = bridge
+    view.uiDelegate = bridge
     view.load(URLRequest(url: URL(string: "gaffer://app/index.html")!))
     return view
 }
 
+@MainActor
+private final class WebCoordinator {
+    let bridge: ReadOnlyWebBridge?
+    var revision = 0
+    init(connection: NativeConnection) { bridge = try? ReadOnlyWebBridge(connection: connection) }
+    func update(_ view: WKWebView, connection: NativeConnection) {
+        guard revision != connection.revision else { return }
+        revision = connection.revision
+        view.reload()
+    }
+    func dismantle(_ view: WKWebView) {
+        view.stopLoading()
+        view.configuration.userContentController.removeScriptMessageHandler(forName: ReadOnlyWebBridge.handler, contentWorld: .page)
+        view.navigationDelegate = nil; view.uiDelegate = nil
+    }
+}
 #if os(macOS)
 private struct GameWebView: NSViewRepresentable {
-    func makeNSView(context: Context) -> WKWebView { makeGameWebView() }
-    func updateNSView(_ nsView: WKWebView, context: Context) {}
+    @ObservedObject var connection: NativeConnection
+    func makeCoordinator() -> WebCoordinator { WebCoordinator(connection: connection) }
+    func makeNSView(context: Context) -> WKWebView {
+        guard let bridge = context.coordinator.bridge else { return WKWebView() }
+        return makeGameWebView(connection: connection, bridge: bridge)
+    }
+    func updateNSView(_ view: WKWebView, context: Context) { context.coordinator.update(view, connection: connection) }
+    static func dismantleNSView(_ view: WKWebView, coordinator: WebCoordinator) { coordinator.dismantle(view) }
 }
 #else
 private struct GameWebView: UIViewRepresentable {
-    func makeUIView(context: Context) -> WKWebView { makeGameWebView() }
-    func updateUIView(_ uiView: WKWebView, context: Context) {}
+    @ObservedObject var connection: NativeConnection
+    func makeCoordinator() -> WebCoordinator { WebCoordinator(connection: connection) }
+    func makeUIView(context: Context) -> WKWebView {
+        guard let bridge = context.coordinator.bridge else { return WKWebView() }
+        return makeGameWebView(connection: connection, bridge: bridge)
+    }
+    func updateUIView(_ view: WKWebView, context: Context) { context.coordinator.update(view, connection: connection) }
+    static func dismantleUIView(_ view: WKWebView, coordinator: WebCoordinator) { coordinator.dismantle(view) }
 }
 #endif

@@ -54,10 +54,16 @@ DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer \
   -derivedDataPath app/apple/build CODE_SIGNING_ALLOWED=NO build
 ```
 
-`prepare-apple.sh` replaces only generated `app/apple/Web` assets. Open `app/apple/TheGaffer.xcodeproj` in Xcode Beta for the shared scheme. The iOS 17/macOS 14 deployment values and `.ignoresSafeArea` host treatment are provisional spike settings, not a final support/accessibility decision. No shipping icon, production signing or store setup is provided.
+`prepare-apple.sh` replaces only generated `app/apple/Web` assets. Open `app/apple/TheGaffer.xcodeproj` in Xcode Beta for the shared scheme. The iOS 17/macOS 14 deployment values are provisional spike settings, not a final support/accessibility decision. No shipping icon, production signing or store setup is provided.
 
 The coordinator observed an actual **Xcode UI My Mac build and native WebKit replay run**; [the recorded evidence](../docs/qa/evidence/coordinator-native-mac-smoke.json) identifies that older generated foundation bundle and its limits. It is not a native retest of this full-client port, later focus corrections or API integration. Initial CLI builds encountered exit 143/CoreSimulator IPC; direct native Swift source checks separately compiled macOS and iOS Simulator SDK outputs. CLI/iOS runtime, physical device, audio/lifecycle, frame pacing, VoiceOver and purchase gates remain open.
 
 ## Ownership and next delivery
 
-The iOS worktree owns `app/client` and this file in the current packet. Frozen references, live web/backend files, native project settings and canonical report fixtures are unchanged. Next: independently verify the port/boundary, prove the native cookie broker/approved identity against a controlled backend, then connect owned-career reads and explicit transaction reconciliation. The complete saved-career → watched match → accounts/Club Decisions journey remains unaccepted.
+The iOS worktree owns `app/client` and this file in the current packet. Frozen references, live web/backend files, canonical report fixtures are unchanged. Next: independently verify the port/boundary, prove the native cookie broker/approved identity against a controlled backend, then connect owned-career reads and explicit transaction reconciliation. The complete saved-career → watched match → accounts/Club Decisions journey remains unaccepted.
+
+## Restricted native connection checkpoint
+
+The Apple host now includes an explicit native connection-test sheet and restricted read/status bridge. Credentials stay in native controls; the default build has no server. See [native connection setup and exact verification limits](apple/NativeSession/README.md). The client mounts the actual read-only PlayerGame only after active native identity, serializes screen reads and discards stale-account replies. All game changes and purchases remain blocked. No copied PlayerGame runtime file changed in this packet.
+
+The coordinator separately verified 14 actual Foundation HTTP checks against an isolated Laravel server using mock secure storage. The current bridge preparation passes 103 native checks, 211 client tests, production build and Mac/iOS Simulator source checks. Actual WebKit frame behavior, Keychain persistence, native UI, safe areas and device checks remain open. The current host preserves platform safe areas; the earlier prototype's `.ignoresSafeArea` was removed.

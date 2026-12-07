@@ -73,6 +73,15 @@ private struct CoreTests {
                 TrustedGameFrame(mainFrame: true, matchesView: true, requestURL: URL(string: "gaffer://app/index.html?other=1"), originProtocol: "gaffer", originHost: "app", originPort: 0, suppliedBinding: "view-binding"),
                 TrustedGameFrame(mainFrame: true, matchesView: true, requestURL: URL(string: "gaffer://app/index.html"), originProtocol: "gaffer", originHost: "app", originPort: 0, suppliedBinding: "another-view")
             ] { try fails("frame/view/origin/binding denial") { try invalid.validate(expectedBinding: "view-binding") }; checks += 1 }
+            let bridgeMessage: [String: Any] = ["version": 1, "binding": "view-binding", "action": "read", "path": "/careers/1", "accountID": 1, "epoch": 0]
+            _ = try ReadBridgeRequest(body: bridgeMessage, binding: "view-binding", configuration: config); checks += 1
+            for (key, value) in [("action", "signIn" as Any), ("action", "POST"), ("path", "https://attacker.test/"), ("path", "/careers/1/loads"), ("accountID", true), ("accountID", 0), ("epoch", -1), ("epoch", 0.5), ("version", true), ("binding", "other-view"), ("headers", ["Cookie": "injected"]), ("method", "GET"), ("body", "injected"), ("path", String(repeating: "a", count: 3000))] {
+                var invalid = bridgeMessage; invalid[key] = value
+                try fails("bridge message denies malformed or privileged fields") { _ = try ReadBridgeRequest(body: invalid, binding: "view-binding", configuration: config) }; checks += 1
+            }
+            for action in ["status", "secureUUID"] {
+                _ = try ReadBridgeRequest(body: ["version": 1, "binding": "view-binding", "action": action], binding: "view-binding", configuration: config); checks += 1
+            }
             var jar = PrivateCookieJar()
             let response = HTTPURLResponse(url: config.applicationBase, statusCode: 200, httpVersion: nil, headerFields: ["sEt-CoOkIe": cookieHeader])!
             try jar.ingest(response, configuration: config)
