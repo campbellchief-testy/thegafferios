@@ -1,6 +1,6 @@
 {
   "standing_authorization": "Commit every delivery slice and keep coordinating/developing across M0-M9; final launch remains separately authorized.",
-  "integration_baseline": "9d7f0e77c88ab01838f8d680d50a0be226420124",
+  "integration_baseline": "66759563accec425d8d3e924bdfd18eadb26e171",
   "packets": [
     {
       "id": "FOUNDATION-001",
@@ -294,7 +294,7 @@
     {
       "id": "NATIVE-LOAD-WIRE-010",
       "owner": "iOS,coordinator,QA",
-      "state": "Committed branch9bcb378 integratedmain9d7f0e7 after independent bounded PASS:seven actual native processes,68 assertions,46 relay calls,three planned SIGKILL boundaries; QA evidence packaging/commit pending at this checkpoint. No app write/UI/Keychain enablement.",
+      "state": "Committed branch9bcb378/main9d7f0e7; independent QA72d5633 integratede10e970:seven native processes,68 assertions,46 relay calls,three planned SIGKILL boundaries and clean fixture exit0. Mock secure store; no current app UI/domain write or actual Keychain acceptance.",
       "tasks": [
         "TASK-005",
         "TASK-007",
@@ -310,7 +310,7 @@
     {
       "id": "MATCH-INTENT-CORE-010",
       "owner": "backend,QA",
-      "state": "Frozen five-file pure-helper/test/vector draft; developer59tests/273assertions pass, independent QA pending. No request/route/writer/schema/native unlock.",
+      "state": "Committed isolatedbackendda3d250; independent QA67dce2a integrated6675956:59cases/273assertions,18 independently recomputed ASCII digests and five manifest hashes. Pure helper only, no runtime callers/writer/receipt.",
       "tasks": [
         "TASK-004",
         "TASK-013",
@@ -328,7 +328,7 @@
     {
       "id": "NATIVE-MANUAL-FOCUS-011",
       "owner": "iOS,coordinator,QA",
-      "state": "Ready and handed to iOS: source inspection and classified native reproduction before any demonstrated correction",
+      "state": "Source intake suggests inherited11.52px search font but runtime cause unconfirmed. Separate DEBUG-only public WKWebView.isInspectable prerequisite activated; no CSS fix before actual metrics/reliable full-query reproduction.",
       "tasks": [
         "TASK-006",
         "TASK-007",
@@ -337,6 +337,26 @@
       "scope": "QA-SIM-FZ-01 through05: distinguish incomplete automation input from search correctness, inspect focus/keyboard viewport geometry, apply minimal proven cause correction if needed, browser regression and actual pinned native retest; preserve user zoom and web look",
       "contract": "../qa/simulator-focus-zoom-followup.md",
       "depends_on": [
+        "NATIVE-LOAD-WIRE-010"
+      ],
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "NATIVE-CONNECTED-READS-012",
+      "owner": "iOS,coordinator,QA",
+      "state": "Next scoped preparation after focus diagnostic handoff; native current-target runtime evidence must precede any command exposure",
+      "tasks": [
+        "TASK-007",
+        "TASK-010",
+        "TASK-011",
+        "TASK-013",
+        "TASK-014",
+        "TASK-015"
+      ],
+      "scope": "Use existing explicit-origin private session and verified identity to show actual owned library/free career reads in the actual client without calling legacy openCareer loads. Pin current target and verify Keychain restoration/signout, trusted frame/navigation and account/epoch stale-response boundaries. No POST/domain load/create/match/commerce unlock; exact implementation packet to freeze before dispatch.",
+      "depends_on": [
+        "NATIVE-MANUAL-FOCUS-011",
         "NATIVE-LOAD-WIRE-010"
       ],
       "commit_required": true,
@@ -384,7 +404,12 @@
     "native_fixture_smoke_qa": "0fd5026",
     "simulator_recovery_preview": "b8d0c91",
     "native_load_wire_branch": "9bcb378",
-    "native_load_wire_main": "9d7f0e7"
+    "native_load_wire_main": "9d7f0e7",
+    "native_load_wire_qa_branch": "72d5633",
+    "native_load_wire_qa_main": "e10e970",
+    "match_intent_core_isolated": "da3d250",
+    "match_intent_core_qa_branch": "67dce2a",
+    "match_intent_core_qa_main": "6675956"
   },
   "environment_gates": [
     "Root serializes heavy checks and one simulator/device on the8GB host; no unrelated large suite repetition.",

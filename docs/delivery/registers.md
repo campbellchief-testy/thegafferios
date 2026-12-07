@@ -1,6 +1,6 @@
 # Delivery status, defects and bounded evidence
 
-**Checkpoint:** 7 December 2026, iOS base `9d7f0e77c88ab01838f8d680d50a0be226420124`. Continuous delivery is active and every completed slice/fix is committed; frozen candidates remain unaccepted until their scheduled checks and commits. This current register supersedes the historical planning narrative retained below. No whole implementation task, connected-career journey, iOS/device test matrix or release is accepted.
+**Checkpoint:** 7 December 2026, iOS base `66759563accec425d8d3e924bdfd18eadb26e171`. Continuous delivery is active and every completed slice/fix is committed; frozen candidates remain unaccepted until their scheduled checks and commits. This current register supersedes the historical planning narrative retained below. No whole implementation task, connected-career journey, iOS/device test matrix or release is accepted.
 
 ## Current observed defect summary
 
@@ -45,11 +45,11 @@ These IDs index bounded executed evidence. A task is not Accepted merely because
 
 The friendly proof matches actual saved compact report identity to the public full report and verifies one committed snapshot, unchanged credit ledger, duplicate completed-fixture409, stale next-fixture409 and cross-owner404 with no extra effects. These positive/negative response cases do not prove lost-response recovery. The next API-RECOVERY-007 packet deliberately targets that missing operation-specific capability before another write family.
 
-### Follow-on input-contract checkpoint
+### Historical follow-on input-contract checkpoint
 
 Isolated backend commit `1dd1828` corrects real friendly indexes, five-player bench, optional mentality/tactics and planned substitution fields without changing runtime routes. Coordinator executed 56 tests / 757 assertions and 10 compiler cases and verified the four-file candidate. This is bounded schema/controller/compiler evidence, not native match submission or whole API acceptance. API-CAREER-PROOF-005 is now active, with default 43-check session proof preserved and extended actual career/credit results pending.
 
-### Bridge and real response-loss checkpoint
+### Historical bridge and real response-loss checkpoint
 
 | Evidence ID | Bounded result | Artifact / attribution | Still open |
 |---|---|---|---|
@@ -72,17 +72,17 @@ The final receipt evidence includes strict raw timestamp validation; earlier pre
 
 The actual [fixture smoke](../qa/fixture009-smoke-review.md) is independently reviewed: isolated backend `540ecdc`, QA `0fd5026`,15 source hashes,seven delivery hashes and44 relay calls. Its paid effects and exact forward/drop markers establish test infrastructure; they do not alone prove native behavior.
 
-WIRE010 is committed as branch `9bcb378`, integrated `9d7f0e7`, after independent bounded PASS of seven actual native processes,68 assertions,46 relay calls and three planned SIGKILL boundaries. Exact no-resend, debit/head/public-state checks passed and the fixture exited0. QA is packaging the independently reviewed evidence for its own commit at this checkpoint. This uses the real private port and durable temporary journal with mock secure storage; fresh reauthentication is not actual Keychain restoration. No app-facing load control, generic POST or game-write permission is enabled.
+WIRE010 is committed as branch `9bcb378`, integrated `9d7f0e7`, after independent bounded PASS of seven actual native processes,68 assertions,46 relay calls and three planned SIGKILL boundaries. Exact no-resend, debit/head/public-state checks passed and the fixture exited0. Independent QA72d5633 is committed and integratede10e970; its source/evidence review remains bounded to the actual probe. This uses the real private port and durable temporary journal with mock secure storage; fresh reauthentication is not actual Keychain restoration. No app-facing load control, generic POST or game-write permission is enabled.
 
 The [simulator recovery/preview record](../qa/simulator-recovery-preview-review.md), integrated `b8d0c91`, establishes recovered26.5 operation and an observed older Preview0.1.0 manual/replay subset. It pins executable identity to the19:54 bridge build rather than the current load integration. Intermediate replay score observations are not final-match acceptance. No current-target account/Keychain/WK/crypto/full-device acceptance follows.
 
 ## Current progress report
 
 - **Immediate app packet:** NATIVE-MANUAL-FOCUS-011 follows [QA-SIM-FZ-01–05](../qa/simulator-focus-zoom-followup.md). Pin binary/runtime/assets and input method; verify complete `transfers` query by a second reliable method; inspect viewport/focus/keyboard before classifying any app defect. Apply only demonstrated cause fixes, preserve user zoom and web visual parity, then small browser regression and exact native before/after retest. Incomplete automation input alone does not justify a search-engine change.
-- **Parallel bounded backend work:** MATCH-INTENT-CORE-010 five-file draft has developer59 tests/273 assertions; independent QA remains pending. It is only a pure accepted-intent canonicalizer/shared vectors/codec compatibility check. It adds no request field, route, writer or match receipt. Parsed duplicate JSON object keys have already collapsed before a PHP array helper; a future HTTP boundary must explicitly address that limit.
+- **Parallel bounded backend work:** MATCH-INTENT-CORE-010 five-file draft has developer59 tests/273 assertions; independent QA67dce2a is integrated6675956 and backend code is committedda3d250. Independent59cases/273assertions,18 recomputed ASCII digests and five manifest hashes pass. It is only a pure accepted-intent canonicalizer/shared vectors/codec compatibility check. It adds no request field, route, writer or match receipt. Parsed duplicate JSON object keys have already collapsed before a PHP array helper; a future HTTP boundary must explicitly address that limit.
 - **Later app integration dependency:** after this focus investigation, prepare the narrowly scoped native ordinary-load/noncharging-resume user entry, preserving journal/account/context checks and separately refreshed current wallet. App permission changes need their own exact packet and current-target/native security evidence. Legacy hash hydration/automatic UUID+POST must never bypass the journal or debit again.
 - **Serial environment:** root schedules heavy checks and one simulator/device; independent source work continues. No large unchanged backend/core reruns are required by this status update.
-- **Acceptance and commits:** every completed code/fix/evidence slice is committed via role or root fallback. QA packaging still in progress is not falsely recorded as committed. No whole backlog task, first saved-career journey, physical-device matrix, release, remote push or deployment is accepted.
+- **Acceptance and commits:** every completed code/fix/evidence slice is committed via role or root fallback. The wire and CORE010 independent QA records are now committed. No whole backlog task, first saved-career journey, physical-device matrix, release, remote push or deployment is accepted.
 
 ## Historical planning/early-foundation narrative — superseded as live status
 
@@ -129,3 +129,11 @@ No new gameplay or launch scope change is approved by this planning assignment. 
 ## Historical checkpoint007 next assignment
 
 After independent PORT009 review/commit, activate backend API-NATIVE-LOAD-FIXTURE-009 and native NATIVE-LOAD-WIRE-010 in dependency order. Preserve default and historical proof modes. Observe actual Foundation wire retries/counts instead of assuming one attempt; negative/absent receipt stays unresolved. No UI/genericPOST/game-write unlock is part of either packet.
+
+## Checkpoint010 current milestone handoff
+
+Wire code9bcb378→9d7f0e7 and QA72d5633→e10e970 are committed. CORE010 code is isolatedda3d250, QA67dce2a→6675956, with59cases/273assertions and18 independently recomputed canonical digests. No match route/writer/receipt or raw duplicate-JSON-key protection exists from that pure helper.
+
+FOCUS011 now has a separately activated DEBUG-only standard WKWebView.isInspectable prerequisite. Source indicates a possible11.52px inherited input font; actual computed metrics/reliable full query are required before a CSS correction. No viewport override, release inspection flag or generic bridge is authorized by this packet.
+
+The [updated milestone path](milestones.md) sequences current-target identity/library/free reads, then a separately gated deliberate native load/resume UI, then attributable match and real ledger/decision continuation. The next read-only integration packet is preparation only until its exact implementation ownership is frozen. Actual Keychain/WK/device and full JOURNEY-001 gates stay open.

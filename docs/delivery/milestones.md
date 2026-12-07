@@ -17,23 +17,33 @@
 
 ## Current checkpoint, 7 December 2026
 
-| Milestone | Actual state | Remaining gate |
-|---|---|---|
-| M0 | Planning/source review committed; isolated branches,35-route inventory and14replay reports delivered | Full support/environment budget, complete contracts and real career/transaction fixtures remain open; no need to request repeat blanket development approval |
-| M1 | Green foundation, copied renderer/full client source and one actual foundation Mac project/replay proof; clean191 checks and build | New full client actual runtime, supported iOS/device/accessibility/performance/candidate comparison, selected shell |
-| M2 | Typed transport recovery tests and real localHTTP session/CSRF43 checks; native broker in progress | Native trustedbridge/Keychain/identity, actual owned save/load/create/read and subsequent safe command integration |
-| M3 | Actual viewer/source/manual imported and report fixtures cover replay cases | First real saved-career watched match → weeklyledger → explicit renewal/academy decisions → savedOffice; all runtime gates remain open |
-| M4 | Captured16-club source policy reconciled; isolatedBUG002movementfix verified | Integrated/backenddeployment policy and actual competition/season/native flows; no old-save repair inferred |
-| M5–M8 | Fullscreen source reused; these functional milestone flows remain unaccepted | Actual market/finance/living career/commerce/manual Apple adaptation and criterion-level validation |
-| M9 | Independent scoped checks continue throughout delivery | Full regression/longcareers/security/privacy/beta/release recommendation; owner launch authorization remains separate |
+**Pinned iOS status:** `66759563accec425d8d3e924bdfd18eadb26e171`. Completed slices and independent QA are committed; no full milestone is accepted. Results below describe bounded evidence, not a completion percentage.
 
-The controlled local HTTP session proof is real server behavior, not a native/broker/production-TLS pass. The Mac smoke predates the full-client port and must not be reassigned to the newer client. A user-screen lock affects current GUI checks while independent code/contract/CLI work continues.
+| Milestone | Verified bounded progress | Remaining gate |
+|---|---|---|
+| M0 | Planning/source baseline, isolated branches,35-route inventory,14 replay reports, actual session/career/friendly/recovery fixtures and load-specific public receipt are committed/reviewed | Full support/signing/staging budget and complete API/game coverage remain open; no repeated blanket development approval |
+| M1 | Actual renderer/styles/manual/full PlayerGame reused; Mac build/manual/replay and older Preview0.1.0 simulator26.5 subset observed; restricted bridge/source checks and client regression builds pass | Current integrated target runtime, exact manual focus issue, full visual/audio/accessibility/lifecycle/performance/device matrix and candidate shell gates |
+| M2 | Native session/bridge, durable journal, load orchestration/private port and actual native load wire proof committed. Wire:seven processes,68 assertions,46 relay calls,three planned SIGKILL boundaries; attributable load receipt99 HTTP checks. CORE010 pure match identity helper independently59cases/273assertions | Actual current-target Keychain/WK/frame/navigation/identity/library integration and deliberate load/noncharging-resume UI; match writer/receipt and safe commands. Mock store/live local HTTP are not actual Keychain/productionTLS |
+| M3 | Authoritative first friendly/report and viewer fixtures, full source reuse and operation-specific response-loss proof exist | Actual saved-career selection → attributable match → watch replay → genuine weekly ledger → explicit renewal/academy decision → saved Office, independently verified as JOURNEY-001 |
+| M4 | Captured five16-club divisions reconciled; isolated BUG002 movement fix verified | Actual competition/season/native flows and integration/deployment policy; no repair of historical malformed saves inferred |
+| M5–M8 | Actual full-client source provides the reusable implementation baseline | Market/finance/living career/Apple commerce/help behavior and independent criterion-level validation remain unaccepted |
+| M9 | Independent scoped checks/evidence continue; code and QA slices are committed | Full regression/long careers/security/privacy/beta/device gates and QA recommendation; owner launch authorization separate |
+
+### Next path to the first playable journey
+
+1. Complete the DEBUG-only standard-inspector prerequisite; measure actual manual input, computed font and focus/keyboard viewport bounds. Correct only a confirmed cause and repeat exact native flow plus small browser regression. Preserve deliberate user zoom.
+2. Connect verified identity, owned library and free saved-career reads through the current native target. Prove actual Keychain/session lifecycle, trusted WK boundary and account/epoch stale-response behavior; keep legacy automatic load POST and other commands blocked.
+3. Expose one deliberate ordinary-load/noncharging-resume path through the proven journal/port/receipt flow, with current wallet separately refreshed, no automatic resend and no second debit on hash hydration/process restoration. Freeze this as its own exact packet before command enablement.
+4. Complete the match-attribution writer/receipt contract and bounded implementation; CORE010 only defines canonical identity. Then integrate real selection and authoritative match/report, preserving current replay-only live controls.
+5. Deliver JOURNEY-001 including watched retro highlights, genuine weekly account settlement, actual required renewal/academy action and saved Office continuation. Independent QA closes only the exact agreed target/variant evidence.
+
+The [dispatch queue](dispatch-queue.json) and [status register](registers.md) carry commit/evidence identities. Simulator recovery and an older Preview binary subset do not prove current integrated app security or the first playable journey. Root serializes heavy checks and one device on the8GB host while independent ready work continues.
 
 ## Dependency and parallel-work rules
 
 The milestone order is the review/reporting order; do not impose unrelated waiting when a task's own dependencies and criteria are ready. For example, commerce product/policy decisions (TASK-053) can begin after M2 prerequisites while gameplay continues. UI and backend implementation can run in parallel only after their interface/fixture contract and isolated ownership exist.
 
-The user has authorized committing the completed planning baseline and then starting the team. After the commit, immediately activate M0 and independent ready work: delivery manager coordinates baseline/ownership; backend inspects/contracts; QA reviews criteria/test design; iOS inventories portability/build needs and proceeds to ready implementation packets. This table records planned scope, while the coordinator records actual dispatch/revision; routine authorized work needs no repeated blanket approval. M1 implementation is blocked by the baseline/isolation, reviewed criteria and relevant environment/contract gates. Physical-device gaps need an explicit resource action; missing evidence cannot be passed by a simulator substitute.
+The baseline, isolation and planning review now exist and the user has authorized continuous delivery. Activate each next ready bounded slice without repeat blanket approval, commit it and its independent corrections/evidence, and preserve its exact completion gates. Physical-device/signing gaps remain owned resource actions; simulator evidence cannot silently substitute for them.
 
 M3 deliberately pulls the genuine minimal weekly-account and combined expired-contract/academy decision paths forward into TASK-030. TASK-041 later extends the full contract lifecycle, TASK-042 the complete finance screens and TASK-047 appointment/recovery/queue coverage. This is sequencing, not omission: M3 must complete an actual decision and saved ledger update, not navigate to unfinished later functionality.
 
