@@ -1,6 +1,6 @@
 {
   "standing_authorization": "Commit every delivery slice and keep coordinating/developing across M0-M9; final launch remains separately authorized.",
-  "integration_baseline": "25ed0adbedaa9a1ccbe90f4552c43454fedcd0c8",
+  "integration_baseline": "b7e666c61e8ca8982c8315dd1ef2b5a862dd32aa",
   "packets": [
     {
       "id": "FOUNDATION-001",
@@ -403,7 +403,7 @@
     {
       "id": "APPLE-AUTH-014A",
       "owner": "backend,iOS,delivery manager,QA",
-      "state": "Exact native/server draft1e23d469 and3nonce vectors7ab34ea7 ready; backend+QA review/config/schema/dependency proposal pending, no installed JWTlibrary or live Apple verification.",
+      "state": "Native/backend exact draft reviewed for bounded core; user approved exactJWT7.2.2, isolateddependencyab8f054 committed:8crypto/38assertions,119oldlockrecords unchanged,audit23preexisting/JWTnone; independent dependency QA pending.",
       "tasks": [
         "TASK-004",
         "TASK-010",
@@ -418,7 +418,7 @@
     {
       "id": "APPLE-AUTH-014B",
       "owner": "backend,QA",
-      "state": "Ready after014A contract and exact isolated file assignment; actual signing/key resources separate from synthetic tests",
+      "state": "Server implementation after committed dependencyab8f054 and its independentQA: verified Apple identity/challenge/session, neweligibleautoactive and atomic500onceledger; actualprovider/server500 acceptance remains open.",
       "tasks": [
         "TASK-004",
         "TASK-010",
@@ -435,7 +435,7 @@
     {
       "id": "APPLE-AUTH-014C",
       "owner": "iOS,QA,coordinator",
-      "state": "Source interface preparation active; exact wire-dependent implementation after014A; actual provider/current-target gates remain open",
+      "state": "Standalone pure core committedfa0393c; independent134checks QA3aa22f1+78a20cf. Privatebroker/rawcodec integration active next; actual host/systemApple/provider/Keychain/500server gates open.",
       "tasks": [
         "TASK-007",
         "TASK-010",
@@ -472,7 +472,7 @@
     {
       "id": "MATCH013-HTTP-LOSS",
       "owner": "backend,coordinator,QA",
-      "state": "Assigned next bounded proof; root activates idle backend after manager slot frees. Harness source/host run/review/commit in exact sequence.",
+      "state": "Committed isolated6637bef; coordinator74HTTPchecks/33hashes/3drops and independent QA integratedb7e666c. Exact firstfriendly-4 public nonce/digest receipt/loss/read-no-write only; native/MySQL/otherfamilies remain open.",
       "tasks": [
         "TASK-004",
         "TASK-005",
@@ -484,6 +484,26 @@
       ],
       "scope": "Actual guarded firstfriendly-4 keyed POST/public immutable receipt under real CSRF, separate ordinary/beforeforward/aftercommit cases, exact call/forward/socketloss counts and nonce/digest binding; no extra head/result/snapshot/debit from lookup, negative receipt nonterminal; no native/UI/writefamily unlock",
       "contract": "coordination.md#checkpoint013-next-ready-assignments",
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "NATIVE-CAREER-LOAD-015",
+      "owner": "iOS,backend fixture,QA,coordinator",
+      "state": "Ready for source preparation now; host/bridge integration after active typed Apple auth boundary handoff, no dependency on external real-provider configuration for labelled controlled tests",
+      "tasks": [
+        "TASK-007",
+        "TASK-010",
+        "TASK-011",
+        "TASK-013",
+        "TASK-014",
+        "TASK-016"
+      ],
+      "scope": "Typed deliberate native load/checkreceipt/explicitlatestack/free resume over provenFlowPortJournal; bypass legacy PlayerGame/hash autoPOST; actualOffice/currentwallet/account epoch; no genericPOST or native matchunlock",
+      "contract": "native-career-load-integration-packet.md",
+      "depends_on": [
+        "NATIVE-LOAD-WIRE-010"
+      ],
       "commit_required": true,
       "whole_tasks_accepted": false
     }
@@ -543,7 +563,13 @@
     "focus_native_correction_qa": "895d7a0",
     "match_firstfriendly_capability_isolated": "0d26bd0",
     "match_firstfriendly_qa_branch": "8de6d9d",
-    "match_firstfriendly_qa_main": "25ed0ad"
+    "match_firstfriendly_qa_main": "25ed0ad",
+    "native_apple_core": "fa0393c",
+    "native_apple_core_qa": "3aa22f1",
+    "native_apple_core_sdk_qa": "78a20cf",
+    "match_http_loss_isolated": "6637bef",
+    "match_http_loss_qa_main": "b7e666c",
+    "jwt_722_dependency_isolated": "ab8f054533941900cb783718f39166060d574f6c"
   },
   "environment_gates": [
     "Root serializes heavy checks and one simulator/device on the8GB host; no unrelated large suite repetition.",
@@ -558,6 +584,8 @@
     "Create lacks client nonce, keyed firstfriendly has a bounded server receipt but realHTTP/concurrency/native integration remain unverified; desired result/report-local IDs are not universal attribution.",
     "Missing/failed/stale/ambiguous receipt or a later failed observation invalidates acknowledgement; do not infer failure/retry permission from absence.",
     "DEC013 supersedes final native approval/password auth: Apple-only, newverified appaccountautoactive,500once atomicgrant; existingbalances/webpolicy unchanged. No auth/credit acceptance inferred from old fixtures.",
-    "Backend AGENTS.md31 prohibits dependency changes without approval. Propose exact JWTpackage/version/reason/alternatives and obtain recorded repository approval before composer.json/lock or dependency installation; independent HTTP/source/contract work continues."
+    "Product owner explicitly approved firebase/php-jwt7.2.2 only; root exact install retained all old lockrecords. No unrelated dependency upgrades. Dependencyab8f054 is committed with8crypto/38assertions; independentQA must finish before server auth integration.",
+    "Composer audit reports23 existing advisories across4 preexisting packages; JWT7.2.2 has none in that exact audit. Backend+QA own prerelease triage/remediation proposal and release disposition underTASK057/060; this does not claim auditclear or authorize unrelated upgrades.",
+    "Controlled signed synthetic Apple provider can prove labelled runtime gameflow through real handlers; actual Apple provider/team/signing/Keychain/device remain release gates. Do not block independent load/match source on external credentials."
   ]
 }
