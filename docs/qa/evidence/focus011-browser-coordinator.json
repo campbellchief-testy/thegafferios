@@ -1,0 +1,35 @@
+{
+  "actor": "coordinator",
+  "scope": "Focused desktop Chromium browser regression; not native autozoom acceptance",
+  "candidate_main": "3e811d5",
+  "candidate_branch": "36e69bf",
+  "command": "npm --prefix app/client run test:e2e -- e2e/manual-focus.spec.ts",
+  "result": "PASS",
+  "cases": [
+    {
+      "width": 320,
+      "result": "PASS"
+    },
+    {
+      "width": 402,
+      "result": "PASS"
+    }
+  ],
+  "duration_seconds": 4.6,
+  "checks": [
+    "complete transfers query via fill and sequential keys",
+    "matching Transfers and Contracts heading",
+    "minimum16px monospace",
+    "no horizontal overflow",
+    "Return to game",
+    "no viewport user zoom restriction"
+  ],
+  "environment_limits": [
+    "Child first blocked Vite loopback EPERM; root network permission allowed server but Chromium Mach denied before assertions",
+    "Approved root escalation ran both assertions successfully"
+  ],
+  "source_sha256": {
+    "app/client/src/foundation.css": "597f9ee6cd896fce923058d390f0d1c9297ec0f37265d68e1a1177c5ccf6a615",
+    "app/client/e2e/manual-focus.spec.ts": "68645c75d0d1910eb8716d18e5aeb363ddbf0489fc18ef83a61ad3b646529964"
+  }
+}

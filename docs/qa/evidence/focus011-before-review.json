@@ -1,0 +1,14 @@
+{
+  "reviewer": "independent QA",
+  "execution_actor": "coordinator",
+  "source_evidence_sha256": "1b907a21c0c7c0b69349190cbd66ec5a8a2c048f80a90ac3b9a16df6b979a628",
+  "baseline_asset_and_executable_match": true,
+  "matching_asset_count": 21,
+  "actual_native_metrics_review": "PASS: reproducible focus zoom and retained zoom established",
+  "correction_acceptance": "pending scoped fix and actual native retest",
+  "limits": [
+    "No independent native UI execution",
+    "Native paste was incomplete delivery, not a confirmed search defect",
+    "No connected account, Keychain or generic bridge acceptance"
+  ]
+}

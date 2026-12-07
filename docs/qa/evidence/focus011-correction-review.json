@@ -1,0 +1,34 @@
+{
+  "reviewer": "independent QA",
+  "scope": "Scoped manual-input font correction",
+  "status": "PASS bounded native focus/return geometry",
+  "execution_attribution": {
+    "native_ui_and_installed_identity": "coordinator",
+    "focused_browser_two_cases": "coordinator",
+    "source_and_build_file_hash_metric_verification": "independent QA"
+  },
+  "source_revision": "581eea834485fc8f6c3defdbb2a37f1b7c8365b3",
+  "verified_built_executable_sha256": "6eabfa6721f7c126b56ddc10f76763681660e3cd4e6b8852a017388b70b1f158",
+  "verified_asset_count": 21,
+  "all_five_native_phases": "16px where input exists; viewport scale1/width402; layout/client/scroll402",
+  "native_input": "Complete Transfers via slow native keys",
+  "returned_viewport_height": 742,
+  "source_review": "Only local .manual-tools input max(16px,1em); captured PlayerGame.tsx/PlayerGame.css/index.css untouched; no search/viewport/native zoom override",
+  "browser_cases": [
+    {
+      "width": 320,
+      "result": "PASS"
+    },
+    {
+      "width": 402,
+      "result": "PASS"
+    }
+  ],
+  "intentional_zoom": "Actual double-tap inconclusive; source/browser show no introduced restriction. No actual pinch pass.",
+  "limitations": [
+    "Native paste not passed",
+    "No independent QA UI execution",
+    "No physical-device/accessibility/general controls acceptance",
+    "No Apple sign-in/Keychain/connected-career acceptance"
+  ]
+}
