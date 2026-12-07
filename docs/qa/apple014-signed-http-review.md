@@ -1,0 +1,11 @@
+# Controlled signed Apple provider HTTP review
+
+PASS for the coordinator's actual local HTTP run against vertical revision `744a39f68a31039415a90dd298252ee7370081eb`. Independent QA verified all28 recorded source hashes and74 successful checks (43existing session+31Apple). QA did not rerun HTTP. [Attributed evidence](evidence/apple014-signed-http-coordinator.json), [independent review](evidence/apple014-signed-http-review.json).
+
+The run exercises real Laravel cookies/database sessions/CSRF and the actual Apple challenge/exchange/controller/account/credit paths. Only the fixed Apple upstream is intercepted by a Tests-only provider using actual generated synthetic RSA/EC signatures. Missing/wrong CSRF is rejected before effects, rotation rejects the old session/token, and wrong-session/replay outcomes remain503 uncertain. Account8 is active with null base password/email, one verified mapping and one +500 grant. An actual limited career load leaves499 and has a matching exact receipt. Seven raw-domain row hashes, including career heads/snapshots/wallet/ledger, remain identical across free reads. Returning sign-in uses the same account and499 balance without another grant.
+
+Pre-run source review found binary gzip snapshot rows could not be JSON-encoded for hashing, head writes were omitted from the digest and an anonymous401 was labelled as another user. The helper now serializes raw rows before hashing, includes heads and honestly labels guest denial. A tiny independent codec probe confirmed the binary-encoding issue; no failed old full HTTP run is claimed. [Source findings](evidence/apple014-signed-http-source-findings.json). This packet does not establish authenticated cross-owner404 behavior.
+
+The launcher is opt-in local scratch infrastructure with private credential stdin, no HTTP control endpoint, marked temporary storage and secret-suppressed diagnostics. No production environment, real provider key or saved career is used. The public response/receipt assertions and private row audits are separated in the pinned executed module.
+
+This is not live Apple or AuthenticationServices/device proof. Actual native Keychain/process restore, trusted frames/account switching, loaded Office, MySQL concurrency, deletion/retention policy,23 existing framework advisories and the full first-playable journey remain separate gates.

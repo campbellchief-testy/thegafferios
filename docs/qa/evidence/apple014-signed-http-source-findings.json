@@ -1,0 +1,21 @@
+{
+  "reviewer": "independent QA",
+  "scope": "Proofinfrastructure findings, no serverproductbug",
+  "findings": [
+    {
+      "issue": "RawDBsnapshotgzipBLOB json_encode wouldfail UTF8 rowhash",
+      "source_only_old_helper_sha256": "f1c2814530be36bac520ab8e79d851a75538463cc02c1031fd7eb9d538eb11a2",
+      "independent_probe": "ActualSnapshotCodec syntheticencodedrow JSON_THROW rejectedbinarypayload; serializeSHA produced64chars",
+      "not_claimed": "No oldfullHTTPfailure execution",
+      "correction": "Serialize rawrows beforeSHA; correctedsourceexecuted successfully"
+    },
+    {
+      "issue": "Read-no-write digest omittedcareer_heads",
+      "correction": "Addheadstable orderedbycareer_id; actualseven-tablebeforeafterequal"
+    },
+    {
+      "issue": "Anonymousguest denial labelledotheruser",
+      "correction": "Truthfulguest401label andexplicit noauthenticatedcrossowner404claim"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "reviewer": "independent QA",
+  "status": "PASS bounded actualHTTP withsignedtestprovider",
+  "source_evidence_sha256": "bb2e37817db7ce2f1e1c2a59d4eb773e8d746062a7e8a0494274859c5d7655c1",
+  "runtime_revision": "744a39f68a31039415a90dd298252ee7370081eb",
+  "verified_source_hashes": {
+    "tools/session_probe.php": "f21aa63470ddd4b48f06fc8e3da38d7444baf1c2712835524e07335cfb04af41",
+    "tools/test_real_session.py": "6d508220f280381a59b4119a19abf9fc23035951f5c24b98b8ce9981e026e493",
+    "backend/routes/web.php": "00b14f348c5b160b2070cf310cade0a63feb15ff09db60d2ac62a9da87ce168d",
+    "backend/app/Http/Controllers/Api/V1/Auth/LoginController.php": "2a8ce6da8fc096350f77bb3d9eaa194a3523bf60d1bdb95edc18df920ba5be4a",
+    "backend/app/Http/Controllers/Api/V1/Auth/LogoutController.php": "461f8d7c9fcddb3d4957ec7c5df170a987397389194920cb7c017d83150afa90",
+    "backend/app/Http/Middleware/EnsureActiveAccount.php": "c91ee32c9215703d7b79c26476f377c4fe14cd5e6caceca05d883f807e24158b",
+    "backend/app/Application/Identity/SessionRevoker.php": "83ce466d0e792f22ae0353a029b56667eaa777a026db84b9c50edc360eea506a",
+    "backend/config/session.php": "64272cfbef6f47c65bf857f1c5b1e853700c0d0278de46b86663fd83ef4aeed8",
+    "backend/bootstrap/app.php": "de886cc1e8e09d9d3d81ca43c292eb32a8fda2472690edd2bbd5a2c4db9f21ba",
+    "backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestForgery.php": "d636885af0f2c06d244a2dfb9ae754af89694c8e9f099ca94946cf5e37bbf04d",
+    "tools/apple_sign_in_proof.py": "df668d61263bd755288b6db01f15a6192be58ad6a9ce8c1db74224ae28b7af59",
+    "backend/tests/Support/SignedAppleProvider.php": "d690bb726c071bafa82570362611d324271cc27ad37612c0b3cda633a57d0988",
+    "backend/app/Application/Identity/AppleSignInService.php": "481cfb800c00bdbe06986948f2ce6db19e53563d9e61fbfd34b8b389c6def180",
+    "backend/app/Application/Identity/AppleProvider.php": "03140018284e44344033eb0695adc06dda244f482a7b9d6241ffaab8a2ae0a57",
+    "backend/app/Application/Identity/AppleTokenVerifier.php": "fe19f87c0e1178025c223d1d69ab2d35d400290d296e966733b78c757dcee5fc",
+    "backend/app/Application/Identity/AppleClientSecret.php": "9376ee50fdb0904f39711eff5d355189a93e88712d0809a6eda6b2fe0f4553d7",
+    "backend/app/Http/Controllers/Api/V1/Auth/AppleChallengeController.php": "8b82a2f4007dd420a40b0c560ca25b5be8038b1c19aa6394be0d40049b9f031e",
+    "backend/app/Http/Controllers/Api/V1/Auth/AppleExchangeController.php": "86f67fc359bc128ad8c1ef215b1c1aa76437ea5d57171c84bab3205fa3263b88",
+    "backend/app/Http/Requests/Api/V1/Auth/AppleAuthRequest.php": "7783fb8a65552012f70611bd724c7770e4db61be3f2e2bf420ca8de8d417afde",
+    "backend/app/Http/Requests/Api/V1/Auth/AppleChallengeRequest.php": "efa9bdd0bb8cb798798b59ad8a0cd7e939b9476852c08d7acbc50b13d1ca3da6",
+    "backend/app/Http/Requests/Api/V1/Auth/AppleExchangeRequest.php": "97a063a5b0fb2bdbd8e2ec2cc888fc9ad96c8cb8a994fd8fc04eef3afaa534f4",
+    "backend/database/migrations/2026_12_07_000001_add_verified_apple_accounts.php": "15c4663de938938419226ca00060e5be48107db89fc8ad7d4d09c044d3c8b92e",
+    "backend/app/Application/Credits/CreditService.php": "2a527af5ca03b58d259d18fdd406046b262350842e8235f6d04dc30b12c1d6a9",
+    "backend/app/Models/User.php": "46b45eb6f9ea9a3a152fe9d12b6668535ffe234161c8328c5de5216ecbf5fc72",
+    "backend/app/Models/AppleIdentity.php": "588e8ca4fddb68b8c41ed640a9b025edb10725d9042d0ede5c794e31510afcd6",
+    "backend/app/Models/AppleAuthChallenge.php": "24d2f038c4a932196f08e88bcaf860bdfed60784a577ba6b0031810772608565",
+    "backend/app/Http/Controllers/Api/V1/CareerController.php": "63daa122634586c2fd8282dbca24e68e3b9aac22cbf2d3ffb341c0a01fc5c05d",
+    "backend/app/Http/Controllers/Api/V1/CareerLoadController.php": "3af3165e0159ccbc1ea1c7b0d97d803269e39d6d3f3bb4ec611a5acb51414364"
+  },
+  "http_checks": {
+    "total": 74,
+    "prior_session": 43,
+    "Apple": 31
+  },
+  "independently_reviewed_results": [
+    "Missing/wrongCSRF challengeandexchange419, oldCSRF419afterrotation",
+    "Wrongsession/lostrotatedcookie/authenticatedreplay503unknown",
+    "Activeaccount/nullbaseemailpassword/oneverifiedmapping/one500grant",
+    "Actualordinarylimitedload500\u2192499 andexactreceipt asserted",
+    "Sevenrawdomainrowprojections identicalbeforeafterfreereads includingcareer_heads/snapshots/wallet/ledger",
+    "Returningidentitysameaccount/current499/nosecondgrant",
+    "Guest401 only, notauthenticatedcrossowner404"
+  ],
+  "proof_source_review": [
+    "PrivateownedtempSQLite/localAPP_ENV/bootstrapcacheguard, no production.env read",
+    "Test-only signedfixedAppleURL interception, noHTTPcontrolroute",
+    "Credentialnonce via privateCLIstdin, rawcode onlyprocessmemory/hashmap, temporary0600synthetickeys",
+    "Binary-safe serializedrowSHA andheadtable inclusion",
+    "Publicidentity/receipts checkedbyexecutedfrozenmodule; privatehashes audit effects only"
+  ],
+  "open_gates": [
+    "No liveApple/systemUI/team/key/capability acceptance",
+    "No actualnativeKeychain/process/accountswitch/WK orloadedOffice",
+    "No MySQLconcurrency/retentionpolicy/publicdeletion acceptance",
+    "No authenticatedcrossowner404 inthisHTTPpacket",
+    "Existing23frameworkadvisories releasegate",
+    "FullfirstplayableJOURNEYnotclosed"
+  ]
+}
