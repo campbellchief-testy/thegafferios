@@ -1,0 +1,33 @@
+{
+  "check": "coordinator clean locked-dependency integration verification",
+  "source_commit": "5328b699413503339587a86bd9237902cf492113",
+  "candidate_manifest_sha256": "49effa1f227e20c40e06bef7a5052da99588df46cba03a007404580ad097da2a",
+  "environment": {
+    "node": "v26.8.1",
+    "npm": "12.2.1"
+  },
+  "checks": [
+    {
+      "command": "npm ci --cache /private/tmp/gaffer-ios-npm-cache",
+      "exit_code": 0,
+      "installed_packages": 52,
+      "audit_vulnerabilities_reported": 0,
+      "copied_node_modules": false,
+      "limitation": "Optional fsevents installation scripts were blocked by the package-manager policy; no approval override was used."
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "transformed_modules": 55,
+      "report_cases": 14,
+      "initial_javascript_bytes": 288320
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "test_files_passed": 5,
+      "tests_passed": 89
+    }
+  ],
+  "scope": "Reproducible locked client build and unit tests from this committed candidate; not browser CLI, native iOS, physical-device, connected-account or full-career acceptance."
+}
