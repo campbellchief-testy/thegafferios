@@ -15,11 +15,11 @@ private struct NativeGameRoot: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack {
-                Text("The Gaffer · read-only preview").font(.caption)
+                Text("The Gaffer · preview").font(.caption)
                 Spacer()
                 Button("Account") { connection.showPanel = true }
             }.padding(8)
-            GameWebView(connection: connection)
+            GameWebView(connection: connection).id(connection.revision)
         }
         .sheet(isPresented: $connection.showPanel) { NativeConnectionPanel(connection: connection) }
         .onChange(of: scenePhase) { _, phase in
@@ -86,13 +86,14 @@ private func makeGameWebView(connection: NativeConnection, bridge: ReadOnlyWebBr
 private final class WebCoordinator {
     let bridge: ReadOnlyWebBridge?
     var revision = 0
-    init(connection: NativeConnection) { bridge = try? ReadOnlyWebBridge(connection: connection) }
+    init(connection: NativeConnection) { bridge = try? ReadOnlyWebBridge(connection: connection); revision = connection.revision }
     func update(_ view: WKWebView, connection: NativeConnection) {
         guard revision != connection.revision else { return }
         revision = connection.revision
         view.reload()
     }
     func dismantle(_ view: WKWebView) {
+        bridge?.invalidateView()
         view.stopLoading()
         view.configuration.userContentController.removeScriptMessageHandler(forName: ReadOnlyWebBridge.handler, contentWorld: .page)
         view.navigationDelegate = nil; view.uiDelegate = nil

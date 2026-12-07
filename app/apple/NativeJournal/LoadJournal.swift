@@ -139,11 +139,12 @@ public actor LoadJournal {
         }
     }
     @discardableResult
-    public func acknowledge(_ token: ReceiptObservation, currentScope: JournalScope) throws -> LoadJournalRecord {
+    public func acknowledge(_ token: ReceiptObservation, currentScope: JournalScope, authorize: (() throws -> Void)? = nil) throws -> LoadJournalRecord {
         try transaction {
             var record = try matching(token)
             guard currentScope == scope else { candidate = nil; throw JournalFailure.staleReceipt }
             guard let (observed, receipt) = candidate, observed == token else { throw JournalFailure.receiptRequired }
+            try authorize?()
             record.phase = .confirmed; record.rejection = nil; record.resolution = receipt; record.revision = try next(record.revision)
             try writeRecord(record); candidate = nil; return record
         }

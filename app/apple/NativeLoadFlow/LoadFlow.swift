@@ -13,8 +13,8 @@ public struct LoadSessionContext: Equatable {
 }
 public enum LoadDispatchOutcome { case responseReceived, explicitRejection }
 
-// Future native implementation must consume the permit at its last predispatch point.
-// There is no implementation of that native/network port in this packet.
+// Native ports consume the permit at their last predispatch point.
+// NativeCareerLoadPort supplies the private broker adapter; this core remains port-driven.
 public protocol LoadSessionPort {
     func verifiedContext() async throws -> LoadSessionContext?
     func dispatchLoad(_ intent: LoadIntent, permit: LoadDispatchPermit) async throws -> LoadDispatchOutcome
@@ -120,9 +120,9 @@ public actor LoadFlow {
         }
     }
     @discardableResult
-    public func acknowledge(_ candidate: LoadAcknowledgement) async throws -> LoadJournalRecord {
+    public func acknowledge(_ candidate: LoadAcknowledgement, authorize: (() throws -> Void)? = nil) async throws -> LoadJournalRecord {
         _ = try await verified(candidate.context)
-        let confirmed = try await journal.acknowledge(candidate.token, currentScope: candidate.context.scope)
+        let confirmed = try await journal.acknowledge(candidate.token, currentScope: candidate.context.scope, authorize: authorize)
         _ = try await verified(candidate.context)
         return confirmed
     }

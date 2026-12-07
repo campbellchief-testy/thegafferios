@@ -1,10 +1,11 @@
 import Foundation
 
-// Deliberately not exposed by SessionAction, the WebKit bridge or PlayerGame.
+// Native-only port. The host exposes only bounded LOAD015 actions; general requests stay read-only.
 public final class NativeCareerLoadPort: LoadSessionPort {
     private let broker: NativeSessionBroker
     private let journal: LoadJournal
-    public init(broker: NativeSessionBroker, journal: LoadJournal) { self.broker = broker; self.journal = journal }
+    private let authorizeDispatch: (() throws -> Void)?
+    public init(broker: NativeSessionBroker, journal: LoadJournal, authorizeDispatch: (() throws -> Void)? = nil) { self.broker = broker; self.journal = journal; self.authorizeDispatch = authorizeDispatch }
 
     public func verifiedContext() async throws -> LoadSessionContext? {
         let status = await broker.status()
@@ -33,6 +34,7 @@ public final class NativeCareerLoadPort: LoadSessionPort {
                 guard let current = try await verifiedContext(), current == permit.context else { throw LoadPortFailure.beforeDispatch }
                 guard let record = try await journal.snapshot(), record.phase == .dispatched,
                       record.intent == intent, record.revision == permit.journalRevision else { throw LoadPortFailure.beforeDispatch }
+                try authorizeDispatch?()
                 try permit.consume(intent: intent, current: current, revision: record.revision)
             }
             try await require(permit.context, intent: intent)

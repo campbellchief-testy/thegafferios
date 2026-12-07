@@ -283,6 +283,15 @@ public actor NativeSessionBroker {
         return wallet
     }
 
+    // Admission holds the authoritative account/epoch stable across the atomic native journal ack.
+    // No HTTP or generic command is exposed by this native-only entry point.
+    public func acknowledgeNativeLoad(accountID: Int, expectedEpoch: Int, action: () async throws -> Void) async throws {
+        guard !pending, account?.id == accountID, epoch == expectedEpoch, !uncertainAuthentication else { throw SessionFailure.staleReply }
+        pending = true; defer { pending = false }
+        try await action()
+        guard account?.id == accountID, epoch == expectedEpoch, !uncertainAuthentication else { throw SessionFailure.staleReply }
+    }
+
     private func normalizedLoadError(_ envelope: [String: Any], status: Int) -> Bool {
         guard let error = envelope["error"] as? [String: Any], let code = error["code"] as? String,
               code.range(of: "^[a-z][a-z0-9_]{0,99}$", options: .regularExpression) != nil,

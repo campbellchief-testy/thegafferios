@@ -13,6 +13,8 @@ final class NativeConnection: ObservableObject {
     let broker: NativeSessionBroker?
     let appleClientID: String?
     private var readiness = NativeAppleReadiness()
+    private var loadReadinessFence = NativeLoadFence(valid: false)
+    private var careerLoads: NativeCareerLoadController?
     private var presentation = UUID()
     private var flow: AppleAuthCoordinator?
     private var authorizer: AppleSystemAuthorization?
@@ -54,7 +56,7 @@ final class NativeConnection: ObservableObject {
         let wasReady = status.map(readiness.permits) ?? false
         status = await broker?.status()
         if let status, !readiness.permits(status) {
-            readiness.invalidate(); wallet = nil
+            hideGame()
             if wasReady { message = "The saved Apple session needs to be refreshed before continuing." }
         }
     }
@@ -75,11 +77,46 @@ final class NativeConnection: ObservableObject {
             let verified = try await NativeAppleSessionRestore.restore(broker: broker, credentialState: AppleSystemAuthorization.credentialState) { [weak self] in self?.presentation == ticket }
             guard presentation == ticket, verified.account.id == accountID, verified.epoch == epoch + 1 else { throw SessionFailure.staleReply }
             wallet = verified.wallet
-            readiness.accept(account: verified.account, wallet: verified.wallet, epoch: verified.epoch, server: verified.server)
+            acceptReady(account: verified.account, wallet: verified.wallet, epoch: verified.epoch, server: verified.server)
             return verified.identityReply
         } catch { hideGame(); message = "The saved Apple session needs to be refreshed before continuing."; throw SessionFailure.staleReply }
     }
-    private func hideGame() { readiness.invalidate(); wallet = nil }
+    private func acceptReady(account: VerifiedAccount, wallet: AppleWallet, epoch: Int, server: String) {
+        loadReadinessFence.invalidate(); loadReadinessFence = NativeLoadFence()
+        readiness.accept(account: account, wallet: wallet, epoch: epoch, server: server)
+    }
+    private func hideGame() { readiness.invalidate(); wallet = nil; loadReadinessFence.invalidate() }
+    func loadAccess(accountID: Int, epoch: Int, viewID: String, documentFence: NativeLoadFence) async throws -> NativeLoadAccess {
+        guard await permitsGameRead(accountID: accountID, epoch: epoch) else { throw CareerLoadBridgeFailure.contextChanged }
+        let access = try NativeLoadAccess(accountID: accountID, epoch: epoch, viewID: viewID, fences: [loadReadinessFence, documentFence])
+        try access.requireValid(); return access
+    }
+    func performCareerLoad(_ request: CareerLoadBridgeRequest, access: NativeLoadAccess) async throws -> CareerLoadBridgeReply {
+        guard let broker else { throw CareerLoadBridgeFailure.unavailable }
+        if careerLoads == nil {
+            let root = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
+                .appendingPathComponent("TheGaffer/NativeCareerLoad", isDirectory: true)
+            careerLoads = NativeCareerLoadController(broker: broker, directory: root)
+        }
+        guard let careerLoads else { throw CareerLoadBridgeFailure.unavailable }
+        do {
+            let reply = try await careerLoads.perform(request, access: access)
+            if clearAfterPending { await clearLocalAfterRevocation() }
+            try access.requireValid()
+            return reply
+        } catch {
+            if clearAfterPending { await clearLocalAfterRevocation() }
+            throw (error as? CareerLoadBridgeFailure) ?? .unavailable
+        }
+    }
+    func invalidateLoadConfirmation() async { await careerLoads?.invalidateConfirmation() }
+    func updateWalletRead(_ reply: BrokerReply, accountID: Int, epoch: Int) async {
+        guard await permitsGameRead(accountID: accountID, epoch: epoch), reply.epoch == epoch else { return }
+        guard reply.status == 200,
+              let envelope = try? AppleAuthWire.envelope(reply.body, contentType: reply.headers["Content-Type"], maximumBytes: 8 * 1024 * 1024, requireMetadata: true),
+              let data = envelope["data"] as? [String: Any], let current = try? AppleWallet(object: data) else { wallet = nil; return }
+        wallet = current
+    }
     func panelOpened() { presentation = UUID() }
     func panelClosed() { cancelPending(); presentation = UUID() }
     func cancelPending() {
@@ -118,7 +155,7 @@ final class NativeConnection: ObservableObject {
                 let current = await broker.status()
                 guard presentation == ticket, showPanel, current.account?.id == account.id, !current.uncertainAuthentication else { throw AppleAuthFailure.contextChanged }
                 self.wallet = wallet
-                if let verified = current.account { readiness.accept(account: verified, wallet: wallet, epoch: current.epoch, server: current.server) }
+                if let verified = current.account { acceptReady(account: verified, wallet: wallet, epoch: current.epoch, server: current.server) }
                 message = "Your saved careers are ready."
             } catch {
                 await refresh()
@@ -139,7 +176,7 @@ final class NativeConnection: ObservableObject {
             do {
                 let restored = try await NativeAppleSessionRestore.restore(broker: broker, credentialState: AppleSystemAuthorization.credentialState) { [weak self] in self?.presentation == ticket }
                 guard presentation == ticket else { throw AppleAuthFailure.contextChanged }
-                wallet = restored.wallet; readiness.accept(account: restored.account, wallet: restored.wallet, epoch: restored.epoch, server: restored.server)
+                wallet = restored.wallet; acceptReady(account: restored.account, wallet: restored.wallet, epoch: restored.epoch, server: restored.server)
                 message = "Your saved careers are ready."
             } catch {
                 await refresh()
