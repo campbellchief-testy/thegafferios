@@ -1,0 +1,12 @@
+test_club_finance_array_is_rejected (test_generate_openapi_types.NullableApiTypesTest.test_club_finance_array_is_rejected) ... ok
+test_invalid_non_null_order_field_is_rejected (test_generate_openapi_types.NullableApiTypesTest.test_invalid_non_null_order_field_is_rejected) ... ok
+test_non_null_object_missing_required_field_is_rejected (test_generate_openapi_types.NullableApiTypesTest.test_non_null_object_missing_required_field_is_rejected) ... ok
+test_nullable_array_rejects_non_order_rows (test_generate_openapi_types.NullableApiTypesTest.test_nullable_array_rejects_non_order_rows) ... ok
+test_nullable_objects_and_arrays_preserve_required_structure (test_generate_openapi_types.NullableApiTypesTest.test_nullable_objects_and_arrays_preserve_required_structure) ... ok
+test_real_club_finance_map_compiles (test_generate_openapi_types.NullableApiTypesTest.test_real_club_finance_map_compiles) ... ok
+test_real_nullable_order_and_job_approach_payloads_compile (test_generate_openapi_types.NullableApiTypesTest.test_real_nullable_order_and_job_approach_payloads_compile) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.790s
+
+OK

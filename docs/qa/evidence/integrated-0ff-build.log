@@ -1,0 +1,26 @@
+npm notice run the-gaffer-apple-client@0.0.0 build
+npm notice run tsc -b && vite build
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 55 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                   0.47 kB │ gzip:  0.31 kB
+dist/assets/index-CT1aOarM.css                  136.25 kB │ gzip: 27.33 kB
+dist/assets/compact-legacy-CvZUgVJT.js           27.74 kB │ gzip:  4.30 kB
+dist/assets/seed-5-D4JoX0RY.js                  242.06 kB │ gzip: 23.42 kB
+dist/assets/medium-day-BORZLesx.js              243.69 kB │ gzip: 23.69 kB
+dist/assets/medium-night-B87UfJqO.js            243.69 kB │ gzip: 23.69 kB
+dist/assets/seed-2-Czinbofx.js                  244.19 kB │ gzip: 24.35 kB
+dist/assets/large-day-clash-C0dcdi8o.js         244.85 kB │ gzip: 23.38 kB
+dist/assets/small-day-yBB_i-Hf.js               245.10 kB │ gzip: 24.16 kB
+dist/assets/small-night-D5KvqrIn.js             245.10 kB │ gzip: 24.16 kB
+dist/assets/seed-36896-CSLg4q8J.js              256.34 kB │ gzip: 26.00 kB
+dist/assets/generated-kit-fallback-DyVk4gxn.js  256.35 kB │ gzip: 25.99 kB
+dist/assets/index-CMkZW8NO.js                   288.32 kB │ gzip: 89.01 kB
+dist/assets/seed-33-kONqYT-2.js                 319.84 kB │ gzip: 28.86 kB
+dist/assets/seed-1-CNoEzukv.js                  335.00 kB │ gzip: 30.87 kB
+dist/assets/seed-21-AAIm4L0h.js                 335.98 kB │ gzip: 29.36 kB
+dist/assets/seed-43-DtOzSCqj.js                 395.84 kB │ gzip: 33.48 kB
+
+✓ built in 437ms

@@ -1,0 +1,14 @@
+npm notice run the-gaffer-apple-client@0.0.0 test
+npm notice run vitest run src
+
+ RUN  v5.0.5 /Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/qa-full-game-candidate/app/client
+
+
+ Test Files  12 passed (12)
+      Tests  191 passed (191)
+   Start at  18:52:19
+   Duration  1.39s (tests 42%, transform 40%, import 14%, worker 4%)
+
+    Isolate  12 workers spawned · ~231ms startup each (spawn + environment, per file)
+             at least ~324ms faster with isolate: false — reuses workers across files instead of one per file
+

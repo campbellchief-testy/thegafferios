@@ -49,3 +49,8 @@ See [first foundation review](first-foundation-review.md), [expanded fixture rev
 
 
 [Disconnected transport review](transport-review.md) records89independently passing tests/build and the corrected numeric-ID contract defect BUG-003. Backend BUG-002 has23independently passing regressions plus the original boundary probes now passing. Commit/integration identities are tracked by the coordinator; these scoped passes do not close native account/transaction/full-career gates.
+
+## Subsequent bounded reviews
+
+- [Full PlayerGame source port and fail-closed platform boundary](full-game-port-review.md): independent 191 checks/build and exact 60-file provenance; native secure-context prerequisite remains open.
+- [Eight existing API operations and generated nullable types](api-contracts-003-review.md): independent 26 controller cases/184 assertions plus seven compiler cases; BUG-004 map correction verified.

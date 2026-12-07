@@ -73,3 +73,9 @@ Independent QA reran the23focused regression cases (2112assertions) on the isola
 **Actual before fix:** strict string-versus-number comparison rejected the valid response as unexpected saved state, so recovery could never proceed.
 
 **Verified fix:** helper and SavedCareer types use positive safe integer IDs; valid1/2responses and wrong-career behavior are covered; invalid numeric IDs reject before dispatch. Helper SHA-256 `c861e1bae9ee05852c82ec80fca04b422214e240af2759fbf0773e2f7eefa474`; tests `f65df528989d84c5ebca552f04cb6f8622ed255c2abc958d36c759bd04f1b4b5`. Independent89tests and production build passed. [Transport review](transport-review.md). No native authentication/live API/durable recovery acceptance is implied.
+
+## BUG-004 — newly specified club finance map incorrectly declared as an array
+
+**Severity:** P1 contract candidate; no deployed runtime change. **Owner:** backend developer. **Status:** corrected candidate independently verified, awaiting integration commit identity.
+
+QA compared the new EconomyData schema with EconomyService and PlayerGame and found the actual club-name-keyed object declared as an array. Consumers following that type would receive the wrong collection shape. The corrected schema uses object/additionalProperties ClubFinanceSummary, with all seven actual integer fields required. An actual GET regression now checks a non-list club-name map; compiler cases accept the map and reject an array. Independent 26 controller cases / 184 assertions, seven compiler cases and deterministic generation pass. [Exact candidate](evidence/api003-candidate-review.json), [review](api-contracts-003-review.md). No deployed issue or native integration pass is claimed.

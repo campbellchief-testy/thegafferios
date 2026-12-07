@@ -1,0 +1,192 @@
+--- capturedPlayerGame
++++ runtimePlayerGame
+@@ -7,6 +7,7 @@
+   ReactNode,
+ } from "react";
+ import "./PlayerGame.css";
++import { createReadOnlyPlayerGame, disconnectedPlayerGame, type PlayerGamePlatform } from "../platform/playerGamePlatform";
+ import { ApiRequestError, writeOutcomeIsUncertain } from "./apiRequestError";
+ import { shortlistBudgetAfter, type ShortlistCosts } from "./transferShortlist";
+ import {
+@@ -1037,43 +1038,6 @@
+   terms: { price_display: string; refunds: string };
+ };
+ 
+-function csrfToken() {
+-  const cookie = document.cookie
+-    .split("; ")
+-    .find((value) => value.startsWith("XSRF-TOKEN="));
+-  return cookie ? decodeURIComponent(cookie.split("=").slice(1).join("=")) : "";
+-}
+-
+-async function request<T>(path: string, init?: RequestInit) {
+-  const response = await fetch(`${import.meta.env.BASE_URL}api/v1${path}`, {
+-    credentials: "same-origin",
+-    ...init,
+-    headers: {
+-      Accept: "application/json",
+-      "Content-Type": "application/json",
+-      "X-XSRF-TOKEN": csrfToken(),
+-      ...init?.headers,
+-    },
+-  });
+-  if (!response.ok) {
+-    let message = `Request failed (${response.status}).`;
+-    try {
+-      const payload = (await response.json()) as {
+-        error?: { message?: string };
+-      };
+-      message = payload.error?.message ?? message;
+-    } catch {
+-      // The status remains available even when an upstream error is not JSON.
+-    }
+-    throw new ApiRequestError(
+-      response.status,
+-      message,
+-      response.headers.get("X-Request-ID") ?? undefined,
+-    );
+-  }
+-  return (await response.json()) as { data: T };
+-}
+-
+ const views: { key: View; label: string; hotkey: string | null }[] = [
+   { key: "dashboard", label: "Office", hotkey: "1" },
+   { key: "squad", label: "Squad", hotkey: "2" },
+@@ -1134,7 +1098,11 @@
+   return reputation === "World" ? "Worldwide" : (reputation ?? "Unknown");
+ }
+ 
+-export default function PlayerGame() {
++export default function PlayerGame({ platform }: { platform: PlayerGamePlatform }) {
++  const request = useMemo(
++    () => platform.connection === "read-only" ? createReadOnlyPlayerGame((path, init) => platform.request(path, init)).request : disconnectedPlayerGame.request,
++    [platform.connection, platform.request],
++  );
+   const [careers, setCareers] = useState<Career[]>([]);
+   const [credits, setCredits] = useState<Credits | null>(null);
+   const [career, setCareer] = useState<Career | null>(null);
+@@ -1417,35 +1385,6 @@
+     // oxlint-disable-next-line react-hooks/exhaustive-deps
+   }, []);
+   useEffect(() => {
+-    const orderId = new URLSearchParams(window.location.search).get("order_id");
+-    if (window.location.pathname.includes("/payment/stripe/cancel")) {
+-      setStatus("Stripe checkout was cancelled. No purchase was made.");
+-      return;
+-    }
+-    if (
+-      !orderId ||
+-      !window.location.pathname.includes("/payment/stripe/return")
+-    )
+-      return;
+-    setStatus("Stripe payment received. Confirming fulfilment…");
+-    void request<{ order: { status: string } }>(`/commerce/orders/${orderId}`)
+-      .then(async (response) => {
+-        await loadLibrary();
+-        setStatus(
+-          response.data.order.status === "fulfilled"
+-            ? "Purchase complete. Your account has been updated."
+-            : "Payment received and processing. Your purchase appears after Stripe confirms it.",
+-        );
+-      })
+-      .catch(() =>
+-        setStatus(
+-          "Payment confirmation is still pending. No duplicate charge has been made.",
+-        ),
+-      );
+-    // Provider return reconciliation deliberately runs once per page load.
+-    // oxlint-disable-next-line react-hooks/exhaustive-deps
+-  }, []);
+-  useEffect(() => {
+     const navigate = () => {
+       const route = window.location.hash.replace(/^#\/?/, "").split("/");
+       const routeView = route.at(-1) as View;
+@@ -1556,28 +1495,8 @@
+     window.location.hash = career ? `/career/${career.id}/${next}` : `/${next}`;
+   }
+ 
+-  async function checkout(product: CommerceProduct) {
+-    if (product.kind === "chairman" && !career) {
+-      setStatus("Load a career before buying a chairman contribution.");
+-      return;
+-    }
+-    setStatus("Opening secure Stripe checkout…");
+-    try {
+-      const response = await request<{ checkout_url: string | null }>(
+-        "/commerce/orders",
+-        {
+-          method: "POST",
+-          body: JSON.stringify({
+-            product_key: product.key,
+-            career_id: product.kind === "chairman" ? career?.id : null,
+-          }),
+-        },
+-      );
+-      if (!response.data.checkout_url) throw new Error("checkout_url");
+-      window.location.assign(response.data.checkout_url);
+-    } catch {
+-      setStatus("Stripe checkout could not be opened. Please try again.");
+-    }
++  function checkout(_product: CommerceProduct) {
++    setStatus("Apple purchases are not available in this build.");
+   }
+ 
+   async function authenticate(event: FormEvent<HTMLFormElement>) {
+@@ -4731,7 +4650,7 @@
+   return (
+     <div className="commerce-store">
+       <section className="window">
+-        <WindowTitle number="10" title="Stripe store" />
++        <WindowTitle number="10" title="Store" />
+         <p>
+           Load game credits let you open a saved career. Chairman purchases are
+           repeatable and can be used once in a selected career.
+@@ -4743,12 +4662,9 @@
+             </>
+           )}
+         </p>
+-        {!catalogue.enabled && (
+-          <p className="store-notice" role="status">
+-            Checkout is currently closed while Stripe sandbox acceptance is
+-            completed.
+-          </p>
+-        )}
++        <p className="store-notice" role="status">
++          Apple purchases are not available in this build. Prices below are web reference prices.
++        </p>
+         <div className="product-grid">
+           {catalogue.products.map((product) => (
+             <article className="product-card" key={product.key}>
+@@ -4758,20 +4674,14 @@
+               )}
+               {product.quantity && <p>{product.quantity} career loads</p>}
+               <strong>{money(product.price_minor)}</strong>
+-              <button
+-                disabled={
+-                  !catalogue.enabled ||
+-                  (product.kind === "chairman" && career === null)
+-                }
+-                onClick={() => checkout(product)}
+-              >
+-                CHECK OUT WITH STRIPE
++              <button disabled onClick={() => checkout(product)}>
++                APPLE PURCHASES UNAVAILABLE
+               </button>
+             </article>
+           ))}
+         </div>
+         <small>
+-          {catalogue.terms.price_display} {catalogue.terms.refunds}
++          Apple prices and purchase terms will be shown before checkout is enabled.
+         </small>
+       </section>
+     </div>
+@@ -9711,7 +9621,7 @@
+ function isEuropeanCompetition(competition: string): boolean {
+   return ["European Cup", "Cup Winners' Cup", "UEFA Cup"].includes(competition);
+ }
+-function UserManual() {
++export function UserManual() {
+   const [activeSection, setActiveSection] = useState(
+     manualSections[0]?.id ?? "",
+   );

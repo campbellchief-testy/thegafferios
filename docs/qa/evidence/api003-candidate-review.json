@@ -1,0 +1,35 @@
+{
+  "candidate_path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/backend-live",
+  "base_revision": "67c637092564bb9591808a0dcfd855294a52166d",
+  "files": {
+    "web/contracts/openapi.json": "679f67c93e378f34eae4690c084c614f110c7d9e4498195802a654b36f870371",
+    "web/frontend/src/api/generated.ts": "deaab32e1c807b2a918f0400982b66de6ca2518c47f7d5075a8ffedf4cd5a7da",
+    "web/backend/tests/Feature/Api/V1/ApiContractTest.php": "64cd1f6fb8b147f81f3e9f0fe889159d1fa478f6e25a422a992f4f57c160919b",
+    "web/tools/generate_openapi_types.py": "e79aafd2c6fc81826e33b593eb58e50789cd75e084339a408650e6e41e3ada47",
+    "web/tools/test_generate_openapi_types.py": "266de67cc804b8e78c1924401b8e62260a0023a91608184430f8eac8cc0b8481"
+  },
+  "added_operations": [
+    "GET /api/v1/career-setup",
+    "POST /api/v1/careers/{career}/loads",
+    "POST /api/v1/careers/{career}/matches/live-management",
+    "GET /api/v1/careers/{career}/economy",
+    "POST /api/v1/careers/{career}/economy/commands",
+    "GET /api/v1/careers/{career}/living-career",
+    "POST /api/v1/careers/{career}/living-career/commands",
+    "GET /api/v1/commerce/orders/{order}"
+  ],
+  "old_operations_unchanged": true,
+  "changed_old_schemas": [
+    "ErrorCode"
+  ],
+  "generated_types_deterministic": true,
+  "independent_tests": {
+    "api_cases": 26,
+    "api_assertions": 184,
+    "compiler_cases": 7
+  },
+  "limitations": [
+    "Framework controller tests do not establish real native authentication or CSRF integration.",
+    "Generated request properties do not encode conditional operation-specific requiredness; server validation remains authoritative."
+  ]
+}
