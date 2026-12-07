@@ -54,3 +54,5 @@ See [first foundation review](first-foundation-review.md), [expanded fixture rev
 
 - [Full PlayerGame source port and fail-closed platform boundary](full-game-port-review.md): independent 191 checks/build and exact 60-file provenance; native secure-context prerequisite remains open.
 - [Eight existing API operations and generated nullable types](api-contracts-003-review.md): independent 26 controller cases/184 assertions plus seven compiler cases; BUG-004 map correction verified.
+
+- [Real HTTP session and CSRF review](session-004-http-review.md): coordinator43checks passed; independent source/evidence and cookie-parser review passed; native execution remains separate.

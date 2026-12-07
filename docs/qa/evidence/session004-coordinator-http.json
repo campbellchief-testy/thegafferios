@@ -1,0 +1,278 @@
+{
+  "application_base": "http://127.0.0.1:18765/",
+  "api_base": "http://127.0.0.1:18765/api/v1/",
+  "scope": "isolated localhost HTTP only; not production/TLS/native acceptance",
+  "checks": [
+    {
+      "name": "GET application bootstrap",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "anonymous me",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    },
+    {
+      "name": "login missing CSRF",
+      "status": 419,
+      "content_type": "application/json"
+    },
+    {
+      "name": "login invalid CSRF",
+      "status": 419,
+      "content_type": "application/json"
+    },
+    {
+      "name": "invalid credentials",
+      "status": 422,
+      "content_type": "application/json",
+      "error_code": "invalid_credentials"
+    },
+    {
+      "name": "pending generic login rejection",
+      "status": 422,
+      "content_type": "application/json",
+      "error_code": "invalid_credentials"
+    },
+    {
+      "name": "suspended generic login rejection",
+      "status": 422,
+      "content_type": "application/json",
+      "error_code": "invalid_credentials"
+    },
+    {
+      "name": "nonexistent generic login rejection",
+      "status": 422,
+      "content_type": "application/json",
+      "error_code": "invalid_credentials"
+    },
+    {
+      "name": "active login once-decoded encrypted XSRF",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "alpha identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "pre-login cookie cannot authenticate",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    },
+    {
+      "name": "pre-login XSRF cannot logout regenerated session",
+      "status": 419,
+      "content_type": "application/json"
+    },
+    {
+      "name": "alpha identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "logout missing CSRF preserves session",
+      "status": 419,
+      "content_type": "application/json"
+    },
+    {
+      "name": "GET application bootstrap",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "second account login",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "beta identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "alpha identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "other account XSRF rejected",
+      "status": 419,
+      "content_type": "application/json"
+    },
+    {
+      "name": "current logout",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "logout anonymous me",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    },
+    {
+      "name": "logged-out cookie replay rejected",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    },
+    {
+      "name": "pre-logout XSRF rejected after invalidation",
+      "status": 419,
+      "content_type": "application/json"
+    },
+    {
+      "name": "session-only restore bootstrap obtains XSRF",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "beta identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "GET application bootstrap",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "revoked initial login",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "revoked identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "GET application bootstrap",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "revoked second session login",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "revoked session rejected",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    },
+    {
+      "name": "revoked other session also rejected",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    },
+    {
+      "name": "GET application bootstrap",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "expired initial login",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "expired identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "expired session rejected",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    },
+    {
+      "name": "GET application bootstrap",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "disabled initial login",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "disabled identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "GET application bootstrap",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "disabled second session login",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "disabled session rejected",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    },
+    {
+      "name": "disabled other session also rejected",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    }
+  ],
+  "source_revision": "fab26911a38c5e3a244eca9cca95dcb4cf5bba12",
+  "source_sha256": {
+    "tools/session_probe.php": "25ae681c27b55e58200202d767c972b6387ced4b22ec7a783d0dd23f2578b277",
+    "tools/test_real_session.py": "9701e8b03bf6642758d4eccf754d26df0be3fa2a78f8a99b87283989bb970347",
+    "backend/routes/web.php": "242b0168f20c15c7edd45759e2ad1a065b62c9f91332259e43afd7275eaa97aa",
+    "backend/app/Http/Controllers/Api/V1/Auth/LoginController.php": "2a8ce6da8fc096350f77bb3d9eaa194a3523bf60d1bdb95edc18df920ba5be4a",
+    "backend/app/Http/Controllers/Api/V1/Auth/LogoutController.php": "461f8d7c9fcddb3d4957ec7c5df170a987397389194920cb7c017d83150afa90",
+    "backend/app/Http/Middleware/EnsureActiveAccount.php": "c91ee32c9215703d7b79c26476f377c4fe14cd5e6caceca05d883f807e24158b",
+    "backend/app/Application/Identity/SessionRevoker.php": "83ce466d0e792f22ae0353a029b56667eaa777a026db84b9c50edc360eea506a",
+    "backend/config/session.php": "64272cfbef6f47c65bf857f1c5b1e853700c0d0278de46b86663fd83ef4aeed8",
+    "backend/bootstrap/app.php": "cb13c121e437cc337ac246b75bd2f7d5a024663da0b22d03019f7a3e2b4f0acf",
+    "backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestForgery.php": "d636885af0f2c06d244a2dfb9ae754af89694c8e9f099ca94946cf5e37bbf04d"
+  },
+  "server": {
+    "environment": "local",
+    "session_driver": "database",
+    "session_lifetime_minutes": 120,
+    "framework": "13.37.0"
+  },
+  "cookies": [
+    {
+      "name": "XSRF-TOKEN",
+      "domain": "127.0.0.1",
+      "host_only": true,
+      "path": "/",
+      "secure": false,
+      "http_only": false,
+      "same_site": "lax",
+      "expiry_seconds_from_bootstrap": 7199
+    },
+    {
+      "name": "gaffer_probe_session",
+      "domain": "127.0.0.1",
+      "host_only": true,
+      "path": "/",
+      "secure": false,
+      "http_only": true,
+      "same_site": "lax",
+      "expiry_seconds_from_bootstrap": 7199
+    }
+  ],
+  "result": "PASS",
+  "secret_handling": "Cookie values, CSRF values, session IDs, passwords and response bodies omitted; ephemeral process environment/private temporary DB; application/server logging disabled"
+}

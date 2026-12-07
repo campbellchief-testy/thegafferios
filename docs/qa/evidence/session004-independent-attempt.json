@@ -1,0 +1,15 @@
+{
+  "scope": "API-CSRF-004B independent QA attempt",
+  "candidate_path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/backend-live",
+  "base_revision": "fab26911a38c5e3a244eca9cca95dcb4cf5bba12",
+  "files_sha256": {
+    "web/tools/session_probe.php": "25ae681c27b55e58200202d767c972b6387ced4b22ec7a783d0dd23f2578b277",
+    "web/tools/test_real_session.py": "fb97437d1e8448e5a44abbf58a871406d649195def2f362ad587c9dbe74e8af3"
+  },
+  "command": "PYTHONDONTWRITEBYTECODE=1 python3 web/tools/test_real_session.py --port 18766 --evidence <QA>/docs/qa/evidence/session004-independent-http.json",
+  "result": "BLOCKED before HTTP assertions",
+  "observed": "Owned temporary SQLite initialization completed; spawned localhost server exited before readiness. Harness reported Local server failed to bind/start; no external server contacted. Server stderr is intentionally suppressed, so this attempt alone does not identify its exit reason.",
+  "tests_executed": 0,
+  "http_acceptance": false,
+  "follow_up": "Coordinator-run real HTTP evidence requested with granted localhost access. Native broker and actual Keychain/WKWebView remain separate."
+}

@@ -1,0 +1,14 @@
+{
+  "execution": "QA independently inspected coordinator sanitized HTTP evidence and source, and ran cookie parser self-check only; HTTP execution belongs to coordinator",
+  "http_checks": 43,
+  "candidate_revision": "fab26911a38c5e3a244eca9cca95dcb4cf5bba12",
+  "all_recorded_source_hashes_match": true,
+  "cookie_parser_selfcheck": "PASS lowercase/title/mixed case and absent HttpOnly",
+  "evidence_sha256": "6e6cbeb7a343e86e13b13aeca84e611818717d926800f3af9e58ebaa29571cfb",
+  "result": "bounded real local HTTP session PASS (coordinator execution); independent source/evidence review PASS",
+  "limitations": [
+    "Local explicit HTTP nonsecure cookies are not deployment HTTPS configuration proof.",
+    "Expiry/revoke/suspend fixture controls change local DB/use actual service directly; public password reset flows are not exercised.",
+    "Not URLSession/WKWebView/Keychain or full native journey proof."
+  ]
+}
