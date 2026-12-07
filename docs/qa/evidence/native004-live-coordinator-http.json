@@ -1,0 +1,85 @@
+{
+  "checks": [
+    {
+      "name": "native bootstrap hides application HTML",
+      "result": "PASS"
+    },
+    {
+      "name": "incorrect password is explicit rejection",
+      "result": "PASS"
+    },
+    {
+      "name": "real native CSRF login verifies active identity",
+      "result": "PASS"
+    },
+    {
+      "name": "domain writes remain disabled",
+      "result": "PASS"
+    },
+    {
+      "name": "actual Foundation response preserves controlled cookie attributes",
+      "result": "PASS"
+    },
+    {
+      "name": "actual Foundation parses session expiry",
+      "result": "PASS"
+    },
+    {
+      "name": "only session credential persisted in mock secure store",
+      "result": "PASS"
+    },
+    {
+      "name": "explicit identity read preserves account",
+      "result": "PASS"
+    },
+    {
+      "name": "owned career library uses free GET",
+      "result": "PASS"
+    },
+    {
+      "name": "script reply excludes cookie and session headers",
+      "result": "PASS"
+    },
+    {
+      "name": "new URLSession restores session-only credential through fresh bootstrap and identity",
+      "result": "PASS"
+    },
+    {
+      "name": "real rotated CSRF logout clears confirmed local credential",
+      "result": "PASS"
+    },
+    {
+      "name": "logout invalidates original native session",
+      "result": "PASS"
+    },
+    {
+      "name": "revoked saved session cannot restore identity",
+      "result": "PASS"
+    }
+  ],
+  "limits": [
+    "No career mutations or credit loads",
+    "No WebKit/SwiftUI/device acceptance",
+    "No production TLS deployment proof",
+    "Backend fixture expiry/suspension controls not invoked by this probe"
+  ],
+  "result": "PASS",
+  "secrets": "No passwords, cookie values, CSRF tokens, raw response bodies or session IDs emitted",
+  "storage": "Mock memory secure store; no actual Keychain acceptance",
+  "transport": "Actual native Foundation URLSession to explicitly configured isolated loopback Laravel HTTP server",
+  "exit_code": 0,
+  "execution_attribution": "Delivery coordinator executed freshly compiled native Foundation probe against guarded temporary Laravel SQLite server; independent QA reviewed source and later evidence",
+  "ios_base_revision": "fbd50be9d42a02e6f27ee8b6ee84dec0a9b4f9f8",
+  "backend_revision": "fe6aa58a083906e4ee8893a374b981534cc00fe6",
+  "source_sha256": {
+    "ios/app/apple/NativeSession/PrivateCookies.swift": "49766c1161ac787034673721a46763041a5716c47f0ab3724623a2a5ce0cadca",
+    "ios/app/apple/NativeSession/SessionHTTP.swift": "2d22b62c94702e2cc152e9f654a3777b596beabda57d33cc210d185cd1bb2bc9",
+    "ios/app/apple/NativeSession/SessionBroker.swift": "878f6af2bd9fc7e9a6cd988ec66fc91f4728e78d62be3c88ffc8162bb1b935ba",
+    "ios/app/apple/NativeSession/SessionSecretStore.swift": "e44a96b2054893806e2ac508de36dc2b5d5f2543fe018d5f2cd152453fb40d41",
+    "ios/app/apple/NativeSession/SessionPolicy.swift": "5451546679d24315a45f81ef8df933fbf74dcc46967355078fdf66d73b84b50d",
+    "ios/app/apple/NativeSessionTests/LiveSessionProbe.swift": "f159722ccde6c2497bbfd3cdc0ae1a4287e2e231fa90d5348ef92fef343dbe6f",
+    "ios/app/apple/test-native-live.sh": "4ab87f238e0c667bdbf6d4b7d94e9567c3b10d714198f4048d96e8e6c1f71b83",
+    "backend/web/tools/test_real_session.py": "3855f86642d3787d2c685a240016bb6fe32076fd5a4522c9dd282e5685c2ac78",
+    "backend/web/tools/session_probe.php": "faad0b4db6266029fea1c5a5ed37ee0e6917cac4e9eec9c58d8fee3507b0a236"
+  }
+}

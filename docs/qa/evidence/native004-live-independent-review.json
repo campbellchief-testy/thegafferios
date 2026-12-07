@@ -1,0 +1,21 @@
+{
+  "scope": "Independent source and sanitized result review; independent SDK compile only",
+  "wire_execution": "Coordinator real FoundationURLSession against fresh controlled local Laravel server",
+  "all9recordedhashesmatch": true,
+  "coordinator_checks": 14,
+  "coordinator_exit_code": 0,
+  "independent_compile_exit_code": 0,
+  "evidence_sha256": "e8dd3e65549c4de9bbd8cab7905361499d10b018b8a5c09bc936185c8cb57d1d",
+  "ios_base": "fbd50be9d42a02e6f27ee8b6ee84dec0a9b4f9f8",
+  "backend_revision": "fe6aa58a083906e4ee8893a374b981534cc00fe6",
+  "result": "bounded nativewirehandshake PASS",
+  "limits": [
+    "No career mutations or credit loads",
+    "No WebKit/SwiftUI/device acceptance",
+    "No production TLS deployment proof",
+    "Backend fixture expiry/suspension controls not invoked by this probe",
+    "Mockmemorystore, notactualKeychain.",
+    "No explicit negativeCSRF nativewire tests; separate backendHTTP proves serverrejections.",
+    "No WKWebView/framepolicy/crypto or unknown-domain-write recovery proof."
+  ]
+}
