@@ -1,6 +1,6 @@
 {
   "standing_authorization": "Commit every delivery slice and keep coordinating/developing across M0-M9; final launch remains separately authorized.",
-  "integration_baseline": "80ddbac344cd548b46ebacfc043521b2aeb15f8d",
+  "integration_baseline": "49a788c9d6f9cd5e1269c0b083167b7f65aa3c30",
   "packets": [
     {
       "id": "FOUNDATION-001",
@@ -251,7 +251,7 @@
     {
       "id": "NATIVE-LOAD-PORT-009",
       "owner": "iOS,QA,coordinator",
-      "state": "Corrected six-file candidate frozen after strict401/402 response review; developer90focused checks+103broker checks and Mac/iOS SDK sourcechecks pass, independent QA pending. No app target/UI/write exposure",
+      "state": "Committed d989ee9 with independent QA68c169b:90 focused native checks,103 broker compatibility checks and Mac/iOS SDK checks pass. Actual wire/app UI/domain enablement remains open.",
       "tasks": [
         "TASK-007",
         "TASK-010",
@@ -266,7 +266,7 @@
     {
       "id": "API-MATCH-INTENT-ASSESSMENT-009",
       "owner": "backend",
-      "state": "Read-only assessment requested after frozen API008 checkpoint; no runtime implementation assigned",
+      "state": "Read-only assessment delivered; pure canonical identity preparation queued separately. Writer/public receipt contract and implementation remain deferred.",
       "tasks": [
         "TASK-004",
         "TASK-013",
@@ -279,7 +279,7 @@
     {
       "id": "API-NATIVE-LOAD-FIXTURE-009",
       "owner": "backend,coordinator,QA",
-      "state": "Queued named isolated test-only packet; manager sent scope, root activation after slot available",
+      "state": "Developer source frozen; independent seven pure-policy/syntax/lifecycle checks committed QA8ae7d6c integrated49a788c. Actual guarded host smoke pending serial slot; no real-wire pass claimed.",
       "tasks": [
         "TASK-005",
         "TASK-010",
@@ -294,7 +294,7 @@
     {
       "id": "NATIVE-LOAD-WIRE-010",
       "owner": "iOS,coordinator,QA",
-      "state": "Ready scoped next proof after committed PORT009 and fixture/relay handoffs",
+      "state": "Corrected three-file native candidate source-reviewed; compilation and actual controlled HTTP faults pending root serial slot and guarded fixture smoke. No UI or game-write enablement.",
       "tasks": [
         "TASK-005",
         "TASK-007",
@@ -304,6 +304,24 @@
       ],
       "scope": "ActualFoundation privateport+realtempjournal ordinaryload/loss/receiptack/freecontinuation/separateprocess resume against controlledAPI008; mocksecurestore limitation explicit, no UI/game-write enablement",
       "contract": "native-load-wire-proof-packet.md",
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "MATCH-INTENT-CORE-010",
+      "owner": "backend,QA",
+      "state": "Ready for root activation: source-only while cache preparation holds heavy checks; commit only after scheduled focused verification and independent review",
+      "tasks": [
+        "TASK-004",
+        "TASK-013",
+        "TASK-021"
+      ],
+      "scope": "Pure accepted-match intent canonicalizer, shared golden fixture and focused unit/optional-envelope compatibility test source only; no request/route/writer/schema/package/native unlock",
+      "contract": "match-intent-core-packet.md",
+      "vectors": "match-intent-vectors.json",
+      "depends_on": [
+        "API-MATCH-INTENT-ASSESSMENT-009"
+      ],
       "commit_required": true,
       "whole_tasks_accepted": false
     }
@@ -340,11 +358,15 @@
     "load_flow_main": "b510475",
     "load_flow_qa_branch": "b2a878b",
     "load_flow_qa_main": "3f8fc64",
-    "simulator_watchdog_environment_review": "80ddbac"
+    "simulator_watchdog_environment_review": "80ddbac",
+    "native_load_port_branch": "d989ee9",
+    "native_load_port_qa": "68c169b",
+    "native_fixture_source_qa_branch": "8ae7d6c",
+    "native_fixture_source_qa_main": "49a788c"
   },
   "environment_gates": [
-    "Root serializes heavy compilation/native checks on the8GB Mac; one simulator/device at a time, no blanket development pause.",
-    "Controlled simulator observed powered off at checkpoint; Device Hub Start/inspector confirms no Gaffer runtime acceptance from that state.",
+    "Heavy checks currently held for root serial slot while host system cache preparation runs; source inspection/editing continues. One simulator/device at a time on the 8GB Mac.",
+    "Simulator26.5 guest shut down normally after11-minute migration to isolate system cache preparation; no Gaffer iOS runtime acceptance. Read-only memory observation:8.5GiB swap, free percentage25 to49 after shutdown; no Neo-specific fault established.",
     "Sanitized MobileCal watchdog evidence is an environment observation, not a Gaffer crash or game-test result.",
     "Current actual Keychain/WK/UI/secure-randomness/iOS/device/full-journey and productionTLS gates remain separate from source/mock/localHTTP checks."
   ],

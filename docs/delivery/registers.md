@@ -1,6 +1,6 @@
 # Delivery status, defects and bounded evidence
 
-**Checkpoint:** 7 December 2026, iOS base `80ddbac344cd548b46ebacfc043521b2aeb15f8d`. Continuous delivery is active and every slice/fix is committed. This current register supersedes the historical planning narrative retained below. No whole implementation task, connected-career journey, iOS/device test matrix or release is accepted.
+**Checkpoint:** 7 December 2026, iOS base `49a788c9d6f9cd5e1269c0b083167b7f65aa3c30`. Continuous delivery is active and every completed slice/fix is committed; frozen candidates remain unaccepted until their scheduled checks and commits. This current register supersedes the historical planning narrative retained below. No whole implementation task, connected-career journey, iOS/device test matrix or release is accepted.
 
 ## Current observed defect summary
 
@@ -68,23 +68,24 @@ The next exact shared [load receipt contract](load-receipt-contract.md) and [dur
 
 The final receipt evidence includes strict raw timestamp validation; earlier pre-guard success and a contention timeout remain historical and are not substituted for the corrected run. Standalone NativeLoadFlow is committed as branch4b1c3e3/mainb510475; independent QA b2a878b/main3f8fc64 confirms89checks and Mac/iOS SDK typechecks. A mock session port does not change a real ledger or enable app writes.
 
-### PORT009 and controlled native-wire readiness
+### Checkpoint008 — committed port and next bounded work
 
-PORT009 now has a frozen corrected six-file developer candidate:90 focused native checks,103 broker compatibility checks and release Mac/iOS SDK source checks passed. Independent QA is pending; these are not accepted real-wire or app-facing results. The strict401/402 error-envelope findings were corrected before the freeze and must retain exact reviewed provenance.
+PORT009 is committed as `d989ee9` with independent QA `68c169b`:90 focused native checks,103 broker compatibility checks and Mac/iOS SDK checks passed. Strict401/402 error-envelope findings were corrected before the reviewed freeze. These are private-port/mock-wire results, not actual HTTP/app-facing acceptance.
 
-The existing serve mode has no owned career and its one-request relay cannot carry native bootstrap/login/read traffic. The [next native-wire packet](native-load-wire-proof-packet.md) specifies an isolated opt-in real-career fixture and fixed-upstream allowlisted passthrough relay, then actual native journal/receipt/loss/resume proof. It changes test infrastructure/probe only, not game routes/UI write gates.
+The guarded fixture/allowlisted relay candidate has independent seven pure-policy/syntax/lifecycle checks committed as QA `8ae7d6c`, integrated `49a788c`; see [source review](../qa/fixture009-source-review.md). Actual host smoke is pending. The three-file WIRE010 candidate is corrected and source-reviewed; compilation and actual HTTP fault proof are pending. Preserve all historical modes and exact caller/upstream counts. One planned load per fixture case proves a fresh wallet request, without requiring a newly introduced balance-adjustment hook; the separate receipt008 proof already distinguishes historical from current balance.
 
-[Sanitized simulator environment review](../qa/simulator-watchdog-environment-review.md), integrated`80ddbac`, attributes the recorded watchdog to MobileCal rather than The Gaffer. Root observed the controlled simulator powered off; this does not close any Gaffer runtime gate. Heavy checks and one-device simulator retries remain serialized while unrelated code proceeds.
+[Native-wire acceptance](native-load-wire-proof-packet.md) still requires ordinary load, independent before-forward/after-commit losses, attributable receipt, explicit latest acknowledgement, free continuation and separate-process restoration with fresh authentication. No app UI, generic POST or additional game-write family is enabled. Fresh authentication with a mock store is not Keychain restore.
+
+The next independent [match identity core packet](match-intent-core-packet.md) defines18 valid shared golden vectors and10 invalid request-shape examples. It permits source preparation for a pure accepted-intent helper and focused tests only. No route/request/writer/head-order/schema/dependency change is included. The future exact match receipt and atomic writer contract remain open; desired saved state/report-local IDs are insufficient concurrent-writer attribution.
 
 ## Current progress report
 
-- **Committed bounded progress:** native bridge and observed Mac subset, real session/career/friendly/loss proofs, durable load journal and the corrected attributable load receipt capability/proof. All keep their exact actor, source and environment limits.
-- **Committed orchestration:** standalone NativeLoadFlow is integrated at b510475 with independent QA at3f8fc64 (89checks and Mac/iOS SDK passes). These injected-port checks are not actual network proof; PORT009 is now active.
-- **Active code packet:** NATIVE-LOAD-PORT-009 connects the real private session port to journal/flow with read/auth/domain classification and final one-use permit/context checks, then actual controlled HTTP receipt/loss/continuation proof. No UI, generic POST or new write-family unlock in this slice.
-- **Next app-facing step:** only after port proof, adapt the actual PlayerGame ordinary-load and noncharging-resume entry points. Hash hydration and the legacy UUID/POST path must not charge again or bypass native recovery. Refresh current wallet separately from historical receipt balance.
-- **Parallel backend preparation:** read-only match-intent receipt assessment after the current receipt commit. Unkeyed create and report-local/ambiguous match attribution remain gated until their own precise contract and tests.
-- **Environment:** user has returned after the Mac restart and explicitly resumed. Root serializes heavy checks on the8GB host and retries one simulator/device at a time. The prior contention hold is temporary history, not a global pause; no new UI/device acceptance is inferred.
-- **Acceptance/commits:** no whole implementation task or first saved-career journey is accepted. Commit each bounded slice/fix/evidence set, with root exact-file fallback; final submission/launch remains separately authorized.
+- **Committed bounded work:** all earlier source/client/session/career/friendly/recovery/journal/receipt/flow slices and now PORT009 retain their exact independent evidence boundaries. No whole task or first saved-career journey is accepted.
+- **Next serial checks:** guarded fixture smoke, then native WIRE010 compilation and controlled HTTP faults, then independent review/commit. Root owns the heavy-check slot and exact Git fallback.
+- **Parallel source preparation:** MATCH-INTENT-CORE-010 can proceed in the isolated backend checkout after root dispatch; its scheduled tests and QA are prerequisites to its completed-slice commit. Existing unkeyed match behavior remains unchanged.
+- **Next app-facing dependency:** after actual wire proof, adapt actual PlayerGame ordinary load/noncharging resume without its legacy automatic UUID/POST charging path; fresh wallet refresh is separate. UI/bridge/Keychain/runtime proof still applies before app command exposure.
+- **Environment:** simulator26.5 guest shut down normally after11-minute migration while host cache preparation runs alone. Read-only diagnostics observed8.5GiB swap on8GiB host and free percentage improving25 to49 after guest shutdown. No Neo-specific fault is established. Heavy checks are currently held for root serial slot, while source work continues. No cache deletion, forced shutdown or security weakening is authorized by this status.
+- **Acceptance:** actual Keychain, WK frame/navigation, custom-scheme crypto, iOS/device, connected-career and release gates remain open. Commit every completed bounded slice/fix/evidence set; no push/deployment or launch is implied.
 
 ## Historical planning/early-foundation narrative — superseded as live status
 
@@ -128,6 +129,6 @@ No new gameplay or launch scope change is approved by this planning assignment. 
 - **Open defects:** no observed Apple runtime defects; source conflicts and planning risks are explicitly recorded. No data-loss-free or release-ready claim is made.
 - **Next deliverable:** finish M0 planning gates and after the user-authorized baseline commit, activate the team immediately on M0 and ready bounded M1 work as dependencies pass. User delivery authorization is already given; missing technical evidence is a readiness gate, not a reason to ask again for blanket permission. Do not launch the entire backlog at once.
 
-## Checkpoint007 next assignment
+## Historical checkpoint007 next assignment
 
 After independent PORT009 review/commit, activate backend API-NATIVE-LOAD-FIXTURE-009 and native NATIVE-LOAD-WIRE-010 in dependency order. Preserve default and historical proof modes. Observe actual Foundation wire retries/counts instead of assuming one attempt; negative/absent receipt stays unresolved. No UI/genericPOST/game-write unlock is part of either packet.
