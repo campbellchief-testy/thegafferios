@@ -1,6 +1,6 @@
 # Delivery status, defects and bounded evidence
 
-**Checkpoint:** 7 December 2026, iOS base `638d575c120b9655c31073e91463af9d5f279bcd`. Continuous delivery is active and every slice/fix is committed. This current register supersedes the historical planning narrative retained below. No whole implementation task, connected-career journey, iOS/device test matrix or release is accepted.
+**Checkpoint:** 7 December 2026, iOS base `4d24227dba221333b9202aca95c5a5725e7c38b7`. Continuous delivery is active and every slice/fix is committed. This current register supersedes the historical planning narrative retained below. No whole implementation task, connected-career journey, iOS/device test matrix or release is accepted.
 
 ## Current observed defect summary
 
@@ -49,14 +49,23 @@ The friendly proof matches actual saved compact report identity to the public fu
 
 Isolated backend commit `1dd1828` corrects real friendly indexes, five-player bench, optional mentality/tactics and planned substitution fields without changing runtime routes. Coordinator executed 56 tests / 757 assertions and 10 compiler cases and verified the four-file candidate. This is bounded schema/controller/compiler evidence, not native match submission or whole API acceptance. API-CAREER-PROOF-005 is now active, with default 43-check session proof preserved and extended actual career/credit results pending.
 
+### Bridge and real response-loss checkpoint
+
+| Evidence ID | Bounded result | Artifact / attribution | Still open |
+|---|---|---|---|
+| EVID-016 | Restricted native bridge implementation,103 native and211 JavaScript checks, production build, project/source SDK checks | Branch`127dc12`/main`6f2b203`, QA`ae77a28`; [bridge review](../qa/native-bridge-review.md) | Actual trusted WK frame/navigation/Keychain/custom-scheme crypto/GUI/iOS/device execution. All domain writes remain denied |
+| EVID-017 | Real response-loss proof,84 HTTP checks and three socket drops;26 hashes and16 pure public-data checks independently reviewed | Backend`1ba1441`, QA main`4d24227`; [recovery review](../qa/api007-recovery-http-review.md) | Specific desired match observed, explicit acknowledgement still required; no public operation nonce, concurrent-writer attribution, durable native recovery or universal retry permission |
+
+The next exact shared [load receipt contract](load-receipt-contract.md) and [durable journal packet](pending-journal-packet.md) address the smallest next operation family using existing ledger persistence. A new receipt endpoint is specified, not yet implemented or deployed. Positive lookup must bind the same account/career/exact UUID/digest. Absence is unresolved. Unlimited loads have source ledger entries with amount0, but actual regressions/HTTP proof must verify receipt support; historical balance never replaces current wallet refresh.
+
 ## Current progress report
 
-- **Delivered bounded slices:** full player-client source/read-only port, fourteen replay reports, typed recovery transport, isolated world/schema/envelope fixes, actual session/career/friendly HTTP proofs, independently tested native session core and the actual Foundation-to-Laravel cookie handshake.
-- **In progress:** trusted WebKit bridge, SwiftUI authentication and read-only native full-client connection. Real Keychain/frame enforcement/custom-scheme UUID/runtime evidence is still required. All career business writes and native commerce remain gated.
-- **Next backend packet:** API-RECOVERY-007, operation-specific response-loss reconciliation for the already-proved friendly. Preserve previous43/72/85 modes and never assume absent saved report or a load-balance difference identifies a command outcome.
-- **Environment:** installed Xcode Beta/SDK, older foundation Mac project/runtime smoke and newer headless Foundation/HTTP proof are distinct evidence. Current GUI checks are deferred while the Mac is locked; independent code, contracts and CLI checks continue.
-- **Milestone gates:** no whole implementation task, connected native career/first journey, physical-device matrix, production shell, purchase or release is accepted. Actual account/ledger/report backend evidence now exists, but does not stand in for the native consumer path.
-- **Commit discipline:** every slice/fix/evidence set is committed; root handles exact-file commit/host execution when child metadata or local binding is denied. The manager queues ready work across M0–M9 without duplicate blanket approval; final launch remains separately authorized.
+- **Committed bounded progress:** full read-only PlayerGame port, restricted bridge, native session core and real Foundation HTTP handshake, actual career/load/friendly proofs, and real response-loss/public-observation proof, with pinned independent QA records.
+- **Active next native packet:** load-only durable pending journal. Persist before any future dispatch, retain uncertainty across process/account changes, bind acknowledgement to the latest exact completed receipt and retain confirmed noncharging continuation. No network dispatch or write enablement in this core slice.
+- **Ready next backend packet:** load-specific public receipt from existing immutable ledger, with exact ASCII digest vectors shared by PHP and Swift. No new dependency/migration/general operation registry; root activates the reviewed route/controller/service/schema/tests scope.
+- **Other write families:** create has no client nonce; match's desired result/report-local action IDs cannot prove exact concurrent intent; manual snapshot/slot records lack complete original intent. These remain gated for later precise capability contracts rather than pretending universal recovery exists.
+- **Environment and acceptance:** GUI checks remain deferred while the Mac is locked; actual WK/Keychain/crypto/iOS/device/production TLS and full native first journey are open. Headless/source/local HTTP passes do not replace those checks. Independent ready code continues.
+- **Commit discipline:** every completed slice/fix/evidence set is committed, with exact-file root fallback on child Git metadata denial. No whole implementation task or release is accepted here; the standing scope and M0–M9 queue continue without repeat blanket approval.
 
 ## Historical planning/early-foundation narrative — superseded as live status
 

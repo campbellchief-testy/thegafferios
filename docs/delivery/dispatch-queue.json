@@ -1,6 +1,6 @@
 {
   "standing_authorization": "Commit every delivery slice and keep coordinating/developing across M0-M9; final launch remains separately authorized.",
-  "integration_baseline": "638d575c120b9655c31073e91463af9d5f279bcd",
+  "integration_baseline": "4d24227dba221333b9202aca95c5a5725e7c38b7",
   "packets": [
     {
       "id": "FOUNDATION-001",
@@ -133,7 +133,7 @@
     {
       "id": "NATIVE-BRIDGE-005",
       "owner": "iOS,QA",
-      "state": "Active iOS trusted WebKit bridge, SwiftUI authentication and read-only full-client host; actual WK/Keychain/custom-scheme crypto runtime checks remain open",
+      "state": "Committed branch127dc12 integrated6f2b203; independent bridgeQA46659d1 integratedae77a28.103native/211JS/build/projectlint/SDK sourcechecks pass; actualWK/Keychain/GUI/crypto/device gates remain open and all writes disabled",
       "tasks": [
         "TASK-007",
         "TASK-010",
@@ -189,7 +189,7 @@
     {
       "id": "API-RECOVERY-007",
       "owner": "backend,coordinator,QA",
-      "state": "Selected next ready packet; manager sent scope, root will reactivate backend agent after slot is free",
+      "state": "Committed isolated1ba1441, QA81f415e integrated4d24227; coordinator84HTTPchecks+3actualsocketdrops and independent26hash/source/evidence+16public-data oracle checks. Desiredresult observation only; no attributable generic receipt, native/coldprocess recovery or automaticretry",
       "tasks": [
         "TASK-005",
         "TASK-013",
@@ -203,6 +203,35 @@
         "Failed GET, same version or absent report remains unresolved because absence does not prove a possibly in-flight command cannot later commit. Do not infer an exact load outcome from balance/history without an exposed operation reference. Document capability gaps explicitly; a runtime change requires a separate reproducible regression/fix slice.",
         "Commit the bounded harness/runbook/sanitized evidence after coordinator execution and independent source/evidence review, using root metadata/host execution fallback where needed. No token/request-body logging, production environment, universal idempotency endpoint or native/process-death acceptance."
       ],
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "NATIVE-JOURNAL-006A",
+      "owner": "iOS,QA",
+      "state": "Activated by root; durable load-only pending core, no dispatch or command unlock",
+      "tasks": [
+        "TASK-007",
+        "TASK-013",
+        "TASK-014"
+      ],
+      "scope": "One durable intent per canonical origin/account, atomic predispatch storage, exactUUID/career/semanticdigest, restore-as-unknown, latest-observation-bound explicit completed-receipt acknowledgement and durable noncharging continuation",
+      "contract": "pending-journal-packet.md",
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "API-LOAD-RECEIPT-008",
+      "owner": "backend,QA",
+      "state": "Read-only persistence/contract review complete; ready for root activation in isolated backend branch after approved exact contract",
+      "tasks": [
+        "TASK-004",
+        "TASK-013",
+        "TASK-014"
+      ],
+      "scope": "New owner-scoped GET career loads UUID receipt from existing immutable credit ledger, no dependencies/migration; limited/unlimited positive, not_observed nonterminal, exact case/hash, historical effect only; no write-service change or generic receipt claims",
+      "contract": "load-receipt-contract.md",
+      "vectors": "load-intent-vectors.json",
       "commit_required": true,
       "whole_tasks_accepted": false
     }
@@ -224,11 +253,23 @@
     "backend_friendly_proof_isolated": "fe6aa58",
     "native_live_probe_branch": "5e9977a",
     "native_live_probe_main": "7a7ca71",
-    "native_live_probe_qa_main": "638d575"
+    "native_live_probe_qa_main": "638d575",
+    "native_bridge_branch": "127dc12",
+    "native_bridge_main": "6f2b203",
+    "native_bridge_qa_main": "ae77a28",
+    "backend_response_loss_proof_isolated": "1ba1441",
+    "response_loss_qa_main": "4d24227"
   },
   "environment_gates": [
     "Mac currently locked: defer actual UI checks until unlocked",
     "iOS Simulator/device, secure storage runtime, accessibility, performance and connected career remain unverified",
     "Local HTTP probe is coordinator-executed; not an independent QA HTTP execution or production HTTPS proof"
+  ],
+  "gating_decisions": [
+    "All create/match/economy/season/manualsave/commerce command families remain disabled in native app.",
+    "Load-specific journal core and new public receipt are separate prerequisites; neither packet by itself enables a native load.",
+    "A load has no expected career version or head advance; canonical validated intent has account/career/exact UUID, and receipt balance is historical.",
+    "Create lacks client nonce, match lacks exact accepted-intent/concurrent-writer receipt; desired result/report-local IDs are not universal attribution.",
+    "Missing/failed/stale/ambiguous receipt or a later failed observation invalidates acknowledgement; do not infer failure/retry permission from absence."
   ]
 }
