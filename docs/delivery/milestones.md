@@ -1,6 +1,6 @@
 # Milestones and first delivery sequence
 
-**Revision:** 1.0, 7 December 2026. All milestones are planned, not accepted. No dates or staffing estimates are invented; the support/environment inventory and shell spike establish realistic effort. Dependencies in [backlog.json](backlog.json) are authoritative.
+**Revision:** 1.0, 7 December 2026. Milestones are now in continuous delivery; none has full milestone acceptance. No dates or staffing estimates are invented; the support/environment inventory and shell spike establish realistic effort. Dependencies in [backlog.json](backlog.json) are authoritative.
 
 | Milestone | Player/delivery outcome | Tasks | Existing slices/phases | Completion gate |
 |---|---|---|---|---|
@@ -14,6 +14,20 @@
 | M7 — Complete a living season and career | Jobs/recovery, youth/plans, ageing/retirement, stadium, settlement/history/next season | TASK-046–052 | P6 + season P9 / N5–N6 | Full season/new-club continuation and saved summer training are coherent, with correct system clocks and no repeated settlement |
 | M8 — Complete Apple account commerce and help | Verified load/entitlement/chairman experience and accurate searchable Apple manual | TASK-053–056 | P8 / N7 | Product/policy decisions recorded, actual store test cases and account association/restore/refund paths pass, manual matches shipping behavior |
 | M9 — Verify and prepare release | Entire game passes supported-target/regression/security/long-career gates, followed by owner-authorized launch | TASK-057–061 | P9 / N8–N9 | QA recommendation names exact build/evidence/limitations. TASK-061 remains blocked until product owner authorizes submission/launch |
+
+## Current checkpoint, 7 December 2026
+
+| Milestone | Actual state | Remaining gate |
+|---|---|---|
+| M0 | Planning/source review committed; isolated branches,35-route inventory and14replay reports delivered | Full support/environment budget, complete contracts and real career/transaction fixtures remain open; no need to request repeat blanket development approval |
+| M1 | Green foundation, copied renderer/full client source and one actual foundation Mac project/replay proof; clean191 checks and build | New full client actual runtime, supported iOS/device/accessibility/performance/candidate comparison, selected shell |
+| M2 | Typed transport recovery tests and real localHTTP session/CSRF43 checks; native broker in progress | Native trustedbridge/Keychain/identity, actual owned save/load/create/read and subsequent safe command integration |
+| M3 | Actual viewer/source/manual imported and report fixtures cover replay cases | First real saved-career watched match → weeklyledger → explicit renewal/academy decisions → savedOffice; all runtime gates remain open |
+| M4 | Captured16-club source policy reconciled; isolatedBUG002movementfix verified | Integrated/backenddeployment policy and actual competition/season/native flows; no old-save repair inferred |
+| M5–M8 | Fullscreen source reused; these functional milestone flows remain unaccepted | Actual market/finance/living career/commerce/manual Apple adaptation and criterion-level validation |
+| M9 | Independent scoped checks continue throughout delivery | Full regression/longcareers/security/privacy/beta/release recommendation; owner launch authorization remains separate |
+
+The controlled local HTTP session proof is real server behavior, not a native/broker/production-TLS pass. The Mac smoke predates the full-client port and must not be reassigned to the newer client. A user-screen lock affects current GUI checks while independent code/contract/CLI work continues.
 
 ## Dependency and parallel-work rules
 

@@ -1,7 +1,7 @@
 {
   "revision": "1.0",
   "date": "2026-12-07",
-  "status": "planning draft for independent QA criteria review; no app implementation accepted",
+  "status": "Continuous delivery in progress; criterion-level bounded evidence recorded, no whole implementation task accepted",
   "source_head": "3b755533297da1ef0e521a8fcea5e05cf6e9a49c",
   "source_manifest": "../reference/web-2026-12-07/manifest.json",
   "tasks": [
@@ -29,9 +29,17 @@
       ],
       "fixture": "",
       "method": "independent document/traceability review",
-      "status": "Ready for QA",
+      "status": "In progress",
       "qa_case": "TEST-001",
-      "evidence": []
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "Planning criteria/source coverage independently reviewed and committed at27cd7e2; current runtime tasks stay unaccepted. Manager maintains following slice status/evidence.",
+        "evidence": [
+          "qa-planning-review.md"
+        ],
+        "whole_task_accepted": false
+      }
     },
     {
       "id": "TASK-002",
@@ -59,9 +67,18 @@
       ],
       "fixture": "",
       "method": "repository inventory and clean-checkout reproduction",
-      "status": "Ready for planning; blocked for execution until QA reviews criteria/assignment",
+      "status": "In progress",
       "qa_case": "TEST-002",
-      "evidence": []
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "Planning baseline committed27cd7e2; isolated iOS/backend/QA branches/workspaces exist, scoped commits integrated. Locked clean builds verified; complete rollback/reproduction closure not claimed.",
+        "evidence": [
+          "coordination.md",
+          "../qa/evidence/clean-full-client-build.json"
+        ],
+        "whole_task_accepted": false
+      }
     },
     {
       "id": "TASK-003",
@@ -93,9 +110,18 @@
       ],
       "fixture": "",
       "method": "matrix/measurement-protocol review; later device runs",
-      "status": "Ready for planning; blocked for execution until QA reviews criteria/assignment",
+      "status": "In progress",
       "qa_case": "TEST-003",
-      "evidence": []
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "XcodeBeta SDKs/directcompile and one foundation Mac project/runtime smoke confirmed; supportmatrix/signing/iOS runtime/physical devices/budgets remain open.",
+        "evidence": [
+          "../qa/evidence/coordinator-native-mac-smoke.json",
+          "../qa/full-game-port-review.md"
+        ],
+        "whole_task_accepted": false
+      }
     },
     {
       "id": "TASK-004",
@@ -127,9 +153,18 @@
       ],
       "fixture": "",
       "method": "contract inventory review against captured OpenAPI/routes/services",
-      "status": "Ready for planning; blocked for execution until QA reviews criteria/assignment",
+      "status": "In progress",
       "qa_case": "TEST-004",
-      "evidence": []
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "35-operation / 44-source-hash inventory and eight omitted contracts delivered; isolatedfab2691 typed nullable/map correction verified26 cases / 184 assertions plus 7 compiler cases. Match input drift actively being corrected separately; nativebridge/completecontract gates open. Follow-on actual MatchInput contract correction committed isolated backend 1dd1828: coordinator ran 56 tests / 757 assertions and 10 compiler cases; existing runtime paths unchanged. Native match submission remains unverified.",
+        "evidence": [
+          "../contracts/README.md",
+          "../qa/api-contracts-003-review.md"
+        ],
+        "whole_task_accepted": false
+      }
     },
     {
       "id": "TASK-005",
@@ -161,9 +196,18 @@
       ],
       "fixture": "",
       "method": "fixture-schema/assertion review and reproducible reset instructions",
-      "status": "Planned",
+      "status": "In progress",
       "qa_case": "TEST-005",
-      "evidence": []
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "14 reports (12 source-generated and 2 derived compatibility), deterministic regeneration/provenance independently reviewed. Real career/ledger/decision/failure fixtures remain pending.",
+        "evidence": [
+          "../qa/expanded-fixture-review.md",
+          "../contracts/README.md"
+        ],
+        "whole_task_accepted": false
+      }
     },
     {
       "id": "TASK-006",
@@ -192,9 +236,18 @@
       ],
       "fixture": "",
       "method": "component checks + matched images + keyboard/VoiceOver review",
-      "status": "Planned",
+      "status": "In progress",
       "qa_case": "TEST-006",
-      "evidence": []
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "Exact green source/foundation and full PlayerGame source port committed, 191 checks and build pass, narrow earlier-foundation browser subset observed. Full targetgallery/geometry/input matrix remains open.",
+        "evidence": [
+          "../qa/first-foundation-review.md",
+          "../qa/full-game-port-review.md"
+        ],
+        "whole_task_accepted": false
+      }
     },
     {
       "id": "TASK-007",
@@ -228,9 +281,19 @@
       ],
       "fixture": "",
       "method": "automated + integration; manual/device evidence where the criterion involves presentation or platform behavior",
-      "status": "Planned",
+      "status": "In progress",
       "qa_case": "TEST-007",
-      "evidence": []
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "Typed API transport with numeric-ID and explicit recovery lock corrected/verified; full source port is fail-closed/read-only. Native sessionbroker in progress, full lifecycle/route/securestorage behavior not accepted.",
+        "evidence": [
+          "../qa/transport-review.md",
+          "../qa/full-game-port-review.md",
+          "../qa/session-004-checkset.md"
+        ],
+        "whole_task_accepted": false
+      }
     },
     {
       "id": "TASK-008",
@@ -265,9 +328,18 @@
       ],
       "fixture": "",
       "method": "candidate-build comparison + physical-device clips/metrics",
-      "status": "Planned",
+      "status": "In progress",
       "qa_case": "TEST-008",
-      "evidence": []
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "Actual renderer and minimal WebKit foundation Mac project built/ran by coordinator. Full source port built but its runtime/native checks are not inferred; iOS/device/candidatecomparison/purchase proof remain open.",
+        "evidence": [
+          "../qa/evidence/coordinator-native-mac-smoke.json",
+          "../qa/full-game-port-review.md"
+        ],
+        "whole_task_accepted": false
+      }
     },
     {
       "id": "TASK-009",
@@ -330,9 +402,18 @@
       ],
       "fixture": "",
       "method": "API/security tests + native Keychain/device verification",
-      "status": "Planned",
+      "status": "In progress",
       "qa_case": "TEST-010",
-      "evidence": []
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "Existing cookie/CSRF/native broker contract selected for bounded implementation; actual controlledLaravelHTTP43 checks passed and independently source/evidence reviewed. Native cookie/Keychain/bridge/production TLS/device-sessionmanagement remain open.",
+        "evidence": [
+          "../qa/session-004-http-review.md",
+          "../qa/session-004-checkset.md"
+        ],
+        "whole_task_accepted": false
+      }
     },
     {
       "id": "TASK-011",
@@ -428,9 +509,18 @@
       ],
       "fixture": "",
       "method": "fault-injection API + app integration",
-      "status": "Planned",
+      "status": "In progress",
       "qa_case": "TEST-013",
-      "evidence": []
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "43 transport fault tests (89 combined attransportcommit) verify explicit recoverylock; freeGET alone doesnot acknowledge unknown command. All careerwrites remain disabled; realledger/command/processdeath reconciliation not proved.",
+        "evidence": [
+          "../qa/transport-review.md",
+          "../qa/full-game-port-review.md"
+        ],
+        "whole_task_accepted": false
+      }
     },
     {
       "id": "TASK-014",
@@ -700,9 +790,18 @@
       ],
       "fixture": "",
       "method": "API/golden report and authority tests",
-      "status": "Planned",
+      "status": "In progress",
       "qa_case": "TEST-021",
-      "evidence": []
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "Actualengine/report/publicprojection exercised by14fixtures; real PlayMatchInput schema drift currently isolatedfix. No native submission or real saved-career / credit / settlement equivalence acceptance. Follow-on actual MatchInput contract correction committed isolated backend 1dd1828: coordinator ran 56 tests / 757 assertions and 10 compiler cases; existing runtime paths unchanged. Native match submission remains unverified.",
+        "evidence": [
+          "../qa/expanded-fixture-review.md",
+          "../contracts/native-gaps.md"
+        ],
+        "whole_task_accepted": false
+      }
     },
     {
       "id": "TASK-022",
@@ -731,9 +830,18 @@
       ],
       "fixture": "",
       "method": "matched gallery + device orientation/resize",
-      "status": "Planned",
+      "status": "In progress",
       "qa_case": "TEST-022",
-      "evidence": []
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "Copiedreal renderer and14fixtures prepare all stadiums/day/night/variants, plus attributed earlierMacreplay smoke; full newclient camera/layout/devicegallery remains open.",
+        "evidence": [
+          "../qa/expanded-fixture-review.md",
+          "../qa/evidence/coordinator-native-mac-smoke.json"
+        ],
+        "whole_task_accepted": false
+      }
     },
     {
       "id": "TASK-023",
@@ -757,9 +865,18 @@
       ],
       "fixture": "",
       "method": "kit/data assertions + sprite gallery",
-      "status": "Planned",
+      "status": "In progress",
       "qa_case": "TEST-023",
-      "evidence": []
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "Originalsprites/styles and explicitclash fixtures preserved and checked; complete patterns/identity / gallery / native input criteria remain open.",
+        "evidence": [
+          "../qa/expanded-fixture-review.md",
+          "../qa/full-game-port-review.md"
+        ],
+        "whole_task_accepted": false
+      }
     },
     {
       "id": "TASK-024",
@@ -788,9 +905,18 @@
       ],
       "fixture": "",
       "method": "clock-controlled playback tests + captured motion/timing",
-      "status": "Planned",
+      "status": "In progress",
       "qa_case": "TEST-024",
-      "evidence": []
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "Capturedrenderer regression/source / frame checks run and code reused; exact observed timing/clips/identity behavior across native targets remain unaccepted.",
+        "evidence": [
+          "../qa/first-foundation-review.md",
+          "../qa/expanded-fixture-review.md"
+        ],
+        "whole_task_accepted": false
+      }
     },
     {
       "id": "TASK-025",
@@ -814,9 +940,18 @@
       ],
       "fixture": "",
       "method": "goal fixtures + deterministic selection tests + clips",
-      "status": "Planned",
+      "status": "In progress",
       "qa_case": "TEST-025",
-      "evidence": []
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "Real goal/celebration events and source components retained in replay fixtures; exact sequence/reveal/clip/native accessibility criteria not all executed.",
+        "evidence": [
+          "../qa/expanded-fixture-review.md",
+          "../qa/full-game-port-review.md"
+        ],
+        "whole_task_accepted": false
+      }
     },
     {
       "id": "TASK-026",
@@ -844,9 +979,17 @@
       ],
       "fixture": "",
       "method": "all penalty outcome fixtures + clips/score assertions",
-      "status": "Planned",
+      "status": "In progress",
       "qa_case": "TEST-026",
-      "evidence": []
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "Real penalty variants/shootout fixtures and score invariants independently checked; actual full client/native cutaway/timing evidence remains open.",
+        "evidence": [
+          "../qa/expanded-fixture-review.md"
+        ],
+        "whole_task_accepted": false
+      }
     },
     {
       "id": "TASK-027",
@@ -880,9 +1023,17 @@
       ],
       "fixture": "",
       "method": "playback/control matrix + VoiceOver/touch checks",
-      "status": "Planned",
+      "status": "In progress",
       "qa_case": "TEST-027",
-      "evidence": []
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "Full source pre-match/viewer/control code ported behind read-only boundary; actual confirmed-career/teamsheet/start/native control path remains unverified.",
+        "evidence": [
+          "../qa/full-game-port-review.md"
+        ],
+        "whole_task_accepted": false
+      }
     },
     {
       "id": "TASK-028",
@@ -1134,9 +1285,18 @@
       ],
       "fixture": "",
       "method": "competition boundary/golden + final flow tests",
-      "status": "Planned",
+      "status": "In progress",
       "qa_case": "TEST-034",
-      "evidence": []
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "DEC012 corrects captured16-club world; isolatedBUG002fix67c6370 independently passes23 cases / 2112 assertions and boundary probes. Othercup/playoff/actualseason/native criteria remain open; original web checkout unchanged.",
+        "evidence": [
+          "../qa/defects.md",
+          "../qa/evidence/bug002-fixed-candidate.json"
+        ],
+        "whole_task_accepted": false
+      }
     },
     {
       "id": "TASK-035",
@@ -1862,9 +2022,17 @@
       ],
       "fixture": "",
       "method": "manual coverage/content checks + accessibility interaction",
-      "status": "Planned",
+      "status": "In progress",
       "qa_case": "TEST-056",
-      "evidence": []
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "Complete captured manual copied and availableoffline with reference labels; final Apple session/commerce/control adaptations and actualfull client search/accessibility remain pending.",
+        "evidence": [
+          "../qa/full-game-port-review.md"
+        ],
+        "whole_task_accepted": false
+      }
     },
     {
       "id": "TASK-057",
@@ -2049,5 +2217,15 @@
       "reason": "Correct historical English league counts/movement to captured16-club source parity",
       "status": "source-derived correction; independent follow-on criteria review pending; no runtime acceptance"
     }
-  ]
+  ],
+  "progress_checkpoint": {
+    "date": "2026-12-07",
+    "ios_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+    "backend_isolated_commits": {
+      "world_fix": "67c6370",
+      "contracts": "fab2691",
+      "real_http_session_probe": "43a9b78"
+    },
+    "no_whole_task_acceptance": true
+  }
 }

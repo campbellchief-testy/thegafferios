@@ -7,7 +7,7 @@
 | ID | Decision / evidence | Owner / status |
 |---|---|---|
 | DEC-001 | Full iPhone/iPad/Mac player client, current web gameplay and green Retro sprite parity, authoritative Laravel/reuse-first architecture; current game/visual overrides take precedence over historical documents | Product-owner scope recorded in supplied/current spec; retain |
-| DEC-010 | Canonical captured source is manifest HEAD `3b755533297da1ef0e521a8fcea5e05cf6e9a49c`, clean status and empty local patch. Earlier prose used pre-capture `2584fe4…` plus dirty changes; root verified 199 hashes and is correcting stale labels. This is a provenance-label correction, not a new source refresh | Delivery manager/root; evidence recorded during planning; retain immutable snapshot |
+| DEC-010 | Canonical captured source is manifest HEAD `3b755533297da1ef0e521a8fcea5e05cf6e9a49c`, clean status and empty local patch. Earlier prose used pre-capture `2584fe4…` plus dirty changes; root verified199hashes and corrected stale labels without replacing archived source. This is a provenance-label correction, not a new source refresh | Delivery manager/root; evidence recorded during planning; retain immutable snapshot |
 | DEC-011 | First journey includes real weekly settlement and combined renewal/academy actions in TASK-030; later tasks extend full features. No placeholders or future-task dependency cycle | Delivery manager sequencing choice within scope; reflected in tasks/milestones/QA plan |
 
 ## Open decisions with owners and closure gates
@@ -19,7 +19,7 @@
 | DEC-004 | Native session/refresh/deep-link and command outcome/idempotency gaps against actual API | Backend+iOS; before dependent integration | Captured route/schema inventory and explicit proposed live changes/compatibility; TASK-004/010–013 |
 | DEC-005 | Store territories, product IDs/types/prices/terms, account association, refund/revoke/restore semantics | Product owner with backend/iOS; before M8 implementation/enabling commerce | Current official policy/product configuration reviewed at that stage, test environment and verified ledger contract; TASK-053–055 |
 | DEC-006 | Mac App Store/direct/both, universal entitlements, update/coexistence/support policy | Product owner with delivery manager; before related packaging/commerce/release closure | Distribution/cost and signing/notarization/update evidence; TASK-003/008/053/060 |
-| DEC-007 | Exact integration baseline/branches/workspaces and review procedure from presently untracked iOS files | Delivery manager; before developer mutation | Recorded reproducible baseline preserving all existing work; TASK-002 |
+| DEC-007 | Initial baseline/isolated ownership resolved: planning 27cd7e2 and separate role branches / worktrees are recorded, scopedintegrationcommits verified | Delivery manager; initial decision closed | Later baseline refresh/rollback/reproduction checks remain tracked under TASK-002; current source is no longer an uncommitted-only planning tree |
 | DEC-008 | Legacy detail conflicts not restated in current summary: exact job interviews/mandatory bottom-League-Two dismissal, history cap/age99+, anti-resale, stadium duration and old pacing targets | Delivery manager + domain owner/QA; before affected item Ready | Compare actual captured code to historical assertions, record preserve/supersede/gap with exact expectation; no silent implementation from old prose. TASK-004/037/046/051/052/058 |
 | DEC-009 | App wordmark/icon/data/club/player rights and actual distribution-ready presentation | Product owner; before release package approval | Rights/identity review of current supplied world and original art; older fictional-only policy does not authorize silently replacing current club identities. TASK-015/023/056/059/060 |
 
@@ -29,7 +29,7 @@ Approved-account/server-authoritative current architecture is the baseline; full
 
 ## Current environment observation
 
-Root located Xcode at `/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer`: Xcode27.0 build27A5218g. `xcodebuild -version` and `-showsdks` succeed with an explicit `DEVELOPER_DIR`, including iOS27/macOS27 and simulator SDKs. The global selected developer directory remains `/Library/Developer/CommandLineTools`; a global switch is not required for per-command builds. Native compiler/SDK availability is confirmed, not yet an app build pass.
+Root located Xcode at `/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer`: Xcode27.0 build27A5218g. `xcodebuild -version` and `-showsdks` succeed with an explicit `DEVELOPER_DIR`, including iOS27/macOS27 and simulator SDKs. The global selected developer directory remains `/Library/Developer/CommandLineTools`; a global switch is not required for per-command builds. Native compiler/SDK availability is confirmed. Coordinator later built the foundation Xcodeproject onMac (success38.1s) and ran its bundledWebKitreplay; this proof predates the full PlayerGame port and doesnot prove that newerclient runtime or anyiOS/device gate.
 
 `simctl list` could not connect to CoreSimulatorService/access the applicable user-library paths under current permissions. Simulator runtime/device readiness and physical-device/signing/staging access remain to be established; do not infer that no simulator runtime is installed. Source portability, contract/fixture and QA planning work can proceed independently while the coordinator resolves execution access.
 
@@ -37,7 +37,7 @@ Root located Xcode at `/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Dev
 
 | ID | Risk / impact / likelihood | Owner | Mitigation / gate / status |
 |---|---|---|---|
-| RISK-001 | Untracked iOS baseline makes isolated checkout incomplete or loses references; high / observed condition | Delivery manager | TASK-002 preserves and records baseline before parallel editing; Open |
+| RISK-001 | Initial untracked baseline risk; high / observed then resolved | Delivery manager | Planning27cd7e2,isolated role workspaces and exact commits now exist; initial risk closed,continuing clean checkout/rollback checks remain TASK-002 |
 | RISK-002 | Unknown mutation response duplicates debit/result/contract/accounts; critical / plausible | Backend+iOS | Fault-injection and free-refresh lock/reconcile contract; TASK-013/014/029/030/054; Open |
 | RISK-003 | Devices/signing/staging unavailable leaves shell/lifecycle/purchase claims unproven; high / unknown access | Delivery manager | Inventory resource owner and keep device gate blocked instead of simulator substitution; TASK-003/008/057; Open |
 | RISK-004 | Wrapper performs poorly with full sprite/crowd/cutaway/audio workload; high / unmeasured | iOS | Real report spike/full and three-match profile early; evidence-based shell choice; Open |
@@ -50,7 +50,7 @@ Root located Xcode at `/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Dev
 | RISK-011 | Earlier source label2584 conflicts with captured clean3b manifest; medium / found and corrected by root | Delivery manager | DEC-010 plus manifest/hash validation; planning correction recorded, not runtime test |
 | RISK-012 | App/data branding rights or store presentation unresolved late; high / unknown review | Product owner | DEC-009 before release; do not replace current supplied identities without decision; Open |
 
-No defect has been asserted against an Apple build that does not yet exist. Planning findings and their fixes belong in the independent planning review; runtime defects/evidence start in registers.md when observed.
+Observed defects and executed bounded results now exist in the QA packet and current registers.md. Earlier planning statements about empty runtime registers are historical. No full connectedApplecareer/iOS/device/release acceptance is inferred.
 
 ## DEC-012 — Current sixteen-club world supersedes historical English counts
 
@@ -58,6 +58,12 @@ No defect has been asserted against an Apple build that does not yet exist. Plan
 
 The captured `web/backend/resources/game-data/next-world-v1.json` declares `[16,16,16,16,16]`; its actual `clubs` dictionary contains16 names in each of Premier League, Championship, League One, League Two and Euro Super League,80 playable in total. Non-league pools contain15 English and81 European clubs. `WorldFactory::create` reads `repository->current()`, iterates the five DIVISIONS and actual bundle `clubs` entries (lines13,24–29), then builds division member lists from those clubs (lines134–143). Thus20/24 is not the current imported world.
 
-`SeasonEngine.php` lines99–102 creates each lower-division play-off from indices2–5 (3rd–6th). `SeasonMovement::promotionCandidates` uses first/second/play-off winner. Its ordinary no-Euro-exchange case exchanges three clubs at each domestic boundary and one at LeagueTwo/non-league; Euro finalist exchange is required to preserve the recorded target sizes. QA demonstrated BUG-002 in the captured implementation: a lower-division finalist plus foreign Euro relegation can leave a domestic division short. That defect has a separately isolated backend regression/fix slice; do not report the invariant as already passing. Do not import a separate real-EFL rule table.
+`SeasonEngine.php` lines99–102 creates each lower-division play-off from indices2–5 (3rd–6th). `SeasonMovement::promotionCandidates` uses first/second/play-off winner. Its ordinary no-Euro-exchange case exchanges three clubs at each domestic boundary and one at LeagueTwo/non-league; Euro finalist exchange is required to preserve the recorded target sizes. QA demonstrated BUG-002 in the captured implementation: a lower-division finalist plus foreign Euro relegation can leave a domestic division short. The demonstrated defect is now fixed on isolated backend commit67c6370 with 23 independent cases/2112 assertions and boundary probes; original captured source remains unchanged, and no production deployment or malformed-old-save repair is claimed. Do not import a separate real-EFL rule table.
 
 Bundle SHA-256: `81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d`. WorldFactory SHA-256: `b474f87023d7a14995d13d18eb153b2f12222349d68d7aaa2e960bbc110f80d6`. Coordinator receives `world-parity-evidence.json` with exact hashes for all four relevant source files. Archived files are unchanged. A future enlargement is a separate product/data migration decision rather than an accidental acceptance criterion.
+
+## Current DEC-004 checkpoint — existing-cookie native route, implementation open
+
+The team selected the bounded native URLSession/private cookie+Keychain/CSRF broker path using existing Laravel 13.37 core capabilities and actual bootstrap/login/me/logout routes. [Session contract](../contracts/SESSION-CONTRACT-004.md) remains the agreed detailed boundary if present in the integrated packet. No Sanctum or new bearer package or invented refresh endpoint is introduced. Real controlled HTTP43 checks passed on isolated probe43a9b78 and were independently source/evidence reviewed; native cookie parsing/Keychain/trusted main frame/actual connected UI remain active gates. Existing device/session listing/revoke-selected/logout-all functionality is not asserted as present.
+
+See [current delivery registers](registers.md), [queue](dispatch-queue.json) and [next packet scopes](next-packets.md). Support/distribution/purchase/rights and legacyexactness decisions remain owned precondition gates at their affected slices; they do not globally pause ready code work.

@@ -1,6 +1,6 @@
 # Delivery backlog — The Gaffer Apple game
 
-**Revision:** 1.0, 7 December 2026. Planning baseline; independent criteria review pending. The [structured register](backlog.json) generates this readable view. [Milestones](milestones.md) define gates; [assignments](assignments.md) define initial dispatch scope. No implementation task is accepted.
+**Revision:** 1.0, 7 December 2026. Continuous-delivery checkpoint; original criteria independently reviewed, current bounded execution evidence recorded. The [structured register](backlog.json) generates this readable view. [Milestones](milestones.md) define gates; [assignments](assignments.md) define initial dispatch scope. No implementation task is accepted.
 
 Each task owns one stable requirement and one base QA case. Criteria are identified as `TASK-nnn.AC1` etc.; QA case `TEST-nnn` must exercise every criterion, with boundary variants recorded as subcases. QA may add cases without changing promises. Source values/tables expressly linked in a criterion are part of that criterion, not a generic instruction to “match web.”
 
@@ -10,7 +10,7 @@ Primary owner is responsible for delivery and coordinating the other role when a
 
 **Requirement:** REQ-PLAN-001 · **Milestone:** M0 · **Primary owner:** Delivery manager  
 **Dependencies:** None  
-**Status:** Ready for QA · **QA case:** TEST-001  
+**Status:** In progress · **QA case:** TEST-001<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §§1–3,12; [The_Gaffer_Agentic_Development_Team.md](../The_Gaffer_Agentic_Development_Team.md) §§3,6,8
 
 Acceptance criteria:
@@ -21,11 +21,13 @@ Acceptance criteria:
 
 **Verification/handoff:** independent document/traceability review. Evidence records the integrated revision, fixture/seed/report/action where applicable, environment, actual/expected result and links. Developer handoff alone is not QA pass.
 
+**Bounded progress at checkpoint:** Planning criteria/source coverage independently reviewed and committed at27cd7e2;  current runtime tasks stay unaccepted. Manager maintains following slice status/evidence. Whole-task acceptance remains open. Evidence: [qa-planning-review.md](qa-planning-review.md).
+
 ## TASK-002 — Establish source baseline and isolated delivery workspaces
 
 **Requirement:** REQ-PLAN-002 · **Milestone:** M0 · **Primary owner:** Delivery manager  
 **Dependencies:** TASK-001  
-**Status:** Ready for planning; blocked for execution until QA reviews criteria/assignment · **QA case:** TEST-002  
+**Status:** In progress · **QA case:** TEST-002<br>
 **Sources:** [The_Gaffer_Agentic_Development_Team.md](../The_Gaffer_Agentic_Development_Team.md) §4; [The_Gaffer_iOS_Delivery_Plan.md](../The_Gaffer_iOS_Delivery_Plan.md) P0; §7
 
 Acceptance criteria:
@@ -36,11 +38,13 @@ Acceptance criteria:
 
 **Verification/handoff:** repository inventory and clean-checkout reproduction. Evidence records the integrated revision, fixture/seed/report/action where applicable, environment, actual/expected result and links. Developer handoff alone is not QA pass.
 
+**Bounded progress at checkpoint:** Planning baseline committed27cd7e2;  isolated iOS/backend/QA branches/workspaces exist, scoped commits integrated. Locked clean builds verified; complete rollback/reproduction closure not claimed. Whole-task acceptance remains open. Evidence: [coordination.md](coordination.md), [clean-full-client-build.json](../qa/evidence/clean-full-client-build.json).
+
 ## TASK-003 — Define support matrix, environments and measured budgets
 
 **Requirement:** REQ-PLAT-001 · **Milestone:** M0 · **Primary owner:** Delivery manager  
 **Dependencies:** TASK-001  
-**Status:** Ready for planning; blocked for execution until QA reviews criteria/assignment · **QA case:** TEST-003  
+**Status:** In progress · **QA case:** TEST-003<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §1; [The_Gaffer_iOS_Visual_and_Highlight_Spec.md](../The_Gaffer_iOS_Visual_and_Highlight_Spec.md) §§5,12; [native-macos-ios-packaging-migration-plan.md](../../native-macos-ios-packaging-migration-plan.md) N0.1,N0.3,N8.1
 
 Acceptance criteria:
@@ -51,11 +55,13 @@ Acceptance criteria:
 
 **Verification/handoff:** matrix/measurement-protocol review; later device runs. Evidence records the integrated revision, fixture/seed/report/action where applicable, environment, actual/expected result and links. Developer handoff alone is not QA pass.
 
+**Bounded progress at checkpoint:** XcodeBeta SDKs/directcompile and one foundation Mac project/runtime smoke confirmed; supportmatrix/signing/iOS runtime/physical devices/budgets remain open. Whole-task acceptance remains open. Evidence: [coordinator-native-mac-smoke.json](../qa/evidence/coordinator-native-mac-smoke.json), [full-game-port-review.md](../qa/full-game-port-review.md).
+
 ## TASK-004 — Inventory and agree Apple API/authority contracts
 
 **Requirement:** REQ-API-001 · **Milestone:** M0 · **Primary owner:** Backend developer  
 **Dependencies:** TASK-001  
-**Status:** Ready for planning; blocked for execution until QA reviews criteria/assignment · **QA case:** TEST-004  
+**Status:** In progress · **QA case:** TEST-004<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §§2,7,11; [native-macos-ios-packaging-migration-plan.md](../../native-macos-ios-packaging-migration-plan.md) N1.3,N3.3; [The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md](../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md) §§9.2.4,9.12
 
 Acceptance criteria:
@@ -66,11 +72,13 @@ Acceptance criteria:
 
 **Verification/handoff:** contract inventory review against captured OpenAPI/routes/services. Evidence records the integrated revision, fixture/seed/report/action where applicable, environment, actual/expected result and links. Developer handoff alone is not QA pass.
 
+**Bounded progress at checkpoint:** 35-operation / 44-source-hash inventory and eight omitted contracts delivered; isolatedfab2691 typed nullable/map correction verified26 cases / 184 assertions plus 7 compiler cases. Match input drift actively being corrected separately; nativebridge/completecontract gates open. Follow-on actual MatchInput contract correction committed isolated backend 1dd1828: coordinator ran 56 tests / 757 assertions and 10 compiler cases; existing runtime paths unchanged. Native match submission remains unverified. Whole-task acceptance remains open. Evidence: [README.md](../contracts/README.md), [api-contracts-003-review.md](../qa/api-contracts-003-review.md).
+
 ## TASK-005 — Prepare deterministic parity and failure fixtures
 
 **Requirement:** REQ-API-002 · **Milestone:** M0 · **Primary owner:** Backend developer  
 **Dependencies:** TASK-004  
-**Status:** Planned · **QA case:** TEST-005  
+**Status:** In progress · **QA case:** TEST-005<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §§4–11; [The_Gaffer_iOS_Visual_and_Highlight_Spec.md](../The_Gaffer_iOS_Visual_and_Highlight_Spec.md) §12; [The_Gaffer_iOS_Delivery_Plan.md](../The_Gaffer_iOS_Delivery_Plan.md) §§3–5
 
 Acceptance criteria:
@@ -81,11 +89,13 @@ Acceptance criteria:
 
 **Verification/handoff:** fixture-schema/assertion review and reproducible reset instructions. Evidence records the integrated revision, fixture/seed/report/action where applicable, environment, actual/expected result and links. Developer handoff alone is not QA pass.
 
+**Bounded progress at checkpoint:** 14 reports (12 source-generated and 2 derived compatibility), deterministic regeneration/provenance independently reviewed. Real career/ledger/decision/failure fixtures remain pending. Whole-task acceptance remains open. Evidence: [expanded-fixture-review.md](../qa/expanded-fixture-review.md), [README.md](../contracts/README.md).
+
 ## TASK-006 — Implement green terminal primitives and screen states
 
 **Requirement:** REQ-VIS-001 · **Milestone:** M1 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-002, TASK-003  
-**Status:** Planned · **QA case:** TEST-006  
+**Status:** In progress · **QA case:** TEST-006<br>
 **Sources:** [The_Gaffer_iOS_Visual_and_Highlight_Spec.md](../The_Gaffer_iOS_Visual_and_Highlight_Spec.md) §§1–4; [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §3
 
 Acceptance criteria:
@@ -96,11 +106,13 @@ Acceptance criteria:
 
 **Verification/handoff:** component checks + matched images + keyboard/VoiceOver review. Evidence records the integrated revision, fixture/seed/report/action where applicable, environment, actual/expected result and links. Developer handoff alone is not QA pass.
 
+**Bounded progress at checkpoint:** Exact green source/foundation and full PlayerGame source port committed, 191 checks and build pass, narrow earlier-foundation browser subset observed. Full targetgallery/geometry/input matrix remains open. Whole-task acceptance remains open. Evidence: [first-foundation-review.md](../qa/first-foundation-review.md), [full-game-port-review.md](../qa/full-game-port-review.md).
+
 ## TASK-007 — Create portable navigation, storage and platform adapters
 
 **Requirement:** REQ-PLAT-002 · **Milestone:** M1 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-002, TASK-004, TASK-006  
-**Status:** Planned · **QA case:** TEST-007  
+**Status:** In progress · **QA case:** TEST-007<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §§1,3,11; [The_Gaffer_iOS_Visual_and_Highlight_Spec.md](../The_Gaffer_iOS_Visual_and_Highlight_Spec.md) §§5,11; [native-macos-ios-packaging-migration-plan.md](../../native-macos-ios-packaging-migration-plan.md) N1.1,N1.2,N1.5
 
 Acceptance criteria:
@@ -111,11 +123,13 @@ Acceptance criteria:
 
 **Verification/handoff:** automated + integration; manual/device evidence where the criterion involves presentation or platform behavior. Evidence records the integrated revision, fixture/seed/report/action where applicable, environment, actual/expected result and links. Developer handoff alone is not QA pass.
 
+**Bounded progress at checkpoint:** Typed API transport with numeric-ID and explicit recovery lock corrected/verified; full source port is fail-closed/read-only. Native sessionbroker in progress, full lifecycle/route/securestorage behavior not accepted. Whole-task acceptance remains open. Evidence: [transport-review.md](../qa/transport-review.md), [full-game-port-review.md](../qa/full-game-port-review.md), [session-004-checkset.md](../qa/session-004-checkset.md).
+
 ## TASK-008 — Prove the real retro match in candidate Apple shells
 
 **Requirement:** REQ-PLAT-003 · **Milestone:** M1 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-003, TASK-005, TASK-006, TASK-007  
-**Status:** Planned · **QA case:** TEST-008  
+**Status:** In progress · **QA case:** TEST-008<br>
 **Sources:** [The_Gaffer_iOS_Delivery_Plan.md](../The_Gaffer_iOS_Delivery_Plan.md) P2; [The_Gaffer_iOS_Visual_and_Highlight_Spec.md](../The_Gaffer_iOS_Visual_and_Highlight_Spec.md) §§6–12; [native-macos-ios-packaging-migration-plan.md](../../native-macos-ios-packaging-migration-plan.md) N2.1–N2.3
 
 Acceptance criteria:
@@ -126,11 +140,13 @@ Acceptance criteria:
 
 **Verification/handoff:** candidate-build comparison + physical-device clips/metrics. Evidence records the integrated revision, fixture/seed/report/action where applicable, environment, actual/expected result and links. Developer handoff alone is not QA pass.
 
+**Bounded progress at checkpoint:** Actual renderer and minimal WebKit foundation Mac project built/ran by coordinator. Full source port built but its runtime/native checks are not inferred; iOS/device/candidatecomparison/purchase proof remain open. Whole-task acceptance remains open. Evidence: [coordinator-native-mac-smoke.json](../qa/evidence/coordinator-native-mac-smoke.json), [full-game-port-review.md](../qa/full-game-port-review.md).
+
 ## TASK-009 — Select shell and record architecture/remaining blockers
 
 **Requirement:** REQ-PLAN-003 · **Milestone:** M1 · **Primary owner:** Delivery manager  
 **Dependencies:** TASK-008  
-**Status:** Planned · **QA case:** TEST-009  
+**Status:** Planned · **QA case:** TEST-009<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §1; [The_Gaffer_iOS_Delivery_Plan.md](../The_Gaffer_iOS_Delivery_Plan.md) P2; [native-macos-ios-packaging-migration-plan.md](../../native-macos-ios-packaging-migration-plan.md) N2.4
 
 Acceptance criteria:
@@ -145,7 +161,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-API-003 · **Milestone:** M2 · **Primary owner:** Backend developer  
 **Dependencies:** TASK-004, TASK-009  
-**Status:** Planned · **QA case:** TEST-010  
+**Status:** In progress · **QA case:** TEST-010<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §11; [native-macos-ios-packaging-migration-plan.md](../../native-macos-ios-packaging-migration-plan.md) N3.1,N8.2
 
 Acceptance criteria:
@@ -156,11 +172,13 @@ Acceptance criteria:
 
 **Verification/handoff:** API/security tests + native Keychain/device verification. Evidence records the integrated revision, fixture/seed/report/action where applicable, environment, actual/expected result and links. Developer handoff alone is not QA pass.
 
+**Bounded progress at checkpoint:** Existing cookie/CSRF/native broker contract selected for bounded implementation; actual controlledLaravelHTTP43 checks passed and independently source/evidence reviewed. Native cookie/Keychain/bridge/production TLS/device-sessionmanagement remain open. Whole-task acceptance remains open. Evidence: [session-004-http-review.md](../qa/session-004-http-review.md), [session-004-checkset.md](../qa/session-004-checkset.md).
+
 ## TASK-011 — Complete account flows and safe incoming links
 
 **Requirement:** REQ-PLAT-004 · **Milestone:** M2 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-007, TASK-010  
-**Status:** Planned · **QA case:** TEST-011  
+**Status:** Planned · **QA case:** TEST-011<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §11; [native-macos-ios-packaging-migration-plan.md](../../native-macos-ios-packaging-migration-plan.md) N3.2,N7.1
 
 Acceptance criteria:
@@ -175,7 +193,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-API-004 · **Milestone:** M2 · **Primary owner:** Backend developer  
 **Dependencies:** TASK-004, TASK-009  
-**Status:** Planned · **QA case:** TEST-012  
+**Status:** Planned · **QA case:** TEST-012<br>
 **Sources:** [native-macos-ios-packaging-migration-plan.md](../../native-macos-ios-packaging-migration-plan.md) N1.3,N3.3; [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §§2,11
 
 Acceptance criteria:
@@ -190,7 +208,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-API-005 · **Milestone:** M2 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-007, TASK-010, TASK-012  
-**Status:** Planned · **QA case:** TEST-013  
+**Status:** In progress · **QA case:** TEST-013<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §§3,5,11; [The_Gaffer_iOS_Visual_and_Highlight_Spec.md](../The_Gaffer_iOS_Visual_and_Highlight_Spec.md) §11; [The_Gaffer_iOS_Delivery_Plan.md](../The_Gaffer_iOS_Delivery_Plan.md) §5
 
 Acceptance criteria:
@@ -201,11 +219,13 @@ Acceptance criteria:
 
 **Verification/handoff:** fault-injection API + app integration. Evidence records the integrated revision, fixture/seed/report/action where applicable, environment, actual/expected result and links. Developer handoff alone is not QA pass.
 
+**Bounded progress at checkpoint:** 43 transport fault tests (89 combined attransportcommit) verify explicit recoverylock; freeGET alone doesnot acknowledge unknown command. All careerwrites remain disabled; realledger/command/processdeath reconciliation not proved. Whole-task acceptance remains open. Evidence: [transport-review.md](../qa/transport-review.md), [full-game-port-review.md](../qa/full-game-port-review.md).
+
 ## TASK-014 — Deliver private save library and credit-correct saves
 
 **Requirement:** REQ-COM-001 · **Milestone:** M2 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-010, TASK-013  
-**Status:** Planned · **QA case:** TEST-014  
+**Status:** Planned · **QA case:** TEST-014<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §11; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Starting and Saving; [The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md](../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md) §16.1 (current precedence applies)
 
 Acceptance criteria:
@@ -220,7 +240,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-001 · **Milestone:** M2 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-005, TASK-014  
-**Status:** Planned · **QA case:** TEST-015  
+**Status:** Planned · **QA case:** TEST-015<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §4; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Starting a career; [The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md](../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md) §§3,16.4
 
 Acceptance criteria:
@@ -235,7 +255,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-002 · **Milestone:** M2 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-013, TASK-015  
-**Status:** Planned · **QA case:** TEST-016  
+**Status:** Planned · **QA case:** TEST-016<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §§3,5; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) The Manager's Office
 
 Acceptance criteria:
@@ -250,7 +270,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-003 · **Milestone:** M2 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-015, TASK-006  
-**Status:** Planned · **QA case:** TEST-017  
+**Status:** Planned · **QA case:** TEST-017<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §6; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Players and Ratings; [The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md](../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md) §§6.3–6.4,16.3,16.5,16.7
 
 Acceptance criteria:
@@ -265,7 +285,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-004 · **Milestone:** M2 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-017, TASK-007  
-**Status:** Planned · **QA case:** TEST-018  
+**Status:** Planned · **QA case:** TEST-018<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §6; [The_Gaffer_iOS_Visual_and_Highlight_Spec.md](../The_Gaffer_iOS_Visual_and_Highlight_Spec.md) §§4–5; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Building the eleven
 
 Acceptance criteria:
@@ -280,7 +300,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-005 · **Milestone:** M2 · **Primary owner:** Backend developer  
 **Dependencies:** TASK-004, TASK-018  
-**Status:** Planned · **QA case:** TEST-019  
+**Status:** Planned · **QA case:** TEST-019<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §§6–7; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Formations and tactics; [The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md](../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md) §5.4
 
 Acceptance criteria:
@@ -295,7 +315,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-006 · **Milestone:** M2 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-018, TASK-019  
-**Status:** Planned · **QA case:** TEST-020  
+**Status:** Planned · **QA case:** TEST-020<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §6; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Assistant Team Advice; Formations and tactics
 
 Acceptance criteria:
@@ -310,7 +330,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-API-006 · **Milestone:** M2 · **Primary owner:** Backend developer  
 **Dependencies:** TASK-013, TASK-019  
-**Status:** Planned · **QA case:** TEST-021  
+**Status:** In progress · **QA case:** TEST-021<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §7; [native-macos-ios-packaging-migration-plan.md](../../native-macos-ios-packaging-migration-plan.md) N6.1; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) The match viewer
 
 Acceptance criteria:
@@ -321,11 +341,13 @@ Acceptance criteria:
 
 **Verification/handoff:** API/golden report and authority tests. Evidence records the integrated revision, fixture/seed/report/action where applicable, environment, actual/expected result and links. Developer handoff alone is not QA pass.
 
+**Bounded progress at checkpoint:** Actualengine/report/publicprojection exercised by14fixtures; real PlayMatchInput schema drift currently isolatedfix. No native submission or real saved-career / credit / settlement equivalence acceptance. Follow-on actual MatchInput contract correction committed isolated backend 1dd1828: coordinator ran 56 tests / 757 assertions and 10 compiler cases; existing runtime paths unchanged. Native match submission remains unverified. Whole-task acceptance remains open. Evidence: [expanded-fixture-review.md](../qa/expanded-fixture-review.md), [native-gaps.md](../contracts/native-gaps.md).
+
 ## TASK-022 — Deliver pitch, stadium variants and whole/follow cameras
 
 **Requirement:** REQ-VIS-002 · **Milestone:** M3 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-008, TASK-021  
-**Status:** Planned · **QA case:** TEST-022  
+**Status:** In progress · **QA case:** TEST-022<br>
 **Sources:** [The_Gaffer_iOS_Visual_and_Highlight_Spec.md](../The_Gaffer_iOS_Visual_and_Highlight_Spec.md) §6; [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §7
 
 Acceptance criteria:
@@ -336,11 +358,13 @@ Acceptance criteria:
 
 **Verification/handoff:** matched gallery + device orientation/resize. Evidence records the integrated revision, fixture/seed/report/action where applicable, environment, actual/expected result and links. Developer handoff alone is not QA pass.
 
+**Bounded progress at checkpoint:** Copiedreal renderer and14fixtures prepare all stadiums/day/night/variants, plus attributed earlierMacreplay smoke; full newclient camera/layout/devicegallery remains open. Whole-task acceptance remains open. Evidence: [expanded-fixture-review.md](../qa/expanded-fixture-review.md), [coordinator-native-mac-smoke.json](../qa/evidence/coordinator-native-mac-smoke.json).
+
 ## TASK-023 — Deliver retro footballers, curated kits and Classic option
 
 **Requirement:** REQ-VIS-003 · **Milestone:** M3 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-022  
-**Status:** Planned · **QA case:** TEST-023  
+**Status:** In progress · **QA case:** TEST-023<br>
 **Sources:** [The_Gaffer_iOS_Visual_and_Highlight_Spec.md](../The_Gaffer_iOS_Visual_and_Highlight_Spec.md) §7
 
 Acceptance criteria:
@@ -351,11 +375,13 @@ Acceptance criteria:
 
 **Verification/handoff:** kit/data assertions + sprite gallery. Evidence records the integrated revision, fixture/seed/report/action where applicable, environment, actual/expected result and links. Developer handoff alone is not QA pass.
 
+**Bounded progress at checkpoint:** Originalsprites/styles and explicitclash fixtures preserved and checked; complete patterns/identity / gallery / native input criteria remain open. Whole-task acceptance remains open. Evidence: [expanded-fixture-review.md](../qa/expanded-fixture-review.md), [full-game-port-review.md](../qa/full-game-port-review.md).
+
 ## TASK-024 — Deliver frame identity, movement and exact action pacing
 
 **Requirement:** REQ-VIS-004 · **Milestone:** M3 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-021, TASK-023  
-**Status:** Planned · **QA case:** TEST-024  
+**Status:** In progress · **QA case:** TEST-024<br>
 **Sources:** [The_Gaffer_iOS_Visual_and_Highlight_Spec.md](../The_Gaffer_iOS_Visual_and_Highlight_Spec.md) §§8–9 (all timing tables); [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §7
 
 Acceptance criteria:
@@ -366,11 +392,13 @@ Acceptance criteria:
 
 **Verification/handoff:** clock-controlled playback tests + captured motion/timing. Evidence records the integrated revision, fixture/seed/report/action where applicable, environment, actual/expected result and links. Developer handoff alone is not QA pass.
 
+**Bounded progress at checkpoint:** Capturedrenderer regression/source / frame checks run and code reused; exact observed timing/clips/identity behavior across native targets remain unaccepted. Whole-task acceptance remains open. Evidence: [first-foundation-review.md](../qa/first-foundation-review.md), [expanded-fixture-review.md](../qa/expanded-fixture-review.md).
+
 ## TASK-025 — Deliver goal announcement, net ripple and celebrations
 
 **Requirement:** REQ-VIS-005 · **Milestone:** M3 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-024  
-**Status:** Planned · **QA case:** TEST-025  
+**Status:** In progress · **QA case:** TEST-025<br>
 **Sources:** [The_Gaffer_iOS_Visual_and_Highlight_Spec.md](../The_Gaffer_iOS_Visual_and_Highlight_Spec.md) §9 goals; §12
 
 Acceptance criteria:
@@ -381,11 +409,13 @@ Acceptance criteria:
 
 **Verification/handoff:** goal fixtures + deterministic selection tests + clips. Evidence records the integrated revision, fixture/seed/report/action where applicable, environment, actual/expected result and links. Developer handoff alone is not QA pass.
 
+**Bounded progress at checkpoint:** Real goal/celebration events and source components retained in replay fixtures; exact sequence/reveal/clip/native accessibility criteria not all executed. Whole-task acceptance remains open. Evidence: [expanded-fixture-review.md](../qa/expanded-fixture-review.md), [full-game-port-review.md](../qa/full-game-port-review.md).
+
 ## TASK-026 — Deliver penalties and separate shootout resolution
 
 **Requirement:** REQ-VIS-006 · **Milestone:** M3 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-024  
-**Status:** Planned · **QA case:** TEST-026  
+**Status:** In progress · **QA case:** TEST-026<br>
 **Sources:** [The_Gaffer_iOS_Visual_and_Highlight_Spec.md](../The_Gaffer_iOS_Visual_and_Highlight_Spec.md) §9 penalties; [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §7
 
 Acceptance criteria:
@@ -396,11 +426,13 @@ Acceptance criteria:
 
 **Verification/handoff:** all penalty outcome fixtures + clips/score assertions. Evidence records the integrated revision, fixture/seed/report/action where applicable, environment, actual/expected result and links. Developer handoff alone is not QA pass.
 
+**Bounded progress at checkpoint:** Real penalty variants/shootout fixtures and score invariants independently checked; actual full client/native cutaway/timing evidence remains open. Whole-task acceptance remains open. Evidence: [expanded-fixture-review.md](../qa/expanded-fixture-review.md).
+
 ## TASK-027 — Deliver preview, teamsheets and complete playback controls
 
 **Requirement:** REQ-GAME-007 · **Milestone:** M3 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-016, TASK-020, TASK-024  
-**Status:** Planned · **QA case:** TEST-027  
+**Status:** In progress · **QA case:** TEST-027<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §5; [The_Gaffer_iOS_Visual_and_Highlight_Spec.md](../The_Gaffer_iOS_Visual_and_Highlight_Spec.md) §§9–10; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Match preview; The match viewer
 
 Acceptance criteria:
@@ -411,11 +443,13 @@ Acceptance criteria:
 
 **Verification/handoff:** playback/control matrix + VoiceOver/touch checks. Evidence records the integrated revision, fixture/seed/report/action where applicable, environment, actual/expected result and links. Developer handoff alone is not QA pass.
 
+**Bounded progress at checkpoint:** Full source pre-match/viewer/control code ported behind read-only boundary; actual confirmed-career/teamsheet/start/native control path remains unverified. Whole-task acceptance remains open. Evidence: [full-game-port-review.md](../qa/full-game-port-review.md).
+
 ## TASK-028 — Deliver batch-semantic live changes and injury decisions
 
 **Requirement:** REQ-GAME-008 · **Milestone:** M3 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-019, TASK-021, TASK-027  
-**Status:** Planned · **QA case:** TEST-028  
+**Status:** Planned · **QA case:** TEST-028<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §7; [The_Gaffer_iOS_Visual_and_Highlight_Spec.md](../The_Gaffer_iOS_Visual_and_Highlight_Spec.md) §11; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) The match viewer; Substitutions
 
 Acceptance criteria:
@@ -430,7 +464,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-PLAT-005 · **Milestone:** M3 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-013, TASK-025, TASK-026, TASK-028  
-**Status:** Planned · **QA case:** TEST-029  
+**Status:** Planned · **QA case:** TEST-029<br>
 **Sources:** [The_Gaffer_iOS_Visual_and_Highlight_Spec.md](../The_Gaffer_iOS_Visual_and_Highlight_Spec.md) §§10–11; [native-macos-ios-packaging-migration-plan.md](../../native-macos-ios-packaging-migration-plan.md) N6.1,N6.3–N6.4
 
 Acceptance criteria:
@@ -445,7 +479,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-009 · **Milestone:** M3 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-013, TASK-021, TASK-027, TASK-028  
-**Status:** Planned · **QA case:** TEST-030  
+**Status:** Planned · **QA case:** TEST-030<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §5; [The_Gaffer_iOS_Visual_and_Highlight_Spec.md](../The_Gaffer_iOS_Visual_and_Highlight_Spec.md) §§4,10; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Full time
 
 Acceptance criteria:
@@ -460,7 +494,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-PLAN-004 · **Milestone:** M3 · **Primary owner:** QA engineer  
 **Dependencies:** TASK-011, TASK-014, TASK-015, TASK-016, TASK-017, TASK-018, TASK-020, TASK-021, TASK-022, TASK-023, TASK-024, TASK-025, TASK-026, TASK-027, TASK-028, TASK-029, TASK-030  
-**Status:** Planned · **QA case:** TEST-031  
+**Status:** Planned · **QA case:** TEST-031<br>
 **Sources:** [The_Gaffer_iOS_Delivery_Plan.md](../The_Gaffer_iOS_Delivery_Plan.md) P3/P4/P7; §§3–5; [The_Gaffer_Agentic_Development_Team.md](../The_Gaffer_Agentic_Development_Team.md) §§5–6
 
 Acceptance criteria:
@@ -475,7 +509,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-010 · **Milestone:** M4 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-017, TASK-018, TASK-031  
-**Status:** Planned · **QA case:** TEST-032  
+**Status:** Planned · **QA case:** TEST-032<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §6; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Main and reserve squads
 
 Acceptance criteria:
@@ -490,7 +524,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-011 · **Milestone:** M4 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-015, TASK-030  
-**Status:** Planned · **QA case:** TEST-033  
+**Status:** Planned · **QA case:** TEST-033<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §4; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) League football; Pre-season; [The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md](../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md) §§3,16.10
 
 Acceptance criteria:
@@ -505,7 +539,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-012 · **Milestone:** M4 · **Primary owner:** Backend developer  
 **Dependencies:** TASK-021, TASK-033  
-**Status:** Planned · **QA case:** TEST-034  
+**Status:** In progress · **QA case:** TEST-034<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §4; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Cup football; [The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md](../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md) §§3.1–3.2,16.10
 
 Acceptance criteria:
@@ -516,11 +550,13 @@ Acceptance criteria:
 
 **Verification/handoff:** competition boundary/golden + final flow tests. Evidence records the integrated revision, fixture/seed/report/action where applicable, environment, actual/expected result and links. Developer handoff alone is not QA pass.
 
+**Bounded progress at checkpoint:** DEC012 corrects captured16-club world; isolatedBUG002fix67c6370 independently passes23 cases / 2112 assertions and boundary probes. Othercup/playoff/actualseason/native criteria remain open; original web checkout unchanged. Whole-task acceptance remains open. Evidence: [defects.md](../qa/defects.md), [bug002-fixed-candidate.json](../qa/evidence/bug002-fixed-candidate.json).
+
 ## TASK-035 — Deliver European legs, groups, draws and progression
 
 **Requirement:** REQ-GAME-013 · **Milestone:** M4 · **Primary owner:** Backend developer  
 **Dependencies:** TASK-021, TASK-033  
-**Status:** Planned · **QA case:** TEST-035  
+**Status:** Planned · **QA case:** TEST-035<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §4; [EUROPEAN_COMPETITIONS_SPEC.md](../reference/web-2026-12-07/docs/euro/EUROPEAN_COMPETITIONS_SPEC.md) §§1–10 (implementation precedence); [EuropeanCompetitionScheduler.php](../reference/web-2026-12-07/web/backend/app/Domain/Football/EuropeanCompetitionScheduler.php) current schedule/qualification
 
 Acceptance criteria:
@@ -535,7 +571,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-014 · **Milestone:** M5 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-017, TASK-032  
-**Status:** Planned · **QA case:** TEST-036  
+**Status:** Planned · **QA case:** TEST-036<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §8; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Finding players; Bids and sales; Contract negotiations
 
 Acceptance criteria:
@@ -550,7 +586,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-015 · **Milestone:** M5 · **Primary owner:** Backend developer  
 **Dependencies:** TASK-013, TASK-036  
-**Status:** Planned · **QA case:** TEST-037  
+**Status:** Planned · **QA case:** TEST-037<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §8; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Bids and sales; [The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md](../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md) §5.6
 
 Acceptance criteria:
@@ -565,7 +601,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-016 · **Milestone:** M5 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-037  
-**Status:** Planned · **QA case:** TEST-038  
+**Status:** Planned · **QA case:** TEST-038<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §8; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Contract negotiations; [The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md](../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md) §5.6
 
 Acceptance criteria:
@@ -580,7 +616,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-017 · **Milestone:** M5 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-016, TASK-037  
-**Status:** Planned · **QA case:** TEST-039  
+**Status:** Planned · **QA case:** TEST-039<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §§5,8; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Bids and sales
 
 Acceptance criteria:
@@ -595,7 +631,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-018 · **Milestone:** M5 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-036, TASK-038  
-**Status:** Planned · **QA case:** TEST-040  
+**Status:** Planned · **QA case:** TEST-040<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §8; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Finding players
 
 Acceptance criteria:
@@ -610,7 +646,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-019 · **Milestone:** M5 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-030, TASK-038  
-**Status:** Planned · **QA case:** TEST-041  
+**Status:** Planned · **QA case:** TEST-041<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §8; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Existing contracts
 
 Acceptance criteria:
@@ -625,7 +661,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-020 · **Milestone:** M6 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-013, TASK-040, TASK-041  
-**Status:** Planned · **QA case:** TEST-042  
+**Status:** Planned · **QA case:** TEST-042<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §9; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Club finances; Finding players
 
 Acceptance criteria:
@@ -640,7 +676,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-021 · **Milestone:** M6 · **Primary owner:** Backend developer  
 **Dependencies:** TASK-042  
-**Status:** Planned · **QA case:** TEST-043  
+**Status:** Planned · **QA case:** TEST-043<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §9; [The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md](../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md) §16.11
 
 Acceptance criteria:
@@ -655,7 +691,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-022 · **Milestone:** M6 · **Primary owner:** Backend developer  
 **Dependencies:** TASK-042  
-**Status:** Planned · **QA case:** TEST-044  
+**Status:** Planned · **QA case:** TEST-044<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §9; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Age and value; Club finances
 
 Acceptance criteria:
@@ -670,7 +706,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-023 · **Milestone:** M6 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-033, TASK-043, TASK-044  
-**Status:** Planned · **QA case:** TEST-045  
+**Status:** Planned · **QA case:** TEST-045<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §9; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) The chairman and board
 
 Acceptance criteria:
@@ -685,7 +721,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-024 · **Milestone:** M7 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-016, TASK-032, TASK-045  
-**Status:** Planned · **QA case:** TEST-046  
+**Status:** Planned · **QA case:** TEST-046<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §9; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Manager career; Season completion
 
 Acceptance criteria:
@@ -700,7 +736,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-025 · **Milestone:** M7 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-020, TASK-041, TASK-046  
-**Status:** Planned · **QA case:** TEST-047  
+**Status:** Planned · **QA case:** TEST-047<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §§5,9–10; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Continue; Manager career
 
 Acceptance criteria:
@@ -715,7 +751,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-026 · **Milestone:** M7 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-032, TASK-047  
-**Status:** Planned · **QA case:** TEST-048  
+**Status:** Planned · **QA case:** TEST-048<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §10; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Youth and stadium
 
 Acceptance criteria:
@@ -730,7 +766,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-027 · **Milestone:** M7 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-048  
-**Status:** Planned · **QA case:** TEST-049  
+**Status:** Planned · **QA case:** TEST-049<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §10; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Youth and stadium
 
 Acceptance criteria:
@@ -745,7 +781,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-028 · **Milestone:** M7 · **Primary owner:** Backend developer  
 **Dependencies:** TASK-033, TASK-048  
-**Status:** Planned · **QA case:** TEST-050  
+**Status:** Planned · **QA case:** TEST-050<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §§4,10; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Youth and stadium; Season completion
 
 Acceptance criteria:
@@ -760,7 +796,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-029 · **Milestone:** M7 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-042, TASK-045  
-**Status:** Planned · **QA case:** TEST-051  
+**Status:** Planned · **QA case:** TEST-051<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §10; [The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md](../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md) §5.9; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Youth and stadium
 
 Acceptance criteria:
@@ -775,7 +811,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-030 · **Milestone:** M7 · **Primary owner:** Backend developer  
 **Dependencies:** TASK-034, TASK-035, TASK-046, TASK-049, TASK-050, TASK-051  
-**Status:** Planned · **QA case:** TEST-052  
+**Status:** Planned · **QA case:** TEST-052<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §10; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Season completion; [The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md](../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md) §§5.8,11.2
 
 Acceptance criteria:
@@ -790,7 +826,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-COM-002 · **Milestone:** M8 · **Primary owner:** Delivery manager  
 **Dependencies:** TASK-004, TASK-009, TASK-014  
-**Status:** Planned · **QA case:** TEST-053  
+**Status:** Planned · **QA case:** TEST-053<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §11; [native-macos-ios-packaging-migration-plan.md](../../native-macos-ios-packaging-migration-plan.md) N7.3; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Store and Account
 
 Acceptance criteria:
@@ -805,7 +841,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-COM-003 · **Milestone:** M8 · **Primary owner:** Backend developer  
 **Dependencies:** TASK-010, TASK-013, TASK-053  
-**Status:** Planned · **QA case:** TEST-054  
+**Status:** Planned · **QA case:** TEST-054<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §11; [native-macos-ios-packaging-migration-plan.md](../../native-macos-ios-packaging-migration-plan.md) N7.3; [The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md](../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md) §§9.10–9.11 (Apple adapter replaces Stripe)
 
 Acceptance criteria:
@@ -820,7 +856,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-COM-004 · **Milestone:** M8 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-053, TASK-054  
-**Status:** Planned · **QA case:** TEST-055  
+**Status:** Planned · **QA case:** TEST-055<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §11; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Chairman options; Save-credit packages; Payments; [The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md](../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md) §9.10
 
 Acceptance criteria:
@@ -835,7 +871,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-031 · **Milestone:** M8 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-030, TASK-035, TASK-041, TASK-047, TASK-052, TASK-055  
-**Status:** Planned · **QA case:** TEST-056  
+**Status:** In progress · **QA case:** TEST-056<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §11; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) entire manual; [The_Gaffer_iOS_Visual_and_Highlight_Spec.md](../The_Gaffer_iOS_Visual_and_Highlight_Spec.md) §§5,10–11
 
 Acceptance criteria:
@@ -846,11 +882,13 @@ Acceptance criteria:
 
 **Verification/handoff:** manual coverage/content checks + accessibility interaction. Evidence records the integrated revision, fixture/seed/report/action where applicable, environment, actual/expected result and links. Developer handoff alone is not QA pass.
 
+**Bounded progress at checkpoint:** Complete captured manual copied and availableoffline with reference labels; final Apple session/commerce/control adaptations and actualfull client search/accessibility remain pending. Whole-task acceptance remains open. Evidence: [full-game-port-review.md](../qa/full-game-port-review.md).
+
 ## TASK-057 — Verify full-game accessibility, visual and performance matrix
 
 **Requirement:** REQ-PLAT-006 · **Milestone:** M9 · **Primary owner:** QA engineer  
 **Dependencies:** TASK-031, TASK-032, TASK-035, TASK-040, TASK-045, TASK-049, TASK-052, TASK-055, TASK-056  
-**Status:** Planned · **QA case:** TEST-057  
+**Status:** Planned · **QA case:** TEST-057<br>
 **Sources:** [The_Gaffer_iOS_Visual_and_Highlight_Spec.md](../The_Gaffer_iOS_Visual_and_Highlight_Spec.md) §12; [The_Gaffer_iOS_Delivery_Plan.md](../The_Gaffer_iOS_Delivery_Plan.md) §§3–5; [native-macos-ios-packaging-migration-plan.md](../../native-macos-ios-packaging-migration-plan.md) N8.1
 
 Acceptance criteria:
@@ -865,7 +903,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-API-007 · **Milestone:** M9 · **Primary owner:** QA engineer  
 **Dependencies:** TASK-052, TASK-055  
-**Status:** Planned · **QA case:** TEST-058  
+**Status:** Planned · **QA case:** TEST-058<br>
 **Sources:** [The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md](../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md) §§11.1–11.2,11.4; [native-macos-ios-packaging-migration-plan.md](../../native-macos-ios-packaging-migration-plan.md) §18; [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §12
 
 Acceptance criteria:
@@ -880,7 +918,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-PLAT-007 · **Milestone:** M9 · **Primary owner:** Backend developer  
 **Dependencies:** TASK-011, TASK-012, TASK-054, TASK-057  
-**Status:** Planned · **QA case:** TEST-059  
+**Status:** Planned · **QA case:** TEST-059<br>
 **Sources:** [native-macos-ios-packaging-migration-plan.md](../../native-macos-ios-packaging-migration-plan.md) N8.2–N8.3,N7.1; [The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md](../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md) §§9.13–9.14,11.4
 
 Acceptance criteria:
@@ -895,7 +933,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-PLAN-005 · **Milestone:** M9 · **Primary owner:** QA engineer  
 **Dependencies:** TASK-057, TASK-058, TASK-059  
-**Status:** Planned · **QA case:** TEST-060  
+**Status:** Planned · **QA case:** TEST-060<br>
 **Sources:** [native-macos-ios-packaging-migration-plan.md](../../native-macos-ios-packaging-migration-plan.md) N8.4,N9.1; [The_Gaffer_Agentic_Development_Team.md](../The_Gaffer_Agentic_Development_Team.md) §§5–7
 
 Acceptance criteria:
@@ -910,7 +948,7 @@ Acceptance criteria:
 
 **Requirement:** REQ-PLAN-006 · **Milestone:** M9 · **Primary owner:** Delivery manager  
 **Dependencies:** TASK-060  
-**Status:** Planned · **QA case:** TEST-061  
+**Status:** Planned · **QA case:** TEST-061<br>
 **Sources:** [native-macos-ios-packaging-migration-plan.md](../../native-macos-ios-packaging-migration-plan.md) N9.2–N9.3; [The_Gaffer_Agentic_Development_Team.md](../The_Gaffer_Agentic_Development_Team.md) §5 stage6
 
 Acceptance criteria:
@@ -925,3 +963,7 @@ Acceptance criteria:
 ## Source-parity amendment — DEC-012
 
 TASK-015.AC3 and TASK-034.AC2 now preserve the actual captured five16-club divisions and current source movement. This corrects inherited20/24/EFL narrative assumptions without changing the archived reference. Independent follow-on criteria review is pending; neither world implementation nor runtime QA is claimed complete.
+
+## Progress checkpoint discipline
+
+This update changes statuses/progress/evidence only; the61stable requirement/task IDs,183acceptance criteria, source links and dependency graph are unchanged. Component/source/domain/HTTP checksets are not blanket passes for the full target/device/integration criteria. See registers.md and dispatch-queue.json for exact next packets.

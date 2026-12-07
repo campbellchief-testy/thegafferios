@@ -1,6 +1,6 @@
 {
   "standing_authorization": "Commit every delivery slice and keep coordinating/developing across M0-M9; final launch remains separately authorized.",
-  "integration_baseline": "8183c43",
+  "integration_baseline": "97c140829a090dc3e4a141d36322abf54cfbcb68",
   "packets": [
     {
       "id": "FOUNDATION-001",
@@ -94,7 +94,7 @@
     {
       "id": "API-CSRF-004B",
       "owner": "backend, coordinator, QA",
-      "state": "Coordinator real local HTTP probe PASS: 43 checks, exact sanitized evidence under review before commit",
+      "state": "Committed isolated43a9b78; coordinator43realHTTPchecks independently source/evidence reviewed and integratedmain37b4352; native/TLS/career gates remain open",
       "tasks": [
         "TASK-010",
         "TASK-011",
@@ -107,7 +107,7 @@
     {
       "id": "NATIVE-SESSION-004A",
       "owner": "iOS, QA",
-      "state": "In progress: bounded native cookie/session policy and testable broker core, followed by trusted WebKit bridge",
+      "state": "In progress; pre-freeze review identified unknown-auth local-clear and malformedPOST uncertainty gaps, developer tests/fixes pending; no native session acceptance",
       "tasks": [
         "TASK-007",
         "TASK-010",
@@ -121,12 +121,41 @@
     {
       "id": "API-INPUT-004",
       "owner": "backend, QA",
-      "state": "Queued after session-probe commit checkpoint",
+      "state": "Committed isolatedbackend1dd1828 after coordinator56tests/757assertions and10compiler cases; no runtime route change",
       "tasks": [
         "TASK-004",
         "TASK-021"
       ],
       "scope": "Correct existing PlayMatchInput schema to real friendly fixture indexes, five-player bench and actual optional tactics; focused schema/compiler/controller checks, no runtime route changes",
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "NATIVE-BRIDGE-005",
+      "owner": "iOS,QA",
+      "state": "Queued after native004A core review/commit",
+      "tasks": [
+        "TASK-007",
+        "TASK-010",
+        "TASK-013",
+        "TASK-014"
+      ],
+      "scope": "Trustedlocalmainframe bridge to singleURLSession/Keychain owner; controlledactualidentity and read-only fullPlayerGame; secureUUID/random gate before load/commands; no businesswrites/commerce",
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "API-CAREER-PROOF-005",
+      "owner": "backend,coordinator,QA",
+      "state": "Activated backend opt-in proof after1dd1828; default43sessionchecks preserved; actualextendedHTTPresults pending",
+      "tasks": [
+        "TASK-004",
+        "TASK-005",
+        "TASK-013",
+        "TASK-014",
+        "TASK-015"
+      ],
+      "scope": "RealcontrolledHTTPownedcreate/list/show/manualsave/freeGETrefresh/ordinaryload and exactcredit/version/ledger/duplicate/ownership checks on resettable nonproductionSQLite, reusingrealCSRF; no nativecommandunlock",
       "commit_required": true,
       "whole_tasks_accepted": false
     }
@@ -135,7 +164,11 @@
     "full_player_client": "db3f990",
     "independent_full_client_and_contract_review": "8183c43",
     "backend_world_fix_isolated": "67c6370",
-    "backend_contracts_isolated": "fab2691"
+    "backend_contracts_isolated": "fab2691",
+    "controlled_http_qa": "37b4352",
+    "clean_full_client_build": "97c1408",
+    "backend_http_probe_isolated": "43a9b78",
+    "backend_match_input_schema_isolated": "1dd1828"
   },
   "environment_gates": [
     "Mac currently locked: defer actual UI checks until unlocked",
