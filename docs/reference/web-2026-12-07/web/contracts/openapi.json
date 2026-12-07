@@ -1,0 +1,751 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "The Gaffer Web API",
+    "version": "1.0.0"
+  },
+  "servers": [{ "url": "/game" }],
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Read API health",
+        "responses": {
+          "200": {
+            "description": "The API is available.",
+            "headers": {
+              "X-Request-ID": { "$ref": "#/components/headers/RequestId" }
+            },
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HealthResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/readiness": {
+      "get": {
+        "operationId": "getReadiness",
+        "summary": "Read database and migration readiness",
+        "responses": {
+          "200": {
+            "description": "The application is ready to serve traffic.",
+            "headers": {
+              "X-Request-ID": { "$ref": "#/components/headers/RequestId" }
+            },
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ReadinessResponse" }
+              }
+            }
+          },
+          "503": {
+            "description": "The database is unavailable or migrations are behind.",
+            "headers": {
+              "X-Request-ID": { "$ref": "#/components/headers/RequestId" }
+            },
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "login",
+        "summary": "Create an active user session",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/LoginInput" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The session was created.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AuthStatusResponse" }
+              }
+            }
+          },
+          "422": {
+            "description": "Credentials are invalid or the account cannot log in.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorResponse" }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many login attempts.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "operationId": "register",
+        "summary": "Register an account awaiting email verification",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/RegisterInput" } } } },
+        "responses": {
+          "201": { "description": "Registration created.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/RegistrationStateResponse" } } } },
+          "422": { "description": "Registration data is invalid.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } },
+          "429": { "description": "Too many registration attempts.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+        }
+      }
+    },
+    "/api/v1/auth/email/verify": {
+      "post": {
+        "operationId": "verifyEmail",
+        "summary": "Verify registration email ownership",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/TokenInput" } } } },
+        "responses": {
+          "200": { "description": "Email verified; registration awaits approval.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/RegistrationStateResponse" } } } },
+          "422": { "description": "Token is invalid or expired.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+        }
+      }
+    },
+    "/api/v1/auth/email/verification/resend": {
+      "post": {
+        "operationId": "resendEmailVerification",
+        "summary": "Request a replacement verification link",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/EmailInput" } } } },
+        "responses": {
+          "202": { "description": "Request accepted without disclosing account existence.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MessageResponse" } } } },
+          "429": { "description": "Too many resend attempts.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+        }
+      }
+    },
+    "/api/v1/auth/password/forgot": {
+      "post": {
+        "operationId": "requestPasswordReset",
+        "summary": "Request a password reset link",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/EmailInput" } } } },
+        "responses": {
+          "202": { "description": "Request accepted without disclosing account existence.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MessageResponse" } } } },
+          "429": { "description": "Too many reset attempts.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+        }
+      }
+    },
+    "/api/v1/auth/password/reset": {
+      "post": {
+        "operationId": "resetPassword",
+        "summary": "Complete a password reset",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PasswordResetInput" } } } },
+        "responses": {
+          "200": { "description": "Password reset and sessions revoked.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PasswordResetResponse" } } } },
+          "422": { "description": "Token is invalid, expired, or data is invalid.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+        }
+      }
+    },
+    "/api/v1/auth/invitations/accept": {
+      "post": {
+        "operationId": "acceptInvitation", "summary": "Accept a single-use administrator invitation",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AcceptInvitationInput" } } } },
+        "responses": {
+          "200": { "description": "Invitation accepted.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AccountStateResponse" } } } },
+          "422": { "description": "Invitation is invalid or expired.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+        }
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "logout",
+        "summary": "Destroy the current user session",
+        "responses": {
+          "200": {
+            "description": "The session was destroyed.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AuthStatusResponse" }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication is required.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "operationId": "getCurrentUser",
+        "summary": "Read the current authenticated user",
+        "responses": {
+          "200": {
+            "description": "The current authenticated user.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/CurrentUserResponse" }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication is required.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/overview": {
+      "get": {
+        "operationId": "getAdministrationOverview",
+        "summary": "Read the protected administration overview",
+        "responses": {
+          "200": { "description": "Administrator overview counts.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AdministrationOverviewResponse" } } } },
+          "401": { "description": "Authentication is required or the administrator session expired.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } },
+          "404": { "description": "The route is concealed from non-administrators.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+        }
+      }
+    },
+    "/api/v1/admin/engagement": {
+      "get": {
+        "operationId": "getAdministrationEngagement",
+        "summary": "Read saved-career engagement and leaderboards",
+        "responses": {
+          "200": { "description": "Administrator engagement summary and rankings.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AdministrationEngagementResponse" } } } },
+          "401": { "description": "Authentication is required or the administrator session expired.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } },
+          "404": { "description": "The route is concealed from non-administrators.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+        }
+      }
+    },
+    "/api/v1/admin/registrations": {
+      "get": { "operationId": "listPendingRegistrations", "summary": "List verified registrations awaiting approval", "responses": { "200": { "description": "Pending registration list.", "content": { "application/json": { "schema": { "type": "object" } } } } } }
+    },
+    "/api/v1/admin/registrations/{registration}/approve": {
+      "post": { "operationId": "approveRegistration", "summary": "Approve a registration and grant 50 credits once", "parameters": [{ "in": "path", "name": "registration", "required": true, "schema": { "type": "integer" } }], "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AdministratorMutationInput" } } } }, "responses": { "200": { "description": "Registration approved idempotently.", "content": { "application/json": { "schema": { "type": "object" } } } }, "409": { "description": "Invalid account state.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } } } }
+    },
+    "/api/v1/admin/registrations/{registration}/reject": {
+      "post": { "operationId": "rejectRegistration", "summary": "Reject a pending registration", "parameters": [{ "in": "path", "name": "registration", "required": true, "schema": { "type": "integer" } }], "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AdministratorMutationInput" } } } }, "responses": { "200": { "description": "Registration rejected idempotently.", "content": { "application/json": { "schema": { "type": "object" } } } } } }
+    },
+    "/api/v1/admin/invitations": {
+      "post": { "operationId": "inviteUser", "summary": "Invite a user by email", "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/InviteUserInput" } } } }, "responses": { "201": { "description": "Invitation created.", "content": { "application/json": { "schema": { "type": "object" } } } } } }
+    },
+    "/api/v1/admin/invitations/{invitation}/resend": {
+      "post": { "operationId": "resendInvitation", "summary": "Replace an unused invitation token", "parameters": [{ "in": "path", "name": "invitation", "required": true, "schema": { "type": "integer" } }], "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AdministratorMutationInput" } } } }, "responses": { "200": { "description": "Invitation resent.", "content": { "application/json": { "schema": { "type": "object" } } } } } }
+    },
+    "/api/v1/admin/invitations/{invitation}/revoke": {
+      "post": { "operationId": "revokeInvitation", "summary": "Revoke an unused invitation", "parameters": [{ "in": "path", "name": "invitation", "required": true, "schema": { "type": "integer" } }], "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AdministratorMutationInput" } } } }, "responses": { "200": { "description": "Invitation revoked idempotently.", "content": { "application/json": { "schema": { "type": "object" } } } } } }
+    },
+    "/api/v1/admin/users": {
+      "get": { "operationId": "searchUsers", "summary": "Search users by email", "parameters": [{ "in": "query", "name": "email", "schema": { "type": "string" } }], "responses": { "200": { "description": "Matching users.", "content": { "application/json": { "schema": { "type": "object" } } } } } }
+    },
+    "/api/v1/admin/users/{user}/suspend": {
+      "post": { "operationId": "suspendUser", "summary": "Suspend a player and revoke sessions", "parameters": [{ "in": "path", "name": "user", "required": true, "schema": { "type": "integer" } }], "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AdministratorMutationInput" } } } }, "responses": { "200": { "description": "User suspended idempotently.", "content": { "application/json": { "schema": { "type": "object" } } } } } }
+    },
+    "/api/v1/admin/users/{user}/reactivate": {
+      "post": { "operationId": "reactivateUser", "summary": "Reactivate a suspended player", "parameters": [{ "in": "path", "name": "user", "required": true, "schema": { "type": "integer" } }], "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AdministratorMutationInput" } } } }, "responses": { "200": { "description": "User reactivated idempotently.", "content": { "application/json": { "schema": { "type": "object" } } } } } }
+    },
+    "/api/v1/admin/users/{user}/password-reset": {
+      "post": { "operationId": "administratorRequestPasswordReset", "summary": "Send a reset link without exposing or setting a password", "parameters": [{ "in": "path", "name": "user", "required": true, "schema": { "type": "integer" } }], "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AdministratorMutationInput" } } } }, "responses": { "202": { "description": "Reset requested.", "content": { "application/json": { "schema": { "type": "object" } } } } } }
+    },
+    "/api/v1/admin/game-data/clubs": {
+      "get": { "operationId": "listGameDataClubs", "summary": "List editable base-data clubs", "responses": { "200": { "description": "Editable clubs and current overrides.", "content": { "application/json": { "schema": { "type": "object" } } } } } }
+    },
+    "/api/v1/admin/game-data/clubs/{sourceTeamId}": {
+      "get": { "operationId": "showGameDataClub", "summary": "Show one editable club and its players", "parameters": [{ "in": "path", "name": "sourceTeamId", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Club and player base data.", "content": { "application/json": { "schema": { "type": "object" } } } } } },
+      "put": { "operationId": "updateGameDataClub", "summary": "Update a club name and default formation", "parameters": [{ "in": "path", "name": "sourceTeamId", "required": true, "schema": { "type": "integer" } }], "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object" } } } }, "responses": { "200": { "description": "Audited club override saved.", "content": { "application/json": { "schema": { "type": "object" } } } }, "422": { "description": "Club data is invalid.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ValidationErrorResponse" } } } } } }
+    },
+    "/api/v1/admin/game-data/players/{sourcePlayerId}": {
+      "put": { "operationId": "updateGameDataPlayer", "summary": "Update player demographics and skill profile", "parameters": [{ "in": "path", "name": "sourcePlayerId", "required": true, "schema": { "type": "integer" } }], "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object" } } } }, "responses": { "200": { "description": "Audited player override saved.", "content": { "application/json": { "schema": { "type": "object" } } } }, "422": { "description": "Player data is invalid.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ValidationErrorResponse" } } } } } }
+    },
+    "/api/v1/admin/game-data/division-swaps": {
+      "post": { "operationId": "swapGameDataClubDivisions", "summary": "Swap two clubs between divisions with optional competitive rebalancing", "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object" } } } }, "responses": { "200": { "description": "Audited division swap saved.", "content": { "application/json": { "schema": { "type": "object" } } } }, "422": { "description": "The selected clubs cannot be swapped.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ValidationErrorResponse" } } } } } }
+    },
+    "/api/v1/careers": {
+      "get": { "operationId": "listCareers", "summary": "List the signed-in user's careers", "responses": { "200": { "description": "Owned careers.", "content": { "application/json": { "schema": { "type": "object" } } } } } },
+      "post": { "operationId": "createCareer", "summary": "Create an empty owned career and initial autosave", "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CreateCareerInput" } } } }, "responses": { "201": { "description": "Career created.", "content": { "application/json": { "schema": { "type": "object" } } } }, "422": { "description": "Invalid career details.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ValidationErrorResponse" } } } } } }
+    },
+    "/api/v1/careers/{career}": {
+      "get": { "operationId": "showCareer", "summary": "Load and validate an owned career", "parameters": [{ "in": "path", "name": "career", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Career and validated state.", "content": { "application/json": { "schema": { "type": "object" } } } }, "404": { "description": "Career not found for this owner.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } } } },
+      "delete": { "operationId": "deleteCareer", "summary": "Permanently delete an owned career and its saved generations", "parameters": [{ "in": "path", "name": "career", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Career deleted.", "content": { "application/json": { "schema": { "type": "object" } } } }, "404": { "description": "Career not found for this owner.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } } } }
+    },
+    "/api/v1/careers/{career}/manual-saves": {
+      "post": { "operationId": "createManualSave", "summary": "Create or overwrite a named manual save atomically", "parameters": [{ "in": "path", "name": "career", "required": true, "schema": { "type": "integer" } }], "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ManualSaveInput" } } } }, "responses": { "201": { "description": "Manual save committed.", "content": { "application/json": { "schema": { "type": "object" } } } }, "409": { "description": "Credits exhausted, slot limit reached or version stale.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } } } }
+    },
+    "/api/v1/careers/{career}/matches": {
+      "post": { "operationId": "playCareerMatch", "summary": "Resolve and autosave an authoritative deterministic match", "parameters": [{ "in": "path", "name": "career", "required": true, "schema": { "type": "integer" } }], "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PlayMatchInput" } } } }, "responses": { "200": { "description": "Completed match report and projected timeline.", "content": { "application/json": { "schema": { "type": "object" } } } }, "409": { "description": "Lineup, fixture or optimistic version rejected.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }, "422": { "description": "Invalid match command.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ValidationErrorResponse" } } } } } }
+    },
+    "/api/v1/careers/{career}/season-completions": {
+      "post": { "operationId": "completeCareerSeason", "summary": "Resolve, settle and autosave the current season", "parameters": [{ "in": "path", "name": "career", "required": true, "schema": { "type": "integer" } }], "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CompleteSeasonInput" } } } }, "responses": { "200": { "description": "Season completed and persisted.", "content": { "application/json": { "schema": { "type": "object" } } } }, "409": { "description": "Season or optimistic version rejected.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } } } }
+    },
+    "/api/v1/me/credits": {
+      "get": { "operationId": "showMyCredits", "summary": "Show the player's save-credit balance and history", "responses": { "200": { "description": "Wallet and ledger history.", "content": { "application/json": { "schema": { "type": "object" } } } } } }
+    },
+    "/api/v1/commerce/catalogue": {
+      "get": { "operationId": "showCommerceCatalogue", "summary": "Show the versioned GBP Stripe catalogue and checkout availability", "responses": { "200": { "description": "Server-owned catalogue and terms.", "content": { "application/json": { "schema": { "type": "object" } } } } } }
+    },
+    "/api/v1/commerce/orders": {
+      "get": { "operationId": "listCommerceOrders", "summary": "List the signed-in user's commerce orders", "responses": { "200": { "description": "Owned orders.", "content": { "application/json": { "schema": { "type": "object" } } } } } },
+      "post": { "operationId": "createCommerceOrder", "summary": "Create a server-priced Stripe Checkout Session", "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CreateCommerceOrderInput" } } } }, "responses": { "201": { "description": "Stripe-hosted Checkout URL created.", "content": { "application/json": { "schema": { "type": "object" } } } }, "502": { "description": "Stripe Checkout is temporarily unavailable.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }, "503": { "description": "Commerce is disabled.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } } } }
+    },
+    "/api/v1/commerce/chairmen": {
+      "get": { "operationId": "listChairmanEntitlements", "summary": "List the signed-in user's chairman entitlements", "responses": { "200": { "description": "Owned chairman entitlements.", "content": { "application/json": { "schema": { "type": "object" } } } } } }
+    },
+    "/api/v1/commerce/chairmen/{entitlement}/redeem": {
+      "post": { "operationId": "redeemChairmanEntitlement", "summary": "Redeem one chairman entitlement into an owned career", "parameters": [{ "in": "path", "name": "entitlement", "required": true, "schema": { "type": "string", "format": "uuid" } }], "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/RedeemChairmanInput" } } } }, "responses": { "200": { "description": "Chairman and cash injection committed atomically.", "content": { "application/json": { "schema": { "type": "object" } } } }, "409": { "description": "Entitlement already used or revoked.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } } } }
+    },
+    "/api/v1/commerce/stripe/webhook": {
+      "post": { "operationId": "receiveStripeWebhook", "summary": "Verify and idempotently process a Stripe webhook", "responses": { "200": { "description": "Verified event accepted.", "content": { "application/json": { "schema": { "type": "object" } } } }, "400": { "description": "Signature verification failed.", "content": { "application/json": { "schema": { "type": "object" } } } } } }
+    },
+    "/api/v1/admin/commerce": {
+      "get": { "operationId": "showAdministratorCommerce", "summary": "Show recent commerce orders, provider events and chairman entitlements", "responses": { "200": { "description": "Commerce support data.", "content": { "application/json": { "schema": { "type": "object" } } } } } }
+    },
+    "/api/v1/admin/users/{user}/credits": {
+      "get": { "operationId": "showUserCredits", "summary": "Show a user's credit balance and ledger", "parameters": [{ "in": "path", "name": "user", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Wallet and ledger history.", "content": { "application/json": { "schema": { "type": "object" } } } } } },
+      "post": { "operationId": "adjustUserCredits", "summary": "Apply an audited administrator credit adjustment", "parameters": [{ "in": "path", "name": "user", "required": true, "schema": { "type": "integer" } }], "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CreditAdjustmentInput" } } } }, "responses": { "201": { "description": "Adjustment committed.", "content": { "application/json": { "schema": { "type": "object" } } } }, "409": { "description": "Adjustment rejected.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } } } }
+    },
+    "/api/v1/careers/{career}/football/club": {
+      "get": { "operationId": "showCareerClub", "summary": "Show the named human club", "parameters": [{ "in": "path", "name": "career", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Club read model.", "content": { "application/json": { "schema": { "type": "object" } } } }, "404": { "description": "Career not owned.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } } } }
+    },
+    "/api/v1/careers/{career}/football/squad": {
+      "get": { "operationId": "showCareerSquad", "summary": "Show squad with descriptive skills", "parameters": [{ "in": "path", "name": "career", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Squad read model.", "content": { "application/json": { "schema": { "type": "object" } } } } } }
+    },
+    "/api/v1/careers/{career}/football/divisions": {
+      "get": { "operationId": "showCareerDivisions", "summary": "Show named divisions and tables", "parameters": [{ "in": "path", "name": "career", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Division read models.", "content": { "application/json": { "schema": { "type": "object" } } } } } }
+    },
+    "/api/v1/careers/{career}/football/fixtures": {
+      "get": { "operationId": "showCareerFixtures", "summary": "Show named fixtures and results", "parameters": [{ "in": "path", "name": "career", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Fixture read models.", "content": { "application/json": { "schema": { "type": "object" } } } } } }
+    },
+    "/api/v1/careers/{career}/football/calendar": {
+      "get": { "operationId": "showCareerCalendar", "summary": "Show competition calendar", "parameters": [{ "in": "path", "name": "career", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Calendar read model.", "content": { "application/json": { "schema": { "type": "object" } } } } } }
+    },
+    "/api/v1/commands/echo": {
+      "post": {
+        "operationId": "echoCommand",
+        "summary": "Validate and echo a contract probe command",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/EchoCommandInput" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The command was accepted.",
+            "headers": {
+              "X-Request-ID": { "$ref": "#/components/headers/RequestId" }
+            },
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/EchoCommandResponse" }
+              }
+            }
+          },
+          "422": {
+            "description": "The command failed validation.",
+            "headers": {
+              "X-Request-ID": { "$ref": "#/components/headers/RequestId" }
+            },
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ValidationErrorResponse" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "headers": {
+      "RequestId": {
+        "description": "Stable identifier propagated through application logs and responses.",
+        "schema": { "type": "string", "maxLength": 100 }
+      }
+    },
+    "schemas": {
+      "ApiMeta": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["request_id"],
+        "properties": {
+          "request_id": { "type": "string", "maxLength": 100 }
+        }
+      },
+      "HealthData": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status", "api_version"],
+        "properties": {
+          "status": { "type": "string", "enum": ["ok"] },
+          "api_version": { "type": "string", "enum": ["v1"] }
+        }
+      },
+      "HealthResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "meta"],
+        "properties": {
+          "data": { "$ref": "#/components/schemas/HealthData" },
+          "meta": { "$ref": "#/components/schemas/ApiMeta" }
+        }
+      },
+      "ReadinessChecks": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["database", "migrations"],
+        "properties": {
+          "database": { "type": "string", "enum": ["ok"] },
+          "migrations": { "type": "string", "enum": ["current"] }
+        }
+      },
+      "ReadinessData": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status", "checks"],
+        "properties": {
+          "status": { "type": "string", "enum": ["ready"] },
+          "checks": { "$ref": "#/components/schemas/ReadinessChecks" }
+        }
+      },
+      "ReadinessResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "meta"],
+        "properties": {
+          "data": { "$ref": "#/components/schemas/ReadinessData" },
+          "meta": { "$ref": "#/components/schemas/ApiMeta" }
+        }
+      },
+      "LoginInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["email", "password"],
+        "properties": {
+          "email": { "type": "string", "format": "email", "maxLength": 254 },
+          "password": { "type": "string", "minLength": 1, "maxLength": 1024 }
+        }
+      },
+      "EmailInput": {
+        "type": "object", "additionalProperties": false, "required": ["email"],
+        "properties": { "email": { "type": "string", "format": "email", "maxLength": 254 } }
+      },
+      "RegisterInput": {
+        "type": "object", "additionalProperties": false, "required": ["email", "password", "password_confirmation"],
+        "properties": {
+          "email": { "type": "string", "format": "email", "maxLength": 254 },
+          "password": { "type": "string", "minLength": 12 },
+          "password_confirmation": { "type": "string", "minLength": 12 }
+        }
+      },
+      "TokenInput": {
+        "type": "object", "additionalProperties": false, "required": ["email", "token"],
+        "properties": {
+          "email": { "type": "string", "format": "email", "maxLength": 254 },
+          "token": { "type": "string", "minLength": 64, "maxLength": 64 }
+        }
+      },
+      "PasswordResetInput": {
+        "type": "object", "additionalProperties": false, "required": ["email", "token", "password", "password_confirmation"],
+        "properties": {
+          "email": { "type": "string", "format": "email", "maxLength": 254 },
+          "token": { "type": "string", "minLength": 64, "maxLength": 64 },
+          "password": { "type": "string", "minLength": 12 },
+          "password_confirmation": { "type": "string", "minLength": 12 }
+        }
+      },
+      "AcceptInvitationInput": {
+        "type": "object", "additionalProperties": false, "required": ["email", "token", "password", "password_confirmation"],
+        "properties": { "email": { "type": "string", "format": "email" }, "token": { "type": "string", "minLength": 64, "maxLength": 64 }, "password": { "type": "string", "minLength": 12 }, "password_confirmation": { "type": "string", "minLength": 12 } }
+      },
+      "AdministratorMutationInput": {
+        "type": "object", "additionalProperties": false, "required": ["reason", "confirmed"],
+        "properties": { "reason": { "type": "string", "minLength": 3, "maxLength": 1000 }, "confirmed": { "type": "boolean", "enum": [true] } }
+      },
+      "InviteUserInput": {
+        "type": "object", "additionalProperties": false, "required": ["email", "approval_mode", "reason", "confirmed"],
+        "properties": { "email": { "type": "string", "format": "email" }, "approval_mode": { "type": "string", "enum": ["pre_approved", "approval_queue"] }, "reason": { "type": "string", "minLength": 3, "maxLength": 1000 }, "confirmed": { "type": "boolean", "enum": [true] } }
+      },
+      "AccountStateData": {
+        "type": "object", "additionalProperties": false, "required": ["account_state"], "properties": { "account_state": { "$ref": "#/components/schemas/AccountState" } }
+      },
+      "AccountStateResponse": {
+        "type": "object", "additionalProperties": false, "required": ["data", "meta"], "properties": { "data": { "$ref": "#/components/schemas/AccountStateData" }, "meta": { "$ref": "#/components/schemas/ApiMeta" } }
+      },
+      "RegistrationStateData": {
+        "type": "object", "additionalProperties": false, "required": ["registration_state"],
+        "properties": { "registration_state": { "type": "string", "enum": ["pending_email", "pending_approval"] } }
+      },
+      "RegistrationStateResponse": {
+        "type": "object", "additionalProperties": false, "required": ["data", "meta"],
+        "properties": { "data": { "$ref": "#/components/schemas/RegistrationStateData" }, "meta": { "$ref": "#/components/schemas/ApiMeta" } }
+      },
+      "MessageData": {
+        "type": "object", "additionalProperties": false, "required": ["message"],
+        "properties": { "message": { "type": "string" } }
+      },
+      "MessageResponse": {
+        "type": "object", "additionalProperties": false, "required": ["data", "meta"],
+        "properties": { "data": { "$ref": "#/components/schemas/MessageData" }, "meta": { "$ref": "#/components/schemas/ApiMeta" } }
+      },
+      "PasswordResetData": {
+        "type": "object", "additionalProperties": false, "required": ["password_reset"],
+        "properties": { "password_reset": { "type": "boolean", "enum": [true] } }
+      },
+      "PasswordResetResponse": {
+        "type": "object", "additionalProperties": false, "required": ["data", "meta"],
+        "properties": { "data": { "$ref": "#/components/schemas/PasswordResetData" }, "meta": { "$ref": "#/components/schemas/ApiMeta" } }
+      },
+      "AdministrationOverviewData": {
+        "type": "object", "additionalProperties": false,
+        "required": ["pending_registrations", "active_users", "audit_records"],
+        "properties": {
+          "pending_registrations": { "type": "integer", "minimum": 0 },
+          "active_users": { "type": "integer", "minimum": 0 },
+          "audit_records": { "type": "integer", "minimum": 0 }
+        }
+      },
+      "AdministrationOverviewResponse": {
+        "type": "object", "additionalProperties": false, "required": ["data", "meta"],
+        "properties": { "data": { "$ref": "#/components/schemas/AdministrationOverviewData" }, "meta": { "$ref": "#/components/schemas/ApiMeta" } }
+      },
+      "AdministrationEngagementUser": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "name", "email", "saved_games", "matches_played"],
+        "properties": {
+          "id": { "type": "integer" },
+          "name": { "type": "string", "nullable": true },
+          "email": { "type": "string", "format": "email" },
+          "saved_games": { "type": "integer", "minimum": 0 },
+          "matches_played": { "type": "integer", "minimum": 0 }
+        }
+      },
+      "AdministrationEngagementCareer": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "user_name", "user_email", "name", "club_name", "season", "game_week", "matches_played", "last_played_at"],
+        "properties": {
+          "id": { "type": "integer" },
+          "user_name": { "type": "string", "nullable": true },
+          "user_email": { "type": "string", "format": "email" },
+          "name": { "type": "string" },
+          "club_name": { "type": "string" },
+          "season": { "type": "integer", "minimum": 1 },
+          "game_week": { "type": "integer", "minimum": 1 },
+          "matches_played": { "type": "integer", "minimum": 0 },
+          "last_played_at": { "type": "string", "format": "date-time", "nullable": true }
+        }
+      },
+      "AdministrationEngagementData": {
+        "type": "object", "additionalProperties": false,
+        "required": ["summary", "top_users", "top_careers"],
+        "properties": {
+          "summary": {
+            "type": "object", "additionalProperties": false,
+            "required": ["saved_games", "matches_played", "players_with_saves"],
+            "properties": {
+              "saved_games": { "type": "integer", "minimum": 0 },
+              "matches_played": { "type": "integer", "minimum": 0 },
+              "players_with_saves": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "top_users": { "type": "array", "items": { "$ref": "#/components/schemas/AdministrationEngagementUser" } },
+          "top_careers": { "type": "array", "items": { "$ref": "#/components/schemas/AdministrationEngagementCareer" } }
+        }
+      },
+      "AdministrationEngagementResponse": {
+        "type": "object", "additionalProperties": false, "required": ["data", "meta"],
+        "properties": { "data": { "$ref": "#/components/schemas/AdministrationEngagementData" }, "meta": { "$ref": "#/components/schemas/ApiMeta" } }
+      },
+      "AuthStatusData": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["authenticated"],
+        "properties": {
+          "authenticated": { "type": "boolean" }
+        }
+      },
+      "AuthStatusResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "meta"],
+        "properties": {
+          "data": { "$ref": "#/components/schemas/AuthStatusData" },
+          "meta": { "$ref": "#/components/schemas/ApiMeta" }
+        }
+      },
+      "UserRole": {
+        "type": "string",
+        "enum": ["player", "administrator"]
+      },
+      "AccountState": {
+        "type": "string",
+        "enum": ["pending_email", "pending_approval", "active", "suspended", "rejected"]
+      },
+      "CurrentUserData": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "email", "role", "account_state"],
+        "properties": {
+          "id": { "type": "integer" },
+          "email": { "type": "string", "format": "email" },
+          "role": { "$ref": "#/components/schemas/UserRole" },
+          "account_state": { "$ref": "#/components/schemas/AccountState" }
+        }
+      },
+      "CurrentUserResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "meta"],
+        "properties": {
+          "data": { "$ref": "#/components/schemas/CurrentUserData" },
+          "meta": { "$ref": "#/components/schemas/ApiMeta" }
+        }
+      },
+      "EchoCommandInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["message"],
+        "properties": {
+          "message": { "type": "string", "minLength": 1, "maxLength": 120 }
+        }
+      },
+      "CreateCareerInput": {
+        "type": "object", "additionalProperties": false, "required": ["name", "country", "club_name"],
+        "properties": { "name": { "type": "string", "minLength": 1, "maxLength": 80 }, "country": { "type": "string", "enum": ["England"] }, "club_name": { "type": "string", "minLength": 1, "maxLength": 120 } }
+      },
+      "ManualSaveInput": {
+        "type": "object", "additionalProperties": false, "required": ["slot_name", "idempotency_key", "expected_version"],
+        "properties": { "slot_name": { "type": "string", "minLength": 1, "maxLength": 40 }, "idempotency_key": { "type": "string", "minLength": 8, "maxLength": 100 }, "expected_version": { "type": "integer", "minimum": 1 } }
+      },
+      "PlayMatchInput": {
+        "type": "object", "additionalProperties": false,
+        "required": ["fixture_index", "starting", "bench", "formation", "mentality", "playback_mode", "expected_version"],
+        "properties": {
+          "fixture_index": { "type": "integer", "minimum": 0 },
+          "starting": { "type": "array", "minItems": 11, "maxItems": 11, "uniqueItems": true, "items": { "type": "integer", "minimum": 0 } },
+          "bench": { "type": "array", "maxItems": 9, "uniqueItems": true, "items": { "type": "integer", "minimum": 0 } },
+          "formation": { "type": "string", "enum": ["4-4-2", "4-4-2-standard", "4-4-2-diamond", "4-4-2-wingers", "4-4-2-cf", "4-4-2-dm", "4-4-2-am", "4-2-3-1", "4-2-3-1-cf", "4-3-2-1", "4-3-2-1-cf", "4-3-3", "3-4-3-standard", "3-4-3-diamond", "3-5-2", "3-5-2-cf", "4-5-1", "5-3-2", "5-4-1"] },
+          "mentality": { "type": "string", "enum": ["defensive", "cautious", "balanced", "attacking", "all-out"] },
+          "playback_mode": { "type": "string", "enum": ["full", "key-actions", "critical-only", "instant"] },
+          "expected_version": { "type": "integer", "minimum": 1 }
+        }
+      },
+      "CompleteSeasonInput": {
+        "type": "object", "additionalProperties": false, "required": ["expected_version"],
+        "properties": { "expected_version": { "type": "integer", "minimum": 1 } }
+      },
+      "CreditAdjustmentInput": {
+        "type": "object", "additionalProperties": false, "required": ["amount", "reason", "confirmed"],
+        "properties": { "amount": { "type": "integer" }, "reason": { "type": "string", "minLength": 3, "maxLength": 1000 }, "confirmed": { "type": "boolean" } }
+      },
+      "CreateCommerceOrderInput": {
+        "type": "object", "additionalProperties": false, "required": ["product_key"],
+        "properties": { "product_key": { "type": "string", "maxLength": 64 }, "career_id": { "type": "integer", "nullable": true } }
+      },
+      "RedeemChairmanInput": {
+        "type": "object", "additionalProperties": false, "required": ["career_id"],
+        "properties": { "career_id": { "type": "integer" } }
+      },
+      "EchoCommandData": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["message"],
+        "properties": {
+          "message": { "type": "string" }
+        }
+      },
+      "EchoCommandResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "meta"],
+        "properties": {
+          "data": { "$ref": "#/components/schemas/EchoCommandData" },
+          "meta": { "$ref": "#/components/schemas/ApiMeta" }
+        }
+      },
+      "ErrorCode": {
+        "type": "string",
+        "enum": [
+          "validation_failed",
+          "unauthenticated",
+          "forbidden",
+          "not_found",
+          "conflict",
+          "idempotency_conflict",
+          "internal_error",
+          "not_ready",
+          "invalid_credentials",
+          "too_many_requests"
+        ]
+      },
+      "FieldErrors": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "ValidationDetails": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["fields"],
+        "properties": {
+          "fields": { "$ref": "#/components/schemas/FieldErrors" }
+        }
+      },
+      "ValidationError": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "message", "details"],
+        "properties": {
+          "code": { "type": "string", "enum": ["validation_failed"] },
+          "message": { "type": "string" },
+          "details": { "$ref": "#/components/schemas/ValidationDetails" }
+        }
+      },
+      "ValidationErrorResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["error", "meta"],
+        "properties": {
+          "error": { "$ref": "#/components/schemas/ValidationError" },
+          "meta": { "$ref": "#/components/schemas/ApiMeta" }
+        }
+      },
+      "ApiError": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "message"],
+        "properties": {
+          "code": { "$ref": "#/components/schemas/ErrorCode" },
+          "message": { "type": "string" },
+          "details": { "type": "object", "additionalProperties": true }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["error", "meta"],
+        "properties": {
+          "error": { "$ref": "#/components/schemas/ApiError" },
+          "meta": { "$ref": "#/components/schemas/ApiMeta" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+# Delivery manager's first assignment — The Gaffer Apple game
+
+**Revision:** 1.0, 7 December 2026. **Status:** backlog independently reviewed; baseline commit and authorized bounded team activation next. The delivery manager has started and produced this planning baseline. No developer implementation, runtime QA, integration branch, app build or release is claimed complete.
+
+The package turns the current full game, manual, visual and migration specifications into **61 requirement-sized task groups with 183 explicit acceptance criteria, ten milestones and coordinated role packets**. The captured source manifest is the fixed baseline; old web proposals are classified instead of silently adopted. Requirement IDs remain stable when tasks are later split.
+
+| Document | Use |
+|---|---|
+| [Requirements and complete source coverage](requirements.md) | Requirement IDs, source sections, manual subsection coverage and historical adopted/superseded/deferred decisions |
+| [Delivery backlog](backlog.md) | Owner, dependencies, criteria, QA case and verification/handoff for every task |
+| [Milestones](milestones.md) | M0–M9 outcomes/gates mapped to P0–P9 and N0–N9 |
+| [Coordinated assignments](assignments.md) | Initial role packets, repository/isolation boundaries, API agreements and dispatch readiness |
+| [First journey and QA design](first-journey-and-qa.md) | Real approved career → watched match → genuine account/decisions → saved Office, with failure/device variants |
+| [Decisions and risks](decisions-and-risks.md) | Settled scope, owned open gates and mitigations without invented access/schedule |
+| [Defects, evidence and progress](registers.md) | Initially empty runtime registers and honest planning-versus-implementation baseline |
+| [QA planning review](qa-planning-review.md) | Independent review/findings; supplied by coordinator/reviewer, not the delivery manager's self-certification |
+| [Structured backlog](backlog.json) | Machine-readable canonical task/requirement/dependency/criteria records |
+
+## Next coordinated action
+
+Complete independent criteria review (TASK-001), establish reproducible iOS baseline and isolated workspaces (TASK-002), record support/environment/budget evidence needs (TASK-003), and agree actual contracts and deterministic fixtures (TASK-004/005). The product owner has now authorized committing the completed plan and starting the team; activate the immediate iOS/backend/QA packets after that baseline commit, recording actual dispatch and readiness without requesting duplicate blanket approval. Material platform/store choices remain owned gates; they did not prevent this backlog being produced.
+
+Source precedence, complete player scope, green/Retro look, fixed longer highlights, compact routine full-time flow, free saved-state refresh, different system clocks and batch-only live changes remain explicit criteria. Backend feature tasks mean verify/reuse current authoritative behavior and address demonstrated Apple gaps; they do not start a duplicate engine project.

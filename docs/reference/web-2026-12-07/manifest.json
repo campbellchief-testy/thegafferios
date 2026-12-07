@@ -1,0 +1,1005 @@
+{
+  "captured_at_utc": "2026-12-07T16:49:30.665795+00:00",
+  "source_repository": "/Users/lukecampbell/GitHub/thegafferweb",
+  "source_branch": "feature/retro-match-engine",
+  "source_head": "3b755533297da1ef0e521a8fcea5e05cf6e9a49c",
+  "baseline": "local working tree including uncommitted changes; not verified deployed production",
+  "working_tree_status": "",
+  "files": [
+    {
+      "path": "docs/euro/EUROPEAN_COMPETITIONS_SPEC.md",
+      "bytes": 10013,
+      "sha256": "26c32ff3ec9a4fac41f578cd77a5235f5be231018812eec672778b6aae91d266"
+    },
+    {
+      "path": "docs/euro/european_competition_formats.csv",
+      "bytes": 674,
+      "sha256": "f1069cca6a350afd897001b95278282736ac0f4312d061d972dfac9accda2637"
+    },
+    {
+      "path": "docs/euro/european_competitions.xlsx",
+      "bytes": 6564,
+      "sha256": "48acd577c822c675730c2c01404f53526b79ec1d5f3dfcc75f0f2e347c16300d"
+    },
+    {
+      "path": "docs/match/MATCH_ENGINE_FULL_SPEC.md",
+      "bytes": 67695,
+      "sha256": "d8ff451ad6fcd0667cd65ab5a52b29eca071d0ae4ef01a8346aad805a75f8eba"
+    },
+    {
+      "path": "docs/match/SOURCE_ARTEFACTS.md",
+      "bytes": 1362,
+      "sha256": "90d9b939f230f249454c508e76ed180757c6af62d84631bef789e4a1f11940d9"
+    },
+    {
+      "path": "docs/match/match_engine_reference.py",
+      "bytes": 5987,
+      "sha256": "448eec047c6d2c08608e77d9e94b85a73c8dd8540495ba91d270061bbc60f1ac"
+    },
+    {
+      "path": "web/backend/app/Application/Careers/CareerService.php",
+      "bytes": 4369,
+      "sha256": "837e009117cde61570f39d0dec224e17413e91cbfeab59450b37daeab5ed3ad4"
+    },
+    {
+      "path": "web/backend/app/Application/Careers/CompleteSeasonService.php",
+      "bytes": 1523,
+      "sha256": "ea7a5000f3f26bc807a9dc70c0657e49d1aaf1fa39abc4f1a02b3f9f06380d2f"
+    },
+    {
+      "path": "web/backend/app/Application/Careers/EconomyService.php",
+      "bytes": 98580,
+      "sha256": "d8f87b7cc2b93987a2eafed57037625ac497d356a0012733739758f6518bb6d5"
+    },
+    {
+      "path": "web/backend/app/Application/Careers/LiveMatchManagementService.php",
+      "bytes": 9233,
+      "sha256": "45ee5abd6560d340b27761cdcd75cef79b4a7da73a6479efa1ae725c18e48832"
+    },
+    {
+      "path": "web/backend/app/Application/Careers/LivingCareerService.php",
+      "bytes": 10980,
+      "sha256": "1b3085615b2fd9b254b0f6c973fc1a4bb43948fdf1b6a47fb9679f088649580a"
+    },
+    {
+      "path": "web/backend/app/Application/Careers/PlayMatchService.php",
+      "bytes": 34346,
+      "sha256": "1e0d92d0775fbd022dc2b3c85f3d454f87f6b458ca1439b2646c0e88c1f9babf"
+    },
+    {
+      "path": "web/backend/app/Application/Careers/SnapshotService.php",
+      "bytes": 4277,
+      "sha256": "faab5b1ee46b03f85b3e67832c2fd43715bc378c25427fb717f928a53526d7f3"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/ChairmanContribution.php",
+      "bytes": 3127,
+      "sha256": "e54fea1d11662586fe4571b473838063de9999f22976deac94f0a98e83fdcbed"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/ChairmanProfile.php",
+      "bytes": 5106,
+      "sha256": "136318d586b5bc3d34bad7b1812c5a7e5f251eb195699ccf0bd3ee9b1eff8fbc"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/ClubColourResolver.php",
+      "bytes": 90719,
+      "sha256": "4ea745dd31c919d62cc036eae1d0212761e701f7cb5f59078ca490d98d64a1da"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/ClubCountry.php",
+      "bytes": 861,
+      "sha256": "74b7b027d59369055ee970f4b9762c418a7146cfea73cb40e2d9ad41607a8828"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/ClubFinancialPackage.php",
+      "bytes": 6826,
+      "sha256": "477bf4e2ab625e0a9e2ec90ef8a7de6b3e8959095bfc8a0bf179eb9a590c8819"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/ClubOverdraft.php",
+      "bytes": 1646,
+      "sha256": "b785a2a11e4d7a213db52b909aad63a95a5d64ff016f64a7d1e52653c8a436d9"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/ClubRecords.php",
+      "bytes": 9334,
+      "sha256": "6fd1c23d14bd038f4d06287cd6323ac3942ce7d5a541ffdf3fbd9d9903ff534f"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/ClubReputation.php",
+      "bytes": 2462,
+      "sha256": "6ffbd40e0f402f6a4220dcf8404b2d22fa7cc773621e192b4c4c8dc8e9d2057c"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/CommandResult.php",
+      "bytes": 249,
+      "sha256": "19b1b52b81a15a81a8b5b1e81e6b1b25422228ce5d03ac5a3ebed5b02226e557"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/ComputerTransferMarket.php",
+      "bytes": 6022,
+      "sha256": "f6b4621c502e71ed3eadde8f46f18deaaf2279b6d0be1816677974af4b7c896e"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/ContractClock.php",
+      "bytes": 2528,
+      "sha256": "8d416e7e82957a89454689c5222ecfc1ee494f2b0c535a67c197cebf29fa6551"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/CountryCatalog.php",
+      "bytes": 1890,
+      "sha256": "beae980ec160ce749da61fa4e09d79807c09189c013f4857996d8357250b9af5"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/CupScheduler.php",
+      "bytes": 12627,
+      "sha256": "abaaa63d45d634bd2dfe97e1942fb5378e5efb1b52f39f7150a508ef4d156b68"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/DomainEvent.php",
+      "bytes": 203,
+      "sha256": "631d3ff4c800d270f2b391fae232b70e5160ffbf6921ac700613907dfb150423"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/EuropeanCompetitionScheduler.php",
+      "bytes": 24168,
+      "sha256": "e2205f20ebe99ad556fa6434516eba667ab6dbcd5f3360661c374df66bac740d"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/FormationRoles.php",
+      "bytes": 4928,
+      "sha256": "69376ffefde50c8fb9d6fce60429b9cc85c6f98e36c9d7d160a544392d68a037"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/HumanSquad.php",
+      "bytes": 3381,
+      "sha256": "fce0c6d55f8d90e9feffea06896d0096e7f1ba937299af15ba540397ab816668"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/IncomingTransferInterest.php",
+      "bytes": 11786,
+      "sha256": "09abc0fe6b49ae8aa165bc5ffc2b5f49eb887fd4d2af5e705e211b8bfabe6ed3"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/InternationalDuty.php",
+      "bytes": 3952,
+      "sha256": "2a333bab3c7d0b17b4d310a75a374787d1271982126a4afc706a3a2e806fa127"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Journeyman.php",
+      "bytes": 2044,
+      "sha256": "7604097ed09819bfa892647823de43a0714b3d62ddd88233bfe8f42a8307401c"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/LeagueTableRanking.php",
+      "bytes": 1468,
+      "sha256": "a83ce50c651d7d993a8b294409535a964a5c33c8ba1696b70a5dfee44a04df6f"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/LineupValidator.php",
+      "bytes": 2868,
+      "sha256": "4a657d646319b7fb91b4e33f38afba3d08414ccba27a39ce399ce922a0943574"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/LivingCareerEngine.php",
+      "bytes": 134722,
+      "sha256": "133975d561ae83bc030224a6fd812192bb133783a0c682e4d0152f9efbb3642f"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/ManagerProfile.php",
+      "bytes": 11807,
+      "sha256": "91ee24ed370564613ff6af132ef3ed0ceec9e3b16672b932b2be0cc477e2d8c3"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/ActionSelector.php",
+      "bytes": 1258,
+      "sha256": "e2be68d6f52321c4f2047866080dbe386f10b2e4613d257a339e6455fec59ed6"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/AttemptOutcome.php",
+      "bytes": 325,
+      "sha256": "96ce1933e4b01f8c07a4a28370610b77942e0b514635daa101b5e97c3167b552"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/AttemptResolver.php",
+      "bytes": 1533,
+      "sha256": "a7c0a99e15b1e73a47d1259abf7c103a82ab55eede36317f19a18379d51490cc"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/BallState.php",
+      "bytes": 2747,
+      "sha256": "356239600c258fe190445172ef17dd2b069de1dc24f278bbc1439ec503ed28f7"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/ContestResolver.php",
+      "bytes": 439,
+      "sha256": "e4392fd440ff7a42d87c7520c7dd6944370bdb9efd809013313d4c5cee631c44"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/DisciplineResolver.php",
+      "bytes": 891,
+      "sha256": "d6206baef3cd4392bf0594dc329950cc74593d324f07d688cc60068a2a00e4a2"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/FormationShape.php",
+      "bytes": 2789,
+      "sha256": "0d95d91c15db6a02ac89110178b4616e0b0a1ddc330f1daf984de0d62a347c2b"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/GoalChancePositioner.php",
+      "bytes": 3101,
+      "sha256": "aa01d2d63cb2551efd2fc646c6d2ab5887998cdbfd815e17dc160053c150448e"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/GoalPatternResolver.php",
+      "bytes": 4160,
+      "sha256": "9adf6f9cfe8178f323b8c7cb9ec1624f8a11ae428a43c2c81819b8939c4fabd7"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/GoalSequencePlanner.php",
+      "bytes": 11677,
+      "sha256": "0459d934f3f57ad5548129edf0ee3cec2f58bfbfc6c2d6ef935a4eaa08e44f54"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/GoalType.php",
+      "bytes": 1815,
+      "sha256": "6ae325932200583edbc295bb7a7300a9c7f09ae122c2cc39a3c78a4cc63f231f"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/Legacy/LegacyAbilityCalculator.php",
+      "bytes": 1189,
+      "sha256": "b29607ec6173d974e025c80a5d0d88dea48f27f19f54dd4ddd2d93f2e04ece70"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/Legacy/LegacyLookupTables.php",
+      "bytes": 3172,
+      "sha256": "54dd768284885801e3ba58a4ec1bc31badd95589dd6c0d8560bdabe86b042ba3"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/LegacyReconstructedMatch.php",
+      "bytes": 2043,
+      "sha256": "5b365e359a2230b73dfb0c3f2ce9c79c1a5cc6e6eb6e4146f2ede2ccc347e19b"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/LivePlayer.php",
+      "bytes": 3023,
+      "sha256": "55e9eae1dad942800895657a766d860f7fb11305e8c77bfb910483a92976921e"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/ManMarkingAssignments.php",
+      "bytes": 6174,
+      "sha256": "a0a18283bcf927681f8b34747e73b7c67c11b9e6b926c1ab2cf2550cb0a457af"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/MatchClock.php",
+      "bytes": 1009,
+      "sha256": "762b697244835557dd7a870a50886842902338ab1fc34fd1f7d7b5bbe9173e9b"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/MatchEvent.php",
+      "bytes": 589,
+      "sha256": "c2bac924ddaee3626d10c0a6b1bfa6880e6e24022fd6bb340c69cc929566f8ee"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/MatchResult.php",
+      "bytes": 1560,
+      "sha256": "7ff773551288f0ab9ec55ddf448da395be4ae855579478edd911c734d96d28c1"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/MatchSimulator.php",
+      "bytes": 819,
+      "sha256": "b87b9d7a376d9bcd08dc714f4dd16e255a1e1fa2cb409ae80405dbea5692e930"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/MatchState.php",
+      "bytes": 2177,
+      "sha256": "516b093a76b4b3b0388c9bd97e4a6084a80d46f52081c56ca1e874d1ecce1423"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/MovementResolver.php",
+      "bytes": 1216,
+      "sha256": "e49bd3bcd174154027e4a8602216c266de92ef3f48d971229d90771653ada0fa"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/OpenPlayAction.php",
+      "bytes": 290,
+      "sha256": "075c004e09345e84776a26debe6ccca37eaf76d1edcafefe0e5cf147b5fa61f7"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/Pitch.php",
+      "bytes": 795,
+      "sha256": "94b1cea26c7aa755d480dab1d6cc5cff8b88b69c4bfeb66bc6a07da7cf080e05"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/PlayerActionState.php",
+      "bytes": 1207,
+      "sha256": "10a7b33be8b0d7dbaabcd7cdd1aff366e32d6dd8b4e11c749ef8443b69940a49"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/PostMatchDevelopment.php",
+      "bytes": 2930,
+      "sha256": "40d8fa0fda3eceeb7e86bd909295c0bacc42d420be659cc9b4bc03c546782359"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/RestartResolver.php",
+      "bytes": 1074,
+      "sha256": "bfd60f1ab9fdc743dcc4f0b9a87778272eda5e71bb8e1747867154375aa08acf"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/RestartType.php",
+      "bytes": 1072,
+      "sha256": "48bdf4448fe486754d23a2fba49ca3e4e931ac7502f474d0669280bc9dd0a9bd"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/SpatialMatchEngine.php",
+      "bytes": 55375,
+      "sha256": "7ded134f560079805c599234ab4c0f173c5a25aa8a0bb9a429c0eda4ea0f6c0c"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/SpatialPlayerState.php",
+      "bytes": 648,
+      "sha256": "806da36779499b88d85660d5b00b4760da2577ea7f6acf792ca280f255d0eaa4"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/SpatialPossessionResolver.php",
+      "bytes": 8656,
+      "sha256": "a593acbf6c38f4e6a43b4d7b4ef0ff64787134058f0f018b9d0d5fbe6422b273"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/StadiumPresentation.php",
+      "bytes": 1243,
+      "sha256": "f65c7cdcce99bcfcc71395ebdae0f0ff0508528f7567e1884143ef4a8073a2a0"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/TacticalPositioning.php",
+      "bytes": 4882,
+      "sha256": "44948b0f338d08a1c401b2edb54bbe2063aa04ef402903a3f1e8af0f0c6d8fee"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/MatchEconomics.php",
+      "bytes": 563,
+      "sha256": "1fd43d2888b22693d5e32701bb0ced5b7a5f9d24df9cdd2ebffac11091ba52fe"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/MatchEngine.php",
+      "bytes": 65470,
+      "sha256": "95b82ddc362a0282f28f8bbac3ed5284261bd71b73677b53279c360eb137cf4c"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/NewSeasonTransferAllocation.php",
+      "bytes": 3236,
+      "sha256": "afe776ff0be304e09577657f9a324aa71d81de9cfc4af8a590ed1845c1956560"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/PlayerAttributes.php",
+      "bytes": 5893,
+      "sha256": "5fd45fdeec1aed3dd98be13692923ffc1fb15e8b711d58c540646ffe63f3235c"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/PlayerCountryGenerator.php",
+      "bytes": 1881,
+      "sha256": "cd631d390adee1f1dbcf6a81affb224228f106f28aa114f41424307db312a72b"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/PlayerDevelopmentPlans.php",
+      "bytes": 7596,
+      "sha256": "c4cbe584a725c228f9ad366501219358703426c56abbf29d5676739f26d7b5a7"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/PlayerFitness.php",
+      "bytes": 376,
+      "sha256": "77b924a2d710058c84a6d25e18da1d33a455e4662851ebb404e8dff4f05cf076"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/PlayerInfluence.php",
+      "bytes": 3682,
+      "sha256": "c1b85c23936755579184606e8e91f1a2841a23f74a1b8d9a87475de52cfcb35c"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/PlayerMatchRating.php",
+      "bytes": 819,
+      "sha256": "7e1404e8d7baaeea4e98d250f06b16aca6cb5c988988946327e2c6395dc24e91"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/PlayerProficiency.php",
+      "bytes": 212,
+      "sha256": "09cd170236d95eb42c53671cc6c6b82192096fcd585c7f725572c9240cbd590d"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/PlayerScoutReport.php",
+      "bytes": 4789,
+      "sha256": "995d99d2c7a7ce5365fce97d05214265e473374b078ec29531d3f86ee21c0496"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/PlayerSkill.php",
+      "bytes": 1270,
+      "sha256": "0f2ada1362b30e894a849360e5cf9e56ef87a3d4e9a5e0c1e148e30a42eb5c2c"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/PlayerSkillProfile.php",
+      "bytes": 781,
+      "sha256": "35a84d84a660905a67e084049eb19b82ff409f961436137f78a2f204e70ade08"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/PlayerValuation.php",
+      "bytes": 1978,
+      "sha256": "5729ca756b3e7095aa41e59d35802617306472bda2b7788c34e4a305f5ca060a"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/PlayerWage.php",
+      "bytes": 1484,
+      "sha256": "61ad1f8ee5773fc08d3d9d8dc7fb05e3fd33e4a5009d848fb9a0f1ca94203a23"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Position.php",
+      "bytes": 578,
+      "sha256": "8d48907bd7c379c37fa915f37fece98855698b9382bf506dedeeec2073601444"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/PositionSuitability.php",
+      "bytes": 4117,
+      "sha256": "416e9a4f3c072a77daf9297f2dec5e3e7c7c4cf49fc5bd110754748b0de56321"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/PreferredFoot.php",
+      "bytes": 144,
+      "sha256": "76f6ca946f5cc1fb1446ef012cd5cf045fb2a635fd13468529d987ba8f73141f"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/SeasonEngine.php",
+      "bytes": 34907,
+      "sha256": "e52cffff0ed3fcd1c3fc215048c725f6978a81409918fda67bac5beccdadfbd8"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/SeasonMovement.php",
+      "bytes": 11290,
+      "sha256": "8278d0a78df98a0ea1faed4393ce676934c0ee4fe7e0756db194bcf728b5c7e9"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/SeasonNarrative.php",
+      "bytes": 32387,
+      "sha256": "60c228bdb87b52ced56e447e3da05a34ec367667dda8fd9304447b295ba1a96f"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/SeasonSimulator.php",
+      "bytes": 4746,
+      "sha256": "3488caab74c9c50073ec890c807007a3b9b965cdc24e29442e445a83d0443c84"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/SeededRandom.php",
+      "bytes": 910,
+      "sha256": "077744ccf94c7574e382305506dde2de770b3e01eb5cb3c72c591d59302cb6b8"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/SquadConfidence.php",
+      "bytes": 4595,
+      "sha256": "0b509e4fc7dfeef461b63d6680d6b9884b6c061f531620ced29ee385627b1137"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/TeamStrengthCalculator.php",
+      "bytes": 5614,
+      "sha256": "1e4d23b941eb54901d0748a574183cce46e80f75037807b8f1dfeaba2c424355"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/TeamTactics.php",
+      "bytes": 9283,
+      "sha256": "03bb693c3eb02e665928a9c590f64293bdb8cf9693edc22fe1d99de81c0ab7a3"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/TimelineProjector.php",
+      "bytes": 5459,
+      "sha256": "78f77172d1b72d97fcfbd7f312f2cd2595c593acdc0f22ea63980c4bf6424611"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/TransferAskingPrice.php",
+      "bytes": 1715,
+      "sha256": "8fffbed109951475645aa115ab36c96c8518ca967e328583695b0757affa707a"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/TransferDestination.php",
+      "bytes": 2079,
+      "sha256": "1066c2a4468936e7821b33dce83cfda3534ad24cbb30ee41d4de2d0e1fbaddf9"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/TwoLegTie.php",
+      "bytes": 1309,
+      "sha256": "f156d27092ce9b8b3dc7f2b28aed7eb7ba85beafa23c69a4f11a7b34c9c6ae65"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Value/ClubId.php",
+      "bytes": 256,
+      "sha256": "0fe740d92bedafe73c5daaa88b88122c981e5b652b0e080593b277ddb3f034bb"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Value/GameWeek.php",
+      "bytes": 281,
+      "sha256": "0c48427f64acae8c45fdc32b9493cc8634079cd0aed12e6958e299791f181c65"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Value/Money.php",
+      "bytes": 256,
+      "sha256": "11503e980fcc7eb1cf7bb4867b9342539e88bcef16cf3e89daf576d0976fe734"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Value/PlayerId.php",
+      "bytes": 260,
+      "sha256": "6771a6ea1852344e1f71b5e122fe6f6a3695251baedee45f01a7e426f02569ca"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Value/Season.php",
+      "bytes": 253,
+      "sha256": "9329c80fcbd0f303032bfdec2d4a91d127e500790c4dad9307a6f1cd1b32783a"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/WorldFactory.php",
+      "bytes": 23718,
+      "sha256": "b474f87023d7a14995d13d18eb153b2f12222349d68d7aaa2e960bbc110f80d6"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/WunderKid.php",
+      "bytes": 771,
+      "sha256": "a0c9ee8b77a70aab58644a650d66ddb4c0f29d12f7c98f527f6a6c7101e95485"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/YouthTrialistProfile.php",
+      "bytes": 1608,
+      "sha256": "eef38591982a3547bcabe72a5cb670f7e6249be86633a3d95645b3d5ea1a3b2e"
+    },
+    {
+      "path": "web/backend/resources/game-data/next-world-v1.json",
+      "bytes": 1287434,
+      "sha256": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d"
+    },
+    {
+      "path": "web/backend/routes/api.php",
+      "bytes": 692,
+      "sha256": "7f8518eb1bf586310cbba26e5a1729ef6b54fdaa4e04b58975d40bae08b2d3c2"
+    },
+    {
+      "path": "web/backend/tests/Feature/Api/V1/EconomyControllerTest.php",
+      "bytes": 115248,
+      "sha256": "0a866e8427777891ced1bd0aa82a904037758e3c7eba8bd5a08f167f6655b8f6"
+    },
+    {
+      "path": "web/backend/tests/Feature/Api/V1/MatchControllerTest.php",
+      "bytes": 44486,
+      "sha256": "c4839b615375dac35fef783a683eb67bf5786e940bccdfd3bd2fe5c5c71e2830"
+    },
+    {
+      "path": "web/backend/tests/Unit/Domain/Football/IncomingTransferInterestTest.php",
+      "bytes": 13763,
+      "sha256": "c6522b064ba4349b03350feb0c86fa9c1671026ce0d7b415eed6593ccd0c975e"
+    },
+    {
+      "path": "web/contracts/openapi.json",
+      "bytes": 47319,
+      "sha256": "32aef4ab10b667c33ef77405b9bbf2d7527a584fc0eead3a6c0d33183bdf3b7f"
+    },
+    {
+      "path": "web/data/source/world.json",
+      "bytes": 962174,
+      "sha256": "283805da656e1aa399a936333c590a79ab4556c66902c4ea22e0330c4e7c7069"
+    },
+    {
+      "path": "web/docs/Stripe_Deployment_Guide.md",
+      "bytes": 2355,
+      "sha256": "412f6eb30711c38c3812c573aa46d9c01edbca2a26c079707d3de55b4231bad9"
+    },
+    {
+      "path": "web/docs/The_Gaffer_User_Manual.md",
+      "bytes": 30180,
+      "sha256": "9e31fe75940bf28355ba0ad237f5bb3a4edc938a2ae77f69aef71c8154634600"
+    },
+    {
+      "path": "web/docs/The_Gaffer_Web_Implementation_Plan_v1.0.md",
+      "bytes": 53564,
+      "sha256": "f34864980a85e3e8588b186f60f49d0ac1e3894f2673c9f2c407ea928558b480"
+    },
+    {
+      "path": "web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
+      "bytes": 95564,
+      "sha256": "0e44df8f9b978245181d3e6dc3a176fa9e14961f9687dcb3e3d144bc0e3d6099"
+    },
+    {
+      "path": "web/docs/decisions/0001-vps-runtime.md",
+      "bytes": 6724,
+      "sha256": "10f37e351dd1e27c1abaf6887e0ad90724d023515275cad55c9945b5d9a0001d"
+    },
+    {
+      "path": "web/docs/decisions/0002-deterministic-baseline.md",
+      "bytes": 2495,
+      "sha256": "c47432934829c126025ee678e39de4f25075f4237cf5a030fbc776662d2a6efa"
+    },
+    {
+      "path": "web/docs/decisions/0003-external-services.md",
+      "bytes": 2487,
+      "sha256": "475df232fc4434fbd5b1898cd5198393a134c94ce047b163ec3a904fb0130906"
+    },
+    {
+      "path": "web/docs/decisions/0004-under-18-recruitment.md",
+      "bytes": 1213,
+      "sha256": "7d6ded6e5401cc58531844c4d88819287a881b254f8e220871d181372e4420de"
+    },
+    {
+      "path": "web/docs/phase-0-evidence.md",
+      "bytes": 8352,
+      "sha256": "6c62fb5aa881f2227b564f2c3d2af6adde77b946e697de9d81baac6f96848c12"
+    },
+    {
+      "path": "web/fixtures/source/world.json",
+      "bytes": 2390,
+      "sha256": "c77665b97d7c21f49e588d671c0f0ee7952de80d7696a9011775a9fbcca3cb74"
+    },
+    {
+      "path": "web/frontend/e2e/application-shell.spec.ts",
+      "bytes": 71988,
+      "sha256": "44676a98f4a4238a32d47f42d8be6d8a8bd78ec5d4d3443f61f7d602c4841e83"
+    },
+    {
+      "path": "web/frontend/package.json",
+      "bytes": 971,
+      "sha256": "f5ff00d211c4d9728ac62383787ed03b52b14c486f778821d21c8fb037c3b652"
+    },
+    {
+      "path": "web/frontend/src/App.css",
+      "bytes": 17165,
+      "sha256": "6025715b8064709b42ede4ec1ac13a660efcbc99c7db51265062eabc2fc9b26a"
+    },
+    {
+      "path": "web/frontend/src/App.tsx",
+      "bytes": 53525,
+      "sha256": "783ee77acfd4100018d3bc4c3a050dcf3e19fa028ce12c27e74b90194cad91ed"
+    },
+    {
+      "path": "web/frontend/src/MatchReportBoundary.tsx",
+      "bytes": 726,
+      "sha256": "af248de07549f51132d4ca4012b735fdce848a0ffeae9666cf6bf04636ead699"
+    },
+    {
+      "path": "web/frontend/src/MatchViewer.css",
+      "bytes": 25472,
+      "sha256": "d1523a491639498ee29195eb462945632c7cf57bfc9e23761e6241ff66a8f6c1"
+    },
+    {
+      "path": "web/frontend/src/MatchViewer.tsx",
+      "bytes": 65706,
+      "sha256": "c738f97e9bf7f1264e90e684d0af64acddfa7dbaa6d87e0c8e988e34103aaffa"
+    },
+    {
+      "path": "web/frontend/src/PlayerGame.css",
+      "bytes": 102181,
+      "sha256": "dd4d0a4afd7fd14746a75a5658153972b530b79d9d6f633bf97ef258b0418ce1"
+    },
+    {
+      "path": "web/frontend/src/PlayerGame.tsx",
+      "bytes": 481098,
+      "sha256": "c650687fed7d1d5e9c4933efabb0028c1a61dfd09a2ba6788ab4f02ed49d86d1"
+    },
+    {
+      "path": "web/frontend/src/RetroGoalCelebration.css",
+      "bytes": 13396,
+      "sha256": "ba504059af4d287c341b51b2655d66990aee1d7d80781b5f388d73fb73aab8d1"
+    },
+    {
+      "path": "web/frontend/src/RetroGoalCelebration.tsx",
+      "bytes": 6827,
+      "sha256": "5e07fe9ba47b95a511a15e875863307d2212da23f730cef8663422d0043d6e13"
+    },
+    {
+      "path": "web/frontend/src/RetroMatchPlayer.css",
+      "bytes": 10554,
+      "sha256": "ce220a56f029f8d446ff80291c6a444454c4c147684aba1e6753f4d0f2bc90ec"
+    },
+    {
+      "path": "web/frontend/src/RetroMatchPlayer.test.ts",
+      "bytes": 4555,
+      "sha256": "d3f2889470014865156dec3931718634daf91f01e1934946afe54af66f9e8bdb"
+    },
+    {
+      "path": "web/frontend/src/RetroMatchPlayer.tsx",
+      "bytes": 3534,
+      "sha256": "26424a3aa6e7469429a14ecef8fc6ea0740e6ed9461e8a71ca4ad7f4510c9f3f"
+    },
+    {
+      "path": "web/frontend/src/RetroPenaltyCutaway.css",
+      "bytes": 3896,
+      "sha256": "78c37fd0fd3d3f9edba24e9a114fe2fe9a3595bb5e4a38384d61db4cec432436"
+    },
+    {
+      "path": "web/frontend/src/RetroPenaltyCutaway.tsx",
+      "bytes": 4569,
+      "sha256": "3e69758fe552d836057bcbf2b6f315abccb60fb43b3f002fc90b4912aaa87596"
+    },
+    {
+      "path": "web/frontend/src/RetroStadium.css",
+      "bytes": 10632,
+      "sha256": "316cf6386d8103c18cdde32edd5ad4cbbbea3fd7d7584a01b73661bf3e7abb19"
+    },
+    {
+      "path": "web/frontend/src/RetroStadium.test.ts",
+      "bytes": 842,
+      "sha256": "d113055db109449a17fc2628795aab86595d4b2ea916e51a0663d2e9521849a8"
+    },
+    {
+      "path": "web/frontend/src/RetroStadium.tsx",
+      "bytes": 2372,
+      "sha256": "c81acc23172d33b281c8d4ebc1d3a65b866a26cfe3ba7a602f15ded02700debc"
+    },
+    {
+      "path": "web/frontend/src/api/generated.ts",
+      "bytes": 18394,
+      "sha256": "7aa4736a1ab3fc73126c42bd9d8ea73d053a831ab87d752467de2b13d0801de4"
+    },
+    {
+      "path": "web/frontend/src/apiRequestError.ts",
+      "bytes": 395,
+      "sha256": "17202b56e25f59cf897b8147957de9b81b4055c0198758b5188a6bbf81f61c2b"
+    },
+    {
+      "path": "web/frontend/src/assets/hero.png",
+      "bytes": 13057,
+      "sha256": "881ffbcaafc212e49addad08846a5b82761355fa20624253af3477ba33262c5c"
+    },
+    {
+      "path": "web/frontend/src/assistantReport.ts",
+      "bytes": 12221,
+      "sha256": "8722069e56529abbf71a9f67b562aaca47908da7ecffdaa8fede81e1bd1ad456"
+    },
+    {
+      "path": "web/frontend/src/boardConfidence.ts",
+      "bytes": 301,
+      "sha256": "ddd46a53a716042405a0eeb10f98578087bed54ec9da1172e6748ee3efd6a39a"
+    },
+    {
+      "path": "web/frontend/src/careerClubChange.ts",
+      "bytes": 354,
+      "sha256": "3d0e3df6bbb89c857665b8cf7c74f67fde41d185067ce318923bceb9a2ed8615"
+    },
+    {
+      "path": "web/frontend/src/careerContinue.test.ts",
+      "bytes": 3591,
+      "sha256": "a294027045372ddeabbcd00272d4f8eb4eb7b52cc2cd16a6faf7f72817bafd0d"
+    },
+    {
+      "path": "web/frontend/src/careerContinue.ts",
+      "bytes": 1682,
+      "sha256": "51bcfed573aea794e21e920e477a95e0ca0652d980f170c256654f9bdb2ce781"
+    },
+    {
+      "path": "web/frontend/src/careerPresentation.ts",
+      "bytes": 942,
+      "sha256": "099d9a6cdc44a77406b73991c2c6db214b6d30fbe797b4bcae9415432fe5f0d9"
+    },
+    {
+      "path": "web/frontend/src/clubDirectory.ts",
+      "bytes": 695,
+      "sha256": "57617e0c0c09579f865452a5d83ce64cca1fd650df744603b383c90e2816cfb5"
+    },
+    {
+      "path": "web/frontend/src/competitionResults.ts",
+      "bytes": 3850,
+      "sha256": "28dce25dc6a565d627811d49eeeaf2c21be7694392b239dd86b600b557e50415"
+    },
+    {
+      "path": "web/frontend/src/competitionStandings.ts",
+      "bytes": 2342,
+      "sha256": "b360e32c80ccfca7847278e67697e3862c0a4bffa656e0ccc3f20788e5b64054"
+    },
+    {
+      "path": "web/frontend/src/divisionPresentation.ts",
+      "bytes": 698,
+      "sha256": "c0e57fdb21cb64b1f264bc3b8d60b3a8cbeaa8f047b7c89103569ef83985da3c"
+    },
+    {
+      "path": "web/frontend/src/divisionStatistics.ts",
+      "bytes": 5257,
+      "sha256": "2294a3b47207dac2c65563cc314e4fe848a86a5f18ae5d2996bef47bc656369d"
+    },
+    {
+      "path": "web/frontend/src/financePresentation.ts",
+      "bytes": 1361,
+      "sha256": "9484591f1282b9126bd414a025aa90d899e5d67b44dd9b2a4095957841bc3c9f"
+    },
+    {
+      "path": "web/frontend/src/fixturePresentation.ts",
+      "bytes": 807,
+      "sha256": "df08720d3355cfb61f0d16e71b04838e255af639fd8f8b59dfdeaa4443791dc8"
+    },
+    {
+      "path": "web/frontend/src/fixtureSchedule.ts",
+      "bytes": 1813,
+      "sha256": "4cb96091a5beb8a0b595913532399ad1917feb9a6be8af468369936720377b48"
+    },
+    {
+      "path": "web/frontend/src/formationLayout.ts",
+      "bytes": 8751,
+      "sha256": "185187b7b9dd231febd6145e2440315fffe67423a4ffacb5fbc2e3d9e5c96a53"
+    },
+    {
+      "path": "web/frontend/src/goalCelebration.test.ts",
+      "bytes": 1995,
+      "sha256": "e5268b737dc9503eb4a42cb02cde159d46d78e7aba87b8213a71667568a3d3b1"
+    },
+    {
+      "path": "web/frontend/src/goalCelebration.ts",
+      "bytes": 1796,
+      "sha256": "f11d4c411408209df567b385e9701d0ecd47249e926da05acb0654a4ba946486"
+    },
+    {
+      "path": "web/frontend/src/guidedPostMatchFlow.test.ts",
+      "bytes": 2074,
+      "sha256": "1dbd2c34456ead002bf65375224610d14e0f58a48a65dbf341e891f9047c7b05"
+    },
+    {
+      "path": "web/frontend/src/guidedPostMatchFlow.ts",
+      "bytes": 1382,
+      "sha256": "f0604b990015e9d1d4e638b5832b051fa34814f89e596f4cb92cd95fa68fcd16"
+    },
+    {
+      "path": "web/frontend/src/index.css",
+      "bytes": 2169,
+      "sha256": "a1d8dcafaca13d33da544604086b5390058556753479406bdcace2bbe976d121"
+    },
+    {
+      "path": "web/frontend/src/lineupSelection.ts",
+      "bytes": 16034,
+      "sha256": "bf282c5cb46077cc49411756b1a19bc4c326307f96b3bec6eb28105003d84414"
+    },
+    {
+      "path": "web/frontend/src/main.tsx",
+      "bytes": 235,
+      "sha256": "c6713f68e9761117b8e6ec9be2992af70f395b01b4d058d8baac0b6108ecc763"
+    },
+    {
+      "path": "web/frontend/src/manualContent.ts",
+      "bytes": 36884,
+      "sha256": "ff2e541d429b878a4c97aeef835efb80d5e22c55cfacf4aaf6a44368048ab8dd"
+    },
+    {
+      "path": "web/frontend/src/marketPagination.ts",
+      "bytes": 767,
+      "sha256": "a9953fe4327d3da0f56252341f26d564cb4d661e052e684f061148dcd1f3026b"
+    },
+    {
+      "path": "web/frontend/src/matchPlayback.test.ts",
+      "bytes": 23469,
+      "sha256": "b330dcefd0af95ef16b4a401db25ac59b1077c7750c698057698bcf2b17bc8fc"
+    },
+    {
+      "path": "web/frontend/src/matchPlayback.ts",
+      "bytes": 27680,
+      "sha256": "404e67d84074c3512c318df5d2cf8873f589af70421c80c6f52c04d9e2f76b48"
+    },
+    {
+      "path": "web/frontend/src/matchPreview.ts",
+      "bytes": 11130,
+      "sha256": "b4674d3f6eba95a3e03b06b91de512c65050319ac2453091ca348b3ed9a322a5"
+    },
+    {
+      "path": "web/frontend/src/matchReportRecovery.ts",
+      "bytes": 3999,
+      "sha256": "b26ade9167150da16abc6997948882bae850ca3f778cc475950272213c39df89"
+    },
+    {
+      "path": "web/frontend/src/matchScore.ts",
+      "bytes": 551,
+      "sha256": "347bcbe15e47f21c9221c1e2f3a98f69845c6ad2e69aced5cce880099998c7c9"
+    },
+    {
+      "path": "web/frontend/src/matchStatistics.ts",
+      "bytes": 2159,
+      "sha256": "3835de294e1e0ff9ec41b276ed67474a0f7f5fa517de767974d702e6a30c6e6b"
+    },
+    {
+      "path": "web/frontend/src/newspaper.ts",
+      "bytes": 81356,
+      "sha256": "47e4c98bda427d7ca0d10aced9a254d17f2d2a11b3fb4778d7da04e995cfae1b"
+    },
+    {
+      "path": "web/frontend/src/newspaperBrand.ts",
+      "bytes": 2342,
+      "sha256": "b1358969ea4e67a5ce56394752540b2b7617beef812cd655bb21dc52535d76df"
+    },
+    {
+      "path": "web/frontend/src/phase0/session.ts",
+      "bytes": 498,
+      "sha256": "c2438efa03165de2ed65bc88948cb2367f3d2345992270b6646c93a82ca299fe"
+    },
+    {
+      "path": "web/frontend/src/phase0/timeline.ts",
+      "bytes": 993,
+      "sha256": "042171639dcd270711bde93966ff4d198d32638eae6cccdd46b4c4f51eaf487e"
+    },
+    {
+      "path": "web/frontend/src/playbackPreference.ts",
+      "bytes": 131,
+      "sha256": "703bd5b6429dea0a91882a40e9e61ab30fef853f320491e5d628b621d30f52a8"
+    },
+    {
+      "path": "web/frontend/src/playerConfidence.ts",
+      "bytes": 1944,
+      "sha256": "0bb97fa4dfc3ae188ab048fbdb4b8184ae58d82cd597241ea47cd83b48bb97a5"
+    },
+    {
+      "path": "web/frontend/src/playerFitness.ts",
+      "bytes": 1079,
+      "sha256": "fc001151e841665111be66a2cdaf0534e69aafce3c23160ad2f7b3f7d4d26d48"
+    },
+    {
+      "path": "web/frontend/src/positionSuitability.ts",
+      "bytes": 2487,
+      "sha256": "d4d9b985d2cc8fa8ebb9ba7072e2b58a79dbb2d6cf7511a3db20dc4be683c8d7"
+    },
+    {
+      "path": "web/frontend/src/qualitativeSkills.ts",
+      "bytes": 380,
+      "sha256": "ea39b22588417b7902d47ebda076c828c85c14a290324ab8924361307bf34fc6"
+    },
+    {
+      "path": "web/frontend/src/recoveryBriefing.ts",
+      "bytes": 4816,
+      "sha256": "cc5646a3c38b952e867d67bbc06f2f932fafa0ea48402d5bd016e90e23f9dc9d"
+    },
+    {
+      "path": "web/frontend/src/retroMatchAnimation.ts",
+      "bytes": 3076,
+      "sha256": "cdef69483a6520eb256b7a0810a2e04c7e3d4f96d808b0ebde63cf6d4822744b"
+    },
+    {
+      "path": "web/frontend/src/retroStadiumPresentation.ts",
+      "bytes": 934,
+      "sha256": "e884f865e0df8fdf8b8c937bff36458ca1196d94646d6fa3c05df3d789357aeb"
+    },
+    {
+      "path": "web/frontend/src/scoutingFilters.ts",
+      "bytes": 1423,
+      "sha256": "68326f46eb167c495af4e5cf472ad581d151d6c5bb6e6e3ad2f649cb11f3b542"
+    },
+    {
+      "path": "web/frontend/src/seasonHistory.ts",
+      "bytes": 612,
+      "sha256": "b02ac23f2e0169a373c8afa870a49b9d608540908ca748ed68063fd2b3973a15"
+    },
+    {
+      "path": "web/frontend/src/seasonLaunch.ts",
+      "bytes": 4835,
+      "sha256": "10a5d0fac8f4a69c698cb8393810276cd59e6fc0ea4fd12ee46da1688b1a0d12"
+    },
+    {
+      "path": "web/frontend/src/seasonTransition.ts",
+      "bytes": 1215,
+      "sha256": "7239f13723ffebbf4eed06400cc90b28aa41b10a0aefa3c40131fee44d12c1e1"
+    },
+    {
+      "path": "web/frontend/src/squadAdvice.ts",
+      "bytes": 3577,
+      "sha256": "81436d49b084f04eb530b4406928737ab1eaeb294fa34f5cde8bbfe3a4381587"
+    },
+    {
+      "path": "web/frontend/src/squadPresentation.ts",
+      "bytes": 4284,
+      "sha256": "3acee0f04f9013e2035248237d9579f99098eac148aeb3bb008a50d715894f69"
+    },
+    {
+      "path": "web/frontend/src/teamTactics.ts",
+      "bytes": 1787,
+      "sha256": "78f83eeb70f85a7831b587eba74cc21f572314b5d663c2202eb5d01e221cef00"
+    },
+    {
+      "path": "web/frontend/src/transferBid.ts",
+      "bytes": 1480,
+      "sha256": "ac06365872acff79911705c56b3c909607d9ee667ace4b71e15105c447e0bb1c"
+    },
+    {
+      "path": "web/frontend/src/transferShortlist.ts",
+      "bytes": 1141,
+      "sha256": "8ec0be0348b78b1efb79b5ffac5c63d6b9806cdb089d93dd7c8e19bd241ddeb5"
+    },
+    {
+      "path": "web/frontend/src/weeklyFinanceRecovery.ts",
+      "bytes": 285,
+      "sha256": "70de4b44eb45ca2481c73d1c4a53edc37c54c3c9a697c55e8be7025256b8e986"
+    }
+  ]
+}

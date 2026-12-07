@@ -1,0 +1,193 @@
+.retro-penalty-cutaway {
+  position: absolute;
+  z-index: 15;
+  inset: 0;
+  overflow: hidden;
+  background: #07150e;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.retro-penalty-stand {
+  position: absolute;
+  inset: 0 0 48%;
+  overflow: hidden;
+  border-bottom: 5px solid #d5b750;
+  background: linear-gradient(#4f514c 0 18%, #181a17 19% 100%);
+}
+
+.retro-penalty-roof {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto;
+  height: 17%;
+  border-bottom: 3px solid #0c0d0b;
+  background: repeating-linear-gradient(
+    90deg,
+    #9b9d96 0 34px,
+    #555850 34px 39px
+  );
+}
+
+.retro-penalty-crowd {
+  position: absolute;
+  inset: 18% 2% 4%;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 7px,
+      rgb(0 0 0 / 45%) 7px 9px
+    ),
+    radial-gradient(circle, #e8c98f 0 1.5px, transparent 2px) 0 0 / 11px 10px,
+    radial-gradient(circle, #b83030 0 1.5px, transparent 2px) 6px 4px / 14px
+      12px,
+    radial-gradient(circle, #5a83bc 0 1.5px, transparent 2px) 3px 7px / 17px
+      13px,
+    #292b25;
+  animation: retro-penalty-crowd 420ms steps(2, end) infinite alternate;
+}
+
+.retro-penalty-floodlight {
+  position: absolute;
+  z-index: 5;
+  top: 5%;
+  width: 34px;
+  height: 20px;
+  border: 3px solid #b7baae;
+  background: repeating-linear-gradient(90deg, #fff2a0 0 7px, #777 7px 9px);
+  box-shadow: 0 0 13px rgb(255 239 151 / 75%);
+}
+
+.retro-penalty-floodlight.light-left {
+  left: 3%;
+}
+.retro-penalty-floodlight.light-right {
+  right: 3%;
+}
+
+.retro-penalty-turf {
+  position: absolute;
+  inset: 47% 0 0;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 49.7%,
+      rgb(255 255 255 / 35%) 49.8% 50.2%,
+      transparent 50.3%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgb(255 255 255 / 4%) 0 12%,
+      transparent 12% 24%
+    ),
+    linear-gradient(#2c814c, #185d36);
+}
+
+.retro-penalty-goal {
+  position: absolute;
+  z-index: 3;
+  top: 5%;
+  left: 27%;
+  width: 46%;
+  height: 29%;
+  border: 5px solid #f4f0d5;
+  border-bottom-width: 3px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 9px,
+      rgb(240 240 220 / 50%) 9px 10px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 11px,
+      rgb(240 240 220 / 50%) 11px 12px
+    ),
+    rgb(8 18 12 / 38%);
+  box-shadow: 4px 5px 0 rgb(0 0 0 / 35%);
+}
+
+.retro-penalty-box {
+  position: absolute;
+  top: 0;
+  left: 15%;
+  width: 70%;
+  height: 80%;
+  border: 3px solid rgb(235 244 220 / 60%);
+}
+
+.retro-penalty-spot {
+  position: absolute;
+  top: 67%;
+  left: 49.2%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #eaf2db;
+}
+
+.retro-penalty-ball {
+  position: absolute;
+  z-index: 13;
+  top: var(--penalty-ball-y);
+  left: var(--penalty-ball-x);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
+  transform: translate(-50%, calc(-50% - var(--penalty-ball-lift)));
+  text-shadow: 1px 1px #111;
+}
+
+.retro-penalty-call,
+.retro-penalty-result {
+  position: absolute;
+  z-index: 30;
+  top: 8%;
+  left: 50%;
+  border: 4px solid #fff5b8;
+  padding: 7px 14px;
+  color: #fff5b8;
+  background: #9c1818;
+  font:
+    900 clamp(18px, 5vw, 42px)/1 "Courier New",
+    monospace;
+  letter-spacing: 0.08em;
+  text-shadow: 2px 2px #111;
+  transform: translateX(-50%);
+}
+
+.retro-penalty-call {
+  animation: retro-penalty-flash 360ms steps(2, end) infinite;
+}
+.retro-penalty-result {
+  background: #102b56;
+}
+
+@keyframes retro-penalty-flash {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes retro-penalty-crowd {
+  to {
+    transform: translateY(-2px);
+  }
+}
+
+.retro-penalty-cutaway.motion-reduced *,
+.retro-penalty-cutaway.motion-reduced *::before,
+.retro-penalty-cutaway.motion-reduced *::after {
+  animation: none !important;
+}
+
+@media (max-width: 600px) {
+  .retro-penalty-call,
+  .retro-penalty-result {
+    border-width: 3px;
+    padding: 5px 9px;
+  }
+  .retro-penalty-goal {
+    left: 20%;
+    width: 60%;
+  }
+}

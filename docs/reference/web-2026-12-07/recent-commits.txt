@@ -1,0 +1,30 @@
+3b75553 2026-12-07T16:48:50Z Reduce repeat offers and streamline weekly career flow
+2584fe4 2026-12-07T12:58:12Z fix for summary tables
+41cf6c1 2026-12-07T12:04:19Z Curate home and change strips for every database club
+84398ca 2026-12-07T11:01:53Z Use the game palette for headings and text across green panels
+4b64190 2026-12-07T10:31:19Z Show the newspaper by default after Instant Result
+1beb1af 2026-12-07T10:30:19Z Improve Instant Result contrast with light text and a yellow score
+f132902 2026-12-07T10:11:06Z Guide selection in either tap order and keep mobile match controls visible
+cb951bc 2026-12-07T10:06:20Z Group contract renewals and academy reviews in Club Decisions
+60bb0b0 2026-12-07T10:04:16Z Explain cash budget reservations and available spending together
+2bff8e2 2026-12-07T10:02:20Z Make employed job approaches optional and add a seasonal moves preference
+eb3c825 2026-12-07T10:00:14Z Make Instant Result a single compact summary with optional reports
+55f2652 2026-12-07T09:52:40Z Keep additional board patience internal to performance decisions
+2270824 2026-12-07T09:50:08Z Replace job interviews with persisted Yes or No job offers
+d3c9e75 2026-12-07T09:41:30Z Require saved-state reconciliation after uncertain server write responses
+b4ee47a 2026-12-07T09:38:36Z Refresh agreed renewal terms and announce slider values consistently
+650f6de 2026-12-07T09:37:34Z Clear the preparation message after season-ending neutral finals
+bbfffa7 2026-12-07T09:36:40Z Provide saved-office recovery when a season transition screen is unavailable
+8f84b06 2026-12-07T09:35:37Z Generate distinct names for later academy intakes
+38c0587 2026-12-07T09:34:55Z Mark cup objectives achieved when a trophy is won
+1ebebf4 2026-12-07T09:34:14Z Reconcile shortlist forecasts with cash and transfer budget settlement
+f9522ba 2026-12-06T22:00:24Z Redesign transfer market cards and shortlist
+7eec003 2026-12-06T21:33:36Z Add squad-based assistant recovery plans with saved team drafts
+915134e 2026-12-06T21:28:39Z Add a saved transfer comparison shortlist with complete cost forecasts
+da9060d 2026-12-06T21:25:12Z Add prospect role plans with competitive minutes and progress reviews
+6990ebf 2026-12-06T21:20:40Z Show server-owned signing eligibility before bids and contract talks
+67adce6 2026-12-06T21:18:24Z Explain board reviews and preserve the evidence behind dismissals
+c5ec5c0 2026-12-06T21:16:26Z Group incoming transfer offers and cool down repeated rejected bids
+0108efb 2026-12-06T21:08:07Z Keep neutral finals independent of the managed lineup gate
+cbd26e2 2026-12-06T21:07:05Z Refresh budgets and contract data after season-ending neutral fixtures
+903f231 2026-12-06T21:05:14Z Refresh club division immediately when a season rolls over

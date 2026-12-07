@@ -1,0 +1,575 @@
+.retro-stadium {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  color: #f8e6a7;
+  background: #181a18;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.stadium-sky {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 49%,
+      rgb(235 225 188 / 12%) 50% 51%,
+      transparent 52%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 49%,
+      rgb(235 225 188 / 10%) 50% 51%,
+      transparent 52%
+    ),
+    repeating-linear-gradient(135deg, #292c29 0 5px, #242724 5px 10px);
+}
+
+.is-night .stadium-sky {
+  background:
+    radial-gradient(circle at 14% 12%, rgb(246 229 155 / 12%), transparent 18%),
+    radial-gradient(circle at 86% 12%, rgb(246 229 155 / 12%), transparent 18%),
+    radial-gradient(circle at 14% 88%, rgb(246 229 155 / 10%), transparent 18%),
+    radial-gradient(circle at 86% 88%, rgb(246 229 155 / 10%), transparent 18%),
+    repeating-linear-gradient(135deg, #12171a 0 5px, #0c1215 5px 10px);
+}
+
+.stadium-outer-wall {
+  position: absolute;
+  z-index: 1;
+  inset: 5px;
+  border: 3px solid #77766e;
+  box-shadow:
+    inset 0 0 0 2px #161714,
+    inset 0 0 0 5px #4d4e48,
+    2px 2px 0 #050505;
+}
+
+.stadium-corner {
+  position: absolute;
+  z-index: 2;
+  width: calc(var(--stand-side) + 8px);
+  height: calc(var(--stand-depth) + 8px);
+  border: 2px solid #6e6c62;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0 5px,
+      rgb(217 209 176 / 15%) 5px 6px
+    ),
+    #20231f;
+  box-shadow: inset 0 0 0 3px #11130f;
+}
+
+.corner-nw {
+  top: 5px;
+  left: 5px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.corner-ne {
+  top: 5px;
+  right: 5px;
+  border-bottom: 0;
+  border-left: 0;
+}
+
+.corner-sw {
+  bottom: 5px;
+  left: 5px;
+  border-top: 0;
+  border-right: 0;
+}
+
+.corner-se {
+  right: 5px;
+  bottom: 5px;
+  border-top: 0;
+  border-left: 0;
+}
+
+.retro-stand {
+  position: absolute;
+  z-index: 3;
+  overflow: hidden;
+  border: 2px solid #080906;
+  background: #454740;
+  box-shadow:
+    inset 0 0 0 2px #77776d,
+    inset 0 -5px 0 #1c1d1a,
+    3px 3px 0 rgb(0 0 0 / 65%);
+}
+
+.stand-north,
+.stand-south {
+  right: calc(var(--stand-side) + 5px);
+  left: calc(var(--stand-side) + 5px);
+  height: var(--stand-depth);
+}
+
+.stand-north {
+  top: 5px;
+  border-bottom: 3px solid var(--stadium-home);
+  clip-path: polygon(2% 0, 98% 0, 100% 100%, 0 100%);
+}
+
+.stand-south {
+  bottom: 5px;
+  border-top: 3px solid var(--stadium-away);
+  clip-path: polygon(0 0, 100% 0, 98% 100%, 2% 100%);
+}
+
+.stand-west,
+.stand-east {
+  top: calc(var(--stand-depth) + 5px);
+  bottom: calc(var(--stand-depth) + 5px);
+  width: var(--stand-side);
+}
+
+.stand-west {
+  left: 5px;
+  border-right: 3px solid var(--stadium-home);
+  clip-path: polygon(0 2%, 100% 0, 100% 100%, 0 98%);
+}
+
+.stand-east {
+  right: 5px;
+  border-left: 3px solid var(--stadium-away);
+  clip-path: polygon(0 0, 100% 2%, 100% 98%, 0 100%);
+}
+
+.stand-roof {
+  position: absolute;
+  z-index: 6;
+  inset: 0 0 auto;
+  height: 8px;
+  border-bottom: 2px solid #11120f;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 19px, #353733 19px 22px),
+    linear-gradient(#bbb9ac, #6c6e68);
+  box-shadow: 0 2px 0 rgb(0 0 0 / 48%);
+}
+
+.stand-south .stand-roof {
+  inset: auto 0 0;
+  border-top: 2px solid #11120f;
+  border-bottom: 0;
+  box-shadow: 0 -2px 0 rgb(0 0 0 / 48%);
+}
+
+.stand-west .stand-roof,
+.stand-east .stand-roof {
+  inset: 0 auto 0 0;
+  width: 7px;
+  height: auto;
+  border-right: 2px solid #11120f;
+  border-bottom: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 19px, #353733 19px 22px),
+    linear-gradient(90deg, #aaa99e, #646661);
+}
+
+.stand-east .stand-roof {
+  right: 0;
+  left: auto;
+  border-right: 0;
+  border-left: 2px solid #11120f;
+}
+
+.stand-tier {
+  position: absolute;
+  right: 3px;
+  left: 3px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 3px,
+      rgb(8 9 7 / 50%) 3px 4px
+    ),
+    radial-gradient(circle, #e8dcae 0 1px, transparent 1.5px) 0 0 / 8px 7px,
+    radial-gradient(circle, var(--stadium-home) 0 1px, transparent 1.5px) 4px
+      3px / 10px 8px,
+    radial-gradient(circle, #7694bb 0 1px, transparent 1.5px) 2px 1px / 13px 9px,
+    #34362f;
+}
+
+.stand-tier-upper {
+  top: 10px;
+  height: calc(48% - 8px);
+}
+
+.stand-tier-lower {
+  bottom: 4px;
+  height: calc(52% - 8px);
+  border-top: 2px solid #141511;
+}
+
+.stand-west .stand-tier,
+.stand-east .stand-tier {
+  inset: 3px 9px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 3px,
+      rgb(8 9 7 / 48%) 3px 4px
+    ),
+    radial-gradient(circle, #e8dcae 0 1px, transparent 1.5px) 0 0 / 8px 7px,
+    radial-gradient(circle, var(--stadium-away) 0 1px, transparent 1.5px) 3px
+      4px / 11px 9px,
+    #34362f;
+}
+
+.stand-aisle {
+  position: absolute;
+  z-index: 5;
+  top: 8px;
+  bottom: 3px;
+  width: 3px;
+  background: #b3aa86;
+  box-shadow: 1px 0 #171813;
+}
+
+.stand-aisle-first {
+  left: 33%;
+}
+
+.stand-aisle-second {
+  right: 33%;
+}
+
+.stand-west .stand-aisle,
+.stand-east .stand-aisle {
+  right: 3px;
+  left: 3px;
+  width: auto;
+  height: 3px;
+}
+
+.stand-west .stand-aisle-first,
+.stand-east .stand-aisle-first {
+  top: 33%;
+  bottom: auto;
+}
+
+.stand-west .stand-aisle-second,
+.stand-east .stand-aisle-second {
+  top: auto;
+  bottom: 33%;
+}
+
+.stand-gantry {
+  position: absolute;
+  z-index: 7;
+  top: 2px;
+  left: 44%;
+  width: 12%;
+  height: 6px;
+  border: 1px solid #d1cba9;
+  background: #20231f;
+}
+
+.stand-south .stand-gantry {
+  top: auto;
+  bottom: 2px;
+}
+
+.stand-west .stand-gantry,
+.stand-east .stand-gantry {
+  display: none;
+}
+
+.stand-barrier {
+  position: absolute;
+  z-index: 7;
+  right: 0;
+  bottom: 1px;
+  left: 0;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, #e2dcc2 0 6px, #5e5d55 6px 9px);
+}
+
+.stand-south .stand-barrier {
+  top: 1px;
+  bottom: auto;
+}
+
+.stand-west .stand-barrier,
+.stand-east .stand-barrier {
+  top: 0;
+  right: 1px;
+  bottom: 0;
+  left: auto;
+  width: 3px;
+  height: auto;
+  background: repeating-linear-gradient(0deg, #e2dcc2 0 6px, #5e5d55 6px 9px);
+}
+
+.stand-east .stand-barrier {
+  right: auto;
+  left: 1px;
+}
+
+.stadium-small {
+  --stand-depth: 22px;
+  --stand-side: 14px;
+}
+
+.stadium-medium {
+  --stand-depth: 36px;
+  --stand-side: 22px;
+}
+
+.stadium-large {
+  --stand-depth: 50px;
+  --stand-side: 30px;
+}
+
+.stadium-small .stand-tier-upper,
+.stadium-small .stand-gantry,
+.stadium-small .stand-aisle {
+  display: none;
+}
+
+.stadium-small .stand-tier-lower {
+  top: 8px;
+  height: 11px;
+}
+
+.stadium-large .retro-stand {
+  box-shadow:
+    inset 0 0 0 2px #85857b,
+    inset 0 -8px 0 #1a1b18,
+    4px 4px 0 rgb(0 0 0 / 68%);
+}
+
+.stadium-variant-2 .retro-stand {
+  border-radius: 14% 14% 4% 4%;
+}
+
+.stadium-variant-2 .stand-roof {
+  background:
+    repeating-linear-gradient(135deg, transparent 0 11px, #454640 11px 14px),
+    linear-gradient(#c7c5b8, #6c6e68);
+}
+
+.stadium-variant-2 .stand-tier {
+  background-color: #303b3c;
+}
+
+.stadium-variant-3 .retro-stand {
+  background: #55483b;
+}
+
+.stadium-variant-3 .stand-roof {
+  background:
+    repeating-linear-gradient(90deg, #8f433a 0 12px, #d1c79f 12px 16px), #6f3b35;
+}
+
+.stadium-variant-3 .stadium-outer-wall {
+  border-color: #8f7864;
+}
+
+.stadium-tunnel {
+  position: absolute;
+  z-index: 8;
+  bottom: 5px;
+  left: 50%;
+  width: 36px;
+  height: calc(var(--stand-depth) - 7px);
+  border: 3px solid #c5b57d;
+  border-bottom: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 7px,
+      rgb(255 255 255 / 10%) 7px 8px
+    ),
+    linear-gradient(90deg, #24211d, #030403 48% 52%, #24211d);
+  transform: translateX(-50%);
+}
+
+.stadium-service-gate {
+  position: absolute;
+  z-index: 8;
+  top: 50%;
+  width: calc(var(--stand-side) - 2px);
+  height: 28px;
+  border-block: 2px solid #b8ad86;
+  background: repeating-linear-gradient(0deg, #151714 0 4px, #4a4a42 4px 6px);
+  transform: translateY(-50%);
+}
+
+.gate-west {
+  left: 5px;
+}
+
+.gate-east {
+  right: 5px;
+}
+
+.stadium-dugout {
+  position: absolute;
+  z-index: 8;
+  bottom: calc(var(--stand-depth) + 3px);
+  width: 12%;
+  height: 9px;
+  border: 2px solid #d6ddd8;
+  border-bottom: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 8px,
+      rgb(225 245 244 / 45%) 8px 9px
+    ),
+    rgb(112 165 173 / 48%);
+  box-shadow: 1px -1px 0 rgb(0 0 0 / 50%);
+}
+
+.dugout-home {
+  left: 31%;
+}
+
+.dugout-away {
+  right: 31%;
+}
+
+.floodlight {
+  position: absolute;
+  z-index: 10;
+  width: 27px;
+  height: 30px;
+  filter: drop-shadow(2px 2px 1px rgb(0 0 0 / 75%));
+}
+
+.floodlight-nw {
+  top: 7px;
+  left: 7px;
+}
+
+.floodlight-ne {
+  top: 7px;
+  right: 7px;
+  transform: scaleX(-1);
+}
+
+.floodlight-sw {
+  bottom: 7px;
+  left: 7px;
+  transform: scaleY(-1);
+}
+
+.floodlight-se {
+  right: 7px;
+  bottom: 7px;
+  transform: scale(-1);
+}
+
+.floodlight-tower {
+  position: absolute;
+  top: 8px;
+  left: 4px;
+  width: 18px;
+  height: 22px;
+  border: 2px solid #8e9188;
+  background:
+    linear-gradient(55deg, transparent 44%, #8e9188 45% 53%, transparent 54%),
+    linear-gradient(-55deg, transparent 44%, #8e9188 45% 53%, transparent 54%);
+  clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%);
+}
+
+.floodlight-bank {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  width: 27px;
+  height: 11px;
+  border: 2px solid #bebfae;
+  padding: 1px;
+  background: #4c504b;
+  transform: rotate(-8deg);
+}
+
+.floodlight-bank i {
+  display: block;
+  background: #77796e;
+}
+
+.is-night .floodlight-bank i {
+  background: #fff4af;
+  box-shadow: 0 0 4px #fff1a0;
+}
+
+.is-night .floodlight-bank {
+  box-shadow:
+    0 0 8px rgb(255 240 154 / 90%),
+    0 0 18px rgb(255 240 154 / 55%);
+}
+
+.is-day .floodlight-bank {
+  filter: brightness(0.72);
+}
+
+.crowd-excited .stand-tier {
+  animation: retro-crowd-bounce 220ms steps(2, end) infinite;
+  filter: brightness(1.24) saturate(1.15);
+}
+
+@keyframes retro-crowd-bounce {
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 520px) {
+  .stadium-small {
+    --stand-depth: 13px;
+    --stand-side: 8px;
+  }
+
+  .stadium-medium {
+    --stand-depth: 22px;
+    --stand-side: 13px;
+  }
+
+  .stadium-large {
+    --stand-depth: 30px;
+    --stand-side: 18px;
+  }
+
+  .stand-aisle,
+  .stand-gantry,
+  .stadium-dugout,
+  .stadium-tunnel,
+  .stadium-service-gate {
+    display: none;
+  }
+
+  .floodlight {
+    transform: scale(0.68);
+    transform-origin: center;
+  }
+
+  .floodlight-ne {
+    transform: scale(-0.68, 0.68);
+  }
+
+  .floodlight-sw {
+    transform: scale(0.68, -0.68);
+  }
+
+  .floodlight-se {
+    transform: scale(-0.68);
+  }
+}
+
+.motion-reduced .retro-stadium * {
+  animation: none !important;
+}

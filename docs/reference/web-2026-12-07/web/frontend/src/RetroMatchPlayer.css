@@ -1,0 +1,508 @@
+.retro-match-player {
+  --sprite-scale: 1;
+  position: absolute;
+  z-index: calc(10 + var(--depth));
+  left: var(--x);
+  top: var(--y);
+  width: 30px;
+  height: 38px;
+  color: #fff;
+  background: transparent;
+  transform: translate(-50%, -62%) scale(var(--sprite-scale));
+  transform-origin: center bottom;
+  transition:
+    filter 120ms steps(2, end),
+    opacity 120ms steps(2, end);
+}
+
+.retro-player-shadow {
+  position: absolute;
+  z-index: 0;
+  left: 7px;
+  bottom: 1px;
+  width: 18px;
+  height: 5px;
+  background: rgb(0 0 0 / 42%);
+  box-shadow: 2px 1px 0 rgb(0 0 0 / 20%);
+}
+
+.retro-player-figure {
+  position: absolute;
+  z-index: 2;
+  left: 6px;
+  bottom: 4px;
+  width: 20px;
+  height: 29px;
+  background: transparent;
+  transform: scaleX(var(--player-facing, 1));
+  transform-origin: center bottom;
+  image-rendering: pixelated;
+}
+
+.retro-match-player.facing-left {
+  --player-facing: -1;
+}
+
+.retro-match-player.facing-right,
+.retro-match-player.facing-up,
+.retro-match-player.facing-down {
+  --player-facing: 1;
+}
+
+.retro-player-head {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 7px;
+  width: 7px;
+  height: 7px;
+  background: var(--player-skin);
+  box-shadow:
+    -1px 1px 0 color-mix(in srgb, var(--player-skin), #000 22%),
+    1px 0 0 color-mix(in srgb, var(--player-skin), #fff 12%);
+}
+
+.retro-player-hair {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 8px;
+  height: 3px;
+  background: var(--player-hair);
+  box-shadow: 1px 2px 0 var(--player-hair);
+}
+
+.retro-player-face-pixel {
+  position: absolute;
+  top: 3px;
+  right: 0;
+  width: 2px;
+  height: 1px;
+  background: #21160f;
+}
+
+.facing-up .retro-player-face-pixel {
+  display: none;
+}
+
+.retro-player-shirt {
+  position: absolute;
+  z-index: 4;
+  top: 7px;
+  left: 5px;
+  width: 11px;
+  height: 9px;
+  border-top: 2px solid var(--kit-secondary);
+  background: var(--kit-primary);
+  box-shadow:
+    -1px 0 0 color-mix(in srgb, var(--kit-primary), #000 28%),
+    1px 0 0 var(--kit-secondary);
+}
+
+.retro-match-player.kit-stripes .retro-player-shirt {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--kit-primary) 0 3px,
+    var(--kit-secondary) 3px 5px
+  );
+}
+
+.retro-match-player.kit-hoops .retro-player-shirt {
+  background: repeating-linear-gradient(
+    0deg,
+    var(--kit-primary) 0 3px,
+    var(--kit-secondary) 3px 5px
+  );
+}
+
+.retro-match-player.kit-halves .retro-player-shirt {
+  background: linear-gradient(
+    90deg,
+    var(--kit-primary) 0 50%,
+    var(--kit-secondary) 50%
+  );
+}
+
+.retro-match-player.kit-sash .retro-player-shirt {
+  background: linear-gradient(
+    135deg,
+    var(--kit-primary) 0 37%,
+    var(--kit-secondary) 38% 60%,
+    var(--kit-primary) 61%
+  );
+}
+
+.retro-player-arm {
+  position: absolute;
+  z-index: 3;
+  top: 8px;
+  width: 3px;
+  height: 10px;
+  border-top: 4px solid var(--kit-primary);
+  background: var(--player-skin);
+  transform-origin: 50% 2px;
+}
+
+.retro-player-arm.arm-left {
+  left: 2px;
+}
+
+.retro-player-arm.arm-right {
+  right: 1px;
+}
+
+.retro-player-shorts {
+  position: absolute;
+  z-index: 4;
+  top: 16px;
+  left: 6px;
+  width: 9px;
+  height: 4px;
+  background: var(--kit-shorts, var(--kit-secondary));
+  box-shadow: 1px 0 0
+    color-mix(in srgb, var(--kit-shorts, var(--kit-secondary)), #000 35%);
+}
+
+.retro-player-leg {
+  position: absolute;
+  z-index: 2;
+  top: 20px;
+  width: 3px;
+  height: 8px;
+  border-bottom: 3px solid #1b1816;
+  background: var(--player-skin);
+  transform-origin: 50% 1px;
+}
+
+.retro-player-leg.leg-left {
+  left: 6px;
+}
+
+.retro-player-leg.leg-right {
+  right: 5px;
+}
+
+.retro-match-player i {
+  position: absolute;
+  z-index: 6;
+  top: 11px;
+  left: 50%;
+  min-width: 11px;
+  padding: 0;
+  color: #fff7d6;
+  background: rgb(2 20 12 / 82%);
+  font: 900 6px/1 monospace;
+  font-style: normal;
+  text-align: center;
+  text-shadow:
+    -1px 0 #000,
+    0 1px #000,
+    1px 0 #000,
+    0 -1px #000;
+  transform: translateX(-50%);
+}
+
+.retro-match-player small {
+  position: absolute;
+  z-index: 7;
+  top: calc(100% - 1px);
+  left: 50%;
+  max-width: 84px;
+  overflow: hidden;
+  padding: 1px 2px;
+  color: #fff7d6;
+  background: rgb(2 20 12 / 84%);
+  font: 800 8px/1.2 monospace;
+  text-overflow: ellipsis;
+  text-shadow:
+    -1px 0 #07140d,
+    0 1px #07140d,
+    1px 0 #07140d,
+    0 -1px #07140d;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.retro-match-player.away small {
+  color: #ffe08a;
+}
+
+.retro-match-player.active {
+  z-index: 120;
+  filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 7px var(--screen));
+}
+
+.retro-match-player.active::before,
+.retro-match-player.receiving::before {
+  position: absolute;
+  z-index: 1;
+  left: 4px;
+  bottom: -1px;
+  width: 22px;
+  height: 9px;
+  border: 2px solid #fff;
+  content: "";
+}
+
+.retro-match-player.receiving:not(.active)::before {
+  border-style: dashed;
+  opacity: 0.78;
+}
+
+.retro-match-player.goalkeeper .retro-player-shirt {
+  border-color: #fff7d6;
+  box-shadow:
+    -1px 0 0 #102015,
+    1px 0 0 #fff7d6;
+}
+
+.retro-match-player.is-run .retro-player-figure {
+  animation: retro-run-bob 240ms steps(2, end) infinite;
+}
+
+.retro-match-player.is-run .leg-left,
+.retro-match-player.is-run .arm-right {
+  animation: retro-limb-forward 240ms steps(2, end) infinite;
+}
+
+.retro-match-player.is-run .leg-right,
+.retro-match-player.is-run .arm-left {
+  animation: retro-limb-back 240ms steps(2, end) infinite;
+}
+
+.retro-match-player.is-ready .retro-player-figure {
+  animation: retro-ready 360ms steps(2, end) infinite;
+}
+
+.retro-match-player.is-kick .retro-player-figure {
+  animation: retro-kick-body 300ms steps(3, end) infinite;
+}
+
+.retro-match-player.is-kick .leg-right {
+  animation: retro-kick-leg 300ms steps(3, end) infinite;
+}
+
+.retro-match-player.is-tackle .retro-player-figure {
+  animation: retro-tackle 320ms steps(3, end) infinite;
+}
+
+.retro-match-player.is-celebrate .retro-player-figure {
+  animation: retro-celebrate 380ms steps(2, end) infinite;
+}
+
+.retro-match-player.is-celebrate .retro-player-arm {
+  top: 4px;
+  height: 11px;
+  transform: rotate(180deg);
+}
+
+.retro-match-player.is-celebrate.animation-variant-2 .retro-player-figure {
+  animation-name: retro-celebrate-spin;
+}
+
+.retro-match-player.is-celebrate.animation-variant-3 .retro-player-figure {
+  animation-name: retro-celebrate-slide;
+}
+
+.retro-match-player.is-keeper-dive .retro-player-figure {
+  animation: retro-keeper-dive 360ms steps(3, end) infinite alternate;
+}
+
+.retro-match-player.is-keeper-dive .retro-player-arm {
+  top: 4px;
+  height: 13px;
+}
+
+.retro-match-player.is-keeper-catch .retro-player-figure {
+  animation: retro-keeper-catch 420ms steps(3, end) infinite alternate;
+}
+
+.retro-match-player.is-keeper-catch .retro-player-arm {
+  top: 6px;
+  height: 12px;
+  transform: rotate(82deg);
+}
+
+.retro-match-player.is-keeper-beaten .retro-player-figure {
+  animation: retro-keeper-beaten 520ms steps(3, end) forwards;
+}
+
+.retro-match-player.is-keeper-beaten .retro-player-arm {
+  top: 10px;
+  transform: rotate(18deg);
+}
+
+.retro-match-player.is-keeper-celebrate .retro-player-figure {
+  animation: retro-keeper-celebrate 360ms steps(2, end) infinite;
+}
+
+.retro-match-player.is-keeper-celebrate .retro-player-arm {
+  top: 3px;
+  height: 12px;
+  transform: rotate(180deg);
+}
+
+@keyframes retro-run-bob {
+  50% {
+    transform: translateY(-2px) scaleX(var(--player-facing, 1));
+  }
+}
+
+@keyframes retro-limb-forward {
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes retro-limb-back {
+  50% {
+    transform: translateY(2px);
+  }
+}
+
+@keyframes retro-ready {
+  50% {
+    transform: translateY(1px) scaleX(var(--player-facing, 1));
+  }
+}
+
+@keyframes retro-kick-body {
+  50% {
+    transform: translateX(2px) scaleX(var(--player-facing, 1));
+  }
+}
+
+@keyframes retro-kick-leg {
+  50%,
+  100% {
+    transform: translate(4px, -3px);
+  }
+}
+
+@keyframes retro-tackle {
+  50%,
+  100% {
+    transform: translate(4px, 1px) rotate(10deg) scaleX(var(--player-facing, 1));
+  }
+}
+
+@keyframes retro-celebrate {
+  50% {
+    transform: translateY(-5px) scaleX(var(--player-facing, 1));
+  }
+}
+
+@keyframes retro-celebrate-spin {
+  50% {
+    transform: translateY(-4px) rotate(8deg) scaleX(var(--player-facing, 1));
+  }
+}
+
+@keyframes retro-celebrate-slide {
+  100% {
+    transform: translate(5px, 3px) rotate(68deg) scaleX(var(--player-facing, 1));
+  }
+}
+
+@keyframes retro-keeper-dive {
+  100% {
+    transform: translateX(7px) rotate(82deg) scaleX(var(--player-facing, 1));
+  }
+}
+
+@keyframes retro-keeper-catch {
+  100% {
+    transform: translate(4px, 3px) rotate(28deg) scaleX(var(--player-facing, 1));
+  }
+}
+
+@keyframes retro-keeper-beaten {
+  100% {
+    transform: translateY(5px) rotate(-10deg) scaleX(var(--player-facing, 1));
+  }
+}
+
+@keyframes retro-keeper-celebrate {
+  50% {
+    transform: translateY(-5px) scaleX(var(--player-facing, 1));
+  }
+}
+
+@media (max-width: 520px) {
+  .retro-match-player {
+    --sprite-scale: 0.78;
+  }
+
+  .retro-match-player small {
+    max-width: 64px;
+    font-size: 7px;
+  }
+}
+
+.motion-reduced .retro-match-player *,
+.motion-reduced .retro-match-player {
+  animation: none !important;
+  transition: none !important;
+}
+
+.retro-match-player.kit-quarters .retro-player-shirt {
+  background: conic-gradient(
+    var(--kit-primary) 0 90deg,
+    var(--kit-secondary) 90deg 180deg,
+    var(--kit-primary) 180deg 270deg,
+    var(--kit-secondary) 270deg
+  );
+}
+.retro-match-player.kit-panel .retro-player-shirt {
+  background: linear-gradient(
+    90deg,
+    var(--kit-primary) 0 28%,
+    var(--kit-secondary) 28% 72%,
+    var(--kit-primary) 72%
+  );
+}
+.retro-match-player.kit-band .retro-player-shirt {
+  background: linear-gradient(
+    0deg,
+    var(--kit-primary) 0 35%,
+    var(--kit-secondary) 35% 60%,
+    var(--kit-primary) 60%
+  );
+}
+.retro-match-player.kit-cross .retro-player-shirt {
+  background:
+    linear-gradient(
+      90deg,
+      transparent 40%,
+      var(--kit-secondary) 40% 60%,
+      transparent 60%
+    ),
+    linear-gradient(
+      0deg,
+      var(--kit-primary) 0 40%,
+      var(--kit-secondary) 40% 60%,
+      var(--kit-primary) 60%
+    );
+}
+.retro-match-player.kit-chevron .retro-player-shirt {
+  background:
+    linear-gradient(
+        155deg,
+        transparent 42%,
+        var(--kit-secondary) 43% 57%,
+        transparent 58%
+      )
+      left / 50% 100% no-repeat,
+    linear-gradient(
+        205deg,
+        transparent 42%,
+        var(--kit-secondary) 43% 57%,
+        transparent 58%
+      )
+      right / 50% 100% no-repeat,
+    var(--kit-primary);
+}
+.retro-match-player.kit-sleeves .retro-player-arm {
+  border-top-color: var(--kit-secondary);
+}

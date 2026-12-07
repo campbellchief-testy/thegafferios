@@ -1,0 +1,49 @@
+{
+  "format_version": 1,
+  "clubs": {
+    "Premier League": [
+      "Ashford Athletic", "Bramley Town", "Calder Rovers", "Dunwich City",
+      "Eversham United", "Foxbridge", "Greycastle City", "Hartmere",
+      "Ironford", "Juniper Albion", "Kingsport Wanderers", "Loxley Town",
+      "Marlowe County", "Northstead", "Oakminster", "Penrose United",
+      "Queensbridge", "Redwick City", "Stonehaven", "Thornbury Rovers"
+    ],
+    "Championship": [
+      "Alderwich", "Bellford Athletic", "Creston Town", "Deeping Rangers",
+      "Eastmarsh", "Fairbourne City", "Grafton United", "Highfield",
+      "Ivybridge Rovers", "Kirkdale", "Langford Town", "Merechester",
+      "Newcombe Athletic", "Oldbury", "Portminster", "Quarryside",
+      "Ravenscroft", "Southam City", "Telford Park", "Upton Albion",
+      "Vale Wanderers", "Westcombe", "Yarrow Town", "Zephyr United"
+    ],
+    "League One": [
+      "Amberley", "Bracken City", "Chesterfield Vale", "Draycott",
+      "Elmsworth", "Fenwick Athletic", "Glenborough", "Holmstead Town",
+      "Inglemere", "Jarrow Rovers", "Kelston United", "Lowminster",
+      "Moorland City", "Netherfield", "Orchard Park", "Priory Town",
+      "Ridgewell", "Seabourne", "Templeford Athletic", "Upperton",
+      "Vanguard City", "Wheatley Rovers", "Yewbury", "Zetland Town"
+    ],
+    "League Two": [
+      "Arden Town", "Brookmere", "Candleford City", "Dalehurst",
+      "Easthaven Rovers", "Fleetwick", "Grange Athletic", "Hillcross",
+      "Isleford", "Junction Town", "Kensham", "Linton Borough",
+      "Millcaster", "Norwood United", "Ottershaw", "Pinehurst City",
+      "Rookery Town", "Stonemill", "Trent Vale", "Union Athletic",
+      "Victoria Rovers", "Woodchurch", "Yaxley United", "Zenith Borough"
+    ]
+  },
+  "national_league": [
+    "Abbey Rangers", "Bexhill Borough", "Coppergate", "Darnley Town",
+    "Emberford", "Fallowfield", "Greenbank", "Harbour City",
+    "Inkerman Athletic", "Jubilee Town", "Kingfisher", "Longbridge",
+    "Meadow Park", "Northgate", "Oakhill", "Pemberton",
+    "Quayside Rovers", "Rosewood", "Stamford Vale", "Tower Hamlets",
+    "Unity Town", "Victoria Park", "Willowbank", "Yorkfield"
+  ],
+  "fa_qualifiers": [
+    "Acorn Town", "Beacon Rovers", "Castle End", "Docklands",
+    "Elm City", "Foundry Athletic", "Garden Village", "Heathside",
+    "Imperial Town", "Kestrel United", "Lakeside", "Market Rovers"
+  ]
+}
