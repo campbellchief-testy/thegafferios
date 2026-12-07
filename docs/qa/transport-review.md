@@ -10,7 +10,7 @@ Independent QA production build passed. All89 tests passed across5files:46captur
 
 BUG-003: the first uncommitted module declared string career IDs and compared them strictly with the saved response. The actual CareerController returns the integer Eloquent key and existing PlayerGame uses numeric IDs. Consequently a legitimate response `{career:{id:1,version:4},state:{...}}` could not be accepted for a string ID, trapping recovery. Fictional `career-1` response data in the first tests hid this mismatch.
 
-QA identified the mismatch against the actual controller/model; the developer confirmed a failing real-integer response regression before fixing it. The corrected boundary uses positive safe integer career IDs throughout, rejects zero/negative/fractional/unsafe/NaN IDs before dispatch, preserves wrong-career checks and passes the actual numeric-response case. Request fault examples now use syntactically valid UUIDs and bid player keys. This is fixed and independently verified on the exact candidate above; integration/commit identity remains the coordinator's record.
+QA identified the mismatch against the actual controller/model; the developer confirmed a failing real-integer response regression before fixing it. The corrected boundary uses positive safe integer career IDs throughout, rejects zero/negative/fractional/unsafe/NaN IDs before dispatch, preserves wrong-career checks and passes the actual numeric-response case. Request fault examples now use syntactically valid UUIDs and bid player keys. This is fixed and independently verified on the exact candidate above. Coordinator records transport commit `7fc8890`, integrated as `17f619d`.
 
 ## Independent design review
 

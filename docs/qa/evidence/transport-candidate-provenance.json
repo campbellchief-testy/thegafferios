@@ -15,5 +15,7 @@
     "durable process-death recovery",
     "physical devices",
     "full-career journey"
-  ]
+  ],
+  "fix_commit": "7fc8890",
+  "coordinator_integration_commit": "17f619d"
 }

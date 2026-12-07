@@ -27,5 +27,7 @@
       "assertions": 2598,
       "status": "developer-reported pass, not independent QA execution"
     }
-  }
+  },
+  "fix_commit": "67c6370",
+  "coordinator_reported_commit_scope": "isolated live-web delivery branch; not deployed; existing malformed saved worlds not repaired"
 }

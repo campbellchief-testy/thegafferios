@@ -206,7 +206,7 @@
       "criterion": "TASK-015/034/035/052 world movement invariant",
       "severity": "P1",
       "owner": "backend developer/domain owner",
-      "status": "fixed and independently verified on isolated backend candidate; integration/commit identity pending",
+      "status": "closed on independently verified backend fix67c6370; not deployed; existing malformed saves not repaired",
       "evidence": "evidence/captured-euro-exchange-probe.json",
       "details": "defects.md",
       "fixed_evidence": "evidence/bug002-fixed-candidate.json"
@@ -216,7 +216,7 @@
       "criterion": "TASK-004/013 actual numeric ID and refresh contract",
       "severity": "P1 for future connected recovery",
       "owner": "iOS developer",
-      "status": "fixed and independently verified on disconnected candidate; integration/commit identity pending",
+      "status": "closed on independently verified transport7fc8890, integrated17f619d; disconnected scope",
       "evidence": "transport-review.md"
     }
   ],
