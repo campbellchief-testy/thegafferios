@@ -20,7 +20,8 @@
       "exit_code": 0,
       "transformed_modules": 55,
       "report_cases": 14,
-      "initial_javascript_bytes": 288320
+      "initial_javascript_bytes": 288328,
+      "initial_javascript_sha256": "ea8f01d0fb3b485aaf3fa184ee6307f922b47241aa25dc47c1decdaeeb517275"
     },
     {
       "command": "npm test",
