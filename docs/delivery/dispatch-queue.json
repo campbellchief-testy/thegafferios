@@ -1,6 +1,6 @@
 {
   "standing_authorization": "Commit every delivery slice and keep coordinating/developing across M0-M9; final launch remains separately authorized.",
-  "integration_baseline": "3f8fc64d6e379ba0fc269b13ccb42d3e3587f255",
+  "integration_baseline": "80ddbac344cd548b46ebacfc043521b2aeb15f8d",
   "packets": [
     {
       "id": "FOUNDATION-001",
@@ -251,7 +251,7 @@
     {
       "id": "NATIVE-LOAD-PORT-009",
       "owner": "iOS,QA,coordinator",
-      "state": "Activated iOS after committed API008 and standalone LoadFlow/QA handoff; typed private adapter code in progress. No UI or app write enablement",
+      "state": "Corrected six-file candidate frozen after strict401/402 response review; developer90focused checks+103broker checks and Mac/iOS SDK sourcechecks pass, independent QA pending. No app target/UI/write exposure",
       "tasks": [
         "TASK-007",
         "TASK-010",
@@ -273,6 +273,37 @@
         "TASK-021"
       ],
       "scope": "Inspect optional client nonce, canonical accepted intent and atomic existing-snapshot receipt options, collisions/version ordering/retention/legacy counters; return exact reviewable contract before code",
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "API-NATIVE-LOAD-FIXTURE-009",
+      "owner": "backend,coordinator,QA",
+      "state": "Queued named isolated test-only packet; manager sent scope, root activation after slot available",
+      "tasks": [
+        "TASK-005",
+        "TASK-010",
+        "TASK-013",
+        "TASK-014"
+      ],
+      "scope": "Opt-in actual owned-career/credit fixture plus fixed-upstream allowlisted same-origin passthrough session/read relay; internal exact-load before-forward/after-commit socket-drop arms; preserve existing serve/proof modes, no runtime business changes",
+      "contract": "native-load-wire-proof-packet.md",
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "NATIVE-LOAD-WIRE-010",
+      "owner": "iOS,coordinator,QA",
+      "state": "Ready scoped next proof after committed PORT009 and fixture/relay handoffs",
+      "tasks": [
+        "TASK-005",
+        "TASK-007",
+        "TASK-010",
+        "TASK-013",
+        "TASK-014"
+      ],
+      "scope": "ActualFoundation privateport+realtempjournal ordinaryload/loss/receiptack/freecontinuation/separateprocess resume against controlledAPI008; mocksecurestore limitation explicit, no UI/game-write enablement",
+      "contract": "native-load-wire-proof-packet.md",
       "commit_required": true,
       "whole_tasks_accepted": false
     }
@@ -308,12 +339,14 @@
     "load_flow_branch": "4b1c3e3",
     "load_flow_main": "b510475",
     "load_flow_qa_branch": "b2a878b",
-    "load_flow_qa_main": "3f8fc64"
+    "load_flow_qa_main": "3f8fc64",
+    "simulator_watchdog_environment_review": "80ddbac"
   },
   "environment_gates": [
-    "User returned after Mac restart and resumed delivery; prior temporary simulator-contention hold is over. Root serializes heavy suites and simulator attempts on8GB host.",
-    "Use one simulator/device at a time. Actual iOS/device/Keychain/trusted frame/secure-randomness/connected-career acceptance remains open; no new pass inferred from restart.",
-    "Actual pinned bridge Mac UI/manual/replay subset is recorded separately; local HTTP and mock/temporary-store evidence is not production TLS or full gameplay acceptance."
+    "Root serializes heavy compilation/native checks on the8GB Mac; one simulator/device at a time, no blanket development pause.",
+    "Controlled simulator observed powered off at checkpoint; Device Hub Start/inspector confirms no Gaffer runtime acceptance from that state.",
+    "Sanitized MobileCal watchdog evidence is an environment observation, not a Gaffer crash or game-test result.",
+    "Current actual Keychain/WK/UI/secure-randomness/iOS/device/full-journey and productionTLS gates remain separate from source/mock/localHTTP checks."
   ],
   "gating_decisions": [
     "All create/match/economy/season/manualsave/commerce command families remain disabled in native app.",
