@@ -1,0 +1,70 @@
+{
+  "reviewer": "independent QA",
+  "status": "PASS bounded nativeUI source/drivercandidate",
+  "candidate_commit": "514fa89bf9312d79427b2c5aa1742a71e7736274",
+  "source_hashes": {
+    "app/apple/NativeAppleSession/AppleReadiness.swift": "950bd1a91685ac3038c42464e32ece9b0d567c7dca703d3cd601c76715a4ccf1",
+    "app/apple/NativeAppleSession/AppleSessionDriver.swift": "2fd53c258acc0b5ca4c3c346df377dbabca8265f4d7c123abb3efd8e93ee8d1c",
+    "app/apple/NativeAppleSession/README.md": "d5ee98fb2ed8c536225c708f53afebb566a349a183f32294d4b3792a35ef867b",
+    "app/apple/NativeAppleSessionTests/AppleSessionTests.swift": "bbce01e0c93e2e3d134630594767c9a97f4d9dd263e91f0605e4e8d549018e50",
+    "app/apple/NativeSession/SessionBroker.swift": "f2d74c178752b168f20b59611a1ed012e8dfbe7aedcae49b34da303dfb052e65",
+    "app/apple/NativeSession/SessionSecretStore.swift": "32199d195fc9957e9e838f5cecde8a4750bb0f16f03595b5c2f191646de7b647",
+    "app/apple/TheGaffer.xcodeproj/project.pbxproj": "ed13c61301ee01c14d2a3c0c92b51b876ef87f4efcba6226baf87a313d6c1b2a",
+    "app/apple/TheGaffer/AppleSystemAuthorization.swift": "404fe6330d09bc0e1272e037291ef28126020996c354e1dbafd91fee2a679b11",
+    "app/apple/TheGaffer/NativeConnection.swift": "84a53757db9912444b5c46b32fc3ccbd7e2ef3cc579952cf0c539101909c9950",
+    "app/apple/TheGaffer/ReadOnlyWebBridge.swift": "5d57c55c1400fe65fdacb21400cd460aa1a8e0b9586089cb0a508ba0ed455021",
+    "app/apple/TheGaffer/TheGafferApp.swift": "bbc449c9648e76b325669e3042bd6fe76a00b15f1e80cee6f1a6f9abe81eb5ca",
+    "app/apple/test-native-apple-session.sh": "583ef7310a17fb6cbdd98320871e258d354afe11807660b61563b033051ffb99"
+  },
+  "dependency_hashes": {
+    "app/apple/NativeAppleAuth/AppleAuthCoordinator.swift": "f91b2f291020b15e74c946aab95b22ac3045ecd38cd90e7219b0bcb53381792a",
+    "app/apple/NativeAppleAuth/AppleAuthModels.swift": "4f515bb43ea98a73c23b9d6d15ee01104f21cff5b739523a1b8d5a04f41afe43",
+    "app/apple/NativeAppleAuth/AppleAuthWire.swift": "85ffc96bcd3a65574f001b838ef49ad6d6d06e94dc96afa2f8f90ed7683e2d7d",
+    "app/apple/NativeAppleSession/AppleReadiness.swift": "950bd1a91685ac3038c42464e32ece9b0d567c7dca703d3cd601c76715a4ccf1",
+    "app/apple/NativeAppleSession/AppleSessionDriver.swift": "2fd53c258acc0b5ca4c3c346df377dbabca8265f4d7c123abb3efd8e93ee8d1c",
+    "app/apple/NativeSession/PrivateCookies.swift": "49766c1161ac787034673721a46763041a5716c47f0ab3724623a2a5ce0cadca",
+    "app/apple/NativeSession/ReadBridgeRequest.swift": "2c7417f5b6c7cc4bc3931777843f6a8e76bd2245a0435e1a538284b70b9deb94",
+    "app/apple/NativeSession/SessionBroker.swift": "f2d74c178752b168f20b59611a1ed012e8dfbe7aedcae49b34da303dfb052e65",
+    "app/apple/NativeSession/SessionHTTP.swift": "2d22b62c94702e2cc152e9f654a3777b596beabda57d33cc210d185cd1bb2bc9",
+    "app/apple/NativeSession/SessionPolicy.swift": "be4b7d029046be9296f91378341e04bb4d22127768ba2e87cb4b710a5071aa72",
+    "app/apple/NativeSession/SessionSecretStore.swift": "32199d195fc9957e9e838f5cecde8a4750bb0f16f03595b5c2f191646de7b647",
+    "app/apple/TheGaffer/AppleSystemAuthorization.swift": "404fe6330d09bc0e1272e037291ef28126020996c354e1dbafd91fee2a679b11",
+    "app/apple/TheGaffer/NativeConnection.swift": "84a53757db9912444b5c46b32fc3ccbd7e2ef3cc579952cf0c539101909c9950",
+    "app/apple/TheGaffer/ReadOnlyWebBridge.swift": "5d57c55c1400fe65fdacb21400cd460aa1a8e0b9586089cb0a508ba0ed455021",
+    "app/apple/TheGaffer/TheGafferApp.swift": "bbc449c9648e76b325669e3042bd6fe76a00b15f1e80cee6f1a6f9abe81eb5ca"
+  },
+  "independent_execution": {
+    "result": "67checksPASS",
+    "kind": "Exacttemporarysourcecopy, SDKcompiled Foundation driver/broker/URLProtocol/injectedauthorizer/providerstate/mocksecurestore",
+    "log": "apple014-ui-independent.log",
+    "command": "DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer ./test-native-apple-session.sh"
+  },
+  "source_review": [
+    "OfficialASAuthorizationAppleIDButton inplatformwrapper, enabledstate propagation/currentactualwindow anchor",
+    "ChallengepreparedbeforeAScontroller; exactcontroller/state/nonce/anchor/context callbackguards andcancellation",
+    "Ownsystemsheet inactiveignored whilepresenting; background/lost/unrelatedinactive hidegame/cancel, activefree revalidation",
+    "OnlyopaqueAppleuserID addedtoexisting scopedThisDeviceOnly SavedSession; status/WebKit do not exposeID/token/code",
+    "Providerstate thenexactstoredappidentity thenfreshwallet beforegameReadiness; providererror notpositive restore",
+    "Readinessbindsserver/account/epoch andguardsnativebridge reads/finalreturn",
+    "Knownreadwalletfailure retainsverifiedaccount buthidesgame; nojournalclear/authPOSTretry",
+    "Passwordformremoved; nil/mismatchedconfig failsclosed, no capability/entitlementchange",
+    "Actualproject includesdriver/readiness/systemauthorization sources; plutilPASS"
+  ],
+  "attributed_developer_checks": [
+    "103sessioncompat frozenPASS",
+    "181transport duringdevelopment beforefinalAppleIDrestorestrictness",
+    "FullMac14DEBUG/iOS17simRelease sourcegraph checks0/no diagnostics"
+  ],
+  "open_runtime_gates": [
+    "Actualofficialbutton/presentation/scene behavior observation",
+    "ActualAppleprovider/systemauthorization/token exchange/signing/capability",
+    "ActualKeychain freshprocess/device restore/credentialstate/revocation",
+    "ActualtrustedWKframe/accountswitch runtime",
+    "Connected500signup/library/loadedOffice/firstfriendlyjourney"
+  ],
+  "not_changed": [
+    "No client/gameplaywrite unlock inthisslice",
+    "Defaultserver/clientunconfigured",
+    "No runtimefixtureauthorizer/trustselector introduced"
+  ]
+}
