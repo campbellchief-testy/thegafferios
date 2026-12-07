@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "family": "career-load",
+  "algorithm": "sha256-ascii-preimage-v1",
+  "final_newline_required": true,
+  "vectors": [
+    {
+      "account_id": 1,
+      "career_id": 7,
+      "idempotency_key": "01234567-89ab-4cde-8fab-0123456789ab",
+      "preimage_utf8": "career-load:v1\nuser=1\ncareer=7\nidempotency_key=01234567-89ab-4cde-8fab-0123456789ab\n",
+      "intent_sha256": "e175a42a8983b384bdd545c58122b8cd1c7639a3f2a7a67e8066d17ddd5ca122"
+    },
+    {
+      "account_id": 1,
+      "career_id": 7,
+      "idempotency_key": "01234567-89AB-4CDE-8FAB-0123456789AB",
+      "preimage_utf8": "career-load:v1\nuser=1\ncareer=7\nidempotency_key=01234567-89AB-4CDE-8FAB-0123456789AB\n",
+      "intent_sha256": "87674bc188909bb5f8fbed8787b3c805347a066bb77743896ec85373a7f923b7"
+    },
+    {
+      "account_id": 42,
+      "career_id": 103,
+      "idempotency_key": "00000000-0000-4000-8000-000000000001",
+      "preimage_utf8": "career-load:v1\nuser=42\ncareer=103\nidempotency_key=00000000-0000-4000-8000-000000000001\n",
+      "intent_sha256": "99e0718e321f7498fb96e62690f73dff68b5b83d27b851c09a5a9204bbf73917"
+    }
+  ]
+}
