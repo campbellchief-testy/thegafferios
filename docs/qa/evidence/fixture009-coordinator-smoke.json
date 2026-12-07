@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "scope": "guarded native-load test infrastructure; not Foundation/journal/UI acceptance",
+  "fixture_config": {
+    "application_base": "http://127.0.0.1:18766/",
+    "api_base": "http://127.0.0.1:18766/api/v1/",
+    "session_cookie_name": "gaffer_probe_session",
+    "scenarios": {
+      "success": {
+        "email": "native_success@session-probe.example.test",
+        "account_id": 9,
+        "career_id": 1,
+        "idempotency_key": "00000000-0000-4000-8000-000000009901",
+        "opening_balance": 2,
+        "opening_version": 1
+      },
+      "after_commit": {
+        "email": "native_after_commit@session-probe.example.test",
+        "account_id": 10,
+        "career_id": 2,
+        "idempotency_key": "00000000-0000-4000-8000-000000009902",
+        "opening_balance": 2,
+        "opening_version": 1
+      },
+      "before_forward": {
+        "email": "native_before_forward@session-probe.example.test",
+        "account_id": 11,
+        "career_id": 3,
+        "idempotency_key": "00000000-0000-4000-8000-000000009903",
+        "opening_balance": 2,
+        "opening_version": 1
+      },
+      "process_resume": {
+        "email": "native_process_resume@session-probe.example.test",
+        "account_id": 12,
+        "career_id": 4,
+        "idempotency_key": "00000000-0000-4000-8000-000000009904",
+        "opening_balance": 2,
+        "opening_version": 1
+      }
+    }
+  },
+  "source": {
+    "revision": "f4dd4320a8a1b062e6c21c3c655caa239806b800",
+    "sha256": {
+      "tools/session_probe.php": "f7d49a71c5d8d0dc2b9cf41690288e9675c6993eec52a6efe41772d3c6989687",
+      "tools/test_real_session.py": "8757e3d5e897289b19256c9edcd2d7a8d90ed730f83b4cdca460e8e15a9bcdc0",
+      "backend/routes/web.php": "59c5f71e61d1ec78ff577f8f090a0a85010b604e754f4e3ab248b5f73e8ace8d",
+      "backend/app/Http/Controllers/Api/V1/Auth/LoginController.php": "2a8ce6da8fc096350f77bb3d9eaa194a3523bf60d1bdb95edc18df920ba5be4a",
+      "backend/app/Http/Controllers/Api/V1/Auth/LogoutController.php": "461f8d7c9fcddb3d4957ec7c5df170a987397389194920cb7c017d83150afa90",
+      "backend/app/Http/Middleware/EnsureActiveAccount.php": "c91ee32c9215703d7b79c26476f377c4fe14cd5e6caceca05d883f807e24158b",
+      "backend/app/Application/Identity/SessionRevoker.php": "83ce466d0e792f22ae0353a029b56667eaa777a026db84b9c50edc360eea506a",
+      "backend/config/session.php": "64272cfbef6f47c65bf857f1c5b1e853700c0d0278de46b86663fd83ef4aeed8",
+      "backend/bootstrap/app.php": "de886cc1e8e09d9d3d81ca43c292eb32a8fda2472690edd2bbd5a2c4db9f21ba",
+      "backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestForgery.php": "d636885af0f2c06d244a2dfb9ae754af89694c8e9f099ca94946cf5e37bbf04d",
+      "tools/native_load_fixture.py": "b600c0306d4fcaf9c7f14957806e779ed34170568b52a61a0241db285f2f9be7",
+      "tools/native_load_relay.py": "ec551e709b8ad4875a36a370203e3e7ba3117499f724ef00ea2fc68bfaf55b9b",
+      "backend/app/Application/Careers/CareerService.php": "08ef418bc9f23ebc267c3c7243610b22754a8e6f866343c45994b8dbc982a5bb",
+      "backend/app/Application/Credits/CreditService.php": "44183b6c65cb250d8095ab72fa5f49c4cecbe80cdca1e12924fbf663de9ab7f2",
+      "backend/app/Http/Controllers/Api/V1/CareerLoadController.php": "3af3165e0159ccbc1ea1c7b0d97d803269e39d6d3f3bb4ec611a5acb51414364"
+    }
+  },
+  "baseline": {
+    "success": {
+      "balance": 2,
+      "unlimited": false,
+      "ledger": [
+        {
+          "type": "administrator_adjustment",
+          "amount": 2,
+          "balance_after": 2
+        }
+      ],
+      "careers": [
+        {
+          "id": 1,
+          "version": 1,
+          "head_version": 1,
+          "snapshot_count": 1,
+          "manual_slots": []
+        }
+      ]
+    },
+    "after_commit": {
+      "balance": 2,
+      "unlimited": false,
+      "ledger": [
+        {
+          "type": "administrator_adjustment",
+          "amount": 2,
+          "balance_after": 2
+        }
+      ],
+      "careers": [
+        {
+          "id": 2,
+          "version": 1,
+          "head_version": 1,
+          "snapshot_count": 1,
+          "manual_slots": []
+        }
+      ]
+    },
+    "before_forward": {
+      "balance": 2,
+      "unlimited": false,
+      "ledger": [
+        {
+          "type": "administrator_adjustment",
+          "amount": 2,
+          "balance_after": 2
+        }
+      ],
+      "careers": [
+        {
+          "id": 3,
+          "version": 1,
+          "head_version": 1,
+          "snapshot_count": 1,
+          "manual_slots": []
+        }
+      ]
+    },
+    "process_resume": {
+      "balance": 2,
+      "unlimited": false,
+      "ledger": [
+        {
+          "type": "administrator_adjustment",
+          "amount": 2,
+          "balance_after": 2
+        }
+      ],
+      "careers": [
+        {
+          "id": 4,
+          "version": 1,
+          "head_version": 1,
+          "snapshot_count": 1,
+          "manual_slots": []
+        }
+      ]
+    }
+  },
+  "relay": {
+    "calls": [
+      {
+        "sequence": 1,
+        "label": "bootstrap",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 2,
+        "label": "login",
+        "scenario": "success",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 3,
+        "label": "identity",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 4,
+        "label": "library",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 5,
+        "label": "credits",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 6,
+        "label": "career",
+        "scenario": "success",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 7,
+        "label": "load",
+        "scenario": "success",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 8,
+        "label": "receipt",
+        "scenario": "success",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 9,
+        "label": "career",
+        "scenario": "success",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 10,
+        "label": "credits",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 11,
+        "label": "logout",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 12,
+        "label": "bootstrap",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 13,
+        "label": "login",
+        "scenario": "after_commit",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 14,
+        "label": "identity",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 15,
+        "label": "library",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 16,
+        "label": "credits",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 17,
+        "label": "career",
+        "scenario": "after_commit",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 18,
+        "label": "load",
+        "scenario": "after_commit",
+        "forwarded": true,
+        "status": 200,
+        "drop": "after-commit"
+      },
+      {
+        "sequence": 19,
+        "label": "receipt",
+        "scenario": "after_commit",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 20,
+        "label": "career",
+        "scenario": "after_commit",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 21,
+        "label": "credits",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 22,
+        "label": "logout",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 23,
+        "label": "bootstrap",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 24,
+        "label": "login",
+        "scenario": "before_forward",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 25,
+        "label": "identity",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 26,
+        "label": "library",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 27,
+        "label": "credits",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 28,
+        "label": "career",
+        "scenario": "before_forward",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 29,
+        "label": "load",
+        "scenario": "before_forward",
+        "forwarded": false,
+        "status": null,
+        "drop": "before-forward"
+      },
+      {
+        "sequence": 30,
+        "label": "receipt",
+        "scenario": "before_forward",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 31,
+        "label": "career",
+        "scenario": "before_forward",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 32,
+        "label": "credits",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 33,
+        "label": "logout",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 34,
+        "label": "bootstrap",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 35,
+        "label": "login",
+        "scenario": "process_resume",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 36,
+        "label": "identity",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 37,
+        "label": "library",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 38,
+        "label": "credits",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 39,
+        "label": "career",
+        "scenario": "process_resume",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 40,
+        "label": "load",
+        "scenario": "process_resume",
+        "forwarded": true,
+        "status": 200,
+        "drop": "after-commit"
+      },
+      {
+        "sequence": 41,
+        "label": "receipt",
+        "scenario": "process_resume",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 42,
+        "label": "career",
+        "scenario": "process_resume",
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 43,
+        "label": "credits",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      },
+      {
+        "sequence": 44,
+        "label": "logout",
+        "scenario": null,
+        "forwarded": true,
+        "status": 200,
+        "drop": null
+      }
+    ],
+    "loads": {
+      "success": {
+        "caller_attempts": 1,
+        "upstream_forwards": 1,
+        "fault_drops": 0,
+        "unexpected_resends": 0,
+        "upstream_statuses": [
+          200
+        ],
+        "withheld_bytes": 0
+      },
+      "after_commit": {
+        "caller_attempts": 1,
+        "upstream_forwards": 1,
+        "fault_drops": 1,
+        "unexpected_resends": 0,
+        "upstream_statuses": [
+          200
+        ],
+        "withheld_bytes": 115
+      },
+      "before_forward": {
+        "caller_attempts": 1,
+        "upstream_forwards": 0,
+        "fault_drops": 1,
+        "unexpected_resends": 0,
+        "upstream_statuses": [],
+        "withheld_bytes": 0
+      },
+      "process_resume": {
+        "caller_attempts": 1,
+        "upstream_forwards": 1,
+        "fault_drops": 1,
+        "unexpected_resends": 0,
+        "upstream_statuses": [
+          200
+        ],
+        "withheld_bytes": 115
+      }
+    }
+  },
+  "backend_effects": {
+    "success": {
+      "balance": 1,
+      "unlimited": false,
+      "ledger": [
+        {
+          "type": "administrator_adjustment",
+          "amount": 2,
+          "balance_after": 2
+        },
+        {
+          "type": "career_load_consumption",
+          "amount": -1,
+          "balance_after": 1
+        }
+      ],
+      "careers": [
+        {
+          "id": 1,
+          "version": 1,
+          "head_version": 1,
+          "snapshot_count": 1,
+          "manual_slots": []
+        }
+      ]
+    },
+    "after_commit": {
+      "balance": 1,
+      "unlimited": false,
+      "ledger": [
+        {
+          "type": "administrator_adjustment",
+          "amount": 2,
+          "balance_after": 2
+        },
+        {
+          "type": "career_load_consumption",
+          "amount": -1,
+          "balance_after": 1
+        }
+      ],
+      "careers": [
+        {
+          "id": 2,
+          "version": 1,
+          "head_version": 1,
+          "snapshot_count": 1,
+          "manual_slots": []
+        }
+      ]
+    },
+    "before_forward": {
+      "balance": 2,
+      "unlimited": false,
+      "ledger": [
+        {
+          "type": "administrator_adjustment",
+          "amount": 2,
+          "balance_after": 2
+        }
+      ],
+      "careers": [
+        {
+          "id": 3,
+          "version": 1,
+          "head_version": 1,
+          "snapshot_count": 1,
+          "manual_slots": []
+        }
+      ]
+    },
+    "process_resume": {
+      "balance": 1,
+      "unlimited": false,
+      "ledger": [
+        {
+          "type": "administrator_adjustment",
+          "amount": 2,
+          "balance_after": 2
+        },
+        {
+          "type": "career_load_consumption",
+          "amount": -1,
+          "balance_after": 1
+        }
+      ],
+      "careers": [
+        {
+          "id": 4,
+          "version": 1,
+          "head_version": 1,
+          "snapshot_count": 1,
+          "manual_slots": []
+        }
+      ]
+    }
+  },
+  "smoke_result": "PASS",
+  "smoke_executor": "Delivery coordinator executed the exact frozen Python HTTP fixture/relay smoke on the host; not native Foundation, journal, Keychain, WebKit or UI execution.",
+  "independent_record_validation": "Backend agent checked all recorded source hashes,44 calls, stage statuses/drop/withheld markers, zero resends and persisted ledger/head/snapshot summaries; QA review remains separate."
+}

@@ -1,0 +1,26 @@
+{
+  "result": "Bounded fixture HTTP infrastructure PASS; not nativeFoundation/journal/UI",
+  "execution": "Coordinator Python HTTP smoke; QA independently inspectedsource/counters/effects/hashes, no smoke rerun",
+  "recorded_source_hashes_verified": 15,
+  "seven_delivery_file_hashes_verified": true,
+  "attribution_packaging_only": "Only smoke_executor label replaced and independent validation metadata added; originaloutcomes/countersunchanged",
+  "relay_calls": 44,
+  "caller_attempts_per_scenario": 1,
+  "upstream_forwards": [
+    1,
+    1,
+    0,
+    1
+  ],
+  "unexpected_resends": 0,
+  "fault_markers": "success no drop/bytes; beforeforward one drop/no forward/status/bytes; after/process one upstream200/one drop/positive115bytes withheld; no denied/relay_error",
+  "balances": [
+    1,
+    1,
+    2,
+    1
+  ],
+  "heads_and_snapshot_counts_unchanged_at1": true,
+  "raw_coordinator_record_sha256": "cee618a3b648329406fdb30eb0274ce15391b844b9186bb3d26ea1f98fccc108",
+  "packaged_coordinator_artifact_sha256": "e76bb46ee64a1e0145693a5c7c3e77c07561e1e08c920f7feec87df0f28a208a"
+}
