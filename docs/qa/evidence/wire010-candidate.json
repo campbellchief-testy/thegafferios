@@ -1,0 +1,40 @@
+{
+  "candidate_path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/ios/app/apple",
+  "candidate_base_revision": "6ac638cc4b721ee920dd6e02ce7ea1325d2c2224",
+  "qa_snapshot": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/qa-load-wire-final",
+  "source_sha256": {
+    "test-native-load-wire.sh": "6e8c16174435859b8be4f2b9a7ef1e5841f942ca5fce53bafeccd04f7a698b45",
+    "NativeLoadFlow/LoadFlow.swift": "ef515ae1f0fe6c3d86010b686f5039a6b770f8e40e00fc1ebf790e0521ba30a9",
+    "NativeLoadFlow/README.md": "09d923c1a4b8be259e6ded73bdc214fb6d666fcf7423273c8719014b9729107f",
+    "NativeLoadPort/README.md": "339d6969f820e971ad2665654f2988d156c9621b01492353d25611018bbf9f4c",
+    "NativeLoadPort/NativeCareerLoadPort.swift": "1ae9d939428293838204e74e20e8077f36014f61548854bb7e6e62e5b73267fe",
+    "NativeSession/PrivateCookies.swift": "49766c1161ac787034673721a46763041a5716c47f0ab3724623a2a5ce0cadca",
+    "NativeSession/SessionHTTP.swift": "2d22b62c94702e2cc152e9f654a3777b596beabda57d33cc210d185cd1bb2bc9",
+    "NativeSession/SessionBroker.swift": "074f1061c4d4245eb143b554ba3c4155bfd8b9b5789932454424c0c503c24aa3",
+    "NativeSession/README.md": "926757e447fa05ed25faf7977fba6532850c1c523794e3f726b962ee63935184",
+    "NativeSession/SessionSecretStore.swift": "e44a96b2054893806e2ac508de36dc2b5d5f2543fe018d5f2cd152453fb40d41",
+    "NativeSession/ReadBridgeRequest.swift": "2c7417f5b6c7cc4bc3931777843f6a8e76bd2245a0435e1a538284b70b9deb94",
+    "NativeSession/SessionPolicy.swift": "c0793f9de79807a5aacb8e7b0013cf5ec4ed08630b3b27867a5622f3038479f3",
+    "NativeJournal/LoadIntent.swift": "028e75ec8f118bdbb90befcae6fdd62acb5a05ebac3b068dfa11a5100c360c68",
+    "NativeJournal/LoadJournal.swift": "5339592a4e1803d0708a6a32db49dd3aa962c9282151c11ab721de1a0f7da9c1",
+    "NativeJournal/AtomicJournalFile.swift": "8e5f528fa0e11bcdd7c592eb13314dd50795f0942305e0dc2d3826548a54b5d0",
+    "NativeJournal/README.md": "aa08ef647a5223533cd17f2800aea029ae5369320253cce8d92e214f9178e754",
+    "NativeJournal/LoadReceipt.swift": "41c3ed00c6821807b3995d057351652ac103414947c645445a73a599ac731aa1",
+    "NativeLoadPortTests/LivePortProbe.swift": "387c346c5fc34d42b34da845b1013728f689dd4b89aca55b2a47f4fdfe39c543",
+    "NativeLoadPortTests/WIRE010.md": "59ed73e83429660ab8624da0213380c0db7da8b7bf3883a3a9980e685f163b78"
+  },
+  "source_review": "Strict actualreceipt status disambiguation, per-mode logicalcounts, expectedfreshwallet, exactscope/key/processjournal andsecret-safeSIGKILLproof reviewed",
+  "independent_execution": {
+    "scope": "QA source/provenance/counter/effect analysis only; no compile or HTTP rerun",
+    "native_compile": "iOS developer corrected compile-only exit0; actualcoordinatorrun usedmatchingbinary",
+    "actual_wire_executor": "delivery coordinator",
+    "actual_wire_result": "PASS",
+    "subprocess_phases": 7,
+    "planned_SIGKILLs": 3,
+    "fixture_exit_code": 0
+  },
+  "acceptance": "Bounded combined nativeFoundation/typedloadport/realjournal paidload and interruptedresponse/processcontinuation proof; appUI/Keychain/physicaldevice/genericwrites remainopen",
+  "postrun_documentation": "Executed WIRE010.md59ed73e8; attribution-only postrun87e82fdd, code387c346c and runner6e8c1617 unchanged.",
+  "delivered_native_commit": "9bcb37861d0c59028e866fe348c9e8930d721ef6",
+  "integrated_ios_main_commit": "9d7f0e77c88ab01838f8d680d50a0be226420124"
+}

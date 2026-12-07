@@ -1,0 +1,45 @@
+{
+  "result": "Bounded realnativeFoundation/loadport/journalwire proof PASS (coordinator execution)",
+  "independent_execution": "Source/provenance/counter/publichash/privateeffect review only; no rerun",
+  "native_frozen_hashes_verified": 19,
+  "backend_source_hashes_verified": 15,
+  "binary_sha256_verified": "7f88b0d628f7089448c469fe45b4f4927b3b52a20a066dc0289d52842698596e",
+  "postrun_doc_change_only": {
+    "path": "NativeLoadPortTests/WIRE010.md",
+    "executed_doc_sha256": "59ed73e83429660ab8624da0213380c0db7da8b7bf3883a3a9980e685f163b78",
+    "postrun_doc_sha256": "87e82fddc529549fc5c703b64f62869ffda66dd15ea0d43c17884b4b1b11f1e6"
+  },
+  "phases": 7,
+  "native_assertions": 68,
+  "planned_SIGKILL_exits": 3,
+  "relay_calls": 46,
+  "target_callers_each": 1,
+  "forwards": [
+    1,
+    1,
+    0,
+    1
+  ],
+  "unexpected_resends": 0,
+  "paid_debits_total": 3,
+  "unchanged_heads_snapshots": true,
+  "same_intent_public_state_across_process_resume": true,
+  "all7snapshot_effects_verified": true,
+  "fixture_exit_code": 0,
+  "root_orchestration_sha256": "6a81c4f2d3c646283eb5e82e8f671f506811f34d1cf569bca0780c8958bb25ac",
+  "coordinator_record_sha256": "65bf4c52670a07118ad050290944952f4bc9de77a7bf1e8375a0a35bbbf02ea8",
+  "limits": [
+    "Freshauthentication perprocess with memoryonlysecretstore is notKeychainrestore.",
+    "No appUI/WebKitwriteexposure/genericwritefamily/physicaldevice/fulljourney proof."
+  ],
+  "relay_route_tally": {
+    "bootstrap": 7,
+    "login": 7,
+    "identity": 7,
+    "credits": 9,
+    "career": 8,
+    "load": 4,
+    "receipt": 4
+  },
+  "fresh_wallet_GETs_verified": 9
+}
