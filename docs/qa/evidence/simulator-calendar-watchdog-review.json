@@ -1,0 +1,29 @@
+{
+  "source_kind": "User supplied simulator crash attachment; raw report not copied",
+  "source_sha256": "0bc9117aae06c6dd4a18d3ca612271c4121b34e6b1bf2465e1da0643dd67f5af",
+  "independent_report_review": {
+    "process": "MobileCal",
+    "bundle_identifier": "com.apple.mobilecal",
+    "parent": "launchd_sim",
+    "exception": "EXC_CRASH (SIGKILL)",
+    "termination_namespace": "FRONTBOARD",
+    "watchdog_code": "0x8BADF00D",
+    "watchdog_event": "process-launch",
+    "watchdog_visibility": "Background",
+    "wall_clock_allowance_seconds": 30,
+    "reported_total_CPU_percent": 100,
+    "reported_application_CPU_percent": 1,
+    "reported_total_CPU_seconds": 184.47,
+    "reported_application_CPU_seconds": 1.122,
+    "crashed_stack_images": [
+      "dyld",
+      "dyld_sim"
+    ],
+    "gaffer_process_or_frames_identified": false
+  },
+  "interpretation": "Launch-watchdog termination of the simulator Calendar process. Does not establish The Gaffer game-code failure or prove corrupt dyld cache. Reported CPU values are aggregated CPU statistics, not evidence that every host core was saturated.",
+  "coordinator_observation": "After normal simulator restart/reconnect, framebuffer and Home appeared; icons remained placeholders and game installation/runtime verification was still pending at this checkpoint.",
+  "status": "Simulator game runtime acceptance OPEN",
+  "sanitization": "Raw machine/device/incident identifiers, process IDs, paths, addresses and full report omitted.",
+  "apple_reference": "https://developer.apple.com/documentation/xcode/addressing-watchdog-terminations"
+}

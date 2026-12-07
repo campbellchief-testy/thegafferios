@@ -1,0 +1,7 @@
+# Simulator launch-watchdog environment checkpoint
+
+Independent QA inspected the supplied report and recorded only [sanitized facts](evidence/simulator-calendar-watchdog-review.json). It names MobileCal/com.apple.mobilecal under launchd_sim, with a background process-launch watchdog termination after a 30-second wall-clock allowance. The reported CPU statistics are 100% total and 1% application, and the crashed stack contains only dyld_sim/dyld images. The report does not name The Gaffer or identify its frames.
+
+Apple identifies 0x8BADF00D as a watchdog termination and explains that CPU statistics aggregate across cores; low application CPU can indicate waiting on system resources. Apple also cautions that the final backtrace may not contain the underlying cause. Those points support interpreting this as a Calendar simulator launch timeout, without proving a corrupt dyld cache or a game-code defect. [Apple watchdog guidance](https://developer.apple.com/documentation/xcode/addressing-watchdog-terminations).
+
+The coordinator subsequently observed the simulator framebuffer and Home after a normal restart/reconnect, while icons were still placeholders and game installation remained pending. That recovery is coordinator-attributed and is not an iOS game-runtime pass. Simulator game verification remains open. Raw machine/device/incident identifiers, process IDs, paths, addresses and the full report are excluded; no raw report was copied into the QA packet.
