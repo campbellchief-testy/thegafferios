@@ -1,0 +1,3 @@
+POST login JSON500 uncertainAuthentication=true accountCleared=true exactDispatches=true pass=true
+POST logout JSON500 uncertainAuthentication=true accountCleared=true exactDispatches=true pass=true
+POST identityAfterLogin JSON500 uncertainAuthentication=true accountCleared=true exactDispatches=true pass=true

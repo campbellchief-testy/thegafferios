@@ -1,0 +1,25 @@
+{
+  "scope": "Independent QA draft native-core fault reproduction before freeze",
+  "candidate_source": "Snapshot copied from ios worktree before independent compile; moving sibling worktree is not final candidate",
+  "snapshot_path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/qa-native-draft",
+  "sha256": {
+    "PrivateCookies.swift": "49766c1161ac787034673721a46763041a5716c47f0ab3724623a2a5ce0cadca",
+    "SessionHTTP.swift": "2d22b62c94702e2cc152e9f654a3777b596beabda57d33cc210d185cd1bb2bc9",
+    "SessionBroker.swift": "ac991469f3ed8733d4103be9aabeac346b642299a463773ade897711361e1d01",
+    "SessionSecretStore.swift": "e44a96b2054893806e2ac508de36dc2b5d5f2543fe018d5f2cd152453fb40d41",
+    "SessionPolicy.swift": "5451546679d24315a45f81ef8df933fbf74dcc46967355078fdf66d73b84b50d"
+  },
+  "environment": "Xcode27 Beta SDK Mac arm64, Swift5 mode; Foundation URLProtocol, no actual Keychain/WKWebView/liveHTTP",
+  "probe": "docs/qa/checks/probe_native_auth_500.swift",
+  "actual": "POST login JSON500 uncertainAuthentication=false",
+  "exit_code": 1,
+  "expected": "A well-formed500 after mutating login dispatch retains uncertainAuthentication=true; no implicit retry/unlock",
+  "defect": "BUG-006",
+  "status": "open draft candidate; developer notified before final freeze",
+  "extended_probe_sha256": "5b1174fccf08fcb6b9ec5a571b721444ecdd925b545922fdc4334d084ecea7fe",
+  "extended_actual": [
+    "POST login JSON500 uncertainAuthentication=false accountCleared=true exactDispatches=true pass=false",
+    "POST logout JSON500 uncertainAuthentication=false accountCleared=true exactDispatches=true pass=false"
+  ],
+  "extended_exit_code": 1
+}

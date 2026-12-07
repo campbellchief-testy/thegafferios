@@ -1,0 +1,17 @@
+# NATIVE-SESSION-004A — independent headless core review
+
+**Bounded PASS:** independent QA froze the seven executable source/test/runner files, verified sibling handoff hashes and executed86 SDK-compiled Foundation/URLProtocol/mock-store checks. The separate QA-authored probe passes all three uncertain-outcome paths: login500, logout500 and login200 followed by identity500, with exactly the expected dispatch counts and no automatic retry. The core also independently typechecks against the iOS17 simulator target SDK. [Exact candidate](evidence/native004-independent-candidate.json), [86-check output](evidence/native004-independent-core.log), [QA fault output](evidence/native004-independent-auth500.log), [QA probe](checks/probe_native_auth_500.swift). SDK typechecking is not a launched simulator/project/device pass.
+
+## Boundary and recovery review
+
+Release configuration requires HTTPS; loopback HTTP is explicitly DEBUG-only. Application prefix, allowed origins/routes/methods and body/reply limits are enforced; career writes and commerce remain unavailable. URLSession is ephemeral without shared cookie/credential/cache storage, rejects redirects and uses ordinary system trust. Private cookies validate domain/path/security/expiry; Foundation synthetic combined-cookie/Expires parsing and once-decoded CSRF are tested. Bootstrap HTML and Set-Cookie never enter replies. Reply headers are limited to content type and validated request ID.
+
+The actor acquires its gate before awaits, verifies active identity and numeric account before enabling reads, scopes saved sessions to application base/account and rechecks stored cookie attributes. Restore obtains fresh XSRF and verifies the saved account; wrong-account restore clears local state. Sign-in/sign-out server errors, malformed replies, post-login identity failures and secure-store failures retain uncertainty. Strict CFBoolean checks reject numeric/string authentication flags. Known rejection and predispatch failures stay distinct; read500 does not become an unknown authentication write. Explicit local reset permits fresh deliberate intent and truthfully states server revocation is unconfirmed. Domain writes remain disabled; none of these operations acknowledges an unknown career transaction.
+
+## BUG-006 correction
+
+The draft independently failed QA's compiled login/logout JSON500 probe because a nonthrowing reply bypassed the uncertainty guard. [Pinned red evidence](evidence/native004-auth500-red.json). The final actor throws on postdispatch server errors and post-login identity failure; QA's final three-path probe passes. Additional malformed numeric boolean findings were addressed before freeze and covered by developer-authored checks independently rerun in the86-case suite. These are candidate corrections, not observed production faults.
+
+## Required remaining proof
+
+This is an unconnected headless core, not yet included in the Apple app target and exposing no actual WebKit bridge. Keychain implementation compiles; all persistence tests here use a mock store. Actual Keychain restore/clear, Foundation cookies against the real Laravel server, WKFrameInfo/view-binding/navigation enforcement, custom-scheme random APIs, native sign-in UI, cold-process account/domain recovery and iOS/device checks remain open. The separate backend HTTP proof does not establish these native results. No account credentials or native server are enabled by this checkpoint.

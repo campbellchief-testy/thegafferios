@@ -62,3 +62,5 @@ See [first foundation review](first-foundation-review.md), [expanded fixture rev
 - [Real career/save/load credit proof](api005-career-http-review.md): coordinator72actualHTTP checks reviewed independently; cross-owner access denied with BUG-005 envelope mismatch left open.
 
 - BUG-005 corrected candidate: independent eight regression cases/67assertions plus reviewed coordinator72HTTP checks; [exact evidence](evidence/bug005-independent-review.json).
+
+- [Native restricted session core](native004-core-review.md): independent86checks, threeQA-authored fault paths and iOSSDK typecheck; actualKeychain/WK/live/nativejourney gates remain open.

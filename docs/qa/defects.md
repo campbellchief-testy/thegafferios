@@ -76,13 +76,13 @@ Independent QA reran the23focused regression cases (2112assertions) on the isola
 
 ## BUG-004 — newly specified club finance map incorrectly declared as an array
 
-**Severity:** P1 contract candidate; no deployed runtime change. **Owner:** backend developer. **Status:** corrected candidate independently verified, awaiting integration commit identity.
+**Severity:** P1 contract candidate; no deployed runtime change. **Owner:** backend developer. **Status:** closed on backend contract commit `fab26911a38c5e3a244eca9cca95dcb4cf5bba12` after independent verification; deployment not claimed.
 
 QA compared the new EconomyData schema with EconomyService and PlayerGame and found the actual club-name-keyed object declared as an array. Consumers following that type would receive the wrong collection shape. The corrected schema uses object/additionalProperties ClubFinanceSummary, with all seven actual integer fields required. An actual GET regression now checks a non-list club-name map; compiler cases accept the map and reject an array. Independent 26 controller cases / 184 assertions, seven compiler cases and deterministic generation pass. [Exact candidate](evidence/api003-candidate-review.json), [review](api-contracts-003-review.md). No deployed issue or native integration pass is claimed.
 
 ## BUG-005 — real HTTP ownership404 misses shared error envelope
 
-**Severity:** P2 contract/integration mismatch; access remains denied. **Owner:** backend developer. **Status:** corrected candidate independently verified; awaiting backend commit identity.
+**Severity:** P2 contract/integration mismatch; access remains denied. **Owner:** backend developer. **Status:** closed on isolated backend commit `d1edbbba03125e754d92a395081bc5027c930352` after independent verification; deployment not claimed.
 
 **Observed:** real local HTTP cross-owner career show/load/save all return404 with stock `{message: "Not Found"}` instead of shared ApiResponse error envelope. The framework transforms status-bearing policy AuthorizationException into generic HttpException before existing application render callbacks, so feature-test expectations did not establish real HTTP shape. No unauthorized career data or wallet/head/ledger change occurred.
 
@@ -91,3 +91,13 @@ QA compared the new EconomyData schema with EconomyService and PlayerGame and fo
 ### BUG-005 corrected-candidate verification
 
 The existing not-found renderer now accepts HttpException only when status404 and pathapi/*; ownership/Gates/routes are unchanged. Independent eight regression cases/67assertions pass, including all four denied owner operations, unknown career, non-API HTML and existing403/419 formats. Coordinator actual72HTTP checks pass with opaque not_found envelope and request ID matching response header; persisted wallet/ledger/head/state/isolation checks remain intact. QA independently verified every recorded source fingerprint. Developer broader49cases/348assertions are attributed separately. [Exact candidate/results](evidence/bug005-independent-review.json), [real HTTP](evidence/bug005-coordinator-http.json), [independent regression](evidence/bug005-independent-regression.log). Historical pre-fix72check evidence remains unchanged. No deployment/native/full-journey acceptance follows.
+
+## BUG-006 — native draft treats normalized post-dispatch authentication500 as a known outcome
+
+**Severity:** P1 session recovery candidate; no deployed user affected. **Owner:** iOS developer. **Status:** corrected frozen candidate independently verified; awaiting commit identity.
+
+An independently compiled Foundation URLProtocol probe bootstraps a private jar, then returns a well-formed JSON500 for dispatched login. The current actor returns a reply while uncertainAuthentication remains false, because only thrown errors enter its post-dispatch uncertainty guard. A server can commit login/logout and subsequently return500. Mark these outcomes unknown and prevent retry until explicit identity/session handling; apply to both sign-in and logout. This is not a claim that a live server returned such a fault.
+
+[Exact snapshot fingerprints and red outcome](evidence/native004-auth500-red.json), [independent probe](checks/probe_native_auth_500.swift). Final corrected-candidate tests and independent rerun are required before closure; other native trust/Keychain/live gates remain separate.
+
+Final corrected candidate passed86 Foundation/URLProtocol/mock-store checks and the separate QA three-path fault probe. [Bounded review](native004-core-review.md). Strict boolean wire parsing and failed post-login identity confirmation were also corrected before freeze; actual live/native trust and storage gates remain open.

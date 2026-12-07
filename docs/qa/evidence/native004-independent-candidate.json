@@ -1,0 +1,32 @@
+{
+  "candidate_path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/ios/app/apple",
+  "candidate_base": "e70ae1075108552522ea09687380ed019ed9aabf",
+  "qa_frozen_copy": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/qa-native-core-final",
+  "files_sha256": {
+    "NativeSession/PrivateCookies.swift": "49766c1161ac787034673721a46763041a5716c47f0ab3724623a2a5ce0cadca",
+    "NativeSession/SessionHTTP.swift": "2d22b62c94702e2cc152e9f654a3777b596beabda57d33cc210d185cd1bb2bc9",
+    "NativeSession/SessionBroker.swift": "878f6af2bd9fc7e9a6cd988ec66fc91f4728e78d62be3c88ffc8162bb1b935ba",
+    "NativeSession/SessionSecretStore.swift": "e44a96b2054893806e2ac508de36dc2b5d5f2543fe018d5f2cd152453fb40d41",
+    "NativeSession/SessionPolicy.swift": "5451546679d24315a45f81ef8df933fbf74dcc46967355078fdf66d73b84b50d",
+    "NativeSessionTests/CoreTests.swift": "20b6ef82814d792843483cec29af59cf898a248c028fc1564131be1871be1bf2",
+    "test-native-core.sh": "d28e87268778d4ad94acfe0aea3efd96fc31eaa806d9543a69ebf9efeab43662"
+  },
+  "independent_execution": {
+    "SDK": "Xcode27 Beta27A5218g explicitDeveloperDir, Mac arm64 / iOS17simSDK",
+    "Foundation_URLProtocol_mock_store_checks": 86,
+    "QA_auth_fault_scenarios": [
+      "POSTlogin500",
+      "POSTlogout500",
+      "POSTlogin200_followed_by_identity500"
+    ],
+    "all_checks_pass": true,
+    "ios_simulator_SDK_typecheck_exit_code": 0
+  },
+  "integration": "Headless unconnected core not inApple target; no bridge exposed",
+  "limits": [
+    "Actual URLSession against Laravel not run.",
+    "Keychain class compiles; tests use mock storage; actual secure persistence remains unverified.",
+    "WKFrameInfo policy models compile/test only; no actual privileged bridge.",
+    "Customscheme crypto and iOS/device/fulljourney remain open."
+  ]
+}

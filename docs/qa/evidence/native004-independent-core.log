@@ -1,0 +1,3 @@
+Native core policy/cookie checks passed; starting URLProtocol session flow.
+URLProtocol bootstrap passed.
+PASS native session core: 86 checks; Foundation URLProtocol and mock secure store. No actual WKWebView/Keychain/device or live HTTP acceptance.
