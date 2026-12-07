@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "scope": "synthetic public interoperability vectors; never real auth challenges",
+  "nonce_encoding": "base64url canonical unpadded encoding of 32 bytes",
+  "hash_input": "exact UTF-8 nonce response string; do not decode first",
+  "hash_algorithm": "SHA256 lowercase hexadecimal",
+  "vectors": [
+    {
+      "label": "sequential",
+      "synthetic_random_bytes_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "nonce": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+      "nonce_utf8_hex": "41414543417751464267634943516f4c4441304f4478415245684d554652595847426b6147787764486838",
+      "request_nonce_sha256": "ea866a757e4c38babfa8127cbe9a409d3e1f93a00ff1488ff735fcf917afffd0",
+      "decoded_bytes_sha256_not_the_contract": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"
+    },
+    {
+      "label": "zero",
+      "synthetic_random_bytes_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "nonce": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "nonce_utf8_hex": "41414141414141414141414141414141414141414141414141414141414141414141414141414141414141",
+      "request_nonce_sha256": "0f007385b6f9d4b7eeb2748605afe1a984a0a3bfa3f014d09e2a784ce9e5cd1a",
+      "decoded_bytes_sha256_not_the_contract": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    {
+      "label": "ones",
+      "synthetic_random_bytes_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "nonce": "__________________________________________8",
+      "nonce_utf8_hex": "5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f38",
+      "request_nonce_sha256": "225f7e75329dd45aa354975d73987319309393af3a4c6733bc13601a4f1b8796",
+      "decoded_bytes_sha256_not_the_contract": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051"
+    }
+  ]
+}
