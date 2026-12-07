@@ -60,3 +60,5 @@ See [first foundation review](first-foundation-review.md), [expanded fixture rev
 - [Match-input contract correction](api-input004-review.md): independent four controller cases/33assertions and ten compiler cases pass on1dd1828.
 
 - [Real career/save/load credit proof](api005-career-http-review.md): coordinator72actualHTTP checks reviewed independently; cross-owner access denied with BUG-005 envelope mismatch left open.
+
+- BUG-005 corrected candidate: independent eight regression cases/67assertions plus reviewed coordinator72HTTP checks; [exact evidence](evidence/bug005-independent-review.json).

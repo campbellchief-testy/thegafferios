@@ -82,8 +82,12 @@ QA compared the new EconomyData schema with EconomyService and PlayerGame and fo
 
 ## BUG-005 — real HTTP ownership404 misses shared error envelope
 
-**Severity:** P2 contract/integration mismatch; access remains denied. **Owner:** backend developer. **Status:** open; scoped normalization fix authorized separately.
+**Severity:** P2 contract/integration mismatch; access remains denied. **Owner:** backend developer. **Status:** corrected candidate independently verified; awaiting backend commit identity.
 
 **Observed:** real local HTTP cross-owner career show/load/save all return404 with stock `{message: "Not Found"}` instead of shared ApiResponse error envelope. The framework transforms status-bearing policy AuthorizationException into generic HttpException before existing application render callbacks, so feature-test expectations did not establish real HTTP shape. No unauthorized career data or wallet/head/ledger change occurred.
 
 **Required fix/verification:** normalize the actual real HTTP path without weakening404 isolation, add a failing regression before the fix, and rerun real HTTP cross-owner show/load/save plus persisted no-side-effect assertions. Keep intended not-found semantics and avoid exposing ownership details. [Observed exact proof](evidence/api005-coordinator-http.json), [bounded review](api005-career-http-review.md).
+
+### BUG-005 corrected-candidate verification
+
+The existing not-found renderer now accepts HttpException only when status404 and pathapi/*; ownership/Gates/routes are unchanged. Independent eight regression cases/67assertions pass, including all four denied owner operations, unknown career, non-API HTML and existing403/419 formats. Coordinator actual72HTTP checks pass with opaque not_found envelope and request ID matching response header; persisted wallet/ledger/head/state/isolation checks remain intact. QA independently verified every recorded source fingerprint. Developer broader49cases/348assertions are attributed separately. [Exact candidate/results](evidence/bug005-independent-review.json), [real HTTP](evidence/bug005-coordinator-http.json), [independent regression](evidence/bug005-independent-regression.log). Historical pre-fix72check evidence remains unchanged. No deployment/native/full-journey acceptance follows.

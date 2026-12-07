@@ -1,0 +1,43 @@
+{
+  "source_revision": "d7502e30014d354586a1b2bc16d872ae50a6bdc2",
+  "source_hashes": {
+    "tools/session_probe.php": "8c8f48b9c1722be9e06fa03bcee01b631b11af650abfb07249565e1dbb22dab7",
+    "tools/test_real_session.py": "25f204d2adc087c658b0885e4a7ab4f40897c18b3aceae2d410b34d412449653",
+    "backend/routes/web.php": "242b0168f20c15c7edd45759e2ad1a065b62c9f91332259e43afd7275eaa97aa",
+    "backend/app/Http/Controllers/Api/V1/Auth/LoginController.php": "2a8ce6da8fc096350f77bb3d9eaa194a3523bf60d1bdb95edc18df920ba5be4a",
+    "backend/app/Http/Controllers/Api/V1/Auth/LogoutController.php": "461f8d7c9fcddb3d4957ec7c5df170a987397389194920cb7c017d83150afa90",
+    "backend/app/Http/Middleware/EnsureActiveAccount.php": "c91ee32c9215703d7b79c26476f377c4fe14cd5e6caceca05d883f807e24158b",
+    "backend/app/Application/Identity/SessionRevoker.php": "83ce466d0e792f22ae0353a029b56667eaa777a026db84b9c50edc360eea506a",
+    "backend/config/session.php": "64272cfbef6f47c65bf857f1c5b1e853700c0d0278de46b86663fd83ef4aeed8",
+    "backend/bootstrap/app.php": "de886cc1e8e09d9d3d81ca43c292eb32a8fda2472690edd2bbd5a2c4db9f21ba",
+    "backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestForgery.php": "d636885af0f2c06d244a2dfb9ae754af89694c8e9f099ca94946cf5e37bbf04d",
+    "backend/app/Http/Controllers/Api/V1/CareerController.php": "63daa122634586c2fd8282dbca24e68e3b9aac22cbf2d3ffb341c0a01fc5c05d",
+    "backend/app/Http/Controllers/Api/V1/CareerLoadController.php": "c85af66a24ae60b56ca700580e134ad34ba6e3cb6090f29bbb21535dff875711",
+    "backend/app/Http/Controllers/Api/V1/ManualSaveController.php": "de509de75691862bf2c90261032f2db1ef1cffb3607b8d4a0c65671362103cce",
+    "backend/app/Http/Controllers/Api/V1/CreditController.php": "6fa1838884a1552a8f47c2c48aa09afdd14a33947f11279f75f0c1b5c208aa32",
+    "backend/app/Application/Careers/CareerService.php": "837e009117cde61570f39d0dec224e17413e91cbfeab59450b37daeab5ed3ad4",
+    "backend/app/Application/Careers/SnapshotService.php": "faab5b1ee46b03f85b3e67832c2fd43715bc378c25427fb717f928a53526d7f3",
+    "backend/app/Application/Credits/CreditService.php": "44183b6c65cb250d8095ab72fa5f49c4cecbe80cdca1e12924fbf663de9ab7f2",
+    "backend/app/Policies/CareerPolicy.php": "fdac9a92aba7a567f733baa9ac0326f69b069f459271ce7eed095421778ff941",
+    "backend/app/Http/Requests/StoreManualSaveRequest.php": "7ac1a5e4545d9ba5c7d228d185d6f40ed486a79f5c703f98bcf9763ccfad4a7b",
+    "backend/app/Http/Requests/LoadCareerRequest.php": "4d74032492fba4e134a738940346afe9953175c1699a7299a43576b6d482d662"
+  },
+  "independent_review": "Exact narrow HttpException404only API callback, unchanged403/419/nonAPIHTML; no authorization rule changes",
+  "coordinator_http_checks": 72,
+  "all_evidence_hashes_match": true,
+  "coordinator_evidence_sha256": "7aba80dbcfb13783429ad3183343ae5e5c6648a482270c79afb71931c4d0bad5",
+  "independent_focused_result": {
+    "tool": "phpunit",
+    "result": "passed",
+    "tests": 8,
+    "passed": 8,
+    "assertions": 67,
+    "duration_ms": 1240
+  },
+  "red_attribution": "Developer four knownowner envelope cases failed beforefix; coordinator pre-fix actualHTTP stock404 recorded in api005-coordinator-http.json",
+  "status": "BUG005 fixed candidate independently checked, awaiting commit ID",
+  "limits": [
+    "Not deployed; frozen captured source unchanged.",
+    "No native session, fullgamejourney or unknowncommand recovery pass."
+  ]
+}
