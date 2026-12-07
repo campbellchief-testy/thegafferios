@@ -1,0 +1,75 @@
+{
+  "reviewer": "independent QA",
+  "status": "PASS bounded privatebroker/rawcodec candidate",
+  "candidate_base": "db8f2e0a195e321b00f8260502c42e0b720d855a",
+  "source_hashes": {
+    "app/apple/NativeAppleAuth/AppleAuthWire.swift": "85ffc96bcd3a65574f001b838ef49ad6d6d06e94dc96afa2f8f90ed7683e2d7d",
+    "app/apple/NativeAppleAuth/README.md": "c4cc64b55cb9ab3051af61f3a5d0043c25b8499c5d02527852a32c284b527d94",
+    "app/apple/NativeAppleAuth/TRANSPORT014.md": "2322d335214b532d093c5341266c83783d9336c73ffdf5dda3c9c0bfc4ad9775",
+    "app/apple/NativeAppleAuthTests/AppleTransportTests.swift": "a7da426dcdff909f5af3d7ac1c475c0d18f63502c154770ae8f7d304788d28bf",
+    "app/apple/NativeSession/SessionBroker.swift": "78cdce02a69d0fe831185318649f06da18355590cd5aa53af892da38d139929c",
+    "app/apple/NativeSession/SessionPolicy.swift": "be4b7d029046be9296f91378341e04bb4d22127768ba2e87cb4b710a5071aa72",
+    "app/apple/TheGaffer.xcodeproj/project.pbxproj": "8d03ec52db05baca0191603d3b7354fed202cc25049ee6dd8faae954a630367d",
+    "app/apple/TheGaffer/NativeConnection.swift": "dad5e9aca539af1c89b83ac63b27d643a77d46043ded8cfc9f96e5c20318522b",
+    "app/apple/test-native-apple-transport.sh": "034123185b8480e8722c38f43ed9ecb8d58a46a7d0ba84f05b12b599e7bf3dc3",
+    "app/apple/test-native-core.sh": "d13551ac005342de33d655fd3766ce5fa325823d78239bd3c25d8e60c3bf96f0",
+    "app/apple/test-native-live.sh": "f0ed6cecd183d1f2459c23d405c5b677246c4898484b65505d2f3ac1101c3aaf",
+    "app/apple/test-native-load-port.sh": "d3f2b51bd8c02bab8eeec5824d7d7e6d03ddc923a97cdbe7446ecb711d573288",
+    "app/apple/test-native-load-wire.sh": "dc8633b24baaf43a3194bb154ded170317a0a118d55c694cc5ca8e2ff98c1e3b",
+    "app/client/src/platform/nativeReadSession.test.ts": "9e111e5325e95a5455d21dcca28ffc6d4bd9a31ad13a54448a8a9bc5fe2f2956",
+    "app/client/src/platform/nativeReadSession.ts": "cac27c036483d74ea8beec227aa1c0994ff25b87e9f19ca669a7ea5b42098628"
+  },
+  "dependency_hashes": {
+    "app/apple/NativeAppleAuth/AppleAuthCoordinator.swift": "f91b2f291020b15e74c946aab95b22ac3045ecd38cd90e7219b0bcb53381792a",
+    "app/apple/NativeAppleAuth/AppleAuthModels.swift": "4f515bb43ea98a73c23b9d6d15ee01104f21cff5b739523a1b8d5a04f41afe43",
+    "app/apple/NativeAppleAuth/AppleAuthWire.swift": "85ffc96bcd3a65574f001b838ef49ad6d6d06e94dc96afa2f8f90ed7683e2d7d",
+    "app/apple/NativeSession/PrivateCookies.swift": "49766c1161ac787034673721a46763041a5716c47f0ab3724623a2a5ce0cadca",
+    "app/apple/NativeSession/ReadBridgeRequest.swift": "2c7417f5b6c7cc4bc3931777843f6a8e76bd2245a0435e1a538284b70b9deb94",
+    "app/apple/NativeSession/SessionBroker.swift": "78cdce02a69d0fe831185318649f06da18355590cd5aa53af892da38d139929c",
+    "app/apple/NativeSession/SessionHTTP.swift": "2d22b62c94702e2cc152e9f654a3777b596beabda57d33cc210d185cd1bb2bc9",
+    "app/apple/NativeSession/SessionPolicy.swift": "be4b7d029046be9296f91378341e04bb4d22127768ba2e87cb4b710a5071aa72",
+    "app/apple/NativeSession/SessionSecretStore.swift": "e44a96b2054893806e2ac508de36dc2b5d5f2543fe018d5f2cd152453fb40d41",
+    "app/apple/TheGaffer/NativeConnection.swift": "dad5e9aca539af1c89b83ac63b27d643a77d46043ded8cfc9f96e5c20318522b",
+    "app/apple/TheGaffer/ReadOnlyWebBridge.swift": "b471df69e13ccf3bcaec5fb2ed688b77156544cdcf02c1fc61a496e03406d87c",
+    "app/apple/TheGaffer/TheGafferApp.swift": "29a1e4edddada9975bc9f99b71eb848e11b9c1422ac182909069cf6bea8d56da"
+  },
+  "execution": {
+    "actor": "independent QA",
+    "candidate": "Pinned temporaryexactcopy; no siblingbuild orsourcewrites",
+    "result": "181focusedchecksPASS",
+    "command": "DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer ./test-native-apple-transport.sh",
+    "kind": "SDKcompiled Foundation URLProtocol/mockSessionSecretStore; no liveHTTP/provider/Keychain execution",
+    "log": "apple014-transport-independent.log"
+  },
+  "independent_source_checks": [
+    "StrictUTF8/rawJSONscanning beforeFoundation; decoded escapedduplicates atallobjects rejected, noninteger numericspelling rejected, bodycaps andexactDTOs",
+    "Native-only static challenge/exchangeURL gatedbyoptionalclientID; noSessionAction/WK/generalAPI mutation expansion",
+    "Authpreparation separatefromauthdispatch; one localchallenge/CSRF/cookie owner andnoexchange retry",
+    "Only reviewednormalized422 rejection is no-commit;403/429 andexchange200\u2192identity401 remainuncertain",
+    "NullableVerifiedAccount.encodeNil testedthroughactualNativeSessionStatus JSONEncoder; JSnullaccepted/missingorbooleanornumber rejected",
+    "Three sharedAppleSwiftrefs inactualproject sourcephase; plutilOK; nativeemail label usesPlayerfallback"
+  ],
+  "resolved_source_stage_findings": [
+    {
+      "finding": "403/429classifiedknownwithoutserverprecommitguarantee",
+      "resolution": "Conservativeunknown; focusedURLProtocol negativecasespass"
+    },
+    {
+      "finding": "Exchange200thenme401couldbeclassifiedno-commit rejection",
+      "resolution": "Clearapplication session asappropriate butoverallflowunknown/no code retry; actualfaultcasepass"
+    }
+  ],
+  "attributed_developer_checks": [
+    "103existingbrokercompatibility finalsourcePASS",
+    "90loadport and134purecore tests duringdevelopment; Apple-onlylaterchanges",
+    "215clienttests/productionbuildPASS",
+    "CompleteMac14DEBUG/iOS17simReleaseSDKsourcechecks0"
+  ],
+  "actual_runtime_gates_open": [
+    "No Apple server route/provider/realJWT exchange proof",
+    "No AuthenticationServices UI/signing/capability/credential-state integration",
+    "No actualKeychain/nativeprocessrestore/connectedcareer acceptance",
+    "No actualWKattack runtime or nativegameplaywrite enablement"
+  ],
+  "app_default": "Server/Appleclient remainunconfigured; domainWritesEnabledfalse"
+}
