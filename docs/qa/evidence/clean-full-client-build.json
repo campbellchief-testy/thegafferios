@@ -1,0 +1,124 @@
+{
+  "candidate_revision": "37b43520eee4bdb0d29815ab08937222be1d2802",
+  "execution_attribution": "Delivery coordinator; clean export of committed app, fixtures and frozen references, fresh dependency install in isolated workspace directory",
+  "source_sha256": {
+    "app/client/package.json": "7a9af766df1d43691d22b493cd1080db1d85f82f7bf7ad41124eec6faa54acbf",
+    "app/client/package-lock.json": "72ba84a443ac958c19e458ec14115dfe59cf7f1b230c2aba655423a33b59d59f",
+    "app/client/src/game/PlayerGame.tsx": "1275084641785ec38432fa8cd14eb76b99ada7a7d6b930fb9de9b25ec1756b4b",
+    "app/client/src/platform/playerGamePlatform.ts": "7483fa1f55c01a7cd7aa7ca8a2372ab7b2a28b73cf6349ef23d4a6f57d8b308b",
+    "app/client/upstream.json": "ace5ded1c3e93dddafb5efb39fb08d7fc2b34b75036bab1c242b4043b3d99474"
+  },
+  "checks": {
+    "install": {
+      "command": "npm ci with workspace-owned cache",
+      "exit_code": 0,
+      "packages_added": 52,
+      "audit_vulnerabilities_reported": 0,
+      "install_script_note": "Optional fsevents install script blocked by existing policy; no override used"
+    },
+    "unit": {
+      "command": "npm test",
+      "exit_code": 0,
+      "test_files_passed": 12,
+      "tests_passed": 191
+    },
+    "production_build": {
+      "command": "npm run build",
+      "exit_code": 0,
+      "vite_version": "8.3.4",
+      "modules_transformed": 92
+    }
+  },
+  "built_assets": {
+    "DevelopmentPreview-BtewzVsM.js": {
+      "bytes": 8840,
+      "sha256": "d3794e1c1159e4e38ac10aa6d0f4ed8b53dd4061902a95cc5d7677d7c0201e1e"
+    },
+    "MatchViewer-B6wlz8vy.js": {
+      "bytes": 64964,
+      "sha256": "512f8b4246ef12b0e076cb76875380cdbd9b8279b45b9de1400bb0145b4cefcb"
+    },
+    "MatchViewer-BQX_Yfab.css": {
+      "bytes": 51064,
+      "sha256": "4342bd1943bf530379367f614d88b6366f37b72487354ca82f8935f8078508a3"
+    },
+    "PlayerGame-BBYOvG53.js": {
+      "bytes": 347426,
+      "sha256": "765c23b28d6633fda195850e0251615a7ee99b60ae41523bb5e019694d1a9a77"
+    },
+    "compact-legacy-CvZUgVJT.js": {
+      "bytes": 27742,
+      "sha256": "716c792b18771a79fd3c823244fa8461434e1d6541af5637f2953999000c4e49"
+    },
+    "generated-kit-fallback-DyVk4gxn.js": {
+      "bytes": 256351,
+      "sha256": "124e4ce8f99d01b9d292a309264b4a59012395c7118145feb63bc82467fbb5d9"
+    },
+    "index-B5vZtr4V.js": {
+      "bytes": 224684,
+      "sha256": "f09c70ca9b8862556afc9128a9e42e3b6975d0570a61b222118d95a8d340b209"
+    },
+    "index-DHAqB04a.css": {
+      "bytes": 87486,
+      "sha256": "252a9f881fab34c06a2dcd23416cc1d07b14c8a3eb2ef462aa8cb97c8710fcc6"
+    },
+    "large-day-clash-C0dcdi8o.js": {
+      "bytes": 244852,
+      "sha256": "3b1806b918c477f4e4510259ee92710a0e3bdad3315800e0dec0d91d6fec9328"
+    },
+    "medium-day-BORZLesx.js": {
+      "bytes": 243694,
+      "sha256": "53f6a92ac927bad7a70979578c52ea243eea01600228cc60c2f2d5d3809edad4"
+    },
+    "medium-night-B87UfJqO.js": {
+      "bytes": 243694,
+      "sha256": "402ec5b9a46628e68ec9319a61ce2a0f57a23b8dd291432a06b916d66927e4ca"
+    },
+    "seed-1-CNoEzukv.js": {
+      "bytes": 335001,
+      "sha256": "824cf78ed6f9d3a250c447bce2a270b2e3f56d7c3f8a5bfdaaa724a23602dff7"
+    },
+    "seed-2-Czinbofx.js": {
+      "bytes": 244190,
+      "sha256": "18bfdd20d081439ff33e823cc7584dce78cd0a4de5d5b75bac9fb266561dd4ce"
+    },
+    "seed-21-AAIm4L0h.js": {
+      "bytes": 335981,
+      "sha256": "4625057c59a94d124a010adba360faa5f48a5f11abb6673f8ceccc58b7c1baea"
+    },
+    "seed-33-kONqYT-2.js": {
+      "bytes": 319848,
+      "sha256": "25064fa94aa850e971db58200b185868a387fa675b053d1ca5f17f2c7fd32c8b"
+    },
+    "seed-36896-CSLg4q8J.js": {
+      "bytes": 256342,
+      "sha256": "39811a432033fab366b0448b787de78fd53e1d42dd4981071fe33f2f8ad35162"
+    },
+    "seed-43-DtOzSCqj.js": {
+      "bytes": 395847,
+      "sha256": "75fee4cb509b1e0c1b670a592b10a15c4735d824f7327a808772db84efa3d545"
+    },
+    "seed-5-D4JoX0RY.js": {
+      "bytes": 242067,
+      "sha256": "fa517a5109f0dcc3f8779945cff9b27e71a8fe5415d05d74cf58f451c812a38a"
+    },
+    "small-day-yBB_i-Hf.js": {
+      "bytes": 245109,
+      "sha256": "5e4ac4c6920f7e6f3555e7406bee09c9bd73b424f2a46b59f0eadfb10dba0bd0"
+    },
+    "small-night-D5KvqrIn.js": {
+      "bytes": 245109,
+      "sha256": "197781011cbbaca0484a77c5ce0e1bd187b54f29f708fb2480b4c3363626240f"
+    },
+    "index.html": {
+      "bytes": 475,
+      "sha256": "a5d40367272bdd6c23b5c7768d8f7e3f20a153af27da27aa706ad1d189f32186"
+    }
+  },
+  "limitations": [
+    "Initial default-cache attempt failed on restricted ~/.npm cache; successful rerun used workspace cache without changing ownership or permissions",
+    "No copied node_modules used",
+    "Build/test source provenance checks include frozen references",
+    "Does not exercise browser/native UI, cookies/Keychain, TLS, iOS Simulator/device, purchases or career writes"
+  ]
+}
