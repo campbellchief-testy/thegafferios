@@ -1,0 +1,28 @@
+{
+  "actor": "independent QA",
+  "scope": "Pure proofpredicate tests, no actual HTTP",
+  "source_hashes": {
+    "web/tools/session_probe.php": "31b2659d579182fdcba29b37bbab96b9f35be47aa4f2d41359284a9f69512917",
+    "web/tools/test_real_session.py": "4bcb2121fb4afb511eca7676cacf7ca85a5738f8d2ccbd0ce0cd875e79c9f90d",
+    "web/tools/match_receipt_proof.py": "2c9080c08ccb2a6cc9dd5209e902b59cca5bdbadfd2a0bfa9b79fc10cbd93b34",
+    "web/tools/test_match_receipt_proof.py": "27f37ae0b9d69eed8d1431e7d32abf8b683582bd685cf2e97bb3795586f35ddf",
+    "web/tools/session_fault_relay.py": "5c55a0bc8ec0918fde1fd1bafb6b801997047b1f5a7cfb86f3b2a32619d6d2eb"
+  },
+  "result": "PASS",
+  "observed": {
+    "valid": "exact_match_operation_observed",
+    "fixture_date": "unresolved",
+    "home_club": "unresolved",
+    "report_version": "unresolved",
+    "engine_version": "unresolved",
+    "home_goals": "unresolved",
+    "final_seed": "unresolved",
+    "saved_id_boolean": "unresolved"
+  },
+  "source_review": [
+    "Scoped immutable rowhashes before andafter freeGET/receiptreads",
+    "PrivateDB fingerprints neverpublicdecision inputs",
+    "Ordinarypassthrough caller/forward/drop counters; aftercommit actual200withheldbytes; noautomatic retry",
+    "Existingfaultstages retained; rawsecretvalues not captured"
+  ]
+}

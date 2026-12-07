@@ -1,0 +1,60 @@
+{
+  "reviewer": "independent QA",
+  "status": "PASS bounded realHTTP proof; coordinator executed",
+  "source_evidence_sha256": "d9ff7b7e8d019440585154cf7152991c1feff1825cbf6dd7be92e89f0f5db15f",
+  "runtime_revision": "0d26bd0fdcccabf29be3e49486676d71bc406cac",
+  "verified_source_hash_count": 33,
+  "http_checks": {
+    "total": 74,
+    "prior_session": 43,
+    "match": 31
+  },
+  "command_wire": {
+    "ordinary": {
+      "stage": "passthrough",
+      "caller_requests": 1,
+      "upstream_forwards": 1,
+      "upstream_status": 200,
+      "response_bytes_withheld": 0,
+      "response_bytes_delivered": 277032,
+      "socket_drops": 0
+    },
+    "before_forward": {
+      "stage": "before-forward",
+      "caller_requests": 1,
+      "upstream_forwards": 0,
+      "upstream_status": null,
+      "response_bytes_withheld": 0,
+      "response_bytes_delivered": 0,
+      "socket_drops": 1
+    },
+    "after_commit": {
+      "stage": "after-commit",
+      "caller_requests": 1,
+      "upstream_forwards": 1,
+      "upstream_status": 200,
+      "response_bytes_withheld": 269557,
+      "response_bytes_delivered": 0,
+      "socket_drops": 1
+    }
+  },
+  "private_effects_review": [
+    "Ordinary/aftercommit each generation1\u21922 and snapshots1\u21922, onefriendlyreport/result/operationrow",
+    "Beforeforward careers/head/snapshots/wallet/ledger rowhashes identical",
+    "Allwallet/ledger rows/balance2 unchanged",
+    "Pinnedproofsource executed immediate rowhash equality assertions around initial/free/receipt/corrupt reads; sessions excluded",
+    "Privatefixture/corruption/effectcontrols never feed publicdecision"
+  ],
+  "public_decision_review": [
+    "Original exactnonce/intent/account/career/resultversion bindings match actualreceipts",
+    "Ordinary andaftercommit exactoperationobserved, acknowledgement stillrequired/noresend",
+    "Beforeforwardabsent, droppedread, otherowner404 andcorruptgeneration503 unresolved"
+  ],
+  "oracle_corrections": "Malformedreportmetadata/rehashedproof and boolID/score/seed falsepositive controls reproducedred; corrected7puretests and own7negativecontrols PASS. Prooforacle only, not gameplay defect.",
+  "execution_limits": [
+    "No independentQA HTTP execution",
+    "Recordedoriginal is Pythonmemory only; no durablejournal/processrestore proof",
+    "No nativeUI/Appleprovider/Keychain acceptance",
+    "No MySQLconcurrency/otherfixture/seasonfinal acceptance"
+  ]
+}

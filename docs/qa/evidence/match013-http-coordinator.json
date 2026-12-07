@@ -1,0 +1,906 @@
+{
+  "application_base": "http://127.0.0.1:18765/",
+  "api_base": "http://127.0.0.1:18765/api/v1/",
+  "scope": "isolated localhost HTTP only; not production/TLS/native acceptance",
+  "checks": [
+    {
+      "name": "GET application bootstrap",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "anonymous me",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    },
+    {
+      "name": "login missing CSRF",
+      "status": 419,
+      "content_type": "application/json"
+    },
+    {
+      "name": "login invalid CSRF",
+      "status": 419,
+      "content_type": "application/json"
+    },
+    {
+      "name": "invalid credentials",
+      "status": 422,
+      "content_type": "application/json",
+      "error_code": "invalid_credentials"
+    },
+    {
+      "name": "pending generic login rejection",
+      "status": 422,
+      "content_type": "application/json",
+      "error_code": "invalid_credentials"
+    },
+    {
+      "name": "suspended generic login rejection",
+      "status": 422,
+      "content_type": "application/json",
+      "error_code": "invalid_credentials"
+    },
+    {
+      "name": "nonexistent generic login rejection",
+      "status": 422,
+      "content_type": "application/json",
+      "error_code": "invalid_credentials"
+    },
+    {
+      "name": "active login once-decoded encrypted XSRF",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "alpha identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "pre-login cookie cannot authenticate",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    },
+    {
+      "name": "pre-login XSRF cannot logout regenerated session",
+      "status": 419,
+      "content_type": "application/json"
+    },
+    {
+      "name": "alpha identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "logout missing CSRF preserves session",
+      "status": 419,
+      "content_type": "application/json"
+    },
+    {
+      "name": "GET application bootstrap",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "second account login",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "beta identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "alpha identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "other account XSRF rejected",
+      "status": 419,
+      "content_type": "application/json"
+    },
+    {
+      "name": "current logout",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "logout anonymous me",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    },
+    {
+      "name": "logged-out cookie replay rejected",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    },
+    {
+      "name": "pre-logout XSRF rejected after invalidation",
+      "status": 419,
+      "content_type": "application/json"
+    },
+    {
+      "name": "session-only restore bootstrap obtains XSRF",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "beta identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "GET application bootstrap",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "revoked initial login",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "revoked identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "GET application bootstrap",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "revoked second session login",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "revoked session rejected",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    },
+    {
+      "name": "revoked other session also rejected",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    },
+    {
+      "name": "GET application bootstrap",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "expired initial login",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "expired identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "expired session rejected",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    },
+    {
+      "name": "GET application bootstrap",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "disabled initial login",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "disabled identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "GET application bootstrap",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "disabled second session login",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "disabled session rejected",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    },
+    {
+      "name": "disabled other session also rejected",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    },
+    {
+      "name": "GET application bootstrap",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "ordinary real session login",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "ordinary owned identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "ordinary public saved baseline",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "ordinary public fixture baseline",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "ordinary initial public receipt absent",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "ordinary actual keyed friendly",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "ordinary free saved refresh",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "ordinary exact owned receipt lookup",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "ordinary repeat receipt stable",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "GET application bootstrap",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "before_forward real session login",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "before_forward owned identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "before_forward public saved baseline",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "before_forward public fixture baseline",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "before_forward initial public receipt absent",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "before_forward free saved refresh",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "before_forward exact owned receipt lookup",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "before_forward repeat receipt stable",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "GET application bootstrap",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "after_commit real session login",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "after_commit owned identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "after_commit public saved baseline",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "after_commit public fixture baseline",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "after_commit initial public receipt absent",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "after_commit free saved refresh",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "after_commit exact owned receipt lookup",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "after_commit repeat receipt stable",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "other owner exact receipt opaque denial",
+      "status": 404,
+      "content_type": "application/json",
+      "error_code": "not_found"
+    },
+    {
+      "name": "corrupt immutable generation receipt unavailable",
+      "status": 503,
+      "content_type": "application/json",
+      "error_code": "receipt_unavailable"
+    },
+    {
+      "name": "controlled fault restored public receipt",
+      "status": 200,
+      "content_type": "application/json"
+    }
+  ],
+  "source_revision": "0d26bd0fdcccabf29be3e49486676d71bc406cac",
+  "source_sha256": {
+    "tools/session_probe.php": "31b2659d579182fdcba29b37bbab96b9f35be47aa4f2d41359284a9f69512917",
+    "tools/test_real_session.py": "4bcb2121fb4afb511eca7676cacf7ca85a5738f8d2ccbd0ce0cd875e79c9f90d",
+    "backend/routes/web.php": "72a6875b3e00d4f9510bf9834b11628726a11c6c1eb8cc25baae27fbcc340d7f",
+    "backend/app/Http/Controllers/Api/V1/Auth/LoginController.php": "2a8ce6da8fc096350f77bb3d9eaa194a3523bf60d1bdb95edc18df920ba5be4a",
+    "backend/app/Http/Controllers/Api/V1/Auth/LogoutController.php": "461f8d7c9fcddb3d4957ec7c5df170a987397389194920cb7c017d83150afa90",
+    "backend/app/Http/Middleware/EnsureActiveAccount.php": "c91ee32c9215703d7b79c26476f377c4fe14cd5e6caceca05d883f807e24158b",
+    "backend/app/Application/Identity/SessionRevoker.php": "83ce466d0e792f22ae0353a029b56667eaa777a026db84b9c50edc360eea506a",
+    "backend/config/session.php": "64272cfbef6f47c65bf857f1c5b1e853700c0d0278de46b86663fd83ef4aeed8",
+    "backend/bootstrap/app.php": "de886cc1e8e09d9d3d81ca43c292eb32a8fda2472690edd2bbd5a2c4db9f21ba",
+    "backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestForgery.php": "d636885af0f2c06d244a2dfb9ae754af89694c8e9f099ca94946cf5e37bbf04d",
+    "tools/session_fault_relay.py": "5c55a0bc8ec0918fde1fd1bafb6b801997047b1f5a7cfb86f3b2a32619d6d2eb",
+    "tools/match_receipt_proof.py": "2c9080c08ccb2a6cc9dd5209e902b59cca5bdbadfd2a0bfa9b79fc10cbd93b34",
+    "backend/app/Application/Careers/PlayMatchService.php": "7977528d36cb65e645d80fbdaafda52e98f64e22a503746ff0eafb6783d1f59d",
+    "backend/app/Application/Careers/MatchReceiptService.php": "0f6a887e12f69735f278bbdb57c1ddd11190193279620a9b73442080670853a5",
+    "backend/app/Application/Careers/SnapshotService.php": "72f679eb873375bb7cc2aca40a283ebb53d041b7ce4bdee2ff6750f6e21c7eae",
+    "backend/app/Application/Careers/CareerService.php": "08ef418bc9f23ebc267c3c7243610b22754a8e6f866343c45994b8dbc982a5bb",
+    "backend/app/Application/Credits/CreditService.php": "44183b6c65cb250d8095ab72fa5f49c4cecbe80cdca1e12924fbf663de9ab7f2",
+    "backend/app/Http/Controllers/Api/V1/MatchController.php": "f3e8b3c3f3765a235899072b979a856e262e64115e6968b642340c8e154418c8",
+    "backend/app/Http/Controllers/Api/V1/MatchReceiptController.php": "d793364f8f46de0203aa974bed4613283368e0f196d14d1d895735e36832626c",
+    "backend/app/Http/Requests/PlayMatchRequest.php": "150780e030e467ffbef8e1073dc0ace8d0163ad56105f7868c8c0b1b7b7911fd",
+    "backend/app/Http/Requests/KeyedMatchJson.php": "efdab2df1e1fdb8ece8a2081d9cff28c0785b213bdec057af9fd6fbea3d0f055",
+    "backend/app/Domain/Football/Match/MatchIntentCanonicalizer.php": "c0c850d5fb3a67d0848e81dfd42846e00400d645b1f6bb85f298642029acb9de",
+    "backend/app/Domain/Football/Match/MatchReportIdentity.php": "2b0866e5ac2ae71a7aae81a5808877a98de47c142e1a7c99c8820cbefb70a27f",
+    "backend/app/Domain/Football/Match/SpatialMatchEngine.php": "7ded134f560079805c599234ab4c0f173c5a25aa8a0bb9a429c0eda4ea0f6c0c",
+    "backend/app/Domain/Football/SeasonEngine.php": "e52cffff0ed3fcd1c3fc215048c725f6978a81409918fda67bac5beccdadfbd8",
+    "contracts/match-intent-vectors.json": "e5d3069950c131f2ff87cdb1c4422c88d58ca0ad644a7857e95aa303113502e5",
+    "contracts/match-report-identity-vectors.json": "a75fb530e04cdf33274b6e0094fe527448d93f9924cf56dd1d8e784093acf05c",
+    "backend/app/Infrastructure/Persistence/SnapshotCodec.php": "7a2caa705e848f9a62ea4e74d66dd456af69d81dff34660d64ca89ae25d53d99",
+    "backend/app/Infrastructure/Persistence/SaveMigratorRegistry.php": "f319fa02448c5201e7e002f8b7c15d191bdb0cda14ad7fbfdf03280b18eb0700",
+    "backend/app/Domain/Football/WorldFactory.php": "b474f87023d7a14995d13d18eb153b2f12222349d68d7aaa2e960bbc110f80d6",
+    "backend/app/Domain/Football/MatchEngine.php": "95b82ddc362a0282f28f8bbac3ed5284261bd71b73677b53279c360eb137cf4c",
+    "backend/app/Domain/Football/SeededRandom.php": "077744ccf94c7574e382305506dde2de770b3e01eb5cb3c72c591d59302cb6b8",
+    "backend/resources/game-data/next-world-v1.json": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d"
+  },
+  "server": {
+    "environment": "local",
+    "session_driver": "database",
+    "session_lifetime_minutes": 120,
+    "framework": "13.37.0"
+  },
+  "cookies": [
+    {
+      "name": "XSRF-TOKEN",
+      "domain": "127.0.0.1",
+      "host_only": true,
+      "path": "/",
+      "secure": false,
+      "http_only": false,
+      "same_site": "lax",
+      "expiry_seconds_from_bootstrap": 7199
+    },
+    {
+      "name": "gaffer_probe_session",
+      "domain": "127.0.0.1",
+      "host_only": true,
+      "path": "/",
+      "secure": false,
+      "http_only": true,
+      "same_site": "lax",
+      "expiry_seconds_from_bootstrap": 7199
+    }
+  ],
+  "session_checks_completed": 43,
+  "match_receipt_proof": {
+    "result": "PASS",
+    "scenarios": {
+      "ordinary": {
+        "command_wire": {
+          "stage": "passthrough",
+          "caller_requests": 1,
+          "upstream_forwards": 1,
+          "upstream_status": 200,
+          "response_bytes_withheld": 0,
+          "response_bytes_delivered": 277032,
+          "socket_drops": 0
+        },
+        "original_public_intent": {
+          "account_id": 9,
+          "career_id": 1,
+          "operation_id": "00000000-0000-4000-8000-00000000A401",
+          "expected_version": 1,
+          "intent_sha256": "7e42918ad35ebdd9934168afb2ef078ef1627afa512094443cf921af11f230e9",
+          "fixture": {
+            "fixture_index": -4,
+            "competition": "Pre-season friendly",
+            "round": 1,
+            "date": "2026-07-11",
+            "home_club": "My Club",
+            "away_club": "Club Brugge",
+            "home_strength": 227,
+            "away_strength": 225,
+            "home_goals": null,
+            "away_goals": null,
+            "playable": true
+          }
+        },
+        "receipt": {
+          "schema_version": 1,
+          "family": "career-match",
+          "account_id": 9,
+          "career_id": 1,
+          "operation_id": "00000000-0000-4000-8000-00000000A401",
+          "intent_sha256": "7e42918ad35ebdd9934168afb2ef078ef1627afa512094443cf921af11f230e9",
+          "expected_version": 1,
+          "result_version": 2,
+          "status": "completed",
+          "effect": {
+            "fixture_index": -4,
+            "fixture_date": "2026-07-11",
+            "competition": "Pre-season friendly",
+            "competition_round": 1,
+            "home_club_key": 0,
+            "away_club_key": 120,
+            "home_club": "My Club",
+            "away_club": "Club Brugge",
+            "home_goals": 0,
+            "away_goals": 1,
+            "penalties": null,
+            "engine_version": "spatial_v1",
+            "final_seed": 43067,
+            "report_version": 2,
+            "action_count": 33,
+            "action_ids_sha256": "581801335ea19e5e08f7e3098aad1935979cb55783211861386e0f79875c066d",
+            "report_identity_sha256": "83053d6d8cc90c84214ee156fc4a65a8c04a08b168fbec689b9e83f33ae09428"
+          },
+          "completed_at": "2026-12-07T22:33:06.579210Z"
+        },
+        "public_decision": {
+          "state": "exact_match_operation_observed",
+          "operation_id": "00000000-0000-4000-8000-00000000A401",
+          "intent_sha256": "7e42918ad35ebdd9934168afb2ef078ef1627afa512094443cf921af11f230e9",
+          "result_version": 2,
+          "report_identity_sha256": "83053d6d8cc90c84214ee156fc4a65a8c04a08b168fbec689b9e83f33ae09428",
+          "requires_explicit_acknowledgement": true,
+          "automatic_resend_permitted": false
+        },
+        "before": {
+          "balance": 2,
+          "unlimited": false,
+          "ledger": [
+            {
+              "type": "administrator_adjustment",
+              "amount": 2,
+              "balance_after": 2
+            }
+          ],
+          "careers": [
+            {
+              "id": 1,
+              "version": 1,
+              "head_version": 1,
+              "snapshot_count": 1,
+              "manual_slots": []
+            }
+          ]
+        },
+        "after": {
+          "balance": 2,
+          "unlimited": false,
+          "ledger": [
+            {
+              "type": "administrator_adjustment",
+              "amount": 2,
+              "balance_after": 2
+            }
+          ],
+          "careers": [
+            {
+              "id": 1,
+              "version": 2,
+              "head_version": 2,
+              "snapshot_count": 2,
+              "manual_slots": []
+            }
+          ]
+        },
+        "before_results": {
+          "rows_sha256": {
+            "career": "8fd934e2ba44f8d02e36e4f13b5c834dd7910d7c628b174e0ec8fa1c415ffd0c",
+            "head": "ceaea9ad073f4df5051b68612f70840d28959b5dce2c8e7cceedbaf3b2b02202",
+            "snapshots": "2a39eea22fa11dcc274a137919f7011bc948cda9512b8560f623f994c003c18b",
+            "wallet": "d42b9f983ff530d1cc6278a82b83bd6c9aab13364a6e503030c5d0dfdf138ee9",
+            "ledger": "be11d2c29dc58fa29660e34a16bae4c6a067f65df849b9453bfe06b97eecd959"
+          },
+          "friendly_results": 0,
+          "friendly_reports": 0,
+          "operation_snapshots": 0,
+          "current_generation": 1
+        },
+        "after_results": {
+          "rows_sha256": {
+            "career": "5e1dee2f877e90484f58e03acf05449b1110b6b0f9cf4f9610a01e36fbd78514",
+            "head": "5e1d89501d6c650e860ad1a0211cd64a78a3f72f4e9b90a6611d48ab637057c0",
+            "snapshots": "b6c28df52a3f96657dc32063b3b692b0fa2ff0630442a2cb59a00dab784ea54b",
+            "wallet": "d42b9f983ff530d1cc6278a82b83bd6c9aab13364a6e503030c5d0dfdf138ee9",
+            "ledger": "be11d2c29dc58fa29660e34a16bae4c6a067f65df849b9453bfe06b97eecd959"
+          },
+          "friendly_results": 1,
+          "friendly_reports": 1,
+          "operation_snapshots": 1,
+          "current_generation": 2
+        },
+        "selection_provenance": "Fixture-only actual SeasonEngine selection from isolated save; not a UI selection/public selection endpoint claim."
+      },
+      "before_forward": {
+        "command_wire": {
+          "stage": "before-forward",
+          "caller_requests": 1,
+          "upstream_forwards": 0,
+          "upstream_status": null,
+          "response_bytes_withheld": 0,
+          "response_bytes_delivered": 0,
+          "socket_drops": 1
+        },
+        "original_public_intent": {
+          "account_id": 10,
+          "career_id": 2,
+          "operation_id": "00000000-0000-4000-8000-00000000A402",
+          "expected_version": 1,
+          "intent_sha256": "b02f2634ccd353412c6419093d45cc6ceb5f39207bc3a1fc0f98fbb3eceac889",
+          "fixture": {
+            "fixture_index": -4,
+            "competition": "Pre-season friendly",
+            "round": 1,
+            "date": "2026-07-11",
+            "home_club": "My Club",
+            "away_club": "Rosenborg",
+            "home_strength": 227,
+            "away_strength": 120,
+            "home_goals": null,
+            "away_goals": null,
+            "playable": true
+          }
+        },
+        "receipt": {
+          "schema_version": 1,
+          "family": "career-match",
+          "account_id": 10,
+          "career_id": 2,
+          "operation_id": "00000000-0000-4000-8000-00000000A402",
+          "intent_sha256": null,
+          "expected_version": null,
+          "result_version": null,
+          "status": "not_observed",
+          "effect": null,
+          "completed_at": null
+        },
+        "public_decision": {
+          "state": "unresolved",
+          "requires_explicit_acknowledgement": false,
+          "automatic_resend_permitted": false
+        },
+        "before": {
+          "balance": 2,
+          "unlimited": false,
+          "ledger": [
+            {
+              "type": "administrator_adjustment",
+              "amount": 2,
+              "balance_after": 2
+            }
+          ],
+          "careers": [
+            {
+              "id": 2,
+              "version": 1,
+              "head_version": 1,
+              "snapshot_count": 1,
+              "manual_slots": []
+            }
+          ]
+        },
+        "after": {
+          "balance": 2,
+          "unlimited": false,
+          "ledger": [
+            {
+              "type": "administrator_adjustment",
+              "amount": 2,
+              "balance_after": 2
+            }
+          ],
+          "careers": [
+            {
+              "id": 2,
+              "version": 1,
+              "head_version": 1,
+              "snapshot_count": 1,
+              "manual_slots": []
+            }
+          ]
+        },
+        "before_results": {
+          "rows_sha256": {
+            "career": "35c39004b881538866e3a5fed3a157389a231f6641a41990b693b7f7e2770b27",
+            "head": "d9bc2eb1d21df276738bc68fac148acfe8c76dd4d56ce628f69eead330f69ad2",
+            "snapshots": "7c40f2b10ec2a3bf68f901677217cfe42e7afbc75266ece7b4c595c79e361066",
+            "wallet": "ae31a081601a31c48cd203dffc3d2ef3ab5c8832924501b02702b382e1c144c8",
+            "ledger": "27a8fb452e8cca395f98db3b11bede52a27b560310acf2123982b57d9874b54a"
+          },
+          "friendly_results": 0,
+          "friendly_reports": 0,
+          "operation_snapshots": 0,
+          "current_generation": 1
+        },
+        "after_results": {
+          "rows_sha256": {
+            "career": "35c39004b881538866e3a5fed3a157389a231f6641a41990b693b7f7e2770b27",
+            "head": "d9bc2eb1d21df276738bc68fac148acfe8c76dd4d56ce628f69eead330f69ad2",
+            "snapshots": "7c40f2b10ec2a3bf68f901677217cfe42e7afbc75266ece7b4c595c79e361066",
+            "wallet": "ae31a081601a31c48cd203dffc3d2ef3ab5c8832924501b02702b382e1c144c8",
+            "ledger": "27a8fb452e8cca395f98db3b11bede52a27b560310acf2123982b57d9874b54a"
+          },
+          "friendly_results": 0,
+          "friendly_reports": 0,
+          "operation_snapshots": 0,
+          "current_generation": 1
+        },
+        "selection_provenance": "Fixture-only actual SeasonEngine selection from isolated save; not a UI selection/public selection endpoint claim."
+      },
+      "after_commit": {
+        "command_wire": {
+          "stage": "after-commit",
+          "caller_requests": 1,
+          "upstream_forwards": 1,
+          "upstream_status": 200,
+          "response_bytes_withheld": 269557,
+          "response_bytes_delivered": 0,
+          "socket_drops": 1
+        },
+        "original_public_intent": {
+          "account_id": 11,
+          "career_id": 3,
+          "operation_id": "00000000-0000-4000-8000-00000000A403",
+          "expected_version": 1,
+          "intent_sha256": "9e365484d054d369c5f0bd2137e4c02126af8133fcd2585fbf3cec4f22a4c21f",
+          "fixture": {
+            "fixture_index": -4,
+            "competition": "Pre-season friendly",
+            "round": 1,
+            "date": "2026-07-11",
+            "home_club": "My Club",
+            "away_club": "HJK Helsinki",
+            "home_strength": 227,
+            "away_strength": 143,
+            "home_goals": null,
+            "away_goals": null,
+            "playable": true
+          }
+        },
+        "receipt": {
+          "schema_version": 1,
+          "family": "career-match",
+          "account_id": 11,
+          "career_id": 3,
+          "operation_id": "00000000-0000-4000-8000-00000000A403",
+          "intent_sha256": "9e365484d054d369c5f0bd2137e4c02126af8133fcd2585fbf3cec4f22a4c21f",
+          "expected_version": 1,
+          "result_version": 2,
+          "status": "completed",
+          "effect": {
+            "fixture_index": -4,
+            "fixture_date": "2026-07-11",
+            "competition": "Pre-season friendly",
+            "competition_round": 1,
+            "home_club_key": 0,
+            "away_club_key": 117,
+            "home_club": "My Club",
+            "away_club": "HJK Helsinki",
+            "home_goals": 1,
+            "away_goals": 3,
+            "penalties": null,
+            "engine_version": "spatial_v1",
+            "final_seed": 2314,
+            "report_version": 2,
+            "action_count": 28,
+            "action_ids_sha256": "aa3d272371ee9fbc6bbb56ea1a44d45db5bdad6875e9a0846d3537096557ec50",
+            "report_identity_sha256": "7a3efebe493b8323ea81482681910856289cdc2de81548661b9953235bbf24f4"
+          },
+          "completed_at": "2026-12-07T22:33:11.938154Z"
+        },
+        "public_decision": {
+          "state": "exact_match_operation_observed",
+          "operation_id": "00000000-0000-4000-8000-00000000A403",
+          "intent_sha256": "9e365484d054d369c5f0bd2137e4c02126af8133fcd2585fbf3cec4f22a4c21f",
+          "result_version": 2,
+          "report_identity_sha256": "7a3efebe493b8323ea81482681910856289cdc2de81548661b9953235bbf24f4",
+          "requires_explicit_acknowledgement": true,
+          "automatic_resend_permitted": false
+        },
+        "before": {
+          "balance": 2,
+          "unlimited": false,
+          "ledger": [
+            {
+              "type": "administrator_adjustment",
+              "amount": 2,
+              "balance_after": 2
+            }
+          ],
+          "careers": [
+            {
+              "id": 3,
+              "version": 1,
+              "head_version": 1,
+              "snapshot_count": 1,
+              "manual_slots": []
+            }
+          ]
+        },
+        "after": {
+          "balance": 2,
+          "unlimited": false,
+          "ledger": [
+            {
+              "type": "administrator_adjustment",
+              "amount": 2,
+              "balance_after": 2
+            }
+          ],
+          "careers": [
+            {
+              "id": 3,
+              "version": 2,
+              "head_version": 2,
+              "snapshot_count": 2,
+              "manual_slots": []
+            }
+          ]
+        },
+        "before_results": {
+          "rows_sha256": {
+            "career": "63ff4bfc1f196828d5eebd937c7a5281e796616c80e5c16e358aa3ac933bb8e1",
+            "head": "e697f67e6d97c2ec303fe45ad78f27936dcbd91229cd81a17245d16f3800bbf6",
+            "snapshots": "5bb5557045c57df6f25d7862e9b7396d1c377346f36cfd7125e592edcf1f468b",
+            "wallet": "eae91a6253225d66c772409357cfb395541b45bdd7a5301d9db4458d14314048",
+            "ledger": "34ce34859eed8fec542ca463ca24eeb7160804062f2fbc40cb513660bf74c387"
+          },
+          "friendly_results": 0,
+          "friendly_reports": 0,
+          "operation_snapshots": 0,
+          "current_generation": 1
+        },
+        "after_results": {
+          "rows_sha256": {
+            "career": "53ea6a694a708e91330bf247879aa8c9263d0a49fd44a42d059d9ca19d5f73ce",
+            "head": "a044ce62f4e5f9cc78649085956a8f57df344725acc720903b6ffe7a8e5e17d0",
+            "snapshots": "26aded188d7b1f36e7375df39ffd99158084c6483ac07015f201dfc8d15b87bd",
+            "wallet": "eae91a6253225d66c772409357cfb395541b45bdd7a5301d9db4458d14314048",
+            "ledger": "34ce34859eed8fec542ca463ca24eeb7160804062f2fbc40cb513660bf74c387"
+          },
+          "friendly_results": 1,
+          "friendly_reports": 1,
+          "operation_snapshots": 1,
+          "current_generation": 2
+        },
+        "selection_provenance": "Fixture-only actual SeasonEngine selection from isolated save; not a UI selection/public selection endpoint claim."
+      }
+    },
+    "transport_drops": [
+      {
+        "stage": "before-forward",
+        "caller_requests": 1,
+        "upstream_forwards": 0,
+        "upstream_status": null,
+        "response_bytes_withheld": 0,
+        "response_bytes_delivered": 0,
+        "socket_drops": 1,
+        "caller_outcome": "network_unknown",
+        "exception_type": "RemoteDisconnected",
+        "automatic_retry_performed": false
+      },
+      {
+        "stage": "read-drop",
+        "caller_requests": 1,
+        "upstream_forwards": 0,
+        "upstream_status": null,
+        "response_bytes_withheld": 0,
+        "response_bytes_delivered": 0,
+        "socket_drops": 1,
+        "caller_outcome": "network_unknown",
+        "exception_type": "RemoteDisconnected",
+        "automatic_retry_performed": false
+      },
+      {
+        "stage": "after-commit",
+        "caller_requests": 1,
+        "upstream_forwards": 1,
+        "upstream_status": 200,
+        "response_bytes_withheld": 269557,
+        "response_bytes_delivered": 0,
+        "socket_drops": 1,
+        "caller_outcome": "network_unknown",
+        "exception_type": "RemoteDisconnected",
+        "automatic_retry_performed": false
+      }
+    ],
+    "negative_reads": {
+      "failed": "unresolved",
+      "other_owner": "unresolved",
+      "corrupt_generation": "unresolved"
+    },
+    "client_reconciliation_uses": "Only recorded in-memory original account/career/exact nonce/canonical intent digest plus authenticated public receipt and saved-state/report. Private controls only set isolated fixtures/faults and independently audit effects.",
+    "limits": "Real Python HTTP only; no native journal acknowledgement/retry/UI, MySQL concurrency, other fixture family/season-final or Apple authorization acceptance. All password accounts/funding are explicitly synthetic transport fixtures."
+  },
+  "result": "PASS",
+  "secret_handling": "Cookie values, CSRF values, session IDs, passwords and response bodies omitted; ephemeral process environment/private temporary DB; application/server logging disabled",
+  "execution_attribution": {
+    "actor": "coordinator",
+    "actual_execution": "Guarded local realHTTP fixture, exit0",
+    "independent_QA": "Source/hash/oracle/results review and purechecks only; no independent HTTP execution"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "actor": "independent QA",
+  "scope": "Pure oracle negative tests only; no HTTP/server execution",
+  "module_sha256": "f6626728da52babb0d045bcf1593de702d4ede7c7fcafde1cef4d57a67158c7a",
+  "observed": {
+    "valid": "exact_match_operation_observed",
+    "fixture_date": "exact_match_operation_observed",
+    "home_club": "exact_match_operation_observed",
+    "report_version": "exact_match_operation_observed",
+    "engine_version": "exact_match_operation_observed",
+    "saved_id_boolean": "exact_match_operation_observed"
+  },
+  "expected_invalid": "unresolved",
+  "status": "FAIL draft oracle; actual server data not claimed corrupt",
+  "additional_red_after_partial_guard": {
+    "module_sha256": "a6314f6d0cad108c94fd18544afab73bbc8f644d6a1419c5cfcba24cd9cdbc24",
+    "observed": {
+      "home_goals": "exact_match_operation_observed",
+      "final_seed": "exact_match_operation_observed"
+    }
+  }
+}
