@@ -18,17 +18,23 @@ Each commit uses a concrete subject and descriptive body stating the changed beh
 
 ## Current integrated status
 
-The audited iOS checkpoint is `9d7f0e77c88ab01838f8d680d50a0be226420124`. Native WIRE010 branch9bcb378/main9d7f0e7 has independent bounded PASS:seven processes,68 assertions,46 relay calls and three planned SIGKILL boundaries. QA evidence packaging is pending its own commit. Fixture backend540ecdc and its reviewed actual smoke QA0fd5026 remain isolated infrastructure evidence; no production deployment or changes to frozen source are implied.
+Pinned iOS main `25ed0adbedaa9a1ccbe90f4552c43454fedcd0c8` includes DEC013 product docs9515ecb and independent criteria QA159873d, actual bounded focus correction QA895d7a0, and MATCH013 implementation QA8de6d9d→25ed0ad for isolated backend0d26bd0. Full61task/183criterion catalogue and completion gates are unchanged by this status update.
 
-Actual private-port/temp-journal load proof is separate from app command exposure and real Keychain/WK/current-target/device acceptance. The older Preview0.1.0 binary ran on recovered simulator26.5 with an observed manual/replay subset, recorded at b8d0c91; it is not the current standalone load target.
+MATCH013 is accepted only as the independently checked firstfriendly-4 server capability:30tests/153assertions plus3compiler cases/5compiler invocations,18source hashes. BUG007 corrupt-header false completion was reproduced red and corrected green. Other keyed match families reject before simulation; legacy unkeyed compatibility remains. Actual HTTP/socketloss, MySQL concurrency, season-final/other families and native/app submission remain open. No general game-write unlock follows.
 
-## Current readiness and next queue
+WIRE010 code9d7f0e7 and QAe10e970 remain committed bounded actual private-port/temp-journal proofs, using a mock secret store. FOCUS011 now has actual corrected native geometry/input evidence and independent QA895d7a0; the defect is closed only on that pinned candidate. Incomplete automation text delivery was not proved to be an app search bug. Do not repeat unchanged focus tests as a substitute for the next connected-career work.
 
-The [dispatch queue](dispatch-queue.json) records historical and current bounded packets. Immediate iOS work is [NATIVE-MANUAL-FOCUS-011](../qa/simulator-focus-zoom-followup.md), QA-SIM-FZ-01–05. Classify actual full-query input and focus geometry before choosing a fix. Preserve accessible user zoom and the actual web palette/monospace styling. Root coordinates actual simulator interaction and serialized checks; independent QA verifies the pinned correction or records automation-only limitations.
+## Checkpoint013 next ready assignments
 
-Backend MATCH-INTENT-CORE-010 is frozen after developer59tests/273assertions; independent QA is next. It adds a pure canonicalizer and focused fixtures/tests only, with no writer/route/receipt capability. App load/resume exposure follows a separate reviewed integration packet after actual context/journal/security gates; other business writes remain disabled.
+| Packet | Exact owner/scope | Testable handoff and gates |
+|---|---|---|
+| MATCH013-HTTP-LOSS | Backend in isolated backend-live branch extends existing guarded server/relay/probe and focused harness tests/runbook only; root owns serial host execution, QA independent source/evidence review | Use APP_ENV=local, real middleware and owned temporary SQLite. Distinct actual careers/accounts for ordinary success, before-forward and after-commit socket loss at firstfriendly-4; no unresolved case is retried under a new identity/version. Record caller attempts, upstream0/1 forwards, actual socket loss markers and matching exact nonce/canonical intent digest/public receipt. Independent private effects oracle verifies exactly one committed match/head/snapshot where forwarded, unchanged load-credit ledger/wallet, and no mutation/head repair from receipt GET. Failed/absent/503corrupt/mismatched/other-owner evidence remains unresolved; balance/report-local IDs are insufficient. Preserve historical serve/proof modes; no new runtime writer, generic proxy or native command exposure. Freeze exact files/hashes then root run, QA, commit. |
+| APPLE-AUTH-014A | Backend+iOS exact contract review, DM coordinates semantics; QA verifies DTO/replay/500matrix | Native draft work/apple-auth014/native-wire-contract.md hash1e23d469 and nonce-vectors.json7ab34ea7 are proposals, not endpoints. Converge canonical43-character base64url nonce/state and SHA256 of exact nonce UTF8 text, purpose separation between harmless challenge preparation and uncertain dispatched exchange, typed201/200/errors, encoded16KiB cap, nullable profile and500once atomic grant/schema/deletion boundaries. Review existing server/migration/key/session compatibility and signing/resource gaps without changing product policy. |
+| APPLE-AUTH-014C next bounded code | iOS after014A backend+QA freeze owns pure DTO/nonce/state/cancellation coordinator with injected-driver tests; no app capability/account/project or WebKit mutation in this core slice | Shared byte vectors, strict limits/booleans/nullable profile, cancel-beforeexchange/no effects, stale attempt/epoch/view no submit, lost exchange uncertain/no automatic reuse, matched identity then fresh wallet authority; domain journal never cleared. Actual AuthenticationServices UI/provider/Keychain/signed-target500 cases remain later independent gates. |
 
-The delivery manager continues all M0–M9 dependencies, preserving61 task groups and183 acceptance criteria. No whole gameplay task is accepted here. Keep real weekly settlement and actual renewal/academy decisions in the first journey. A bounded environment restriction does not stop independent ready work or create a new blanket approval stage.
+The existing backend AGENTS.md line31 explicitly requires approval before dependency changes. Backend must first propose the exact JWT dependency/version, need, alternatives and compatibility/security checks. No Composer manifest/lock change or package installation until recorded repository approval for that concrete proposal. This is a dependency-specific gate, not a request to reapprove Apple sign-in/autoactivation/500credits or pause independent HTTP/contract/source work.
+
+The native/system Apple-only entry and server-verified new-app500 allocation remain the final product path. Password fixtures are reusable infrastructure, not final authentication acceptance. Continue deliberate load/resume and match safety work toward real selection/replay/weekly ledger/explicit decisions; no full first journey is accepted. Commit every completed code/fix/evidence slice; root exact Git fallback applies. No push, deployment or store submission is assigned.
 
 ## Acceptance and escalation
 
@@ -38,14 +44,14 @@ Mark Planned/Ready/In progress/Ready for QA/QA verified/Accepted from actual evi
 
 Every completed slice is committed locally in its owning isolated branch and reviewed before integration. Root performs the exact scoped commit when child Git metadata access is denied. The integrated full-client and QA revisions are `db3f990` and `8183c43`; backend commits remain in their isolated web branch. No remote push, production deployment or store submission is implied. Subsequent packet records must retain exact candidate hashes and attributed execution rather than replacing earlier evidence with an unsupported broad pass.
 
-## Next packet coordination checkpoint
+## Historical next packet coordination checkpoint
 
 [Next bounded packets](next-packets.md) define NATIVE-BRIDGE-005 and API-CAREER-PROOF-005 after the current nativepolicy/schema slices commit. Backend/iOS received these handoffs; they continue in isolated ownership without a new blanket approval. [Backlog statuses](backlog.md) now show exact partialexecution instead of obsolete initialplanning blockers; no criterion text or whole-task acceptance changed in this metadata update.
 
-## Checkpoint006 integration handoff
+## Historical checkpoint006 integration handoff
 
 The [dispatch queue](dispatch-queue.json) records the corrected receipt and journal commit identities. StandaloneLoadFlow and its QA record are committed; iOS has activated the typed private session port, followed by its actual controlled wire proof. Adapt only the deliberate load/resume user path afterwards; do not unlock all source-client commands. Backend may inspect the next exact match-intent contract read-only while current proof runs. Continue all ready scope without repeated blanket approval and preserve original acceptance criteria.
 
-## Current critical path after DEC013
+## Historical checkpoint012 critical path after DEC013
 
 Implement Apple-only registration/session via APPLE-AUTH-014 alongside existing load/match safety work; no password-prefill product work. READ012 synthetic fixture6521640 and QA7303388 prove reusable read/transport boundaries. Current Debug inspection QA3bfcb99 is separate; focus CSS has two browser checks but actual corrected native geometry is pending. MATCH013 contract is independently reviewed and bounded firstfriendly writer is active on the isolated backend branch; no writer/public receipt acceptance claimed yet. A temporary fixture may support gameplay work but cannot close the final Apple entry gate or500grant criterion. Commit every completed slice with exact fallback manifest.

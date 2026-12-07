@@ -1,6 +1,6 @@
 {
   "standing_authorization": "Commit every delivery slice and keep coordinating/developing across M0-M9; final launch remains separately authorized.",
-  "integration_baseline": "3bfcb9999c6f1ca657965cbf80d71dc8c276702d",
+  "integration_baseline": "25ed0adbedaa9a1ccbe90f4552c43454fedcd0c8",
   "packets": [
     {
       "id": "FOUNDATION-001",
@@ -331,7 +331,7 @@
     {
       "id": "NATIVE-MANUAL-FOCUS-011",
       "owner": "iOS,coordinator,QA",
-      "state": "Separate Debug inspection prerequisite committed/reviewed QA3bfcb99; scoped minimum16px correction has two browser passes, actual corrected current-target native geometry pending. Root integrates source independently.",
+      "state": "Closed bounded focus-zoom defect: actual coordinator native retest plus independent QA895d7a0. Scoped input minimum16px preserves source viewport/zoom; incomplete automation entry not a search defect. Broad accessibility/device/gesture matrix remains open.",
       "tasks": [
         "TASK-006",
         "TASK-007",
@@ -386,7 +386,7 @@
     {
       "id": "MATCH-RECEIPT-013",
       "owner": "backend,iOS,QA,delivery manager",
-      "state": "Frozen contract independently QA reviewed; firstfriendly -4 writer implementation active isolated backend. Broader final/concurrency/realHTTP/native gates open; no writer acceptance yet.",
+      "state": "Firstfriendly-4 capability committed isolated0d26bd0; independent QA8de6d9d integrated25ed0ad:30cases/153assertions+3compiler cases/5invocations,18sourcehashes. BUG007 corrupt-header false-completion fixed/red-green. Other keyed fixture families reject; actualHTTP/MySQL/broader/native gates open.",
       "tasks": [
         "TASK-004",
         "TASK-013",
@@ -403,7 +403,7 @@
     {
       "id": "APPLE-AUTH-014A",
       "owner": "backend,iOS,delivery manager,QA",
-      "state": "Ready: freeze exact Apple challenge/exchange/profile/identity/grant/deletion wire+schema before code; product decision settled",
+      "state": "Exact native/server draft1e23d469 and3nonce vectors7ab34ea7 ready; backend+QA review/config/schema/dependency proposal pending, no installed JWTlibrary or live Apple verification.",
       "tasks": [
         "TASK-004",
         "TASK-010",
@@ -453,7 +453,7 @@
     {
       "id": "APPLE-AUTH-014D",
       "owner": "QA,coordinator",
-      "state": "Review amended criteria now; independent source/stub/real-Apple evidence follows exact candidates",
+      "state": "DEC01321file/61task/183AC amendment independently reviewed and committed QA159873d; implementation/provider/500atomicgrant and actual native/device cases remain unverified.",
       "tasks": [
         "TASK-010",
         "TASK-011",
@@ -466,6 +466,24 @@
         "APPLE-AUTH-014B",
         "APPLE-AUTH-014C"
       ],
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "MATCH013-HTTP-LOSS",
+      "owner": "backend,coordinator,QA",
+      "state": "Assigned next bounded proof; root activates idle backend after manager slot frees. Harness source/host run/review/commit in exact sequence.",
+      "tasks": [
+        "TASK-004",
+        "TASK-005",
+        "TASK-013",
+        "TASK-021"
+      ],
+      "depends_on": [
+        "MATCH-RECEIPT-013"
+      ],
+      "scope": "Actual guarded firstfriendly-4 keyed POST/public immutable receipt under real CSRF, separate ordinary/beforeforward/aftercommit cases, exact call/forward/socketloss counts and nonce/digest binding; no extra head/result/snapshot/debit from lookup, negative receipt nonterminal; no native/UI/writefamily unlock",
+      "contract": "coordination.md#checkpoint013-next-ready-assignments",
       "commit_required": true,
       "whole_tasks_accepted": false
     }
@@ -519,20 +537,27 @@
     "match_intent_core_qa_main": "6675956",
     "connected_read_fixture_isolated": "6521640",
     "connected_read_fixture_qa": "7303388",
-    "debug_inspection_qa": "3bfcb99"
+    "debug_inspection_qa": "3bfcb99",
+    "apple_product_docs": "9515ecb",
+    "apple_product_docs_qa": "159873d",
+    "focus_native_correction_qa": "895d7a0",
+    "match_firstfriendly_capability_isolated": "0d26bd0",
+    "match_firstfriendly_qa_branch": "8de6d9d",
+    "match_firstfriendly_qa_main": "25ed0ad"
   },
   "environment_gates": [
     "Root serializes heavy checks and one simulator/device on the8GB host; no unrelated large suite repetition.",
     "Simulator26.5 recovered and existing Preview0.1.0 launched; the observed binary is the older19:54 bridge build, not current load-target integration. Manual/replay subset only, no full match/final result.",
-    "Manual full-query delivery and focus-associated zoom/clipping need classified reproduction; automation truncation is not confirmed search-engine failure. No broad pinch-zoom disabling.",
-    "Actual current-target Keychain/WK privileged-frame/navigation/custom-scheme crypto, connected career, physical device, accessibility/performance and productionTLS gates remain open."
+    "Actual current-target Keychain/WK privileged-frame/navigation/custom-scheme crypto, connected career, physical device, accessibility/performance and productionTLS gates remain open.",
+    "Actual corrected manual focus/geometry subset passed on pinned current candidate; actual full Keychain/WK/Apple provider/physical-device/connected-journey gates remain open."
   ],
   "gating_decisions": [
     "All create/match/economy/season/manualsave/commerce command families remain disabled in native app.",
     "Load-specific journal core and new public receipt are separate prerequisites; neither packet by itself enables a native load.",
     "A load has no expected career version or head advance; canonical validated intent has account/career/exact UUID, and receipt balance is historical.",
-    "Create lacks client nonce, match lacks exact accepted-intent/concurrent-writer receipt; desired result/report-local IDs are not universal attribution.",
+    "Create lacks client nonce, keyed firstfriendly has a bounded server receipt but realHTTP/concurrency/native integration remain unverified; desired result/report-local IDs are not universal attribution.",
     "Missing/failed/stale/ambiguous receipt or a later failed observation invalidates acknowledgement; do not infer failure/retry permission from absence.",
-    "DEC013 supersedes final native approval/password auth: Apple-only, newverified appaccountautoactive,500once atomicgrant; existingbalances/webpolicy unchanged. No auth/credit acceptance inferred from old fixtures."
+    "DEC013 supersedes final native approval/password auth: Apple-only, newverified appaccountautoactive,500once atomicgrant; existingbalances/webpolicy unchanged. No auth/credit acceptance inferred from old fixtures.",
+    "Backend AGENTS.md31 prohibits dependency changes without approval. Propose exact JWTpackage/version/reason/alternatives and obtain recorded repository approval before composer.json/lock or dependency installation; independent HTTP/source/contract work continues."
   ]
 }
