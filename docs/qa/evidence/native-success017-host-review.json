@@ -1,0 +1,76 @@
+{
+  "result": "PASS bounded native host overlay",
+  "candidate": {
+    "status": "FROZEN developer passed; QA pending",
+    "checkout": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/ios",
+    "branch": "delivery/ios-foundation",
+    "base": "c03f559fa1db4e3a287e05e40704b418f55833fb",
+    "files": {
+      "app/apple/NativeCareerLoadBridge/NativeCareerLoadController.swift": "fccbfde10e5132b305f73d02dd6ba4a5d9c8b5ca1eb318fffbf1918978cd0d48",
+      "app/apple/NativeCareerLoadBridge/README.md": "cfd7223f51fa249e4a3c13aa6467ea29a3e64576d6b646dd814d28d26e99fef0",
+      "app/apple/NativeCareerLoadBridge/UX017.md": "a23d262e2882a839b8527d3daff166ccb4a5f1bb7e9a8b0c1744e8d1ff749608",
+      "app/apple/NativeCareerLoadBridgeTests/LoadBridgeTests.swift": "cc2e6b824be8e187dd73e2349a467600a65d475f4e5d96c8a3b7d3465f95d7b2"
+    },
+    "source_dependencies": {
+      "app/apple/NativeAppleAuth/AppleAuthCoordinator.swift": "f91b2f291020b15e74c946aab95b22ac3045ecd38cd90e7219b0bcb53381792a",
+      "app/apple/NativeAppleAuth/AppleAuthModels.swift": "4f515bb43ea98a73c23b9d6d15ee01104f21cff5b739523a1b8d5a04f41afe43",
+      "app/apple/NativeAppleAuth/AppleAuthWire.swift": "85ffc96bcd3a65574f001b838ef49ad6d6d06e94dc96afa2f8f90ed7683e2d7d",
+      "app/apple/NativeAppleSession/AppleReadiness.swift": "950bd1a91685ac3038c42464e32ece9b0d567c7dca703d3cd601c76715a4ccf1",
+      "app/apple/NativeAppleSession/AppleSessionDriver.swift": "2fd53c258acc0b5ca4c3c346df377dbabca8265f4d7c123abb3efd8e93ee8d1c",
+      "app/apple/NativeCareerLoadBridge/LoadBridgeTypes.swift": "63d3a500d901384e56ca6b959120a4de12eccda07fdcdece7f6e63d0ed06692e",
+      "app/apple/NativeCareerLoadBridge/NativeCareerLoadController.swift": "fccbfde10e5132b305f73d02dd6ba4a5d9c8b5ca1eb318fffbf1918978cd0d48",
+      "app/apple/NativeJournal/AtomicJournalFile.swift": "8e5f528fa0e11bcdd7c592eb13314dd50795f0942305e0dc2d3826548a54b5d0",
+      "app/apple/NativeJournal/LoadIntent.swift": "028e75ec8f118bdbb90befcae6fdd62acb5a05ebac3b068dfa11a5100c360c68",
+      "app/apple/NativeJournal/LoadJournal.swift": "d519cf35e3103480522c9a072081984c881fc63c66772a896f10a399d00be4be",
+      "app/apple/NativeJournal/LoadReceipt.swift": "41c3ed00c6821807b3995d057351652ac103414947c645445a73a599ac731aa1",
+      "app/apple/NativeLoadFlow/LoadFlow.swift": "9407337a388ee9c32aff51e310d11f5a1b9f5a1544f886bd64497e1fc07b108c",
+      "app/apple/NativeLoadPort/NativeCareerLoadPort.swift": "fa8de6a2bf2044b5e4b8a3c64dc598a010b4909d327425bb5fd093cbc3db1984",
+      "app/apple/NativeSession/PrivateCookies.swift": "49766c1161ac787034673721a46763041a5716c47f0ab3724623a2a5ce0cadca",
+      "app/apple/NativeSession/ReadBridgeRequest.swift": "2c7417f5b6c7cc4bc3931777843f6a8e76bd2245a0435e1a538284b70b9deb94",
+      "app/apple/NativeSession/SessionBroker.swift": "267b4a009c0b27a94106f17afe7715372db76f83ab4ad6cb235ed6909b3bb1f6",
+      "app/apple/NativeSession/SessionHTTP.swift": "2d22b62c94702e2cc152e9f654a3777b596beabda57d33cc210d185cd1bb2bc9",
+      "app/apple/NativeSession/SessionPolicy.swift": "be4b7d029046be9296f91378341e04bb4d22127768ba2e87cb4b710a5071aa72",
+      "app/apple/NativeSession/SessionSecretStore.swift": "32199d195fc9957e9e838f5cecde8a4750bb0f16f03595b5c2f191646de7b647",
+      "app/apple/TheGaffer/AppleSystemAuthorization.swift": "404fe6330d09bc0e1272e037291ef28126020996c354e1dbafd91fee2a679b11",
+      "app/apple/TheGaffer/NativeConnection.swift": "b8405365c2315bab21538b5723da9d695aa002bdca8b77f6f5c3d368c44c87aa",
+      "app/apple/TheGaffer/ReadOnlyWebBridge.swift": "96d8c2ca109517152629a687cab9ad9eb4fad62349c74a681fad85c43ee279c4",
+      "app/apple/TheGaffer/TheGafferApp.swift": "ed77ae6fdd27b2983e60230ac3e9f2630b05502823f899aa7878c90b2e05b5cb"
+    },
+    "subject": "Keep normal native career loading under one live user action",
+    "body": "Retain a private one-use normal-success capability only from the direct positively returned typed200 for the original native load UUID/intent/revision/context. Obtain the exact latest receipt and explicitly acknowledge it under the existing broker admission and atomic view/game fence before returning the unchanged confirmed/canResume reply. The separately reviewed client then performs existing free continuation under that same Load click.\n\nLost/malformed dispatch, failed receipt, stale context/view or newer observation discards the capability; status/check/restored unknown never reconstruct it. Preserve manual recovery and confirmed/consumed free retries, with no POST retry/new key or public DTO change.\n\nValidation:105 focused Foundation/private-broker/real-journal checks pass, retaining73 manual/core assertions with an injected first automatic receipt503 and adding normal/lost/failed receipt/view/newer-check/free-read cases. Complete Mac Debug/iOS Simulator Release host graphs typecheck without diagnostics. No real provider/runtime/Keychain/one-action Office proof in this slice; controlled fixture is separate.",
+    "checks": [
+      {
+        "command": "test-native-load-bridge.sh",
+        "result": "105 passed; prior73 manual/core +32 new normal/recovery authority assertions"
+      },
+      {
+        "command": "full current source graph swiftc typecheck",
+        "result": "Mac14 DEBUG0; iOS17 Simulator Release0; no diagnostics"
+      },
+      {
+        "command": "git diff --check",
+        "result": "passed"
+      }
+    ],
+    "limitations": [
+      "synthetic Foundation URLProtocol + mock secure store + actual temporary journals only",
+      "no actual Apple/provider/Keychain/WK/Office/debit runtime pass",
+      "no bridge DTO change or core/journal/broker policy change",
+      "frontend normal-success adapter is separate reviewed ownership",
+      "signed simulator fixture not included; next bounded slice"
+    ],
+    "git": "root fallback commit after QA; shared metadata read-only"
+  },
+  "independent": {
+    "checks": 105,
+    "exit_code": 0,
+    "execution": "isolated exact-source temporary copy; macOS SDK compiled Foundation URLProtocol/temp journal/mock store"
+  },
+  "source_hashes_before_after": "all matched",
+  "open": [
+    "actual native one-action Office runtime",
+    "real Apple authorization",
+    "Keychain runtime",
+    "real server debit integration"
+  ]
+}
