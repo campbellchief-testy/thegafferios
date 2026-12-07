@@ -1,0 +1,70 @@
+{
+  "result": "PASS bounded infrastructure",
+  "candidate": {
+    "packet": "NATIVE-APPLE-FIXTURE runtime test infrastructure",
+    "base": "feac6b9dad83b34b12301c69512b601d7582f642",
+    "files": [
+      {
+        "path": "web/backend/tests/Feature/Application/Identity/NativeAppleProviderFixtureTest.php",
+        "sha256": "b0b3fd37fe60c4997784c5a1ed0cbd07f26ab3ce0d6576ddb5d759350ed69171"
+      },
+      {
+        "path": "web/backend/tests/Support/NativeAppleFixture.php",
+        "sha256": "3962f5346ed118b40c14d82310c157a95d197aa78eec61af0fff7fbd683a0419"
+      },
+      {
+        "path": "web/backend/tests/Support/SignedAppleProvider.php",
+        "sha256": "e5f30de22468058105a931c95762c7fad1fe69ea2594e9ddb145d567667183d4"
+      },
+      {
+        "path": "web/backend/tests/Unit/Application/Identity/NativeAppleFixtureTest.php",
+        "sha256": "d3b2f438c9bb09ba5324addf4502b6a8af86a9edfd001ca02e17a8a3f542d76e"
+      },
+      {
+        "path": "web/docs/runbooks/native-apple-fixture.md",
+        "sha256": "9df372c64f34c2c186288a6ad9b56126e100916a30dcdff4d1cc35429e88d04f"
+      },
+      {
+        "path": "web/tools/native_apple_fixture.py",
+        "sha256": "ce8bc8df990547be4464e5bd2335f71af8f1468b4d4f9324b0c2b1557862f4ac"
+      },
+      {
+        "path": "web/tools/session_probe.php",
+        "sha256": "568ee71c403249d270342c8a036931478e5bdef24bb24b913aa89c36ee1cc93f"
+      },
+      {
+        "path": "web/tools/test_native_apple_fixture.py",
+        "sha256": "8573488db21ea7af643c9a02e36dadcf952144b4d5ebdee4caf69ad2d3391914"
+      },
+      {
+        "path": "web/tools/test_real_session.py",
+        "sha256": "dd4f3ed3caf9aff5c696e23a3ba8e1cf363bea19fb42b030efc6e9705b2ea641"
+      }
+    ],
+    "checks": "19 PHP cases259 assertions +3 Python descriptor tests + scoped Pint/syntax/diff PASS; actual HTTP/native not yet run",
+    "host_smoke_command": "PYTHONDONTWRITEBYTECODE=1 python3 web/tools/test_real_session.py --apple-native-smoke --fixture-config work/native-apple-config.json --fixture-evidence work/native-apple-smoke-evidence.json"
+  },
+  "independent_checks": {
+    "php": {
+      "tests": 5,
+      "assertions": 15,
+      "exit_code": 0,
+      "duration_ms": 298
+    },
+    "python": {
+      "tests": 3,
+      "exit_code": 0
+    }
+  },
+  "http_execution": "coordinator /root, independently reviewed evidence only",
+  "http_checks": 16,
+  "source_hashes_verified": 30,
+  "raw_evidence_sha256": "980f5bc247fd3977724d7a0ff55186906e744fc7585313f9b3073447989cfebf",
+  "open_gates": [
+    "native pipe consumer integration",
+    "actual native connected runtime",
+    "actual Apple provider/system authorization",
+    "Keychain runtime",
+    "release security gates"
+  ]
+}
