@@ -6,6 +6,20 @@ public enum SessionFailure: String, Error {
     case notSignedIn, accountMismatch, secureStorageUnavailable, savedSessionInvalid, staleReply
 }
 
+// Native-only typed target; this does not add a route to the WebKit/general read policy.
+public struct NativeLoadTarget {
+    public let careerID: Int
+    public let idempotencyKey: String
+    public let accountID: Int
+    public let epoch: Int
+    public init(careerID: Int, idempotencyKey: String, accountID: Int, epoch: Int) throws {
+        guard careerID > 0, careerID <= 9_007_199_254_740_991, accountID > 0, accountID <= 9_007_199_254_740_991,
+              epoch >= 0, epoch <= 9_007_199_254_740_991, idempotencyKey.utf8.count == 36,
+              idempotencyKey.range(of: "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$", options: .regularExpression) != nil else { throw SessionFailure.forbiddenRequest }
+        self.careerID = careerID; self.idempotencyKey = idempotencyKey; self.accountID = accountID; self.epoch = epoch
+    }
+}
+
 public struct SessionConfiguration {
     public let applicationBase: URL
     public let apiBase: URL
@@ -57,6 +71,13 @@ public struct SessionConfiguration {
                      "^/me/credits$", "^/commerce/(catalogue|chairmen)$"]
         guard auth || (method == "GET" && reads.contains(where: { path.range(of: $0, options: .regularExpression) != nil })),
               let url = URL(string: String(path.dropFirst()), relativeTo: apiBase)?.absoluteURL,
+              matchesOrigin(url), url.path.hasPrefix(apiBase.path) else { throw SessionFailure.forbiddenRequest }
+        return url
+    }
+
+    public func nativeLoadURL(_ target: NativeLoadTarget, receipt: Bool) throws -> URL {
+        let path = "careers/\(target.careerID)/loads" + (receipt ? "/" + target.idempotencyKey : "")
+        guard let url = URL(string: path, relativeTo: apiBase)?.absoluteURL,
               matchesOrigin(url), url.path.hasPrefix(apiBase.path) else { throw SessionFailure.forbiddenRequest }
         return url
     }

@@ -31,6 +31,10 @@ public enum SessionAction {
     case read(path: String, accountID: Int, epoch: Int)
 }
 
+public enum NativeLoadFailure: Error { case beforeDispatch, unknown }
+public enum NativeLoadResult { case responseReceived, explicitRejection }
+private enum RequestPurpose { case read, authentication, careerLoad }
+
 public actor NativeSessionBroker {
     public let configuration: SessionConfiguration
     private let http: SessionHTTPClient
@@ -39,6 +43,7 @@ public actor NativeSessionBroker {
     private var account: VerifiedAccount?
     private var pending = false
     private var authDispatched = false
+    private var domainDispatched = false
     private var uncertainAuthentication = false
     private var epoch = 0
 
@@ -66,11 +71,17 @@ public actor NativeSessionBroker {
            requestID.range(of: "^[A-Za-z0-9._:-]{1,128}$", options: .regularExpression) != nil { headers["X-Request-ID"] = requestID }
         return BrokerReply(status: result.response.statusCode, headers: headers, body: result.data, epoch: epoch)
     }
-    private func request(path: String?, method: String = "GET", body: [String: String]? = nil) async throws -> SessionHTTPResponse {
+    private func request(path: String?, method: String = "GET", body: [String: String]? = nil,
+                         purpose: RequestPurpose = .read) async throws -> SessionHTTPResponse {
         let url = try path.map { try configuration.apiURL(path: $0, method: method) } ?? configuration.applicationBase
+        return try await send(url: url, bootstrap: path == nil, method: method, body: body, purpose: purpose)
+    }
+    private func send(url: URL, bootstrap: Bool = false, method: String = "GET", body: [String: String]? = nil,
+                      purpose: RequestPurpose, authorize: (() async throws -> Void)? = nil) async throws -> SessionHTTPResponse {
+        guard (purpose == .read && method == "GET") || (purpose != .read && method == "POST") else { throw SessionFailure.forbiddenRequest }
         var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: configuration.timeout)
         request.httpMethod = method
-        request.setValue(path == nil ? "text/html" : "application/json", forHTTPHeaderField: "Accept")
+        request.setValue(bootstrap ? "text/html" : "application/json", forHTTPHeaderField: "Accept")
         if let cookie = try jar.header(for: url, configuration: configuration) { request.setValue(cookie, forHTTPHeaderField: "Cookie") }
         if method == "POST" {
             _ = try jar.session(configuration: configuration)
@@ -79,13 +90,17 @@ public actor NativeSessionBroker {
             request.httpBody = try JSONSerialization.data(withJSONObject: body ?? [:], options: [.sortedKeys])
             guard request.httpBody!.count <= 16 * 1024 else { throw SessionFailure.forbiddenRequest }
         }
+        try Task.checkCancellation()
+        if purpose == .careerLoad {
+            guard let authorize else { throw NativeLoadFailure.beforeDispatch }
+            try await authorize()
+            domainDispatched = true
+        } else if purpose == .authentication { authDispatched = true }
         let result: SessionHTTPResponse
-        if method == "POST" { authDispatched = true }
         do { result = try await http.send(request) }
         catch { throw SessionFailure.unknownOutcome }
         if (300...399).contains(result.response.statusCode) { throw SessionFailure.forbiddenRequest }
         try jar.ingest(result.response, configuration: configuration)
-        // A server error can follow a committed authentication change.
         if method == "POST", result.response.statusCode >= 500 { throw SessionFailure.unknownOutcome }
         return result
     }
@@ -163,6 +178,68 @@ public actor NativeSessionBroker {
         }
     }
 
+    private func normalizedLoadError(_ envelope: [String: Any], status: Int) -> Bool {
+        guard let error = envelope["error"] as? [String: Any], let code = error["code"] as? String,
+              code.range(of: "^[a-z][a-z0-9_]{0,99}$", options: .regularExpression) != nil,
+              let message = error["message"] as? String, !message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              message.utf8.count <= 4096 else { return false }
+        if status == 401 { return code == "unauthenticated" }
+        if status == 402 { return code == "load_credits_exhausted" }
+        return true
+    }
+    private func validateNativeLoad(_ target: NativeLoadTarget) throws {
+        guard account?.id == target.accountID, epoch == target.epoch, !uncertainAuthentication else { throw SessionFailure.staleReply }
+    }
+    // This entry point is native-only: no SessionAction or WebKit message maps to it.
+    public func performNativeLoad(_ target: NativeLoadTarget, authorize: @escaping () async throws -> Void) async throws -> NativeLoadResult {
+        guard !pending else { throw NativeLoadFailure.beforeDispatch }
+        pending = true; domainDispatched = false
+        defer { pending = false; domainDispatched = false }
+        do {
+            try validateNativeLoad(target)
+            let url = try configuration.nativeLoadURL(target, receipt: false)
+            let result = try await send(url: url, method: "POST", body: ["idempotency_key": target.idempotencyKey], purpose: .careerLoad) {
+                // Admission remains held while the adapter checks the real durable journal.
+                try await authorize()
+                try self.validateNativeLoad(target)
+            }
+            let reply = try apiReply(result)
+            if reply.status == 401 {
+                guard let envelope = try JSONSerialization.jsonObject(with: reply.body) as? [String: Any], normalizedLoadError(envelope, status: 401) else { throw SessionFailure.unreadableResponse }
+                try discardLocalSession(); return .explicitRejection
+            }
+            try validateNativeLoad(target)
+            guard let envelope = try JSONSerialization.jsonObject(with: reply.body) as? [String: Any] else { throw SessionFailure.unreadableResponse }
+            if reply.status == 200 {
+                guard let data = envelope["data"] as? [String: Any], wireBoolean(data["loaded"], equals: true),
+                      let balance = data["balance"] as? NSNumber, CFGetTypeID(balance) != CFBooleanGetTypeID(),
+                      balance.doubleValue >= 0, balance.doubleValue <= 9_007_199_254_740_991,
+                      balance.doubleValue.rounded() == balance.doubleValue,
+                      wireBoolean(data["unlimited"], equals: true) || wireBoolean(data["unlimited"], equals: false) else { throw SessionFailure.unreadableResponse }
+                if let account { try store.save(SavedSession(scope: configuration.scope, accountID: account.id, session: jar.session(configuration: configuration))) }
+                return .responseReceived
+            }
+            guard [402, 403, 404, 409, 419, 422, 429].contains(reply.status), normalizedLoadError(envelope, status: reply.status) else { throw SessionFailure.unreadableResponse }
+            return .explicitRejection
+        } catch {
+            // Domain outcome belongs to the durable journal, never to authDispatched/uncertainAuthentication.
+            throw domainDispatched ? NativeLoadFailure.unknown : NativeLoadFailure.beforeDispatch
+        }
+    }
+    public func readNativeLoadReceipt(_ target: NativeLoadTarget) async throws -> BrokerReply {
+        guard !pending else { throw SessionFailure.busy }
+        pending = true; defer { pending = false }
+        try validateNativeLoad(target)
+        let result = try await send(url: configuration.nativeLoadURL(target, receipt: true), purpose: .read)
+        let reply = try apiReply(result)
+        if reply.status == 401 { try discardLocalSession(); throw SessionFailure.notSignedIn }
+        try validateNativeLoad(target)
+        if (200...299).contains(reply.status), let account {
+            try store.save(SavedSession(scope: configuration.scope, accountID: account.id, session: jar.session(configuration: configuration)))
+        }
+        return reply
+    }
+
     private func performCurrent(_ action: SessionAction) async throws -> BrokerReply {
         switch action {
         case .bootstrap:
@@ -171,7 +248,7 @@ public actor NativeSessionBroker {
             guard account == nil, !email.isEmpty, email.utf8.count <= 254,
                   !password.isEmpty, password.utf8.count <= 4096, !uncertainAuthentication else { throw SessionFailure.forbiddenRequest }
             resetVerifiedIdentity()
-            let result = try await request(path: "/auth/login", method: "POST", body: ["email": email, "password": password])
+            let result = try await request(path: "/auth/login", method: "POST", body: ["email": email, "password": password], purpose: .authentication)
             let reply = try apiReply(result)
             guard result.response.statusCode == 200 else {
                 guard knownAuthRejection(result) else { throw SessionFailure.unknownOutcome }; return reply
@@ -198,7 +275,7 @@ public actor NativeSessionBroker {
             return try await verifyIdentity(expectedID: saved.accountID)
         case .logout:
             resetVerifiedIdentity()
-            let result = try await request(path: "/auth/logout", method: "POST")
+            let result = try await request(path: "/auth/logout", method: "POST", purpose: .authentication)
             let reply = try apiReply(result)
             if result.response.statusCode == 200 {
                 guard let payload = try JSONSerialization.jsonObject(with: result.data) as? [String: Any],
