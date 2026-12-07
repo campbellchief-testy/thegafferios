@@ -1,0 +1,15 @@
+{
+  "actor": "independent QA",
+  "scope": "Pure constructed matched snapshot row, existing actual report projected; noDB/HTTP/engineexecution",
+  "service_sha256": "133a8d9054a2f5a5cc5a7b39ddce7a2343168aa0697fee5a73012de16c3a5f31",
+  "probe_sha256": "fc3b62ca6b4b38a8276c40a53efbd0df8c3f23bd75a2290d4fac5c5b62fb663c",
+  "observed": {
+    "valid": "completed",
+    "missing_game_data": "completed",
+    "changed_game_data": "completed",
+    "unsupported_matching_schema": "completed"
+  },
+  "expected_invalid": "Unavailable evidence, nevercompleted",
+  "developer_controller_corroboration": "Developer separately reproduced missinggame_data returning200 instead of expected503 with freshactualfriendly",
+  "status": "FAIL pre-fix; scopedheaderguard pending"
+}

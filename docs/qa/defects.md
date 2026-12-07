@@ -101,3 +101,9 @@ An independently compiled Foundation URLProtocol probe bootstraps a private jar,
 [Exact snapshot fingerprints and red outcome](evidence/native004-auth500-red.json), [independent probe](checks/probe_native_auth_500.swift). Final corrected-candidate tests and independent rerun are required before closure; other native trust/Keychain/live gates remain separate.
 
 Final corrected candidate passed86 Foundation/URLProtocol/mock-store checks and the separate QA three-path fault probe. [Bounded review](native004-core-review.md). Strict boolean wire parsing and failed post-login identity confirmation were also corrected before freeze; actual live/native trust and storage gates remain open.
+
+## BUG-007 — invalid snapshot headers become completed match receipts
+
+The pre-freeze MATCH013 reader accepted missing/changed game-data headers and an unsupported matching row/envelope save schema after codec checksum validation. An independent pure constructed-row probe returned completed for all three, alongside a valid control. A developer actual first-friendly controller regression independently returned200 instead of503 for a missing header. This misclassifies unsupported/corrupt operation evidence; no access or debit leak is claimed.
+
+Closed on isolated backend `0d26bd0fdcccabf29be3e49486676d71bc406cac`: supported integer schema and matching nonempty game-data header are checked before receipt completion; no migration/head repair occurs. The independent valid control remains completed while all three corrupt cases reject. Independent30focused cases153assertions include actual controller header corruption/rollback/ownership checks. [Exact review](match013-implementation-review.md), [red evidence](evidence/match013-header-red.json), [corrected evidence](evidence/match013-independent-review.json). Only the first-friendly capability is accepted; real HTTP loss, other fixture families, MySQL concurrency and native/UI gates remain open.

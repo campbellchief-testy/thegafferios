@@ -1,0 +1,73 @@
+{
+  "reviewer": "independent QA",
+  "status": "PASS bounded first-friendly capability",
+  "backend_revision": "0d26bd0fdcccabf29be3e49486676d71bc406cac",
+  "source_hashes": {
+    "web/backend/app/Application/Careers/PlayMatchService.php": "7977528d36cb65e645d80fbdaafda52e98f64e22a503746ff0eafb6783d1f59d",
+    "web/backend/app/Application/Careers/SnapshotService.php": "72f679eb873375bb7cc2aca40a283ebb53d041b7ce4bdee2ff6750f6e21c7eae",
+    "web/backend/app/Application/Careers/MatchReceiptService.php": "0f6a887e12f69735f278bbdb57c1ddd11190193279620a9b73442080670853a5",
+    "web/backend/app/Application/Careers/MatchOperationConflict.php": "2ce4204ab17a9121ad23009820460cf10e96a82d95c28c8496d118a62268f5f2",
+    "web/backend/app/Domain/Football/Match/MatchReportIdentity.php": "2b0866e5ac2ae71a7aae81a5808877a98de47c142e1a7c99c8820cbefb70a27f",
+    "web/backend/app/Http/Controllers/Api/V1/MatchController.php": "f3e8b3c3f3765a235899072b979a856e262e64115e6968b642340c8e154418c8",
+    "web/backend/app/Http/Controllers/Api/V1/MatchReceiptController.php": "d793364f8f46de0203aa974bed4613283368e0f196d14d1d895735e36832626c",
+    "web/backend/app/Http/Requests/PlayMatchRequest.php": "150780e030e467ffbef8e1073dc0ace8d0163ad56105f7868c8c0b1b7b7911fd",
+    "web/backend/app/Http/Requests/KeyedMatchJson.php": "efdab2df1e1fdb8ece8a2081d9cff28c0785b213bdec057af9fd6fbea3d0f055",
+    "web/backend/routes/web.php": "72a6875b3e00d4f9510bf9834b11628726a11c6c1eb8cc25baae27fbcc340d7f",
+    "web/backend/tests/Feature/Api/V1/MatchReceiptControllerTest.php": "b4c884beb5daca493b2a643ba1c8f266ab0d362c1fe36f3d6e04266803a3850a",
+    "web/backend/tests/Unit/Http/Requests/KeyedMatchJsonTest.php": "50c5a252a993c9c5e0ca8735863a2f11233365cdcd4a7607d5c21ebf09625529",
+    "web/backend/tests/Unit/Domain/Football/Match/MatchReportIdentityTest.php": "f96a4f554c4f71e8cdef8bde0219922206b7313544be78812e49f1f274df1034",
+    "web/contracts/openapi.json": "3c62d1bdf4df468aba4381a6fea7fe1b9e9f37f90f9f39a330ef83fcbceafaef",
+    "web/contracts/match-report-identity-vectors.json": "a75fb530e04cdf33274b6e0094fe527448d93f9924cf56dd1d8e784093acf05c",
+    "web/frontend/src/api/generated.ts": "613c4f1a7870d05e9f32d3394907688d1614e1d4a6ff164fc17e05fc64ed4237",
+    "web/tools/test_generate_openapi_types.py": "07f425a0265bcaf079294ce01191a430337d24d3b64e4a34239e9b53e5d10548",
+    "web/docs/runbooks/match-receipt.md": "812792c48b9940b59a2004c8e47a21e8c33640a5e48d4e9e5b4f2bd7cc674ec0"
+  },
+  "independent_checks": [
+    {
+      "scope": "Focused actual controller plus rawJSON/reportidentity units",
+      "result": "PASS30tests153assertions",
+      "duration_ms": 9148,
+      "log": "match013-independent-focused.log"
+    },
+    {
+      "scope": "Three selected TypeScript compiler cases, five compiler invocations",
+      "result": "PASS",
+      "log": "match013-independent-compiler.log"
+    },
+    {
+      "scope": "Pure constructed matchedrow BUG007 control and invalid headers",
+      "result": {
+        "valid": "completed",
+        "missing_game_data": "UnexpectedValueException",
+        "changed_game_data": "UnexpectedValueException",
+        "unsupported_matching_schema": "UnexpectedValueException"
+      },
+      "probe_sha256": "57a1ea66a76962eea99505430d7d0b0c540d3e0b24e52a5153c00eb27bcf145a",
+      "note": "The original red probe used the old three-argument constructor; corrected probe adds only explicit SaveMigratorRegistry injection."
+    }
+  ],
+  "source_review": [
+    "Head lock before load/simulation; existing indexed proof before currentversion rejection",
+    "ExactCORE010 selection used by engine and actual storedlineup asserted",
+    "Atomic result/receipt/head commit with actual SQLite insert-abort rollback",
+    "Owner/rawcase/kind/intent/digest/generation/schema/data/calendar/compactreport binding, no GET headrepair",
+    "Historic receipt unchanged after later fresh-envelope ordinarysave",
+    "Keyedonly object personal tactics/MAXSAFE limits; legacy array schema preserved",
+    "Legacy normalizer/version-before-key path unchanged; exactkey historical409 exposesownedreceipt only"
+  ],
+  "resolved_findings": [
+    "BUG007 invalid header falsecompletion: reproduced red independently and actualcontroller, guard nowfailsclosed",
+    "Keyed personal-tactic schema incorrectly allowed legacyarray: schemaandcompilernegative corrected"
+  ],
+  "attributed_developer_checks": [
+    "Existing unkeyed fullresponse134assertion case under96MiB memory passed before read-only headerguard",
+    "ScopedPint13PHPfiles/diffcheck/deterministicformattedgeneration passed"
+  ],
+  "not_accepted": [
+    "MySQL/concurrent lock execution",
+    "Keyed fixturefamilies beyond firstfriendly-4/seasonfinal",
+    "RealHTTP/CSRF/socketloss receipt recovery",
+    "Appleprovider/nativejournal/wire/Keychain/UI match journey"
+  ],
+  "original_web_changes": false
+}
