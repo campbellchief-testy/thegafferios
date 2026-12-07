@@ -55,6 +55,7 @@ public actor NativeSessionBroker {
     private var uncertainAuthentication = false
     private var epoch = 0
     private var appleChallenge: AppleChallenge?
+    private var appleUserID: String?
 
     public init(configuration: SessionConfiguration, http: SessionHTTPClient, store: SessionSecretStore) {
         self.configuration = configuration; self.http = http; self.store = store
@@ -116,8 +117,31 @@ public actor NativeSessionBroker {
     private func resetVerifiedIdentity() { account = nil; appleChallenge = nil; epoch += 1 }
     private func discardLocalSession() throws {
         resetVerifiedIdentity()
-        jar.clear()
+        jar.clear(); appleUserID = nil
         try store.clear(scope: configuration.scope)
+    }
+    private func saveSession(accountID: Int) throws {
+        var record = SavedSession(scope: configuration.scope, accountID: accountID, session: try jar.session(configuration: configuration))
+        record.appleUserID = appleUserID
+        try store.save(record)
+    }
+    private static func validAppleUserID(_ value: String) -> Bool {
+        !value.isEmpty && value.utf8.count <= 255 && !value.unicodeScalars.contains(where: { $0.value < 32 || $0.value == 127 })
+    }
+    // Native provider lifecycle only; never part of a status or WebKit reply.
+    public func savedNativeAppleUserID() throws -> String {
+        guard !pending, let saved = try store.load(scope: configuration.scope), saved.scope == configuration.scope,
+              saved.accountID > 0, saved.accountID <= 9_007_199_254_740_991,
+              let userID = saved.appleUserID, Self.validAppleUserID(userID),
+              account.map({ $0.id == saved.accountID }) ?? true else { throw SessionFailure.savedSessionInvalid }
+        return userID
+    }
+    public func bindNativeAppleUserID(_ userID: String, accountID: Int, expectedEpoch: Int) throws {
+        guard !pending, account?.id == accountID, epoch == expectedEpoch, !uncertainAuthentication,
+              Self.validAppleUserID(userID) else { throw SessionFailure.staleReply }
+        appleUserID = userID
+        do { try saveSession(accountID: accountID) }
+        catch { appleUserID = nil; resetVerifiedIdentity(); uncertainAuthentication = true; throw SessionFailure.secureStorageUnavailable }
     }
     private func bootstrap() async throws -> BrokerReply {
         resetVerifiedIdentity()
@@ -166,7 +190,7 @@ public actor NativeSessionBroker {
             throw SessionFailure.accountMismatch
         }
         let verified = VerifiedAccount(id: id, email: email, role: decoded.role, account_state: decoded.accountState)
-        try store.save(SavedSession(scope: configuration.scope, accountID: id, session: jar.session(configuration: configuration)))
+        try saveSession(accountID: id)
         account = verified
         uncertainAuthentication = false
         return BrokerReply(status: reply.status, headers: reply.headers, body: reply.body, epoch: epoch)
@@ -225,6 +249,7 @@ public actor NativeSessionBroker {
             let object = try credential.exchangeObject(challenge: challenge, now: Date())
             guard let body = object as? [String: String] else { throw NativeAppleFailure.beforeDispatch }
             // Consume locally before dispatch. A new explicit authorization is required after any failure.
+            appleUserID = nil
             resetVerifiedIdentity()
             let result = try await send(url: configuration.nativeAppleURL(exchange: true), method: "POST", body: body, purpose: .authentication)
             let envelope = try nativeAppleData(result)
@@ -254,7 +279,7 @@ public actor NativeSessionBroker {
         guard result.response.statusCode == 200, account?.id == accountID, epoch == expectedEpoch,
               let data = envelope["data"] as? [String: Any] else { throw SessionFailure.unreadableResponse }
         let wallet = try AppleWallet(object: data)
-        try store.save(SavedSession(scope: configuration.scope, accountID: accountID, session: jar.session(configuration: configuration)))
+        try saveSession(accountID: accountID)
         return wallet
     }
 
@@ -296,7 +321,7 @@ public actor NativeSessionBroker {
                       balance.doubleValue >= 0, balance.doubleValue <= 9_007_199_254_740_991,
                       balance.doubleValue.rounded() == balance.doubleValue,
                       wireBoolean(data["unlimited"], equals: true) || wireBoolean(data["unlimited"], equals: false) else { throw SessionFailure.unreadableResponse }
-                if let account { try store.save(SavedSession(scope: configuration.scope, accountID: account.id, session: jar.session(configuration: configuration))) }
+                if let account { try saveSession(accountID: account.id) }
                 return .responseReceived
             }
             guard [402, 403, 404, 409, 419, 422, 429].contains(reply.status), normalizedLoadError(envelope, status: reply.status) else { throw SessionFailure.unreadableResponse }
@@ -315,7 +340,7 @@ public actor NativeSessionBroker {
         if reply.status == 401 { try discardLocalSession(); throw SessionFailure.notSignedIn }
         try validateNativeLoad(target)
         if (200...299).contains(reply.status), let account {
-            try store.save(SavedSession(scope: configuration.scope, accountID: account.id, session: jar.session(configuration: configuration)))
+            try saveSession(accountID: account.id)
         }
         return reply
     }
@@ -327,6 +352,7 @@ public actor NativeSessionBroker {
         case .signIn(let email, let password):
             guard account == nil, !email.isEmpty, email.utf8.count <= 254,
                   !password.isEmpty, password.utf8.count <= 4096, !uncertainAuthentication else { throw SessionFailure.forbiddenRequest }
+            appleUserID = nil
             resetVerifiedIdentity()
             let result = try await request(path: "/auth/login", method: "POST", body: ["email": email, "password": password], purpose: .authentication)
             let reply = try apiReply(result)
@@ -342,17 +368,19 @@ public actor NativeSessionBroker {
         case .identity:
             let expected = account?.id
             resetVerifiedIdentity()
-            return try await verifyIdentity(expectedID: expected)
+            return try await verifyIdentity(expectedID: expected, strictApple: appleUserID != nil)
         case .restore:
             guard account == nil else { throw SessionFailure.forbiddenRequest }
             guard let saved = try store.load(scope: configuration.scope) else { return try localReply(["restored": false]) }
             guard saved.scope == configuration.scope, saved.accountID > 0 else {
                 try discardLocalSession(); throw SessionFailure.savedSessionInvalid
             }
+            guard saved.appleUserID.map(Self.validAppleUserID) ?? true else { try discardLocalSession(); throw SessionFailure.savedSessionInvalid }
+            appleUserID = saved.appleUserID
             do { try jar.restore(saved.session, configuration: configuration) }
             catch { try discardLocalSession(); throw SessionFailure.savedSessionInvalid }
             _ = try await bootstrap()
-            return try await verifyIdentity(expectedID: saved.accountID)
+            return try await verifyIdentity(expectedID: saved.accountID, strictApple: saved.appleUserID != nil)
         case .logout:
             resetVerifiedIdentity()
             let result = try await request(path: "/auth/logout", method: "POST", purpose: .authentication)
@@ -380,7 +408,7 @@ public actor NativeSessionBroker {
             let reply = try apiReply(result)
             if result.response.statusCode == 401 { try discardLocalSession() }
             else if (200...299).contains(result.response.statusCode), let account {
-                try store.save(SavedSession(scope: configuration.scope, accountID: account.id, session: jar.session(configuration: configuration)))
+                try saveSession(accountID: account.id)
             }
             return BrokerReply(status: reply.status, headers: reply.headers, body: reply.body, epoch: epoch)
         }

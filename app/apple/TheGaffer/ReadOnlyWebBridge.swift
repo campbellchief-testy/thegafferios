@@ -35,19 +35,24 @@ final class ReadOnlyWebBridge: NSObject, WKScriptMessageHandlerWithReply, WKNavi
                 let request = try ReadBridgeRequest(body: message.body, binding: binding, configuration: await broker.configuration)
                 switch request {
                 case .status:
-                    var object = try self.jsonObject(await broker.status()) as! [String: Any]
+                    guard let gameStatus = await connection.gameStatus() else { throw SessionFailure.unconfigured }
+                    var object = try self.jsonObject(gameStatus) as! [String: Any]
                     if object["account"] == nil { object["account"] = NSNull() }
                     replyHandler(object, nil)
                 case .secureUUID:
                     replyHandler(["operationID": try NativeSecureRandom.operationID()], nil)
                 case .read(let path, let accountID, let epoch):
+                    guard await connection.permitsGameRead(accountID: accountID, epoch: epoch) else { throw SessionFailure.notSignedIn }
                     let before = await broker.status()
                     guard before.account?.id == accountID, before.epoch == epoch, !before.uncertainAuthentication else { throw SessionFailure.staleReply }
-                    let reply = try await broker.perform(path == "/auth/me" ? .identity : .read(path: path, accountID: accountID, epoch: epoch))
+                    let reply: BrokerReply
+                    if path == "/auth/me" { reply = try await connection.identityReadForGame(accountID: accountID, epoch: epoch) }
+                    else { reply = try await broker.perform(.read(path: path, accountID: accountID, epoch: epoch)) }
                     await connection.refresh()
                     let after = await broker.status()
                     // Expiry/sign-out may invalidate an otherwise readable body. Never hydrate that body into the prior account.
-                    guard after.account?.id == accountID, await broker.isCurrent(reply) else { throw SessionFailure.staleReply }
+                    guard after.account?.id == accountID, await broker.isCurrent(reply),
+                          await connection.permitsGameRead(accountID: accountID, epoch: after.epoch) else { throw SessionFailure.staleReply }
                     replyHandler(["status": reply.status, "headers": reply.headers, "body": String(decoding: reply.body, as: UTF8.self), "epoch": reply.epoch], nil)
                 }
             } catch {

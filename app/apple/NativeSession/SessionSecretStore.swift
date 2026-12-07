@@ -5,6 +5,7 @@ public struct SavedSession: Codable {
     public let scope: String
     public let accountID: Int
     public let session: StoredCookie
+    public var appleUserID: String? = nil
 }
 public protocol SessionSecretStore {
     func load(scope: String) throws -> SavedSession?

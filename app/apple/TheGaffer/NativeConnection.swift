@@ -1,101 +1,212 @@
 import SwiftUI
 import Foundation
+import AuthenticationServices
 
 @MainActor
 final class NativeConnection: ObservableObject {
     @Published var status: NativeSessionStatus?
     @Published var busy = false
-    @Published var message = "No game server is configured. The offline preview remains available."
+    @Published var message = "Sign-in is unavailable. The offline preview remains available."
     @Published var revision = 0
     @Published var showPanel = false
+    @Published private(set) var wallet: AppleWallet?
     let broker: NativeSessionBroker?
+    let appleClientID: String?
+    private var readiness = NativeAppleReadiness()
+    private var presentation = UUID()
+    private var flow: AppleAuthCoordinator?
+    private var authorizer: AppleSystemAuthorization?
+    private var task: Task<Void, Never>?
+    private var needsRevalidation = false
+    private var clearAfterPending = false
+    private var revocationObserver: NSObjectProtocol?
 
     init() {
         let info = Bundle.main.infoDictionary ?? [:]
         var base = info["GafferApplicationBase"] as? String
         var cookie = info["GafferSessionCookieName"] as? String
+        var client = info["GafferAppleClientID"] as? String
         var loopback = false
         #if DEBUG
         let env = ProcessInfo.processInfo.environment
         base = env["GAFFER_NATIVE_BASE"] ?? base
         cookie = env["GAFFER_NATIVE_COOKIE_NAME"] ?? cookie
+        client = env["GAFFER_NATIVE_APPLE_CLIENT_ID"] ?? client
         loopback = env["GAFFER_NATIVE_ALLOW_LOOPBACK"] == "1"
         #endif
-        guard let base, let cookie else { broker = nil; return }
+        guard let base, let cookie else { broker = nil; appleClientID = nil; return }
         do {
-            guard let url = URL(string: base) else { throw SessionFailure.invalidConfiguration }
-            let configuration = try SessionConfiguration(applicationBase: url, sessionCookieName: cookie, allowDebugLoopbackHTTP: loopback)
+            guard let url = URL(string: base), client == nil || client == Bundle.main.bundleIdentifier else { throw SessionFailure.invalidConfiguration }
+            let configuration = try SessionConfiguration(applicationBase: url, sessionCookieName: cookie, allowDebugLoopbackHTTP: loopback, appleClientID: client)
             broker = NativeSessionBroker(configuration: configuration, http: SessionHTTPClient(configuration: configuration), store: KeychainSessionStore())
-            message = "Connection test configured for \(configuration.scope). Changes and purchases remain unavailable."
+            appleClientID = client
+            message = client == nil ? "Sign-in is unavailable. The offline preview remains available." : "Sign in with Apple to connect your saved careers."
         } catch {
-            broker = nil
-            message = "The game connection configuration was rejected. No credentials will be sent."
+            broker = nil; appleClientID = nil
+            message = "Sign-in is unavailable. The offline preview remains available."
+        }
+        revocationObserver = NotificationCenter.default.addObserver(forName: ASAuthorizationAppleIDProvider.credentialRevokedNotification, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor in await self?.providerRevoked() }
         }
     }
-    func refresh() async { status = await broker?.status() }
+    deinit { if let revocationObserver { NotificationCenter.default.removeObserver(revocationObserver) } }
+    func refresh() async {
+        let wasReady = status.map(readiness.permits) ?? false
+        status = await broker?.status()
+        if let status, !readiness.permits(status) {
+            readiness.invalidate(); wallet = nil
+            if wasReady { message = "The saved Apple session needs to be refreshed before continuing." }
+        }
+    }
+    func gameStatus() async -> NativeSessionStatus? {
+        await refresh()
+        guard let status else { return nil }
+        return NativeSessionStatus(server: status.server, account: readiness.permits(status) ? status.account : nil,
+                                   busy: status.busy, uncertainAuthentication: status.uncertainAuthentication, epoch: status.epoch, domainWritesEnabled: false)
+    }
+    func permitsGameRead(accountID: Int, epoch: Int) async -> Bool {
+        guard let status = await gameStatus() else { return false }
+        return status.account?.id == accountID && status.epoch == epoch
+    }
+    func identityReadForGame(accountID: Int, epoch: Int) async throws -> BrokerReply {
+        guard let broker, await permitsGameRead(accountID: accountID, epoch: epoch) else { throw SessionFailure.notSignedIn }
+        let ticket = presentation
+        do {
+            let verified = try await NativeAppleSessionRestore.restore(broker: broker, credentialState: AppleSystemAuthorization.credentialState) { [weak self] in self?.presentation == ticket }
+            guard presentation == ticket, verified.account.id == accountID, verified.epoch == epoch + 1 else { throw SessionFailure.staleReply }
+            wallet = verified.wallet
+            readiness.accept(account: verified.account, wallet: verified.wallet, epoch: verified.epoch, server: verified.server)
+            return verified.identityReply
+        } catch { hideGame(); message = "The saved Apple session needs to be refreshed before continuing."; throw SessionFailure.staleReply }
+    }
+    private func hideGame() { readiness.invalidate(); wallet = nil }
+    func panelOpened() { presentation = UUID() }
+    func panelClosed() { cancelPending(); presentation = UUID() }
+    func cancelPending() {
+        guard busy else { return }
+        presentation = UUID()
+        authorizer?.cancel()
+        if let flow { Task { await flow.cancel() } }
+        task?.cancel()
+    }
+    func sceneChanged(_ event: NativeAppleSceneEvent) {
+        if event.invalidates(systemAuthorizationPresented: authorizer?.isPresenting == true) {
+            needsRevalidation = status?.account != nil
+            hideGame(); presentation = UUID(); cancelPending(); revision += 1
+        } else if case .active = event, needsRevalidation, !busy {
+            needsRevalidation = false; restoreApple()
+        }
+    }
+    func signInWithApple(anchor: ASPresentationAnchor) {
+        guard let broker, let appleClientID, !busy else { return }
+        let ticket = presentation
+        let system = AppleSystemAuthorization(anchor: anchor)
+        guard system.anchorIsAvailable else { return }
+        authorizer = system; busy = true; hideGame(); message = "Preparing Apple sign-in…"
+        task = Task { @MainActor [weak self, system] in
+            guard let self else { return }
+            defer { self.finishTask() }
+            do {
+                let captured = await broker.status()
+                let driver = try NativeAppleSessionDriver(broker: broker, authorizer: system, status: captured, clientID: appleClientID, scene: ticket) { [weak self, weak system] in
+                    self?.presentation == ticket && self?.showPanel == true && system?.anchorIsAvailable == true
+                }
+                let flow = AppleAuthCoordinator(driver: driver)
+                self.flow = flow
+                try await flow.signIn()
+                guard presentation == ticket, showPanel, case .ready(let account, let wallet) = await flow.state else { throw AppleAuthFailure.contextChanged }
+                let current = await broker.status()
+                guard presentation == ticket, showPanel, current.account?.id == account.id, !current.uncertainAuthentication else { throw AppleAuthFailure.contextChanged }
+                self.wallet = wallet
+                if let verified = current.account { readiness.accept(account: verified, wallet: wallet, epoch: current.epoch, server: current.server) }
+                message = "Your saved careers are ready."
+            } catch {
+                await refresh()
+                if status?.account != nil { message = "Your account is verified. The credit balance is unavailable; refresh the saved session to continue." }
+                else if status?.uncertainAuthentication == true { message = "The sign-in result is uncertain. Reset this sign-in, then try Apple again. Existing credits will be kept." }
+                else { message = "Apple sign-in did not complete. You can try again." }
+            }
+            if clearAfterPending { await clearLocalAfterRevocation() }
+            await refresh()
+        }
+    }
+    func restoreApple() {
+        guard let broker, appleClientID != nil, !busy else { return }
+        let ticket = presentation; busy = true; hideGame(); message = "Checking the saved Apple session…"
+        task = Task { @MainActor [weak self] in
+            guard let self else { return }
+            defer { self.finishTask() }
+            do {
+                let restored = try await NativeAppleSessionRestore.restore(broker: broker, credentialState: AppleSystemAuthorization.credentialState) { [weak self] in self?.presentation == ticket }
+                guard presentation == ticket else { throw AppleAuthFailure.contextChanged }
+                wallet = restored.wallet; readiness.accept(account: restored.account, wallet: restored.wallet, epoch: restored.epoch, server: restored.server)
+                message = "Your saved careers are ready."
+            } catch {
+                await refresh()
+                message = status?.account == nil ? "The saved Apple session could not be verified. Sign in again when available." : "Your account is verified. The saved session is not ready; you can refresh it again."
+            }
+            if clearAfterPending { await clearLocalAfterRevocation() }
+            await refresh()
+        }
+    }
+    private func finishTask() { busy = false; authorizer = nil; flow = nil; task = nil; revision += 1 }
+    private func providerRevoked() async {
+        hideGame(); needsRevalidation = false; presentation = UUID()
+        clearAfterPending = true
+        if busy { cancelPending() } else { await clearLocalAfterRevocation(); await refresh(); revision += 1 }
+    }
+    private func clearLocalAfterRevocation() async {
+        guard let broker else { return }
+        do { _ = try await broker.perform(.clearLocal); clearAfterPending = false }
+        catch { /* Keep the game hidden until local clearing succeeds. */ }
+        message = "Apple access needs to be verified again. Local sign-out does not confirm server revocation."
+    }
     @discardableResult
     func run(_ action: SessionAction) async -> Bool {
         guard let broker, !busy else { return false }
-        busy = true
+        busy = true; hideGame(); presentation = UUID()
         defer { busy = false; revision += 1 }
         do {
             let reply = try await broker.perform(action)
-            status = await broker.status()
-            if status?.account != nil { message = "Active account verified. The game is read-only." }
-            else if reply.status == 422 { message = "Sign-in was rejected. Check your credentials." }
-            else if reply.status == 401 { message = "The saved session is no longer active. Sign in again." }
-            else if case .clearLocal = action { message = "Local connection cleared. Server sign-out has not been confirmed." }
-            else { message = "No active account is connected. Changes and purchases remain unavailable." }
+            await refresh()
+            if case .clearLocal = action { message = "Local sign-in cleared. Server sign-out has not been confirmed." }
+            else if reply.status == 200 && status?.account == nil { message = "You are signed out." }
+            else { message = "The session check is complete. Refresh the saved Apple session to continue." }
             return (200...299).contains(reply.status)
         } catch {
-            status = await broker.status()
-            message = status?.uncertainAuthentication == true
-                ? "The sign-in or sign-out result is uncertain. Check identity or clear this local connection before a new sign-in."
-                : "The connection test could not complete. No automatic retry was sent."
+            await refresh()
+            message = status?.uncertainAuthentication == true ? "The sign-out result is uncertain. Clear this local sign-in before trying again." : "The session check could not complete. No retry was sent."
             return false
         }
     }
 }
 
-private final class CredentialForm: ObservableObject {
-    @Published var email = ""
-    @Published var password = ""
-}
-
 struct NativeConnectionPanel: View {
     @ObservedObject var connection: NativeConnection
-    @StateObject private var form = CredentialForm()
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Native connection test").font(.headline)
+            Text("Your account").font(.headline)
             Text(connection.message).font(.callout)
-            if let status = connection.status, let account = status.account {
+            if let account = connection.status?.account {
                 Text("Connected: \(account.email ?? "Player")")
-                Button("Sign out") { Task { await connection.run(.logout) } }
-            } else if connection.broker != nil {
-                TextField("Email", text: $form.email).textContentType(.username)
-                SecureField("Password", text: $form.password).textContentType(.password)
-                Button("Sign in to read-only game") {
-                    let submitted = form.password; let submittedEmail = form.email; form.password = ""
-                    Task {
-                        guard await connection.run(.bootstrap) else { return }
-                        // Bootstrap alone does not reconcile an unknown authentication outcome.
-                        guard connection.status?.uncertainAuthentication != true else { return }
-                        await connection.run(.signIn(email: submittedEmail, password: submitted))
-                    }
-                }.disabled(form.email.isEmpty || form.password.isEmpty || connection.status?.uncertainAuthentication == true)
-                Button("Restore saved session") { Task { await connection.run(.restore) } }
+                if let wallet = connection.wallet { Text(wallet.unlimited ? "Unlimited load credits" : "Load credits: \(wallet.balance)") }
+                Button("Refresh saved Apple session") { connection.restoreApple() }.disabled(connection.busy)
+                Button("Sign out") { Task { await connection.run(.logout) } }.disabled(connection.busy)
+            } else {
+                NativeAppleSignInButton { connection.signInWithApple(anchor: $0) }
+                    .frame(width: 240, height: 44)
+                    .disabled(connection.busy || connection.appleClientID == nil || connection.status?.uncertainAuthentication == true)
+                Button("Restore saved Apple session") { connection.restoreApple() }.disabled(connection.busy || connection.appleClientID == nil)
             }
             if connection.broker != nil {
-                Button("Check current identity") { Task { await connection.run(.identity) } }
-                Button("Clear local connection") { form.password = ""; Task { await connection.run(.clearLocal) } }
+                Button(connection.status?.uncertainAuthentication == true ? "Reset sign-in" : "Clear local sign-in") { Task { await connection.run(.clearLocal) } }.disabled(connection.busy)
             }
-            Text("This test does not enable career changes or purchases.").font(.caption)
-            Button("Close") { form.password = ""; connection.showPanel = false }
+            Text("Career changes and purchases remain unavailable.").font(.caption)
+            Button("Close") { connection.panelClosed(); connection.showPanel = false }
         }
-        .padding()
-        .frame(maxWidth: 560)
-        .disabled(connection.busy)
+        .padding().frame(maxWidth: 560)
+        .onAppear { connection.panelOpened() }
+        .onDisappear { connection.panelClosed() }
         .task { await connection.refresh() }
     }
 }

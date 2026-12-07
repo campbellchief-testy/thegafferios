@@ -11,16 +11,26 @@ struct TheGafferApp: App {
 
 private struct NativeGameRoot: View {
     @StateObject private var connection = NativeConnection()
+    @Environment(\.scenePhase) private var scenePhase
     var body: some View {
         VStack(spacing: 0) {
             HStack {
                 Text("The Gaffer · read-only preview").font(.caption)
                 Spacer()
-                Button("Connection test") { connection.showPanel = true }
+                Button("Account") { connection.showPanel = true }
             }.padding(8)
             GameWebView(connection: connection)
         }
         .sheet(isPresented: $connection.showPanel) { NativeConnectionPanel(connection: connection) }
+        .onChange(of: scenePhase) { _, phase in
+            switch phase {
+            case .active: connection.sceneChanged(.active)
+            case .inactive: connection.sceneChanged(.inactive)
+            case .background: connection.sceneChanged(.background)
+            @unknown default: connection.sceneChanged(.lost)
+            }
+        }
+        .onDisappear { connection.sceneChanged(.lost) }
     }
 }
 
