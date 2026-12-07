@@ -1,0 +1,840 @@
+{
+  "application_base": "http://127.0.0.1:18765/",
+  "api_base": "http://127.0.0.1:18765/api/v1/",
+  "scope": "isolated localhost HTTP only; not production/TLS/native acceptance",
+  "checks": [
+    {
+      "name": "GET application bootstrap",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "anonymous me",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    },
+    {
+      "name": "login missing CSRF",
+      "status": 419,
+      "content_type": "application/json"
+    },
+    {
+      "name": "login invalid CSRF",
+      "status": 419,
+      "content_type": "application/json"
+    },
+    {
+      "name": "invalid credentials",
+      "status": 422,
+      "content_type": "application/json",
+      "error_code": "invalid_credentials"
+    },
+    {
+      "name": "pending generic login rejection",
+      "status": 422,
+      "content_type": "application/json",
+      "error_code": "invalid_credentials"
+    },
+    {
+      "name": "suspended generic login rejection",
+      "status": 422,
+      "content_type": "application/json",
+      "error_code": "invalid_credentials"
+    },
+    {
+      "name": "nonexistent generic login rejection",
+      "status": 422,
+      "content_type": "application/json",
+      "error_code": "invalid_credentials"
+    },
+    {
+      "name": "active login once-decoded encrypted XSRF",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "alpha identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "pre-login cookie cannot authenticate",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    },
+    {
+      "name": "pre-login XSRF cannot logout regenerated session",
+      "status": 419,
+      "content_type": "application/json"
+    },
+    {
+      "name": "alpha identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "logout missing CSRF preserves session",
+      "status": 419,
+      "content_type": "application/json"
+    },
+    {
+      "name": "GET application bootstrap",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "second account login",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "beta identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "alpha identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "other account XSRF rejected",
+      "status": 419,
+      "content_type": "application/json"
+    },
+    {
+      "name": "current logout",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "logout anonymous me",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    },
+    {
+      "name": "logged-out cookie replay rejected",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    },
+    {
+      "name": "pre-logout XSRF rejected after invalidation",
+      "status": 419,
+      "content_type": "application/json"
+    },
+    {
+      "name": "session-only restore bootstrap obtains XSRF",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "beta identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "GET application bootstrap",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "revoked initial login",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "revoked identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "GET application bootstrap",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "revoked second session login",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "revoked session rejected",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    },
+    {
+      "name": "revoked other session also rejected",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    },
+    {
+      "name": "GET application bootstrap",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "expired initial login",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "expired identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "expired session rejected",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    },
+    {
+      "name": "GET application bootstrap",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "disabled initial login",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "disabled identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "GET application bootstrap",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "disabled second session login",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "disabled session rejected",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    },
+    {
+      "name": "disabled other session also rejected",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    },
+    {
+      "name": "GET application bootstrap",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "career second account login",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "initial owner library empty",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "opening credits read",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "create owned career",
+      "status": 201,
+      "content_type": "application/json"
+    },
+    {
+      "name": "owner library contains owned career",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "free owned career show",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "duplicate free refresh",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "manual save without credit charge",
+      "status": 201,
+      "content_type": "application/json"
+    },
+    {
+      "name": "same operation manual save replay",
+      "status": 201,
+      "content_type": "application/json"
+    },
+    {
+      "name": "manual save missing CSRF",
+      "status": 419,
+      "content_type": "application/json"
+    },
+    {
+      "name": "new stale manual save rejected",
+      "status": 409,
+      "content_type": "application/json",
+      "error_code": "save_rejected"
+    },
+    {
+      "name": "save key reused for different slot rejected",
+      "status": 409,
+      "content_type": "application/json",
+      "error_code": "save_rejected"
+    },
+    {
+      "name": "free refresh observes saved version",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "load rejects malformed operation identity",
+      "status": 422,
+      "content_type": "application/json",
+      "error_code": "validation_failed"
+    },
+    {
+      "name": "ordinary load debits one credit",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "same operation load replay avoids second debit",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "load missing CSRF does not debit",
+      "status": 419,
+      "content_type": "application/json"
+    },
+    {
+      "name": "second ordinary load reaches zero",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "exhausted load",
+      "status": 402,
+      "content_type": "application/json",
+      "error_code": "load_credits_exhausted"
+    },
+    {
+      "name": "same failed exhausted load replay",
+      "status": 402,
+      "content_type": "application/json",
+      "error_code": "load_credits_exhausted"
+    },
+    {
+      "name": "free refresh still works with zero credits",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "credit endpoint reports exactly two consumptions",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "manual save still free with zero credits",
+      "status": 201,
+      "content_type": "application/json"
+    },
+    {
+      "name": "other account library hides career",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "other account cannot show career",
+      "status": 404,
+      "content_type": "application/json",
+      "error_code": "not_found"
+    },
+    {
+      "name": "other account cannot debit owner load",
+      "status": 404,
+      "content_type": "application/json",
+      "error_code": "not_found"
+    },
+    {
+      "name": "other account cannot save owner career",
+      "status": 404,
+      "content_type": "application/json",
+      "error_code": "not_found"
+    },
+    {
+      "name": "final free refresh confirms version three",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "GET application bootstrap",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "recovery negative account login",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "recovery independent negative career create",
+      "status": 201,
+      "content_type": "application/json"
+    },
+    {
+      "name": "recovery negative public baseline",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "recovery negative public fixture identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "recovery public GET after before-forward loss",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "recovery committed-case public baseline",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "recovery committed-case public fixture identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "recovery free public GET after committed response loss",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "recovery repeated public GET confirms exact report identity",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "name": "recovery explicit completed-fixture retry rejected without effect",
+      "status": 409,
+      "content_type": "application/json",
+      "error_code": "match_rejected"
+    },
+    {
+      "name": "recovery final free GET remains exact",
+      "status": 200,
+      "content_type": "application/json"
+    }
+  ],
+  "source_revision": "fe6aa58a083906e4ee8893a374b981534cc00fe6",
+  "source_sha256": {
+    "tools/session_probe.php": "faad0b4db6266029fea1c5a5ed37ee0e6917cac4e9eec9c58d8fee3507b0a236",
+    "tools/test_real_session.py": "b9cfa444bebd7fb7949236b6b7df4274b29ef977a98297256ffb0c10529d9782",
+    "backend/routes/web.php": "242b0168f20c15c7edd45759e2ad1a065b62c9f91332259e43afd7275eaa97aa",
+    "backend/app/Http/Controllers/Api/V1/Auth/LoginController.php": "2a8ce6da8fc096350f77bb3d9eaa194a3523bf60d1bdb95edc18df920ba5be4a",
+    "backend/app/Http/Controllers/Api/V1/Auth/LogoutController.php": "461f8d7c9fcddb3d4957ec7c5df170a987397389194920cb7c017d83150afa90",
+    "backend/app/Http/Middleware/EnsureActiveAccount.php": "c91ee32c9215703d7b79c26476f377c4fe14cd5e6caceca05d883f807e24158b",
+    "backend/app/Application/Identity/SessionRevoker.php": "83ce466d0e792f22ae0353a029b56667eaa777a026db84b9c50edc360eea506a",
+    "backend/config/session.php": "64272cfbef6f47c65bf857f1c5b1e853700c0d0278de46b86663fd83ef4aeed8",
+    "backend/bootstrap/app.php": "de886cc1e8e09d9d3d81ca43c292eb32a8fda2472690edd2bbd5a2c4db9f21ba",
+    "backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestForgery.php": "d636885af0f2c06d244a2dfb9ae754af89694c8e9f099ca94946cf5e37bbf04d",
+    "backend/app/Http/Controllers/Api/V1/CareerController.php": "63daa122634586c2fd8282dbca24e68e3b9aac22cbf2d3ffb341c0a01fc5c05d",
+    "backend/app/Http/Controllers/Api/V1/CareerLoadController.php": "c85af66a24ae60b56ca700580e134ad34ba6e3cb6090f29bbb21535dff875711",
+    "backend/app/Http/Controllers/Api/V1/ManualSaveController.php": "de509de75691862bf2c90261032f2db1ef1cffb3607b8d4a0c65671362103cce",
+    "backend/app/Http/Controllers/Api/V1/CreditController.php": "6fa1838884a1552a8f47c2c48aa09afdd14a33947f11279f75f0c1b5c208aa32",
+    "backend/app/Application/Careers/CareerService.php": "837e009117cde61570f39d0dec224e17413e91cbfeab59450b37daeab5ed3ad4",
+    "backend/app/Application/Careers/SnapshotService.php": "faab5b1ee46b03f85b3e67832c2fd43715bc378c25427fb717f928a53526d7f3",
+    "backend/app/Application/Credits/CreditService.php": "44183b6c65cb250d8095ab72fa5f49c4cecbe80cdca1e12924fbf663de9ab7f2",
+    "backend/app/Policies/CareerPolicy.php": "fdac9a92aba7a567f733baa9ac0326f69b069f459271ce7eed095421778ff941",
+    "backend/app/Http/Requests/StoreManualSaveRequest.php": "7ac1a5e4545d9ba5c7d228d185d6f40ed486a79f5c703f98bcf9763ccfad4a7b",
+    "backend/app/Http/Requests/LoadCareerRequest.php": "4d74032492fba4e134a738940346afe9953175c1699a7299a43576b6d482d662",
+    "backend/app/Http/Controllers/Api/V1/FootballWorldController.php": "ab06ea03dffb1e7a76987ad69c16ce300be7e14e9a4060054bba0f93813da092",
+    "backend/app/Http/Controllers/Api/V1/MatchController.php": "668848dcaaa3109a851f5a3f4a4f62d84941522d61eb8eb500d839a0f656937e",
+    "backend/app/Http/Requests/PlayMatchRequest.php": "823db34c36dbd7932b69d125ff76f406d0a861fb5f8ef001768f30f625bb167e",
+    "backend/app/Application/Careers/PlayMatchService.php": "1e0d92d0775fbd022dc2b3c85f3d454f87f6b458ca1439b2646c0e88c1f9babf",
+    "backend/app/Domain/Football/SeasonEngine.php": "e52cffff0ed3fcd1c3fc215048c725f6978a81409918fda67bac5beccdadfbd8",
+    "tools/session_fault_relay.py": "4a53470c9522f30233e5f24db0f8de0816819544172ab90bfd25c17aabe58343"
+  },
+  "server": {
+    "environment": "local",
+    "session_driver": "database",
+    "session_lifetime_minutes": 120,
+    "framework": "13.37.0"
+  },
+  "cookies": [
+    {
+      "name": "XSRF-TOKEN",
+      "domain": "127.0.0.1",
+      "host_only": true,
+      "path": "/",
+      "secure": false,
+      "http_only": false,
+      "same_site": "lax",
+      "expiry_seconds_from_bootstrap": 7199
+    },
+    {
+      "name": "gaffer_probe_session",
+      "domain": "127.0.0.1",
+      "host_only": true,
+      "path": "/",
+      "secure": false,
+      "http_only": true,
+      "same_site": "lax",
+      "expiry_seconds_from_bootstrap": 7199
+    }
+  ],
+  "session_checks_completed": 43,
+  "career_proof": {
+    "result": "PASS",
+    "synthetic_career_id": 1,
+    "opening": {
+      "balance": 2,
+      "unlimited": false,
+      "ledger": [
+        {
+          "type": "administrator_adjustment",
+          "amount": 2,
+          "balance_after": 2
+        }
+      ],
+      "careers": []
+    },
+    "after_manual_save": {
+      "balance": 2,
+      "unlimited": false,
+      "ledger": [
+        {
+          "type": "administrator_adjustment",
+          "amount": 2,
+          "balance_after": 2
+        }
+      ],
+      "careers": [
+        {
+          "id": 1,
+          "version": 2,
+          "head_version": 2,
+          "snapshot_count": 2,
+          "manual_slots": [
+            "Checkpoint"
+          ]
+        }
+      ]
+    },
+    "after_first_load": {
+      "balance": 1,
+      "unlimited": false,
+      "ledger": [
+        {
+          "type": "administrator_adjustment",
+          "amount": 2,
+          "balance_after": 2
+        },
+        {
+          "type": "career_load_consumption",
+          "amount": -1,
+          "balance_after": 1
+        }
+      ],
+      "careers": [
+        {
+          "id": 1,
+          "version": 2,
+          "head_version": 2,
+          "snapshot_count": 2,
+          "manual_slots": [
+            "Checkpoint"
+          ]
+        }
+      ]
+    },
+    "after_exhaustion": {
+      "balance": 0,
+      "unlimited": false,
+      "ledger": [
+        {
+          "type": "administrator_adjustment",
+          "amount": 2,
+          "balance_after": 2
+        },
+        {
+          "type": "career_load_consumption",
+          "amount": -1,
+          "balance_after": 1
+        },
+        {
+          "type": "career_load_consumption",
+          "amount": -1,
+          "balance_after": 0
+        }
+      ],
+      "careers": [
+        {
+          "id": 1,
+          "version": 2,
+          "head_version": 2,
+          "snapshot_count": 2,
+          "manual_slots": [
+            "Checkpoint"
+          ]
+        }
+      ]
+    },
+    "final": {
+      "balance": 0,
+      "unlimited": false,
+      "ledger": [
+        {
+          "type": "administrator_adjustment",
+          "amount": 2,
+          "balance_after": 2
+        },
+        {
+          "type": "career_load_consumption",
+          "amount": -1,
+          "balance_after": 1
+        },
+        {
+          "type": "career_load_consumption",
+          "amount": -1,
+          "balance_after": 0
+        }
+      ],
+      "careers": [
+        {
+          "id": 1,
+          "version": 3,
+          "head_version": 3,
+          "snapshot_count": 3,
+          "manual_slots": [
+            "Checkpoint",
+            "Zero-credit checkpoint"
+          ]
+        }
+      ]
+    },
+    "state_preserved": true,
+    "ownership_denial": {
+      "status": 404,
+      "error_code": "not_found",
+      "opaque_message": "The requested resource was not found.",
+      "shared_envelope": true,
+      "request_id_matches_response_header": true,
+      "resolved_gap": "BUG005: generic HttpException404 now uses the existing not_found envelope; prior pre-fix evidence is preserved separately."
+    },
+    "authority": "Real controllers and persisted SQLite rows; opening credits supplied by actual CreditService.adjust with synthetic administrator fixture, not public administrator API proof."
+  },
+  "recovery_proof": {
+    "result": "PASS",
+    "transport_drops": [
+      {
+        "stage": "before-forward",
+        "caller_requests": 1,
+        "upstream_forwards": 0,
+        "upstream_status": null,
+        "response_bytes_withheld": 0,
+        "outcome": "network_unknown",
+        "exception_type": "RemoteDisconnected",
+        "automatic_retry_performed": false
+      },
+      {
+        "stage": "read-drop",
+        "caller_requests": 1,
+        "upstream_forwards": 0,
+        "upstream_status": null,
+        "response_bytes_withheld": 0,
+        "outcome": "network_unknown",
+        "exception_type": "RemoteDisconnected",
+        "automatic_retry_performed": false
+      },
+      {
+        "stage": "after-commit",
+        "caller_requests": 1,
+        "upstream_forwards": 1,
+        "upstream_status": 200,
+        "response_bytes_withheld": 266024,
+        "outcome": "network_unknown",
+        "exception_type": "RemoteDisconnected",
+        "automatic_retry_performed": false
+      }
+    ],
+    "before_forward_public_decision": {
+      "state": "unresolved",
+      "automatic_retry_allowed": false
+    },
+    "failed_get_public_decision": {
+      "state": "unresolved",
+      "automatic_retry_allowed": false
+    },
+    "after_commit_public_decision": {
+      "state": "specific_match_result_observed",
+      "automatic_retry_allowed": false,
+      "explicit_acknowledgement_required": true,
+      "saved_version": 4,
+      "report_identity": {
+        "fixture_index": -4,
+        "fixture_date": "2026-07-11",
+        "home_club": "My Club",
+        "away_club": "Rosenborg",
+        "engine_version": "spatial_v1",
+        "final_seed": 45528,
+        "home_goals": 2,
+        "away_goals": 0,
+        "action_ids": [
+          "A001",
+          "A002",
+          "A003",
+          "A004",
+          "A005",
+          "A006",
+          "A007",
+          "A008",
+          "A009",
+          "A010",
+          "A011",
+          "A012",
+          "A013",
+          "A014",
+          "A015",
+          "A016",
+          "A017",
+          "A018",
+          "A019",
+          "A020",
+          "A021",
+          "A022",
+          "A023",
+          "A024",
+          "A025",
+          "A026",
+          "A027",
+          "A028",
+          "A029",
+          "A030",
+          "A031",
+          "A032",
+          "A033"
+        ]
+      }
+    },
+    "positive_before": {
+      "balance": 0,
+      "unlimited": false,
+      "ledger": [
+        {
+          "type": "administrator_adjustment",
+          "amount": 2,
+          "balance_after": 2
+        },
+        {
+          "type": "career_load_consumption",
+          "amount": -1,
+          "balance_after": 1
+        },
+        {
+          "type": "career_load_consumption",
+          "amount": -1,
+          "balance_after": 0
+        }
+      ],
+      "careers": [
+        {
+          "id": 1,
+          "version": 3,
+          "head_version": 3,
+          "snapshot_count": 3,
+          "manual_slots": [
+            "Checkpoint",
+            "Zero-credit checkpoint"
+          ]
+        }
+      ]
+    },
+    "positive_after": {
+      "balance": 0,
+      "unlimited": false,
+      "ledger": [
+        {
+          "type": "administrator_adjustment",
+          "amount": 2,
+          "balance_after": 2
+        },
+        {
+          "type": "career_load_consumption",
+          "amount": -1,
+          "balance_after": 1
+        },
+        {
+          "type": "career_load_consumption",
+          "amount": -1,
+          "balance_after": 0
+        }
+      ],
+      "careers": [
+        {
+          "id": 1,
+          "version": 4,
+          "head_version": 4,
+          "snapshot_count": 4,
+          "manual_slots": [
+            "Checkpoint",
+            "Zero-credit checkpoint"
+          ]
+        }
+      ]
+    },
+    "negative_before": {
+      "balance": 0,
+      "unlimited": false,
+      "ledger": [],
+      "careers": [
+        {
+          "id": 2,
+          "version": 1,
+          "head_version": 1,
+          "snapshot_count": 1,
+          "manual_slots": []
+        }
+      ]
+    },
+    "negative_after": {
+      "balance": 0,
+      "unlimited": false,
+      "ledger": [],
+      "careers": [
+        {
+          "id": 2,
+          "version": 1,
+          "head_version": 1,
+          "snapshot_count": 1,
+          "manual_slots": []
+        }
+      ]
+    },
+    "client_reconciliation_uses": "Only authenticated public GET saved version and fixture/date/clubs/selected lineup+tactics/engine/final-seed/action IDs/score; database control only verifies effects afterwards.",
+    "explicit_retry_test": "A separate labelled completed-fixture409 negative test after public observation, never an automatic network retry or resolution method.",
+    "limits": "No public command nonce/outcome endpoint or concurrent-writer attribution. Observing this specific desired result still requires explicit acknowledgement; absent/same-version/failed reads stay unresolved. No load operation identity inference from balance/history, native transport or process-death proof."
+  },
+  "result": "PASS",
+  "secret_handling": "Cookie values, CSRF values, session IDs, passwords and response bodies omitted; ephemeral process environment/private temporary DB; application/server logging disabled"
+}
