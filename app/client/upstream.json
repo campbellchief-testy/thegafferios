@@ -1,0 +1,102 @@
+{
+  "source_head": "3b755533297da1ef0e521a8fcea5e05cf6e9a49c",
+  "source": "docs/reference/web-2026-12-07/web/frontend/src",
+  "files": [
+    {
+      "path": "MatchViewer.css",
+      "sha256": "d1523a491639498ee29195eb462945632c7cf57bfc9e23761e6241ff66a8f6c1"
+    },
+    {
+      "path": "MatchViewer.tsx",
+      "sha256": "c738f97e9bf7f1264e90e684d0af64acddfa7dbaa6d87e0c8e988e34103aaffa"
+    },
+    {
+      "path": "PlayerGame.css",
+      "sha256": "dd4d0a4afd7fd14746a75a5658153972b530b79d9d6f633bf97ef258b0418ce1"
+    },
+    {
+      "path": "RetroGoalCelebration.css",
+      "sha256": "ba504059af4d287c341b51b2655d66990aee1d7d80781b5f388d73fb73aab8d1"
+    },
+    {
+      "path": "RetroGoalCelebration.tsx",
+      "sha256": "5e07fe9ba47b95a511a15e875863307d2212da23f730cef8663422d0043d6e13"
+    },
+    {
+      "path": "RetroMatchPlayer.css",
+      "sha256": "ce220a56f029f8d446ff80291c6a444454c4c147684aba1e6753f4d0f2bc90ec"
+    },
+    {
+      "path": "RetroMatchPlayer.tsx",
+      "sha256": "26424a3aa6e7469429a14ecef8fc6ea0740e6ed9461e8a71ca4ad7f4510c9f3f"
+    },
+    {
+      "path": "RetroPenaltyCutaway.css",
+      "sha256": "78c37fd0fd3d3f9edba24e9a114fe2fe9a3595bb5e4a38384d61db4cec432436"
+    },
+    {
+      "path": "RetroPenaltyCutaway.tsx",
+      "sha256": "3e69758fe552d836057bcbf2b6f315abccb60fb43b3f002fc90b4912aaa87596"
+    },
+    {
+      "path": "RetroStadium.css",
+      "sha256": "316cf6386d8103c18cdde32edd5ad4cbbbea3fd7d7584a01b73661bf3e7abb19"
+    },
+    {
+      "path": "RetroStadium.tsx",
+      "sha256": "c81acc23172d33b281c8d4ebc1d3a65b866a26cfe3ba7a602f15ded02700debc"
+    },
+    {
+      "path": "fixtureSchedule.ts",
+      "sha256": "4cb96091a5beb8a0b595913532399ad1917feb9a6be8af468369936720377b48"
+    },
+    {
+      "path": "formationLayout.ts",
+      "sha256": "185187b7b9dd231febd6145e2440315fffe67423a4ffacb5fbc2e3d9e5c96a53"
+    },
+    {
+      "path": "goalCelebration.ts",
+      "sha256": "f11d4c411408209df567b385e9701d0ecd47249e926da05acb0654a4ba946486"
+    },
+    {
+      "path": "lineupSelection.ts",
+      "sha256": "bf282c5cb46077cc49411756b1a19bc4c326307f96b3bec6eb28105003d84414"
+    },
+    {
+      "path": "matchPlayback.ts",
+      "sha256": "404e67d84074c3512c318df5d2cf8873f589af70421c80c6f52c04d9e2f76b48"
+    },
+    {
+      "path": "matchScore.ts",
+      "sha256": "347bcbe15e47f21c9221c1e2f3a98f69845c6ad2e69aced5cce880099998c7c9"
+    },
+    {
+      "path": "playerFitness.ts",
+      "sha256": "fc001151e841665111be66a2cdaf0534e69aafce3c23160ad2f7b3f7d4d26d48"
+    },
+    {
+      "path": "positionSuitability.ts",
+      "sha256": "d4d9b985d2cc8fa8ebb9ba7072e2b58a79dbb2d6cf7511a3db20dc4be683c8d7"
+    },
+    {
+      "path": "qualitativeSkills.ts",
+      "sha256": "ea39b22588417b7902d47ebda076c828c85c14a290324ab8924361307bf34fc6"
+    },
+    {
+      "path": "retroMatchAnimation.ts",
+      "sha256": "cdef69483a6520eb256b7a0810a2e04c7e3d4f96d808b0ebde63cf6d4822744b"
+    },
+    {
+      "path": "retroStadiumPresentation.ts",
+      "sha256": "e884f865e0df8fdf8b8c937bff36458ca1196d94646d6fa3c05df3d789357aeb"
+    },
+    {
+      "path": "squadPresentation.ts",
+      "sha256": "3acee0f04f9013e2035248237d9579f99098eac148aeb3bb008a50d715894f69"
+    },
+    {
+      "path": "teamTactics.ts",
+      "sha256": "78f83eeb70f85a7831b587eba74cc21f572314b5d663c2202eb5d01e221cef00"
+    }
+  ]
+}

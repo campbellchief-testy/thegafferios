@@ -1,0 +1,9 @@
+.DS_Store
+app/client/node_modules/
+app/client/dist/
+app/client/test-results/
+app/client/playwright-report/
+app/apple/Web/
+app/apple/build*/
+*.xcuserstate
+xcuserdata/

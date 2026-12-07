@@ -1,0 +1,27 @@
+html, body, #root { margin: 0; min-height: 100%; background: #071208; }
+.apple-foundation { padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+.apple-foundation h3 { color: var(--gold); font-size: 1rem; }
+.apple-foundation .top-bar h1 { overflow-wrap: anywhere; }
+.foundation-navigation, .foundation-preferences { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.foundation-preferences label { display: flex; align-items: center; gap: 6px; min-height: 44px; }
+.foundation-navigation button, .apple-foundation select, .apple-foundation button { min-height: 44px; }
+.foundation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 12px; margin-top: 16px; }
+.foundation-grid article { min-width: 0; padding: 12px; border: 1px solid var(--line); background: var(--panel); }
+.foundation-grid strong, .foundation-grid dd { color: var(--gold); }
+.foundation-grid dl { margin: 0; }
+.foundation-grid dl div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 5px 0; }
+.foundation-grid dd { margin: 0; }
+.foundation-grid small { color: var(--muted); }
+.foundation-table-region { overflow-x: auto; margin-bottom: 14px; }
+.foundation-table-region table { width: 100%; border-collapse: collapse; }
+.foundation-table-region th, .foundation-table-region td { padding: 8px; border-bottom: 1px solid var(--line); text-align: left; }
+.foundation-table-region th, .foundation-table-region caption { color: var(--gold); }
+.foundation-table-region caption { text-align: left; margin-bottom: 10px; }
+.foundation-large-text { font-size: 19px; }
+.foundation-error { border-color: var(--danger); color: var(--danger); }
+.foundation-dialog-backdrop { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 16px; background: rgb(0 0 0 / 75%); }
+.foundation-dialog { margin: 0; width: min(560px, 100%); max-height: 90svh; overflow-y: auto; background: var(--panel); }
+.foundation-dialog p { margin: 12px 0; }
+.apple-foundation .window-title h2 { white-space: normal; }
+@media (max-width: 520px) { .apple-foundation .continue-bar { align-items: stretch; flex-direction: column; } .foundation-table-region th, .foundation-table-region td { padding: 6px 4px; } }
+@media (prefers-reduced-motion: reduce) { .apple-foundation *, .apple-foundation *::before, .apple-foundation *::after { animation-duration: 0s !important; transition-duration: 0s !important; } }
