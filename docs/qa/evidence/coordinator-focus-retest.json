@@ -1,0 +1,40 @@
+{
+  "defect_id": "BUG-001",
+  "status": "coordinator actual-browser retest passed",
+  "observer": "root coordinating delivery manager using actual CUA in-app-browser",
+  "independent_qa_execution": false,
+  "candidate_base_revision": "27cd7e2d591824e22e89175951d32a620ea6e780",
+  "app_source_sha256": "49fcdf859c38302852e65ab8f50b6fd42a1f373487531a7fdb4cb00581df84aa",
+  "url": "http://127.0.0.1:4173/",
+  "test_cases": [
+    {
+      "dismissal": "Escape",
+      "observed_dialog_count": 0,
+      "observed_active_element_text": "View player",
+      "native_accessibility_focus": "View player",
+      "status": "pass"
+    },
+    {
+      "dismissal": "visible Close button",
+      "observed_dialog_count": 0,
+      "observed_active_element_text": "View player",
+      "native_accessibility_focus": "View player",
+      "status": "pass"
+    },
+    {
+      "dismissal": "backdrop coordinate dismissal",
+      "observed_dialog_count": 0,
+      "observed_active_element_text": "View player",
+      "native_accessibility_focus": "View player",
+      "status": "pass"
+    }
+  ],
+  "cache_control_note": "Initial HMR retest served the previous immediate-focus code despite updated disk contents. Coordinator restarted Vite, reloaded and verified the served patched script before the three passing retests. Stale-transform observation is not a failed retest of the corrected served candidate.",
+  "not_claimed": [
+    "CLI Playwright execution",
+    "full native app/project acceptance",
+    "physical-device accessibility",
+    "all-width visual acceptance",
+    "complete career journey"
+  ]
+}

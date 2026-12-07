@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "baseline_revision": "27cd7e2d591824e22e89175951d32a620ea6e780",
+  "status": "first bounded candidate source/build/regression/fixture checks executed before integration; browser and native runtime remain open",
+  "candidate": {
+    "source_candidate_path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/ios",
+    "tested_copy_path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/qa-browser-candidate",
+    "base_revision": "27cd7e2d591824e22e89175951d32a620ea6e780",
+    "integrated_revision": null,
+    "source_tree_sha256": "85c5671dc3a0a5d707c9ad3231cf14ee7b2dbb07457efd2fbebb000b0b1e9de1"
+  },
+  "source_snapshot_head": "3b755533297da1ef0e521a8fcea5e05cf6e9a49c",
+  "required_fixture_fields": [
+    "id",
+    "purpose",
+    "provenance",
+    "engine_version",
+    "data_version",
+    "seed",
+    "sha256",
+    "reset_procedure",
+    "expected_events",
+    "expected_ordinary_score",
+    "expected_shootout_score",
+    "authority_scope"
+  ],
+  "required_candidate_fields": [
+    "path",
+    "base_revision",
+    "integrated_revision_or_null",
+    "uncommitted_patch_sha256",
+    "delivered_task_criteria",
+    "build_commands",
+    "run_commands",
+    "configuration",
+    "known_limitations"
+  ],
+  "required_result_fields": [
+    "case_id",
+    "task_criterion",
+    "candidate_revision_or_fingerprint",
+    "environment",
+    "viewport_orientation_settings",
+    "fixture_hash",
+    "steps",
+    "expected",
+    "observed",
+    "status",
+    "evidence_paths",
+    "defect_ids",
+    "reviewer",
+    "executed_at"
+  ],
+  "planned_fixture_catalogue": [
+    {
+      "id": "FIX-J01",
+      "purpose": "first friendly; known credits, report, accounts and versions",
+      "availability": "requested from backend"
+    },
+    {
+      "id": "FIX-J02",
+      "purpose": "contract expiry and academy review after match; real actions",
+      "availability": "requested from backend"
+    },
+    {
+      "id": "FIX-J03",
+      "purpose": "managed injury with available/exhausted changes and opponent control",
+      "availability": "requested from backend"
+    },
+    {
+      "id": "FIX-J04",
+      "purpose": "before/after commit response loss; known credit and ledger deltas",
+      "availability": "requested from backend"
+    },
+    {
+      "id": "FIX-J05",
+      "purpose": "immutable source-shaped renderer reports, goals, penalties, stadiums, kits and legacy fallback",
+      "availability": "requested from backend/iOS; provenance required"
+    }
+  ],
+  "fixtures_received": [
+    {
+      "id": "REPLAY-36896",
+      "sha256": "947dcb41258607d520432472c676accae16daa1a8b57a417c532553526bf8bdd",
+      "scope": "read-only renderer fixture; structural subset checked"
+    },
+    {
+      "id": "REPLAY-1",
+      "sha256": "c05973da6b149e005552373acd019991e83a80c6def7877eb3a5556403b788c2",
+      "scope": "read-only renderer fixture; structural subset checked"
+    },
+    {
+      "id": "REPLAY-2",
+      "sha256": "db3340af97c8ff716fa79437b4d4a250880651b693f973a4aa9cca014d6366c4",
+      "scope": "read-only renderer fixture; structural subset checked"
+    },
+    {
+      "id": "REPLAY-5",
+      "sha256": "629a9caf10b8f801477d9ff090af036cebf5d4dce46cf8c67eb61af34ccfb2e8",
+      "scope": "read-only renderer fixture; structural subset checked"
+    },
+    {
+      "id": "REPLAY-21",
+      "sha256": "85114ec7e0900ec0b9ea91dae62385fd992537457f5ec591be276999d204e862",
+      "scope": "read-only renderer fixture; structural subset checked"
+    },
+    {
+      "id": "REPLAY-33",
+      "sha256": "a6f28195e66584df64f9f1b953160602bbc565df8203b34f36d17fc9998d7d5a",
+      "scope": "read-only renderer fixture; structural subset checked"
+    },
+    {
+      "id": "REPLAY-43",
+      "sha256": "695bf8b8309ac4a9d8f73f90996dbabf9d09b43655202810e0a47e9beaa3a67f",
+      "scope": "read-only renderer fixture; structural subset checked"
+    }
+  ],
+  "executed_results": [
+    {
+      "case_id": "QA-API-001",
+      "status": "pass for documented replay-fixture structural subset only",
+      "artifact": "evidence/replay-fixture-audit.json",
+      "not_app_or_device_acceptance": true
+    },
+    {
+      "case_id": "QA-FND-001",
+      "status": "production build pass; browser styling not run",
+      "artifact": "evidence/foundation-check-results.json"
+    },
+    {
+      "case_id": "QA-RND-002",
+      "status": "46 portable renderer regression checks pass; motion/device checks not run",
+      "artifact": "evidence/foundation-check-results.json"
+    }
+  ],
+  "observed_defects": [
+    {
+      "id": "BUG-001",
+      "criterion": "TASK-006/007 dialog focus; QA-FND-003",
+      "severity": "P2",
+      "owner": "iOS developer",
+      "status": "closed on exact corrected candidate; independent source/build/regression plus coordinator actual-browser three-path retest",
+      "observer": "coordinator actual CUA in-app-browser; QA source review only",
+      "candidate_app_sha256": "502c1df62833fff8eb3991a0eab2081003b1bd508c06163273a73248ea7ccbc2",
+      "details": "defects.md",
+      "fixed_app_sha256": "49fcdf859c38302852e65ab8f50b6fd42a1f373487531a7fdb4cb00581df84aa",
+      "runtime_retest_artifact": "evidence/coordinator-focus-retest.json"
+    }
+  ],
+  "native_environment": {
+    "xcode_path_reported_by_coordinator": "/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer",
+    "compiler_sdk_readiness": "QA independently confirmed explicit-DEVELOPER_DIR xcodebuild -version: Xcode27.0 build27A5218g; no candidate compile attempted yet",
+    "simulator_service_access": "unresolved access/service connection; no claim that runtimes are absent",
+    "physical_devices": "availability not established"
+  }
+}

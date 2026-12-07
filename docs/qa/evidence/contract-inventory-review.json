@@ -1,0 +1,23 @@
+{
+  "check": "QA-API-001 contract inventory source consistency",
+  "status": "pass for recorded-source hashes, unique operation inventory and documented omissions",
+  "inventory_sha256": "06a5cbfec8eefb789b557b5daeda41b6e34d5e1f5a161eca05f674e3ebde6f60",
+  "source_hash_count": 44,
+  "operation_count": 35,
+  "openapi_omissions": [
+    "/api/v1/career-setup",
+    "/api/v1/careers/{career}/loads",
+    "/api/v1/careers/{career}/matches/live-management",
+    "/api/v1/careers/{career}/economy",
+    "/api/v1/careers/{career}/economy/commands",
+    "/api/v1/careers/{career}/living-career",
+    "/api/v1/careers/{career}/living-career/commands",
+    "/api/v1/commerce/orders/{order}"
+  ],
+  "not_verified": [
+    "HTTP execution",
+    "native authentication/session transport",
+    "database/transaction outcomes",
+    "universal idempotency retry safety"
+  ]
+}

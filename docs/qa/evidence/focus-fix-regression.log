@@ -1,0 +1,11 @@
+npm notice run the-gaffer-apple-client@0.0.0 test
+npm notice run vitest run src
+
+ RUN  v5.0.5 /Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/qa-browser-candidate/app/client
+
+
+ Test Files  4 passed (4)
+      Tests  46 passed (46)
+   Start at  18:17:03
+   Duration  159ms (import 45%, tests 25%, transform 18%, worker 11%, environment 1%)
+

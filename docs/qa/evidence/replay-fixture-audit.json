@@ -1,0 +1,165 @@
+{
+  "check": "QA-API-001 replay-fixture structural/score invariants",
+  "authority_scope": "read-only domain-generated renderer reports; not saved career/API transaction",
+  "reports": [
+    {
+      "fixture_id": "REPLAY-36896",
+      "sha256": "947dcb41258607d520432472c676accae16daa1a8b57a417c532553526bf8bdd",
+      "actions": 29,
+      "frames": 498,
+      "score": [
+        3,
+        4
+      ],
+      "injuries": 0,
+      "status": "pass"
+    },
+    {
+      "fixture_id": "REPLAY-1",
+      "sha256": "c05973da6b149e005552373acd019991e83a80c6def7877eb3a5556403b788c2",
+      "actions": 42,
+      "frames": 605,
+      "score": [
+        2,
+        2
+      ],
+      "injuries": 0,
+      "status": "pass"
+    },
+    {
+      "fixture_id": "REPLAY-2",
+      "sha256": "db3340af97c8ff716fa79437b4d4a250880651b693f973a4aa9cca014d6366c4",
+      "actions": 28,
+      "frames": 479,
+      "score": [
+        1,
+        2
+      ],
+      "injuries": 1,
+      "status": "pass"
+    },
+    {
+      "fixture_id": "REPLAY-5",
+      "sha256": "629a9caf10b8f801477d9ff090af036cebf5d4dce46cf8c67eb61af34ccfb2e8",
+      "actions": 29,
+      "frames": 471,
+      "score": [
+        1,
+        0
+      ],
+      "injuries": 1,
+      "status": "pass"
+    },
+    {
+      "fixture_id": "REPLAY-21",
+      "sha256": "85114ec7e0900ec0b9ea91dae62385fd992537457f5ec591be276999d204e862",
+      "actions": 42,
+      "frames": 615,
+      "score": [
+        1,
+        1
+      ],
+      "injuries": 0,
+      "status": "pass"
+    },
+    {
+      "fixture_id": "REPLAY-33",
+      "sha256": "a6f28195e66584df64f9f1b953160602bbc565df8203b34f36d17fc9998d7d5a",
+      "actions": 45,
+      "frames": 575,
+      "score": [
+        1,
+        1
+      ],
+      "injuries": 1,
+      "status": "pass"
+    },
+    {
+      "fixture_id": "REPLAY-43",
+      "sha256": "695bf8b8309ac4a9d8f73f90996dbabf9d09b43655202810e0a47e9beaa3a67f",
+      "actions": 62,
+      "frames": 646,
+      "score": [
+        4,
+        4
+      ],
+      "injuries": 0,
+      "status": "pass"
+    }
+  ],
+  "observed_coverage": {
+    "outcomes": [
+      "blocked",
+      "build-up",
+      "corner",
+      "crossbar",
+      "deflected",
+      "extra-time-start",
+      "foul",
+      "free-kick",
+      "goal",
+      "injury",
+      "offside",
+      "over",
+      "penalty-kick-missed",
+      "penalty-kick-scored",
+      "penalty-shootout",
+      "post",
+      "red-card",
+      "save",
+      "stoppage",
+      "substitution",
+      "tactical-change",
+      "wide",
+      "yellow-card"
+    ],
+    "penalty_miss_types": [
+      "crossbar",
+      "over",
+      "post",
+      "saved",
+      "wide"
+    ],
+    "injury_sides": [
+      "away",
+      "home"
+    ],
+    "stadiums": [
+      [
+        "large",
+        2,
+        true
+      ]
+    ]
+  },
+  "not_verified": [
+    "native rendering",
+    "visual parity",
+    "timings",
+    "audio/lifecycle",
+    "saved-career settlement",
+    "load credits",
+    "all stadium/day-night/clash variants",
+    "legacy report fallback"
+  ],
+  "candidate_provenance": {
+    "path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/backend",
+    "base_revision": "27cd7e2d591824e22e89175951d32a620ea6e780",
+    "integrated_revision": null,
+    "uncommitted_fixture_files_sha256": {
+      "fixtures/manifest.json": "bc0c6879d9a60876de19c1bc6347936a1828e1b058a95439d8c663dee74b4b3f",
+      "fixtures/generate.php": "ddfc1f1e416f1c8105723396e5f7ea3eac10d70cdc7057bb30ba2cf3640ea178",
+      "fixtures/reports/seed-1.json": "c05973da6b149e005552373acd019991e83a80c6def7877eb3a5556403b788c2",
+      "fixtures/reports/seed-2.json": "db3340af97c8ff716fa79437b4d4a250880651b693f973a4aa9cca014d6366c4",
+      "fixtures/reports/seed-21.json": "85114ec7e0900ec0b9ea91dae62385fd992537457f5ec591be276999d204e862",
+      "fixtures/reports/seed-33.json": "a6f28195e66584df64f9f1b953160602bbc565df8203b34f36d17fc9998d7d5a",
+      "fixtures/reports/seed-36896.json": "947dcb41258607d520432472c676accae16daa1a8b57a417c532553526bf8bdd",
+      "fixtures/reports/seed-43.json": "695bf8b8309ac4a9d8f73f90996dbabf9d09b43655202810e0a47e9beaa3a67f",
+      "fixtures/reports/seed-5.json": "629a9caf10b8f801477d9ff090af036cebf5d4dce46cf8c67eb61af34ccfb2e8"
+    },
+    "fixture_tree_sha256": "4db5ae2d426c26d77463d001b405e45d54d24bfa4f68f0af8cae4a4911852788",
+    "independent_regeneration_command": "php fixtures/generate.php /Users/lukecampbell/GitHub/thegafferweb/web/backend --verify",
+    "independent_regeneration_result": "exit0; all seven report files and manifest byte-identical",
+    "scope": "read-only inspection before integration; not an integrated app candidate"
+  }
+}

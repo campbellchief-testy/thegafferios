@@ -1,0 +1,76 @@
+{
+  "scope": "independent QA before integration; immutable portable candidate and developer native source fingerprint, not full app acceptance",
+  "portable_candidate_tree_sha256": "85c5671dc3a0a5d707c9ad3231cf14ee7b2dbb07457efd2fbebb000b0b1e9de1",
+  "build": {
+    "command": "npm --prefix work/qa-browser-candidate/app/client run build",
+    "exit_code": 0,
+    "result": "TypeScript and Vite production build passed",
+    "log": "foundation-build.log"
+  },
+  "regression": {
+    "command": "npm --prefix work/qa-browser-candidate/app/client test",
+    "exit_code": 0,
+    "test_files": 4,
+    "tests_passed": 46,
+    "result": "captured renderer regression suites pass"
+  },
+  "source_reuse": {
+    "files_checked": 24,
+    "result": "candidate renderer/styles/helpers match declared upstream and captured reference SHA-256 values"
+  },
+  "browser": {
+    "command": "npm run dev -- --port 4173",
+    "status": "blocked",
+    "observed": "listen EPERM 127.0.0.1:4173",
+    "not_verified": [
+      "computed styles",
+      "layout widths",
+      "dialog focus/input",
+      "22-player DOM rendering",
+      "no POST observation",
+      "visual/motion parity"
+    ]
+  },
+  "native_source_compile": {
+    "source_path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/ios/app/apple/TheGaffer/TheGafferApp.swift",
+    "sha256": "630e4d5391b354db6a3f9fe65451d8ba48cc4772bbf6ce594d241b30b728bf0b",
+    "command": "DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer xcrun --sdk iphonesimulator swiftc -parse-as-library -target arm64-apple-ios17.0-simulator -sdk .../iPhoneSimulator27.0.sdk -module-cache-path work/qa-native-module-cache -c TheGafferApp.swift -o work/qa-native-host.o",
+    "exit_code": 0,
+    "result": "arm64 iOS Simulator object compiled",
+    "not_verified": [
+      "full Xcode project build",
+      "Simulator launch",
+      "WebKit bundled resources runtime",
+      "physical device/signing",
+      "audio/lifecycle/accessibility/performance"
+    ]
+  },
+  "coordinator_browser_observations": {
+    "method": "actual CUA in-app browser against running iOS candidate localhost4173; reported to independent QA",
+    "not_independent_qa_browser_execution": true,
+    "observed_pass_subset": [
+      "all nine exact colour tokens",
+      "22 live-pitch players",
+      "stadium visible",
+      "390px viewport has no page overflow",
+      "Saving disables Review selection",
+      "stale-state copy",
+      "Close initially focused in open dossier"
+    ],
+    "defect": "BUG-001: Escape closes dossier but returns focus to BODY",
+    "cli_browser_status": "Playwright Chromium launch remains blocked by MachPortRendezvous permission despite restored localhost access",
+    "runtime_retest": "BUG-001 all three dismissal paths passed after server restart and patched-script verification; evidence/coordinator-focus-retest.json"
+  },
+  "focus_fix": {
+    "app_sha256": "49fcdf859c38302852e65ab8f50b6fd42a1f373487531a7fdb4cb00581df84aa",
+    "qa_copy_source_tree_sha256": "b80e3bc14ca589ea1c05a4f8cd99cfc2d9e3edd21f846e56b957ebe4d538378a",
+    "independent_source_review": "pass; restoration after inert removed, no initial mount focus",
+    "independent_production_build": "pass",
+    "independent_renderer_regression": "46 tests across4files pass",
+    "runtime_retest": "coordinator actual CUA browser pass for Escape/Close/backdrop; independent QA attribution preserved",
+    "logs": [
+      "focus-fix-build.log",
+      "focus-fix-regression.log"
+    ]
+  }
+}
