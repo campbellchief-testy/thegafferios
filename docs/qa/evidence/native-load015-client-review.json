@@ -1,0 +1,94 @@
+{
+  "reviewer": "independent QA",
+  "status": "PASS bounded clientadapter/sourcecandidate only",
+  "candidate_checkout": "/Users/lukecampbell/.codex/worktrees/gaffer-load015/thegafferios",
+  "candidate_base": "df82282482a3ace93763093b7ad25797d0a2be42",
+  "candidate_branch": "delivery/native-load-ui",
+  "source_hashes": {
+    "app/README.md": "89cba4da08d9d0d36e2e6122ac4b0894241c340314aa8b17ed2ec5d89283e98e",
+    "app/client/e2e/full-game.spec.ts": "46602f4543733439961081a8ceda77aa75bdd3a80754da4004eb782efd34695c",
+    "app/client/e2e/native-load.fixture.tsx": "68455afbf882e4961f1033bb29f428d273a3b0ab77214e3224e9a1e9d81dfc82",
+    "app/client/e2e/native-load.html": "abed856f3f7ced9947d6f099c3b4477b4285bbeadab1c9be488e3bcf7a09e0bd",
+    "app/client/e2e/native-load.spec.ts": "8ffd8ab2ee8b29bf2173ed36e628c9797318348475448276497e5ff675c66aed",
+    "app/client/src/NativeApp.tsx": "45744af90667e656afb093445c7bd244e094cdf68c274a28afacdd98879c141b",
+    "app/client/src/game/PlayerGame.tsx": "4a5e4b2eccf7c38c80782fafc951236abf273df8c3c74a6e0f2f2f799032d7e3",
+    "app/client/src/platform/playerGamePlatform.ts": "94d80a96c3a209bf375db64e96724fb298611974a16bf4c8865bec498deb1df6",
+    "app/client/src/platform/nativeCareerLoad.ts": "0becd911e5c76e12ea9853278fab2ab258f310c163bfc81e97fc02fb6f29f227",
+    "app/client/src/platform/nativeCareerLoad.test.ts": "15b39a3fc82b15b24b1fe483dd3b15cdaaec37db3c88ce5608d26da24e87b363",
+    "app/client/upstream.json": "1a263b4c274167950c4d24c9105b206bed0437d4e819355f23b4c94660c35d01"
+  },
+  "execution": {
+    "actor": "independent QA",
+    "result": "36affectedtestsPASS",
+    "duration_ms": 94,
+    "candidate": "Exacttemporaryclientcopy withbyteidenticalpackage-lock and existingQAdependencies",
+    "dependency_lock_sha256": "72ba84a443ac958c19e458ec14115dfe59cf7f1b230c2aba655423a33b59d59f",
+    "tracked_candidate_diff_sha256": "376ef10777e49f6ca6b9e7a1866213766d0efeb9a66e78cac4b348421068562e",
+    "command": "vitest run src/platform/nativeCareerLoad.test.ts",
+    "log": "native-load015-client-independent.log"
+  },
+  "resolved_source_findings": [
+    "Prepared/rejectedphase couldenableContinue withwellformedtoken; nowonlydispatched/unknown observedreceipt allowsContinue",
+    "ReplyDTO acceptedextra/rawreceiptfields; exactaction-specific top-level andtwo-fieldresumeidentity keys nowenforced"
+  ],
+  "source_review": [
+    "Exactfive nativeactions/noclientUUID/rawPOST/receiptfields",
+    "Owner/epoch admission andlatebodycheck; transientone-useconfirmation clearedonnew/failedobservation",
+    "POSTbegin resultneveropensOffice; explicitcheck thenconfirm thenfreecontinuation",
+    "Mount/hash/restorepaths cannotcalllegacyloadPOST; sourcehasno /loads",
+    "NativeGame platformdisposesoldowner/epoch component; mountedguardsbeforecoherenthydrationcommit",
+    "Scopedaccount/epochdraft/replaystorage instead ofglobalkeys",
+    "Sevenrealprojections enclosedbybefore/aftercareeridentityversion; independentwalletGETandfinalcontextcheck",
+    "AllgenericPOST/Stripe/matchcommands remain read-onlyblocked"
+  ],
+  "provenance": {
+    "source_and_runtime_files_verified": 60,
+    "reused_regression_files_verified": 9,
+    "sole_adapted_upstream": "PlayerGame.tsx",
+    "hiddenfetch_cookie_Stripe_paths_absent": true,
+    "source_manifest_and_final_eleven_hashes": "allmatch"
+  },
+  "attributed_developer_checks": [
+    {
+      "scope": "initial bounded candidate",
+      "command": "./app/client/node_modules/.bin/vitest run app/client/src/platform/{nativeCareerLoad,nativeReadSession,playerGamePlatform,upstreamProvenance}.test.ts",
+      "result": "86 passed prior to QA fixes; unchanged read/platform/provenance code not rerun"
+    },
+    {
+      "scope": "initial browser candidate",
+      "command": "./node_modules/.bin/playwright test --config=/tmp/gaffer-load015-playwright.config.mjs native-load.spec.ts full-game.spec.ts",
+      "result": "6 passed prior to QA fixes"
+    },
+    {
+      "scope": "initial client production build",
+      "command": "npm run build",
+      "result": "TypeScript and Vite build passed prior to QA fixes"
+    },
+    {
+      "scope": "QA correction adapter tests",
+      "command": "./app/client/node_modules/.bin/vitest run app/client/src/platform/nativeCareerLoad.test.ts",
+      "result": "36 passed including nine new negative cases"
+    },
+    {
+      "scope": "QA correction typecheck",
+      "command": "./app/client/node_modules/.bin/tsc -b app/client",
+      "result": "passed"
+    },
+    {
+      "scope": "QA correction browser",
+      "command": "./node_modules/.bin/playwright test --config=/tmp/gaffer-load015-playwright.config.mjs native-load.spec.ts",
+      "result": "3 passed on isolated loopback4195; Chromium requires sandbox escalation"
+    },
+    {
+      "scope": "final whitespace",
+      "command": "git diff --check",
+      "result": "passed"
+    }
+  ],
+  "limits": [
+    "Postcorrectionthreebrowsercases/TypeScriptaredeveloperexecuted; initial86/sixbrowser/VitebuildprecededQAfixes",
+    "Browserfixturemocksnativeactions anddeliberatefree-readoutage, notactualOfficeacceptance",
+    "No Swift/nativebridge/debit/restart/receiptwire/Keychain/Appleprovider/currenttargetruntimeacceptance",
+    "FirstplayableJOURNEYnotcomplete"
+  ]
+}
