@@ -1,6 +1,6 @@
 # Delivery manager's first assignment — The Gaffer Apple game
 
-**Revision:** 1.0, 7 December 2026. **Status:** backlog independently reviewed; baseline commit and authorized bounded team activation next. The delivery manager has started and produced this planning baseline. No developer implementation, runtime QA, integration branch, app build or release is claimed complete.
+**Revision:** 1.0, 7 December 2026. **Status:** baseline committed, team active and bounded delivery slices being committed and integrated. Full task acceptance remains evidence-gated. The delivery manager has started and produced this planning baseline. No developer implementation, runtime QA, integration branch, app build or release is claimed complete.
 
 The package turns the current full game, manual, visual and migration specifications into **61 requirement-sized task groups with 183 explicit acceptance criteria, ten milestones and coordinated role packets**. The captured source manifest is the fixed baseline; old web proposals are classified instead of silently adopted. Requirement IDs remain stable when tasks are later split.
 
@@ -21,3 +21,5 @@ The package turns the current full game, manual, visual and migration specificat
 Complete independent criteria review (TASK-001), establish reproducible iOS baseline and isolated workspaces (TASK-002), record support/environment/budget evidence needs (TASK-003), and agree actual contracts and deterministic fixtures (TASK-004/005). The product owner has now authorized committing the completed plan and starting the team; activate the immediate iOS/backend/QA packets after that baseline commit, recording actual dispatch and readiness without requesting duplicate blanket approval. Material platform/store choices remain owned gates; they did not prevent this backlog being produced.
 
 Source precedence, complete player scope, green/Retro look, fixed longer highlights, compact routine full-time flow, free saved-state refresh, different system clocks and batch-only live changes remain explicit criteria. Backend feature tasks mean verify/reuse current authoritative behavior and address demonstrated Apple gaps; they do not start a duplicate engine project.
+
+Current execution: [continuous coordination and slice commits](coordination.md), [dispatch queue](dispatch-queue.json), [independent QA](../qa/README.md), [API contracts](../contracts/README.md) and [application foundation](../../app/README.md).

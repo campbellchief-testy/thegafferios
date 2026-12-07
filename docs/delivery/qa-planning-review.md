@@ -21,3 +21,13 @@ Reviewed 61 task groups, 183 criteria, ten milestones, role packets, first journ
 The independent reviewer confirmed the final coverage appendix SHA-256 as `f8b413cdaaa1a7de0a7b672bb22e1794c74af95111c141fd6f4d6e9a88446d4d`: all 331 mappings remain present. The final change corrected clean-snapshot wording without changing dispositions; the reviewer also reconfirmed the authorization and Xcode Beta environment wording. Runtime registers remain empty. Shell choice, support matrix, physical devices, signing/staging, contracts and fixtures are owned task-specific gates rather than a new blanket approval requirement.
 
 Xcode Beta was located in Downloads and its version/SDK inspection succeeded using an explicit developer directory. Simulator service access remains to investigate; runtime absence is not asserted. No app tests, physical-device verification, purchase validation or release authorization were performed by the planning review.
+
+## Follow-on criterion amendment — DEC-012
+
+The original reviewed fingerprints above identify the initial planning baseline. TASK-015.AC3 and TASK-034.AC2 were subsequently corrected from historical English20/24 counts/EFL movement to the actual captured five16-club world/current movement. The delivery manager supplied data/source hashes and root approved the parity correction; independent QA confirmed all five sixteen-club divisions and ordinary movement; the Euro cardinality invariant is an acceptance target with open BUG-002, rather than an assertion that the captured source already passes. The new candidate fingerprints are:
+
+- `backlog.json`: `c7879f3b043bd5dfa8ade6a93f56cbe2cbf64d2564e173229d14fda076ba9353`
+- `backlog.md`: `84d80af8efecdcc6ea2c9391455466d94f40dc020d90054bf887ebd825e841b1`
+- `requirements.md`: `cb30789f99c4c6ac05a6e7fec17c3439fd8bef86846a185cb31e14450f7a0ab3`
+
+QA approved the source-parity amendment; these fingerprints identify the amended candidate, not proof that app world/season acceptance tests have passed. The separate BUG-002 regression remains open until its reviewed fix passes.

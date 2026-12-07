@@ -494,7 +494,7 @@
       "criteria": [
         "Quick Start deterministically chooses a Premier club; Choose Club exposes only playable England/Europe divisions including Euro Super League, with names and reputation, not internal IDs.",
         "New state starts Season 1 Week 1 with current imported identities, squads, seed/data versions, managers/chairmen, club strips, opening budgets and four friendlies; no independent iOS world generation changes these values.",
-        "English league sizes/movement match source spec and Euro movement uses captured services; labelled non-playable countries do not become new playable leagues. World resources are checksum/version bound."
+        "Initial world has exactly16 clubs in each of Premier League, Championship, League One, League Two and Euro Super League (80 playable), matching captured next-world-v1.json/WorldFactory. Current SeasonMovement/SeasonEngine, not historical20/24 counts, control movement; non-playable countries do not become new leagues and world resources remain checksum/version bound."
       ],
       "fixture": "",
       "method": "fixed-seed API/read-model fixtures + creation journey",
@@ -1129,7 +1129,7 @@
       ],
       "criteria": [
         "FA/League Cup retain initial and progressive draws, named Quarter-finals/Semi-finals/Final, single ties/no replays, ET/penalties and neutral finals on source dates 15 May/1 March.",
-        "English promotion/playoff/relegation and National League exchanges use source rules (Premier bottom3; Championship top2+3rd–6th winner/bottom3; LeagueOne top2+3rd–6th winner/bottom4; LeagueTwo top3+4th–7th winner/bottom2), with current Euro adjustments reconciled.",
+        "For a16-club-per-division fixture with no Euro exchange, source movement swaps bottom3 from each of Premier/Championship/LeagueOne with top2 plus 3rd–6th play-off winner from Championship/LeagueOne/LeagueTwo; LeagueTwo swaps bottom1 with one seeded English non-league club. Additional fixtures with English Euro promotion/relegation match current SeasonMovement count adjustments and retain target sizes/valid unique membership. Historical20/24 and different EFL movement counts are superseded by DEC-012.",
         "Final win updates holder, club honours, manager trophies/reputation exactly once across reload and settlement; other-club finals allow Watch/Simulate, simulation advances directly and watched replay persists until Continue."
       ],
       "fixture": "",
@@ -2037,6 +2037,17 @@
       "status": "Planned",
       "qa_case": "TEST-061",
       "evidence": []
+    }
+  ],
+  "criteria_amendments": [
+    {
+      "decision": "DEC-012",
+      "tasks": [
+        "TASK-015.AC3",
+        "TASK-034.AC2"
+      ],
+      "reason": "Correct historical English league counts/movement to captured16-club source parity",
+      "status": "source-derived correction; independent follow-on criteria review pending; no runtime acceptance"
     }
   ]
 }

@@ -227,7 +227,7 @@ Acceptance criteria:
 
 1. **AC1:** Quick Start deterministically chooses a Premier club; Choose Club exposes only playable England/Europe divisions including Euro Super League, with names and reputation, not internal IDs.
 2. **AC2:** New state starts Season 1 Week 1 with current imported identities, squads, seed/data versions, managers/chairmen, club strips, opening budgets and four friendlies; no independent iOS world generation changes these values.
-3. **AC3:** English league sizes/movement match source spec and Euro movement uses captured services; labelled non-playable countries do not become new playable leagues. World resources are checksum/version bound.
+3. **AC3:** Initial world has exactly16 clubs in each of Premier League, Championship, League One, League Two and Euro Super League (80 playable), matching captured next-world-v1.json/WorldFactory. Current SeasonMovement/SeasonEngine, not historical20/24 counts, control movement; non-playable countries do not become new leagues and world resources remain checksum/version bound.
 
 **Verification/handoff:** fixed-seed API/read-model fixtures + creation journey. Evidence records the integrated revision, fixture/seed/report/action where applicable, environment, actual/expected result and links. Developer handoff alone is not QA pass.
 
@@ -511,7 +511,7 @@ Acceptance criteria:
 Acceptance criteria:
 
 1. **AC1:** FA/League Cup retain initial and progressive draws, named Quarter-finals/Semi-finals/Final, single ties/no replays, ET/penalties and neutral finals on source dates 15 May/1 March.
-2. **AC2:** English promotion/playoff/relegation and National League exchanges use source rules (Premier bottom3; Championship top2+3rd–6th winner/bottom3; LeagueOne top2+3rd–6th winner/bottom4; LeagueTwo top3+4th–7th winner/bottom2), with current Euro adjustments reconciled.
+2. **AC2:** For a16-club-per-division fixture with no Euro exchange, source movement swaps bottom3 from each of Premier/Championship/LeagueOne with top2 plus 3rd–6th play-off winner from Championship/LeagueOne/LeagueTwo; LeagueTwo swaps bottom1 with one seeded English non-league club. Additional fixtures with English Euro promotion/relegation match current SeasonMovement count adjustments and retain target sizes/valid unique membership. Historical20/24 and different EFL movement counts are superseded by DEC-012.
 3. **AC3:** Final win updates holder, club honours, manager trophies/reputation exactly once across reload and settlement; other-club finals allow Watch/Simulate, simulation advances directly and watched replay persists until Continue.
 
 **Verification/handoff:** competition boundary/golden + final flow tests. Evidence records the integrated revision, fixture/seed/report/action where applicable, environment, actual/expected result and links. Developer handoff alone is not QA pass.
@@ -921,3 +921,7 @@ Acceptance criteria:
 
 **Verification/handoff:** documented owner decision + release/rollback evidence. Evidence records the integrated revision, fixture/seed/report/action where applicable, environment, actual/expected result and links. Developer handoff alone is not QA pass.
 
+
+## Source-parity amendment — DEC-012
+
+TASK-015.AC3 and TASK-034.AC2 now preserve the actual captured five16-club divisions and current source movement. This corrects inherited20/24/EFL narrative assumptions without changing the archived reference. Independent follow-on criteria review is pending; neither world implementation nor runtime QA is claimed complete.

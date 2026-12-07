@@ -1,0 +1,42 @@
+{
+  "decision": "DEC-012",
+  "source_head": "3b755533297da1ef0e521a8fcea5e05cf6e9a49c",
+  "declared_division_sizes": [
+    16,
+    16,
+    16,
+    16,
+    16
+  ],
+  "actual_club_lengths": {
+    "Championship": 16,
+    "Euro Super League": 16,
+    "League One": 16,
+    "League Two": 16,
+    "Premier League": 16
+  },
+  "playable_total": 80,
+  "non_league_counts": {
+    "England": 15,
+    "Europe": 81
+  },
+  "files": [
+    {
+      "path": "docs/reference/web-2026-12-07/web/backend/resources/game-data/next-world-v1.json",
+      "sha256": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d"
+    },
+    {
+      "path": "docs/reference/web-2026-12-07/web/backend/app/Domain/Football/WorldFactory.php",
+      "sha256": "b474f87023d7a14995d13d18eb153b2f12222349d68d7aaa2e960bbc110f80d6"
+    },
+    {
+      "path": "docs/reference/web-2026-12-07/web/backend/app/Domain/Football/SeasonMovement.php",
+      "sha256": "8278d0a78df98a0ea1faed4393ce676934c0ee4fe7e0756db194bcf728b5c7e9"
+    },
+    {
+      "path": "docs/reference/web-2026-12-07/web/backend/app/Domain/Football/SeasonEngine.php",
+      "sha256": "e52cffff0ed3fcd1c3fc215048c725f6978a81409918fda67bac5beccdadfbd8"
+    }
+  ],
+  "method": "Read captured data and source; WorldFactory iterates bundle clubs, builds divisions from their membership. SeasonEngine chooses3rd\u20136th play-off field; SeasonMovement applies source exchanges. No live mutation or runtime app test."
+}

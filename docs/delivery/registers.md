@@ -4,7 +4,7 @@
 
 ## Runtime defect register
 
-**No runtime defects recorded: no Apple candidate has been tested in this assignment.** Empty does not mean defect-free.
+Active defect details and reproduction evidence are maintained in [the QA defect register](../qa/defects.md): BUG-001 dossier focus is fixed and retested; BUG-002 Euro exchange cardinality is open in an isolated backend regression slice.
 
 | Defect ID | Requirement/AC | Revision/device/OS | Reproduction | Expected vs actual | Evidence | Impact/owner/status | Retest |
 |---|---|---|---|---|---|---|---|
@@ -13,7 +13,7 @@ On first observation allocate BUG-001, record exact steps and build, link criter
 
 ## Runtime evidence register
 
-**No runtime verification or QA acceptance recorded.** Documentation integrity checks are planning evidence only.
+Executed bounded results are maintained in [the independent QA evidence packet](../qa/first-foundation-review.md). Build, 46 renderer tests, deterministic report/contract checks, corrected dossier browser retest and an attributed native Mac project/runtime smoke are recorded with their scope. No connected-career, iOS runtime, physical-device or release acceptance is inferred.
 
 | Evidence ID | Task/AC/test | Integrated revision/environment | Fixture/seed/report/action | Method/steps | Expected vs observed | Result | Artifact/reviewer/date |
 |---|---|---|---|---|---|---|---|
@@ -31,7 +31,7 @@ No new gameplay or launch scope change is approved by this planning assignment. 
 
 - **Complete as planning output:** source-derived register, 61 coordinated task/requirement groups, 183 numbered acceptance criteria, ten milestones, first journey/fixture/test design, role packets and owned decisions/risks. These are documents, not app features.
 - **Independent verification:** planning review is separate; its findings/status are in qa-planning-review.md. No runtime criterion has passed from this planning work.
-- **In progress:** delivery manager's first planning assignment and criteria review/integration by the coordinating agent. Final planning acceptance is recorded by the coordinator after fixes, not assumed here.
+- **In progress:** coordinated code delivery: visual foundation and replay fixtures are committed; typed transport and the isolated season-transition regression fix are next active slices. Full game gates remain open.
 - **Execution blockers to resolve next:** untracked-source integration baseline/isolated ownership, actual device/signing/staging inventory and contract/fixture gaps. These do not block completion of the backlog documents.
 - **Open defects:** no observed Apple runtime defects; source conflicts and planning risks are explicitly recorded. No data-loss-free or release-ready claim is made.
 - **Next deliverable:** finish M0 planning gates and after the user-authorized baseline commit, activate the team immediately on M0 and ready bounded M1 work as dependencies pass. User delivery authorization is already given; missing technical evidence is a readiness gate, not a reason to ask again for blanket permission. Do not launch the entire backlog at once.

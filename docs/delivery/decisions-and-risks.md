@@ -51,3 +51,13 @@ Root located Xcode at `/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Dev
 | RISK-012 | App/data branding rights or store presentation unresolved late; high / unknown review | Product owner | DEC-009 before release; do not replace current supplied identities without decision; Open |
 
 No defect has been asserted against an Apple build that does not yet exist. Planning findings and their fixes belong in the independent planning review; runtime defects/evidence start in registers.md when observed.
+
+## DEC-012 — Current sixteen-club world supersedes historical English counts
+
+**Status:** source-parity correction independently confirmed by QA and approved for integration; full season/runtime acceptance remains open. **Affected promises:** G§4, TASK-015.AC3, TASK-034.AC2 and historical W§3.1 disposition. The user asked to preserve the current web game, not silently enlarge the database to an older narrative.
+
+The captured `web/backend/resources/game-data/next-world-v1.json` declares `[16,16,16,16,16]`; its actual `clubs` dictionary contains16 names in each of Premier League, Championship, League One, League Two and Euro Super League,80 playable in total. Non-league pools contain15 English and81 European clubs. `WorldFactory::create` reads `repository->current()`, iterates the five DIVISIONS and actual bundle `clubs` entries (lines13,24–29), then builds division member lists from those clubs (lines134–143). Thus20/24 is not the current imported world.
+
+`SeasonEngine.php` lines99–102 creates each lower-division play-off from indices2–5 (3rd–6th). `SeasonMovement::promotionCandidates` uses first/second/play-off winner. Its ordinary no-Euro-exchange case exchanges three clubs at each domestic boundary and one at LeagueTwo/non-league; Euro finalist exchange is required to preserve the recorded target sizes. QA demonstrated BUG-002 in the captured implementation: a lower-division finalist plus foreign Euro relegation can leave a domestic division short. That defect has a separately isolated backend regression/fix slice; do not report the invariant as already passing. Do not import a separate real-EFL rule table.
+
+Bundle SHA-256: `81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d`. WorldFactory SHA-256: `b474f87023d7a14995d13d18eb153b2f12222349d68d7aaa2e960bbc110f80d6`. Coordinator receives `world-parity-evidence.json` with exact hashes for all four relevant source files. Archived files are unchanged. A future enlargement is a separate product/data migration decision rather than an accidental acceptance criterion.

@@ -1,0 +1,80 @@
+{
+  "standing_authorization": "Commit every delivery slice and keep coordinating/developing across M0-M9; final launch remains separately authorized.",
+  "integration_baseline": "27cd7e2d591824e22e89175951d32a620ea6e780",
+  "packets": [
+    {
+      "id": "FOUNDATION-001",
+      "owner": "coordinator, iOS, QA",
+      "state": "backend and iOS code integrated; coordinator actual BUG001 Escape/Close/backdrop retest passed; independent QA record commit pending",
+      "tasks": [
+        "TASK-004",
+        "TASK-005",
+        "TASK-006",
+        "TASK-007",
+        "TASK-008"
+      ],
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "API-FIXTURES-002",
+      "owner": "backend",
+      "state": "assigned next bounded work",
+      "tasks": [
+        "TASK-005"
+      ],
+      "scope": "deterministic stadium/day/clash and labelled derived legacy reports; no live-web or DB change",
+      "commit_required": true
+    },
+    {
+      "id": "IOS-TRANSPORT-002",
+      "owner": "iOS",
+      "state": "ready for root activation after d06135f baseline sync",
+      "tasks": [
+        "TASK-007",
+        "TASK-013"
+      ],
+      "scope": "typed platform/API error/pending/uncertainty/free-refresh boundaries and fault tests; no live mutation until auth contract",
+      "commit_required": true
+    },
+    {
+      "id": "QA-FOUNDATION-002",
+      "owner": "QA",
+      "state": "awaiting exact integrated candidate revision",
+      "tasks": [
+        "TASK-001",
+        "TASK-006",
+        "TASK-007",
+        "TASK-008"
+      ],
+      "scope": "independent applicable integrated checks and actual bug retest; retain browser/native limitations",
+      "commit_required": true
+    },
+    {
+      "id": "API-CONTRACT-003",
+      "owner": "backend",
+      "state": "queued, needs coordinator's isolated live-web assignment",
+      "tasks": [
+        "TASK-004"
+      ],
+      "scope": "eight actual OpenAPI omissions and generated types/schema tests; no runtime route change",
+      "commit_required": true
+    },
+    {
+      "id": "SESSION-CONTRACT-004",
+      "owner": "backend, iOS, QA",
+      "state": "queued shared transport decision",
+      "tasks": [
+        "TASK-010",
+        "TASK-011",
+        "TASK-012",
+        "TASK-013"
+      ],
+      "scope": "actual credential/session/revocation/CSRF contract choice before account integration; do not invent bearer support",
+      "commit_required": true
+    }
+  ],
+  "latest_integrated_commits": {
+    "backend": "7e5e9ca",
+    "ios_foundation": "d06135f"
+  }
+}

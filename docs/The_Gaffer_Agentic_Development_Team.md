@@ -112,6 +112,8 @@ Agree shared interfaces before parallel development: contract fields, validation
 
 Developer handoff contains the linked task/requirements, changed behavior, integrated or proposed revision, test results, build/run instructions, fixture/account needs, configuration/migrations and known limitations. QA tests the integrated candidate in its own role/workspace and records the revision it actually verified. New fixes require retest of the affected behavior; evidence from an earlier build is not automatic acceptance of a later one.
 
+Each agent commits all intended code, tests, documentation, configuration and fixtures at every bounded delivery slice, including QA corrections. If agent Git metadata access prevents the commit, report the exact file scope, message, checks and limitations immediately to the coordinator for a verified commit in the assigned branch. The delivery manager coordinates all M0–M9 slices and queues the next ready bounded work continuously under the product owner’s standing authorization; a task-specific blocker does not stop unrelated ready slices. No repeated blanket implementation approval is required. Local commits are not described as pushed releases.
+
 Integrate through reviewed changes. Keep review scope proportional to the slice and preserve independently reviewable milestones. A merge does not imply QA acceptance; a QA pass does not imply launch approval. Do not add extra approval stops for routine work already authorized within an agreed slice.
 
 ## 5. Delivery process and existing slices
