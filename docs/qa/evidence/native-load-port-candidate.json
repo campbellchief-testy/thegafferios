@@ -1,0 +1,45 @@
+{
+  "candidate_path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/ios/app/apple",
+  "candidate_base_revision": "4b1c3e3e482ae2a3c336db1a12c2e71c07559f60",
+  "qa_snapshot": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/qa-load-port-final",
+  "source_sha256": {
+    "test-native-core.sh": "d28e87268778d4ad94acfe0aea3efd96fc31eaa806d9543a69ebf9efeab43662",
+    "test-native-load-port.sh": "b34ebdb413fa88f1990cc78c03587cc3bbb787c665ec8c818b9b7b2cf09e1dd4",
+    "NativeLoadFlow/LoadFlow.swift": "ef515ae1f0fe6c3d86010b686f5039a6b770f8e40e00fc1ebf790e0521ba30a9",
+    "NativeLoadFlow/README.md": "09d923c1a4b8be259e6ded73bdc214fb6d666fcf7423273c8719014b9729107f",
+    "NativeLoadPort/README.md": "339d6969f820e971ad2665654f2988d156c9621b01492353d25611018bbf9f4c",
+    "NativeLoadPort/NativeCareerLoadPort.swift": "1ae9d939428293838204e74e20e8077f36014f61548854bb7e6e62e5b73267fe",
+    "NativeSession/PrivateCookies.swift": "49766c1161ac787034673721a46763041a5716c47f0ab3724623a2a5ce0cadca",
+    "NativeSession/SessionHTTP.swift": "2d22b62c94702e2cc152e9f654a3777b596beabda57d33cc210d185cd1bb2bc9",
+    "NativeSession/SessionBroker.swift": "074f1061c4d4245eb143b554ba3c4155bfd8b9b5789932454424c0c503c24aa3",
+    "NativeSession/README.md": "926757e447fa05ed25faf7977fba6532850c1c523794e3f726b962ee63935184",
+    "NativeSession/SessionSecretStore.swift": "e44a96b2054893806e2ac508de36dc2b5d5f2543fe018d5f2cd152453fb40d41",
+    "NativeSession/ReadBridgeRequest.swift": "2c7417f5b6c7cc4bc3931777843f6a8e76bd2245a0435e1a538284b70b9deb94",
+    "NativeSession/SessionPolicy.swift": "c0793f9de79807a5aacb8e7b0013cf5ec4ed08630b3b27867a5622f3038479f3",
+    "NativeJournal/LoadIntent.swift": "028e75ec8f118bdbb90befcae6fdd62acb5a05ebac3b068dfa11a5100c360c68",
+    "NativeJournal/LoadJournal.swift": "5339592a4e1803d0708a6a32db49dd3aa962c9282151c11ab721de1a0f7da9c1",
+    "NativeJournal/AtomicJournalFile.swift": "8e5f528fa0e11bcdd7c592eb13314dd50795f0942305e0dc2d3826548a54b5d0",
+    "NativeJournal/README.md": "aa08ef647a5223533cd17f2800aea029ae5369320253cce8d92e214f9178e754",
+    "NativeJournal/LoadReceipt.swift": "41c3ed00c6821807b3995d057351652ac103414947c645445a73a599ac731aa1",
+    "NativeLoadPortTests/PortTests.swift": "a2510a9ac1559736b90276ac700c1e5a8dd4447054d5e75b52dfb93903f4139b",
+    "NativeSessionTests/LiveSessionProbe.swift": "f159722ccde6c2497bbfd3cdc0ae1a4287e2e231fa90d5348ef92fef343dbe6f",
+    "NativeSessionTests/CoreTests.swift": "e64b2f9efc69398ec9f811aaac8fd69249f28d56de0468762034dd7b32240b77"
+  },
+  "changed_handoff_hashes_verified": true,
+  "independent_execution": {
+    "focused_Foundation_URLProtocol_real_journal_checks": 90,
+    "focused_runner_exit_code": 0,
+    "changed_broker_compatibility_checks": 103,
+    "broker_runner_exit_code": 0,
+    "release_Mac14_SDK_typecheck_exit_code": 0,
+    "release_iOS17sim_SDK_typecheck_exit_code": 0,
+    "serial_execution": true
+  },
+  "source_correction": "Initial source-only review found any error dictionary classified as rejection; corrected code/message guards and actual401/402fixtures added before this freeze. No independent redexecution claimed.",
+  "all21snapshot_hashes_match_current_owner_files": true,
+  "limits": [
+    "SimulatedFoundationURLProtocol, no actualbackend HTTP in this packet.",
+    "No actualKeychain/WebKit/UI/device or appwrite enablement.",
+    "New native-only typedbroker entrypoint does not broaden SessionAction/JS/generalread allowlists."
+  ]
+}

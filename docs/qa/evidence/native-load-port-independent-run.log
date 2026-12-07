@@ -1,0 +1,2 @@
+Native port positive flow passed.
+PASS native load port: 90 Foundation URLProtocol/private-cookie/real-journal checks. No actual backend HTTP, Keychain, WebKit, UI or game-write enablement.

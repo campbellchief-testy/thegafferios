@@ -78,3 +78,5 @@ See [first foundation review](first-foundation-review.md), [expanded fixture rev
 - [Exact load receipt](api008-load-receipt-review.md): independent17controller/13compiler checks, reviewed corrected99HTTP run and3compiledSwift wire decodes; no native load enablement.
 
 - [Standalone load-flow adapter](load-flow-review.md): independent89 real-journal/mock-port checks and serial Mac/iOS SDK source checks; no native HTTP or app write enablement.
+
+- [Typed native load port](native-load-port-review.md): independent 90 focused and 103 broker checks plus serial SDK source checks; actual backend wire/fault and app command enablement remain open.
