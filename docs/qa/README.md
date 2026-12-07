@@ -84,3 +84,5 @@ See [first foundation review](first-foundation-review.md), [expanded fixture rev
 - [Guarded native-load fixture source review](fixture009-source-review.md): seven pure boundary tests and syntax checks; actual service smoke and native wire proof remain separate gates.
 
 - [Actual native load recovery wire proof](native-load-wire-review.md): coordinator seven phases/three SIGKILL boundaries and 46 relay calls independently reviewed; no app UI or Keychain enablement.
+
+- [Strict match-intent core](core010-match-intent-review.md): independent 59 cases/273 assertions and 18 vector digests; pure representation/codec compatibility only, no match writer or receipt endpoint.

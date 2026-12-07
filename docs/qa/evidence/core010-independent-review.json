@@ -1,0 +1,31 @@
+{
+  "candidate_path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/backend-live",
+  "candidate_base": "540ecdce622a62c4ebeacc2dfd71675df3cdcfba",
+  "source_sha256": {
+    "web/backend/app/Domain/Football/Match/MatchIntentCanonicalizer.php": "c0c850d5fb3a67d0848e81dfd42846e00400d645b1f6bb85f298642029acb9de",
+    "web/backend/tests/Unit/Domain/Football/Match/MatchIntentCanonicalizerTest.php": "1b95b5a6f339dae73725c84c8caf60bd9995f4ebe319dd1cf103a250876de211",
+    "web/backend/tests/Unit/Infrastructure/Persistence/MatchReceiptEnvelopeCompatibilityTest.php": "fa9fde09fc6b48952ac54494573ee99321aee31af1299db6e93878d4d4383b07",
+    "web/contracts/match-intent-vectors.json": "e5d3069950c131f2ff87cdb1c4422c88d58ca0ad644a7857e95aa303113502e5",
+    "web/docs/runbooks/match-intent-core.md": "5c5a5188dc0196a2dd690e03ef2f3076bfb695d9e1d4b8f6f556ce8187790f71"
+  },
+  "five_hashes_match": true,
+  "shared_vectors_byte_identical": true,
+  "vector_sha256": "e5d3069950c131f2ff87cdb1c4422c88d58ca0ad644a7857e95aa303113502e5",
+  "independent_focused_result": {
+    "tool": "phpunit",
+    "result": "passed",
+    "tests": 59,
+    "passed": 59,
+    "assertions": 273,
+    "duration_ms": 31
+  },
+  "independent_ASCII_compactJSON_preimage_and_SHA256_checks": 18,
+  "golden_equivalence_and_change_relations_checked": true,
+  "production_references": "Only helper class definition; no existing callers",
+  "source_review": "Strictsafeints/UUID+formationbytes/order/TeamTacticsdefaults/personalinheritance/numericsort/planoptions/effectiveSelection matchfrozen008; actualcodec+privatevalidatedState state-onlymigration boundary tested withoutDB",
+  "limits": [
+    "Parsed arrays cannot reveal duplicate rawJSONkeys or some PHPcoercedkeytypes; futureHTTPparser mustdefineboundary.",
+    "Not authorization, roster/fixtureeligibility, simulation, writer/nonce/receipt API, nativejournal or apppermission proof.",
+    "Syntheticvectors are shapes, not playable selections/outcomes."
+  ]
+}
