@@ -1,0 +1,47 @@
+import Foundation
+
+public struct SessionHTTPResponse {
+    public let response: HTTPURLResponse
+    public let data: Data
+}
+public final class SessionHTTPClient: NSObject, URLSessionTaskDelegate {
+    private var session: URLSession!
+    private let maximumReplyBytes: Int
+
+    public init(configuration: SessionConfiguration, protocolClasses: [AnyClass]? = nil) {
+        maximumReplyBytes = configuration.maximumReplyBytes
+        super.init()
+        let settings = URLSessionConfiguration.ephemeral
+        settings.httpCookieStorage = nil
+        settings.httpShouldSetCookies = false
+        settings.urlCache = nil
+        settings.urlCredentialStorage = nil
+        settings.requestCachePolicy = .reloadIgnoringLocalCacheData
+        settings.timeoutIntervalForRequest = configuration.timeout
+        settings.timeoutIntervalForResource = configuration.timeout
+        if let protocolClasses { settings.protocolClasses = protocolClasses }
+        session = URLSession(configuration: settings, delegate: self, delegateQueue: nil)
+    }
+    public func close() { session.invalidateAndCancel() }
+    public func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
+                           newRequest request: URLRequest, completionHandler: @escaping (URLRequest?) -> Void) {
+        completionHandler(nil)
+    }
+    public func urlSession(_ session: URLSession, task: URLSessionTask, didReceive challenge: URLAuthenticationChallenge,
+                           completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
+        completionHandler(challenge.protectionSpace.authenticationMethod == NSURLAuthenticationMethodServerTrust ? .performDefaultHandling : .cancelAuthenticationChallenge, nil)
+    }
+    public func send(_ request: URLRequest) async throws -> SessionHTTPResponse {
+        let (bytes, response) = try await session.bytes(for: request)
+        defer { bytes.task.cancel() }
+        guard let http = response as? HTTPURLResponse, http.url == request.url else { throw SessionFailure.unreadableResponse }
+        guard http.expectedContentLength <= maximumReplyBytes else { throw SessionFailure.responseTooLarge }
+        var data = Data()
+        data.reserveCapacity(min(maximumReplyBytes, max(0, Int(http.expectedContentLength))))
+        for try await byte in bytes {
+            guard data.count < maximumReplyBytes else { throw SessionFailure.responseTooLarge }
+            data.append(byte)
+        }
+        return SessionHTTPResponse(response: http, data: data)
+    }
+}
