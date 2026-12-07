@@ -1,0 +1,51 @@
+{
+  "base": "43a9b78c01fb75642158b313e106ce10e99c657d",
+  "scope": "API-INPUT-004: source-derived input contract only; no runtime routes/validators/engine changes",
+  "sha256": {
+    "web/contracts/openapi.json": "401aee285d69c956373c46ba337f7164144172dc533e9c7c08bfafdbf02711f0",
+    "web/frontend/src/api/generated.ts": "c45676ed5d92df62074c542dd58896d7d3f0b52a1bb3be9af36992844cb00141",
+    "web/backend/tests/Feature/Api/V1/ApiContractTest.php": "f35114d1f692cad414e3d980d735b3039e35a7015bf4db3db98190d62ca5fed8",
+    "web/tools/test_generate_openapi_types.py": "3688ca19b3175cf201a72a3cb81de57badaf314a9d19559dba482fefe33d0126"
+  },
+  "red": {
+    "framework": "4 failed on old documented minimum/tactical fields after real requests behaved as expected",
+    "compiler": "actual no-mentality and tactical friendly payload rejected by old generated types"
+  },
+  "green": {
+    "focused_framework": {
+      "tests": 4,
+      "assertions": 33
+    },
+    "ApiContractTest_and_MatchControllerTest": {
+      "tests": 56,
+      "assertions": 757
+    },
+    "compiler_cases": 10,
+    "frontend_build": "PASS; preexisting >500KB bundle notice",
+    "pint": "PASS",
+    "deterministic_formatted_regeneration": "byte-identical PASS",
+    "diff_check": "PASS",
+    "scope_check": "all existing paths and schemas unchanged except PlayMatchInput; MatchTacticsInput and PlannedMatchSubstitutionInput added"
+  },
+  "limits": [
+    "TypeScript number/array types do not enforce JSON Schema numeric or length bounds; actual validators enforce these.",
+    "Cross-plan incoming/outgoing key distinctness and eligibility/execution are server-authoritative and described in the schema.",
+    "Optional mentality is accepted compatibility input; current controller derives engine mentality from normalized tactics.",
+    "This framework test run does not claim new real HTTP/native friendly delivery."
+  ],
+  "candidate_commit": "1dd1828",
+  "coordinator_independent_execution": {
+    "framework": {
+      "tests": 56,
+      "assertions": 757,
+      "exit_code": 0
+    },
+    "compiler_cases": {
+      "tests": 10,
+      "exit_code": 0
+    },
+    "scope": "All recorded candidate hashes matched; existing paths unchanged; only PlayMatchInput changed among existing schemas and two expected input schemas added",
+    "invocation_note": "Initial module-style unittest invocation lacked local import path; direct documented script entry point passed all ten cases. This is an invocation correction, not a product defect."
+  },
+  "qa_attribution": "Developer evidence preserved; coordinator independently reran the focused framework/compiler suites and scope checks. Dedicated QA review remains separately recorded when completed."
+}
