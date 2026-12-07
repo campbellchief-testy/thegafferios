@@ -1,0 +1,22 @@
+{
+  "result": "Built artifact/source identity verified; observed current-target unconfigured UI coordinator-attributed only",
+  "source_commit": "ebcfc223effcf4bdc889f097e4f735e54c224db1",
+  "Debug_inspection_source_hash_verified": true,
+  "built_executable_hash_verified": "6eabfa6721f7c126b56ddc10f76763681660e3cd4e6b8852a017388b70b1f158",
+  "built_Web_assets_verified": 21,
+  "bundle_metadata_verified": true,
+  "installed_artifact_verification": "Coordinator directinstalled-file/executable+21assethash observation; not independently repeated byQA",
+  "current_native_baseline": {
+    "observer": "coordinator",
+    "runtime": "iOS26.5",
+    "rendered": "Actual green unconfigured game screen",
+    "native_sheet": "No game server is configured; offline preview remains available. No credential fields are present. Close returns to game screen.",
+    "scope": "Default unconfigured baseline only; no sign-in, Keychain, connected career, Inspector or focus metrics acceptance"
+  },
+  "Inspector": "Not attached; Safari developer-feature setting approvalpending, no nativequery/font/scale metrics",
+  "open": [
+    "No sign-in/Keychain/ownedlibrary/connectedcareer acceptance.",
+    "No current-target manualsearch/focus/replay/pause/fullrenderer test added."
+  ],
+  "source_record_sha256": "fb632ace48020b513db42dc5391d1b81d8d208763b4aa7ea7c5d12fb6f9f6872"
+}

@@ -1,0 +1,47 @@
+{
+  "source_revision": "ebcfc223effcf4bdc889f097e4f735e54c224db1",
+  "configuration": "Debug",
+  "actor": "coordinator",
+  "build": "Xcode CLI exit0, one job, no signing",
+  "executable_sha256": "6eabfa6721f7c126b56ddc10f76763681660e3cd4e6b8852a017388b70b1f158",
+  "bundle_identifier": "uk.co.thegafferfootballgame.preview",
+  "sdk": "iphonesimulator27.0",
+  "minimum_os": "17.0",
+  "assets": {
+    "Web/assets/DevelopmentPreview-Db49G9bA.js": "ae985285d140edfc9eb8490861a6b2e1f97413aae3990995713a1846a46ac7d3",
+    "Web/assets/MatchViewer-BQX_Yfab.css": "4342bd1943bf530379367f614d88b6366f37b72487354ca82f8935f8078508a3",
+    "Web/assets/MatchViewer-bwxKjano.js": "d8bc9d19efc0fe1f2ac290500b6492f6ba4b9d7ed2ca52b93d077f1bffdc0a36",
+    "Web/assets/PlayerGame-DemPg-vF.js": "969ed76b3739031b7051ea7a3833a8acfff9d52bb0074a6712fb22550b4d214a",
+    "Web/assets/compact-legacy-CvZUgVJT.js": "716c792b18771a79fd3c823244fa8461434e1d6541af5637f2953999000c4e49",
+    "Web/assets/generated-kit-fallback-DyVk4gxn.js": "124e4ce8f99d01b9d292a309264b4a59012395c7118145feb63bc82467fbb5d9",
+    "Web/assets/index-DHAqB04a.css": "252a9f881fab34c06a2dcd23416cc1d07b14c8a3eb2ef462aa8cb97c8710fcc6",
+    "Web/assets/index-DxkGxFQI.js": "b20740cd1f2081a1274137f41ae6c49a418a4a2b179d93aab53c8cb3b55fc668",
+    "Web/assets/large-day-clash-C0dcdi8o.js": "3b1806b918c477f4e4510259ee92710a0e3bdad3315800e0dec0d91d6fec9328",
+    "Web/assets/medium-day-BORZLesx.js": "53f6a92ac927bad7a70979578c52ea243eea01600228cc60c2f2d5d3809edad4",
+    "Web/assets/medium-night-B87UfJqO.js": "402ec5b9a46628e68ec9319a61ce2a0f57a23b8dd291432a06b916d66927e4ca",
+    "Web/assets/seed-1-CNoEzukv.js": "824cf78ed6f9d3a250c447bce2a270b2e3f56d7c3f8a5bfdaaa724a23602dff7",
+    "Web/assets/seed-2-Czinbofx.js": "18bfdd20d081439ff33e823cc7584dce78cd0a4de5d5b75bac9fb266561dd4ce",
+    "Web/assets/seed-21-AAIm4L0h.js": "4625057c59a94d124a010adba360faa5f48a5f11abb6673f8ceccc58b7c1baea",
+    "Web/assets/seed-33-kONqYT-2.js": "25064fa94aa850e971db58200b185868a387fa675b053d1ca5f17f2c7fd32c8b",
+    "Web/assets/seed-36896-CSLg4q8J.js": "39811a432033fab366b0448b787de78fd53e1d42dd4981071fe33f2f8ad35162",
+    "Web/assets/seed-43-DtOzSCqj.js": "75fee4cb509b1e0c1b670a592b10a15c4735d824f7327a808772db84efa3d545",
+    "Web/assets/seed-5-D4JoX0RY.js": "fa517a5109f0dcc3f8779945cff9b27e71a8fe5415d05d74cf58f451c812a38a",
+    "Web/assets/small-day-yBB_i-Hf.js": "5e4ac4c6920f7e6f3555e7406bee09c9bd73b424f2a46b59f0eadfb10dba0bd0",
+    "Web/assets/small-night-D5KvqrIn.js": "197781011cbbaca0484a77c5ce0e1bd187b54f29f708fb2480b4c3363626240f",
+    "Web/index.html": "42c02f187f072919fa56d5570b41e2b0402eb71932b2e1947cc394b4773c3f14"
+  },
+  "runtime_acceptance": "Pending installation and actual Inspector attachment",
+  "installed_verification": {
+    "executable_sha256": "6eabfa6721f7c126b56ddc10f76763681660e3cd4e6b8852a017388b70b1f158",
+    "all21bundled_asset_hashes_match": true,
+    "actor": "coordinator",
+    "method": "simctl app container identity and direct installed file hashes; raw device/container identifiers omitted"
+  },
+  "current_native_baseline": {
+    "observer": "coordinator",
+    "runtime": "iOS26.5",
+    "rendered": "Actual green unconfigured game screen",
+    "native_sheet": "No game server is configured; offline preview remains available. No credential fields are present. Close returns to game screen.",
+    "scope": "Default unconfigured baseline only; no sign-in, Keychain, connected career, Inspector or focus metrics acceptance"
+  }
+}
