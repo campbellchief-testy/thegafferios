@@ -1,6 +1,6 @@
 {
   "standing_authorization": "Commit every delivery slice and keep coordinating/developing across M0-M9; final launch remains separately authorized.",
-  "integration_baseline": "4d24227dba221333b9202aca95c5a5725e7c38b7",
+  "integration_baseline": "3f8fc64d6e379ba0fc269b13ccb42d3e3587f255",
   "packets": [
     {
       "id": "FOUNDATION-001",
@@ -209,7 +209,7 @@
     {
       "id": "NATIVE-JOURNAL-006A",
       "owner": "iOS,QA",
-      "state": "Activated by root; durable load-only pending core, no dispatch or command unlock",
+      "state": "Committed8ad4650, independently reviewedfc87b17:90 real temporary-store/SIGKILL process-boundary checks and Mac/iOS SDK typechecks; no network/app load enablement",
       "tasks": [
         "TASK-007",
         "TASK-013",
@@ -223,7 +223,7 @@
     {
       "id": "API-LOAD-RECEIPT-008",
       "owner": "backend,QA",
-      "state": "Read-only persistence/contract review complete; ready for root activation in isolated backend branch after approved exact contract",
+      "state": "Committed isolated capabilityb1845aa and prooff4dd432; QA0fe35e5 integratedff66011. Final corrected99HTTP checks,22sourcehashes,17controllercases146assertions,13compiler cases and3actualSwift receipt payloads pass; no native port/UI/domain write enablement",
       "tasks": [
         "TASK-004",
         "TASK-013",
@@ -232,6 +232,47 @@
       "scope": "New owner-scoped GET career loads UUID receipt from existing immutable credit ledger, no dependencies/migration; limited/unlimited positive, not_observed nonterminal, exact case/hash, historical effect only; no write-service change or generic receipt claims",
       "contract": "load-receipt-contract.md",
       "vectors": "load-intent-vectors.json",
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "NATIVE-LOAD-FLOW-006B",
+      "owner": "iOS,QA",
+      "state": "Committed branch4b1c3e3 integratedmainb510475; independent QA b2a878b integrated3f8fc64:89checks and Mac/iOS SDK typechecks pass. Injected-port orchestration only; no production session port or app target/allowlist change",
+      "tasks": [
+        "TASK-007",
+        "TASK-013",
+        "TASK-014"
+      ],
+      "scope": "Typed orchestration via injected mock session port, one-use permit and exact journal/context binding, explicit receipt acknowledgement/free continuation and delayed-read race protection",
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "NATIVE-LOAD-PORT-009",
+      "owner": "iOS,QA,coordinator",
+      "state": "Activated iOS after committed API008 and standalone LoadFlow/QA handoff; typed private adapter code in progress. No UI or app write enablement",
+      "tasks": [
+        "TASK-007",
+        "TASK-010",
+        "TASK-013",
+        "TASK-014"
+      ],
+      "scope": "Typed private native load port; read/auth/domain purpose separation; final fresh journal+epoch one-use permit; actual receipt/freeGET and controlled HTTP loss proof. No UI/genericPOST/create/match/commerce unlock",
+      "contract": "native-load-port-packet.md",
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "API-MATCH-INTENT-ASSESSMENT-009",
+      "owner": "backend",
+      "state": "Read-only assessment requested after frozen API008 checkpoint; no runtime implementation assigned",
+      "tasks": [
+        "TASK-004",
+        "TASK-013",
+        "TASK-021"
+      ],
+      "scope": "Inspect optional client nonce, canonical accepted intent and atomic existing-snapshot receipt options, collisions/version ordering/retention/legacy counters; return exact reviewable contract before code",
       "commit_required": true,
       "whole_tasks_accepted": false
     }
@@ -258,12 +299,21 @@
     "native_bridge_main": "6f2b203",
     "native_bridge_qa_main": "ae77a28",
     "backend_response_loss_proof_isolated": "1ba1441",
-    "response_loss_qa_main": "4d24227"
+    "response_loss_qa_main": "4d24227",
+    "journal_core_main": "8ad4650",
+    "journal_qa_main": "fc87b17",
+    "receipt_capability_isolated": "b1845aa",
+    "receipt_http_proof_isolated": "f4dd432",
+    "receipt_qa_main": "ff66011",
+    "load_flow_branch": "4b1c3e3",
+    "load_flow_main": "b510475",
+    "load_flow_qa_branch": "b2a878b",
+    "load_flow_qa_main": "3f8fc64"
   },
   "environment_gates": [
-    "Mac currently locked: defer actual UI checks until unlocked",
-    "iOS Simulator/device, secure storage runtime, accessibility, performance and connected career remain unverified",
-    "Local HTTP probe is coordinator-executed; not an independent QA HTTP execution or production HTTPS proof"
+    "User returned after Mac restart and resumed delivery; prior temporary simulator-contention hold is over. Root serializes heavy suites and simulator attempts on8GB host.",
+    "Use one simulator/device at a time. Actual iOS/device/Keychain/trusted frame/secure-randomness/connected-career acceptance remains open; no new pass inferred from restart.",
+    "Actual pinned bridge Mac UI/manual/replay subset is recorded separately; local HTTP and mock/temporary-store evidence is not production TLS or full gameplay acceptance."
   ],
   "gating_decisions": [
     "All create/match/economy/season/manualsave/commerce command families remain disabled in native app.",

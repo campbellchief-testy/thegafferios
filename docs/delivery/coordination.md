@@ -15,11 +15,11 @@ Each commit uses a concrete subject and descriptive body stating the changed beh
 
 ## Current integrated status
 
-The current audited iOS delivery checkpoint is `97c140829a090dc3e4a141d36322abf54cfbcb68` (after clean191build evidence at97c1408). It contains the full reused PlayerGame client and offline manual, guarded disconnected/read-only entry, exact web styling and retro renderer, fourteen report fixtures, typed transport, source provenance and independent scoped QA. The full client candidate passed 191 checks and its production build. Twelve reports are source-generated; two compatibility/presentation cases are explicitly derived. All career writes and commerce remain disabled pending their native identity and transaction gates.
+The current audited iOS checkpoint is `3f8fc64d6e379ba0fc269b13ccb42d3e3587f255`. It includes the full read-only PlayerGame port, restricted native bridge, actual pinned Mac build/manual/replay subset, tested durable load journal and independent corrected receipt evidence. The backend capability/proof remain on isolated commits`b1845aa`/`f4dd432`; the user's web checkout and frozen source are not silently changed or deployed.
 
-The coordinator observed a real Xcode Beta Mac project build and native WebKit replay, and corrected browser focus behavior on the earlier foundation candidate. These observations do not validate the newer full client at runtime or substitute for iOS Simulator/device checks. The Mac is currently locked, so actual UI checks are deferred while code, contract and automated checks continue. CLI simulator/browser process restrictions are recorded separately from SDK compilation.
+Journal90process/store checks and API00899realHTTP checks are bounded proofs, not an app load or whole game. NativeLoadFlow is integrated as b510475 with independent QA at3f8fc64 (89checks and Mac/iOS SDK typechecks). Its injected session port is not a production network adapter. The exact next integration scope is [NATIVE-LOAD-PORT-009](native-load-port-packet.md).
 
-The original web checkout remains untouched. Its isolated backend delivery branch contains `67c6370` (division-size conservation fix) and `fab2691` (eight existing API operations, nullable types and keyed finance map). Independent targeted regression and contract checks passed. Neither change has been deployed; the world fix does not repair already malformed saves.
+After the Mac restart, the user returned and resumed delivery. The old simulator-contention hold no longer globally pauses work. Root schedules heavy checks serially on the8GB Mac and one simulator/device at a time; GUI/device/safe-area/Keychain/privileged-frame/randomness and connected first-journey gates remain explicitly open until actually executed.
 
 ## Current readiness and next queue
 
@@ -45,3 +45,7 @@ Every completed slice is committed locally in its owning isolated branch and rev
 ## Next packet coordination checkpoint
 
 [Next bounded packets](next-packets.md) define NATIVE-BRIDGE-005 and API-CAREER-PROOF-005 after the current nativepolicy/schema slices commit. Backend/iOS received these handoffs; they continue in isolated ownership without a new blanket approval. [Backlog statuses](backlog.md) now show exact partialexecution instead of obsolete initialplanning blockers; no criterion text or whole-task acceptance changed in this metadata update.
+
+## Checkpoint006 integration handoff
+
+The [dispatch queue](dispatch-queue.json) records the corrected receipt and journal commit identities. StandaloneLoadFlow and its QA record are committed; iOS has activated the typed private session port, followed by its actual controlled wire proof. Adapt only the deliberate load/resume user path afterwards; do not unlock all source-client commands. Backend may inspect the next exact match-intent contract read-only while current proof runs. Continue all ready scope without repeated blanket approval and preserve original acceptance criteria.
