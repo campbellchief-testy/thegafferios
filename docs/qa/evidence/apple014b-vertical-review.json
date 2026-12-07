@@ -1,0 +1,255 @@
+{
+  "reviewer": "independent QA",
+  "status": "PASS corrected bounded Appleaccount/controller capability",
+  "source_manifest_sha256": "7bdc4ef4b79c60609a956bf342223572407aaa68c25400e5bfb3e2f1a5a1b45f",
+  "source_hashes": [
+    {
+      "path": "web/backend/app/Application/Administration/InvitationService.php",
+      "sha256": "5c9b0573539f01a97f77496b83c53dee3191987ec92c060fb9844aca6e9b4812"
+    },
+    {
+      "path": "web/backend/app/Application/Administration/UserAccountService.php",
+      "sha256": "84215281b329725df991342451dc2b0da01ee0c51554172ed96c15357a87a8ba"
+    },
+    {
+      "path": "web/backend/app/Application/Credits/CreditService.php",
+      "sha256": "2a527af5ca03b58d259d18fdd406046b262350842e8235f6d04dc30b12c1d6a9"
+    },
+    {
+      "path": "web/backend/app/Application/Identity/AppleSignInService.php",
+      "sha256": "481cfb800c00bdbe06986948f2ce6db19e53563d9e61fbfd34b8b389c6def180"
+    },
+    {
+      "path": "web/backend/app/Application/Identity/EmailVerificationService.php",
+      "sha256": "ef6824bc4ae5fe923a42e149711f5ba37e1ca6f7de2bea2471756986edd77637"
+    },
+    {
+      "path": "web/backend/app/Application/Identity/PasswordResetService.php",
+      "sha256": "838d8591eb5ecf92ab75b46a47928ffaa258af78758cdba48a52801b4d23d666"
+    },
+    {
+      "path": "web/backend/app/Http/Controllers/Api/V1/Auth/AppleChallengeController.php",
+      "sha256": "8b82a2f4007dd420a40b0c560ca25b5be8038b1c19aa6394be0d40049b9f031e"
+    },
+    {
+      "path": "web/backend/app/Http/Controllers/Api/V1/Auth/AppleExchangeController.php",
+      "sha256": "86f67fc359bc128ad8c1ef215b1c1aa76437ea5d57171c84bab3205fa3263b88"
+    },
+    {
+      "path": "web/backend/app/Http/Requests/Api/V1/Admin/UpdateUserRequest.php",
+      "sha256": "3c8dd32defcc442f55b879e0cb8cad41e2bd7a430883d46b2bd1af9acc3aa7dc"
+    },
+    {
+      "path": "web/backend/app/Http/Requests/Api/V1/Auth/AppleAuthRequest.php",
+      "sha256": "7783fb8a65552012f70611bd724c7770e4db61be3f2e2bf420ca8de8d417afde"
+    },
+    {
+      "path": "web/backend/app/Http/Requests/Api/V1/Auth/AppleChallengeRequest.php",
+      "sha256": "efa9bdd0bb8cb798798b59ad8a0cd7e939b9476852c08d7acbc50b13d1ca3da6"
+    },
+    {
+      "path": "web/backend/app/Http/Requests/Api/V1/Auth/AppleExchangeRequest.php",
+      "sha256": "97a063a5b0fb2bdbd8e2ec2cc888fc9ad96c8cb8a994fd8fc04eef3afaa534f4"
+    },
+    {
+      "path": "web/backend/app/Models/AppleAuthChallenge.php",
+      "sha256": "24d2f038c4a932196f08e88bcaf860bdfed60784a577ba6b0031810772608565"
+    },
+    {
+      "path": "web/backend/app/Models/AppleIdentity.php",
+      "sha256": "588e8ca4fddb68b8c41ed640a9b025edb10725d9042d0ede5c794e31510afcd6"
+    },
+    {
+      "path": "web/backend/app/Models/User.php",
+      "sha256": "46b45eb6f9ea9a3a152fe9d12b6668535ffe234161c8328c5de5216ecbf5fc72"
+    },
+    {
+      "path": "web/backend/database/migrations/2026_12_07_000001_add_verified_apple_accounts.php",
+      "sha256": "15c4663de938938419226ca00060e5be48107db89fc8ad7d4d09c044d3c8b92e"
+    },
+    {
+      "path": "web/backend/routes/web.php",
+      "sha256": "00b14f348c5b160b2070cf310cade0a63feb15ff09db60d2ac62a9da87ce168d"
+    },
+    {
+      "path": "web/backend/tests/Feature/Api/V1/AppleSignInControllerTest.php",
+      "sha256": "f763efd8eb404b67ee0bd52ee9b117e948897cb188cd68220e65bf0e5c85ccbc"
+    },
+    {
+      "path": "web/backend/tests/Support/SignedAppleProvider.php",
+      "sha256": "d690bb726c071bafa82570362611d324271cc27ad37612c0b3cda633a57d0988"
+    },
+    {
+      "path": "web/contracts/openapi.json",
+      "sha256": "dfaeb5804a2d5889854a474dc2468fb6f955878edc0366bcdc2ee06e837b91b7"
+    },
+    {
+      "path": "web/docs/runbooks/apple-account-registration.md",
+      "sha256": "8393425493c99885dde0f3ede16ae00da8c1c26928c7a2180def65618559e735"
+    },
+    {
+      "path": "web/frontend/src/App.tsx",
+      "sha256": "7255aca3816adba90b99b9aa0cdd396cb8a1f3695a2bef94387546d151c1ed1e"
+    },
+    {
+      "path": "web/frontend/src/api/generated.ts",
+      "sha256": "3a84e6413f1e5945761c2dd675f49c03ee200bec435ffbc4fb66fd258e8ac8f3"
+    },
+    {
+      "path": "web/tools/test_generate_openapi_types.py",
+      "sha256": "5d26a471de6fb3c11218c34c64ef32919d591434d94d49377d5f3d4ef1c0dabc"
+    }
+  ],
+  "execution": {
+    "actor": "independent QA",
+    "actual_controller_tests": 14,
+    "assertions": 244,
+    "duration_ms": 1077,
+    "controller_log": "apple014b-vertical-independent.log",
+    "compiler_cases": 2,
+    "compiler_invocations": 4,
+    "compiler_log": "apple014b-vertical-compiler.log",
+    "before": {
+      "source_manifest_sha256": "7bdc4ef4b79c60609a956bf342223572407aaa68c25400e5bfb3e2f1a5a1b45f",
+      "focused_hashes": [
+        {
+          "path": "web/backend/app/Application/Administration/InvitationService.php",
+          "sha256": "5c9b0573539f01a97f77496b83c53dee3191987ec92c060fb9844aca6e9b4812"
+        },
+        {
+          "path": "web/backend/app/Application/Administration/UserAccountService.php",
+          "sha256": "84215281b329725df991342451dc2b0da01ee0c51554172ed96c15357a87a8ba"
+        },
+        {
+          "path": "web/backend/app/Application/Credits/CreditService.php",
+          "sha256": "2a527af5ca03b58d259d18fdd406046b262350842e8235f6d04dc30b12c1d6a9"
+        },
+        {
+          "path": "web/backend/app/Application/Identity/AppleSignInService.php",
+          "sha256": "481cfb800c00bdbe06986948f2ce6db19e53563d9e61fbfd34b8b389c6def180"
+        },
+        {
+          "path": "web/backend/app/Application/Identity/EmailVerificationService.php",
+          "sha256": "ef6824bc4ae5fe923a42e149711f5ba37e1ca6f7de2bea2471756986edd77637"
+        },
+        {
+          "path": "web/backend/app/Application/Identity/PasswordResetService.php",
+          "sha256": "838d8591eb5ecf92ab75b46a47928ffaa258af78758cdba48a52801b4d23d666"
+        },
+        {
+          "path": "web/backend/app/Http/Controllers/Api/V1/Auth/AppleChallengeController.php",
+          "sha256": "8b82a2f4007dd420a40b0c560ca25b5be8038b1c19aa6394be0d40049b9f031e"
+        },
+        {
+          "path": "web/backend/app/Http/Controllers/Api/V1/Auth/AppleExchangeController.php",
+          "sha256": "86f67fc359bc128ad8c1ef215b1c1aa76437ea5d57171c84bab3205fa3263b88"
+        },
+        {
+          "path": "web/backend/app/Http/Requests/Api/V1/Admin/UpdateUserRequest.php",
+          "sha256": "3c8dd32defcc442f55b879e0cb8cad41e2bd7a430883d46b2bd1af9acc3aa7dc"
+        },
+        {
+          "path": "web/backend/app/Http/Requests/Api/V1/Auth/AppleAuthRequest.php",
+          "sha256": "7783fb8a65552012f70611bd724c7770e4db61be3f2e2bf420ca8de8d417afde"
+        },
+        {
+          "path": "web/backend/app/Http/Requests/Api/V1/Auth/AppleChallengeRequest.php",
+          "sha256": "efa9bdd0bb8cb798798b59ad8a0cd7e939b9476852c08d7acbc50b13d1ca3da6"
+        },
+        {
+          "path": "web/backend/app/Http/Requests/Api/V1/Auth/AppleExchangeRequest.php",
+          "sha256": "97a063a5b0fb2bdbd8e2ec2cc888fc9ad96c8cb8a994fd8fc04eef3afaa534f4"
+        },
+        {
+          "path": "web/backend/app/Models/AppleAuthChallenge.php",
+          "sha256": "24d2f038c4a932196f08e88bcaf860bdfed60784a577ba6b0031810772608565"
+        },
+        {
+          "path": "web/backend/app/Models/AppleIdentity.php",
+          "sha256": "588e8ca4fddb68b8c41ed640a9b025edb10725d9042d0ede5c794e31510afcd6"
+        },
+        {
+          "path": "web/backend/app/Models/User.php",
+          "sha256": "46b45eb6f9ea9a3a152fe9d12b6668535ffe234161c8328c5de5216ecbf5fc72"
+        },
+        {
+          "path": "web/backend/database/migrations/2026_12_07_000001_add_verified_apple_accounts.php",
+          "sha256": "15c4663de938938419226ca00060e5be48107db89fc8ad7d4d09c044d3c8b92e"
+        },
+        {
+          "path": "web/backend/routes/web.php",
+          "sha256": "00b14f348c5b160b2070cf310cade0a63feb15ff09db60d2ac62a9da87ce168d"
+        },
+        {
+          "path": "web/backend/tests/Feature/Api/V1/AppleSignInControllerTest.php",
+          "sha256": "f763efd8eb404b67ee0bd52ee9b117e948897cb188cd68220e65bf0e5c85ccbc"
+        },
+        {
+          "path": "web/backend/tests/Support/SignedAppleProvider.php",
+          "sha256": "d690bb726c071bafa82570362611d324271cc27ad37612c0b3cda633a57d0988"
+        },
+        {
+          "path": "web/contracts/openapi.json",
+          "sha256": "dfaeb5804a2d5889854a474dc2468fb6f955878edc0366bcdc2ee06e837b91b7"
+        },
+        {
+          "path": "web/docs/runbooks/apple-account-registration.md",
+          "sha256": "8393425493c99885dde0f3ede16ae00da8c1c26928c7a2180def65618559e735"
+        },
+        {
+          "path": "web/frontend/src/App.tsx",
+          "sha256": "7255aca3816adba90b99b9aa0cdd396cb8a1f3695a2bef94387546d151c1ed1e"
+        },
+        {
+          "path": "web/frontend/src/api/generated.ts",
+          "sha256": "3a84e6413f1e5945761c2dd675f49c03ee200bec435ffbc4fb66fd258e8ac8f3"
+        },
+        {
+          "path": "web/tools/test_generate_openapi_types.py",
+          "sha256": "5d26a471de6fb3c11218c34c64ef32919d591434d94d49377d5f3d4ef1c0dabc"
+        }
+      ],
+      "head": "f064d8e7f07984a5b308c4771e4de1cdbc3f040c",
+      "tracked_diff_sha256": "01c196e278befc23855305ba0ffa5decd01739148640571d464c7609d10ea53f"
+    },
+    "after": {
+      "focused_source_hashes_unchanged": true,
+      "head": "f064d8e7f07984a5b308c4771e4de1cdbc3f040c",
+      "tracked_diff_sha256": "01c196e278befc23855305ba0ffa5decd01739148640571d464c7609d10ea53f"
+    },
+    "all24vertical_and12provider_hashes_unchanged": true,
+    "test_provider": "TestsSupportSignedAppleProvider only, realsyntheticRSA/ES256/fixedURLHttpfake, noAppleHTTP",
+    "CSRF": "Laravelfeaturetestbypass; no realmiddlewareproof"
+  },
+  "source_review": [
+    "DBsessionrow lock/generation/challenge claimbeforeprovider; finalpublication rechecks session/scope/currentgeneration/expiry",
+    "ProviderPOST notinside retriedDBtransaction; localverifiedsubject uniqueinsertretry only",
+    "Atomic newactivePlayer/nullpasswordemail/identity/wallet/one500ledger/challengeconsume, authenticationpublishedaftercommit",
+    "Returning/blocked/deletedidentity cannotresetwallet orautoattach email; contact/token ciphertext separate",
+    "ExistingCreditWallet user+walletlocks andregistrationreferenceunique, exactuntouchednewwalletguard",
+    "Nullpassword reset/emailverification/invitationaccept/admincredentialedit guards; webapproval50unchanged",
+    "Deletion model scrubs subject/contact/token andsessions, keepsminimal denykey; retentionpolicy/deletionUI notaccepted",
+    "Strict rawJSON/originalcodebytes/optionalprofile/nullableadmin/schema/sourceboundaries"
+  ],
+  "resolved_findings": [
+    {
+      "finding": "Processing/consumed/session replay422 couldbe mistaken fororiginalaccount/grantrollback",
+      "basis": "Sourcebranches anddeveloper existingreentrant/consumed test allowed422afteroriginalone500grant; no independent old-candidate runtime red claimed",
+      "old_manifest_sha256": "28f741ba30a8b37f3ee62df3fef9e51350e40192ca9432e2c3b594a7f11118e2",
+      "resolution": "Ambiguousmissing/expiry/session/current/authenticated/postclaim outcomes503genericunavailable; onlyprovenpreclaim raw/client/state rejection422",
+      "independent_corrected_evidence": "Reentrant/consumed/lostrotatedcookie cases retainone500/no additionalproviderPOST in14cases"
+    }
+  ],
+  "developer_attributed_checks": [
+    "15legacycases100assertions",
+    "Fullfrontendbuild/Pint19/diffchecks"
+  ],
+  "open_gates": [
+    "RealHTTPsession/CSRF/signedstubroute proof",
+    "ActualApple signing/provider/currenttarget/Keychain",
+    "MySQLmigration/concurrentuniqueness/locking",
+    "Inappdeletion/revocation anddenyretentionpolicy",
+    "Existing23dependencyadvisories",
+    "Fullfirstplayablejourney"
+  ]
+}
