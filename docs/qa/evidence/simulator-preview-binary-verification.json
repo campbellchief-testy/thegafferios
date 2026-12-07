@@ -1,0 +1,20 @@
+{
+  "executable_sha256": "f053ed5e8bf7d8ac003042a6ee5ba8ea73112453d228883a1f6f96f92aff8099",
+  "executable_bytes": 123696,
+  "artifact_location": "Xcode DerivedData TheGaffer / Build/Products/Debug-iphonesimulator/TheGaffer.app/TheGaffer",
+  "bundle": {
+    "CFBundleIdentifier": "uk.co.thegafferfootballgame.preview",
+    "CFBundleShortVersionString": "0.1.0",
+    "CFBundleVersion": "1",
+    "DTSDKName": "iphonesimulator27.0",
+    "MinimumOSVersion": "17.0",
+    "CFBundleSupportedPlatforms": [
+      "iPhoneSimulator"
+    ]
+  },
+  "companions_on_disk": {
+    "__preview.dylib": "9663d4fb47de4834999cab2c2030a1e66a97af60a21c0b2954854bde353dd9a2",
+    "TheGaffer.debug.dylib": "eeaf56455b98f02546a62d075e69f67924ef7562ee31ae0e5a17a2dacf7cb35c"
+  },
+  "scope": "Independent current disk artifact hash verification; coordinator installation/runtime attributed separately; companion on-disk hashes not claimed observed in running process."
+}

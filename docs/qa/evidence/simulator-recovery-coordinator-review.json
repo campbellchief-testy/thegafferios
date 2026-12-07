@@ -1,0 +1,59 @@
+{
+  "execution_attribution": "Delivery coordinator computer-use and diagnostic CLI observations; independent QA reviewed record and on-disk binary only",
+  "source_record_sha256": "bdb979d680c25763ccbbc5748e1511288d6257a4695ecf44e3eb11393eee82c5",
+  "runtime": "Official iOS26.5 simulator installed alongside retained27beta3 runtime",
+  "recovery_sequence": {
+    "initial_firstboot": "Data migration/cache preparation active; initial framebuffer connection failed",
+    "controlled_guest_shutdown": "Cache readiness subsequently exit0, usable3.0GiB reported",
+    "same_device_warm_boot": "Bootstatus exit0/completed30seconds",
+    "built_in_UI": "Home icons rendered; Settings and General navigation observed"
+  },
+  "tested_app": {
+    "name": "The Gaffer Preview",
+    "version": "0.1.0",
+    "binary_executable_sha256": "f053ed5e8bf7d8ac003042a6ee5ba8ea73112453d228883a1f6f96f92aff8099",
+    "artifact_scope": "Existing19:54 simulator bridge preview, SDK27/minimum17; not latest standalone port integration",
+    "configuration": "Unconfigured, no connected account"
+  },
+  "observed_game_subset": {
+    "manual": "Offline manual opens and return navigation works; search not accepted",
+    "replay_seed": 36896,
+    "score_minute_observations": [
+      [
+        0,
+        2,
+        9
+      ],
+      [
+        0,
+        3,
+        21
+      ],
+      [
+        1,
+        3,
+        36
+      ],
+      [
+        2,
+        3,
+        48
+      ],
+      [
+        3,
+        3,
+        72
+      ]
+    ],
+    "visuals": "Green interface, stadium and goal banner observed",
+    "end_state": "Returned to unconfigured game; device left running at recorded checkpoint"
+  },
+  "open_gates": [
+    "Manual search input delivery/focus zoom unresolved; no searchpass.",
+    "Pause, full pitch/player/control inspection and full-time result not claimed.",
+    "No current load-port app integration, account/Keychain/privileged-WK/crypto proof.",
+    "No physicaldevice/performance/audio/full accessibility/fulljourney acceptance."
+  ],
+  "diagnostic_limits": "Cache preparation/recovery does not prove corrupt dyld cache or hardware-specific incompatibility. Earlier MobileCal watchdog is not Gaffer process evidence.",
+  "sanitization": "No device/machine/incident identifiers, PIDs, raw diagnostics or full crash report copied."
+}
