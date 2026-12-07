@@ -1,0 +1,29 @@
+{
+  "candidate_base": "1ba1441a4285fd67bb9433e5ae86212f0662b528",
+  "candidate_path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/backend-live",
+  "sha256": {
+    "web/backend/app/Application/Careers/CareerService.php": "031b51fbd9149455f383479d1e75bad983affd09964ce6957cc8dd4bfac75039",
+    "web/backend/app/Http/Controllers/Api/V1/CareerLoadController.php": "3af3165e0159ccbc1ea1c7b0d97d803269e39d6d3f3bb4ec611a5acb51414364",
+    "web/backend/routes/web.php": "59c5f71e61d1ec78ff577f8f090a0a85010b604e754f4e3ab248b5f73e8ace8d",
+    "web/backend/tests/Feature/Api/V1/CareerLoadControllerTest.php": "be2ef0be6f71acfbf20c604c702388371574bbcabf500422c899c68781ae2f76",
+    "web/contracts/openapi.json": "1872874f4c1379448ff822e0d94989805322de1c9a769ff71fafbbc2b7136ab5",
+    "web/frontend/src/api/generated.ts": "a17354dbdd3330e95c80e955d62cdf7569c4d973e72944ecdad03f0fbb32078b",
+    "web/tools/test_generate_openapi_types.py": "619e9b943b9dce36ff15f6aee3964c7aeff56faf978bbcc75a1be1db11c06db1",
+    "web/contracts/load-intent-vectors.json": "bda4b4ce83ae7f5a629dfa6c5ab77f4ff20f3b0af8d006411da4847967bd39e0",
+    "web/tools/test_real_session.py": "3fba41f31f15a4d8439042ba20be3ed881200e36ca7857372b2b162f1dae12a3",
+    "web/tools/session_probe.php": "281cfd09f013209ec110391bd731c09c25e050a1322c418471c1e47076255174"
+  },
+  "existingpathsandschemasunchanged": true,
+  "newroute": "/api/v1/careers/{career}/loads/{idempotency_key}",
+  "newreceiptfields": 9,
+  "independenttests": {
+    "controller_cases": 13,
+    "controller_assertions": 127,
+    "compiler_cases": 13
+  },
+  "casecomparison": "ActualreturnedNOCASErow tested; exactrawhash_equals rejectsdifferentUUIDbytes",
+  "limitations": [
+    "Generatedtypes do not encode status-dependent null/effect allOf consistency or all numericbounds; actualservice/nativeparser enforce.",
+    "No deployment/nativeappintegration."
+  ]
+}

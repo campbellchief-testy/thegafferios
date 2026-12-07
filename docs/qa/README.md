@@ -74,3 +74,5 @@ See [first foundation review](first-foundation-review.md), [expanded fixture rev
 - [Fresh bridge Mac UI subset](native-bridge-mac-ui-review.md): coordinatorXcodeMyMacbuild/runtime, unconfiguredsheet/manual/retroplayback observed; independent7source/21assethashchecks, no connectedKeychain/iOS acceptance.
 
 - [Durable load-intent core](native-journal-review.md): independent90realfile/process checks andSDKtypechecks againstshared005vectors; no dispatch/app/network integration.
+
+- [Exact load receipt](api008-load-receipt-review.md): independent17controller/13compiler checks, reviewed corrected99HTTP run and3compiledSwift wire decodes; no native load enablement.

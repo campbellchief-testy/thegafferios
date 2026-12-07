@@ -1,0 +1,14 @@
+{
+  "scope": "Independent isolated actualmodel accessor proof; not HTTPcontrollerexecution",
+  "candidate_service_sha256": "031b51fbd9149455f383479d1e75bad983affd09964ce6957cc8dd4bfac75039",
+  "model_sha256": "000094cbcbca6ec1cc3f4d3a4865acf16a64951aaa81e625ca1cf6eac020a6e8",
+  "setup": "Fresh IlluminateContainer bound DateFactory; actual CreditLedgerEntry explicitdateformat Y-m-d H:i:s, created_at empty synthetic; no app/.env/DB/HTTP",
+  "actual": "Non-null IlluminateSupportCarbon instead of rejecting empty retained timestamp",
+  "risk": "Currentreceipt projection parses created_at before verifyingrawtimestamp; can manufacturecompleted_at for corruptrow",
+  "attribution": "Backend raised possibility; QA independently reproduced accessor behavior",
+  "required_followup": "Actualcontrollerredregressions for empty and invalidcalendar date, narrowrawtimestampvalidity guard then correctedcandidatechecks",
+  "additional_actual": {
+    "synthetic_raw": "2026-02-30 10:00:00",
+    "model_normalizes_to": "2026-03-02 10:00:00"
+  }
+}

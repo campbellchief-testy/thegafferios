@@ -1,0 +1,110 @@
+{
+  "application_base": "http://127.0.0.1:18765/",
+  "api_base": "http://127.0.0.1:18765/api/v1/",
+  "scope": "isolated localhost HTTP only; not production/TLS/native acceptance",
+  "checks": [
+    {
+      "name": "GET application bootstrap",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "name": "anonymous me",
+      "status": 401,
+      "content_type": "application/json",
+      "error_code": "unauthenticated"
+    },
+    {
+      "name": "login missing CSRF",
+      "status": 419,
+      "content_type": "application/json"
+    },
+    {
+      "name": "login invalid CSRF",
+      "status": 419,
+      "content_type": "application/json"
+    },
+    {
+      "name": "invalid credentials",
+      "status": 422,
+      "content_type": "application/json",
+      "error_code": "invalid_credentials"
+    },
+    {
+      "name": "pending generic login rejection",
+      "status": 422,
+      "content_type": "application/json",
+      "error_code": "invalid_credentials"
+    },
+    {
+      "name": "suspended generic login rejection",
+      "status": 422,
+      "content_type": "application/json",
+      "error_code": "invalid_credentials"
+    },
+    {
+      "name": "nonexistent generic login rejection",
+      "status": 422,
+      "content_type": "application/json",
+      "error_code": "invalid_credentials"
+    }
+  ],
+  "source_revision": "1ba1441a4285fd67bb9433e5ae86212f0662b528",
+  "source_sha256": {
+    "tools/session_probe.php": "281cfd09f013209ec110391bd731c09c25e050a1322c418471c1e47076255174",
+    "tools/test_real_session.py": "3fba41f31f15a4d8439042ba20be3ed881200e36ca7857372b2b162f1dae12a3",
+    "backend/routes/web.php": "59c5f71e61d1ec78ff577f8f090a0a85010b604e754f4e3ab248b5f73e8ace8d",
+    "backend/app/Http/Controllers/Api/V1/Auth/LoginController.php": "2a8ce6da8fc096350f77bb3d9eaa194a3523bf60d1bdb95edc18df920ba5be4a",
+    "backend/app/Http/Controllers/Api/V1/Auth/LogoutController.php": "461f8d7c9fcddb3d4957ec7c5df170a987397389194920cb7c017d83150afa90",
+    "backend/app/Http/Middleware/EnsureActiveAccount.php": "c91ee32c9215703d7b79c26476f377c4fe14cd5e6caceca05d883f807e24158b",
+    "backend/app/Application/Identity/SessionRevoker.php": "83ce466d0e792f22ae0353a029b56667eaa777a026db84b9c50edc360eea506a",
+    "backend/config/session.php": "64272cfbef6f47c65bf857f1c5b1e853700c0d0278de46b86663fd83ef4aeed8",
+    "backend/bootstrap/app.php": "de886cc1e8e09d9d3d81ca43c292eb32a8fda2472690edd2bbd5a2c4db9f21ba",
+    "backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestForgery.php": "d636885af0f2c06d244a2dfb9ae754af89694c8e9f099ca94946cf5e37bbf04d",
+    "backend/app/Http/Controllers/Api/V1/CareerController.php": "63daa122634586c2fd8282dbca24e68e3b9aac22cbf2d3ffb341c0a01fc5c05d",
+    "backend/app/Http/Controllers/Api/V1/CareerLoadController.php": "3af3165e0159ccbc1ea1c7b0d97d803269e39d6d3f3bb4ec611a5acb51414364",
+    "backend/app/Http/Controllers/Api/V1/ManualSaveController.php": "de509de75691862bf2c90261032f2db1ef1cffb3607b8d4a0c65671362103cce",
+    "backend/app/Http/Controllers/Api/V1/CreditController.php": "6fa1838884a1552a8f47c2c48aa09afdd14a33947f11279f75f0c1b5c208aa32",
+    "backend/app/Application/Careers/CareerService.php": "08ef418bc9f23ebc267c3c7243610b22754a8e6f866343c45994b8dbc982a5bb",
+    "backend/app/Application/Careers/SnapshotService.php": "faab5b1ee46b03f85b3e67832c2fd43715bc378c25427fb717f928a53526d7f3",
+    "backend/app/Application/Credits/CreditService.php": "44183b6c65cb250d8095ab72fa5f49c4cecbe80cdca1e12924fbf663de9ab7f2",
+    "backend/app/Policies/CareerPolicy.php": "fdac9a92aba7a567f733baa9ac0326f69b069f459271ce7eed095421778ff941",
+    "backend/app/Http/Requests/StoreManualSaveRequest.php": "7ac1a5e4545d9ba5c7d228d185d6f40ed486a79f5c703f98bcf9763ccfad4a7b",
+    "backend/app/Http/Requests/LoadCareerRequest.php": "4d74032492fba4e134a738940346afe9953175c1699a7299a43576b6d482d662",
+    "tools/session_fault_relay.py": "4a53470c9522f30233e5f24db0f8de0816819544172ab90bfd25c17aabe58343",
+    "contracts/load-intent-vectors.json": "bda4b4ce83ae7f5a629dfa6c5ab77f4ff20f3b0af8d006411da4847967bd39e0"
+  },
+  "server": {
+    "environment": "local",
+    "session_driver": "database",
+    "session_lifetime_minutes": 120,
+    "framework": "13.37.0"
+  },
+  "cookies": [
+    {
+      "name": "XSRF-TOKEN",
+      "domain": "127.0.0.1",
+      "host_only": true,
+      "path": "/",
+      "secure": false,
+      "http_only": false,
+      "same_site": "lax",
+      "expiry_seconds_from_bootstrap": 7200
+    },
+    {
+      "name": "gaffer_probe_session",
+      "domain": "127.0.0.1",
+      "host_only": true,
+      "path": "/",
+      "secure": false,
+      "http_only": true,
+      "same_site": "lax",
+      "expiry_seconds_from_bootstrap": 7200
+    }
+  ],
+  "result": "FAIL",
+  "failure": {
+    "type": "TimeoutError",
+    "last_completed_http_check": "nonexistent generic login rejection"
+  }
+}

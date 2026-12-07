@@ -1,0 +1,3 @@
+PASS actual synthetic wire receipt after_commit_receipt: exact digest/fields/types/UTC/effect; completed=true
+PASS actual synthetic wire receipt unlimited_receipt: exact digest/fields/types/UTC/effect; completed=true
+PASS actual synthetic wire receipt before_forward_receipt: exact digest/fields/types/UTC/effect; completed=false
