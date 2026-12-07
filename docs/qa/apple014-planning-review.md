@@ -1,0 +1,15 @@
+# DEC013 Apple sign-in planning review
+
+PASS for the final amended product plan and corrected source-disposition wording. No Apple implementation/provider/Keychain acceptance is supplied by this planning review.
+
+Independent QA checked all21 candidate/base file hashes,61 stable task IDs,183 criteria, exact Markdown/JSON criterion text,12 criterion changes and all seven old/new criterion fingerprints. Task dependencies remain unchanged, resolved and acyclic. No app code, immutable reference or historical QA file is in the proposed21-file scope.
+
+The plan correctly makes native Sign in with Apple the only final app entry, with verified issuer/subject identity rather than email linking. Optional email/name and non-password accounts are explicit. New eligible app accounts become active immediately with one atomic server account/wallet/+500 ledger transaction and no session before commit. Returning accounts retain balances; duplicate/concurrent callbacks, reinstall/device change, blocked/deleted identities and grant rollback cannot create another allocation. An ordinary limited load500→499 and free refresh/manual save/autosave are testable criteria, separate from paid commerce.
+
+The challenge/exchange contract is proposed, not advertised as existing. It requires server Apple token/code verification, nonce/state/audience/session binding, one-use challenges, secret-safe native/server handling and no automatic exchange replay after an unknown response. Stale account replies cannot hydrate the game, and authentication reset does not release unresolved domain journals. Existing web password/approval policy and earlier transport proofs remain historical and unchanged. Current signed-target Apple authorization, actual Keychain/process restore, revocation/deletion, trusted WK and full journey remain explicit gates. Detailed byte/error/schema/signing/resource fields must be frozen in the implementation packets.
+
+The source-heading row for imported section9.7 initially retained ambiguous approval/invitation wording. The final corrected row classifies those native access details as superseded by DEC013 while retaining ownership/security and original web policy. The top-level precedence already states this override; the correction removes an inconsistent appendix promise.
+
+The reviewed security/lifecycle checklist agrees with the bounded official guidance checked during review: [Apple server identity verification](https://developer.apple.com/documentation/signinwithapple/verifying-a-user) and [TN3194 deletion/revocation](https://developer.apple.com/documentation/technotes/tn3194-handling-account-deletions-and-revoking-tokens-for-sign-in-with-apple). These sources support provider verification and deletion/revocation design; they do not verify this app or its future500-credit implementation.
+
+[Exact planning evidence](evidence/apple014-planning-review.json) records the final21-file manifest and corrected disposition fingerprint. The revised criteria need fresh implementation evidence; prior password/stub tests do not satisfy them.

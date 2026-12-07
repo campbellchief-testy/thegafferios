@@ -1,0 +1,151 @@
+{
+  "reviewer": "independent QA",
+  "scope": "DEC013 product/backlog planning only",
+  "status": "PASS final corrected21-file candidate",
+  "manifest_sha256": "798cb6be8973c849ce4491246af6a1abee357fefb1c9159293d57f289950e58a",
+  "candidate_files": [
+    {
+      "path": "docs/README.md",
+      "baseline_sha256": "3a0cb74f959e79f55b8038e5b3d39cfff5b15b709fdb1c34fc59f16ea42ef0ef",
+      "candidate_sha256": "fa1a99cebf0e673e526e6f2a76be7399a6397a02c345120653daf5d423f617d4"
+    },
+    {
+      "path": "docs/The_Gaffer_Agentic_Development_Team.md",
+      "baseline_sha256": "837c3a315ab9257883d5f81027eb7c9206ce5c6a8a193bfd025c303acee614d8",
+      "candidate_sha256": "9e1f8fdd86853abe481ea66e03cfc0ccafcc3e73acdd83bd50ec9ba36f318925"
+    },
+    {
+      "path": "docs/The_Gaffer_iOS_Delivery_Plan.md",
+      "baseline_sha256": "688b9fc5b00bf807e8e9fcddeca149472584157ec0d2619bff90aae2952df459",
+      "candidate_sha256": "5488eaf6d1dfe99b8de0ef395eefb692bb54d0421c6d64c38977c83b72c6acf7"
+    },
+    {
+      "path": "docs/The_Gaffer_iOS_Game_Spec.md",
+      "baseline_sha256": "9f153dec8bb0baa85af1dcf3f33f1b588180670e24dde9d23ef1dc1cd288df54",
+      "candidate_sha256": "eb9d8a59f846dcc713e80fd8a1d05932c40650c558ad2f4d6ba434ca44d03dcb"
+    },
+    {
+      "path": "docs/contracts/README.md",
+      "baseline_sha256": "e050dc3c30b27c41dc15940b38bf996c71fd041191b81efd01cd468374d2d1ab",
+      "candidate_sha256": "bdae0ad89b8b090fedeaf17f3727b04b22cfabbbc511211fb60065572448eae1"
+    },
+    {
+      "path": "docs/contracts/SESSION-CONTRACT-004.md",
+      "baseline_sha256": "8f30cba6ff64479f5e782aaf4f5eeb984c88903282620fce5a0b63b08a4b1149",
+      "candidate_sha256": "5f47084814b1bec2a0c6988f2baed4ff2250f8176854bb1899369014f72adca0"
+    },
+    {
+      "path": "docs/delivery/README.md",
+      "baseline_sha256": "c830386c014e5cc180a5076eccc259aa8be350ccbfe2ae6c856744d8fec83585",
+      "candidate_sha256": "b1aa8035c31ca258c74e37321879b6201757fc61fc1ecab86bf7b7ed3e38addd"
+    },
+    {
+      "path": "docs/delivery/apple-sign-in-contract.md",
+      "baseline_sha256": null,
+      "candidate_sha256": "41e81bfbad62d4024c3fe606b400ffa8fe88a6d359269388f5b359805d43d471"
+    },
+    {
+      "path": "docs/delivery/assignments.md",
+      "baseline_sha256": "fa917b60345f5aef9236add6d3a135ecf730b0f2a56fc1ce8f0f7b3c865a7ed4",
+      "candidate_sha256": "a43c51510de14c40376392e75e3ccebdb3b8973141f359ddb79f5a10610494b4"
+    },
+    {
+      "path": "docs/delivery/backlog.json",
+      "baseline_sha256": "596ff81a60b7b2bf2cc0c23fa2fb9c93351eb91a5e24d9db56cd50b5055f62aa",
+      "candidate_sha256": "b511d834f8a87a2c368f6a9d15aeb69842e798eadf3203cef5d127e0f61daeeb"
+    },
+    {
+      "path": "docs/delivery/backlog.md",
+      "baseline_sha256": "1ba5bdb16aa2ab128a4db800dcf741e7079a87b4ebf11f86439a3f31315adcd8",
+      "candidate_sha256": "7ff32e8092a1b9c67a19fb4edf7ca624fd0bc3995cb950a4cf041f592d973f07"
+    },
+    {
+      "path": "docs/delivery/connected-career-read-packet.md",
+      "baseline_sha256": "21ba926cd51de2ec8cbcf34b9ad9fbe3bca56a74b765309c78cf292ce138d324",
+      "candidate_sha256": "9e9b4ecce244ef4d4c5a10b82a25f574fdcd18299d14c261969c0dfc4fef2e7b"
+    },
+    {
+      "path": "docs/delivery/coordination.md",
+      "baseline_sha256": "de016b20e0faa4765fee542c3896aa20185f7d2bc18502d2dd568ffa6df0f5f5",
+      "candidate_sha256": "020d30e08660e842ba1d45df7ca17b9d25f215f29e3bb57e2222f3b7f3f31495"
+    },
+    {
+      "path": "docs/delivery/dec013-criteria-amendment.json",
+      "baseline_sha256": null,
+      "candidate_sha256": "af8349f650df4faabf09ffa23c9af7c3bfbaf6feee382ff999e98849d8c77cd9"
+    },
+    {
+      "path": "docs/delivery/decisions-and-risks.md",
+      "baseline_sha256": "58d686868d9e9fe1ef44bf16d9192043216ff28c9e37c3fbb10f738b4a4ccfdb",
+      "candidate_sha256": "d5c17fcb0b3282ca3d3207cbaac3d1a280b63d20826f86294ef823f7a9ec5288"
+    },
+    {
+      "path": "docs/delivery/dispatch-queue.json",
+      "baseline_sha256": "02bf4c5e44aa2334aef7a63a630d85c0d5037497fd24029c254bb0e3fa172f4e",
+      "candidate_sha256": "f6b58ba4477662937ce1ef708678ce5b64849db15f142f90cf6ec3db952f91c2"
+    },
+    {
+      "path": "docs/delivery/first-journey-and-qa.md",
+      "baseline_sha256": "ae62a0428a24aa35a6a0ba7426f7617eddf0783c486acc96d7d28503b8dadba3",
+      "candidate_sha256": "01edb2cb4884d192da27d50211955277339a2e1c17ba27cb51c49623a750b34a"
+    },
+    {
+      "path": "docs/delivery/milestones.md",
+      "baseline_sha256": "a89ab7d64196fc5aed8f65112ceec535328c6ce829fcd1970b723561691de6db",
+      "candidate_sha256": "ec4f4a2275dc7e455708f2288bc88121df61a8497db52a1109e483d4b7908ad8"
+    },
+    {
+      "path": "docs/delivery/registers.md",
+      "baseline_sha256": "1add2752fa80f5fad3e7668d70f69f225a331cb07ae5b83c22257d3dc63826c8",
+      "candidate_sha256": "62ec5a7e6a056705e625d97d67205f47dc48d53377dba455906f73fb0b9c384d"
+    },
+    {
+      "path": "docs/delivery/requirements.md",
+      "baseline_sha256": "cb30789f99c4c6ac05a6e7fec17c3439fd8bef86846a185cb31e14450f7a0ab3",
+      "candidate_sha256": "95e33ab32413f83c82183b89822b17ff11f0d5708fab54281da987d74fdb54c2"
+    },
+    {
+      "path": "native-macos-ios-packaging-migration-plan.md",
+      "baseline_sha256": "57bec14439ca65b8ccafaaccc7025f4bd26f69be8386352227f04d0582e8e209",
+      "candidate_sha256": "9a3ac5e82ba95a42cc693010b82c546d5bf88d7bdaf99f1225592a789f284961"
+    }
+  ],
+  "independent_checks": {
+    "candidate_and_baseline_hashes": 21,
+    "tasks": 61,
+    "criteria": 183,
+    "markdown_json_exact_criteria": 183,
+    "changed_criteria": 12,
+    "old_new_task_fingerprints": 7,
+    "dependencies": "unchanged, unique, resolved, acyclic",
+    "runtime_or_reference_edits": false
+  },
+  "finding": {
+    "source_disposition": "Imported9.7 still adopted nativeapproval/invitations/emailactivation",
+    "resolution": "Corrected to explicitDEC013native override, webpolicy/ownership/security preserved",
+    "final_requirements_sha256": "95e33ab32413f83c82183b89822b17ff11f0d5708fab54281da987d74fdb54c2",
+    "corrected_row": "| 9.7 Accounts, registration and approval (line 783) | DEC-013 supersedes native approval, invitations and email activation: use native Sign in with Apple, automatically activate verified new app accounts and grant500 load credits once. Preserve ownership, blocked-account and recovery security; existing web approval policy remains separate. No native admin screen added. REQ-API-003 / TASK-010, REQ-PLAT-004 / TASK-011, REQ-COM-001 / TASK-014, REQ-PLAT-007 / TASK-059 |"
+  },
+  "semantics_reviewed": [
+    "Appleonly nativeentry; autoactive verifiedeligibleidentity",
+    "Atomic serveridentity/wallet/one500ledgergrant before session",
+    "No email-basedlink/fabricatedprofile; missingemail/name supported",
+    "Returning/existingbalances unchanged; no replay/reinstall/deletiongrantfarming",
+    "Challenge/nonce/state/codeverification and unknownexchange noautoretry",
+    "Blocked/deletedidentitydeny and deletion/revocationprivacy",
+    "500\u2192499 limitedload/free refresh and save invariants",
+    "Historicalpassword/stubproof notAppleacceptance"
+  ],
+  "official_sources_checked": [
+    "https://developer.apple.com/documentation/signinwithapple/verifying-a-user",
+    "https://developer.apple.com/documentation/technotes/tn3194-handling-account-deletions-and-revoking-tokens-for-sign-in-with-apple"
+  ],
+  "implementation_accepted": false,
+  "open_gates": [
+    "Exact implementation schemas/errors/limits and signingconfig",
+    "Syntheticprovider serveratomicity/replaytests",
+    "Actualsignedtarget Appleprovider authorization",
+    "ActualKeychainprocessrestore/revocation/deletion/WK/accountisolation",
+    "Fullconnected firstplayablejourney"
+  ]
+}
