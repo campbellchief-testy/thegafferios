@@ -1,0 +1,27 @@
+{
+  "candidate_path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/ios/app/apple",
+  "qa_snapshot": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/qa-load-flow-final",
+  "source_sha256": {
+    "test-native-load-flow.sh": "f940a4208c4f12b65b821908a8a19346cd613a95f800eca1c64290b2c907df71",
+    "NativeLoadFlow/LoadFlow.swift": "ef515ae1f0fe6c3d86010b686f5039a6b770f8e40e00fc1ebf790e0521ba30a9",
+    "NativeLoadFlow/README.md": "09d923c1a4b8be259e6ded73bdc214fb6d666fcf7423273c8719014b9729107f",
+    "NativeJournal/LoadIntent.swift": "028e75ec8f118bdbb90befcae6fdd62acb5a05ebac3b068dfa11a5100c360c68",
+    "NativeJournal/LoadJournal.swift": "5339592a4e1803d0708a6a32db49dd3aa962c9282151c11ab721de1a0f7da9c1",
+    "NativeJournal/AtomicJournalFile.swift": "8e5f528fa0e11bcdd7c592eb13314dd50795f0942305e0dc2d3826548a54b5d0",
+    "NativeJournal/LoadReceipt.swift": "41c3ed00c6821807b3995d057351652ac103414947c645445a73a599ac731aa1",
+    "NativeLoadFlowTests/LoadFlowTests.swift": "eb5251e2497c97f188bf970522c57fe680c86148ecb7db6f1782c657d3852e8c"
+  },
+  "independent_execution": {
+    "standalone_real_journal_mock_port_checks": 89,
+    "runner_exit_code": 0,
+    "release_Mac14_SDK_source_typecheck_exit_code": 0,
+    "release_iOS17sim_SDK_source_typecheck_exit_code": 0,
+    "suite_repeat_after_interruption": false,
+    "network_implementation": "none",
+    "native_app_write_enablement": false
+  },
+  "source_review": "Consumedresume durableintent/revisionrecheck and revision-boundoneusepermit addressdraftfeedback; verifiedcontext/latestreceipt/confirmedconsume review completed",
+  "scope": "Standalone injectedport with realjournal; no native/networkimplementation orwriteenablement",
+  "candidate_base_revision": "4f82428f1a5607a5835fe3c5177232e14c432bd0",
+  "source_verification_after_interruption": "All8frozen source/doc/test/runner/dependency hashes match original snapshot and current ownerworktree. Completed89-check process returnedexit0 beforeinterruption; its log preserved, suite not repeated."
+}

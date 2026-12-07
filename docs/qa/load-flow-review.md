@@ -1,0 +1,17 @@
+# Standalone load-flow adapter — independent QA
+
+**Bounded PASS.** Independent QA verified all eight frozen source/test/runner/document/dependency fingerprints, executed the 89-check standalone suite with real temporary journals and a mock session port, and completed release source typechecks for Mac14 and iOS17 simulator SDKs serially. The test process completed with exit 0 before interruption; its output and unchanged source were verified afterwards, so the 89-check run was not repeated. [Exact candidate/results](evidence/load-flow-candidate.json), [test output](evidence/load-flow-independent-run.log), [Mac source check](evidence/load-flow-independent-macosx-typecheck.log), [iOS SDK source check](evidence/load-flow-independent-ios-typecheck.log).
+
+## Admission and recovery
+
+The adapter prepares a validated durable intent, rechecks verified account/server/epoch, persists dispatched state and supplies one opaque permit. The permit binds the original intent, context and durable journal revision and can be consumed once. Tests reject mismatched UUID/career/revision/context, overlapping admission and persistence failures before any mock attempt. A restored prepared record cannot create a permit. A received POST success alone still leaves the journal unknown; known preflight/rejection observations remain distinctly retained.
+
+Receipt observation and explicit acknowledgement are separate. Latest journal revision/generation and verified context bind the opaque acknowledgement handle; absent, failed, malformed, stale and changed-account observations cannot release pending intent. Confirmed state remains durable until a validated matching free saved-career GET permits explicit continuation consumption. Invalid/failed reads and failed consume writes preserve the prior recoverable stage. Consumed state can resume by free GET, without a new paid attempt. No historical receipt balance is used as current wallet data.
+
+QA source review found that a delayed consumed-state resume could return the prior career after a concurrent new intent. The developer added a targeted regression and final durable intent/phase/revision recheck before returning data; that case passed in the independently executed 89 checks. Revision-bound one-use permits and current-context cases were also verified. No claim is made that this draft race reached a live app.
+
+## Remaining integration gates
+
+This is a standalone typed coordinator with no native/network implementation of its injected port. It changes no application target, WebView, private-session policy, PlayerGame or route allowlist and enables no business writes. The future real port must recheck actual current context and journal revision and consume the permit at its last predispatch point; a cached revision is insufficient. It must distinguish authentication changes from domain-load uncertainty, preserve unknown intent after 401/account changes, make no automatic resend, and use the exact owner-scoped receipt followed by explicit acknowledgement and free continuation.
+
+The separately proved backend receipt and mock-port tests do not establish their combined native wire path. Actual broker/HTTP integration, response-loss/process restart through that path, Keychain/WK/crypto, UI/device behavior and full saved-career gameplay remain open. Known rejection release is deliberately absent until the real dispatcher can prove its classification.

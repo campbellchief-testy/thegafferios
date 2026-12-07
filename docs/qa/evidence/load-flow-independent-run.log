@@ -1,0 +1,1 @@
+PASS standalone load flow: 89 checks with real temporary journals and mock session port. No native broker, HTTP, UI or business-write enablement.
