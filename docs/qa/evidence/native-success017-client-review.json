@@ -1,0 +1,52 @@
+{
+  "reviewer": "independent QA",
+  "status": "PASS bounded UX017client overlay",
+  "source_hashes": {
+    "app/client/src/game/PlayerGame.tsx": "f617678154347ddd493199838d2e336b8001448e42e41f96cef3395fdba2886f",
+    "app/client/src/platform/nativeCareerLoad.test.ts": "b7b8ba1586e919a906b03428160730187da4df74e96bbdf039dcaf1e9bd4111a",
+    "app/client/e2e/native-load.fixture.tsx": "78eb5f06bc6ed6732a6ccee66dbdb36120dfbef745e30c9cc47f5890207386a5",
+    "app/client/e2e/native-load.spec.ts": "18b64709cabd47fe05019214afa09836e8c86a5b7e1f8344b92adc1a8ad0da5b",
+    "app/client/upstream.json": "934d6ef76e5014e0fa570e2b6b70f7ee9d503cf7ca33434390f17d1eaaabe79c"
+  },
+  "candidate_base": "a3ead39",
+  "independent_execution": {
+    "result": "39affectedtestsPASS",
+    "duration_ms": 99,
+    "kind": "Exacttemporaryclientcopy withunchangedlockedQAdependencies",
+    "command": "vitest run src/platform/nativeCareerLoad.test.ts",
+    "log": "native-success017-client-independent.log"
+  },
+  "source_review": [
+    "FourlinePlayerGamechangeonlyoriginalmounted explicitbegin reply phaseconfirmed+canResume invokesexistingfreeopenCareer",
+    "No status/check/hash/restored/unknownreply automation",
+    "Existingepoch/account admission rechecks beforebeginresult andresume; latestconfirmation remainsseparate",
+    "Originalbegin occurs once, failedGET retainsconfirmed/consumed recovery andrequiresnewfreeResume tap",
+    "Existing seven-projection versioncoherence andcurrentwallet checks reused",
+    "All60 provenance source/runtimefiles verified; solePlayerGameadaptation andcapturedCSS/renderer unchanged",
+    "NoSwift/nativeauthority/session/dependency changesinthisclientcandidate"
+  ],
+  "developer_attributed_checks": [
+    {
+      "command": "./app/client/node_modules/.bin/vitest run app/client/src/platform/nativeCareerLoad.test.ts app/client/src/platform/upstreamProvenance.test.ts",
+      "result": "43 passed"
+    },
+    {
+      "command": "./node_modules/.bin/playwright test --config=/tmp/gaffer-load015-playwright.config.mjs native-load.spec.ts",
+      "result": "5 passed; browser fixture only; isolated port4195"
+    },
+    {
+      "command": "npm run build",
+      "result": "TypeScript and Vite build passed"
+    },
+    {
+      "command": "git diff --check",
+      "result": "passed"
+    }
+  ],
+  "limits": [
+    "Browser5cases usemocknativeandintentionalreadoutage; notactualOfficeacceptance",
+    "Nativepositive200 provenance/receipt/fencedack authority belongseparatenativeUX017slice",
+    "No actualledger/restart/Apple/provider/Keychain/targetruntime acceptance",
+    "Fullfirstplayablejourney remainsopen"
+  ]
+}

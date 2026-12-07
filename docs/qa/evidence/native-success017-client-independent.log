@@ -1,0 +1,8 @@
+
+ RUN  v5.0.5 /private/var/folders/q5/kp5zdvh94c1by1q99n654kp80000gn/T/gaffer-qa-success017-client-ys8_5e3i/app/client
+
+
+ Test Files  1 passed (1)
+      Tests  39 passed (39)
+   Start at  23:42:01
+   Duration  99ms (transform 58%, tests 20%, import 17%, worker 5%)

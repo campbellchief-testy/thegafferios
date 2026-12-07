@@ -1,0 +1,7 @@
+# UX017 one-action client success review
+
+PASS for the frozen five-file client overlay. QA independently executed39 affected adapter/coherence tests in99ms from an exact temporary copy, verified all five hashes and all60 upstream source/runtime provenance records. [Exact review](evidence/native-success017-client-review.json), [independent log](evidence/native-success017-client-independent.log).
+
+The PlayerGame change is limited to the original still-mounted explicit begin action: a confirmed/canResume result calls the existing free continuation and coherent Office hydration once. Status, Check, hash/restored state and unknown/error responses cannot borrow that normal-success authority. Existing current-account/epoch checks reject late bodies; an unsuccessful free read keeps recovery available and requires a new free Resume tap rather than another begin or implicit retry. This client trusts the separately specified native begin contract; it does not create receipt/acknowledgement authority from POST200 itself.
+
+Captured CSS/renderer and generic GET-only policy remain unchanged. The actor's five browser cases and TypeScript/Vite build are attributed; those browser fixtures mock native responses and deliberately fail projection reads. Native positive-response provenance, exact receipt/fenced acknowledgement, actual debit/restart/Office, Apple/Keychain/device and full journey acceptance remain separate. No old broad suite was repeated.
