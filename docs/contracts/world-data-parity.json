@@ -1,0 +1,16 @@
+{
+  "source_head": "3b755533297da1ef0e521a8fcea5e05cf6e9a49c",
+  "status": "captured implementation fact; inherited20/24 narratives require explicit reconciliation",
+  "division_counts": {
+    "Championship": 16,
+    "Euro Super League": 16,
+    "League One": 16,
+    "League Two": 16,
+    "Premier League": 16
+  },
+  "sources": {
+    "backend/resources/game-data/next-world-v1.json": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d",
+    "backend/app/Domain/Football/WorldFactory.php": "b474f87023d7a14995d13d18eb153b2f12222349d68d7aaa2e960bbc110f80d6"
+  },
+  "observation": "WorldFactory::DIVISIONS includes Premier League,Championship,LeagueOne,LeagueTwo,EuroSuperLeague and builds clubs from bundle; current bundle has16each. This fixture packet does not modify world data, imported reference or product scope."
+}

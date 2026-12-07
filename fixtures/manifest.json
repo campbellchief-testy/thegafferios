@@ -1,5 +1,5 @@
 {
-    "schema_version": 1,
+    "schema_version": 2,
     "source_head": "3b755533297da1ef0e521a8fcea5e05cf6e9a49c",
     "data_bundle_sha256": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d",
     "purpose": "Deterministic renderer fixtures; not a career/API transaction or evidence of live settlement.",
@@ -161,7 +161,98 @@
                     "side": "away",
                     "penalty_miss_type": null
                 }
-            ]
+            ],
+            "generation_kind": "authoritative-domain-replay",
+            "inputs": {
+                "home_club_key": 0,
+                "away_club_key": 19,
+                "home_selection": {
+                    "starting": [
+                        1,
+                        12,
+                        3,
+                        4,
+                        5,
+                        6,
+                        8,
+                        7,
+                        9,
+                        10,
+                        11
+                    ],
+                    "bench": [
+                        0,
+                        2,
+                        13,
+                        14,
+                        15
+                    ],
+                    "formation": "4-4-2-standard",
+                    "mentality": "all-out",
+                    "tactics": {
+                        "positioning": "push-forward",
+                        "possession": "pass-quickly",
+                        "passing": "long-passes",
+                        "aggression": "go-in-hard",
+                        "defence": "full-pitch",
+                        "offside": "play-safe",
+                        "marking": "zonal"
+                    },
+                    "individual_tactics": [],
+                    "compact_frames": true,
+                    "user_controlled": true
+                },
+                "away_selection": {
+                    "starting": [
+                        380,
+                        382,
+                        383,
+                        384,
+                        385,
+                        386,
+                        387,
+                        388,
+                        389,
+                        390,
+                        391
+                    ],
+                    "bench": [
+                        381,
+                        392,
+                        393,
+                        394,
+                        395
+                    ],
+                    "formation": "5-3-2",
+                    "mentality": "all-out",
+                    "tactics": {
+                        "positioning": "push-forward",
+                        "possession": "pass-quickly",
+                        "passing": "long-passes",
+                        "aggression": "go-in-hard",
+                        "defence": "full-pitch",
+                        "offside": "offside-trap",
+                        "marking": "zonal"
+                    },
+                    "individual_tactics": [],
+                    "compact_frames": true,
+                    "user_controlled": false
+                },
+                "match_seed": 36896,
+                "knockout": false,
+                "fixture_date": "2026-11-07"
+            },
+            "derivation": null,
+            "stadium": {
+                "size": "large",
+                "capacity": 41725,
+                "variant": 2,
+                "night": true
+            },
+            "resolved_strips": {
+                "home": "home",
+                "away": "home"
+            }
         },
         {
             "fixture_id": "REPLAY-1",
@@ -399,7 +490,98 @@
                     "side": "home",
                     "penalty_miss_type": null
                 }
-            ]
+            ],
+            "generation_kind": "authoritative-domain-replay",
+            "inputs": {
+                "home_club_key": 0,
+                "away_club_key": 19,
+                "home_selection": {
+                    "starting": [
+                        1,
+                        12,
+                        3,
+                        4,
+                        5,
+                        6,
+                        8,
+                        7,
+                        9,
+                        10,
+                        11
+                    ],
+                    "bench": [
+                        0,
+                        2,
+                        13,
+                        14,
+                        15
+                    ],
+                    "formation": "4-4-2-standard",
+                    "mentality": "all-out",
+                    "tactics": {
+                        "positioning": "push-forward",
+                        "possession": "pass-quickly",
+                        "passing": "long-passes",
+                        "aggression": "go-in-hard",
+                        "defence": "full-pitch",
+                        "offside": "play-safe",
+                        "marking": "zonal"
+                    },
+                    "individual_tactics": [],
+                    "compact_frames": true,
+                    "user_controlled": true
+                },
+                "away_selection": {
+                    "starting": [
+                        380,
+                        382,
+                        383,
+                        384,
+                        385,
+                        386,
+                        387,
+                        388,
+                        389,
+                        390,
+                        391
+                    ],
+                    "bench": [
+                        381,
+                        392,
+                        393,
+                        394,
+                        395
+                    ],
+                    "formation": "5-3-2",
+                    "mentality": "all-out",
+                    "tactics": {
+                        "positioning": "push-forward",
+                        "possession": "pass-quickly",
+                        "passing": "long-passes",
+                        "aggression": "go-in-hard",
+                        "defence": "full-pitch",
+                        "offside": "offside-trap",
+                        "marking": "zonal"
+                    },
+                    "individual_tactics": [],
+                    "compact_frames": true,
+                    "user_controlled": false
+                },
+                "match_seed": 1,
+                "knockout": true,
+                "fixture_date": "2026-11-07"
+            },
+            "derivation": null,
+            "stadium": {
+                "size": "large",
+                "capacity": 41725,
+                "variant": 2,
+                "night": true
+            },
+            "resolved_strips": {
+                "home": "home",
+                "away": "home"
+            }
         },
         {
             "fixture_id": "REPLAY-2",
@@ -457,7 +639,98 @@
                     "side": "away",
                     "penalty_miss_type": null
                 }
-            ]
+            ],
+            "generation_kind": "authoritative-domain-replay",
+            "inputs": {
+                "home_club_key": 0,
+                "away_club_key": 19,
+                "home_selection": {
+                    "starting": [
+                        1,
+                        12,
+                        3,
+                        4,
+                        5,
+                        6,
+                        8,
+                        7,
+                        9,
+                        10,
+                        11
+                    ],
+                    "bench": [
+                        0,
+                        2,
+                        13,
+                        14,
+                        15
+                    ],
+                    "formation": "4-4-2-standard",
+                    "mentality": "all-out",
+                    "tactics": {
+                        "positioning": "push-forward",
+                        "possession": "pass-quickly",
+                        "passing": "long-passes",
+                        "aggression": "go-in-hard",
+                        "defence": "full-pitch",
+                        "offside": "play-safe",
+                        "marking": "zonal"
+                    },
+                    "individual_tactics": [],
+                    "compact_frames": true,
+                    "user_controlled": true
+                },
+                "away_selection": {
+                    "starting": [
+                        380,
+                        382,
+                        383,
+                        384,
+                        385,
+                        386,
+                        387,
+                        388,
+                        389,
+                        390,
+                        391
+                    ],
+                    "bench": [
+                        381,
+                        392,
+                        393,
+                        394,
+                        395
+                    ],
+                    "formation": "5-3-2",
+                    "mentality": "all-out",
+                    "tactics": {
+                        "positioning": "push-forward",
+                        "possession": "pass-quickly",
+                        "passing": "long-passes",
+                        "aggression": "go-in-hard",
+                        "defence": "full-pitch",
+                        "offside": "offside-trap",
+                        "marking": "zonal"
+                    },
+                    "individual_tactics": [],
+                    "compact_frames": true,
+                    "user_controlled": false
+                },
+                "match_seed": 2,
+                "knockout": true,
+                "fixture_date": "2026-11-07"
+            },
+            "derivation": null,
+            "stadium": {
+                "size": "large",
+                "capacity": 41725,
+                "variant": 2,
+                "night": true
+            },
+            "resolved_strips": {
+                "home": "home",
+                "away": "home"
+            }
         },
         {
             "fixture_id": "REPLAY-5",
@@ -496,7 +769,98 @@
                     "side": "home",
                     "penalty_miss_type": null
                 }
-            ]
+            ],
+            "generation_kind": "authoritative-domain-replay",
+            "inputs": {
+                "home_club_key": 0,
+                "away_club_key": 19,
+                "home_selection": {
+                    "starting": [
+                        1,
+                        12,
+                        3,
+                        4,
+                        5,
+                        6,
+                        8,
+                        7,
+                        9,
+                        10,
+                        11
+                    ],
+                    "bench": [
+                        0,
+                        2,
+                        13,
+                        14,
+                        15
+                    ],
+                    "formation": "4-4-2-standard",
+                    "mentality": "all-out",
+                    "tactics": {
+                        "positioning": "push-forward",
+                        "possession": "pass-quickly",
+                        "passing": "long-passes",
+                        "aggression": "go-in-hard",
+                        "defence": "full-pitch",
+                        "offside": "play-safe",
+                        "marking": "zonal"
+                    },
+                    "individual_tactics": [],
+                    "compact_frames": true,
+                    "user_controlled": true
+                },
+                "away_selection": {
+                    "starting": [
+                        380,
+                        382,
+                        383,
+                        384,
+                        385,
+                        386,
+                        387,
+                        388,
+                        389,
+                        390,
+                        391
+                    ],
+                    "bench": [
+                        381,
+                        392,
+                        393,
+                        394,
+                        395
+                    ],
+                    "formation": "5-3-2",
+                    "mentality": "all-out",
+                    "tactics": {
+                        "positioning": "push-forward",
+                        "possession": "pass-quickly",
+                        "passing": "long-passes",
+                        "aggression": "go-in-hard",
+                        "defence": "full-pitch",
+                        "offside": "offside-trap",
+                        "marking": "zonal"
+                    },
+                    "individual_tactics": [],
+                    "compact_frames": true,
+                    "user_controlled": false
+                },
+                "match_seed": 5,
+                "knockout": true,
+                "fixture_date": "2026-11-07"
+            },
+            "derivation": null,
+            "stadium": {
+                "size": "large",
+                "capacity": 41725,
+                "variant": 2,
+                "night": true
+            },
+            "resolved_strips": {
+                "home": "home",
+                "away": "home"
+            }
         },
         {
             "fixture_id": "REPLAY-21",
@@ -710,7 +1074,98 @@
                     "side": "away",
                     "penalty_miss_type": "saved"
                 }
-            ]
+            ],
+            "generation_kind": "authoritative-domain-replay",
+            "inputs": {
+                "home_club_key": 0,
+                "away_club_key": 19,
+                "home_selection": {
+                    "starting": [
+                        1,
+                        12,
+                        3,
+                        4,
+                        5,
+                        6,
+                        8,
+                        7,
+                        9,
+                        10,
+                        11
+                    ],
+                    "bench": [
+                        0,
+                        2,
+                        13,
+                        14,
+                        15
+                    ],
+                    "formation": "4-4-2-standard",
+                    "mentality": "all-out",
+                    "tactics": {
+                        "positioning": "push-forward",
+                        "possession": "pass-quickly",
+                        "passing": "long-passes",
+                        "aggression": "go-in-hard",
+                        "defence": "full-pitch",
+                        "offside": "play-safe",
+                        "marking": "zonal"
+                    },
+                    "individual_tactics": [],
+                    "compact_frames": true,
+                    "user_controlled": true
+                },
+                "away_selection": {
+                    "starting": [
+                        380,
+                        382,
+                        383,
+                        384,
+                        385,
+                        386,
+                        387,
+                        388,
+                        389,
+                        390,
+                        391
+                    ],
+                    "bench": [
+                        381,
+                        392,
+                        393,
+                        394,
+                        395
+                    ],
+                    "formation": "5-3-2",
+                    "mentality": "all-out",
+                    "tactics": {
+                        "positioning": "push-forward",
+                        "possession": "pass-quickly",
+                        "passing": "long-passes",
+                        "aggression": "go-in-hard",
+                        "defence": "full-pitch",
+                        "offside": "offside-trap",
+                        "marking": "zonal"
+                    },
+                    "individual_tactics": [],
+                    "compact_frames": true,
+                    "user_controlled": false
+                },
+                "match_seed": 21,
+                "knockout": true,
+                "fixture_date": "2026-11-07"
+            },
+            "derivation": null,
+            "stadium": {
+                "size": "large",
+                "capacity": 41725,
+                "variant": 2,
+                "night": true
+            },
+            "resolved_strips": {
+                "home": "home",
+                "away": "home"
+            }
         },
         {
             "fixture_id": "REPLAY-33",
@@ -930,7 +1385,98 @@
                     "side": "home",
                     "penalty_miss_type": null
                 }
-            ]
+            ],
+            "generation_kind": "authoritative-domain-replay",
+            "inputs": {
+                "home_club_key": 0,
+                "away_club_key": 19,
+                "home_selection": {
+                    "starting": [
+                        1,
+                        12,
+                        3,
+                        4,
+                        5,
+                        6,
+                        8,
+                        7,
+                        9,
+                        10,
+                        11
+                    ],
+                    "bench": [
+                        0,
+                        2,
+                        13,
+                        14,
+                        15
+                    ],
+                    "formation": "4-4-2-standard",
+                    "mentality": "all-out",
+                    "tactics": {
+                        "positioning": "push-forward",
+                        "possession": "pass-quickly",
+                        "passing": "long-passes",
+                        "aggression": "go-in-hard",
+                        "defence": "full-pitch",
+                        "offside": "play-safe",
+                        "marking": "zonal"
+                    },
+                    "individual_tactics": [],
+                    "compact_frames": true,
+                    "user_controlled": true
+                },
+                "away_selection": {
+                    "starting": [
+                        380,
+                        382,
+                        383,
+                        384,
+                        385,
+                        386,
+                        387,
+                        388,
+                        389,
+                        390,
+                        391
+                    ],
+                    "bench": [
+                        381,
+                        392,
+                        393,
+                        394,
+                        395
+                    ],
+                    "formation": "5-3-2",
+                    "mentality": "all-out",
+                    "tactics": {
+                        "positioning": "push-forward",
+                        "possession": "pass-quickly",
+                        "passing": "long-passes",
+                        "aggression": "go-in-hard",
+                        "defence": "full-pitch",
+                        "offside": "offside-trap",
+                        "marking": "zonal"
+                    },
+                    "individual_tactics": [],
+                    "compact_frames": true,
+                    "user_controlled": false
+                },
+                "match_seed": 33,
+                "knockout": true,
+                "fixture_date": "2026-11-07"
+            },
+            "derivation": null,
+            "stadium": {
+                "size": "large",
+                "capacity": 41725,
+                "variant": 2,
+                "night": true
+            },
+            "resolved_strips": {
+                "home": "home",
+                "away": "home"
+            }
         },
         {
             "fixture_id": "REPLAY-43",
@@ -1534,14 +2080,1104 @@
                     "side": "away",
                     "penalty_miss_type": "saved"
                 }
-            ]
+            ],
+            "generation_kind": "authoritative-domain-replay",
+            "inputs": {
+                "home_club_key": 0,
+                "away_club_key": 19,
+                "home_selection": {
+                    "starting": [
+                        1,
+                        12,
+                        3,
+                        4,
+                        5,
+                        6,
+                        8,
+                        7,
+                        9,
+                        10,
+                        11
+                    ],
+                    "bench": [
+                        0,
+                        2,
+                        13,
+                        14,
+                        15
+                    ],
+                    "formation": "4-4-2-standard",
+                    "mentality": "all-out",
+                    "tactics": {
+                        "positioning": "push-forward",
+                        "possession": "pass-quickly",
+                        "passing": "long-passes",
+                        "aggression": "go-in-hard",
+                        "defence": "full-pitch",
+                        "offside": "play-safe",
+                        "marking": "zonal"
+                    },
+                    "individual_tactics": [],
+                    "compact_frames": true,
+                    "user_controlled": true
+                },
+                "away_selection": {
+                    "starting": [
+                        380,
+                        382,
+                        383,
+                        384,
+                        385,
+                        386,
+                        387,
+                        388,
+                        389,
+                        390,
+                        391
+                    ],
+                    "bench": [
+                        381,
+                        392,
+                        393,
+                        394,
+                        395
+                    ],
+                    "formation": "5-3-2",
+                    "mentality": "all-out",
+                    "tactics": {
+                        "positioning": "push-forward",
+                        "possession": "pass-quickly",
+                        "passing": "long-passes",
+                        "aggression": "go-in-hard",
+                        "defence": "full-pitch",
+                        "offside": "offside-trap",
+                        "marking": "zonal"
+                    },
+                    "individual_tactics": [],
+                    "compact_frames": true,
+                    "user_controlled": false
+                },
+                "match_seed": 43,
+                "knockout": true,
+                "fixture_date": "2026-11-07"
+            },
+            "derivation": null,
+            "stadium": {
+                "size": "large",
+                "capacity": 41725,
+                "variant": 2,
+                "night": true
+            },
+            "resolved_strips": {
+                "home": "home",
+                "away": "home"
+            }
+        },
+        {
+            "fixture_id": "RENDERER-small-day",
+            "path": "reports/small-day.json",
+            "sha256": "7ab7dce77303ee2be95bebf8d46d925901c8fcd3d2a00ce5e868201d49615f3a",
+            "world_seed": 18241,
+            "match_seed": 36896,
+            "knockout": false,
+            "candidate_features": [
+                "small-day"
+            ],
+            "engine_version": "spatial_v1",
+            "ruleset": "legacy_reconstructed_v1",
+            "score": [
+                1,
+                2
+            ],
+            "penalties": null,
+            "frames": 479,
+            "highlights": [
+                {
+                    "action_id": "A001",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A004",
+                    "outcome": "injury",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A006",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A015",
+                    "outcome": "save",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A028",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                }
+            ],
+            "generation_kind": "authoritative-domain-replay",
+            "inputs": {
+                "home_club_key": 62,
+                "away_club_key": 19,
+                "home_selection": {
+                    "starting": [
+                        1240,
+                        1252,
+                        1243,
+                        1244,
+                        1245,
+                        1255,
+                        1258,
+                        1256,
+                        1249,
+                        1259,
+                        1250
+                    ],
+                    "bench": [
+                        1241,
+                        1242,
+                        1246,
+                        1247,
+                        1248
+                    ],
+                    "formation": "4-4-2-dm",
+                    "mentality": "balanced",
+                    "tactics": {
+                        "positioning": "stay-back",
+                        "possession": "pass-quickly",
+                        "passing": "long-passes",
+                        "aggression": "go-in-hard",
+                        "defence": "half-pitch",
+                        "offside": "play-safe",
+                        "marking": "man-to-man"
+                    },
+                    "individual_tactics": [],
+                    "compact_frames": true,
+                    "user_controlled": true
+                },
+                "away_selection": {
+                    "starting": [
+                        380,
+                        382,
+                        383,
+                        384,
+                        385,
+                        386,
+                        387,
+                        388,
+                        389,
+                        390,
+                        391
+                    ],
+                    "bench": [
+                        381,
+                        392,
+                        393,
+                        394,
+                        395
+                    ],
+                    "formation": "5-3-2",
+                    "mentality": "all-out",
+                    "tactics": {
+                        "positioning": "push-forward",
+                        "possession": "pass-quickly",
+                        "passing": "long-passes",
+                        "aggression": "go-in-hard",
+                        "defence": "full-pitch",
+                        "offside": "offside-trap",
+                        "marking": "zonal"
+                    },
+                    "individual_tactics": [],
+                    "compact_frames": true,
+                    "user_controlled": false
+                },
+                "match_seed": 36896,
+                "knockout": false,
+                "fixture_date": "2026-07-08"
+            },
+            "derivation": null,
+            "stadium": {
+                "size": "small",
+                "capacity": 16875,
+                "variant": 3,
+                "night": false
+            },
+            "resolved_strips": {
+                "home": "home",
+                "away": "away"
+            }
+        },
+        {
+            "fixture_id": "RENDERER-small-night",
+            "path": "reports/small-night.json",
+            "sha256": "f715a7af72158241ce1d6434f9ec92c3e9bda53a1fdf2e9207f778b50e345164",
+            "world_seed": 18241,
+            "match_seed": 36896,
+            "knockout": false,
+            "candidate_features": [
+                "small-night"
+            ],
+            "engine_version": "spatial_v1",
+            "ruleset": "legacy_reconstructed_v1",
+            "score": [
+                1,
+                2
+            ],
+            "penalties": null,
+            "frames": 479,
+            "highlights": [
+                {
+                    "action_id": "A001",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A004",
+                    "outcome": "injury",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A006",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A015",
+                    "outcome": "save",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A028",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                }
+            ],
+            "generation_kind": "authoritative-domain-replay",
+            "inputs": {
+                "home_club_key": 62,
+                "away_club_key": 19,
+                "home_selection": {
+                    "starting": [
+                        1240,
+                        1252,
+                        1243,
+                        1244,
+                        1245,
+                        1255,
+                        1258,
+                        1256,
+                        1249,
+                        1259,
+                        1250
+                    ],
+                    "bench": [
+                        1241,
+                        1242,
+                        1246,
+                        1247,
+                        1248
+                    ],
+                    "formation": "4-4-2-dm",
+                    "mentality": "balanced",
+                    "tactics": {
+                        "positioning": "stay-back",
+                        "possession": "pass-quickly",
+                        "passing": "long-passes",
+                        "aggression": "go-in-hard",
+                        "defence": "half-pitch",
+                        "offside": "play-safe",
+                        "marking": "man-to-man"
+                    },
+                    "individual_tactics": [],
+                    "compact_frames": true,
+                    "user_controlled": true
+                },
+                "away_selection": {
+                    "starting": [
+                        380,
+                        382,
+                        383,
+                        384,
+                        385,
+                        386,
+                        387,
+                        388,
+                        389,
+                        390,
+                        391
+                    ],
+                    "bench": [
+                        381,
+                        392,
+                        393,
+                        394,
+                        395
+                    ],
+                    "formation": "5-3-2",
+                    "mentality": "all-out",
+                    "tactics": {
+                        "positioning": "push-forward",
+                        "possession": "pass-quickly",
+                        "passing": "long-passes",
+                        "aggression": "go-in-hard",
+                        "defence": "full-pitch",
+                        "offside": "offside-trap",
+                        "marking": "zonal"
+                    },
+                    "individual_tactics": [],
+                    "compact_frames": true,
+                    "user_controlled": false
+                },
+                "match_seed": 36896,
+                "knockout": false,
+                "fixture_date": "2026-11-07"
+            },
+            "derivation": null,
+            "stadium": {
+                "size": "small",
+                "capacity": 16875,
+                "variant": 3,
+                "night": true
+            },
+            "resolved_strips": {
+                "home": "home",
+                "away": "away"
+            }
+        },
+        {
+            "fixture_id": "RENDERER-medium-day",
+            "path": "reports/medium-day.json",
+            "sha256": "2890835033f27172a62ba78cea18277bc88e567ff18e2411f04c8c137b281f57",
+            "world_seed": 18241,
+            "match_seed": 36896,
+            "knockout": false,
+            "candidate_features": [
+                "medium-day"
+            ],
+            "engine_version": "spatial_v1",
+            "ruleset": "legacy_reconstructed_v1",
+            "score": [
+                4,
+                3
+            ],
+            "penalties": null,
+            "frames": 469,
+            "highlights": [
+                {
+                    "action_id": "A001",
+                    "outcome": "save",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A002",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A004",
+                    "outcome": "injury",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A007",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A008",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A009",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A011",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A012",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A018",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A021",
+                    "outcome": "save",
+                    "side": "home",
+                    "penalty_miss_type": null
+                }
+            ],
+            "generation_kind": "authoritative-domain-replay",
+            "inputs": {
+                "home_club_key": 30,
+                "away_club_key": 19,
+                "home_selection": {
+                    "starting": [
+                        600,
+                        602,
+                        603,
+                        604,
+                        605,
+                        606,
+                        607,
+                        608,
+                        609,
+                        610,
+                        611
+                    ],
+                    "bench": [
+                        601,
+                        612,
+                        613,
+                        614,
+                        615
+                    ],
+                    "formation": "4-4-2-wingers",
+                    "mentality": "all-out",
+                    "tactics": {
+                        "positioning": "push-forward",
+                        "possession": "pass-quickly",
+                        "passing": "short-passes",
+                        "aggression": "go-in-hard",
+                        "defence": "full-pitch",
+                        "offside": "offside-trap",
+                        "marking": "zonal"
+                    },
+                    "individual_tactics": [],
+                    "compact_frames": true,
+                    "user_controlled": true
+                },
+                "away_selection": {
+                    "starting": [
+                        380,
+                        382,
+                        383,
+                        384,
+                        385,
+                        386,
+                        387,
+                        388,
+                        389,
+                        390,
+                        391
+                    ],
+                    "bench": [
+                        381,
+                        392,
+                        393,
+                        394,
+                        395
+                    ],
+                    "formation": "5-3-2",
+                    "mentality": "all-out",
+                    "tactics": {
+                        "positioning": "push-forward",
+                        "possession": "pass-quickly",
+                        "passing": "long-passes",
+                        "aggression": "go-in-hard",
+                        "defence": "full-pitch",
+                        "offside": "offside-trap",
+                        "marking": "zonal"
+                    },
+                    "individual_tactics": [],
+                    "compact_frames": true,
+                    "user_controlled": false
+                },
+                "match_seed": 36896,
+                "knockout": false,
+                "fixture_date": "2026-07-08"
+            },
+            "derivation": null,
+            "stadium": {
+                "size": "medium",
+                "capacity": 30875,
+                "variant": 1,
+                "night": false
+            },
+            "resolved_strips": {
+                "home": "home",
+                "away": "home"
+            }
+        },
+        {
+            "fixture_id": "RENDERER-medium-night",
+            "path": "reports/medium-night.json",
+            "sha256": "bfb9cfe60cff26bdaf1b0d77a1cd5b211330df1ae2d36b2254f1dcde0c78e61d",
+            "world_seed": 18241,
+            "match_seed": 36896,
+            "knockout": false,
+            "candidate_features": [
+                "medium-night"
+            ],
+            "engine_version": "spatial_v1",
+            "ruleset": "legacy_reconstructed_v1",
+            "score": [
+                4,
+                3
+            ],
+            "penalties": null,
+            "frames": 469,
+            "highlights": [
+                {
+                    "action_id": "A001",
+                    "outcome": "save",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A002",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A004",
+                    "outcome": "injury",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A007",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A008",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A009",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A011",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A012",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A018",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A021",
+                    "outcome": "save",
+                    "side": "home",
+                    "penalty_miss_type": null
+                }
+            ],
+            "generation_kind": "authoritative-domain-replay",
+            "inputs": {
+                "home_club_key": 30,
+                "away_club_key": 19,
+                "home_selection": {
+                    "starting": [
+                        600,
+                        602,
+                        603,
+                        604,
+                        605,
+                        606,
+                        607,
+                        608,
+                        609,
+                        610,
+                        611
+                    ],
+                    "bench": [
+                        601,
+                        612,
+                        613,
+                        614,
+                        615
+                    ],
+                    "formation": "4-4-2-wingers",
+                    "mentality": "all-out",
+                    "tactics": {
+                        "positioning": "push-forward",
+                        "possession": "pass-quickly",
+                        "passing": "short-passes",
+                        "aggression": "go-in-hard",
+                        "defence": "full-pitch",
+                        "offside": "offside-trap",
+                        "marking": "zonal"
+                    },
+                    "individual_tactics": [],
+                    "compact_frames": true,
+                    "user_controlled": true
+                },
+                "away_selection": {
+                    "starting": [
+                        380,
+                        382,
+                        383,
+                        384,
+                        385,
+                        386,
+                        387,
+                        388,
+                        389,
+                        390,
+                        391
+                    ],
+                    "bench": [
+                        381,
+                        392,
+                        393,
+                        394,
+                        395
+                    ],
+                    "formation": "5-3-2",
+                    "mentality": "all-out",
+                    "tactics": {
+                        "positioning": "push-forward",
+                        "possession": "pass-quickly",
+                        "passing": "long-passes",
+                        "aggression": "go-in-hard",
+                        "defence": "full-pitch",
+                        "offside": "offside-trap",
+                        "marking": "zonal"
+                    },
+                    "individual_tactics": [],
+                    "compact_frames": true,
+                    "user_controlled": false
+                },
+                "match_seed": 36896,
+                "knockout": false,
+                "fixture_date": "2026-11-07"
+            },
+            "derivation": null,
+            "stadium": {
+                "size": "medium",
+                "capacity": 30875,
+                "variant": 1,
+                "night": true
+            },
+            "resolved_strips": {
+                "home": "home",
+                "away": "home"
+            }
+        },
+        {
+            "fixture_id": "RENDERER-large-day-clash",
+            "path": "reports/large-day-clash.json",
+            "sha256": "32567c917ee97c10a6399eb10b1d8a489d8e796ae62a3562bad367506fe43be1",
+            "world_seed": 18241,
+            "match_seed": 36896,
+            "knockout": false,
+            "candidate_features": [
+                "large-day-clash"
+            ],
+            "engine_version": "spatial_v1",
+            "ruleset": "legacy_reconstructed_v1",
+            "score": [
+                2,
+                1
+            ],
+            "penalties": null,
+            "frames": 480,
+            "highlights": [
+                {
+                    "action_id": "A002",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A004",
+                    "outcome": "injury",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A006",
+                    "outcome": "save",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A012",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A014",
+                    "outcome": "save",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A020",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                }
+            ],
+            "generation_kind": "authoritative-domain-replay",
+            "inputs": {
+                "home_club_key": 0,
+                "away_club_key": 7,
+                "home_selection": {
+                    "starting": [
+                        1,
+                        12,
+                        3,
+                        4,
+                        5,
+                        6,
+                        8,
+                        7,
+                        9,
+                        10,
+                        11
+                    ],
+                    "bench": [
+                        0,
+                        2,
+                        13,
+                        14,
+                        15
+                    ],
+                    "formation": "4-4-2-standard",
+                    "mentality": "all-out",
+                    "tactics": {
+                        "positioning": "push-forward",
+                        "possession": "pass-quickly",
+                        "passing": "long-passes",
+                        "aggression": "go-in-hard",
+                        "defence": "full-pitch",
+                        "offside": "play-safe",
+                        "marking": "zonal"
+                    },
+                    "individual_tactics": [],
+                    "compact_frames": true,
+                    "user_controlled": true
+                },
+                "away_selection": {
+                    "starting": [
+                        140,
+                        142,
+                        143,
+                        144,
+                        145,
+                        146,
+                        147,
+                        148,
+                        149,
+                        150,
+                        151
+                    ],
+                    "bench": [
+                        141,
+                        152,
+                        153,
+                        154,
+                        155
+                    ],
+                    "formation": "4-3-3",
+                    "mentality": "balanced",
+                    "tactics": {
+                        "positioning": "stay-back",
+                        "possession": "pass-quickly",
+                        "passing": "long-passes",
+                        "aggression": "go-in-hard",
+                        "defence": "half-pitch",
+                        "offside": "play-safe",
+                        "marking": "man-to-man"
+                    },
+                    "individual_tactics": [],
+                    "compact_frames": true,
+                    "user_controlled": false
+                },
+                "match_seed": 36896,
+                "knockout": false,
+                "fixture_date": "2026-07-08"
+            },
+            "derivation": null,
+            "stadium": {
+                "size": "large",
+                "capacity": 41725,
+                "variant": 2,
+                "night": false
+            },
+            "resolved_strips": {
+                "home": "home",
+                "away": "away"
+            }
+        },
+        {
+            "fixture_id": "DERIVED-compact-legacy",
+            "path": "reports/compact-legacy.json",
+            "sha256": "0696c7ae135ad905a58518719278e8e2c7e9c0f0e6f05cc1d036065873a33e68",
+            "world_seed": 18241,
+            "match_seed": 36896,
+            "knockout": false,
+            "candidate_features": [
+                "legacy-no-frames"
+            ],
+            "engine_version": "spatial_v1",
+            "ruleset": "legacy_reconstructed_v1",
+            "score": [
+                3,
+                4
+            ],
+            "penalties": null,
+            "frames": 0,
+            "highlights": [
+                {
+                    "action_id": "A001",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A003",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A006",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A007",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A008",
+                    "outcome": "save",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A011",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A012",
+                    "outcome": "save",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A020",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A025",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                }
+            ],
+            "generation_kind": "derived-compatibility-report",
+            "inputs": {
+                "match_seed": 36896,
+                "knockout": false
+            },
+            "derivation": {
+                "source_fixture_id": "REPLAY-36896",
+                "transformation": "Current source compactHistoricalMatchReport applied to the real report; remove unused frame identity table. Not a historical save export."
+            },
+            "stadium": {
+                "size": "large",
+                "capacity": 41725,
+                "variant": 2,
+                "night": true
+            },
+            "resolved_strips": {
+                "home": "home",
+                "away": "home"
+            }
+        },
+        {
+            "fixture_id": "DERIVED-generated-kit-fallback",
+            "path": "reports/generated-kit-fallback.json",
+            "sha256": "5d823f45d1c81882e5ad5c2c39ab36ef16175fcfe2dc5d66f59592566cf158fc",
+            "world_seed": 18241,
+            "match_seed": 36896,
+            "knockout": false,
+            "candidate_features": [
+                "generated-kit-fallback"
+            ],
+            "engine_version": "spatial_v1",
+            "ruleset": "legacy_reconstructed_v1",
+            "score": [
+                3,
+                4
+            ],
+            "penalties": null,
+            "frames": 498,
+            "highlights": [
+                {
+                    "action_id": "A001",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A003",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A006",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A007",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A008",
+                    "outcome": "save",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A011",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A012",
+                    "outcome": "save",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A020",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A025",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                }
+            ],
+            "generation_kind": "derived-presentation-report",
+            "inputs": {
+                "match_seed": 36896,
+                "knockout": false,
+                "home_kit": {
+                    "primary": "#2457C5",
+                    "secondary": "#2457C5",
+                    "shorts": "#2457C5",
+                    "accent": "#FFFFFF",
+                    "goalkeeper": "#F6C945",
+                    "pattern": "solid",
+                    "source": "generated"
+                },
+                "away_kit": {
+                    "primary": "#2457C5",
+                    "secondary": "#2457C5",
+                    "shorts": "#2457C5",
+                    "accent": "#FFFFFF",
+                    "goalkeeper": "#F6C945",
+                    "pattern": "solid",
+                    "source": "generated",
+                    "away_kit": {
+                        "primary": "#2457C5",
+                        "secondary": "#2457C5",
+                        "shorts": "#2457C5",
+                        "accent": "#FFFFFF",
+                        "goalkeeper": "#F6C945",
+                        "pattern": "solid",
+                        "source": "generated"
+                    },
+                    "third_kit": {
+                        "primary": "#2457C5",
+                        "secondary": "#2457C5",
+                        "shorts": "#2457C5",
+                        "accent": "#FFFFFF",
+                        "goalkeeper": "#F6C945",
+                        "pattern": "solid",
+                        "source": "generated"
+                    }
+                }
+            },
+            "derivation": {
+                "source_fixture_id": "REPLAY-36896",
+                "transformation": "Replace only team_colours using actual source ClubColourResolver with explicit synthetic same-colour home/away/third inputs; all result/events unchanged."
+            },
+            "stadium": {
+                "size": "large",
+                "capacity": 41725,
+                "variant": 2,
+                "night": true
+            },
+            "resolved_strips": {
+                "home": "home",
+                "away": "generated"
+            }
         }
     ],
     "unresolved_generated_features": [],
     "pending_fixtures": [
         "real saved-career happy/decisions/unknown-write transactions",
         "substitutions exhausted interruption",
-        "legacy report compatibility projection",
         "transfer eligibility and budget boundary states",
         "European legs/groups and season rollover"
     ]

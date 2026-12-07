@@ -3,7 +3,7 @@
 **Source:** captured web HEAD `3b755533297da1ef0e521a8fcea5e05cf6e9a49c`. **Tasks:** TASK-004 / REQ-API-001 and TASK-005 / REQ-API-002. **Status:** actual contract inventory and replay fixtures delivered; native session/API agreement and complete transaction fixture catalogue remain open. These are development artifacts, not an accepted Apple app or proof of staging/production behavior.
 
 - [Machine-readable player operation inventory](api-inventory.json) contains all 35 player operations, current FormRequest validation source, controller identity, response-data description, effect/error classification and inspected-source hashes.
-- [Fixture catalogue and reset instructions](../../fixtures/README.md) links seven actual seeded public replay reports and their manifest. All files are test data derived from the imported football world; no real accounts, session material, credentials or saved careers are included.
+- [Fixture catalogue and reset instructions](../../fixtures/README.md) links twelve actual seeded public replay reports, two labelled derived compatibility/presentation cases and their manifest. All files are test data derived from the imported football world; no real accounts, session material, credentials or saved careers are included.
 - [Demonstrated gaps and bounded follow-on packets](native-gaps.md) separates existing services from missing native capabilities.
 
 ## Contract scope and transport
@@ -34,7 +34,7 @@ The service resolves the match and commits the career before returning `data.mat
 
 `matches/live-management` accepts `operation=set-formation|substitution`, operation UUID, expected version, fixture index, minute, formation, eleven-player lineup, tactics and substitution keys where applicable. It returns `data.version,formation,tactics,substitutions_used,lineup`. These commands update saved managed-team/replay state; they do not rerun the already-generated result. Opening tactics/substitutions pauses playback. The spike's replay-only mode makes no live-management request.
 
-Public rendering fields and API responses are distinct from persisted compact historical reports. The supplied replay fixtures preserve real engine events/frames and the actual public projection, but do not claim a database transaction or ledger/career version. Old-report and exhausted-substitution fixture states remain explicitly pending in the catalogue.
+Public rendering fields and API responses are distinct from persisted compact historical reports. The supplied replay fixtures preserve real engine events/frames and the actual public projection, but do not claim a database transaction or ledger/career version. The derived compact report covers the no-frame compatibility path without claiming an exported historical save. Exhausted-substitution and real career-transaction fixtures remain pending.
 
 ## First-journey interfaces
 
@@ -49,3 +49,9 @@ Public rendering fields and API responses are distinct from persisted compact hi
 The backend generator verifies all 199 live source files against the captured manifest before using the domain engine. Regeneration is byte-identical; an independent Python invariant check verifies hashes, score and shootout reconciliation, public identities and required highlight coverage. Independent QA separately repeated generation and checked frame coordinates/index bounds. These are replay/data checks, not HTTP, signed-app or device acceptance.
 
 The iOS and QA owners received the immutable fixture path/schema and agreed the first spike is read-only. Activation of native sessions or career mutation requires a subsequent agreed concrete request/response/error contract and staged fixture environment. TASK-004 and TASK-005 remain partial until their remaining criteria are met.
+
+## Captured world-data parity
+
+[world-data-parity.json](world-data-parity.json) records source hashes and the five actual sixteen-club division fields. WorldFactory builds the selected world from those fields. Older 20/24-club prose must be reconciled explicitly before world acceptance; this packet does not replace the imported data or change scope.
+
+The next source-contract correction is bounded in [API-CONTRACTS-003](next-openapi-packet.md); it is prepared for a separately assigned live-web worktree, not executed here.
