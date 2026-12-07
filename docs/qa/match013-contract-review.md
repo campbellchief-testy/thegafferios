@@ -1,0 +1,9 @@
+# MATCH013 contract planning review
+
+PASS for the frozen proposed contract and a bounded first-friendly implementation packet. This is independent source/vector review, not match writer or receipt acceptance.
+
+The revised contract resolves the two initial findings: all17 effect fields now have strict types, ranges and nullability, and HTTP opt-in classification explicitly distinguishes a decoded top-level operation_id from a nested field, malformed/escaped duplicate input, Content-Type and framework/form/query parsing. Friendly negative indexes, zero club keys,16-bit seeds, protocol engine/report identifiers and JSON array/object distinctions are explicit. Exact UUID spelling and safe integer limits remain part of intent identity.
+
+QA independently rebuilt all four compact ASCII action/report preimages and SHA256 hashes in Python. Both source-generated reports match their source hashes, scalar metadata and ordered timeline IDs; shootout metadata is deliberately projected to home/away/winner rather than returning the source kicks list. The Unicode case contains actual non-ASCII names and is correctly labelled derived. The zero-seed/empty-action case is synthetic. Source inspection confirms spatial_v1, sequential A%03d IDs (minimum width, no999 limit), and16-bit SeededRandom state.
+
+The frozen draft and vector fingerprints are in [the evidence](evidence/match013-contract-review.json). Neither defines executed parser protection or an implemented endpoint. Keyed parsing, exact selection reaching the engine, atomic writer/rollback, immutable owned receipt validation, corrupt-row503, namespace/case-fold collisions and unchanged legacy behavior need implementation tests. Lock-capable database concurrency and season-final retention remain explicit wider gates; SQLite and a friendly case cannot close them. Real HTTP lost-response proof and native integration remain separate.
