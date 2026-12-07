@@ -1,6 +1,6 @@
 {
   "standing_authorization": "Commit every delivery slice and keep coordinating/developing across M0-M9; final launch remains separately authorized.",
-  "integration_baseline": "66759563accec425d8d3e924bdfd18eadb26e171",
+  "integration_baseline": "cf8e2472a36c29052748a80ed41505aed7a8719d",
   "packets": [
     {
       "id": "FOUNDATION-001",
@@ -345,7 +345,7 @@
     {
       "id": "NATIVE-CONNECTED-READS-012",
       "owner": "iOS,coordinator,QA",
-      "state": "Next scoped preparation after focus diagnostic handoff; native current-target runtime evidence must precede any command exposure",
+      "state": "Activated source preparation; reuse existing current native account/library/free reads, independent of conditional focus correction. Runtime fixture/security/Keychain proof is scheduled with root.",
       "tasks": [
         "TASK-007",
         "TASK-010",
@@ -354,10 +354,43 @@
         "TASK-014",
         "TASK-015"
       ],
-      "scope": "Use existing explicit-origin private session and verified identity to show actual owned library/free career reads in the actual client without calling legacy openCareer loads. Pin current target and verify Keychain restoration/signout, trusted frame/navigation and account/epoch stale-response boundaries. No POST/domain load/create/match/commerce unlock; exact implementation packet to freeze before dispatch.",
+      "scope": "Actual current-target auth/owned Save Room/free reads with real synthetic fixture and native Keychain/WK/epoch verification. No legacy openCareer/load POST or generic domain writes; exact READ012-01 through08.",
       "depends_on": [
-        "NATIVE-MANUAL-FOCUS-011",
         "NATIVE-LOAD-WIRE-010"
+      ],
+      "commit_required": true,
+      "whole_tasks_accepted": false,
+      "contract": "connected-career-read-packet.md"
+    },
+    {
+      "id": "CONNECTED-READ-FIXTURE-012A",
+      "owner": "backend,coordinator,QA",
+      "state": "Ready for root activation when manager slot frees; inspect/source work can proceed independently of focus measurements",
+      "tasks": [
+        "TASK-005",
+        "TASK-010",
+        "TASK-013",
+        "TASK-014",
+        "TASK-015"
+      ],
+      "scope": "Opt-in existing guarded fixture/relay read-only mode for real two-owner current PlayerGame library/setup/catalogue/credit/career projection GETs; session auth only, deny all domain writes; preserve historical modes",
+      "contract": "connected-career-read-packet.md",
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "MATCH-RECEIPT-013",
+      "owner": "backend,iOS,QA,delivery manager",
+      "state": "Exact public/atomic writer contract preparation assigned in parallel; implementation follows reviewed frozen semantics, no new user blanket approval",
+      "tasks": [
+        "TASK-004",
+        "TASK-013",
+        "TASK-021"
+      ],
+      "scope": "Optional nonce and CORE010 accepted-intent binding, exact owner-scoped immutable match receipt schema/locking/collision/legacy/compact replay boundaries and bounded test/file plan; no writer implementation in contract packet",
+      "contract": "match-receipt-contract-assignment.md",
+      "depends_on": [
+        "MATCH-INTENT-CORE-010"
       ],
       "commit_required": true,
       "whole_tasks_accepted": false
