@@ -1,0 +1,52 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import provenance from "../../upstream.json";
+
+const hash = (bytes: Buffer) =>
+  createHash("sha256").update(bytes).digest("hex");
+const runtimeFile = (path: string) =>
+  new URL(`../game/${path}`, import.meta.url);
+const sourceFile = (path: string) =>
+  new URL(
+    `../../../../docs/reference/web-2026-12-07/web/frontend/src/${path}`,
+    import.meta.url,
+  );
+
+describe("captured player-client provenance", () => {
+  it("identifies exactly the deliberately adapted PlayerGame integration point", () => {
+    expect(
+      provenance.files
+        .filter((file) => file.status === "adapted")
+        .map((file) => file.path),
+    ).toEqual(["PlayerGame.tsx"]);
+  });
+
+  it("preserves source hashes and verifies every runtime file against its declared current bytes", () => {
+    for (const file of provenance.files) {
+      expect(hash(readFileSync(sourceFile(file.path))), file.path).toBe(
+        file.sha256,
+      );
+      expect(hash(readFileSync(runtimeFile(file.path))), file.path).toBe(
+        file.runtime_sha256,
+      );
+      if (file.status === "unchanged")
+        expect(file.runtime_sha256).toBe(file.sha256);
+    }
+  });
+
+  it("keeps reused upstream regression files unchanged", () => {
+    for (const file of provenance.tests)
+      expect(hash(readFileSync(runtimeFile(file.path))), file.path).toBe(
+        file.sha256,
+      );
+  });
+
+  it("removes hidden browser-cookie/fetch/Stripe paths from the adapted game entrypoint", () => {
+    const adapted = readFileSync(runtimeFile("PlayerGame.tsx"), "utf-8");
+    expect(adapted).not.toMatch(
+      /\bfetch\s*\(|document\.cookie|window\.location\.assign|payment\/stripe|\/commerce\/orders/,
+    );
+    expect(adapted).not.toContain("acknowledgeSavedState");
+  });
+});

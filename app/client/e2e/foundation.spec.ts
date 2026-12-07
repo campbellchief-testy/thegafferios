@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("foundation states remain readable and dossier returns keyboard focus", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/?preview=1");
   await expect(page.getByRole("heading", { name: "The Gaffer", exact: true })).toBeVisible();
   await page.getByLabel("Preview state").selectOption("Saving");
   await expect(page.getByRole("button", { name: "Review selection" })).toBeDisabled();
@@ -26,7 +26,7 @@ test("foundation states remain readable and dossier returns keyboard focus", asy
 test("actual immutable report renders retro players without sending career commands", async ({ page }) => {
   const commands: string[] = [];
   page.on("request", (request) => { if (["POST", "PATCH", "PUT", "DELETE"].includes(request.method())) commands.push(request.url()); });
-  await page.goto("/");
+  await page.goto("/?preview=1");
   await page.getByRole("button", { name: "2 Match replay" }).click();
   await expect(page.getByLabel("Reference match")).toHaveValue("seed-36896");
   await expect(page.locator(".pixel-pitch .retro-match-player")).toHaveCount(22);

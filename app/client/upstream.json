@@ -1,102 +1,426 @@
 {
   "source_head": "3b755533297da1ef0e521a8fcea5e05cf6e9a49c",
   "source": "docs/reference/web-2026-12-07/web/frontend/src",
+  "entrypoint": "PlayerGame.tsx",
   "files": [
     {
+      "path": "MatchReportBoundary.tsx",
+      "sha256": "af248de07549f51132d4ca4012b735fdce848a0ffeae9666cf6bf04636ead699",
+      "runtime_sha256": "af248de07549f51132d4ca4012b735fdce848a0ffeae9666cf6bf04636ead699",
+      "status": "unchanged"
+    },
+    {
       "path": "MatchViewer.css",
-      "sha256": "d1523a491639498ee29195eb462945632c7cf57bfc9e23761e6241ff66a8f6c1"
+      "sha256": "d1523a491639498ee29195eb462945632c7cf57bfc9e23761e6241ff66a8f6c1",
+      "runtime_sha256": "d1523a491639498ee29195eb462945632c7cf57bfc9e23761e6241ff66a8f6c1",
+      "status": "unchanged"
     },
     {
       "path": "MatchViewer.tsx",
-      "sha256": "c738f97e9bf7f1264e90e684d0af64acddfa7dbaa6d87e0c8e988e34103aaffa"
+      "sha256": "c738f97e9bf7f1264e90e684d0af64acddfa7dbaa6d87e0c8e988e34103aaffa",
+      "runtime_sha256": "c738f97e9bf7f1264e90e684d0af64acddfa7dbaa6d87e0c8e988e34103aaffa",
+      "status": "unchanged"
     },
     {
       "path": "PlayerGame.css",
-      "sha256": "dd4d0a4afd7fd14746a75a5658153972b530b79d9d6f633bf97ef258b0418ce1"
+      "sha256": "dd4d0a4afd7fd14746a75a5658153972b530b79d9d6f633bf97ef258b0418ce1",
+      "runtime_sha256": "dd4d0a4afd7fd14746a75a5658153972b530b79d9d6f633bf97ef258b0418ce1",
+      "status": "unchanged"
+    },
+    {
+      "path": "PlayerGame.tsx",
+      "sha256": "c650687fed7d1d5e9c4933efabb0028c1a61dfd09a2ba6788ab4f02ed49d86d1",
+      "runtime_sha256": "1275084641785ec38432fa8cd14eb76b99ada7a7d6b930fb9de9b25ec1756b4b",
+      "status": "adapted",
+      "adaptations": [
+        "Replace module-local fetch/CSRF/document.cookie with an injected request boundary and enforce read-only routing inside the actual component even for a raw provider.",
+        "Keep all mutations disabled pending native session and operation-specific recovery UI; no GET or legacy uncertain-state reset calls the transport acknowledgement.",
+        "Remove Stripe payment-return effect and replace checkout with an unavailable status; store buttons are disabled and prices are labelled web reference values.",
+        "Export the existing UserManual renderer for disconnected help; manual content remains unchanged."
+      ]
     },
     {
       "path": "RetroGoalCelebration.css",
-      "sha256": "ba504059af4d287c341b51b2655d66990aee1d7d80781b5f388d73fb73aab8d1"
+      "sha256": "ba504059af4d287c341b51b2655d66990aee1d7d80781b5f388d73fb73aab8d1",
+      "runtime_sha256": "ba504059af4d287c341b51b2655d66990aee1d7d80781b5f388d73fb73aab8d1",
+      "status": "unchanged"
     },
     {
       "path": "RetroGoalCelebration.tsx",
-      "sha256": "5e07fe9ba47b95a511a15e875863307d2212da23f730cef8663422d0043d6e13"
+      "sha256": "5e07fe9ba47b95a511a15e875863307d2212da23f730cef8663422d0043d6e13",
+      "runtime_sha256": "5e07fe9ba47b95a511a15e875863307d2212da23f730cef8663422d0043d6e13",
+      "status": "unchanged"
     },
     {
       "path": "RetroMatchPlayer.css",
-      "sha256": "ce220a56f029f8d446ff80291c6a444454c4c147684aba1e6753f4d0f2bc90ec"
+      "sha256": "ce220a56f029f8d446ff80291c6a444454c4c147684aba1e6753f4d0f2bc90ec",
+      "runtime_sha256": "ce220a56f029f8d446ff80291c6a444454c4c147684aba1e6753f4d0f2bc90ec",
+      "status": "unchanged"
     },
     {
       "path": "RetroMatchPlayer.tsx",
-      "sha256": "26424a3aa6e7469429a14ecef8fc6ea0740e6ed9461e8a71ca4ad7f4510c9f3f"
+      "sha256": "26424a3aa6e7469429a14ecef8fc6ea0740e6ed9461e8a71ca4ad7f4510c9f3f",
+      "runtime_sha256": "26424a3aa6e7469429a14ecef8fc6ea0740e6ed9461e8a71ca4ad7f4510c9f3f",
+      "status": "unchanged"
     },
     {
       "path": "RetroPenaltyCutaway.css",
-      "sha256": "78c37fd0fd3d3f9edba24e9a114fe2fe9a3595bb5e4a38384d61db4cec432436"
+      "sha256": "78c37fd0fd3d3f9edba24e9a114fe2fe9a3595bb5e4a38384d61db4cec432436",
+      "runtime_sha256": "78c37fd0fd3d3f9edba24e9a114fe2fe9a3595bb5e4a38384d61db4cec432436",
+      "status": "unchanged"
     },
     {
       "path": "RetroPenaltyCutaway.tsx",
-      "sha256": "3e69758fe552d836057bcbf2b6f315abccb60fb43b3f002fc90b4912aaa87596"
+      "sha256": "3e69758fe552d836057bcbf2b6f315abccb60fb43b3f002fc90b4912aaa87596",
+      "runtime_sha256": "3e69758fe552d836057bcbf2b6f315abccb60fb43b3f002fc90b4912aaa87596",
+      "status": "unchanged"
     },
     {
       "path": "RetroStadium.css",
-      "sha256": "316cf6386d8103c18cdde32edd5ad4cbbbea3fd7d7584a01b73661bf3e7abb19"
+      "sha256": "316cf6386d8103c18cdde32edd5ad4cbbbea3fd7d7584a01b73661bf3e7abb19",
+      "runtime_sha256": "316cf6386d8103c18cdde32edd5ad4cbbbea3fd7d7584a01b73661bf3e7abb19",
+      "status": "unchanged"
     },
     {
       "path": "RetroStadium.tsx",
-      "sha256": "c81acc23172d33b281c8d4ebc1d3a65b866a26cfe3ba7a602f15ded02700debc"
+      "sha256": "c81acc23172d33b281c8d4ebc1d3a65b866a26cfe3ba7a602f15ded02700debc",
+      "runtime_sha256": "c81acc23172d33b281c8d4ebc1d3a65b866a26cfe3ba7a602f15ded02700debc",
+      "status": "unchanged"
+    },
+    {
+      "path": "api/generated.ts",
+      "sha256": "7aa4736a1ab3fc73126c42bd9d8ea73d053a831ab87d752467de2b13d0801de4",
+      "role": "supplemental_captured_contract",
+      "limit": "Not imported by PlayerGame; the captured generated contract omits eight observed operations. No current-contract completeness claim.",
+      "runtime_sha256": "7aa4736a1ab3fc73126c42bd9d8ea73d053a831ab87d752467de2b13d0801de4",
+      "status": "unchanged"
+    },
+    {
+      "path": "apiRequestError.ts",
+      "sha256": "17202b56e25f59cf897b8147957de9b81b4055c0198758b5188a6bbf81f61c2b",
+      "runtime_sha256": "17202b56e25f59cf897b8147957de9b81b4055c0198758b5188a6bbf81f61c2b",
+      "status": "unchanged"
+    },
+    {
+      "path": "assistantReport.ts",
+      "sha256": "8722069e56529abbf71a9f67b562aaca47908da7ecffdaa8fede81e1bd1ad456",
+      "runtime_sha256": "8722069e56529abbf71a9f67b562aaca47908da7ecffdaa8fede81e1bd1ad456",
+      "status": "unchanged"
+    },
+    {
+      "path": "boardConfidence.ts",
+      "sha256": "ddd46a53a716042405a0eeb10f98578087bed54ec9da1172e6748ee3efd6a39a",
+      "runtime_sha256": "ddd46a53a716042405a0eeb10f98578087bed54ec9da1172e6748ee3efd6a39a",
+      "status": "unchanged"
+    },
+    {
+      "path": "careerClubChange.ts",
+      "sha256": "3d0e3df6bbb89c857665b8cf7c74f67fde41d185067ce318923bceb9a2ed8615",
+      "runtime_sha256": "3d0e3df6bbb89c857665b8cf7c74f67fde41d185067ce318923bceb9a2ed8615",
+      "status": "unchanged"
+    },
+    {
+      "path": "careerContinue.ts",
+      "sha256": "51bcfed573aea794e21e920e477a95e0ca0652d980f170c256654f9bdb2ce781",
+      "runtime_sha256": "51bcfed573aea794e21e920e477a95e0ca0652d980f170c256654f9bdb2ce781",
+      "status": "unchanged"
+    },
+    {
+      "path": "careerPresentation.ts",
+      "sha256": "099d9a6cdc44a77406b73991c2c6db214b6d30fbe797b4bcae9415432fe5f0d9",
+      "runtime_sha256": "099d9a6cdc44a77406b73991c2c6db214b6d30fbe797b4bcae9415432fe5f0d9",
+      "status": "unchanged"
+    },
+    {
+      "path": "clubDirectory.ts",
+      "sha256": "57617e0c0c09579f865452a5d83ce64cca1fd650df744603b383c90e2816cfb5",
+      "runtime_sha256": "57617e0c0c09579f865452a5d83ce64cca1fd650df744603b383c90e2816cfb5",
+      "status": "unchanged"
+    },
+    {
+      "path": "competitionResults.ts",
+      "sha256": "28dce25dc6a565d627811d49eeeaf2c21be7694392b239dd86b600b557e50415",
+      "runtime_sha256": "28dce25dc6a565d627811d49eeeaf2c21be7694392b239dd86b600b557e50415",
+      "status": "unchanged"
+    },
+    {
+      "path": "competitionStandings.ts",
+      "sha256": "b360e32c80ccfca7847278e67697e3862c0a4bffa656e0ccc3f20788e5b64054",
+      "runtime_sha256": "b360e32c80ccfca7847278e67697e3862c0a4bffa656e0ccc3f20788e5b64054",
+      "status": "unchanged"
+    },
+    {
+      "path": "divisionPresentation.ts",
+      "sha256": "c0e57fdb21cb64b1f264bc3b8d60b3a8cbeaa8f047b7c89103569ef83985da3c",
+      "runtime_sha256": "c0e57fdb21cb64b1f264bc3b8d60b3a8cbeaa8f047b7c89103569ef83985da3c",
+      "status": "unchanged"
+    },
+    {
+      "path": "divisionStatistics.ts",
+      "sha256": "2294a3b47207dac2c65563cc314e4fe848a86a5f18ae5d2996bef47bc656369d",
+      "runtime_sha256": "2294a3b47207dac2c65563cc314e4fe848a86a5f18ae5d2996bef47bc656369d",
+      "status": "unchanged"
+    },
+    {
+      "path": "financePresentation.ts",
+      "sha256": "9484591f1282b9126bd414a025aa90d899e5d67b44dd9b2a4095957841bc3c9f",
+      "runtime_sha256": "9484591f1282b9126bd414a025aa90d899e5d67b44dd9b2a4095957841bc3c9f",
+      "status": "unchanged"
+    },
+    {
+      "path": "fixturePresentation.ts",
+      "sha256": "df08720d3355cfb61f0d16e71b04838e255af639fd8f8b59dfdeaa4443791dc8",
+      "runtime_sha256": "df08720d3355cfb61f0d16e71b04838e255af639fd8f8b59dfdeaa4443791dc8",
+      "status": "unchanged"
     },
     {
       "path": "fixtureSchedule.ts",
-      "sha256": "4cb96091a5beb8a0b595913532399ad1917feb9a6be8af468369936720377b48"
+      "sha256": "4cb96091a5beb8a0b595913532399ad1917feb9a6be8af468369936720377b48",
+      "runtime_sha256": "4cb96091a5beb8a0b595913532399ad1917feb9a6be8af468369936720377b48",
+      "status": "unchanged"
     },
     {
       "path": "formationLayout.ts",
-      "sha256": "185187b7b9dd231febd6145e2440315fffe67423a4ffacb5fbc2e3d9e5c96a53"
+      "sha256": "185187b7b9dd231febd6145e2440315fffe67423a4ffacb5fbc2e3d9e5c96a53",
+      "runtime_sha256": "185187b7b9dd231febd6145e2440315fffe67423a4ffacb5fbc2e3d9e5c96a53",
+      "status": "unchanged"
     },
     {
       "path": "goalCelebration.ts",
-      "sha256": "f11d4c411408209df567b385e9701d0ecd47249e926da05acb0654a4ba946486"
+      "sha256": "f11d4c411408209df567b385e9701d0ecd47249e926da05acb0654a4ba946486",
+      "runtime_sha256": "f11d4c411408209df567b385e9701d0ecd47249e926da05acb0654a4ba946486",
+      "status": "unchanged"
+    },
+    {
+      "path": "guidedPostMatchFlow.ts",
+      "sha256": "f0604b990015e9d1d4e638b5832b051fa34814f89e596f4cb92cd95fa68fcd16",
+      "runtime_sha256": "f0604b990015e9d1d4e638b5832b051fa34814f89e596f4cb92cd95fa68fcd16",
+      "status": "unchanged"
+    },
+    {
+      "path": "index.css",
+      "sha256": "a1d8dcafaca13d33da544604086b5390058556753479406bdcace2bbe976d121",
+      "role": "web_entry_global_style",
+      "note": "Imported before PlayerGame.css; retains exact web root/rem/heading/reset structure while retro-app aliases and native foundation keep the green game palette.",
+      "runtime_sha256": "a1d8dcafaca13d33da544604086b5390058556753479406bdcace2bbe976d121",
+      "status": "unchanged"
     },
     {
       "path": "lineupSelection.ts",
-      "sha256": "bf282c5cb46077cc49411756b1a19bc4c326307f96b3bec6eb28105003d84414"
+      "sha256": "bf282c5cb46077cc49411756b1a19bc4c326307f96b3bec6eb28105003d84414",
+      "runtime_sha256": "bf282c5cb46077cc49411756b1a19bc4c326307f96b3bec6eb28105003d84414",
+      "status": "unchanged"
+    },
+    {
+      "path": "manualContent.ts",
+      "sha256": "ff2e541d429b878a4c97aeef835efb80d5e22c55cfacf4aaf6a44368048ab8dd",
+      "runtime_sha256": "ff2e541d429b878a4c97aeef835efb80d5e22c55cfacf4aaf6a44368048ab8dd",
+      "status": "unchanged"
+    },
+    {
+      "path": "marketPagination.ts",
+      "sha256": "a9953fe4327d3da0f56252341f26d564cb4d661e052e684f061148dcd1f3026b",
+      "runtime_sha256": "a9953fe4327d3da0f56252341f26d564cb4d661e052e684f061148dcd1f3026b",
+      "status": "unchanged"
     },
     {
       "path": "matchPlayback.ts",
-      "sha256": "404e67d84074c3512c318df5d2cf8873f589af70421c80c6f52c04d9e2f76b48"
+      "sha256": "404e67d84074c3512c318df5d2cf8873f589af70421c80c6f52c04d9e2f76b48",
+      "runtime_sha256": "404e67d84074c3512c318df5d2cf8873f589af70421c80c6f52c04d9e2f76b48",
+      "status": "unchanged"
+    },
+    {
+      "path": "matchPreview.ts",
+      "sha256": "b4674d3f6eba95a3e03b06b91de512c65050319ac2453091ca348b3ed9a322a5",
+      "runtime_sha256": "b4674d3f6eba95a3e03b06b91de512c65050319ac2453091ca348b3ed9a322a5",
+      "status": "unchanged"
+    },
+    {
+      "path": "matchReportRecovery.ts",
+      "sha256": "b26ade9167150da16abc6997948882bae850ca3f778cc475950272213c39df89",
+      "runtime_sha256": "b26ade9167150da16abc6997948882bae850ca3f778cc475950272213c39df89",
+      "status": "unchanged"
     },
     {
       "path": "matchScore.ts",
-      "sha256": "347bcbe15e47f21c9221c1e2f3a98f69845c6ad2e69aced5cce880099998c7c9"
+      "sha256": "347bcbe15e47f21c9221c1e2f3a98f69845c6ad2e69aced5cce880099998c7c9",
+      "runtime_sha256": "347bcbe15e47f21c9221c1e2f3a98f69845c6ad2e69aced5cce880099998c7c9",
+      "status": "unchanged"
+    },
+    {
+      "path": "matchStatistics.ts",
+      "sha256": "3835de294e1e0ff9ec41b276ed67474a0f7f5fa517de767974d702e6a30c6e6b",
+      "runtime_sha256": "3835de294e1e0ff9ec41b276ed67474a0f7f5fa517de767974d702e6a30c6e6b",
+      "status": "unchanged"
+    },
+    {
+      "path": "newspaper.ts",
+      "sha256": "47e4c98bda427d7ca0d10aced9a254d17f2d2a11b3fb4778d7da04e995cfae1b",
+      "runtime_sha256": "47e4c98bda427d7ca0d10aced9a254d17f2d2a11b3fb4778d7da04e995cfae1b",
+      "status": "unchanged"
+    },
+    {
+      "path": "newspaperBrand.ts",
+      "sha256": "b1358969ea4e67a5ce56394752540b2b7617beef812cd655bb21dc52535d76df",
+      "runtime_sha256": "b1358969ea4e67a5ce56394752540b2b7617beef812cd655bb21dc52535d76df",
+      "status": "unchanged"
+    },
+    {
+      "path": "playbackPreference.ts",
+      "sha256": "703bd5b6429dea0a91882a40e9e61ab30fef853f320491e5d628b621d30f52a8",
+      "runtime_sha256": "703bd5b6429dea0a91882a40e9e61ab30fef853f320491e5d628b621d30f52a8",
+      "status": "unchanged"
+    },
+    {
+      "path": "playerConfidence.ts",
+      "sha256": "0bb97fa4dfc3ae188ab048fbdb4b8184ae58d82cd597241ea47cd83b48bb97a5",
+      "runtime_sha256": "0bb97fa4dfc3ae188ab048fbdb4b8184ae58d82cd597241ea47cd83b48bb97a5",
+      "status": "unchanged"
     },
     {
       "path": "playerFitness.ts",
-      "sha256": "fc001151e841665111be66a2cdaf0534e69aafce3c23160ad2f7b3f7d4d26d48"
+      "sha256": "fc001151e841665111be66a2cdaf0534e69aafce3c23160ad2f7b3f7d4d26d48",
+      "runtime_sha256": "fc001151e841665111be66a2cdaf0534e69aafce3c23160ad2f7b3f7d4d26d48",
+      "status": "unchanged"
     },
     {
       "path": "positionSuitability.ts",
-      "sha256": "d4d9b985d2cc8fa8ebb9ba7072e2b58a79dbb2d6cf7511a3db20dc4be683c8d7"
+      "sha256": "d4d9b985d2cc8fa8ebb9ba7072e2b58a79dbb2d6cf7511a3db20dc4be683c8d7",
+      "runtime_sha256": "d4d9b985d2cc8fa8ebb9ba7072e2b58a79dbb2d6cf7511a3db20dc4be683c8d7",
+      "status": "unchanged"
     },
     {
       "path": "qualitativeSkills.ts",
-      "sha256": "ea39b22588417b7902d47ebda076c828c85c14a290324ab8924361307bf34fc6"
+      "sha256": "ea39b22588417b7902d47ebda076c828c85c14a290324ab8924361307bf34fc6",
+      "runtime_sha256": "ea39b22588417b7902d47ebda076c828c85c14a290324ab8924361307bf34fc6",
+      "status": "unchanged"
+    },
+    {
+      "path": "recoveryBriefing.ts",
+      "sha256": "cc5646a3c38b952e867d67bbc06f2f932fafa0ea48402d5bd016e90e23f9dc9d",
+      "runtime_sha256": "cc5646a3c38b952e867d67bbc06f2f932fafa0ea48402d5bd016e90e23f9dc9d",
+      "status": "unchanged"
     },
     {
       "path": "retroMatchAnimation.ts",
-      "sha256": "cdef69483a6520eb256b7a0810a2e04c7e3d4f96d808b0ebde63cf6d4822744b"
+      "sha256": "cdef69483a6520eb256b7a0810a2e04c7e3d4f96d808b0ebde63cf6d4822744b",
+      "runtime_sha256": "cdef69483a6520eb256b7a0810a2e04c7e3d4f96d808b0ebde63cf6d4822744b",
+      "status": "unchanged"
     },
     {
       "path": "retroStadiumPresentation.ts",
-      "sha256": "e884f865e0df8fdf8b8c937bff36458ca1196d94646d6fa3c05df3d789357aeb"
+      "sha256": "e884f865e0df8fdf8b8c937bff36458ca1196d94646d6fa3c05df3d789357aeb",
+      "runtime_sha256": "e884f865e0df8fdf8b8c937bff36458ca1196d94646d6fa3c05df3d789357aeb",
+      "status": "unchanged"
+    },
+    {
+      "path": "scoutingFilters.ts",
+      "sha256": "68326f46eb167c495af4e5cf472ad581d151d6c5bb6e6e3ad2f649cb11f3b542",
+      "runtime_sha256": "68326f46eb167c495af4e5cf472ad581d151d6c5bb6e6e3ad2f649cb11f3b542",
+      "status": "unchanged"
+    },
+    {
+      "path": "seasonHistory.ts",
+      "sha256": "b02ac23f2e0169a373c8afa870a49b9d608540908ca748ed68063fd2b3973a15",
+      "runtime_sha256": "b02ac23f2e0169a373c8afa870a49b9d608540908ca748ed68063fd2b3973a15",
+      "status": "unchanged"
+    },
+    {
+      "path": "seasonLaunch.ts",
+      "sha256": "10a5d0fac8f4a69c698cb8393810276cd59e6fc0ea4fd12ee46da1688b1a0d12",
+      "runtime_sha256": "10a5d0fac8f4a69c698cb8393810276cd59e6fc0ea4fd12ee46da1688b1a0d12",
+      "status": "unchanged"
+    },
+    {
+      "path": "seasonTransition.ts",
+      "sha256": "7239f13723ffebbf4eed06400cc90b28aa41b10a0aefa3c40131fee44d12c1e1",
+      "runtime_sha256": "7239f13723ffebbf4eed06400cc90b28aa41b10a0aefa3c40131fee44d12c1e1",
+      "status": "unchanged"
+    },
+    {
+      "path": "squadAdvice.ts",
+      "sha256": "81436d49b084f04eb530b4406928737ab1eaeb294fa34f5cde8bbfe3a4381587",
+      "runtime_sha256": "81436d49b084f04eb530b4406928737ab1eaeb294fa34f5cde8bbfe3a4381587",
+      "status": "unchanged"
     },
     {
       "path": "squadPresentation.ts",
-      "sha256": "3acee0f04f9013e2035248237d9579f99098eac148aeb3bb008a50d715894f69"
+      "sha256": "3acee0f04f9013e2035248237d9579f99098eac148aeb3bb008a50d715894f69",
+      "runtime_sha256": "3acee0f04f9013e2035248237d9579f99098eac148aeb3bb008a50d715894f69",
+      "status": "unchanged"
     },
     {
       "path": "teamTactics.ts",
-      "sha256": "78f83eeb70f85a7831b587eba74cc21f572314b5d663c2202eb5d01e221cef00"
+      "sha256": "78f83eeb70f85a7831b587eba74cc21f572314b5d663c2202eb5d01e221cef00",
+      "runtime_sha256": "78f83eeb70f85a7831b587eba74cc21f572314b5d663c2202eb5d01e221cef00",
+      "status": "unchanged"
+    },
+    {
+      "path": "transferBid.ts",
+      "sha256": "ac06365872acff79911705c56b3c909607d9ee667ace4b71e15105c447e0bb1c",
+      "runtime_sha256": "ac06365872acff79911705c56b3c909607d9ee667ace4b71e15105c447e0bb1c",
+      "status": "unchanged"
+    },
+    {
+      "path": "transferShortlist.ts",
+      "sha256": "8ec0be0348b78b1efb79b5ffac5c63d6b9806cdb089d93dd7c8e19bd241ddeb5",
+      "runtime_sha256": "8ec0be0348b78b1efb79b5ffac5c63d6b9806cdb089d93dd7c8e19bd241ddeb5",
+      "status": "unchanged"
+    },
+    {
+      "path": "weeklyFinanceRecovery.ts",
+      "sha256": "70de4b44eb45ca2481c73d1c4a53edc37c54c3c9a697c55e8be7025256b8e986",
+      "runtime_sha256": "70de4b44eb45ca2481c73d1c4a53edc37c54c3c9a697c55e8be7025256b8e986",
+      "status": "unchanged"
+    }
+  ],
+  "schema_version": 2,
+  "runtime_graph_files": 58,
+  "tests": [
+    {
+      "path": "RetroMatchPlayer.test.ts",
+      "source": "pinned web git object",
+      "sha256": "d3f2889470014865156dec3931718634daf91f01e1934946afe54af66f9e8bdb"
+    },
+    {
+      "path": "RetroStadium.test.ts",
+      "source": "pinned web git object",
+      "sha256": "d113055db109449a17fc2628795aab86595d4b2ea916e51a0663d2e9521849a8"
+    },
+    {
+      "path": "careerContinue.test.ts",
+      "source": "pinned web git object",
+      "sha256": "a294027045372ddeabbcd00272d4f8eb4eb7b52cc2cd16a6faf7f72817bafd0d"
+    },
+    {
+      "path": "goalCelebration.test.ts",
+      "source": "pinned web git object",
+      "sha256": "e5268b737dc9503eb4a42cb02cde159d46d78e7aba87b8213a71667568a3d3b1"
+    },
+    {
+      "path": "guidedPostMatchFlow.test.ts",
+      "source": "pinned web git object",
+      "sha256": "1dbd2c34456ead002bf65375224610d14e0f58a48a65dbf341e891f9047c7b05"
+    },
+    {
+      "path": "lineupSelection.test.ts",
+      "source": "pinned web git object",
+      "sha256": "075021f6552321cacbb946abab69a82e68065e498ad0560e92e0a3401a6bad18"
+    },
+    {
+      "path": "manualContent.test.ts",
+      "source": "pinned web git object",
+      "sha256": "80df7c14401b5132afb4d56fc3fdb670da7bc63949a82b8465b520824ef3d075"
+    },
+    {
+      "path": "matchPlayback.test.ts",
+      "source": "pinned web git object",
+      "sha256": "b330dcefd0af95ef16b4a401db25ac59b1077c7750c698057698bcf2b17bc8fc"
+    },
+    {
+      "path": "matchReportRecovery.test.ts",
+      "source": "pinned web git object",
+      "sha256": "6666322820613d2bd98c747212d91b2403612b9be5b7ff14cb880ed488a1bde7"
     }
   ]
 }

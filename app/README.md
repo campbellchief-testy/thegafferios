@@ -1,38 +1,50 @@
-# Apple client foundation and WebKit packaging spike
+# Apple player client and WebKit packaging spike
 
-This is the first delivery candidate for TASK-006 and preparation for TASK-007/008. It is a development preview, not a connected career client or a selected production packaging architecture.
+The complete captured `PlayerGame` client is now included behind a fail-closed platform boundary. This is source reuse and a real-player-client build, not a connected career or a selected production shell.
 
-## What runs
+## Current entrypoints
 
-- Exact green terminal stylesheet and 24 renderer/style/helper modules copied from the captured web revision, with per-file hashes in `client/upstream.json`.
-- A responsive foundation gallery for Office-style panels, a labelled table/dossier, focus return, large text/reduced motion, and loading/empty/error/pending/saved/stale feedback.
-- The actual web `MatchViewer` in read-only replay mode using immutable, engine-generated `fixtures/reports/*.json`. The default is the friendly from seed 36896. Reports load individually so the initial application bundle does not contain every report.
-- A minimal SwiftUI/WKWebView iPhone/iPad/Mac host prototype. It serves only bundled web resources through a local custom URL scheme. No credential, purchase or game-command bridge exists yet.
+- `/` opens the game connection screen. No connection is configured by default, no credentials form is shown, and no API request is made. The actual searchable game manual is available offline from this screen.
+- `/?preview=1` opens the separately labelled development gallery and immutable match replays. Illustrative gallery values are not a delivered Office/career.
+- `/e2e/player-game.html` is a development-only API fixture harness. It mounts the actual `PlayerGame` save room with synthetic numeric career records and the original screen routing. `?payment-return=1` tests an enabled web catalogue and Stripe-return-shaped URL while native commerce remains disabled. This page is not a production build entry and does not verify a server session/ledger.
 
-Illustrative gallery balances/players are clearly labelled layout examples. The match results are authoritative fixture outputs, not fabricated UI results. No account, career, debit, ledger or match settlement is changed. This does not implement the first complete saved-career journey.
+The current replay catalogue has **14 report cases: 12 real engine-generated reports and two explicitly derived compatibility/presentation cases**. See the canonical [fixture provenance](../fixtures/README.md). Reports load as separate chunks; the full player client, manual and development preview are also lazy-loaded.
 
-## Build and check the client
+## Complete source reuse and intentional adaptations
 
-From a clean checkout, install the locked dependencies, then build:
+`client/upstream.json` records source and runtime hashes for the 58-file `PlayerGame` import graph, the original global entry stylesheet and the captured generated API type reference: **60 source/support files, 59 unchanged and one adapted**. Nine pinned upstream regression suites are recorded separately. The supplemental generated types are not imported by PlayerGame and retain the captured contract's eight known operation omissions; they are not advertised as the complete current API. The web administrator application and authoritative PHP engine are not imported into the client.
+
+The unchanged code includes the actual Office, squad, selection, reports, market, finance, youth, board/career, competitions/history, manual and match presentation code. Imported screen code is not evidence that its backend/native acceptance criteria have passed.
+
+Only `PlayerGame.tsx` is deliberately adapted:
+
+- Replace module-local fetch/CSRF/document-cookie behavior with an injected request seam. The actual component enforces the read-only policy itself, so an injected provider cannot bypass the gate.
+- Remove Stripe checkout/return execution, disable Store purchase buttons and label displayed prices as web reference prices. In-game chairman/finance data and source reference content remain available; Apple prices, receipt handling and manual adaptations are not claimed complete.
+- Export its existing `UserManual` renderer for offline help; generated manual content remains byte-identical.
+
+The original global `index.css` retains web root/rem/heading/reset structure and is loaded before the green `PlayerGame.css` and native foundation styles. Its starter variables are not the game's palette: the existing `.retro-app` aliases and nine green game tokens remain authoritative. The native host's safe-area treatment remains provisional until phone testing; no native project settings changed in this port.
+
+## Requests enabled and gated
+
+Only an explicitly injected provider can make allowlisted GET reads: current account, career setup/library/show, career economy/living views, five football read models, credits and catalogue/chairman data. The default disconnected entry does not instantiate a connected game. The native cookie/CSRF broker and identity confirmation remain separate gates; no bearer endpoint, global fetch patch or credential storage is invented here.
+
+**All mutations remain disabled**: login/register/logout, create/delete career, ordinary credit-consuming loads, chairman redemption, web orders and the six versioned families (match, live management, economy, living career, manual save, season completion). Unsupported paths/methods and GET bodies fail before invoking the provider. This is the explicit safe alternative allowed by IOS-FULL-GAME-003; the native session and reconciliation UI must be proved before enabling these paths.
+
+The [typed career transport](client/src/platform/README.md) remains disconnected. No GET, `openCareer` or legacy UI uncertainty reset calls `acknowledgeSavedState`. Copied source flows that clear legacy UI uncertainty on reads cannot clear the transport's separate recovery lock. Operation-specific saved-state reconciliation, safe lifecycle persistence and controlled transaction tests are still required before commands are connected.
+
+## Build and check
 
 ```sh
 npm --prefix app/client ci
 npm --prefix app/client run build
 npm --prefix app/client test
 npm --prefix app/client run test:e2e
-```
-
-The first local build reused a copy of the installed web dependencies rather than downloading anything; `node_modules` is ignored and is not part of the source artifact. The lockfile preserves the original resolved versions. A clean installation still requires available packages/network.
-
-For interactive review:
-
-```sh
 npm --prefix app/client run dev -- --port 4173
 ```
 
-Open `http://127.0.0.1:4173`. The E2E suite uses port 4183 so it does not reuse an independently reviewed candidate. The development server and Chromium require execution/network permissions in restricted environments.
+The lockfile is committed and dependencies are ignored. The coordinator [verified a clean install/build and 89 tests](../docs/qa/evidence/clean-lockfile-build.json) at the preceding committed transport slice without copied node_modules. This port adds no dependency; its current build, expanded tests and independent review are recorded with this slice's handoff. The E2E suite uses port 4183; local server/browser execution requires the applicable environment access.
 
-## Prepare and build the Apple prototype
+## Apple prototype
 
 ```sh
 ./app/prepare-apple.sh
@@ -42,24 +54,10 @@ DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer \
   -derivedDataPath app/apple/build CODE_SIGNING_ALLOWED=NO build
 ```
 
-`prepare-apple.sh` replaces only the generated `app/apple/Web` bundle from the built client. Open `app/apple/TheGaffer.xcodeproj` in Xcode Beta to inspect the shared scheme. A generic macOS build can use `-sdk macosx -destination 'generic/platform=macOS'` and a separate derived-data directory. Signing and physical-device settings must be established before a real-device run.
+`prepare-apple.sh` replaces only generated `app/apple/Web` assets. Open `app/apple/TheGaffer.xcodeproj` in Xcode Beta for the shared scheme. The iOS 17/macOS 14 deployment values and `.ignoresSafeArea` host treatment are provisional spike settings, not a final support/accessibility decision. No shipping icon, production signing or store setup is provided.
 
-The prototype's iOS 17/macOS 14 deployment values are build settings for this spike, not a final shipping support decision. The project has no shipping icon, production bundle identity, store integration or release signing configuration. No Capacitor/Tauri comparison gate is closed by this alternative WebKit host.
+The coordinator observed an actual **Xcode UI My Mac build and native WebKit replay run**; [the recorded evidence](../docs/qa/evidence/coordinator-native-mac-smoke.json) identifies that older generated foundation bundle and its limits. It is not a native retest of this full-client port, later focus corrections or API integration. Initial CLI builds encountered exit 143/CoreSimulator IPC; direct native Swift source checks separately compiled macOS and iOS Simulator SDK outputs. CLI/iOS runtime, physical device, audio/lifecycle, frame pacing, VoiceOver and purchase gates remain open.
 
-## Recorded developer checks
+## Ownership and next delivery
 
-- Portable client TypeScript/Vite production build: passed with the seven actual engine reports; initial JS about 287 KB before compression, reports split into their own chunks.
-- Four captured renderer regression suites: 46 tests passed.
-- Direct Swift compiler/SDK checks: native host compiled and linked to an arm64 macOS executable, and compiled to an arm64 iOS Simulator object using Xcode Beta 27 SDKs.
-- Full `xcodebuild` project execution: not passed in the initial developer process; it exited 143 while CoreSimulatorService/log access failed before compilation. This is separate from the successful direct Swift source check.
-- Browser E2E execution: initially blocked because binding localhost port 4183 returned EPERM. These tests are not reported as passed until execution succeeds.
-
-Independent QA records its own build, browser and native outcomes. No physical-device, VoiceOver, thermal, frame-pacing, interruption, purchase or complete-career requirement is accepted by these developer checks.
-
-## Ownership and next integration
-
-The iOS worktree owns `.gitignore`, `app/` and frontend tests. `fixtures/` was copied byte-for-byte from the backend agent's immutable generated reports; integrate its canonical generator/provenance with the backend packet. No files under `docs/reference/` or the live web checkout were edited. Next work is native/browser runtime verification, measured shell comparison, platform boundaries and agreed account/API integration, preserving the authoritative server and current batch replay semantics.
-
-## Disconnected API transport slice
-
-`client/src/platform/careerTransport.ts` adds the [explicit platform/API boundary and saved-state recovery contract](client/src/platform/README.md). It is not connected to this preview. Its injected-adapter tests cover at-most-one mutation, lost responses, stale/known errors and free refresh plus explicit reconciliation. This is preparation for safe real integration, not evidence of native authentication, actual ledger settlement or release-ready command recovery.
+The iOS worktree owns `app/client` and this file in the current packet. Frozen references, live web/backend files, native project settings and canonical report fixtures are unchanged. Next: independently verify the port/boundary, prove the native cookie broker/approved identity against a controlled backend, then connect owned-career reads and explicit transaction reconciliation. The complete saved-career → watched match → accounts/Club Decisions journey remains unaccepted.

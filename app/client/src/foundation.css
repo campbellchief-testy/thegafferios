@@ -25,3 +25,8 @@ html, body, #root { margin: 0; min-height: 100%; background: #071208; }
 .apple-foundation .window-title h2 { white-space: normal; }
 @media (max-width: 520px) { .apple-foundation .continue-bar { align-items: stretch; flex-direction: column; } .foundation-table-region th, .foundation-table-region td { padding: 6px 4px; } }
 @media (prefers-reduced-motion: reduce) { .apple-foundation *, .apple-foundation *::before, .apple-foundation *::after { animation-duration: 0s !important; transition-duration: 0s !important; } }
+.connection-screen { padding-top: max(12px, env(safe-area-inset-top)); padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+.connection-screen .window-title h2 { white-space: normal; }
+.connection-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.connection-notice { margin: 0; padding: 12px; color: #ffd15c; background: #0c2110; font: bold 15px/1.4 "Courier New", monospace; }
+.preview-return { min-height: 44px; padding: 8px 16px; color: #071208; background: #ffd15c; font: bold 15px/1.4 "Courier New", monospace; border: 1px solid #ffd15c; }
