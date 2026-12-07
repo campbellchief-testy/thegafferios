@@ -70,3 +70,5 @@ See [first foundation review](first-foundation-review.md), [expanded fixture rev
 - [Native Foundation realHTTP handshake](native004-live-http-review.md): coordinator14wirechecks andindependentcompile/source/hashreview; mockstoreonly, actualKeychain/WK/devicegatesopen.
 
 - [Native read-only bridge checkpoint](native-bridge-review.md): independent103native/211client checks, build andSDKsourcechecks; actualWK/Keychain/customscheme/nativeUI gatesopen.
+
+- [Fresh bridge Mac UI subset](native-bridge-mac-ui-review.md): coordinatorXcodeMyMacbuild/runtime, unconfiguredsheet/manual/retroplayback observed; independent7source/21assethashchecks, no connectedKeychain/iOS acceptance.

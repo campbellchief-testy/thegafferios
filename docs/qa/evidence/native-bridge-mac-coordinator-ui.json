@@ -1,0 +1,123 @@
+{
+  "candidate_branch_commit": "127dc12",
+  "integrated_ios_main": "6f2b203",
+  "execution_attribution": "Delivery coordinator actual Xcode Beta and native app UI via computer-use tools after user unlocked Mac",
+  "xcode_build": {
+    "destination": "My Mac",
+    "visible_result": "No issues; Build succeeded",
+    "ui_timestamp": "07/12/2026 19:46",
+    "duration_seconds": 6.6
+  },
+  "generated_web_assets": {
+    "assets/DevelopmentPreview-Db49G9bA.js": {
+      "bytes": 8840,
+      "sha256": "ae985285d140edfc9eb8490861a6b2e1f97413aae3990995713a1846a46ac7d3"
+    },
+    "assets/MatchViewer-BQX_Yfab.css": {
+      "bytes": 51064,
+      "sha256": "4342bd1943bf530379367f614d88b6366f37b72487354ca82f8935f8078508a3"
+    },
+    "assets/MatchViewer-bwxKjano.js": {
+      "bytes": 64964,
+      "sha256": "d8bc9d19efc0fe1f2ac290500b6492f6ba4b9d7ed2ca52b93d077f1bffdc0a36"
+    },
+    "assets/PlayerGame-DemPg-vF.js": {
+      "bytes": 347426,
+      "sha256": "969ed76b3739031b7051ea7a3833a8acfff9d52bb0074a6712fb22550b4d214a"
+    },
+    "assets/compact-legacy-CvZUgVJT.js": {
+      "bytes": 27742,
+      "sha256": "716c792b18771a79fd3c823244fa8461434e1d6541af5637f2953999000c4e49"
+    },
+    "assets/generated-kit-fallback-DyVk4gxn.js": {
+      "bytes": 256351,
+      "sha256": "124e4ce8f99d01b9d292a309264b4a59012395c7118145feb63bc82467fbb5d9"
+    },
+    "assets/index-DHAqB04a.css": {
+      "bytes": 87486,
+      "sha256": "252a9f881fab34c06a2dcd23416cc1d07b14c8a3eb2ef462aa8cb97c8710fcc6"
+    },
+    "assets/index-DxkGxFQI.js": {
+      "bytes": 227470,
+      "sha256": "b20740cd1f2081a1274137f41ae6c49a418a4a2b179d93aab53c8cb3b55fc668"
+    },
+    "assets/large-day-clash-C0dcdi8o.js": {
+      "bytes": 244852,
+      "sha256": "3b1806b918c477f4e4510259ee92710a0e3bdad3315800e0dec0d91d6fec9328"
+    },
+    "assets/medium-day-BORZLesx.js": {
+      "bytes": 243694,
+      "sha256": "53f6a92ac927bad7a70979578c52ea243eea01600228cc60c2f2d5d3809edad4"
+    },
+    "assets/medium-night-B87UfJqO.js": {
+      "bytes": 243694,
+      "sha256": "402ec5b9a46628e68ec9319a61ce2a0f57a23b8dd291432a06b916d66927e4ca"
+    },
+    "assets/seed-1-CNoEzukv.js": {
+      "bytes": 335001,
+      "sha256": "824cf78ed6f9d3a250c447bce2a270b2e3f56d7c3f8a5bfdaaa724a23602dff7"
+    },
+    "assets/seed-2-Czinbofx.js": {
+      "bytes": 244190,
+      "sha256": "18bfdd20d081439ff33e823cc7584dce78cd0a4de5d5b75bac9fb266561dd4ce"
+    },
+    "assets/seed-21-AAIm4L0h.js": {
+      "bytes": 335981,
+      "sha256": "4625057c59a94d124a010adba360faa5f48a5f11abb6673f8ceccc58b7c1baea"
+    },
+    "assets/seed-33-kONqYT-2.js": {
+      "bytes": 319848,
+      "sha256": "25064fa94aa850e971db58200b185868a387fa675b053d1ca5f17f2c7fd32c8b"
+    },
+    "assets/seed-36896-CSLg4q8J.js": {
+      "bytes": 256342,
+      "sha256": "39811a432033fab366b0448b787de78fd53e1d42dd4981071fe33f2f8ad35162"
+    },
+    "assets/seed-43-DtOzSCqj.js": {
+      "bytes": 395847,
+      "sha256": "75fee4cb509b1e0c1b670a592b10a15c4735d824f7327a808772db84efa3d545"
+    },
+    "assets/seed-5-D4JoX0RY.js": {
+      "bytes": 242067,
+      "sha256": "fa517a5109f0dcc3f8779945cff9b27e71a8fe5415d05d74cf58f451c812a38a"
+    },
+    "assets/small-day-yBB_i-Hf.js": {
+      "bytes": 245109,
+      "sha256": "5e4ac4c6920f7e6f3555e7406bee09c9bd73b424f2a46b59f0eadfb10dba0bd0"
+    },
+    "assets/small-night-D5KvqrIn.js": {
+      "bytes": 245109,
+      "sha256": "197781011cbbaca0484a77c5ce0e1bd187b54f29f708fb2480b4c3363626240f"
+    },
+    "index.html": {
+      "bytes": 475,
+      "sha256": "42c02f187f072919fa56d5570b41e2b0402eb71932b2e1947cc394b4773c3f14"
+    }
+  },
+  "source_sha256": {
+    "app/apple/TheGaffer.xcodeproj/project.pbxproj": "58940c66f0025fde031f535fa5f55e82870877fe520d4f6c789e2bb646222935",
+    "app/apple/TheGaffer/TheGafferApp.swift": "bb3eceaa34488fd1b84e4887f35de42eea8a3c67dcbe443786885a6998db04d8",
+    "app/apple/TheGaffer/NativeConnection.swift": "8b48e5038f15042c51fcd6edd853c64a891f8e034b333090849c21028230925e",
+    "app/apple/TheGaffer/ReadOnlyWebBridge.swift": "b471df69e13ccf3bcaec5fb2ed688b77156544cdcf02c1fc61a496e03406d87c",
+    "app/client/src/main.tsx": "293bf4a8b3a657585b994a72dcc642f95cf43549da781d74bba7c0a0b3400749",
+    "app/client/src/NativeApp.tsx": "b6ea81e76dd1e62a318ea005c8a4fa5cda387cc796897acef3953d0187d7c498",
+    "app/client/src/platform/nativeReadSession.ts": "af2679a0192e3a5a4cad748716a433a9e4fc4f21ab3ae1acba490c89e84d95b6"
+  },
+  "observations": [
+    "Native application launched and rendered green web interface at gaffer://app/index.html",
+    "Native Connection test sheet shows no configured server, no credentials fields, and closes successfully",
+    "Actual offline manual opens, shows twelve sections, and transfers search displays matching handbook sections",
+    "Read-only development preview opens without remote navigation",
+    "Real seed-36896 retro replay renders stadium/player sprites; accessibility tree enumerates 22 pitch-player nodes",
+    "Playback visibly advances 0-0 to0-2 and later3-3/3-4; commentary and replacement player progress",
+    "Pause changes control to PLAY; final observed pause at81minutes with3-4score"
+  ],
+  "limitations": [
+    "My Mac runtime only, not iOS Simulator or physical device",
+    "No configured account, login UI, actual Keychain or connected career exercised",
+    "No privileged WK frame/origin attack cases or custom-scheme crypto capability measured",
+    "No frame-pacing, full accessibility, safe-area matrix or audio acceptance",
+    "Screenshots observed inline in tool results; no persisted screenshot artifact claimed",
+    "New in-progress journal files were not in the tested project target"
+  ]
+}

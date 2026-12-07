@@ -1,0 +1,18 @@
+{
+  "scope": "Independent artifact/commit/hash review of coordinator observed nativeMac UI, not independentGUIexecution",
+  "candidate_commit": "127dc12aca7754a764614a98eaf0e9111cf78243",
+  "integrated_commit": "6f2b203",
+  "seven_source_hashes_match_committed_and_current_files": true,
+  "generated_asset_count": 21,
+  "all_asset_hashes_and_lengths_match": true,
+  "coordinator_evidence_sha256": "29bdbde6853008e2cf4afa4325efed346f726eb7af6e0314aa284aabb5dfab8c",
+  "bounded_result": "Observed Mac build/run, unconfiguredsheet/offlinemanual/retro replay subset PASS (coordinator attribution)",
+  "limitations": [
+    "My Mac runtime only, not iOS Simulator or physical device",
+    "No configured account, login UI, actual Keychain or connected career exercised",
+    "No privileged WK frame/origin attack cases or custom-scheme crypto capability measured",
+    "No frame-pacing, full accessibility, safe-area matrix or audio acceptance",
+    "Screenshots observed inline in tool results; no persisted screenshot artifact claimed",
+    "New in-progress journal files were not in the tested project target"
+  ]
+}
