@@ -1,11 +1,11 @@
 {
   "standing_authorization": "Commit every delivery slice and keep coordinating/developing across M0-M9; final launch remains separately authorized.",
-  "integration_baseline": "27cd7e2d591824e22e89175951d32a620ea6e780",
+  "integration_baseline": "8183c43",
   "packets": [
     {
       "id": "FOUNDATION-001",
       "owner": "coordinator, iOS, QA",
-      "state": "backend and iOS code integrated; coordinator actual BUG001 Escape/Close/backdrop retest passed; independent QA record commit pending",
+      "state": "Integrated with corrected browser focus retest and attributed Mac build/replay; iOS device gates remain open",
       "tasks": [
         "TASK-004",
         "TASK-005",
@@ -13,33 +13,36 @@
         "TASK-007",
         "TASK-008"
       ],
-      "whole_tasks_accepted": false
+      "whole_tasks_accepted": false,
+      "commit_required": true
     },
     {
       "id": "API-FIXTURES-002",
       "owner": "backend",
-      "state": "assigned next bounded work",
+      "state": "Integrated: fourteen reports, twelve source-generated and two explicitly derived; independent verification committed",
       "tasks": [
         "TASK-005"
       ],
       "scope": "deterministic stadium/day/clash and labelled derived legacy reports; no live-web or DB change",
-      "commit_required": true
+      "commit_required": true,
+      "whole_tasks_accepted": false
     },
     {
       "id": "IOS-TRANSPORT-002",
       "owner": "iOS",
-      "state": "ready for root activation after d06135f baseline sync",
+      "state": "Integrated: typed transport and numeric career ID correction; unknown-write and explicit reconciliation checks pass; live writes disabled",
       "tasks": [
         "TASK-007",
         "TASK-013"
       ],
       "scope": "typed platform/API error/pending/uncertainty/free-refresh boundaries and fault tests; no live mutation until auth contract",
-      "commit_required": true
+      "commit_required": true,
+      "whole_tasks_accepted": false
     },
     {
       "id": "QA-FOUNDATION-002",
       "owner": "QA",
-      "state": "awaiting exact integrated candidate revision",
+      "state": "Integrated scoped source/build/browser evidence; simulator/device/full journey not accepted",
       "tasks": [
         "TASK-001",
         "TASK-006",
@@ -47,22 +50,24 @@
         "TASK-008"
       ],
       "scope": "independent applicable integrated checks and actual bug retest; retain browser/native limitations",
-      "commit_required": true
+      "commit_required": true,
+      "whole_tasks_accepted": false
     },
     {
       "id": "API-CONTRACT-003",
       "owner": "backend",
-      "state": "queued, needs coordinator's isolated live-web assignment",
+      "state": "Committed separately as backend fab2691; independently verified eight operations, nullable compiler support and keyed finance map correction",
       "tasks": [
         "TASK-004"
       ],
       "scope": "eight actual OpenAPI omissions and generated types/schema tests; no runtime route change",
-      "commit_required": true
+      "commit_required": true,
+      "whole_tasks_accepted": false
     },
     {
       "id": "SESSION-CONTRACT-004",
       "owner": "backend, iOS, QA",
-      "state": "queued shared transport decision",
+      "state": "Contract documented; coordinator real HTTP session probe passed 43 checks; native broker implementation and independent QA in progress",
       "tasks": [
         "TASK-010",
         "TASK-011",
@@ -70,11 +75,71 @@
         "TASK-013"
       ],
       "scope": "actual credential/session/revocation/CSRF contract choice before account integration; do not invent bearer support",
-      "commit_required": true
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "IOS-FULL-GAME-003",
+      "owner": "iOS, QA",
+      "state": "Integrated as db3f990 and independently reviewed as 8183c43: full player client, manual and guarded read-only platform; 191 checks and build pass",
+      "tasks": [
+        "TASK-006",
+        "TASK-007",
+        "TASK-008"
+      ],
+      "scope": "Exact source reuse with disconnected default, offline manual, guarded Store and all career writes disabled; actual full-client browser/native checks pending",
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "API-CSRF-004B",
+      "owner": "backend, coordinator, QA",
+      "state": "Coordinator real local HTTP probe PASS: 43 checks, exact sanitized evidence under review before commit",
+      "tasks": [
+        "TASK-010",
+        "TASK-011",
+        "TASK-013"
+      ],
+      "scope": "Isolated temporary SQLite and actual Laravel CSRF middleware; login/logout, rotation, restore, isolation, expiry, revocation and suspension. No runtime route changes or production/TLS/native claim",
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "NATIVE-SESSION-004A",
+      "owner": "iOS, QA",
+      "state": "In progress: bounded native cookie/session policy and testable broker core, followed by trusted WebKit bridge",
+      "tasks": [
+        "TASK-007",
+        "TASK-010",
+        "TASK-011",
+        "TASK-013"
+      ],
+      "scope": "Explicit origin and cookie configuration, private session/CSRF broker, session-only secure storage, identity confirmation and trusted message boundary. All career mutations and commerce remain disabled",
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "API-INPUT-004",
+      "owner": "backend, QA",
+      "state": "Queued after session-probe commit checkpoint",
+      "tasks": [
+        "TASK-004",
+        "TASK-021"
+      ],
+      "scope": "Correct existing PlayMatchInput schema to real friendly fixture indexes, five-player bench and actual optional tactics; focused schema/compiler/controller checks, no runtime route changes",
+      "commit_required": true,
+      "whole_tasks_accepted": false
     }
   ],
   "latest_integrated_commits": {
-    "backend": "7e5e9ca",
-    "ios_foundation": "d06135f"
-  }
+    "full_player_client": "db3f990",
+    "independent_full_client_and_contract_review": "8183c43",
+    "backend_world_fix_isolated": "67c6370",
+    "backend_contracts_isolated": "fab2691"
+  },
+  "environment_gates": [
+    "Mac currently locked: defer actual UI checks until unlocked",
+    "iOS Simulator/device, secure storage runtime, accessibility, performance and connected career remain unverified",
+    "Local HTTP probe is coordinator-executed; not an independent QA HTTP execution or production HTTPS proof"
+  ]
 }
