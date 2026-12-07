@@ -62,6 +62,9 @@ private func makeGameWebView(connection: NativeConnection, bridge: ReadOnlyWebBr
     configuration.userContentController.addScriptMessageHandler(bridge, contentWorld: .page, name: ReadOnlyWebBridge.handler)
     configuration.userContentController.addUserScript(bridge.injection)
     let view = WKWebView(frame: .zero, configuration: configuration)
+    #if DEBUG
+    view.isInspectable = true
+    #endif
     bridge.view = view
     view.navigationDelegate = bridge
     view.uiDelegate = bridge
