@@ -1,6 +1,6 @@
 {
   "standing_authorization": "Commit every delivery slice and keep coordinating/developing across M0-M9; final launch remains separately authorized.",
-  "integration_baseline": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+  "integration_baseline": "638d575c120b9655c31073e91463af9d5f279bcd",
   "packets": [
     {
       "id": "FOUNDATION-001",
@@ -67,7 +67,7 @@
     {
       "id": "SESSION-CONTRACT-004",
       "owner": "backend, iOS, QA",
-      "state": "Contract documented; coordinator real HTTP session probe passed 43 checks; native broker implementation and independent QA in progress",
+      "state": "Existing cookie/CSRF route proved by backend43checks and real native Foundation14checks; core committed and bridge active. No bearer API, device-session management or universal command retry is claimed",
       "tasks": [
         "TASK-010",
         "TASK-011",
@@ -107,7 +107,7 @@
     {
       "id": "NATIVE-SESSION-004A",
       "owner": "iOS, QA",
-      "state": "In progress; pre-freeze review identified unknown-auth local-clear and malformedPOST uncertainty gaps, developer tests/fixes pending; no native session acceptance",
+      "state": "Committed fbd50be, integrated 6db2ec7; independent 86 Foundation/URLProtocol/mock-store checks, three QA500 fault probes and iOS SDK typecheck pass. BUG006 corrected; actual Keychain/WK/device and domain recovery gates remain open",
       "tasks": [
         "TASK-007",
         "TASK-010",
@@ -133,7 +133,7 @@
     {
       "id": "NATIVE-BRIDGE-005",
       "owner": "iOS,QA",
-      "state": "Queued after native004A core review/commit",
+      "state": "Active iOS trusted WebKit bridge, SwiftUI authentication and read-only full-client host; actual WK/Keychain/custom-scheme crypto runtime checks remain open",
       "tasks": [
         "TASK-007",
         "TASK-010",
@@ -147,7 +147,7 @@
     {
       "id": "API-CAREER-PROOF-005",
       "owner": "backend,coordinator,QA",
-      "state": "Activated backend opt-in proof after1dd1828; default43sessionchecks preserved; actualextendedHTTPresults pending",
+      "state": "Committed isolated career proof d7502e3, followed by BUG005 envelope fix d1edbbb and 72-check real HTTP rerun/review. Actual native career writes remain disabled",
       "tasks": [
         "TASK-004",
         "TASK-005",
@@ -156,6 +156,53 @@
         "TASK-015"
       ],
       "scope": "RealcontrolledHTTPownedcreate/list/show/manualsave/freeGETrefresh/ordinaryload and exactcredit/version/ledger/duplicate/ownership checks on resettable nonproductionSQLite, reusingrealCSRF; no nativecommandunlock",
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "API-FRIENDLY-PROOF-006",
+      "owner": "backend,coordinator,QA",
+      "state": "Committed isolated fe6aa58; coordinator85actualHTTPchecks (43session+29career+13friendly), independent25-source-hash/evidence review committed; no response-loss/fulljourney proof",
+      "tasks": [
+        "TASK-005",
+        "TASK-013",
+        "TASK-021",
+        "TASK-027"
+      ],
+      "scope": "Real first friendly -4, head3 to4, public and compact persisted report identities, one snapshot, unchanged load ledger, duplicate/stale/ownership rejection rollback",
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "NATIVE-HTTP-004C",
+      "owner": "iOS,coordinator,QA",
+      "state": "Committed5e9977a integrated7a7ca71; QA252b5ea integrated638d575. Coordinator14actualFoundationHTTPchecks and independent nine-hash/source/evidence/compile review pass; mock store only",
+      "tasks": [
+        "TASK-007",
+        "TASK-010",
+        "TASK-011"
+      ],
+      "scope": "ActualURLSession cookie/CSRF/login/me/read/signout/restore handshake against fresh isolatedLaravelHTTP; no realKeychain/WKbridge/device/TLS/domainwrite acceptance",
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "API-RECOVERY-007",
+      "owner": "backend,coordinator,QA",
+      "state": "Selected next ready packet; manager sent scope, root will reactivate backend agent after slot is free",
+      "tasks": [
+        "TASK-005",
+        "TASK-013",
+        "TASK-014",
+        "TASK-021"
+      ],
+      "scope": "Operation-specific lost-response proof for the existing friendly, before-forward and after-commit fault drop; freeGET reconciliation to exact persisted fixture/report/version, no new business-write family or automatic retry",
+      "acceptance": [
+        "Preserve default43 session,72 career and85 friendly modes/evidence. Use controlled loopback fault injection so before-forward sends no upstream command and after-commit withholds the actual upstream response before the caller receives it. Record actual network-unknown behavior rather than labelling an ignored successful response as packet loss.",
+        "After a committed-match response is lost, use only public saved-state fields to reconcile the exact fixture/date/clubs/engine/final-seed/action-IDs/score and version. Private fixture controls independently assert one result/snapshot and unchanged credit ledger; they are not a client recovery API. Do not resend with a new version/key or automatically retry.",
+        "Failed GET, same version or absent report remains unresolved because absence does not prove a possibly in-flight command cannot later commit. Do not infer an exact load outcome from balance/history without an exposed operation reference. Document capability gaps explicitly; a runtime change requires a separate reproducible regression/fix slice.",
+        "Commit the bounded harness/runbook/sanitized evidence after coordinator execution and independent source/evidence review, using root metadata/host execution fallback where needed. No token/request-body logging, production environment, universal idempotency endpoint or native/process-death acceptance."
+      ],
       "commit_required": true,
       "whole_tasks_accepted": false
     }
@@ -168,7 +215,16 @@
     "controlled_http_qa": "37b4352",
     "clean_full_client_build": "97c1408",
     "backend_http_probe_isolated": "43a9b78",
-    "backend_match_input_schema_isolated": "1dd1828"
+    "backend_match_input_schema_isolated": "1dd1828",
+    "native_core_branch": "fbd50be",
+    "native_core_main": "6db2ec7",
+    "native_core_qa_main": "ef49f53",
+    "backend_career_proof_isolated": "d7502e3",
+    "backend_ownership_envelope_fix_isolated": "d1edbbb",
+    "backend_friendly_proof_isolated": "fe6aa58",
+    "native_live_probe_branch": "5e9977a",
+    "native_live_probe_main": "7a7ca71",
+    "native_live_probe_qa_main": "638d575"
   },
   "environment_gates": [
     "Mac currently locked: defer actual UI checks until unlocked",

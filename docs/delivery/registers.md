@@ -1,6 +1,6 @@
 # Delivery status, defects and bounded evidence
 
-**Checkpoint:** 7 December 2026, iOS base `97c140829a090dc3e4a141d36322abf54cfbcb68`. Continuous delivery is active and every slice/fix is committed. This current register supersedes the historical planning narrative retained below. No whole implementation task, connected-career journey, iOS/device test matrix or release is accepted.
+**Checkpoint:** 7 December 2026, iOS base `638d575c120b9655c31073e91463af9d5f279bcd`. Continuous delivery is active and every slice/fix is committed. This current register supersedes the historical planning narrative retained below. No whole implementation task, connected-career journey, iOS/device test matrix or release is accepted.
 
 ## Current observed defect summary
 
@@ -13,6 +13,8 @@ The independently maintained [QA defect record](../qa/defects.md) holds exact re
 | BUG-003 numeric career IDs | Closed after actual integer decoder/test correction | Transport branch`7fc8890`, main`17f619d`; [review](../qa/transport-review.md) | Disconnected boundary only; real native command/recovery gates open |
 | BUG-004 finance map schema | Corrected/independently verified, committed isolated backend`fab2691` | [Contract review](../qa/api-contracts-003-review.md),26 cases / 184 assertions plus 7 compiler cases | No deployment or statement that every older contract is accurate; MatchInput drift remains a separate active packet |
 | TEST-FIX-001 pitch count selector | Corrected to distinguish22live pitch players from legitimate celebration extras | Foundation E2E source and [QA record](../qa/defects.md) | CLI Playwright suite itself remains environment-blocked, not relabelled as passed |
+| BUG-005 ownership404 envelope | Closed on isolated backend `d1edbbb`: response envelope normalized without weakening opaque404 or ownership | [Exact QA defect/fix record](../qa/defects.md); eight regressions/67assertions and corrected72HTTP proof | No production deployment or access leak claimed; initial stock404 evidence remains historical |
+| BUG-006 native uncertain-auth classification | Closed on pinned native core after independent86checks and three QA500 fault probes | [Native core review](../qa/native004-core-review.md); branch`fbd50be`, main`6db2ec7` | Foundation/URLProtocol/mock store only; no Keychain/WK/device/domain recovery acceptance |
 
 ## Evidence index
 
@@ -31,18 +33,30 @@ These IDs index bounded executed evidence. A task is not Accepted merely because
 | EVID-009 | Clean locked installation at 37b4352 | [Full client cleanbuild](../qa/evidence/clean-full-client-build.json),fresh npm ci, 191 checks and production build | UI/native/runtime or entire security review |
 | EVID-010 | Corrected modalactual browser retest | [Focus retest](../qa/evidence/coordinator-focus-retest.json),Escape/Close/backdropfocusreturned | Whole keyboard/VoiceOver/device matrix |
 
+### Subsequent bounded evidence
+
+| Evidence ID | Bounded executed result | Artifact and attribution | Remaining limits |
+|---|---|---|---|
+| EVID-011 | Actual match-input schema correction,56tests/757assertions and10compiler cases | Isolated backend`1dd1828`; [review](../qa/api-input004-review.md) | Contract validation, not native match submission |
+| EVID-012 | Real owned career/save/load/credit HTTP,72checks | [Review](../qa/api005-career-http-review.md); coordinator executed, QA reviewed20hashes/results. BUG005 corrected separately at`d1edbbb` with updated72-check evidence in [defect record](../qa/defects.md) | Synthetic funding is fixture control; no lost response or native command acceptance |
+| EVID-013 | Real first-friendly/public-and-persisted-report HTTP,85checks | [Review](../qa/api006-friendly-http-review.md); isolated`fe6aa58`, coordinator run and independent25-hash/source/evidence review | Head3→4;2–0,33actions,489packedframes,23identities. No loss/process death/live changes/accounts/decisions/full journey |
+| EVID-014 | Native actor core86checks plus three QA fault probes | [Core review](../qa/native004-core-review.md), independently compiled/executed; iOS SDK typecheck | Mock store/URLProtocol. Not linked-app/WK/Keychain/device acceptance |
+| EVID-015 | Actual native Foundation/Laravel HTTP14checks | [Wire review](../qa/native004-live-http-review.md), coordinator run; independent nine-hash/source/evidence review and probe compilation. Main`7a7ca71`/QA`638d575` | Mock store only. No actual Keychain/WK/productionHTTPS/custom-scheme crypto/iOS/device/domain writes |
+
+The friendly proof matches actual saved compact report identity to the public full report and verifies one committed snapshot, unchanged credit ledger, duplicate completed-fixture409, stale next-fixture409 and cross-owner404 with no extra effects. These positive/negative response cases do not prove lost-response recovery. The next API-RECOVERY-007 packet deliberately targets that missing operation-specific capability before another write family.
+
 ### Follow-on input-contract checkpoint
 
 Isolated backend commit `1dd1828` corrects real friendly indexes, five-player bench, optional mentality/tactics and planned substitution fields without changing runtime routes. Coordinator executed 56 tests / 757 assertions and 10 compiler cases and verified the four-file candidate. This is bounded schema/controller/compiler evidence, not native match submission or whole API acceptance. API-CAREER-PROOF-005 is now active, with default 43-check session proof preserved and extended actual career/credit results pending.
 
 ## Current progress report
 
-- **Delivered bounded slices:** planning/source pack, green foundation, fourteen replay reports, typed recovery transport, full PlayerGame source port, isolated world and API contract fixes, controlled HTTP session proof and scoped QA records.
-- **In progress:** native session broker and security policy, including pre-freeze fixes for uncertain authentication and malformed mutation responses; controlled HTTP career/credit proof following the committed match-input schema correction.
-- **Next checkpoint:** trusted WebKit identity/read-only integration and actual saved-career/load-credit evidence. All career business writes remain gated until durable, operation-specific reconciliation and ledger proof.
-- **Environment:** Xcode Beta and SDKs are installed. The older foundation Mac build/runtime smoke passed; that is not proof of the newer full client or iOS/device behavior. Current GUI checks are deferred while the Mac is locked; independent code, contracts and CLI checks continue.
-- **Open decisions:** device/session management, support/distribution/store policy, physical device matrix and selected production shell remain explicit gates. The cookie/CSRF broker uses existing framework capabilities, with no invented bearer token API or new package.
-- **Commit discipline:** the manager advances the next ready bounded packet after each committed handoff. The coordinator commits exact files when child Git metadata access is denied. Repeated blanket approval is unnecessary; final launch still requires the product owner's authorization.
+- **Delivered bounded slices:** full player-client source/read-only port, fourteen replay reports, typed recovery transport, isolated world/schema/envelope fixes, actual session/career/friendly HTTP proofs, independently tested native session core and the actual Foundation-to-Laravel cookie handshake.
+- **In progress:** trusted WebKit bridge, SwiftUI authentication and read-only native full-client connection. Real Keychain/frame enforcement/custom-scheme UUID/runtime evidence is still required. All career business writes and native commerce remain gated.
+- **Next backend packet:** API-RECOVERY-007, operation-specific response-loss reconciliation for the already-proved friendly. Preserve previous43/72/85 modes and never assume absent saved report or a load-balance difference identifies a command outcome.
+- **Environment:** installed Xcode Beta/SDK, older foundation Mac project/runtime smoke and newer headless Foundation/HTTP proof are distinct evidence. Current GUI checks are deferred while the Mac is locked; independent code, contracts and CLI checks continue.
+- **Milestone gates:** no whole implementation task, connected native career/first journey, physical-device matrix, production shell, purchase or release is accepted. Actual account/ledger/report backend evidence now exists, but does not stand in for the native consumer path.
+- **Commit discipline:** every slice/fix/evidence set is committed; root handles exact-file commit/host execution when child metadata or local binding is denied. The manager queues ready work across M0–M9 without duplicate blanket approval; final launch remains separately authorized.
 
 ## Historical planning/early-foundation narrative — superseded as live status
 
