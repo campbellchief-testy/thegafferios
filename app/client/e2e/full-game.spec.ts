@@ -26,7 +26,7 @@ test("default game entry is disconnected and sends no credentials or career requ
   expect(apiRequests).toEqual([]);
 });
 
-test("actual PlayerGame renders its save room and guards an unadapted load before provider invocation", async ({
+test("actual PlayerGame renders its save room and disables load without native recovery", async ({
   page,
 }) => {
   await page.goto("/e2e/player-game.html");
@@ -36,12 +36,7 @@ test("actual PlayerGame renders its save room and guards an unadapted load befor
   await expect(
     page.getByRole("heading", { name: "API fixture career", exact: true }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "LOAD", exact: true }).click();
-  await expect(
-    page.getByText(
-      "The career could not be loaded. Your save has not changed.",
-    ),
-  ).toBeVisible();
+  await expect(page.getByRole("button", { name: "LOAD UNAVAILABLE", exact: true })).toBeDisabled();
   const calls = await page.evaluate(
     () =>
       (

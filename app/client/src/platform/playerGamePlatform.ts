@@ -1,3 +1,4 @@
+import type { NativeCareerLoad } from "./nativeCareerLoad";
 import { ApiRequestError } from "../game/apiRequestError";
 
 export type PlayerRequest = <T>(
@@ -7,6 +8,7 @@ export type PlayerRequest = <T>(
 export type PlayerGamePlatform = Readonly<{
   connection: "unconfigured" | "read-only";
   request: PlayerRequest;
+  careerLoad?: NativeCareerLoad;
 }>;
 export type InjectedPlayerRequest = (
   path: string,

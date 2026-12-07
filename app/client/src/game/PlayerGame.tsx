@@ -8,6 +8,7 @@ import type {
 } from "react";
 import "./PlayerGame.css";
 import { createReadOnlyPlayerGame, disconnectedPlayerGame, type PlayerGamePlatform } from "../platform/playerGamePlatform";
+import { coherentCareerRead, scopedGameStorage, type CareerLoadStatus } from "../platform/nativeCareerLoad";
 import { ApiRequestError, writeOutcomeIsUncertain } from "./apiRequestError";
 import { shortlistBudgetAfter, type ShortlistCosts } from "./transferShortlist";
 import {
@@ -1103,6 +1104,48 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     () => platform.connection === "read-only" ? createReadOnlyPlayerGame((path, init) => platform.request(path, init)).request : disconnectedPlayerGame.request,
     [platform.connection, platform.request],
   );
+  const loadCapability = platform.careerLoad;
+  const localStorage = useMemo(() => scopedGameStorage(window.localStorage, loadCapability?.storageScope), [loadCapability]);
+  const sessionStorage = useMemo(() => scopedGameStorage(window.sessionStorage, loadCapability?.storageScope), [loadCapability]);
+  const [nativeLoad, setNativeLoad] = useState<CareerLoadStatus | null>(null);
+  const [loadBusy, setLoadBusy] = useState(false);
+  const loadBusyRef = useRef(false);
+  const mounted = useRef(true);
+  useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
+  async function loadAction(item: Career, action: "begin" | "check" | "continue" | "resume") {
+    if (!loadCapability || loadBusyRef.current) return;
+    loadBusyRef.current = true;
+    setLoadBusy(true);
+    try {
+      if (action === "begin") {
+        const state = await loadCapability.begin(item.id);
+        if (!mounted.current) return;
+        setNativeLoad(state);
+        setStatus("Load submitted. Check saved load to verify the outcome.");
+      } else if (action === "check") {
+        setNativeLoad(null);
+        const state = await loadCapability.check(item.id);
+        if (!mounted.current) return;
+        setNativeLoad(state);
+        setStatus(state.canContinue ? "Saved load verified. Continue to career when ready." : "The load is unresolved. Check saved load again before continuing.");
+      } else {
+        if (action === "continue") {
+          setNativeLoad(null);
+          const state = await loadCapability.confirm(item.id);
+          if (!mounted.current) return;
+          setNativeLoad(state);
+          if (!state.canResume) throw new Error("Saved load acknowledgement is unavailable.");
+        }
+        await openCareer(item, true);
+      }
+    } catch (error) {
+      if (!mounted.current) return;
+      setNativeLoad(null);
+      setStatus(error instanceof ApiRequestError ? error.message : "Saved load could not be verified. Refresh the save room to recover its status.");
+      // Recover lost acknowledgement replies without acknowledging, resending or charging.
+      try { const state = await loadCapability.status(); if (mounted.current) setNativeLoad(state); } catch { /* unavailable stays blocked */ }
+    } finally { loadBusyRef.current = false; if (mounted.current) setLoadBusy(false); }
+  }
   const [careers, setCareers] = useState<Career[]>([]);
   const [credits, setCredits] = useState<Credits | null>(null);
   const [career, setCareer] = useState<Career | null>(null);
@@ -1350,12 +1393,15 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
 
   async function loadLibrary() {
     try {
-      const [library, wallet, shop, setup] = await Promise.all([
+      const [library, wallet, shop, setup, savedLoad] = await Promise.all([
         request<{ careers: Career[] }>("/careers"),
         request<Credits>("/me/credits"),
         request<CommerceCatalogue>("/commerce/catalogue"),
         request<CareerSetup>("/career-setup"),
+        loadCapability ? loadCapability.status() : Promise.resolve(null),
       ]);
+      if (!mounted.current) return;
+      setNativeLoad(savedLoad);
       setCareers(library.data.careers);
       setCredits(wallet.data);
       setCatalogue(shop.data);
@@ -1367,7 +1413,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
       const linkedCareer = library.data.careers.find(
         (item) => item.id === routeCareer,
       );
-      if (linkedCareer && career?.id !== linkedCareer.id)
+      if (!loadCapability && linkedCareer && career?.id !== linkedCareer.id)
         await openCareer(linkedCareer);
     } catch (error) {
       setStatus(
@@ -1537,8 +1583,9 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
       await request<{ authenticated: false }>("/auth/logout", {
         method: "POST",
       });
-      for (const key of Object.keys(sessionStorage)) {
-        if (key.startsWith("gaffer-")) sessionStorage.removeItem(key);
+      for (const key of Object.keys(window.sessionStorage)) {
+        const prefix = loadCapability ? `${loadCapability.storageScope}:gaffer-` : "gaffer-";
+        if (key.startsWith(prefix)) window.sessionStorage.removeItem(key);
       }
       setCareers([]);
       setCareer(null);
@@ -1679,19 +1726,22 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
       setWeeklyFinanceReport(null);
     }
     try {
-      if (!restoreOffice) {
-        const load = await request<{ balance: number; unlimited: boolean }>(
-          `/careers/${item.id}/loads`,
-          {
-            method: "POST",
-            body: JSON.stringify({ idempotency_key: crypto.randomUUID() }),
-          },
-        );
-        setCredits({
-          balance: load.data.balance,
-          unlimited: load.data.unlimited,
-        });
-      }
+      if (!loadCapability) throw new ApiRequestError(403, "Career loading requires saved-load recovery on a verified native connection.");
+      const authorized = await loadCapability.resume(item.id);
+      const hydration = await coherentCareerRead(request, authorized, async () => Promise.all([
+        request<{ club: Football["club"] }>(`/careers/${item.id}/football/club`),
+        request<Football["squad"]>(`/careers/${item.id}/football/squad`),
+        request<{ divisions: Football["divisions"] }>(`/careers/${item.id}/football/divisions`),
+        request<{ fixtures: Football["fixtures"] }>(`/careers/${item.id}/football/fixtures`),
+        request<Football["calendar"]>(`/careers/${item.id}/football/calendar`),
+        request<Economy>(`/careers/${item.id}/economy`),
+        request<LivingCareer>(`/careers/${item.id}/living-career`),
+      ]));
+      const wallet = await request<Credits>("/me/credits");
+      await loadCapability.assertCurrent();
+      if (!mounted.current) return false;
+      item = hydration.career as Career;
+      setCredits(wallet.data);
       const [
         club,
         squad,
@@ -1700,21 +1750,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
         calendar,
         economyResponse,
         livingResponse,
-      ] = await Promise.all([
-        request<{ club: Football["club"] }>(
-          `/careers/${item.id}/football/club`,
-        ),
-        request<Football["squad"]>(`/careers/${item.id}/football/squad`),
-        request<{ divisions: Football["divisions"] }>(
-          `/careers/${item.id}/football/divisions`,
-        ),
-        request<{ fixtures: Football["fixtures"] }>(
-          `/careers/${item.id}/football/fixtures`,
-        ),
-        request<Football["calendar"]>(`/careers/${item.id}/football/calendar`),
-        request<Economy>(`/careers/${item.id}/economy`),
-        request<LivingCareer>(`/careers/${item.id}/living-career`),
-      ]);
+      ] = hydration.result;
       const loaded = {
         club: club.data.club,
         squad: squad.data,
@@ -1877,7 +1913,10 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
         );
         return;
       }
-      setStatus("The career could not be loaded. Your save has not changed.");
+      if (!mounted.current) return false;
+      setCareer(null);
+      setFootball(null);
+      setStatus(error instanceof ApiRequestError ? error.message : "Career reads are unavailable. Resume saved career again for free.");
       return false;
     }
   }
@@ -3294,6 +3333,8 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
         <StatusLine status={status} />
         <section className="window">
           <WindowTitle number="01" title="Saved careers" />
+          {loadCapability && <p role="status">{loadBusy ? "Checking saved load…" : !nativeLoad ? "Saved-load recovery unavailable. Refresh the save room to retry." : nativeLoad.phase === "empty" ? "Choose Load career to start an ordinary load." : nativeLoad.reason ?? "An existing saved load must be resolved before another load."}</p>}
+          {loadCapability && <button className="secondary" disabled={loadBusy} onClick={() => void loadLibrary()}>Refresh save room</button>}
           {careers.length === 0 && !status && (
             <div className="empty-state">
               <strong>NO CAREERS FOUND</strong>
@@ -3348,9 +3389,12 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
                     </>
                   ) : (
                     <>
-                      <button onClick={() => void openCareer(item)}>
-                        LOAD
-                      </button>
+                      {loadCapability ? <>
+                        {nativeLoad?.phase === "empty" ? <button disabled={loadBusy || !credits} onClick={() => void loadAction(item, "begin")}>Load career · {credits?.unlimited ? "unlimited" : "1 credit"}</button> : null}
+                        {nativeLoad?.careerID === item.id && nativeLoad.canCheckReceipt ? <button disabled={loadBusy} onClick={() => void loadAction(item, "check")}>Check saved load</button> : null}
+                        {nativeLoad?.careerID === item.id && nativeLoad.canContinue ? <button disabled={loadBusy} onClick={() => void loadAction(item, "continue")}>Continue to career</button> : null}
+                        {nativeLoad?.careerID === item.id && nativeLoad.canResume ? <button disabled={loadBusy} onClick={() => void loadAction(item, "resume")}>Resume saved career</button> : null}
+                      </> : <button disabled>LOAD UNAVAILABLE</button>}
                       <button
                         className="secondary"
                         onClick={() => void manualSave(item)}
