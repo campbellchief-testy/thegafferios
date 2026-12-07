@@ -1,0 +1,33 @@
+{
+    "check": "captured current world source-policy correction",
+    "source_head": "3b755533297da1ef0e521a8fcea5e05cf6e9a49c",
+    "bundle_sha256": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d",
+    "source_hashes": {
+        "web\/backend\/app\/Domain\/Football\/WorldFactory.php": "b474f87023d7a14995d13d18eb153b2f12222349d68d7aaa2e960bbc110f80d6",
+        "web\/backend\/app\/Domain\/Football\/SeasonMovement.php": "8278d0a78df98a0ea1faed4393ce676934c0ee4fe7e0756db194bcf728b5c7e9",
+        "web\/backend\/app\/Domain\/Football\/SeasonEngine.php": "e52cffff0ed3fcd1c3fc215048c725f6978a81409918fda67bac5beccdadfbd8"
+    },
+    "world_factory_division_counts": {
+        "Premier League": 16,
+        "Championship": 16,
+        "League One": 16,
+        "League Two": 16,
+        "Euro Super League": 16
+    },
+    "no_euro_exchange": {
+        "upper_relegation": "bottom three at each of three English boundaries",
+        "lower_promotion": "top two plus configured third-place playoff winner at each boundary",
+        "league_two_nonleague_exchange": [
+            1,
+            1
+        ]
+    },
+    "post_movement_counts": {
+        "Premier League": 16,
+        "Championship": 16,
+        "League One": 16,
+        "League Two": 16,
+        "Euro Super League": 16
+    },
+    "status": "pass for pure in-memory baseline policy check; not whole-season\/API\/native acceptance"
+}

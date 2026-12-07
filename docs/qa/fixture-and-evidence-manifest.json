@@ -7,7 +7,7 @@
     "tested_copy_path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/qa-browser-candidate",
     "base_revision": "27cd7e2d591824e22e89175951d32a620ea6e780",
     "integrated_revision": null,
-    "source_tree_sha256": "85c5671dc3a0a5d707c9ad3231cf14ee7b2dbb07457efd2fbebb000b0b1e9de1"
+    "source_tree_sha256": "b80e3bc14ca589ea1c05a4f8cd99cfc2d9e3edd21f846e56b957ebe4d538378a"
   },
   "source_snapshot_head": "3b755533297da1ef0e521a8fcea5e05cf6e9a49c",
   "required_fixture_fields": [
@@ -82,37 +82,72 @@
     {
       "id": "REPLAY-36896",
       "sha256": "947dcb41258607d520432472c676accae16daa1a8b57a417c532553526bf8bdd",
-      "scope": "read-only renderer fixture; structural subset checked"
+      "scope": "renderer-fixture structural subset; actual/derived distinction in expanded evidence"
     },
     {
       "id": "REPLAY-1",
       "sha256": "c05973da6b149e005552373acd019991e83a80c6def7877eb3a5556403b788c2",
-      "scope": "read-only renderer fixture; structural subset checked"
+      "scope": "renderer-fixture structural subset; actual/derived distinction in expanded evidence"
     },
     {
       "id": "REPLAY-2",
       "sha256": "db3340af97c8ff716fa79437b4d4a250880651b693f973a4aa9cca014d6366c4",
-      "scope": "read-only renderer fixture; structural subset checked"
+      "scope": "renderer-fixture structural subset; actual/derived distinction in expanded evidence"
     },
     {
       "id": "REPLAY-5",
       "sha256": "629a9caf10b8f801477d9ff090af036cebf5d4dce46cf8c67eb61af34ccfb2e8",
-      "scope": "read-only renderer fixture; structural subset checked"
+      "scope": "renderer-fixture structural subset; actual/derived distinction in expanded evidence"
     },
     {
       "id": "REPLAY-21",
       "sha256": "85114ec7e0900ec0b9ea91dae62385fd992537457f5ec591be276999d204e862",
-      "scope": "read-only renderer fixture; structural subset checked"
+      "scope": "renderer-fixture structural subset; actual/derived distinction in expanded evidence"
     },
     {
       "id": "REPLAY-33",
       "sha256": "a6f28195e66584df64f9f1b953160602bbc565df8203b34f36d17fc9998d7d5a",
-      "scope": "read-only renderer fixture; structural subset checked"
+      "scope": "renderer-fixture structural subset; actual/derived distinction in expanded evidence"
     },
     {
       "id": "REPLAY-43",
       "sha256": "695bf8b8309ac4a9d8f73f90996dbabf9d09b43655202810e0a47e9beaa3a67f",
-      "scope": "read-only renderer fixture; structural subset checked"
+      "scope": "renderer-fixture structural subset; actual/derived distinction in expanded evidence"
+    },
+    {
+      "id": "RENDERER-small-day",
+      "sha256": "7ab7dce77303ee2be95bebf8d46d925901c8fcd3d2a00ce5e868201d49615f3a",
+      "scope": "renderer-fixture structural subset; actual/derived distinction in expanded evidence"
+    },
+    {
+      "id": "RENDERER-small-night",
+      "sha256": "f715a7af72158241ce1d6434f9ec92c3e9bda53a1fdf2e9207f778b50e345164",
+      "scope": "renderer-fixture structural subset; actual/derived distinction in expanded evidence"
+    },
+    {
+      "id": "RENDERER-medium-day",
+      "sha256": "2890835033f27172a62ba78cea18277bc88e567ff18e2411f04c8c137b281f57",
+      "scope": "renderer-fixture structural subset; actual/derived distinction in expanded evidence"
+    },
+    {
+      "id": "RENDERER-medium-night",
+      "sha256": "bfb9cfe60cff26bdaf1b0d77a1cd5b211330df1ae2d36b2254f1dcde0c78e61d",
+      "scope": "renderer-fixture structural subset; actual/derived distinction in expanded evidence"
+    },
+    {
+      "id": "RENDERER-large-day-clash",
+      "sha256": "32567c917ee97c10a6399eb10b1d8a489d8e796ae62a3562bad367506fe43be1",
+      "scope": "renderer-fixture structural subset; actual/derived distinction in expanded evidence"
+    },
+    {
+      "id": "DERIVED-compact-legacy",
+      "sha256": "0696c7ae135ad905a58518719278e8e2c7e9c0f0e6f05cc1d036065873a33e68",
+      "scope": "renderer-fixture structural subset; actual/derived distinction in expanded evidence"
+    },
+    {
+      "id": "DERIVED-generated-kit-fallback",
+      "sha256": "5d823f45d1c81882e5ad5c2c39ab36ef16175fcfe2dc5d66f59592566cf158fc",
+      "scope": "renderer-fixture structural subset; actual/derived distinction in expanded evidence"
     }
   ],
   "executed_results": [
@@ -131,6 +166,16 @@
       "case_id": "QA-RND-002",
       "status": "46 portable renderer regression checks pass; motion/device checks not run",
       "artifact": "evidence/foundation-check-results.json"
+    },
+    {
+      "case_id": "QA-API-001/API-FIXTURES-002",
+      "status": "14replay fixture structural/provenance checks and byte-identical regeneration pass; not app rendering",
+      "artifact": "evidence/expanded-replay-fixture-audit.json"
+    },
+    {
+      "case_id": "QA-RND-001/Mac basic smoke",
+      "status": "coordinator-run actual Xcode UI build/native Mac replay smoke pass; not independent QA execution",
+      "artifact": "evidence/coordinator-native-mac-smoke.json"
     }
   ],
   "observed_defects": [
@@ -145,12 +190,22 @@
       "details": "defects.md",
       "fixed_app_sha256": "49fcdf859c38302852e65ab8f50b6fd42a1f373487531a7fdb4cb00581df84aa",
       "runtime_retest_artifact": "evidence/coordinator-focus-retest.json"
+    },
+    {
+      "id": "BUG-002",
+      "criterion": "TASK-015/034/035/052 world movement invariant",
+      "severity": "P1",
+      "owner": "backend developer/domain owner",
+      "status": "open on captured source; pure in-memory Euro-boundary probe",
+      "evidence": "evidence/captured-euro-exchange-probe.json",
+      "details": "defects.md"
     }
   ],
   "native_environment": {
     "xcode_path_reported_by_coordinator": "/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer",
     "compiler_sdk_readiness": "QA independently confirmed explicit-DEVELOPER_DIR xcodebuild -version: Xcode27.0 build27A5218g; no candidate compile attempted yet",
     "simulator_service_access": "unresolved access/service connection; no claim that runtimes are absent",
-    "physical_devices": "availability not established"
+    "physical_devices": "availability not established",
+    "mac_build_runtime_smoke": "coordinator actual Xcode UI build and native replay smoke passed; evidence/coordinator-native-mac-smoke.json; generated bundle predates modal fix"
   }
 }

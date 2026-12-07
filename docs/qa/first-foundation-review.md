@@ -1,6 +1,6 @@
 # Independent QA — first bounded foundation handoff
 
-**Candidate baseline:** `27cd7e2d591824e22e89175951d32a620ea6e780`, inspected before integration. **Portable source tree:** `85c5671dc3a0a5d707c9ad3231cf14ee7b2dbb07457efd2fbebb000b0b1e9de1`. Exact candidate/copy paths and file fingerprints are in [provenance](evidence/browser-candidate-provenance.json).
+**Candidate baseline:** `27cd7e2d591824e22e89175951d32a620ea6e780`, inspected before integration. **Initial portable source tree:** `85c5671dc3a0a5d707c9ad3231cf14ee7b2dbb07457efd2fbebb000b0b1e9de1`; post-focus-fix source tree `b80e3bc14ca589ea1c05a4f8cd99cfc2d9e3edd21f846e56b957ebe4d538378a`. Exact candidate/copy paths and file fingerprints are in [provenance](evidence/browser-candidate-provenance.json).
 
 **Recommendation:** the bounded foundation/contract/fixture packet can be integrated for further verification. It does not close TASK-006–009, the shell-selection gate, the complete saved-career journey or any device/purchase/release criterion.
 
@@ -21,10 +21,17 @@ The independent browser server attempt failed with environment `listen EPERM` on
 
 Direct source compilation does not prove the Xcode project, custom-scheme asset serving, WebKit runtime, simulator launch, native safe areas/audio/lifecycle, VoiceOver, physical-device performance or store integration. Xcode Beta is installed; selected toolchain/service access readiness must be investigated without describing runtimes as absent.
 
-Replay fixtures currently cover large stadium/variant2/night only. Small/medium/day, broader clash presentation, old-report fallback, exhausted-substitution state and actual saved-career/ledger/credit transaction fixtures remain missing. The replay packet correctly labels its database and authority limits; TASK-004/005 remain partial.
+The initial seven-report handoff covered large/variant2/night only. The follow-on14-report fixture packet now independently covers all stadium sizes/day-night/variants, a real source away-strip clash and explicitly derived compact/generated-fallback cases; see expanded-fixture-review.md. Their actual app rendering, exhausted-substitution state and saved-career/ledger/credit transaction fixtures remain unverified or missing. The replay packet correctly labels its database and authority limits; TASK-004/005 remain partial.
 
 Coordinator subsequently exercised the actual preview through the in-app browser, confirming a narrow token/player/layout/state subset and reproducing [BUG-001](defects.md): closing the dossier loses keyboard focus. Those observations are attributed to the coordinator, not claimed as independent QA browser execution. CLI Chromium remains blocked by MachPortRendezvous permission. BUG-001 has since closed on the exact patched source after coordinator actual-browser retest of Escape/Close/backdrop, supported by independent QA patch/build/regression checks. This does not close all browser/device criteria. No full Office or first-journey implementation is claimed by the gallery/read-only replay prototype. Backend mutations/native sessions must wait for concrete agreed contracts and controlled transaction fixtures; ordinary scoped work already has product-owner authorization.
 
 ## Next independent QA action
 
 After coordinator integration, identify the exact candidate revision in the isolated QA worktree and rerun affected checks. Once localhost/browser and native service access permit execution, run the supplied E2E cases plus the independent width/token/modal/replay checksets in [the QA packet](README.md), record images/clips and defects, and retest corrections. Missing hardware evidence remains open rather than substituted with a unit-test pass.
+
+
+## Later coordinator native Mac smoke evidence
+
+The coordinator opened the prototype project in the installed Xcode Beta UI with destination My Mac. Its current build report showed Build succeeded/no issues at18:22 on7December2026 (38.1seconds). Run launched The Gaffer Preview (`uk.co.thegafferfootballgame.preview`): the native window showed the green foundation and actual bundled custom-scheme match replay with22live-pitch accessibility nodes, stadium, commentary/minutes and score advancing0–0→0–1→1–3. [Attributed exact observation and captured native/bundle hashes](evidence/coordinator-native-mac-smoke.json).
+
+Basic Mac project-build and Mac WebKit runtime smoke therefore pass for that observed generated bundle. This is coordinator-run CUA evidence, not independent QA native execution or a CLI xcodebuild pass. The native Web resources were prepared before the modal-focus fix; this does not retest BUG-001 natively or test later transport code. iOS/simulator/physical-device, VoiceOver, audio/lifecycle, performance, purchases and full-career gates remain open, as does production shell selection.

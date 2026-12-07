@@ -1,0 +1,57 @@
+{
+  "scope": "coordinator-run actual Xcode UI build and native Mac smoke, not independent QA native execution",
+  "observer": "root using actual CUA native apps",
+  "candidate_path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/ios",
+  "candidate_base_revision": "11612429a7b2b06b251eaa4a39ad6bf43aecf76f",
+  "native_files_captured_after_observation_sha256": {
+    "app/apple/TheGaffer/TheGafferApp.swift": "630e4d5391b354db6a3f9fe65451d8ba48cc4772bbf6ce594d241b30b728bf0b",
+    "app/apple/TheGaffer.xcodeproj/project.pbxproj": "8a9a9e392b26b8b384de6a5ea29341dcfec3ff7a7bd0f5db3dda65b833176e7d",
+    "app/apple/Web/assets/index-CT1aOarM.css": "fdc7596d776927fe9004b0214fb58927fb3ab595201069d9e99e5bc779852067",
+    "app/apple/Web/assets/index-CxpS3h61.js": "4a93afbe4bd79c490d1ed359f0cfe4e2813668d9457cd6463f13084780e1c3dd",
+    "app/apple/Web/assets/seed-1-CNoEzukv.js": "824cf78ed6f9d3a250c447bce2a270b2e3f56d7c3f8a5bfdaaa724a23602dff7",
+    "app/apple/Web/assets/seed-2-Czinbofx.js": "18bfdd20d081439ff33e823cc7584dce78cd0a4de5d5b75bac9fb266561dd4ce",
+    "app/apple/Web/assets/seed-21-AAIm4L0h.js": "4625057c59a94d124a010adba360faa5f48a5f11abb6673f8ceccc58b7c1baea",
+    "app/apple/Web/assets/seed-33-kONqYT-2.js": "25064fa94aa850e971db58200b185868a387fa675b053d1ca5f17f2c7fd32c8b",
+    "app/apple/Web/assets/seed-36896-CSLg4q8J.js": "39811a432033fab366b0448b787de78fd53e1d42dd4981071fe33f2f8ad35162",
+    "app/apple/Web/assets/seed-43-DtOzSCqj.js": "75fee4cb509b1e0c1b670a592b10a15c4735d824f7327a808772db84efa3d545",
+    "app/apple/Web/assets/seed-5-D4JoX0RY.js": "fa517a5109f0dcc3f8779945cff9b27e71a8fe5415d05d74cf58f451c812a38a",
+    "app/apple/Web/index.html": "bd0c94e58d5d37b95e8749a83612b9ddfba375f4dcb4d68c2086d4e183e44b57"
+  },
+  "build_observation": {
+    "toolchain": "installed Xcode Beta",
+    "project": "app/apple/TheGaffer.xcodeproj",
+    "destination": "My Mac",
+    "action": "Cmd+B in Xcode UI; selected current build report",
+    "result": "Build succeeded; no issues",
+    "reported_build_time_local": "7 December2026 18:22 Europe/London",
+    "duration_seconds": 38.1
+  },
+  "runtime_observation": {
+    "action": "Run from Xcode UI",
+    "bundle_identifier": "uk.co.thegafferfootballgame.preview",
+    "application": "The Gaffer Preview",
+    "foundation": "native window visibly rendered green foundation",
+    "replay": "2 Match replay rendered via gaffer://app/index.html",
+    "live_pitch_player_accessibility_nodes": 22,
+    "score_progression": [
+      "0\u20130",
+      "0\u20131",
+      "1\u20133"
+    ],
+    "other_observed": "stadium, commentary and advancing match minutes"
+  },
+  "gate_result": "basic Mac project build and Mac WebKit runtime smoke passed on observed generated bundle only",
+  "important_bundle_limit": "Generated ignored native Web resources were prepared before the later BUG-001 modal-focus fix. This observation is not a native retest of that fix or of later transport work. Captured after-observation file hashes identify remaining on-disk generated resources, not an assertion of a newly rebuilt bundle.",
+  "not_claimed": [
+    "independent QA native execution",
+    "CLI xcodebuild success",
+    "iOS Simulator build/launch",
+    "physical iPhone/iPad run",
+    "VoiceOver workflow",
+    "frame pacing/thermal/audio/lifecycle validation",
+    "purchases",
+    "complete saved-career journey",
+    "production packaging selection"
+  ],
+  "cli_status": "CLI xcodebuild still encounters143/CoreSimulator IPC; actual Xcode UI build/run succeeded separately"
+}

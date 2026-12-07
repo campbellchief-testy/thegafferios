@@ -1,0 +1,320 @@
+{
+  "check": "QA-API-001 replay-fixture structural/score invariants",
+  "authority_scope": "read-only domain-generated renderer reports; not saved career/API transaction",
+  "reports": [
+    {
+      "fixture_id": "REPLAY-36896",
+      "sha256": "947dcb41258607d520432472c676accae16daa1a8b57a417c532553526bf8bdd",
+      "actions": 29,
+      "frames": 498,
+      "score": [
+        3,
+        4
+      ],
+      "injuries": 0,
+      "status": "pass"
+    },
+    {
+      "fixture_id": "REPLAY-1",
+      "sha256": "c05973da6b149e005552373acd019991e83a80c6def7877eb3a5556403b788c2",
+      "actions": 42,
+      "frames": 605,
+      "score": [
+        2,
+        2
+      ],
+      "injuries": 0,
+      "status": "pass"
+    },
+    {
+      "fixture_id": "REPLAY-2",
+      "sha256": "db3340af97c8ff716fa79437b4d4a250880651b693f973a4aa9cca014d6366c4",
+      "actions": 28,
+      "frames": 479,
+      "score": [
+        1,
+        2
+      ],
+      "injuries": 1,
+      "status": "pass"
+    },
+    {
+      "fixture_id": "REPLAY-5",
+      "sha256": "629a9caf10b8f801477d9ff090af036cebf5d4dce46cf8c67eb61af34ccfb2e8",
+      "actions": 29,
+      "frames": 471,
+      "score": [
+        1,
+        0
+      ],
+      "injuries": 1,
+      "status": "pass"
+    },
+    {
+      "fixture_id": "REPLAY-21",
+      "sha256": "85114ec7e0900ec0b9ea91dae62385fd992537457f5ec591be276999d204e862",
+      "actions": 42,
+      "frames": 615,
+      "score": [
+        1,
+        1
+      ],
+      "injuries": 0,
+      "status": "pass"
+    },
+    {
+      "fixture_id": "REPLAY-33",
+      "sha256": "a6f28195e66584df64f9f1b953160602bbc565df8203b34f36d17fc9998d7d5a",
+      "actions": 45,
+      "frames": 575,
+      "score": [
+        1,
+        1
+      ],
+      "injuries": 1,
+      "status": "pass"
+    },
+    {
+      "fixture_id": "REPLAY-43",
+      "sha256": "695bf8b8309ac4a9d8f73f90996dbabf9d09b43655202810e0a47e9beaa3a67f",
+      "actions": 62,
+      "frames": 646,
+      "score": [
+        4,
+        4
+      ],
+      "injuries": 0,
+      "status": "pass"
+    },
+    {
+      "fixture_id": "RENDERER-small-day",
+      "sha256": "7ab7dce77303ee2be95bebf8d46d925901c8fcd3d2a00ce5e868201d49615f3a",
+      "actions": 29,
+      "frames": 479,
+      "score": [
+        1,
+        2
+      ],
+      "injuries": 1,
+      "status": "pass"
+    },
+    {
+      "fixture_id": "RENDERER-small-night",
+      "sha256": "f715a7af72158241ce1d6434f9ec92c3e9bda53a1fdf2e9207f778b50e345164",
+      "actions": 29,
+      "frames": 479,
+      "score": [
+        1,
+        2
+      ],
+      "injuries": 1,
+      "status": "pass"
+    },
+    {
+      "fixture_id": "RENDERER-medium-day",
+      "sha256": "2890835033f27172a62ba78cea18277bc88e567ff18e2411f04c8c137b281f57",
+      "actions": 27,
+      "frames": 469,
+      "score": [
+        4,
+        3
+      ],
+      "injuries": 1,
+      "status": "pass"
+    },
+    {
+      "fixture_id": "RENDERER-medium-night",
+      "sha256": "bfb9cfe60cff26bdaf1b0d77a1cd5b211330df1ae2d36b2254f1dcde0c78e61d",
+      "actions": 27,
+      "frames": 469,
+      "score": [
+        4,
+        3
+      ],
+      "injuries": 1,
+      "status": "pass"
+    },
+    {
+      "fixture_id": "RENDERER-large-day-clash",
+      "sha256": "32567c917ee97c10a6399eb10b1d8a489d8e796ae62a3562bad367506fe43be1",
+      "actions": 29,
+      "frames": 480,
+      "score": [
+        2,
+        1
+      ],
+      "injuries": 1,
+      "status": "pass"
+    },
+    {
+      "fixture_id": "DERIVED-compact-legacy",
+      "sha256": "0696c7ae135ad905a58518719278e8e2c7e9c0f0e6f05cc1d036065873a33e68",
+      "actions": 29,
+      "frames": 0,
+      "score": [
+        3,
+        4
+      ],
+      "injuries": 0,
+      "status": "pass"
+    },
+    {
+      "fixture_id": "DERIVED-generated-kit-fallback",
+      "sha256": "5d823f45d1c81882e5ad5c2c39ab36ef16175fcfe2dc5d66f59592566cf158fc",
+      "actions": 29,
+      "frames": 498,
+      "score": [
+        3,
+        4
+      ],
+      "injuries": 0,
+      "status": "pass"
+    }
+  ],
+  "observed_coverage": {
+    "outcomes": [
+      "blocked",
+      "build-up",
+      "corner",
+      "crossbar",
+      "deflected",
+      "extra-time-start",
+      "foul",
+      "free-kick",
+      "goal",
+      "injury",
+      "offside",
+      "over",
+      "penalty-kick-missed",
+      "penalty-kick-scored",
+      "penalty-shootout",
+      "post",
+      "red-card",
+      "save",
+      "stoppage",
+      "substitution",
+      "tactical-change",
+      "wide",
+      "yellow-card"
+    ],
+    "penalty_miss_types": [
+      "crossbar",
+      "over",
+      "post",
+      "saved",
+      "wide"
+    ],
+    "injury_sides": [
+      "away",
+      "home"
+    ],
+    "stadiums": [
+      [
+        "large",
+        2,
+        false
+      ],
+      [
+        "large",
+        2,
+        true
+      ],
+      [
+        "medium",
+        1,
+        false
+      ],
+      [
+        "medium",
+        1,
+        true
+      ],
+      [
+        "small",
+        3,
+        false
+      ],
+      [
+        "small",
+        3,
+        true
+      ]
+    ]
+  },
+  "not_verified": [
+    "native rendering",
+    "visual parity",
+    "timings",
+    "audio/lifecycle",
+    "saved-career settlement",
+    "load credits",
+    "runtime legacy report fallback"
+  ],
+  "expanded_coverage_checks": {
+    "original_seven_report_bytes": "unchanged",
+    "stadium_size_day_night_combinations": [
+      [
+        "large",
+        false
+      ],
+      [
+        "large",
+        true
+      ],
+      [
+        "medium",
+        false
+      ],
+      [
+        "medium",
+        true
+      ],
+      [
+        "small",
+        false
+      ],
+      [
+        "small",
+        true
+      ]
+    ],
+    "stable_variants": [
+      1,
+      2,
+      3
+    ],
+    "source_resolved_clash_away_strip": "away",
+    "derived_generated_fallback": "explicit synthetic strip inputs; all other report/events unchanged",
+    "derived_compact_compatibility": "source compact report; frames/identity table absent, timeline removes only exact source spatial metadata fields; not historical save export",
+    "fixture_manifest_sha256": "e93e238ec036ddbc29a3a4197a249586f7eae4151135e5adb4dd309309230921"
+  },
+  "candidate_provenance": {
+    "path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/backend",
+    "base_revision": "ff7c3fbd4ab8ad102550d46b9e4d5417115b1ead",
+    "integrated_revision": null,
+    "fixture_files_sha256": {
+      "fixtures/README.md": "0e7ef72ea11c0ca8c460a65f80dc5fa0c61ee17b7f87828a46291fc6ace6bd5b",
+      "fixtures/generate.php": "06430a8b801d6467b3bdc20d6bb2ec40346db4bc10a3e4e3cca92dbe27d2cc6e",
+      "fixtures/manifest.json": "e93e238ec036ddbc29a3a4197a249586f7eae4151135e5adb4dd309309230921",
+      "fixtures/reports/compact-legacy.json": "0696c7ae135ad905a58518719278e8e2c7e9c0f0e6f05cc1d036065873a33e68",
+      "fixtures/reports/generated-kit-fallback.json": "5d823f45d1c81882e5ad5c2c39ab36ef16175fcfe2dc5d66f59592566cf158fc",
+      "fixtures/reports/large-day-clash.json": "32567c917ee97c10a6399eb10b1d8a489d8e796ae62a3562bad367506fe43be1",
+      "fixtures/reports/medium-day.json": "2890835033f27172a62ba78cea18277bc88e567ff18e2411f04c8c137b281f57",
+      "fixtures/reports/medium-night.json": "bfb9cfe60cff26bdaf1b0d77a1cd5b211330df1ae2d36b2254f1dcde0c78e61d",
+      "fixtures/reports/seed-1.json": "c05973da6b149e005552373acd019991e83a80c6def7877eb3a5556403b788c2",
+      "fixtures/reports/seed-2.json": "db3340af97c8ff716fa79437b4d4a250880651b693f973a4aa9cca014d6366c4",
+      "fixtures/reports/seed-21.json": "85114ec7e0900ec0b9ea91dae62385fd992537457f5ec591be276999d204e862",
+      "fixtures/reports/seed-33.json": "a6f28195e66584df64f9f1b953160602bbc565df8203b34f36d17fc9998d7d5a",
+      "fixtures/reports/seed-36896.json": "947dcb41258607d520432472c676accae16daa1a8b57a417c532553526bf8bdd",
+      "fixtures/reports/seed-43.json": "695bf8b8309ac4a9d8f73f90996dbabf9d09b43655202810e0a47e9beaa3a67f",
+      "fixtures/reports/seed-5.json": "629a9caf10b8f801477d9ff090af036cebf5d4dce46cf8c67eb61af34ccfb2e8",
+      "fixtures/reports/small-day.json": "7ab7dce77303ee2be95bebf8d46d925901c8fcd3d2a00ce5e868201d49615f3a",
+      "fixtures/reports/small-night.json": "f715a7af72158241ce1d6434f9ec92c3e9bda53a1fdf2e9207f778b50e345164",
+      "fixtures/verify.py": "efc369dae9f036559d13694c22ce04159022bc734498c3ac0e0e2cead7a432cf"
+    },
+    "fixture_tree_sha256": "0e88fe8731ac846a97d80203a13259d9095080db0485432868f68398964b8308",
+    "independent_regeneration_result": "exit0; all14reports and manifest byte-identical",
+    "regeneration_log": "expanded-fixture-regeneration.log",
+    "scope": "pre-integration fixture/source evidence, not app rendering or transaction acceptance"
+  }
+}

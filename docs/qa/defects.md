@@ -37,3 +37,19 @@ Independent production build and all 46 renderer regressions passed on the QA-ow
 The coordinator used the actual in-app browser on localhost4173 with the corrected source hash above. Escape, visible Close and backdrop-coordinate dismissal each removed the dialog (`dialogCount=0`) and returned `document.activeElement.textContent` and native accessibility focus to View player. [Attributed retest record](evidence/coordinator-focus-retest.json).
 
 An initial HMR check loaded a stale Vite transform; the coordinator restarted the server, reloaded and checked the actual served patched script before the three passing observations. QA does not count that stale-script attempt as a corrected-candidate failure, or claim that it independently executed the coordinator's browser session. BUG-001 is closed for this candidate; broader keyboard/device/visual gates remain open. CLI Playwright still has MachPortRendezvous permission failure and is not recorded as passed.
+
+## BUG-002 — a lower-division European finalist leaves an upper division short
+
+**Severity:** P1, season-world structure invariant. **Owner:** backend developer/domain owner. **Status:** open, demonstrated on captured current source; not introduced by the Apple prototype. **Affected acceptance:** TASK-015/034/035/052 world/movement criteria and DEC-012 source-policy correction. This does not block integrating a read-only renderer foundation.
+
+**Exact baseline:** source HEAD `3b755533297da1ef0e521a8fcea5e05cf6e9a49c`; `SeasonMovement.php` SHA-256 `8278d0a78df98a0ea1faed4393ce676934c0ee4fe7e0756db194bcf728b5c7e9`; world bundle `81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d`. All five starting divisions have 16 clubs. Historical 20/24-club sizes are superseded, not runtime truth.
+
+**Reproduction:** use the pure in-memory source-policy probe in `checks/probe_captured_euro_exchange.php`. Create seeded world0x4741, assign strict league rank order and third-place playoff winners, add one European Cup final between the top club of the selected English division and an existing Euro Super League club, then call the actual `prepareSuperLeagueExchange` and `apply`. The bottom Euro club in this fixture is Scottish. No HTTP, database, account or production career is involved.
+
+**Expected:** Euro exchange plus domestic/nonleague movement preserves each original16-club division size.
+
+**Observed:** a Premier-origin finalist control preserves all16. A top-Championship finalist leaves Premier League15; a top-League-One finalist leaves Championship15; a top-League-Two finalist leaves League One15. Other divisions remain16. [Exact output](evidence/captured-euro-exchange-probe.json).
+
+**Source cause:** promotion candidates are fixed to lower division's top two plus playoff winner, then clubs promoted to Europe are removed without backfilling. Where an eligible domestic promotion candidate has left for Europe, the loop can promote fewer than its calculated count while still relegating its calculated count. The size difference is not repaired in the affected upper division.
+
+**Required handling:** retain the current16-club baseline correction, but record global size preservation as an acceptance invariant with this demonstrated backend gap. Do not claim captured source already satisfies every Euro-exchange case or silently modify immutable references. A scoped backend fix needs ordinary and Euro-adjusted movement regressions, deterministic destinations, uniqueness/conservation and complete-season coverage before the affected criteria close.

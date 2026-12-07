@@ -26,8 +26,11 @@ for entry in manifest['reports']:
     assert [goals['home'], goals['away']] == entry['score'] == [report['home_goals'], report['away_goals']], p
     injuries = [a for a in timeline if a['outcome'] == 'injury']
     assert len(injuries) <= 3, p
-    frames = report['frames']
-    identities = report['frame_player_identities']
+    frames = report.get('frames', [])
+    identities = report.get('frame_player_identities', [])
+    if not frames:
+        assert entry.get('generation_kind') == 'derived-compatibility-report', p
+        assert 'frames' not in report and 'frame_player_identities' not in report, p
     for frame in frames:
         assert frame['players_packed'] is True, p
         packed = frame['players']
@@ -41,6 +44,7 @@ for entry in manifest['reports']:
     for action in timeline:
         for field in ('frame_start', 'play_frame_start', 'frame_end'):
             if action.get(field) is not None:
+                assert frames, (p, 'frame reference without frames')
                 assert 0 <= action[field] < len(frames), (p, action['action_id'], field)
         observed['outcomes'].add(action['outcome'])
         if action.get('penalty_miss_type'):
@@ -61,4 +65,4 @@ for entry in manifest['reports']:
 assert {'goal', 'save', 'penalty-kick-scored', 'penalty-kick-missed'} <= observed['outcomes']
 assert {'saved', 'post', 'crossbar', 'over', 'wide'} <= observed['penalty_miss_types']
 assert observed['injury_sides'] == {'home', 'away'}
-print(json.dumps({'check': 'QA-API-001 replay-fixture structural/score invariants', 'authority_scope': 'read-only domain-generated renderer reports; not saved career/API transaction', 'reports': results, 'observed_coverage': {key: sorted(values) for key, values in observed.items()}, 'not_verified': ['native rendering', 'visual parity', 'timings', 'audio/lifecycle', 'saved-career settlement', 'load credits', 'all stadium/day-night/clash variants', 'legacy report fallback']}, indent=2))
+print(json.dumps({'check': 'QA-API-001 replay-fixture structural/score invariants', 'authority_scope': 'read-only domain-generated renderer reports; not saved career/API transaction', 'reports': results, 'observed_coverage': {key: sorted(values) for key, values in observed.items()}, 'not_verified': ['native rendering', 'visual parity', 'timings', 'audio/lifecycle', 'saved-career settlement', 'load credits', 'runtime legacy report fallback']}, indent=2))

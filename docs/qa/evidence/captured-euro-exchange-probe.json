@@ -1,0 +1,66 @@
+{
+    "check": "captured Euro-exchange boundary probe",
+    "source_head": "3b755533297da1ef0e521a8fcea5e05cf6e9a49c",
+    "source": "SeasonMovement.php SHA2568278d0a78df98a0ea1faed4393ce676934c0ee4fe7e0756db194bcf728b5c7e9",
+    "setup": "Pure in-memory seeded world; known league ranks; one lower\/upper English finalist against existing Euro club; prepareSuperLeagueExchange then apply; no HTTP\/.env\/account\/database",
+    "expected": "Every division preserves its original16club size",
+    "cases": [
+        {
+            "from": "Premier League",
+            "english_promoted": "England",
+            "relegated_country": "Scotland",
+            "sizes": {
+                "Premier League": 16,
+                "Championship": 16,
+                "League One": 16,
+                "League Two": 16,
+                "Euro Super League": 16
+            },
+            "national_promotions": 1,
+            "national_relegations": 0
+        },
+        {
+            "from": "Championship",
+            "english_promoted": "England",
+            "relegated_country": "Scotland",
+            "sizes": {
+                "Premier League": 15,
+                "Championship": 16,
+                "League One": 16,
+                "League Two": 16,
+                "Euro Super League": 16
+            },
+            "national_promotions": 1,
+            "national_relegations": 1
+        },
+        {
+            "from": "League One",
+            "english_promoted": "England",
+            "relegated_country": "Scotland",
+            "sizes": {
+                "Premier League": 16,
+                "Championship": 15,
+                "League One": 16,
+                "League Two": 16,
+                "Euro Super League": 16
+            },
+            "national_promotions": 1,
+            "national_relegations": 1
+        },
+        {
+            "from": "League Two",
+            "english_promoted": "England",
+            "relegated_country": "Scotland",
+            "sizes": {
+                "Premier League": 16,
+                "Championship": 16,
+                "League One": 15,
+                "League Two": 16,
+                "Euro Super League": 16
+            },
+            "national_promotions": 1,
+            "national_relegations": 1
+        }
+    ],
+    "result": "Invariant fails for lower-division English finalists already in domestic promotion candidates; Premier-origin control passes; not full season\/native\/API acceptance"
+}

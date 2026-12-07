@@ -1,6 +1,6 @@
 # Independent QA — first Apple foundation
 
-**Baseline:** `27cd7e2d591824e22e89175951d32a620ea6e780`. **Role/workspace:** independent QA, `delivery/qa-evidence`, isolated `work/agents/qa`. **Status:** planning checks prepared; no app candidate/build/device acceptance yet.
+**Baseline:** `27cd7e2d591824e22e89175951d32a620ea6e780`. **Role/workspace:** independent QA, `delivery/qa-evidence`, isolated `work/agents/qa`. **Status:** bounded candidate build/regression, source/contract and14replay-fixture checks executed; attributed coordinator browser subset and BUG-001 retest recorded. Coordinator Mac project-build/basic native replay smoke is recorded separately; iOS/simulator/device/full-journey acceptance remains open.
 
 This packet makes the first development handoff executable. It supplements [the complete journey design](../delivery/first-journey-and-qa.md), [backlog criteria](../delivery/backlog.md) and [planning review](../delivery/qa-planning-review.md). It does not replace any acceptance criterion or declare later features implemented.
 
@@ -41,3 +41,8 @@ Case links are coverage, not test results. Every applicable numbered AC gets its
 Browser/build/unit checks can demonstrate the candidate's portable presentation and contracts. They cannot prove Apple signing, native bridge, audio interruption, safe areas, simulator availability, physical-device frame pacing, VoiceOver touch use or purchases. Explicit `DEVELOPER_DIR` for the installed Xcode Beta may enable checks; default CLI selection and simulator service access must be investigated rather than called absent.
 
 The QA agent will independently attempt available build/browser/unit checks when the first candidate arrives, record exact results and defects, and retest corrections. Source-reference files stay immutable. No release or store action is part of this foundation packet.
+
+
+## Follow-on results
+
+See [first foundation review](first-foundation-review.md), [expanded fixture review](expanded-fixture-review.md) and [defects](defects.md). BUG-001 is closed on its exact corrected candidate after attributed coordinator browser retest and independent patch/build checks. BUG-002 is open on captured season movement; current16-club-world policy is independently confirmed, but lower-division European finalists can leave an upper division short. This does not change read-only fixture outcomes or imply full-world acceptance.

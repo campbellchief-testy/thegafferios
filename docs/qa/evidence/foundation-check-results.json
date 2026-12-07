@@ -72,5 +72,11 @@
       "focus-fix-build.log",
       "focus-fix-regression.log"
     ]
+  },
+  "coordinator_native_mac_smoke": {
+    "artifact": "coordinator-native-mac-smoke.json",
+    "scope": "actual Xcode UI project build and native Mac custom-scheme replay smoke",
+    "result": "pass on observed pre-modal-fix generated bundle",
+    "independent_qa_execution": false
   }
 }
