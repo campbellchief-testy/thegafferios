@@ -1,0 +1,48 @@
+{
+  "reviewer": "independent QA",
+  "status": "PASS bounded approveddependency/crypto scope; securityreleasegate remainsopen",
+  "source_hashes": {
+    "web/backend/composer.json": "2f7721ae730c2410d8a71a8598ca9b1af9f1b3c8f0e6fb40ac43b775a6745401",
+    "web/backend/composer.lock": "e40d4cf75187c14a223b83d0ae9daaa23c883104b9bb4419b92cda969cd86589",
+    "web/backend/tests/Unit/Application/Identity/AppleJwtDependencyTest.php": "325a83363fd69f453520e12054f863b8ad6f83a551391751183b77794a68c5d5",
+    "web/docs/runbooks/apple-jwt-dependency.md": "b1409c4885e57b578c5ee8d96ba259055785fa627ebda7e59cc2f64c3383f560",
+    "web/docs/runbooks/apple-jwt-dependency-audit.json": "25533a395797e922a515d01af4bd4454644d21c7bfcea8f1d39b99bbd08b47de"
+  },
+  "approved_constraint": "firebase/php-jwt exact7.2.2",
+  "installed_lock_version": "v7.2.2",
+  "independent_checks": {
+    "old_lock_package_records": 119,
+    "changed_or_removed_old_records": 0,
+    "sole_added_package": "firebase/php-jwt",
+    "all_five_candidate_hashes": "match",
+    "crypto_execution": "8tests38assertionsPASS252ms, actualinstalledlibrary, noLaravel/DB",
+    "crypto_log": "apple-jwt-dependency-independent.log",
+    "source_review": [
+      "TransientRSA2048/P256keygeneration",
+      "RS256/ES256actualJWKsignature roundtrips,64byteJOSEsignature",
+      "Tamper/wrongkey/unknownkid/publickeyHMACconfusion rejection",
+      "Exactexpiryboundary/no leeway; malformedJWKrejection",
+      "Testclock/leeway restored aftereachcase"
+    ]
+  },
+  "audit": {
+    "executor": "coordinator Composer audit; independentQA parsedrawJSON/verifiedpackagedIDs andhash",
+    "raw_source_sha256": "3b14650ee789d810d94c789a523a3d76c16dc3edeb70924ddf81f75f9978337f",
+    "existing_advisories": {
+      "laravel/framework": 18,
+      "symfony/http-kernel": 1,
+      "symfony/mailer": 2,
+      "symfony/routing": 2
+    },
+    "total_existing": 23,
+    "jwt_advisories_reported": 0,
+    "abandoned": [],
+    "status": "NOTCLEAN; existingadvisoriesunresolved release/securitygate",
+    "unrelated_upgrades_authorized": false
+  },
+  "limits": [
+    "No Appleclaim/rawJWT validation/authroute/session/account/grant implementation acceptance",
+    "No trustedprovider/keycache/nonce/audience/challengereplay proof",
+    "No realApple/UI/Keychain/nativejourney acceptance"
+  ]
+}
