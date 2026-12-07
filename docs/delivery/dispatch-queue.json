@@ -1,6 +1,6 @@
 {
   "standing_authorization": "Commit every delivery slice and keep coordinating/developing across M0-M9; final launch remains separately authorized.",
-  "integration_baseline": "49a788c9d6f9cd5e1269c0b083167b7f65aa3c30",
+  "integration_baseline": "9d7f0e77c88ab01838f8d680d50a0be226420124",
   "packets": [
     {
       "id": "FOUNDATION-001",
@@ -279,7 +279,7 @@
     {
       "id": "API-NATIVE-LOAD-FIXTURE-009",
       "owner": "backend,coordinator,QA",
-      "state": "Developer source frozen; independent seven pure-policy/syntax/lifecycle checks committed QA8ae7d6c integrated49a788c. Actual guarded host smoke pending serial slot; no real-wire pass claimed.",
+      "state": "Committed isolated540ecdc; actual coordinator Python HTTP fixture/relay smoke independently reviewed QA0fd5026:15 source hashes,seven delivery hashes,44 call records. Infrastructure only; native proof separate.",
       "tasks": [
         "TASK-005",
         "TASK-010",
@@ -294,7 +294,7 @@
     {
       "id": "NATIVE-LOAD-WIRE-010",
       "owner": "iOS,coordinator,QA",
-      "state": "Corrected three-file native candidate source-reviewed; compilation and actual controlled HTTP faults pending root serial slot and guarded fixture smoke. No UI or game-write enablement.",
+      "state": "Committed branch9bcb378 integratedmain9d7f0e7 after independent bounded PASS:seven actual native processes,68 assertions,46 relay calls,three planned SIGKILL boundaries; QA evidence packaging/commit pending at this checkpoint. No app write/UI/Keychain enablement.",
       "tasks": [
         "TASK-005",
         "TASK-007",
@@ -310,7 +310,7 @@
     {
       "id": "MATCH-INTENT-CORE-010",
       "owner": "backend,QA",
-      "state": "Ready for root activation: source-only while cache preparation holds heavy checks; commit only after scheduled focused verification and independent review",
+      "state": "Frozen five-file pure-helper/test/vector draft; developer59tests/273assertions pass, independent QA pending. No request/route/writer/schema/native unlock.",
       "tasks": [
         "TASK-004",
         "TASK-013",
@@ -321,6 +321,23 @@
       "vectors": "match-intent-vectors.json",
       "depends_on": [
         "API-MATCH-INTENT-ASSESSMENT-009"
+      ],
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "NATIVE-MANUAL-FOCUS-011",
+      "owner": "iOS,coordinator,QA",
+      "state": "Ready and handed to iOS: source inspection and classified native reproduction before any demonstrated correction",
+      "tasks": [
+        "TASK-006",
+        "TASK-007",
+        "TASK-008"
+      ],
+      "scope": "QA-SIM-FZ-01 through05: distinguish incomplete automation input from search correctness, inspect focus/keyboard viewport geometry, apply minimal proven cause correction if needed, browser regression and actual pinned native retest; preserve user zoom and web look",
+      "contract": "../qa/simulator-focus-zoom-followup.md",
+      "depends_on": [
+        "NATIVE-LOAD-WIRE-010"
       ],
       "commit_required": true,
       "whole_tasks_accepted": false
@@ -362,13 +379,18 @@
     "native_load_port_branch": "d989ee9",
     "native_load_port_qa": "68c169b",
     "native_fixture_source_qa_branch": "8ae7d6c",
-    "native_fixture_source_qa_main": "49a788c"
+    "native_fixture_source_qa_main": "49a788c",
+    "native_fixture_isolated": "540ecdc",
+    "native_fixture_smoke_qa": "0fd5026",
+    "simulator_recovery_preview": "b8d0c91",
+    "native_load_wire_branch": "9bcb378",
+    "native_load_wire_main": "9d7f0e7"
   },
   "environment_gates": [
-    "Heavy checks currently held for root serial slot while host system cache preparation runs; source inspection/editing continues. One simulator/device at a time on the 8GB Mac.",
-    "Simulator26.5 guest shut down normally after11-minute migration to isolate system cache preparation; no Gaffer iOS runtime acceptance. Read-only memory observation:8.5GiB swap, free percentage25 to49 after shutdown; no Neo-specific fault established.",
-    "Sanitized MobileCal watchdog evidence is an environment observation, not a Gaffer crash or game-test result.",
-    "Current actual Keychain/WK/UI/secure-randomness/iOS/device/full-journey and productionTLS gates remain separate from source/mock/localHTTP checks."
+    "Root serializes heavy checks and one simulator/device on the8GB host; no unrelated large suite repetition.",
+    "Simulator26.5 recovered and existing Preview0.1.0 launched; the observed binary is the older19:54 bridge build, not current load-target integration. Manual/replay subset only, no full match/final result.",
+    "Manual full-query delivery and focus-associated zoom/clipping need classified reproduction; automation truncation is not confirmed search-engine failure. No broad pinch-zoom disabling.",
+    "Actual current-target Keychain/WK privileged-frame/navigation/custom-scheme crypto, connected career, physical device, accessibility/performance and productionTLS gates remain open."
   ],
   "gating_decisions": [
     "All create/match/economy/season/manualsave/commerce command families remain disabled in native app.",

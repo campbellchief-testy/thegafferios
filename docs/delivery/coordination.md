@@ -15,24 +15,17 @@ Each commit uses a concrete subject and descriptive body stating the changed beh
 
 ## Current integrated status
 
-The current audited iOS checkpoint is `3f8fc64d6e379ba0fc269b13ccb42d3e3587f255`. It includes the full read-only PlayerGame port, restricted native bridge, actual pinned Mac build/manual/replay subset, tested durable load journal and independent corrected receipt evidence. The backend capability/proof remain on isolated commits`b1845aa`/`f4dd432`; the user's web checkout and frozen source are not silently changed or deployed.
+The audited iOS checkpoint is `9d7f0e77c88ab01838f8d680d50a0be226420124`. Native WIRE010 branch9bcb378/main9d7f0e7 has independent bounded PASS:seven processes,68 assertions,46 relay calls and three planned SIGKILL boundaries. QA evidence packaging is pending its own commit. Fixture backend540ecdc and its reviewed actual smoke QA0fd5026 remain isolated infrastructure evidence; no production deployment or changes to frozen source are implied.
 
-Journal90process/store checks and API00899realHTTP checks are bounded proofs, not an app load or whole game. NativeLoadFlow is integrated as b510475 with independent QA at3f8fc64 (89checks and Mac/iOS SDK typechecks). Its injected session port is not a production network adapter. The exact next integration scope is [NATIVE-LOAD-PORT-009](native-load-port-packet.md).
-
-After the Mac restart, the user returned and resumed delivery. The old simulator-contention hold no longer globally pauses work. Root schedules heavy checks serially on the8GB Mac and one simulator/device at a time; GUI/device/safe-area/Keychain/privileged-frame/randomness and connected first-journey gates remain explicitly open until actually executed.
+Actual private-port/temp-journal load proof is separate from app command exposure and real Keychain/WK/current-target/device acceptance. The older Preview0.1.0 binary ran on recovered simulator26.5 with an observed manual/replay subset, recorded at b8d0c91; it is not the current standalone load target.
 
 ## Current readiness and next queue
 
-The machine-readable [dispatch queue](dispatch-queue.json) records packet ownership and scope. Current assignments are:
+The [dispatch queue](dispatch-queue.json) records historical and current bounded packets. Immediate iOS work is [NATIVE-MANUAL-FOCUS-011](../qa/simulator-focus-zoom-followup.md), QA-SIM-FZ-01–05. Classify actual full-query input and focus geometry before choosing a fix. Preserve accessible user zoom and the actual web palette/monospace styling. Root coordinates actual simulator interaction and serialized checks; independent QA verifies the pinned correction or records automation-only limitations.
 
-| Packet | Owner | Next checkpoint and acceptance boundary |
-|---|---|---|
-| API-CSRF-004B | Backend + coordinator + QA | Probe committed isolated43a9b78 and independent source/evidence review integratedmain37b4352. Coordinator execution passed43checks against actual Laravel CSRF middleware: login/logout, stale tokens, restore, account isolation, expiry, revocation and suspension. This is local HTTP proof, not production TLS or native acceptance. |
-| NATIVE-SESSION-004A | iOS + QA | Deliver and commit testable native session/cookie policy core, then the trusted WebKit bridge. Explicit origin/cookie configuration, session-only secure storage and confirmed identity are prerequisites. Keep all career mutations and commerce disabled. |
-| API-INPUT-004 | Backend + QA | Committed isolated backend1dd1828 with56tests/757assertions and10compiler cases: corrected existing match input schema drift for friendly indexes, five-player bench and actual optional tactics. Use focused schema/compiler/controller checks without changing runtime routes. |
-| Native connected reads and first journey | Delivery manager + all roles | Activate only after the actual native session/bridge handoff and identity gates; then implement bounded saved-career read/selection/match/report/settlement packets with durable unknown-write recovery. Do not unlock all source-client writes at once. |
+Backend MATCH-INTENT-CORE-010 is frozen after developer59tests/273assertions; independent QA is next. It adds a pure canonicalizer and focused fixtures/tests only, with no writer/route/receipt capability. App load/resume exposure follows a separate reviewed integration packet after actual context/journal/security gates; other business writes remain disabled.
 
-The delivery manager coordinates the complete M0–M9 backlog, preserving dependency order and criterion-level evidence. It activates the next ready bounded packet after each committed handoff. Office/save/selection/report integration, markets/competitions/finances/living career, commerce and release verification remain in scope. Keep real weekly settlement and renewal/academy handlers in the first journey. A blocked environment affects its corresponding checks and does not stop independent ready work.
+The delivery manager continues all M0–M9 dependencies, preserving61 task groups and183 acceptance criteria. No whole gameplay task is accepted here. Keep real weekly settlement and actual renewal/academy decisions in the first journey. A bounded environment restriction does not stop independent ready work or create a new blanket approval stage.
 
 ## Acceptance and escalation
 
