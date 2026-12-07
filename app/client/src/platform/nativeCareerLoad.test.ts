@@ -213,6 +213,34 @@ describe("native-only ordinary career load capability", () => {
   });
 });
 
+describe("normal successful begin reply", () => {
+  it("accepts only the bounded committed acknowledgement result without confirmation material", async () => {
+    const f = fixture();
+    f.reply(confirmed);
+    await expect(f.load.begin(7)).resolves.toEqual(confirmed);
+    expect(f.request).toHaveBeenCalledExactlyOnceWith({
+      action: "beginCareerLoad",
+      accountID: 1,
+      epoch: 3,
+      careerID: 7,
+    });
+  });
+  it("rejects a late successful begin when its original account epoch changed", async () => {
+    const f = fixture();
+    f.request.mockImplementationOnce(async () => {
+      f.context({ ...owner, epoch: 4 });
+      return confirmed;
+    });
+    await expect(f.load.begin(7)).rejects.toMatchObject({ status: 409 });
+    expect(f.request).toHaveBeenCalledTimes(1);
+  });
+  it("cannot borrow a completed receipt token as a successful begin result", async () => {
+    const f = fixture();
+    f.reply({ ...confirmed, confirmationID: "A".repeat(43) });
+    await expect(f.load.begin(7)).rejects.toMatchObject({ status: 502 });
+  });
+});
+
 describe("coherent Office hydration", () => {
   function reads(versions: number[]) {
     let index = 0;

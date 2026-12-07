@@ -1121,7 +1121,9 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
         const state = await loadCapability.begin(item.id);
         if (!mounted.current) return;
         setNativeLoad(state);
-        setStatus("Load submitted. Check saved load to verify the outcome.");
+        // Only this still-live deliberate begin reply carries the normal-success authority.
+        if (state.phase === "confirmed" && state.canResume) await openCareer(item, true);
+        else setStatus("Load submitted. Check saved load to verify the outcome.");
       } else if (action === "check") {
         setNativeLoad(null);
         const state = await loadCapability.check(item.id);

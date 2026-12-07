@@ -28,6 +28,7 @@ const career = {
   manual_saves: [],
 };
 const query = new URLSearchParams(window.location.search);
+let epoch = 3;
 if (query.has("confirmed"))
   load = { ...load, careerID: 7, phase: "consumed", canResume: true };
 const reads: Record<string, unknown> = {
@@ -54,7 +55,7 @@ Object.assign(window, {
               role: "player",
               account_state: "active",
             },
-            epoch: 3,
+            epoch,
             uncertainAuthentication: false,
             domainWritesEnabled: false,
           };
@@ -72,6 +73,14 @@ Object.assign(window, {
             canCheckReceipt: true,
           };
           reads["/me/credits"] = { balance: 499, unlimited: false };
+          if (query.has("normal") || query.has("stale-begin"))
+            load = {
+              ...load,
+              phase: "confirmed",
+              canCheckReceipt: false,
+              canResume: true,
+            };
+          if (query.has("stale-begin")) epoch = 4;
           return load;
         }
         case "checkCareerLoadReceipt": {

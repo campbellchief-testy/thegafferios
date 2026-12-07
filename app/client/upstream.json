@@ -30,14 +30,15 @@
     {
       "path": "PlayerGame.tsx",
       "sha256": "c650687fed7d1d5e9c4933efabb0028c1a61dfd09a2ba6788ab4f02ed49d86d1",
-      "runtime_sha256": "4a5e4b2eccf7c38c80782fafc951236abf273df8c3c74a6e0f2f2f799032d7e3",
+      "runtime_sha256": "f617678154347ddd493199838d2e336b8001448e42e41f96cef3395fdba2886f",
       "status": "adapted",
       "adaptations": [
         "Replace module-local fetch/CSRF/document.cookie with an injected request boundary and enforce read-only routing inside the actual component even for a raw provider.",
         "Keep all mutations disabled pending native session and operation-specific recovery UI; no GET or legacy uncertain-state reset calls the transport acknowledgement.",
         "Remove Stripe payment-return effect and replace checkout with an unavailable status; store buttons are disabled and prices are labelled web reference values.",
         "Export the existing UserManual renderer for disconnected help; manual content remains unchanged.",
-        "NATIVE-CAREER-LOAD-015: remove legacy paid POST/JS UUID from openCareer; deliberate Save Room begin/check/continue/resume capability; no automatic hash/library load; seven existing projections bracketed by native continuation version with independent current wallet and account/epoch checks; account/epoch scoped drafts/replay and stale unmount guards."
+        "NATIVE-CAREER-LOAD-015: remove legacy paid POST/JS UUID from openCareer; deliberate Save Room begin/check/continue/resume capability; no automatic hash/library load; seven existing projections bracketed by native continuation version with independent current wallet and account/epoch checks; account/epoch scoped drafts/replay and stale unmount guards.",
+        "NATIVE-SUCCESS-FLOW-017: only the original live explicit begin reply phase confirmed/canResume sequences one free hydration; status/check/restored journal never opens automatically and read failure offers explicit free Resume."
       ]
     },
     {

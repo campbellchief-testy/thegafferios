@@ -107,3 +107,55 @@ test("unresolved observation cannot acknowledge and unsupported capability canno
   ).toHaveCount(0);
   expect(await actions(page)).toEqual(["careerLoadStatus"]);
 });
+
+test("direct successful Load reply sequences one free resume; failed reads require a new free tap", async ({
+  page,
+}) => {
+  await page.goto("/e2e/native-load.html?normal=1");
+  await page
+    .getByRole("button", { name: "Load career · 1 credit", exact: true })
+    .click();
+  await expect(
+    page.getByText(
+      "Career reads unavailable. Resume saved career again for free.",
+    ),
+  ).toBeVisible();
+  expect(await actions(page)).toEqual([
+    "careerLoadStatus",
+    "beginCareerLoad",
+    "resumeCareerWithoutCharge",
+  ]);
+  await expect(
+    page.getByRole("button", { name: "Check saved load", exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Continue to career", exact: true }),
+  ).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Resume saved career", exact: true })
+    .click();
+  await expect
+    .poll(
+      async () =>
+        (await actions(page)).filter(
+          (action) => action === "resumeCareerWithoutCharge",
+        ).length,
+    )
+    .toBe(2);
+  expect(
+    (await actions(page)).filter((action) => action === "beginCareerLoad"),
+  ).toHaveLength(1);
+});
+
+test("account epoch changing during successful begin revokes the old click before free resume", async ({
+  page,
+}) => {
+  await page.goto("/e2e/native-load.html?stale-begin=1");
+  await page
+    .getByRole("button", { name: "Load career · 1 credit", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Game connection", exact: true }),
+  ).toBeVisible();
+  expect(await actions(page)).toEqual(["careerLoadStatus", "beginCareerLoad"]);
+});
