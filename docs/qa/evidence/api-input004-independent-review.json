@@ -1,0 +1,23 @@
+{
+  "commit": "1dd18289d1e9ecf542e393e917d580602c937b9e",
+  "scope": "independent QA source/validator review and focused controller/compiler execution",
+  "all_paths_unchanged": true,
+  "changed_existing_schemas": [
+    "PlayMatchInput"
+  ],
+  "new_schemas": [
+    "MatchTacticsInput",
+    "PlannedMatchSubstitutionInput"
+  ],
+  "files_sha256": {
+    "web/contracts/openapi.json": "401aee285d69c956373c46ba337f7164144172dc533e9c7c08bfafdbf02711f0",
+    "web/frontend/src/api/generated.ts": "c45676ed5d92df62074c542dd58896d7d3f0b52a1bb3be9af36992844cb00141",
+    "web/backend/tests/Feature/Api/V1/ApiContractTest.php": "f35114d1f692cad414e3d980d735b3039e35a7015bf4db3db98190d62ca5fed8",
+    "web/tools/test_generate_openapi_types.py": "3688ca19b3175cf201a72a3cb81de57badaf314a9d19559dba482fefe33d0126"
+  },
+  "limits": [
+    "TS cannot encode numeric/array bounds or cross-plan distinctness.",
+    "Schema describes intended typed tactical override objects; Laravel array rules also accept some unstructured PHP-array inputs, which normalize/default on server.",
+    "No new runtime endpoint, native match delivery or full-game acceptance."
+  ]
+}

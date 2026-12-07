@@ -56,3 +56,5 @@ See [first foundation review](first-foundation-review.md), [expanded fixture rev
 - [Eight existing API operations and generated nullable types](api-contracts-003-review.md): independent 26 controller cases/184 assertions plus seven compiler cases; BUG-004 map correction verified.
 
 - [Real HTTP session and CSRF review](session-004-http-review.md): coordinator43checks passed; independent source/evidence and cookie-parser review passed; native execution remains separate.
+
+- [Match-input contract correction](api-input004-review.md): independent four controller cases/33assertions and ten compiler cases pass on1dd1828.
