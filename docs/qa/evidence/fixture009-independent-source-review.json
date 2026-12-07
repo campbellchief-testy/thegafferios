@@ -1,0 +1,28 @@
+{
+  "scope": "FIXTURE009 independent source/pure-boundary review only; service smoke pending coordinator",
+  "candidate_path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/backend-live",
+  "candidate_base": "f4dd4320a8a1b062e6c21c3c655caa239806b800",
+  "source_sha256": {
+    "web/tools/native_load_fixture.py": "b600c0306d4fcaf9c7f14957806e779ed34170568b52a61a0241db285f2f9be7",
+    "web/tools/native_load_relay.py": "ec551e709b8ad4875a36a370203e3e7ba3117499f724ef00ea2fc68bfaf55b9b",
+    "web/tools/test_native_load_relay.py": "7ac6a636fc38adce3300342acb82d7dd15ace3ac700c7da5b21ab1aad99edfff",
+    "web/tools/test_real_session.py": "8757e3d5e897289b19256c9edcd2d7a8d90ed730f83b4cdca460e8e15a9bcdc0",
+    "web/tools/session_probe.php": "f7d49a71c5d8d0dc2b9cf41690288e9675c6993eec52a6efe41772d3c6989687"
+  },
+  "contract_sha256": "51472555631154295b79dbfde618b9cc3e57705e83fe8dd6942b4b41a73976c6",
+  "independent_checks": {
+    "pure_policy_tests": 7,
+    "exit_code": 0,
+    "Python_AST_syntax_files": 4,
+    "PHP_syntax_files": 1,
+    "server_bindings": 0,
+    "application_or_database_boots": 0,
+    "compilers": 0
+  },
+  "source_review": "Native-onlyTERMhandlerbeforetemporary/setup;nullablePopeninsidefinally;gracefulSTDIN/signalstop, relayclosedbeforefinalDBsnapshot andupstreamshutdown; existingservebranchpreserved. Fixedloopbackroute/body/Host/framing/headerguards, no publicfaultcontrol, everytargetattemptcounted/repeatsdropped.",
+  "limits": [
+    "Actual lifecycle/signal/HTTP behavior not independently executed.",
+    "Coordinator smoke, actual Foundation, journal/process recovery and app/device/Keychain/WK acceptance remain open.",
+    "ForcedSIGKILL requires coordinator-owned process-group cleanup."
+  ]
+}
