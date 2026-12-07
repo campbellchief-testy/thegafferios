@@ -1,0 +1,9 @@
+# APPLE014C standalone native core review
+
+PASS for the frozen six-file Foundation/CryptoKit DTO and injected-driver coordinator. QA compiled an exact temporary copy and independently executed134 checks; [the evidence](evidence/apple014c-independent-review.json) pins every source hash and [the log](evidence/apple014c-independent-tests.log) records the result. The runner compiles for arm64macOS14. The developer's separate iOS17simulator SDK typecheck is attributed, not an independent runtime pass.
+
+Two source-review findings were corrected before the first compile. Cancellation during the initial wallet read or an explicit free wallet retry now preserves the already-confirmed account as authenticatedWalletUnavailable; it cannot imply that an earlier exchange never committed. Before-exchange cancellation and post-dispatch/pre-identity uncertainty remain distinct. Timestamp parsing now checks anchored syntax and Gregorian calendar components, with impossible-date/trailing-data negatives. No compiled red test is claimed for these pre-freeze source findings.
+
+Focused checks cover three synthetic nonce vectors, exact typed-object fields, nullable profile, current wallet/history shape, numeric-versus-boolean confusion, credential/error redaction, context/attempt guards, cancellation and explicit wallet-only retry. The core has no domain-journal reference or automatic code/exchange retry. Current wallet data remains authoritative; a returning account need not have500.
+
+This model is not linked into the app target. The actual broker must intentionally bind/commit its authentication epoch, and the future HTTP codec must reject duplicate raw JSON keys and enforce encoded limits. Actual Apple provider verification, registration/+500 transaction, AuthenticationServices UI, signing/capability, real session/Keychain/process restoration and connected-game journey remain open. Dictionary tests and an injected driver do not close those gates.

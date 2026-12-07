@@ -1,0 +1,55 @@
+{
+  "reviewer": "independent QA",
+  "status": "PASS standalone typedDTO/injectedcoordinator only",
+  "source_hashes": {
+    "NativeAppleAuth/AppleAuthModels.swift": "4f515bb43ea98a73c23b9d6d15ee01104f21cff5b739523a1b8d5a04f41afe43",
+    "NativeAppleAuth/AppleAuthCoordinator.swift": "f91b2f291020b15e74c946aab95b22ac3045ecd38cd90e7219b0bcb53381792a",
+    "NativeAppleAuth/README.md": "17dcb732bb3bca211f3f488c2d0a07b72aa12f32e51aef6a3c1be38f7aac455e",
+    "NativeAppleAuthTests/AppleAuthTests.swift": "ef2cd57252e845e9889a07c38f61bdc4f1d20cf8b39eed004738405001271625",
+    "NativeAppleAuthTests/nonce-vectors.json": "7ab34ea792e9ab2f379c4edae72bfded523412e9287415af42c7252dec6d32f3",
+    "test-native-apple-auth.sh": "891cb4fca738f60d58abff4a7514869dd2df720e12c675882b2788c8b4dec556"
+  },
+  "execution": {
+    "actor": "independent QA",
+    "candidate": "Temporary exactcopy of sixfrozen files, no app/broker/project changes",
+    "command": "DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer ./test-native-apple-auth.sh",
+    "result": "PASS134checks",
+    "target": "arm64macOS14SDK compiled runner",
+    "log": "apple014c-independent-tests.log"
+  },
+  "source_findings_resolved_before_first_compile": [
+    {
+      "finding": "Cancellation after verified identity/wallet read reset to pre-exchange cancelled state",
+      "resolution": "Retain acceptedAccount and authenticatedWalletUnavailable for firstwallet/retry cancellation; preexchange cancel distinct from postdispatch/preidentity uncertainty",
+      "evidence": "Delayedwallet and explicitwalletretry cancellation regressions pass"
+    },
+    {
+      "finding": "ISO8601DateFormatter alone did not establish strict calendar/full-string parsing",
+      "resolution": "Anchored timestamp syntax plus Gregorian component roundtrip; impossiblecalendar/trailingjunk negatives pass",
+      "evidence": "Typedchallenge andwallethistory date regressions"
+    }
+  ],
+  "reviewed": [
+    "Canonicalnonce vectors and strictCFBoolean/integer rejection",
+    "Exactobjectfieldsets/nullableprofile/currentfourfieldwallet/history",
+    "Privatecredential descriptions and safeenumdriverfailure canaries",
+    "Attempt/server/client/epoch/scene guards around awaited results",
+    "No automatic exchange/code retry or domainjournal API",
+    "Matchingidentity separate from authoritative freshwallet; returning balance never assumes500"
+  ],
+  "developer_attributed_checks": [
+    "Release iOS17simulator SDK source typecheck exited0"
+  ],
+  "limits": [
+    "No actualHTTPcodec duplicateJSON/encodedbodylimit acceptance",
+    "No real broker/session/Keychain/AuthenticationServices UI/capability integration",
+    "No AppleJWT/provider/registrationgrant/deletionpolicy acceptance",
+    "No app firstplayable journey acceptance"
+  ],
+  "post_test_documentation_review": {
+    "executed_copy_readme_sha256": "a441de7e2444a05a7213b13f3dd91b255fe19862354917f365fe2774d6ae3d50",
+    "final_readme_sha256": "17dcb732bb3bca211f3f488c2d0a07b72aa12f32e51aef6a3c1be38f7aac455e",
+    "change": "README only records134 independent PASS and keeps iOS SDK developer-attributed; all five executable/test/vector files unchanged",
+    "rerun": "Not needed for attribution-only document update"
+  }
+}
