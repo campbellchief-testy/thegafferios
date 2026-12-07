@@ -72,3 +72,5 @@ See [first foundation review](first-foundation-review.md), [expanded fixture rev
 - [Native read-only bridge checkpoint](native-bridge-review.md): independent103native/211client checks, build andSDKsourcechecks; actualWK/Keychain/customscheme/nativeUI gatesopen.
 
 - [Fresh bridge Mac UI subset](native-bridge-mac-ui-review.md): coordinatorXcodeMyMacbuild/runtime, unconfiguredsheet/manual/retroplayback observed; independent7source/21assethashchecks, no connectedKeychain/iOS acceptance.
+
+- [Durable load-intent core](native-journal-review.md): independent90realfile/process checks andSDKtypechecks againstshared005vectors; no dispatch/app/network integration.

@@ -1,0 +1,2 @@
+Journal durable, receipt, crash and corruption checks passed; testing inaccessible store.
+PASS native load journal: 90 checks; real temporary atomic files and SIGKILL subprocess boundaries. No network dispatch, device protection or physical-power-loss claim.

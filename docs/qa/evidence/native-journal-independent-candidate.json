@@ -1,0 +1,33 @@
+{
+  "candidate_base": "127dc12aca7754a764614a98eaf0e9111cf78243",
+  "candidate_path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/ios/app/apple",
+  "qa_frozen_copy": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/qa-load-journal-final",
+  "source_sha256": {
+    "NativeJournal/LoadIntent.swift": "028e75ec8f118bdbb90befcae6fdd62acb5a05ebac3b068dfa11a5100c360c68",
+    "NativeJournal/LoadJournal.swift": "5339592a4e1803d0708a6a32db49dd3aa962c9282151c11ab721de1a0f7da9c1",
+    "NativeJournal/AtomicJournalFile.swift": "8e5f528fa0e11bcdd7c592eb13314dd50795f0942305e0dc2d3826548a54b5d0",
+    "NativeJournal/LoadReceipt.swift": "41c3ed00c6821807b3995d057351652ac103414947c645445a73a599ac731aa1",
+    "NativeJournalTests/JournalTests.swift": "085bf0bb6db1f864c4a6a4fa84ba2d828d7b79d7288e845de18a3675867b0bd6",
+    "NativeJournalTests/load-intent-vectors.json": "bda4b4ce83ae7f5a629dfa6c5ab77f4ff20f3b0af8d006411da4847967bd39e0",
+    "test-native-journal.sh": "d8e82dbdb382c2aeec65587d3cccf85df3aa8d993bec4df0221ce25caad4c817"
+  },
+  "contract_checkpoint": "2d65bc9",
+  "contract_sha256": {
+    "load-receipt-contract.md": "b04e83997c908cab8fd5472451fa0460c6da7bed8551a6ace5bb48f475645235",
+    "pending-journal-packet.md": "d0e5e1f282231591c904d9b3cdb6e323395bf840084f571328a327a32a50ae63",
+    "load-intent-vectors.json": "bda4b4ce83ae7f5a629dfa6c5ab77f4ff20f3b0af8d006411da4847967bd39e0"
+  },
+  "independent_execution": {
+    "real_temporary_files_and_SIGKILL_process_checks": 90,
+    "runner_exit_code": 0,
+    "network_dispatches": 0,
+    "release_Mac14_SDK_typecheck_exit_code": 0,
+    "release_iOS17sim_SDK_typecheck_exit_code": 0
+  },
+  "review": "Atomicfileflock/fsync/rename/directoryfsync; context/revision/latestobservation andexactcompletedreceipt ack matchfrozen005; restoredprepared neverdispatchauthorized.",
+  "limits": [
+    "No app/project/bridge/network integration or load enablement.",
+    "No iOS/deviceDataProtection or physical-power-loss proof.",
+    "Knownrejection retainsblockedintent withoutrelease by explicitcorecontract."
+  ]
+}
