@@ -64,3 +64,5 @@ See [first foundation review](first-foundation-review.md), [expanded fixture rev
 - BUG-005 corrected candidate: independent eight regression cases/67assertions plus reviewed coordinator72HTTP checks; [exact evidence](evidence/bug005-independent-review.json).
 
 - [Native restricted session core](native004-core-review.md): independent86checks, threeQA-authored fault paths and iOSSDK typecheck; actualKeychain/WK/live/nativejourney gates remain open.
+
+- [Real friendly/report HTTP proof](api006-friendly-http-review.md): reviewed coordinator85checks with25sourcehashes; oneauthoritativefriendly/headadvance, no native/fulljourneyacceptance.

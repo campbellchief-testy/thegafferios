@@ -94,7 +94,7 @@ The existing not-found renderer now accepts HttpException only when status404 an
 
 ## BUG-006 — native draft treats normalized post-dispatch authentication500 as a known outcome
 
-**Severity:** P1 session recovery candidate; no deployed user affected. **Owner:** iOS developer. **Status:** corrected frozen candidate independently verified; awaiting commit identity.
+**Severity:** P1 session recovery candidate; no deployed user affected. **Owner:** iOS developer. **Status:** closed on native core commit `fbd50be`, integrated by coordinator as `6db2ec7`, after independent frozen-candidate verification; actual native storage/bridge/live gates remain open.
 
 An independently compiled Foundation URLProtocol probe bootstraps a private jar, then returns a well-formed JSON500 for dispatched login. The current actor returns a reply while uncertainAuthentication remains false, because only thrown errors enter its post-dispatch uncertainty guard. A server can commit login/logout and subsequently return500. Mark these outcomes unknown and prevent retry until explicit identity/session handling; apply to both sign-in and logout. This is not a claim that a live server returned such a fault.
 
