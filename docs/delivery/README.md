@@ -1,5 +1,8 @@
 # Delivery manager's first assignment — The Gaffer Apple game
 
+**Current product override DEC-013:** native Sign in with Apple only; verified new app accounts are active automatically and receive500 load-game credits once from an atomic server ledger grant. No manual approval or app password flow; existing blocked/deleted identities and balances are preserved. See [Apple sign-in contract and dispatch](apple-sign-in-contract.md). Historical password/approval evidence is reusable infrastructure, not final Apple sign-in acceptance.
+
+
 **Revision:** 1.0, 7 December 2026. **Status:** baseline committed, team active and bounded delivery slices being committed and integrated. Full task acceptance remains evidence-gated. The delivery manager has started and produced this planning baseline. No developer implementation, runtime QA, integration branch, app build or release is claimed complete.
 
 The package turns the current full game, manual, visual and migration specifications into **61 requirement-sized task groups with 183 explicit acceptance criteria, ten milestones and coordinated role packets**. The captured source manifest is the fixed baseline; old web proposals are classified instead of silently adopted. Requirement IDs remain stable when tasks are later split.
@@ -10,7 +13,7 @@ The package turns the current full game, manual, visual and migration specificat
 | [Delivery backlog](backlog.md) | Owner, dependencies, criteria, QA case and verification/handoff for every task |
 | [Milestones](milestones.md) | M0–M9 outcomes/gates mapped to P0–P9 and N0–N9 |
 | [Coordinated assignments](assignments.md) | Initial role packets, repository/isolation boundaries, API agreements and dispatch readiness |
-| [First journey and QA design](first-journey-and-qa.md) | Real approved career → watched match → genuine account/decisions → saved Office, with failure/device variants |
+| [First journey and QA design](first-journey-and-qa.md) | Apple-verified autoactive500-credit career → watched match → genuine account/decisions → saved Office, with failure/device variants |
 | [Decisions and risks](decisions-and-risks.md) | Settled scope, owned open gates and mitigations without invented access/schedule |
 | [Defects, evidence and progress](registers.md) | Initially empty runtime registers and honest planning-versus-implementation baseline |
 | [QA planning review](qa-planning-review.md) | Independent review/findings; supplied by coordinator/reviewer, not the delivery manager's self-certification |
@@ -23,3 +26,5 @@ Complete independent criteria review (TASK-001), establish reproducible iOS base
 Source precedence, complete player scope, green/Retro look, fixed longer highlights, compact routine full-time flow, free saved-state refresh, different system clocks and batch-only live changes remain explicit criteria. Backend feature tasks mean verify/reuse current authoritative behavior and address demonstrated Apple gaps; they do not start a duplicate engine project.
 
 Current execution: [continuous coordination and slice commits](coordination.md), [dispatch queue](dispatch-queue.json), [independent QA](../qa/README.md), [API contracts](../contracts/README.md) and [application foundation](../../app/README.md).
+
+Current account delivery: [APPLE-AUTH-014](apple-sign-in-contract.md). Stable61task/183criterion catalogue is amended under DEC013; existing historical QA is preserved and does not approve the revised Apple/grant requirements.

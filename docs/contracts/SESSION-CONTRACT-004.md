@@ -1,5 +1,8 @@
 # SESSION-CONTRACT-004 — reuse the existing Laravel session through a native HTTP broker
 
+**Superseded for final app login by DEC-013:** [APPLE-AUTH-014](../delivery/apple-sign-in-contract.md) requires native Sign in with Apple, verified new-app autoactivation and500 once-only server registration credits. Email/password login and manual approval below describe historical/test transport only; keep their evidence intact. The private cookie/CSRF/Keychain/epoch owner may be reused after a verified Apple exchange. No Apple provider/grant acceptance is implied.
+
+
 **Recommendation:** implement a bounded native `URLSession` cookie/CSRF broker behind the bundled WebKit game. Reuse the actual Laravel web session guard and current routes. Do not add Sanctum, invent bearer endpoints, weaken CSRF, or rely on direct cross-origin JavaScript fetch from `gaffer://app`.
 
 **Status:** implementation recommendation/contract for coordinated review, not an observed working native login. Installed Laravel framework is13.37.0. The source checkout remains clean at the captured3b baseline; isolated BUG-002 fix and API-contract changes are not deployed by this decision. The root has proved the bundled Mac WebKit prototype builds/runs, not that account/network integration works.

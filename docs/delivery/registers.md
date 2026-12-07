@@ -1,5 +1,8 @@
 # Delivery status, defects and bounded evidence
 
+**Current product override DEC-013:** native Sign in with Apple only; verified new app accounts are active automatically and receive500 load-game credits once from an atomic server ledger grant. No manual approval or app password flow; existing blocked/deleted identities and balances are preserved. See [Apple sign-in contract and dispatch](apple-sign-in-contract.md). Historical password/approval evidence is reusable infrastructure, not final Apple sign-in acceptance.
+
+
 **Checkpoint:** 7 December 2026, iOS base `66759563accec425d8d3e924bdfd18eadb26e171`. Continuous delivery is active and every completed slice/fix is committed; frozen candidates remain unaccepted until their scheduled checks and commits. This current register supersedes the historical planning narrative retained below. No whole implementation task, connected-career journey, iOS/device test matrix or release is accepted.
 
 ## Current observed defect summary
@@ -137,3 +140,9 @@ Wire code9bcb378→9d7f0e7 and QA72d5633→e10e970 are committed. CORE010 code i
 FOCUS011 now has a separately activated DEBUG-only standard WKWebView.isInspectable prerequisite. Source indicates a possible11.52px inherited input font; actual computed metrics/reliable full query are required before a CSS correction. No viewport override, release inspection flag or generic bridge is authorized by this packet.
 
 The [updated milestone path](milestones.md) sequences current-target identity/library/free reads, then a separately gated deliberate native load/resume UI, then attributable match and real ledger/decision continuation. The next read-only integration packet is preparation only until its exact implementation ownership is frozen. Actual Keychain/WK/device and full JOURNEY-001 gates stay open.
+
+## Checkpoint012 — product account override and current bounded work
+
+DEC013 now supersedes native approval/password signup with Apple-only authorization, verified new-app autoactivation and500once server-ledger registration allocation. App implementation/actual provider/500 grant remain open; prior password/CSRF/wire proofs retain original scope only. TASK010/011/014 and account/commerce/manual criteria are amended without changing task/test IDs. Existing balances/web approval are unchanged.
+
+READ012 fixture6521640 with QA7303388 and current Debug inspection QA3bfcb99 are committed bounded infrastructure/inspection checkpoints. Focusfontfix source/browser work has two browser passes; root’s post-fix native geometry remains pending at this document baseline. MATCH013 contract QA is passed and isolated firstfriendly writer development is active; broad fixtures/locking/provider/native journey gates stay open. Subsequent focus/contract commits arriving during this docs slice must be integrated without overwriting their files. No full milestone or first journey accepted.

@@ -15,11 +15,11 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§§1–3,12"
+          "\u00a7\u00a71\u20133,12"
         ],
         [
           "../The_Gaffer_Agentic_Development_Team.md",
-          "§§3,6,8"
+          "\u00a7\u00a73,6,8"
         ]
       ],
       "criteria": [
@@ -53,11 +53,11 @@
       "sources": [
         [
           "../The_Gaffer_Agentic_Development_Team.md",
-          "§4"
+          "\u00a74"
         ],
         [
           "../The_Gaffer_iOS_Delivery_Plan.md",
-          "P0; §7"
+          "P0; \u00a77"
         ]
       ],
       "criteria": [
@@ -92,11 +92,11 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§1"
+          "\u00a71"
         ],
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "§§5,12"
+          "\u00a7\u00a75,12"
         ],
         [
           "../../native-macos-ios-packaging-migration-plan.md",
@@ -135,7 +135,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§§2,7,11"
+          "\u00a7\u00a72,7,11"
         ],
         [
           "../../native-macos-ios-packaging-migration-plan.md",
@@ -143,7 +143,7 @@
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "§§9.2.4,9.12"
+          "\u00a7\u00a79.2.4,9.12"
         ]
       ],
       "criteria": [
@@ -178,15 +178,15 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§§4–11"
+          "\u00a7\u00a74\u201311"
         ],
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "§12"
+          "\u00a712"
         ],
         [
           "../The_Gaffer_iOS_Delivery_Plan.md",
-          "§§3–5"
+          "\u00a7\u00a73\u20135"
         ]
       ],
       "criteria": [
@@ -222,15 +222,15 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "§§1–4"
+          "\u00a7\u00a71\u20134"
         ],
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§3"
+          "\u00a73"
         ]
       ],
       "criteria": [
-        "Computed game tokens equal all nine values in visual §2, with Courier New/monospace 15px/1.4 reference styling, square controls, numbered panel titles, gold Continue and visible gold focus; starter-theme black text never appears on green panels.",
+        "Computed game tokens equal all nine values in visual \u00a72, with Courier New/monospace 15px/1.4 reference styling, square controls, numbered panel titles, gold Continue and visible gold focus; starter-theme black text never appears on green panels.",
         "Save-room/Office/table/dossier/dialog examples match the specified composition at review widths; no clipped heading or page overflow, and loading/empty/error/pending/completed/stale states have labelled content.",
         "Capture matched static reference/Apple images with identical content and logical viewport; document safe-area/font differences rather than masking missing elements."
       ],
@@ -263,11 +263,11 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§§1,3,11"
+          "\u00a7\u00a71,3,11"
         ],
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "§§5,11"
+          "\u00a7\u00a75,11"
         ],
         [
           "../../native-macos-ios-packaging-migration-plan.md",
@@ -314,11 +314,11 @@
         ],
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "§§6–12"
+          "\u00a7\u00a76\u201312"
         ],
         [
           "../../native-macos-ios-packaging-migration-plan.md",
-          "N2.1–N2.3"
+          "N2.1\u2013N2.3"
         ]
       ],
       "criteria": [
@@ -353,7 +353,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§1"
+          "\u00a71"
         ],
         [
           "../The_Gaffer_iOS_Delivery_Plan.md",
@@ -378,7 +378,7 @@
     {
       "id": "TASK-010",
       "requirement": "REQ-API-003",
-      "title": "Implement approved-account native sessions and revocation",
+      "title": "Implement verified Apple accounts, automatic activation and secure sessions",
       "owner": "Backend developer",
       "milestone": "M2",
       "dependencies": [
@@ -388,29 +388,33 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§11"
+          "\u00a711"
         ],
         [
           "../../native-macos-ios-packaging-migration-plan.md",
           "N3.1,N8.2"
+        ],
+        [
+          "apple-sign-in-contract.md",
+          "DEC-013; APPLE-AUTH-014"
         ]
       ],
       "criteria": [
-        "Approved account signs in; pending/rejected/suspended accounts cannot access gameplay; another account cannot read/mutate careers, snapshots, wallet, orders or entitlements by changing IDs.",
-        "Use an agreed native session/refresh contract and Keychain-backed credentials; expire/rotate/revoke correctly, including reset/suspension/account switch, without exposing tokens in logs or ordinary local storage.",
-        "Web cookie/CSRF behavior remains compatible; native auth and revocation tests cover concurrent refresh, expired session and revoked credentials. A live-backend change is implemented only under a separately scoped file/branch assignment."
+        "Native registration/sign-in uses server-verified Sign in with Apple: validate trusted signature/key/algorithm, issuer, configured audience, time, one-use challenge/state/nonce and authorization code; bind a unique verified issuer/subject, never email. A genuinely new eligible app identity is active immediately without manual approval, with account/wallet and one authoritative +500 registration ledger grant committed atomically; no session before commit. Missing name/email or private relay is supported without fabricated profile/password. Existing banned/suspended/rejected/deleted identities cannot be reactivated/recreated; owner isolation covers careers, snapshots, wallet, orders and entitlements.",
+        "Reuse an agreed private native app-session/CSRF contract after Apple exchange; Keychain-backed app credentials and server-only Apple signing/refresh secrets never enter JS/logs/ordinary storage. Restore validates app identity and Apple credential state; expiry, suspension, revocation, deletion and account switch invalidate access and stale replies without clearing unresolved domain journals. Invalid/cancelled/unknown Apple authorization never fabricates login or automatically repeats an exchange.",
+        "Original web password/approval/CSRF behavior remains compatible. Duplicate/concurrent callback or fresh sign-in/reinstall/device change yields one account and one500 grant; grant/identity failure rolls back, existing balances are unchanged and no retroactive grant occurs. Tests cover replay/code reuse, wrong claims/nonce, email collision/no auto-link, unavailable verification, session rotation/revocation and500\u2192499 ordinary-load/free-refresh invariants. Backend changes require a named isolated scope; controlled password/stub proofs are not actual Apple/provider/Keychain acceptance."
       ],
-      "fixture": "",
-      "method": "API/security tests + native Keychain/device verification",
+      "fixture": "APPLE014 new/returning/blocked/deleted subject, relay/missing-profile, duplicate/concurrent callback, rolled-back grant, native cancel/revoke, existing web compatibility",
+      "method": "server identity/replay/atomic ledger matrix + native AuthenticationServices/Keychain/current-target verification",
       "status": "In progress",
       "qa_case": "TEST-010",
       "evidence": [],
       "progress": {
-        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
-        "verified_scope": "Existing cookie/CSRF/native broker contract selected for bounded implementation; actual controlledLaravelHTTP43 checks passed and independently source/evidence reviewed. Native cookie/Keychain/bridge/production TLS/device-sessionmanagement remain open.",
+        "checkpoint_base": "3bfcb9999c6f1ca657965cbf80d71dc8c276702d",
+        "verified_scope": "Prior cookie/CSRF/native journal/wire proofs remain reusable test infrastructure. DEC013 supersedes final password/approval sign-in; Apple provider/native autoactivation/500 grant implementation and acceptance remain open.",
         "evidence": [
           "../qa/session-004-http-review.md",
-          "../qa/session-004-checkset.md"
+          "../qa/native-load-wire-review.md"
         ],
         "whole_task_accepted": false
       }
@@ -418,7 +422,7 @@
     {
       "id": "TASK-011",
       "requirement": "REQ-PLAT-004",
-      "title": "Complete account flows and safe incoming links",
+      "title": "Deliver native Sign in with Apple and account lifecycle",
       "owner": "iOS developer",
       "milestone": "M2",
       "dependencies": [
@@ -428,21 +432,25 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§11"
+          "\u00a711"
         ],
         [
           "../../native-macos-ios-packaging-migration-plan.md",
           "N3.2,N7.1"
+        ],
+        [
+          "apple-sign-in-contract.md",
+          "DEC-013; APPLE-AUTH-014"
         ]
       ],
       "criteria": [
-        "Registration/approval state, verification, invitation and password-reset routes use actual agreed server behavior; one-use expired/replayed links fail safely and unknown/malicious routes cannot perform a command.",
-        "Installed-app and browser fallback paths resolve safely; logout-device/all-devices, account-deletion initiation/status and privacy/data-export access have explicit outcomes.",
-        "No account switch retains another player's cached career or entitlement view; no secret-bearing link/token is logged."
+        "The shipped app uses native AuthenticationServices Sign in with Apple with supported system button/presentation on iPhone/iPad/Mac; no app email/password signup, invitation, approval wait, email-verification or password-reset detour. A new server-verified eligible account reaches its owned library immediately with fresh authoritative500-credit wallet; returning account keeps its balance. Nonce/state are native-bound, cancellation before exchange creates no account/session/credits; failed/replayed authorization creates no grant, late callbacks cannot hydrate a different account and an unknown dispatched exchange stays explicitly unresolved and codes/tokens never enter WebKit.",
+        "Restore, sign-out, Apple credential revoked/notFound/account-change, in-app account deletion initiation/confirmation/status, privacy/data-export access and supported incoming links have explicit safe outcomes. Server Apple token revocation and app-session invalidation are verified; deletion is not stalled indefinitely by a remote revoke failure, deleted subjects cannot silently resurrect or repeat the grant. Unknown/malicious/expired/replayed links cannot execute a command; any retained browser fallback is account-safe.",
+        "Actual current-target Keychain/process-relaunch and native Apple authorization evidence verifies account/epoch transitions, no prior career/entitlement cache or stale callback hydration, no secret-bearing link/token logging, and correct handling of relay/absent email/name without email-based linking. Original web flows stay intact; historical password fixture or policy mocks do not close the Apple/device/Keychain gates."
       ],
-      "fixture": "",
-      "method": "integration link/account matrix + device routing checks",
-      "status": "Planned",
+      "fixture": "APPLE014 native authorization/cancel/unknown/revoke/delete/account-switch and actual signed-target matrix",
+      "method": "native Apple provider + account lifecycle/link matrix, current-target Keychain/process/device verification",
+      "status": "In progress",
       "qa_case": "TEST-011",
       "evidence": []
     },
@@ -463,7 +471,7 @@
         ],
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§§2,11"
+          "\u00a7\u00a72,11"
         ]
       ],
       "criteria": [
@@ -491,15 +499,15 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§§3,5,11"
+          "\u00a7\u00a73,5,11"
         ],
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "§11"
+          "\u00a711"
         ],
         [
           "../The_Gaffer_iOS_Delivery_Plan.md",
-          "§5"
+          "\u00a75"
         ]
       ],
       "criteria": [
@@ -535,7 +543,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§11"
+          "\u00a711"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -543,13 +551,17 @@
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "§16.1 (current precedence applies)"
+          "\u00a716.1 (current precedence applies)"
+        ],
+        [
+          "apple-sign-in-contract.md",
+          "DEC-013; APPLE-AUTH-014"
         ]
       ],
       "criteria": [
         "List/create/load/delete only owned careers; deletion needs in-app confirmation and never exposes another account's identifiers; last saved/play time and failure/retry states are visible.",
-        "Ordinary successful load consumes one credit unless unlimited loads apply; zero-credit/unlimited cases follow current service behavior; autosave/manual save/free saved-state refresh/training do not consume load credits.",
-        "Failed or duplicate loads do not double-debit; corrupted/newest or migrated-save fixtures retain the supported recovery path and report schema/data version rather than overwriting a good save."
+        "New eligible Apple app registration receives500 load-game credits once through the server account/wallet/grant transaction; no purchase is needed to begin, existing balances are not reset and no implicit retroactive grant applies. Fresh new wallet is500; first successful ordinary limited load is499, unless unlimited applies. Zero-credit/unlimited cases follow current services; autosave/manual save/free saved-state refresh/training do not consume load credits.",
+        "Duplicate/concurrent registration callbacks, returning sign-in/reinstall/device change and failed grant cannot multiply or partially commit the500 allocation. Failed/duplicate/unknown loads do not double-debit; use attributable operation receipts rather than balance inference. Corrupted/newest or migrated-save fixtures retain supported recovery and schema/data version rather than overwriting a good save."
       ],
       "fixture": "",
       "method": "ledger assertions + save/recovery integration",
@@ -570,7 +582,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§4"
+          "\u00a74"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -578,7 +590,7 @@
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "§§3,16.4"
+          "\u00a7\u00a73,16.4"
         ]
       ],
       "criteria": [
@@ -605,7 +617,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§§3,5"
+          "\u00a7\u00a73,5"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -636,7 +648,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§6"
+          "\u00a76"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -644,7 +656,7 @@
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "§§6.3–6.4,16.3,16.5,16.7"
+          "\u00a7\u00a76.3\u20136.4,16.3,16.5,16.7"
         ]
       ],
       "criteria": [
@@ -671,11 +683,11 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§6"
+          "\u00a76"
         ],
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "§§4–5"
+          "\u00a7\u00a74\u20135"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -706,7 +718,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§§6–7"
+          "\u00a7\u00a76\u20137"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -714,11 +726,11 @@
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "§5.4"
+          "\u00a75.4"
         ]
       ],
       "criteria": [
-        "Every captured FormationName ID/slot is retained, including all CF/DM/AM/diamond/winger and back-five variants; paired ST/CF and CM↔AM/DM suitability follows source without changing natural position.",
+        "Every captured FormationName ID/slot is retained, including all CF/DM/AM/diamond/winger and back-five variants; paired ST/CF and CM\u2194AM/DM suitability follows source without changing natural position.",
         "Team instructions preserve all seven paired keys and personal inherit/override values; confirmed submission matches UI and does not expose hidden numeric modifiers.",
         "Identical seed/input reproduces the tactical profile/result; passive 3-4-3 versus supported sample, lone-CF long service, incompatible line/press/offside and back-five cases retain current deterministic coherence effects; no independent iOS simulation."
       ],
@@ -741,7 +753,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§6"
+          "\u00a76"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -772,7 +784,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§7"
+          "\u00a77"
         ],
         [
           "../../native-macos-ios-packaging-migration-plan.md",
@@ -816,15 +828,15 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "§6"
+          "\u00a76"
         ],
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§7"
+          "\u00a77"
         ]
       ],
       "criteria": [
-        "Day/night small/medium/large stadiums use report capacity/variant and stable 1–3 fallback; gold frame, stands/crowds/roofs/aisles/lights, markings/nets and specified turf colours/insets match visual §6.",
+        "Day/night small/medium/large stadiums use report capacity/variant and stable 1\u20133 fallback; gold frame, stands/crowds/roofs/aisles/lights, markings/nets and specified turf colours/insets match visual \u00a76.",
         "Whole camera defaults on; Follow uses 1.35 scale/current translation without losing action/ball readability; 22 players are represented whenever framing permits and no camera command changes result.",
         "Phone height/safe-area overrides avoid a forced 510px overflow; matched images show each stadium/day/night/camera case and document necessary native geometry differences."
       ],
@@ -855,11 +867,11 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "§7"
+          "\u00a77"
         ]
       ],
       "criteria": [
-        "Retro is default and Classic preference remains available; reference 30×38 wrapper, 20×29 figure, seven-pixel head, block limbs/boots/shadow, facing/depth/anchor and <=520px 0.78 scale remain recognizable in matched captures.",
+        "Retro is default and Classic preference remains available; reference 30\u00d738 wrapper, 20\u00d729 figure, seven-pixel head, block limbs/boots/shadow, facing/depth/anchor and <=520px 0.78 scale remain recognizable in matched captures.",
         "Kits follow captured ClubColourResolver/report data for home/away/third/goalkeeper/shorts and all eleven patterns; away clash/fallback and renamed-club source identity are preserved without client re-resolution.",
         "Active/receiving rings differ; deterministic skin/hair/variant and current role/surname labeling remain stable through the same report; accessible player context stays readable."
       ],
@@ -891,17 +903,17 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "§§8–9 (all timing tables)"
+          "\u00a7\u00a78\u20139 (all timing tables)"
         ],
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§7"
+          "\u00a77"
         ]
       ],
       "criteria": [
         "Packed/unpacked frame interpolation and legacy fallback keep ball flight/height and player identities coherent; a substituted outgoing player is never forced onto incoming frames and outcome reveal does not precede its action.",
-        "Sprite cycles equal visual §8 table (run 240ms, ready 360, kick 300, tackle 320, celebrate 380, keeper dive 360/catch 420/beaten 520/celebrate 360) with stated stepped phases.",
-        "Action timing equals ordered visual §9 table: scoring/open-play penalty 4200ms or 2000 reduced, movement-wait 3200/2000, other critical 2000, routine 2000/speed or 120 reduced/Max. Fixed highlights are independent of speed; reveal scheduling meets agreed one-frame tolerance."
+        "Sprite cycles equal visual \u00a78 table (run 240ms, ready 360, kick 300, tackle 320, celebrate 380, keeper dive 360/catch 420/beaten 520/celebrate 360) with stated stepped phases.",
+        "Action timing equals ordered visual \u00a79 table: scoring/open-play penalty 4200ms or 2000 reduced, movement-wait 3200/2000, other critical 2000, routine 2000/speed or 120 reduced/Max. Fixed highlights are independent of speed; reveal scheduling meets agreed one-frame tolerance."
       ],
       "fixture": "",
       "method": "clock-controlled playback tests + captured motion/timing",
@@ -930,7 +942,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "§9 goals; §12"
+          "\u00a79 goals; \u00a712"
         ]
       ],
       "criteria": [
@@ -965,15 +977,15 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "§9 penalties"
+          "\u00a79 penalties"
         ],
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§7"
+          "\u00a77"
         ]
       ],
       "criteria": [
-        "Front-goal cutaway retains spot/net/taker/keeper/lifted ball; run-up ends .40, flight spans .40–.68 and keeper dive starts .46 over .20 progress, matching captured source staging.",
+        "Front-goal cutaway retains spot/net/taker/keeper/lifted ball; run-up ends .40, flight spans .40\u2013.68 and keeper dive starts .46 over .20 progress, matching captured source staging.",
         "Scored/saved/wide/over/crossbar fixtures show distinct ball/keeper/result reveal and correct label, with no early final-score leak; normal and reduced timings follow TASK-024.",
         "Shootout kicks and tie resolution display separately from normal/extra-time goals; replay, speed or resume cannot append a kick twice."
       ],
@@ -1005,11 +1017,11 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§5"
+          "\u00a75"
         ],
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "§§9–10"
+          "\u00a7\u00a79\u201310"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1018,7 +1030,7 @@
       ],
       "criteria": [
         "Preview newspaper shows teams/form/expectation/fractional odds as assessment; Full Text displays confirmed XI/roles/qualitative ratings and competition/stage before explicit Start Match; Instant skips replay only by choice.",
-        "Play/Pause, 2×, 3×, Max(16), All/Promising/Major/Critical, Whole/Follow, Retro/Classic and text-only paths preserve event order/result and required decisions; no 0.5×/4× control is added solely from old spec.",
+        "Play/Pause, 2\u00d7, 3\u00d7, Max(16), All/Promising/Major/Critical, Whole/Follow, Retro/Classic and text-only paths preserve event order/result and required decisions; no 0.5\u00d7/4\u00d7 control is added solely from old spec.",
         "Score/minute/controls stay in mobile bottom strip while scrolling, Return to Match appears for panels, club navigation stays locked, commentary/semantic text remains complete without announcing each frame."
       ],
       "fixture": "",
@@ -1049,11 +1061,11 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§7"
+          "\u00a77"
         ],
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "§11"
+          "\u00a711"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1086,11 +1098,11 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "§§10–11"
+          "\u00a7\u00a710\u201311"
         ],
         [
           "../../native-macos-ios-packaging-migration-plan.md",
-          "N6.1,N6.3–N6.4"
+          "N6.1,N6.3\u2013N6.4"
         ]
       ],
       "criteria": [
@@ -1119,11 +1131,11 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§5"
+          "\u00a75"
         ],
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "§§4,10"
+          "\u00a7\u00a74,10"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1169,15 +1181,15 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Delivery_Plan.md",
-          "P3/P4/P7; §§3–5"
+          "P3/P4/P7; \u00a7\u00a73\u20135"
         ],
         [
           "../The_Gaffer_Agentic_Development_Team.md",
-          "§§5–6"
+          "\u00a7\u00a75\u20136"
         ]
       ],
       "criteria": [
-        "Execute JOURNEY-001 happy path and its required decision/unknown-outcome variants from first-journey-and-qa.md against the exact integrated revision; record each TEST-001–TEST-030 criterion result relevant to the journey.",
+        "Execute JOURNEY-001 happy path and its required decision/unknown-outcome variants from first-journey-and-qa.md against the exact integrated revision; record each TEST-001\u2013TEST-030 criterion result relevant to the journey.",
         "Complete on the agreed iPhone/iPad/Mac matrix with matched imagery/motion, VoiceOver/keyboard alternatives and real device interruption evidence; no mocked app/API substitute counts as integrated closure.",
         "QA issues pass/fail/blocked with defect/evidence IDs; delivery manager can accept the milestone only after all blocking criteria pass. Current planning review is not this runtime acceptance."
       ],
@@ -1201,7 +1213,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§6"
+          "\u00a76"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1232,7 +1244,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§4"
+          "\u00a74"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1240,7 +1252,7 @@
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "§§3,16.10"
+          "\u00a7\u00a73,16.10"
         ]
       ],
       "criteria": [
@@ -1267,7 +1279,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§4"
+          "\u00a74"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1275,12 +1287,12 @@
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "§§3.1–3.2,16.10"
+          "\u00a7\u00a73.1\u20133.2,16.10"
         ]
       ],
       "criteria": [
         "FA/League Cup retain initial and progressive draws, named Quarter-finals/Semi-finals/Final, single ties/no replays, ET/penalties and neutral finals on source dates 15 May/1 March.",
-        "For a16-club-per-division fixture with no Euro exchange, source movement swaps bottom3 from each of Premier/Championship/LeagueOne with top2 plus 3rd–6th play-off winner from Championship/LeagueOne/LeagueTwo; LeagueTwo swaps bottom1 with one seeded English non-league club. Additional fixtures with English Euro promotion/relegation match current SeasonMovement count adjustments and retain target sizes/valid unique membership. Historical20/24 and different EFL movement counts are superseded by DEC-012.",
+        "For a16-club-per-division fixture with no Euro exchange, source movement swaps bottom3 from each of Premier/Championship/LeagueOne with top2 plus 3rd\u20136th play-off winner from Championship/LeagueOne/LeagueTwo; LeagueTwo swaps bottom1 with one seeded English non-league club. Additional fixtures with English Euro promotion/relegation match current SeasonMovement count adjustments and retain target sizes/valid unique membership. Historical20/24 and different EFL movement counts are superseded by DEC-012.",
         "Final win updates holder, club honours, manager trophies/reputation exactly once across reload and settlement; other-club finals allow Watch/Simulate, simulation advances directly and watched replay persists until Continue."
       ],
       "fixture": "",
@@ -1311,11 +1323,11 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§4"
+          "\u00a74"
         ],
         [
           "../reference/web-2026-12-07/docs/euro/EUROPEAN_COMPETITIONS_SPEC.md",
-          "§§1–10 (implementation precedence)"
+          "\u00a7\u00a71\u201310 (implementation precedence)"
         ],
         [
           "../reference/web-2026-12-07/web/backend/app/Domain/Football/EuropeanCompetitionScheduler.php",
@@ -1346,7 +1358,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§8"
+          "\u00a78"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1377,7 +1389,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§8"
+          "\u00a78"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1385,7 +1397,7 @@
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "§5.6"
+          "\u00a75.6"
         ]
       ],
       "criteria": [
@@ -1411,7 +1423,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§8"
+          "\u00a78"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1419,7 +1431,7 @@
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "§5.6"
+          "\u00a75.6"
         ]
       ],
       "criteria": [
@@ -1446,7 +1458,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§§5,8"
+          "\u00a7\u00a75,8"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1477,7 +1489,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§8"
+          "\u00a78"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1508,7 +1520,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§8"
+          "\u00a78"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1540,7 +1552,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§9"
+          "\u00a79"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1570,16 +1582,16 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§9"
+          "\u00a79"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "§16.11"
+          "\u00a716.11"
         ]
       ],
       "criteria": [
         "Allocation changes use remaining-season weeks, cannot lower ceiling below payroll or move reserved transfers, and atomically reconcile exact cash/budget figures.",
-        "Exact payroll shortfall×remainingweeks funding raises ceiling to payroll and debits uncommitted transfer budget once; equal funds succeeds, one minor unit short fails without partial change.",
+        "Exact payroll shortfall\u00d7remainingweeks funding raises ceiling to payroll and debits uncommitted transfer budget once; equal funds succeeds, one minor unit short fails without partial change.",
         "Weekly overspend confidence loss reflects amount/patience, listing mitigates rather than erases it and stops when payroll fits; season reset/forced-sale path remains source-authoritative."
       ],
       "fixture": "",
@@ -1600,7 +1612,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§9"
+          "\u00a79"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1632,7 +1644,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§9"
+          "\u00a79"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1664,7 +1676,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§9"
+          "\u00a79"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1696,7 +1708,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§§5,9–10"
+          "\u00a7\u00a75,9\u201310"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1727,7 +1739,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§10"
+          "\u00a710"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1735,7 +1747,7 @@
         ]
       ],
       "criteria": [
-        "Invite ages14–17 only, up to10 simultaneous trialists, chosen position and one-to-four-match term; boundary cases13/18,11th trialist,0/5 length reject appropriately.",
+        "Invite ages14\u201317 only, up to10 simultaneous trialists, chosen position and one-to-four-match term; boundary cases13/18,11th trialist,0/5 length reject appropriately.",
         "At most10 contracted under18s, trialists do not occupy25/35 until signing, and after-match/finance review explicitly retain/release/offer; dossier shows skill bars without overall/potential.",
         "Under18 involvement boosts development within hidden potential and cannot exceed Very good before18; reserves stay unselected automatically and release frees youth capacity."
       ],
@@ -1757,7 +1769,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§10"
+          "\u00a710"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1788,7 +1800,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§§4,10"
+          "\u00a7\u00a74,10"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1819,11 +1831,11 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§10"
+          "\u00a710"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "§5.9"
+          "\u00a75.9"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1832,7 +1844,7 @@
       ],
       "criteria": [
         "Expansion requests use source1000-seat blocks, demand/finance/board/commitment validation and clear cost/time/temporary capacity effects before confirmation.",
-        "Construction progresses under current service clock (historical target10–15 home matches must be checked in inventory), opens at the appropriate home fixture and updates capacity/revenue/expectations once.",
+        "Construction progresses under current service clock (historical target10\u201315 home matches must be checked in inventory), opens at the appropriate home fixture and updates capacity/revenue/expectations once.",
         "Infrastructure reputation/history, current project and remaining commitments survive reload; insufficient/reserved money prevents duplicate or unaffordable project."
       ],
       "fixture": "",
@@ -1858,7 +1870,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§10"
+          "\u00a710"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1866,7 +1878,7 @@
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "§§5.8,11.2"
+          "\u00a7\u00a75.8,11.2"
         ]
       ],
       "criteria": [
@@ -1894,7 +1906,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§11"
+          "\u00a711"
         ],
         [
           "../../native-macos-ios-packaging-migration-plan.md",
@@ -1903,10 +1915,14 @@
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
           "Store and Account"
+        ],
+        [
+          "apple-sign-in-contract.md",
+          "DEC-013; APPLE-AUTH-014"
         ]
       ],
       "criteria": [
-        "Confirm store territories, product types/IDs, current policy and account association before implementation; record iOS/Mac universal entitlement and Mac distribution decisions with actual costs/limitations.",
+        "Confirm store territories, product types/IDs, current policy and account association before implementation; record iOS/Mac universal entitlement and Mac distribution decisions with actual costs/limitations. Associate entitlements with the verified app account, not Apple relay/email; distinguish the free once-only500 registration grant from paid products and retain existing balances.",
         "Catalogue preserves50/100 load packs, unlimited loads and reusable chairman unlock identity/cash semantics, with actual store-localized prices/terms rather than hardcoded old Stripe prices.",
         "Classify restore behavior per consumable/permanent product, account-switch/refund/revoke rules and compatibility with web entitlements; no client callback alone grants goods and no web Stripe redirect is embedded as the native purchase path."
       ],
@@ -1930,7 +1946,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§11"
+          "\u00a711"
         ],
         [
           "../../native-macos-ios-packaging-migration-plan.md",
@@ -1938,12 +1954,16 @@
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "§§9.10–9.11 (Apple adapter replaces Stripe)"
+          "\u00a7\u00a79.10\u20139.11 (Apple adapter replaces Stripe)"
+        ],
+        [
+          "apple-sign-in-contract.md",
+          "DEC-013; APPLE-AUTH-014"
         ]
       ],
       "criteria": [
         "Native purchase pending/cancel/failure/completion and interrupted delivery are verified by server transaction contract before one durable ledger/entitlement grant; duplicate/replayed/out-of-order notifications cannot double-grant.",
-        "Refund/revoke/reconcile and correct product-type restore behavior preserve auditable history and account association across restart/account switch; consumable credits are not promised automatic store restoration.",
+        "Refund/revoke/reconcile and correct product-type restore behavior preserve auditable history and account association across restart/account switch; consumable credits are not promised automatic store restoration. Store restore, refund or a returning Apple sign-in must never repeat the500 registration grant or relink another account by email.",
         "Store test and production environments remain separated; configured actual product/receipt fixtures test wrong product/account/environment and no secret/receipt leaks to diagnostics."
       ],
       "fixture": "",
@@ -1965,7 +1985,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§11"
+          "\u00a711"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1973,11 +1993,15 @@
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "§9.10"
+          "\u00a79.10"
+        ],
+        [
+          "apple-sign-in-contract.md",
+          "DEC-013; APPLE-AUTH-014"
         ]
       ],
       "criteria": [
-        "Native store displays actual current terms/price, loading/unavailable/pending/cancel/recovery outcomes and wallet refresh;50/100 pack and unlimited behavior reconcile to ledger/load semantics.",
+        "Native store displays actual current terms/price, loading/unavailable/pending/cancel/recovery outcomes and wallet refresh;50/100 pack and unlimited behavior reconcile to ledger/load semantics. New eligible Apple players begin with500 credits without purchase; show fresh authoritative wallet and do not present the registration grant as a store purchase or top up existing balances.",
         "Chairman unlock is explicitly installed into a chosen eligible career; identity/injection/optional paid nature shown first, no silent career selection or purchase-triggered cash application.",
         "Installation changes chairman/cash/history atomically once per permitted tier/career rule; repeated install cannot farm cash, unlock is reusable across eligible careers and installation is blocked during match/settlement."
       ],
@@ -2004,7 +2028,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§11"
+          "\u00a711"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -2012,11 +2036,15 @@
         ],
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "§§5,10–11"
+          "\u00a7\u00a75,10\u201311"
+        ],
+        [
+          "apple-sign-in-contract.md",
+          "DEC-013; APPLE-AUTH-014"
         ]
       ],
       "criteria": [
-        "Searchable manual covers every current imported section, adapts click/touch/keyboard/orientation/interruption/account/store wording and honestly states live controls' batch semantics; original copied manual stays byte-identical.",
+        "Searchable manual covers every current imported section, adapts click/touch/keyboard/orientation/interruption/account/store wording and honestly states live controls' batch semantics; original copied manual stays byte-identical. Current Apple account/help text states native Apple-only registration, automatic activation,500 starting credits once/no purchase needed, returning-account balance preservation and actual revocation/deletion behavior; imported web approval/password guidance is explicitly platform-superseded.",
         "Displayed guidance matches tested credits, compact results, Club Decisions, youth clocks, spending restrictions and Apple purchase path; no hidden multipliers/IDs/flags/admin secrets are published.",
         "Large text/reduced motion/audio/style preferences and help remain reachable; search/clear/no-results and relevant text-only accessibility paths work."
       ],
@@ -2054,11 +2082,11 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "§12"
+          "\u00a712"
         ],
         [
           "../The_Gaffer_iOS_Delivery_Plan.md",
-          "§§3–5"
+          "\u00a7\u00a73\u20135"
         ],
         [
           "../../native-macos-ios-packaging-migration-plan.md",
@@ -2066,7 +2094,7 @@
         ]
       ],
       "criteria": [
-        "All visual gallery cases in visual§12 and full functional checklist in delivery§3 execute on the agreed matrix, including smallest phone both orientations, iPad/Mac, keyboard/pointer/VoiceOver, large text and reduced motion.",
+        "All visual gallery cases in visual\u00a712 and full functional checklist in delivery\u00a73 execute on the agreed matrix, including smallest phone both orientations, iPad/Mac, keyboard/pointer/VoiceOver, large text and reduced motion.",
         "Exact token/state/kit/score parity and agreed geometry/timing budgets pass documented comparisons; full match and three consecutive matches meet measured minimum30fps target without progressive leak/thermal failure under agreed protocol.",
         "No inaccessible critical action/clipped command/page overflow remains; defects are reproduced/retested against actual build and no missing hardware run is marked passed."
       ],
@@ -2089,15 +2117,15 @@
       "sources": [
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "§§11.1–11.2,11.4"
+          "\u00a7\u00a711.1\u201311.2,11.4"
         ],
         [
           "../../native-macos-ios-packaging-migration-plan.md",
-          "§18"
+          "\u00a718"
         ],
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "§12"
+          "\u00a712"
         ]
       ],
       "criteria": [
@@ -2126,11 +2154,11 @@
       "sources": [
         [
           "../../native-macos-ios-packaging-migration-plan.md",
-          "N8.2–N8.3,N7.1"
+          "N8.2\u2013N8.3,N7.1"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "§§9.13–9.14,11.4"
+          "\u00a7\u00a79.13\u20139.14,11.4"
         ]
       ],
       "criteria": [
@@ -2162,7 +2190,7 @@
         ],
         [
           "../The_Gaffer_Agentic_Development_Team.md",
-          "§§5–7"
+          "\u00a7\u00a75\u20137"
         ]
       ],
       "criteria": [
@@ -2188,11 +2216,11 @@
       "sources": [
         [
           "../../native-macos-ios-packaging-migration-plan.md",
-          "N9.2–N9.3"
+          "N9.2\u2013N9.3"
         ],
         [
           "../The_Gaffer_Agentic_Development_Team.md",
-          "§5 stage6"
+          "\u00a75 stage6"
         ]
       ],
       "criteria": [
@@ -2216,16 +2244,30 @@
       ],
       "reason": "Correct historical English league counts/movement to captured16-club source parity",
       "status": "source-derived correction; independent follow-on criteria review pending; no runtime acceptance"
+    },
+    {
+      "decision": "DEC-013",
+      "tasks": [
+        "TASK-010.AC1",
+        "TASK-010.AC2",
+        "TASK-010.AC3",
+        "TASK-011.AC1",
+        "TASK-011.AC2",
+        "TASK-011.AC3",
+        "TASK-014.AC2",
+        "TASK-014.AC3",
+        "TASK-053.AC1",
+        "TASK-054.AC2",
+        "TASK-055.AC1",
+        "TASK-056.AC1"
+      ],
+      "reason": "Explicit product-owner override: native Apple-only signin, verified new app accounts autoactive and500 once-only server-ledger signup allocation; original web/existing balances unchanged",
+      "status": "Product decision settled; revised criteria and Apple implementation require independent follow-on QA; historical fingerprints/results preserved"
     }
   ],
   "progress_checkpoint": {
-    "date": "2026-12-07",
-    "ios_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
-    "backend_isolated_commits": {
-      "world_fix": "67c6370",
-      "contracts": "fab2691",
-      "real_http_session_probe": "43a9b78"
-    },
-    "no_whole_task_acceptance": true
+    "baseline": "3bfcb9999c6f1ca657965cbf80d71dc8c276702d",
+    "decision": "DEC-013",
+    "note": "Apple sign-in/500-grant requirements supersede prior password/approval task acceptance. Prior bounded transport proofs remain historical evidence only. No whole implementation task accepted."
   }
 }

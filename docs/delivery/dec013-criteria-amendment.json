@@ -1,0 +1,44 @@
+{
+  "decision": "DEC-013",
+  "baseline": "3bfcb9999c6f1ca657965cbf80d71dc8c276702d",
+  "algorithm": "sha256 of UTF8 compact JSON criterion string array; ensure_ascii=false",
+  "tasks": {
+    "TASK-010": {
+      "old_criteria_sha256": "6742e49e284d4538958d2b8cd92d332ff971bf356336f3515dc7036867dec2e9",
+      "amended_criteria_sha256": "e7dd3d9ac501b6f7d9d284cadecb702ffa06400e08737dd5193815109359e857",
+      "review_status": "DEC013 product-approved; independent revised-criteria/implementation QA pending"
+    },
+    "TASK-011": {
+      "old_criteria_sha256": "f54ec718ad80f33bf56b1752528013b4fb9cb71f68070d7e1f06a62d3f45902a",
+      "amended_criteria_sha256": "a30a0f9434fb00cb581374ae031fda5b5ce75a3d60e8794c422a9dc072fd1831",
+      "review_status": "DEC013 product-approved; independent revised-criteria/implementation QA pending"
+    },
+    "TASK-014": {
+      "old_criteria_sha256": "ca61a9b376bae5cfbaf8c21bd7068d0603a121526c066a1dc0a7efd454616426",
+      "amended_criteria_sha256": "41638d4d34dbfb617ed520b19929aece2e0927e6d846412152be71d2a801b618",
+      "review_status": "DEC013 product-approved; independent revised-criteria/implementation QA pending"
+    },
+    "TASK-053": {
+      "old_criteria_sha256": "673a925b8d80cf4aa9c8f7b1e0601f5287503084bfc4a277ab040298e0830ee0",
+      "amended_criteria_sha256": "e0109afeb6fabf62b4999ea1488b7d74c6708718cb269190603cae556a4659e1",
+      "review_status": "DEC013 product-approved; independent revised-criteria/implementation QA pending"
+    },
+    "TASK-054": {
+      "old_criteria_sha256": "224a7d350586676c1335760e2ed3f9ab051e75257b5a93d06dbf9dc583bedb4b",
+      "amended_criteria_sha256": "f0339f388e3b6c8a4ac5e3e2bb5392baae5c72a8cabdc830ff374d9fcd4c4b02",
+      "review_status": "DEC013 product-approved; independent revised-criteria/implementation QA pending"
+    },
+    "TASK-055": {
+      "old_criteria_sha256": "6e4ed0388c3e05d8a3128a8e4b75270c7b3973a204d36e3ae6e300c6b6ccc6ea",
+      "amended_criteria_sha256": "9cfaf354a4bd44861f209fa6e50cca1cef340a76d021f3c336e67fda7bec3786",
+      "review_status": "DEC013 product-approved; independent revised-criteria/implementation QA pending"
+    },
+    "TASK-056": {
+      "old_criteria_sha256": "ab1c18fd4968f77188a150252e72d6bc0dcc9fa8e1f9c496be0946204b057973",
+      "amended_criteria_sha256": "1cc272af3fddc3b5a8716c6bae54e8ac055273681dd86ce1b83daa1c24a8cca2",
+      "review_status": "DEC013 product-approved; independent revised-criteria/implementation QA pending"
+    }
+  },
+  "historical_reviews_preserved": true,
+  "implementation_accepted": false
+}

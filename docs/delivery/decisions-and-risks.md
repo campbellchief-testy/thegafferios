@@ -10,6 +10,8 @@
 | DEC-010 | Canonical captured source is manifest HEAD `3b755533297da1ef0e521a8fcea5e05cf6e9a49c`, clean status and empty local patch. Earlier prose used pre-capture `2584fe4…` plus dirty changes; root verified199hashes and corrected stale labels without replacing archived source. This is a provenance-label correction, not a new source refresh | Delivery manager/root; evidence recorded during planning; retain immutable snapshot |
 | DEC-011 | First journey includes real weekly settlement and combined renewal/academy actions in TASK-030; later tasks extend full features. No placeholders or future-task dependency cycle | Delivery manager sequencing choice within scope; reflected in tasks/milestones/QA plan |
 
+| DEC-013 | Explicit product-owner decision7December2026: app Sign in with Apple only; server-verified genuinely new app identities autoactive without manual approval and500 load-game credits once in the atomic account/wallet/ledger transaction. Existing balances are not reset/no retroactive grant, no blocked/deleted identity resurrection or email-only linking. Original web approval/password policy remains unchanged. [Contract/dispatch](apple-sign-in-contract.md) supersedes native approval/password signup deliverables. | Product owner settled product policy; backend/iOS implement, independent QA validates. No live Apple/auth/grant acceptance claimed. |
+
 ## Open decisions with owners and closure gates
 
 | ID | Question / current assumption | Owner / due gate | Evidence needed; affected tasks |
@@ -67,3 +69,10 @@ Bundle SHA-256: `81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297
 The team selected the bounded native URLSession/private cookie+Keychain/CSRF broker path using existing Laravel 13.37 core capabilities and actual bootstrap/login/me/logout routes. [Session contract](../contracts/SESSION-CONTRACT-004.md) remains the agreed detailed boundary if present in the integrated packet. No Sanctum or new bearer package or invented refresh endpoint is introduced. Real controlled HTTP43 checks passed on isolated probe43a9b78 and were independently source/evidence reviewed; native cookie parsing/Keychain/trusted main frame/actual connected UI remain active gates. Existing device/session listing/revoke-selected/logout-all functionality is not asserted as present.
 
 See [current delivery registers](registers.md), [queue](dispatch-queue.json) and [next packet scopes](next-packets.md). Support/distribution/purchase/rights and legacyexactness decisions remain owned precondition gates at their affected slices; they do not globally pause ready code work.
+
+## DEC-013 implementation risks and owned gates
+
+- Backend/iOS: existing required email/password and native nonempty-email identity shape conflict with Apple missing-profile identities; migrate to an explicit Apple subject/profile contract, not fabricated email/password. Verify nullable/relay cases and unchanged web login.
+- Backend: unique subject/transactional grant/challenge replay and stored-secret protection;500 must be once-only across callbacks/devices and rollback atomically. Minimal deletion deny-record/privacy retention must prevent resurrection without retaining deleted career data.
+- iOS/root: real team/AppID capability/audience grouping, server Apple key and real provider/Keychain/device access are evidence/resource gates, not a repeat request for product approval. No invented TeamID, signing material or live acceptance.
+- QA: prior password/fixture/native-wire passes are transport evidence only; test amended TASK010/011/014 and distinguish stub vs actual Apple. Preserve historical reviews/fingerprints.

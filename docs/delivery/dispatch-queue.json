@@ -1,6 +1,6 @@
 {
   "standing_authorization": "Commit every delivery slice and keep coordinating/developing across M0-M9; final launch remains separately authorized.",
-  "integration_baseline": "cf8e2472a36c29052748a80ed41505aed7a8719d",
+  "integration_baseline": "3bfcb9999c6f1ca657965cbf80d71dc8c276702d",
   "packets": [
     {
       "id": "FOUNDATION-001",
@@ -76,7 +76,8 @@
       ],
       "scope": "actual credential/session/revocation/CSRF contract choice before account integration; do not invent bearer support",
       "commit_required": true,
-      "whole_tasks_accepted": false
+      "whole_tasks_accepted": false,
+      "product_auth_supersession": "DEC013: password/approval portions retained as historical synthetic test infrastructure only; final app Apple-only verification/autoactivation/500once requires APPLE-AUTH014."
     },
     {
       "id": "IOS-FULL-GAME-003",
@@ -102,7 +103,8 @@
       ],
       "scope": "Isolated temporary SQLite and actual Laravel CSRF middleware; login/logout, rotation, restore, isolation, expiry, revocation and suspension. No runtime route changes or production/TLS/native claim",
       "commit_required": true,
-      "whole_tasks_accepted": false
+      "whole_tasks_accepted": false,
+      "product_auth_supersession": "DEC013: password/approval portions retained as historical synthetic test infrastructure only; final app Apple-only verification/autoactivation/500once requires APPLE-AUTH014."
     },
     {
       "id": "NATIVE-SESSION-004A",
@@ -116,7 +118,8 @@
       ],
       "scope": "Explicit origin and cookie configuration, private session/CSRF broker, session-only secure storage, identity confirmation and trusted message boundary. All career mutations and commerce remain disabled",
       "commit_required": true,
-      "whole_tasks_accepted": false
+      "whole_tasks_accepted": false,
+      "product_auth_supersession": "DEC013: password/approval portions retained as historical synthetic test infrastructure only; final app Apple-only verification/autoactivation/500once requires APPLE-AUTH014."
     },
     {
       "id": "API-INPUT-004",
@@ -328,7 +331,7 @@
     {
       "id": "NATIVE-MANUAL-FOCUS-011",
       "owner": "iOS,coordinator,QA",
-      "state": "Source intake suggests inherited11.52px search font but runtime cause unconfirmed. Separate DEBUG-only public WKWebView.isInspectable prerequisite activated; no CSS fix before actual metrics/reliable full-query reproduction.",
+      "state": "Separate Debug inspection prerequisite committed/reviewed QA3bfcb99; scoped minimum16px correction has two browser passes, actual corrected current-target native geometry pending. Root integrates source independently.",
       "tasks": [
         "TASK-006",
         "TASK-007",
@@ -360,12 +363,13 @@
       ],
       "commit_required": true,
       "whole_tasks_accepted": false,
-      "contract": "connected-career-read-packet.md"
+      "contract": "connected-career-read-packet.md",
+      "product_auth_supersession": "DEC013: password/approval portions retained as historical synthetic test infrastructure only; final app Apple-only verification/autoactivation/500once requires APPLE-AUTH014."
     },
     {
       "id": "CONNECTED-READ-FIXTURE-012A",
       "owner": "backend,coordinator,QA",
-      "state": "Ready for root activation when manager slot frees; inspect/source work can proceed independently of focus measurements",
+      "state": "Committed isolated6521640; independent QA7303388. Real synthetic fixture/read transport only, not Apple signup/500 grant acceptance.",
       "tasks": [
         "TASK-005",
         "TASK-010",
@@ -376,12 +380,13 @@
       "scope": "Opt-in existing guarded fixture/relay read-only mode for real two-owner current PlayerGame library/setup/catalogue/credit/career projection GETs; session auth only, deny all domain writes; preserve historical modes",
       "contract": "connected-career-read-packet.md",
       "commit_required": true,
-      "whole_tasks_accepted": false
+      "whole_tasks_accepted": false,
+      "product_auth_supersession": "DEC013: password/approval portions retained as historical synthetic test infrastructure only; final app Apple-only verification/autoactivation/500once requires APPLE-AUTH014."
     },
     {
       "id": "MATCH-RECEIPT-013",
       "owner": "backend,iOS,QA,delivery manager",
-      "state": "Exact public/atomic writer contract preparation assigned in parallel; implementation follows reviewed frozen semantics, no new user blanket approval",
+      "state": "Frozen contract independently QA reviewed; firstfriendly -4 writer implementation active isolated backend. Broader final/concurrency/realHTTP/native gates open; no writer acceptance yet.",
       "tasks": [
         "TASK-004",
         "TASK-013",
@@ -391,6 +396,75 @@
       "contract": "match-receipt-contract-assignment.md",
       "depends_on": [
         "MATCH-INTENT-CORE-010"
+      ],
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "APPLE-AUTH-014A",
+      "owner": "backend,iOS,delivery manager,QA",
+      "state": "Ready: freeze exact Apple challenge/exchange/profile/identity/grant/deletion wire+schema before code; product decision settled",
+      "tasks": [
+        "TASK-004",
+        "TASK-010",
+        "TASK-011",
+        "TASK-014"
+      ],
+      "scope": "Native Apple-only signup, new verified app identity active automatically,500once atomic server ledger; no email linking/fabricated email/password; preserve web policy and old evidence",
+      "contract": "apple-sign-in-contract.md",
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "APPLE-AUTH-014B",
+      "owner": "backend,QA",
+      "state": "Ready after014A contract and exact isolated file assignment; actual signing/key resources separate from synthetic tests",
+      "tasks": [
+        "TASK-004",
+        "TASK-010",
+        "TASK-014"
+      ],
+      "scope": "Server verified Apple exchange/challenge/replay identity mapping, nullable profile/non-password identity, atomic account/wallet500 ledger grant, OpenAPI/tests; original web approval untouched",
+      "contract": "apple-sign-in-contract.md",
+      "depends_on": [
+        "APPLE-AUTH-014A"
+      ],
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "APPLE-AUTH-014C",
+      "owner": "iOS,QA,coordinator",
+      "state": "Source interface preparation active; exact wire-dependent implementation after014A; actual provider/current-target gates remain open",
+      "tasks": [
+        "TASK-007",
+        "TASK-010",
+        "TASK-011",
+        "TASK-014"
+      ],
+      "scope": "Native AuthenticationServices/system button, private token/code exchange, Keychain/currentidentity/revocation/delete/accountswitch; replace final app password UI, retain test fixture tooling separately",
+      "contract": "apple-sign-in-contract.md",
+      "depends_on": [
+        "APPLE-AUTH-014A"
+      ],
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "APPLE-AUTH-014D",
+      "owner": "QA,coordinator",
+      "state": "Review amended criteria now; independent source/stub/real-Apple evidence follows exact candidates",
+      "tasks": [
+        "TASK-010",
+        "TASK-011",
+        "TASK-014",
+        "TASK-031"
+      ],
+      "scope": "Real versus stub authorization matrix; new500/onegrant, ordinaryload499/freeunchanged, duplicate/concurrent/rollback/returning/banned/deleted/missingprofile/nonce/revocation/device cases; no false wholejourney acceptance",
+      "contract": "apple-sign-in-contract.md",
+      "depends_on": [
+        "APPLE-AUTH-014B",
+        "APPLE-AUTH-014C"
       ],
       "commit_required": true,
       "whole_tasks_accepted": false
@@ -442,7 +516,10 @@
     "native_load_wire_qa_main": "e10e970",
     "match_intent_core_isolated": "da3d250",
     "match_intent_core_qa_branch": "67dce2a",
-    "match_intent_core_qa_main": "6675956"
+    "match_intent_core_qa_main": "6675956",
+    "connected_read_fixture_isolated": "6521640",
+    "connected_read_fixture_qa": "7303388",
+    "debug_inspection_qa": "3bfcb99"
   },
   "environment_gates": [
     "Root serializes heavy checks and one simulator/device on the8GB host; no unrelated large suite repetition.",
@@ -455,6 +532,7 @@
     "Load-specific journal core and new public receipt are separate prerequisites; neither packet by itself enables a native load.",
     "A load has no expected career version or head advance; canonical validated intent has account/career/exact UUID, and receipt balance is historical.",
     "Create lacks client nonce, match lacks exact accepted-intent/concurrent-writer receipt; desired result/report-local IDs are not universal attribution.",
-    "Missing/failed/stale/ambiguous receipt or a later failed observation invalidates acknowledgement; do not infer failure/retry permission from absence."
+    "Missing/failed/stale/ambiguous receipt or a later failed observation invalidates acknowledgement; do not infer failure/retry permission from absence.",
+    "DEC013 supersedes final native approval/password auth: Apple-only, newverified appaccountautoactive,500once atomicgrant; existingbalances/webpolicy unchanged. No auth/credit acceptance inferred from old fixtures."
   ]
 }

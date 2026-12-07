@@ -1,5 +1,8 @@
 # The Gaffer Web native macOS and iOS packaging migration plan
 
+**Current product override DEC-013:** native Sign in with Apple only; new server-verified app accounts activate automatically with500 load-game credits once in the account-creation ledger transaction. Native password/approval/invitation/reset/reviewer-approval wording below is superseded for the app; existing web policy is unchanged. Existing accounts/balances are not reset or migrated implicitly. See [current Apple account contract](docs/delivery/apple-sign-in-contract.md). Historical device/session lists and alternatives remain proposals until scoped implementation proves them.
+
+
 **Document status:** Strategy assessment with current game-parity specification pack  
 **Original assessment date:** 30 November 2026  
 **Game specification refresh:** 7 December 2026  

@@ -1,5 +1,8 @@
 # Delivery backlog — The Gaffer Apple game
 
+**Current product override DEC-013:** native Sign in with Apple only; verified new app accounts are active automatically and receive500 load-game credits once from an atomic server ledger grant. No manual approval or app password flow; existing blocked/deleted identities and balances are preserved. See [Apple sign-in contract and dispatch](apple-sign-in-contract.md). Historical password/approval evidence is reusable infrastructure, not final Apple sign-in acceptance.
+
+
 **Revision:** 1.0, 7 December 2026. Continuous-delivery checkpoint; original criteria independently reviewed, current bounded execution evidence recorded. The [structured register](backlog.json) generates this readable view. [Milestones](milestones.md) define gates; [assignments](assignments.md) define initial dispatch scope. No implementation task is accepted.
 
 Each task owns one stable requirement and one base QA case. Criteria are identified as `TASK-nnn.AC1` etc.; QA case `TEST-nnn` must exercise every criterion, with boundary variants recorded as subcases. QA may add cases without changing promises. Source values/tables expressly linked in a criterion are part of that criterion, not a generic instruction to “match web.”
@@ -157,35 +160,39 @@ Acceptance criteria:
 
 **Verification/handoff:** QA evidence review + decision record. Evidence records the integrated revision, fixture/seed/report/action where applicable, environment, actual/expected result and links. Developer handoff alone is not QA pass.
 
-## TASK-010 — Implement approved-account native sessions and revocation
+## TASK-010 — Implement verified Apple accounts, automatic activation and secure sessions
 
 **Requirement:** REQ-API-003 · **Milestone:** M2 · **Primary owner:** Backend developer  
 **Dependencies:** TASK-004, TASK-009  
 **Status:** In progress · **QA case:** TEST-010<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §11; [native-macos-ios-packaging-migration-plan.md](../../native-macos-ios-packaging-migration-plan.md) N3.1,N8.2
 
+**Current override:** [DEC-013 Apple-only sign-in/500 grant](apple-sign-in-contract.md); older task fingerprints identify historical criteria, not acceptance of this amendment.
+
 Acceptance criteria:
 
-1. **AC1:** Approved account signs in; pending/rejected/suspended accounts cannot access gameplay; another account cannot read/mutate careers, snapshots, wallet, orders or entitlements by changing IDs.
-2. **AC2:** Use an agreed native session/refresh contract and Keychain-backed credentials; expire/rotate/revoke correctly, including reset/suspension/account switch, without exposing tokens in logs or ordinary local storage.
-3. **AC3:** Web cookie/CSRF behavior remains compatible; native auth and revocation tests cover concurrent refresh, expired session and revoked credentials. A live-backend change is implemented only under a separately scoped file/branch assignment.
+1. **AC1:** Native registration/sign-in uses server-verified Sign in with Apple: validate trusted signature/key/algorithm, issuer, configured audience, time, one-use challenge/state/nonce and authorization code; bind a unique verified issuer/subject, never email. A genuinely new eligible app identity is active immediately without manual approval, with account/wallet and one authoritative +500 registration ledger grant committed atomically; no session before commit. Missing name/email or private relay is supported without fabricated profile/password. Existing banned/suspended/rejected/deleted identities cannot be reactivated/recreated; owner isolation covers careers, snapshots, wallet, orders and entitlements.
+2. **AC2:** Reuse an agreed private native app-session/CSRF contract after Apple exchange; Keychain-backed app credentials and server-only Apple signing/refresh secrets never enter JS/logs/ordinary storage. Restore validates app identity and Apple credential state; expiry, suspension, revocation, deletion and account switch invalidate access and stale replies without clearing unresolved domain journals. Invalid/cancelled/unknown Apple authorization never fabricates login or automatically repeats an exchange.
+3. **AC3:** Original web password/approval/CSRF behavior remains compatible. Duplicate/concurrent callback or fresh sign-in/reinstall/device change yields one account and one500 grant; grant/identity failure rolls back, existing balances are unchanged and no retroactive grant occurs. Tests cover replay/code reuse, wrong claims/nonce, email collision/no auto-link, unavailable verification, session rotation/revocation and500→499 ordinary-load/free-refresh invariants. Backend changes require a named isolated scope; controlled password/stub proofs are not actual Apple/provider/Keychain acceptance.
 
 **Verification/handoff:** API/security tests + native Keychain/device verification. Evidence records the integrated revision, fixture/seed/report/action where applicable, environment, actual/expected result and links. Developer handoff alone is not QA pass.
 
 **Bounded progress at checkpoint:** Existing cookie/CSRF/native broker contract selected for bounded implementation; actual controlledLaravelHTTP43 checks passed and independently source/evidence reviewed. Native cookie/Keychain/bridge/production TLS/device-sessionmanagement remain open. Whole-task acceptance remains open. Evidence: [session-004-http-review.md](../qa/session-004-http-review.md), [session-004-checkset.md](../qa/session-004-checkset.md).
 
-## TASK-011 — Complete account flows and safe incoming links
+## TASK-011 — Deliver native Sign in with Apple and account lifecycle
 
 **Requirement:** REQ-PLAT-004 · **Milestone:** M2 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-007, TASK-010  
-**Status:** Planned · **QA case:** TEST-011<br>
+**Status:** In progress · **QA case:** TEST-011<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §11; [native-macos-ios-packaging-migration-plan.md](../../native-macos-ios-packaging-migration-plan.md) N3.2,N7.1
+
+**Current override:** [DEC-013 Apple-only sign-in/500 grant](apple-sign-in-contract.md); older task fingerprints identify historical criteria, not acceptance of this amendment.
 
 Acceptance criteria:
 
-1. **AC1:** Registration/approval state, verification, invitation and password-reset routes use actual agreed server behavior; one-use expired/replayed links fail safely and unknown/malicious routes cannot perform a command.
-2. **AC2:** Installed-app and browser fallback paths resolve safely; logout-device/all-devices, account-deletion initiation/status and privacy/data-export access have explicit outcomes.
-3. **AC3:** No account switch retains another player's cached career or entitlement view; no secret-bearing link/token is logged.
+1. **AC1:** The shipped app uses native AuthenticationServices Sign in with Apple with supported system button/presentation on iPhone/iPad/Mac; no app email/password signup, invitation, approval wait, email-verification or password-reset detour. A new server-verified eligible account reaches its owned library immediately with fresh authoritative500-credit wallet; returning account keeps its balance. Nonce/state are native-bound, cancellation before exchange creates no account/session/credits; failed/replayed authorization creates no grant, late callbacks cannot hydrate a different account and an unknown dispatched exchange stays explicitly unresolved and codes/tokens never enter WebKit.
+2. **AC2:** Restore, sign-out, Apple credential revoked/notFound/account-change, in-app account deletion initiation/confirmation/status, privacy/data-export access and supported incoming links have explicit safe outcomes. Server Apple token revocation and app-session invalidation are verified; deletion is not stalled indefinitely by a remote revoke failure, deleted subjects cannot silently resurrect or repeat the grant. Unknown/malicious/expired/replayed links cannot execute a command; any retained browser fallback is account-safe.
+3. **AC3:** Actual current-target Keychain/process-relaunch and native Apple authorization evidence verifies account/epoch transitions, no prior career/entitlement cache or stale callback hydration, no secret-bearing link/token logging, and correct handling of relay/absent email/name without email-based linking. Original web flows stay intact; historical password fixture or policy mocks do not close the Apple/device/Keychain gates.
 
 **Verification/handoff:** integration link/account matrix + device routing checks. Evidence records the integrated revision, fixture/seed/report/action where applicable, environment, actual/expected result and links. Developer handoff alone is not QA pass.
 
@@ -228,11 +235,13 @@ Acceptance criteria:
 **Status:** Planned · **QA case:** TEST-014<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §11; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Starting and Saving; [The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md](../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md) §16.1 (current precedence applies)
 
+**Current override:** [DEC-013 Apple-only sign-in/500 grant](apple-sign-in-contract.md); older task fingerprints identify historical criteria, not acceptance of this amendment.
+
 Acceptance criteria:
 
 1. **AC1:** List/create/load/delete only owned careers; deletion needs in-app confirmation and never exposes another account's identifiers; last saved/play time and failure/retry states are visible.
-2. **AC2:** Ordinary successful load consumes one credit unless unlimited loads apply; zero-credit/unlimited cases follow current service behavior; autosave/manual save/free saved-state refresh/training do not consume load credits.
-3. **AC3:** Failed or duplicate loads do not double-debit; corrupted/newest or migrated-save fixtures retain the supported recovery path and report schema/data version rather than overwriting a good save.
+2. **AC2:** New eligible Apple app registration receives500 load-game credits once through the server account/wallet/grant transaction; no purchase is needed to begin, existing balances are not reset and no implicit retroactive grant applies. Fresh new wallet is500; first successful ordinary limited load is499, unless unlimited applies. Zero-credit/unlimited cases follow current services; autosave/manual save/free saved-state refresh/training do not consume load credits.
+3. **AC3:** Duplicate/concurrent registration callbacks, returning sign-in/reinstall/device change and failed grant cannot multiply or partially commit the500 allocation. Failed/duplicate/unknown loads do not double-debit; use attributable operation receipts rather than balance inference. Corrupted/newest or migrated-save fixtures retain supported recovery and schema/data version rather than overwriting a good save.
 
 **Verification/handoff:** ledger assertions + save/recovery integration. Evidence records the integrated revision, fixture/seed/report/action where applicable, environment, actual/expected result and links. Developer handoff alone is not QA pass.
 
@@ -829,9 +838,11 @@ Acceptance criteria:
 **Status:** Planned · **QA case:** TEST-053<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §11; [native-macos-ios-packaging-migration-plan.md](../../native-macos-ios-packaging-migration-plan.md) N7.3; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Store and Account
 
+**Current override:** [DEC-013 Apple-only sign-in/500 grant](apple-sign-in-contract.md); older task fingerprints identify historical criteria, not acceptance of this amendment.
+
 Acceptance criteria:
 
-1. **AC1:** Confirm store territories, product types/IDs, current policy and account association before implementation; record iOS/Mac universal entitlement and Mac distribution decisions with actual costs/limitations.
+1. **AC1:** Confirm store territories, product types/IDs, current policy and account association before implementation; record iOS/Mac universal entitlement and Mac distribution decisions with actual costs/limitations. Associate entitlements with the verified app account, not Apple relay/email; distinguish the free once-only500 registration grant from paid products and retain existing balances.
 2. **AC2:** Catalogue preserves50/100 load packs, unlimited loads and reusable chairman unlock identity/cash semantics, with actual store-localized prices/terms rather than hardcoded old Stripe prices.
 3. **AC3:** Classify restore behavior per consumable/permanent product, account-switch/refund/revoke rules and compatibility with web entitlements; no client callback alone grants goods and no web Stripe redirect is embedded as the native purchase path.
 
@@ -844,10 +855,12 @@ Acceptance criteria:
 **Status:** Planned · **QA case:** TEST-054<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §11; [native-macos-ios-packaging-migration-plan.md](../../native-macos-ios-packaging-migration-plan.md) N7.3; [The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md](../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md) §§9.10–9.11 (Apple adapter replaces Stripe)
 
+**Current override:** [DEC-013 Apple-only sign-in/500 grant](apple-sign-in-contract.md); older task fingerprints identify historical criteria, not acceptance of this amendment.
+
 Acceptance criteria:
 
 1. **AC1:** Native purchase pending/cancel/failure/completion and interrupted delivery are verified by server transaction contract before one durable ledger/entitlement grant; duplicate/replayed/out-of-order notifications cannot double-grant.
-2. **AC2:** Refund/revoke/reconcile and correct product-type restore behavior preserve auditable history and account association across restart/account switch; consumable credits are not promised automatic store restoration.
+2. **AC2:** Refund/revoke/reconcile and correct product-type restore behavior preserve auditable history and account association across restart/account switch; consumable credits are not promised automatic store restoration. Store restore, refund or a returning Apple sign-in must never repeat the500 registration grant or relink another account by email.
 3. **AC3:** Store test and production environments remain separated; configured actual product/receipt fixtures test wrong product/account/environment and no secret/receipt leaks to diagnostics.
 
 **Verification/handoff:** store test environment + transaction/ledger fault matrix. Evidence records the integrated revision, fixture/seed/report/action where applicable, environment, actual/expected result and links. Developer handoff alone is not QA pass.
@@ -859,9 +872,11 @@ Acceptance criteria:
 **Status:** Planned · **QA case:** TEST-055<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §11; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Chairman options; Save-credit packages; Payments; [The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md](../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md) §9.10
 
+**Current override:** [DEC-013 Apple-only sign-in/500 grant](apple-sign-in-contract.md); older task fingerprints identify historical criteria, not acceptance of this amendment.
+
 Acceptance criteria:
 
-1. **AC1:** Native store displays actual current terms/price, loading/unavailable/pending/cancel/recovery outcomes and wallet refresh;50/100 pack and unlimited behavior reconcile to ledger/load semantics.
+1. **AC1:** Native store displays actual current terms/price, loading/unavailable/pending/cancel/recovery outcomes and wallet refresh;50/100 pack and unlimited behavior reconcile to ledger/load semantics. New eligible Apple players begin with500 credits without purchase; show fresh authoritative wallet and do not present the registration grant as a store purchase or top up existing balances.
 2. **AC2:** Chairman unlock is explicitly installed into a chosen eligible career; identity/injection/optional paid nature shown first, no silent career selection or purchase-triggered cash application.
 3. **AC3:** Installation changes chairman/cash/history atomically once per permitted tier/career rule; repeated install cannot farm cash, unlock is reusable across eligible careers and installation is blocked during match/settlement.
 
@@ -874,9 +889,11 @@ Acceptance criteria:
 **Status:** In progress · **QA case:** TEST-056<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §11; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) entire manual; [The_Gaffer_iOS_Visual_and_Highlight_Spec.md](../The_Gaffer_iOS_Visual_and_Highlight_Spec.md) §§5,10–11
 
+**Current override:** [DEC-013 Apple-only sign-in/500 grant](apple-sign-in-contract.md); older task fingerprints identify historical criteria, not acceptance of this amendment.
+
 Acceptance criteria:
 
-1. **AC1:** Searchable manual covers every current imported section, adapts click/touch/keyboard/orientation/interruption/account/store wording and honestly states live controls' batch semantics; original copied manual stays byte-identical.
+1. **AC1:** Searchable manual covers every current imported section, adapts click/touch/keyboard/orientation/interruption/account/store wording and honestly states live controls' batch semantics; original copied manual stays byte-identical. Current Apple account/help text states native Apple-only registration, automatic activation,500 starting credits once/no purchase needed, returning-account balance preservation and actual revocation/deletion behavior; imported web approval/password guidance is explicitly platform-superseded.
 2. **AC2:** Displayed guidance matches tested credits, compact results, Club Decisions, youth clocks, spending restrictions and Apple purchase path; no hidden multipliers/IDs/flags/admin secrets are published.
 3. **AC3:** Large text/reduced motion/audio/style preferences and help remain reachable; search/clear/no-results and relevant text-only accessibility paths work.
 

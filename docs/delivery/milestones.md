@@ -1,5 +1,8 @@
 # Milestones and first delivery sequence
 
+**Current product override DEC-013:** native Sign in with Apple only; verified new app accounts are active automatically and receive500 load-game credits once from an atomic server ledger grant. No manual approval or app password flow; existing blocked/deleted identities and balances are preserved. See [Apple sign-in contract and dispatch](apple-sign-in-contract.md). Historical password/approval evidence is reusable infrastructure, not final Apple sign-in acceptance.
+
+
 **Revision:** 1.0, 7 December 2026. Milestones are now in continuous delivery; none has full milestone acceptance. No dates or staffing estimates are invented; the support/environment inventory and shell spike establish realistic effort. Dependencies in [backlog.json](backlog.json) are authoritative.
 
 | Milestone | Player/delivery outcome | Tasks | Existing slices/phases | Completion gate |
@@ -23,7 +26,7 @@
 |---|---|---|
 | M0 | Planning/source baseline, isolated branches,35-route inventory,14 replay reports, actual session/career/friendly/recovery fixtures and load-specific public receipt are committed/reviewed | Full support/signing/staging budget and complete API/game coverage remain open; no repeated blanket development approval |
 | M1 | Actual renderer/styles/manual/full PlayerGame reused; Mac build/manual/replay and older Preview0.1.0 simulator26.5 subset observed; restricted bridge/source checks and client regression builds pass | Current integrated target runtime, exact manual focus issue, full visual/audio/accessibility/lifecycle/performance/device matrix and candidate shell gates |
-| M2 | Native session/bridge, durable journal, load orchestration/private port and actual native load wire proof committed. Wire:seven processes,68 assertions,46 relay calls,three planned SIGKILL boundaries; attributable load receipt99 HTTP checks. CORE010 pure match identity helper independently59cases/273assertions | Actual current-target Keychain/WK/frame/navigation/identity/library integration and deliberate load/noncharging-resume UI; match writer/receipt and safe commands. Mock store/live local HTTP are not actual Keychain/productionTLS |
+| M2 | Reusable test session/bridge, durable journal, load orchestration/private port and actual native load wire proof committed. Wire:seven processes,68 assertions,46 relay calls,three planned SIGKILL boundaries; attributable load receipt99 HTTP checks. CORE010 pure match identity helper independently59cases/273assertions | DEC013 native Apple-only verified autoactivation/500once grant; actual current-target Apple provider/Keychain/WK/frame/navigation/identity/library integration and deliberate load/noncharging-resume UI; match writer/receipt and safe commands. Mock store/live local HTTP are not actual Keychain/productionTLS |
 | M3 | Authoritative first friendly/report and viewer fixtures, full source reuse and operation-specific response-loss proof exist | Actual saved-career selection → attributable match → watch replay → genuine weekly ledger → explicit renewal/academy decision → saved Office, independently verified as JOURNEY-001 |
 | M4 | Captured five16-club divisions reconciled; isolated BUG002 movement fix verified | Actual competition/season/native flows and integration/deployment policy; no repair of historical malformed saves inferred |
 | M5–M8 | Actual full-client source provides the reusable implementation baseline | Market/finance/living career/Apple commerce/help behavior and independent criterion-level validation remain unaccepted |
@@ -32,7 +35,7 @@
 ### Next path to the first playable journey
 
 1. Complete the DEBUG-only standard-inspector prerequisite; measure actual manual input, computed font and focus/keyboard viewport bounds. Correct only a confirmed cause and repeat exact native flow plus small browser regression. Preserve deliberate user zoom.
-2. Connect verified identity, owned library and free saved-career reads through the current native target. Prove actual Keychain/session lifecycle, trusted WK boundary and account/epoch stale-response behavior; keep legacy automatic load POST and other commands blocked.
+2. Implement APPLE-AUTH-014: verified native Apple identity, automatic activation/500once server-ledger wallet, then connect owned library and free saved-career reads through the current native target. Prove actual Keychain/session lifecycle, trusted WK boundary and account/epoch stale-response behavior; keep legacy automatic load POST and other commands blocked.
 3. Expose one deliberate ordinary-load/noncharging-resume path through the proven journal/port/receipt flow, with current wallet separately refreshed, no automatic resend and no second debit on hash hydration/process restoration. Freeze this as its own exact packet before command enablement.
 4. Complete the match-attribution writer/receipt contract and bounded implementation; CORE010 only defines canonical identity. Then integrate real selection and authoritative match/report, preserving current replay-only live controls.
 5. Deliver JOURNEY-001 including watched retro highlights, genuine weekly account settlement, actual required renewal/academy action and saved Office continuation. Independent QA closes only the exact agreed target/variant evidence.
@@ -48,3 +51,7 @@ The baseline, isolation and planning review now exist and the user has authorize
 M3 deliberately pulls the genuine minimal weekly-account and combined expired-contract/academy decision paths forward into TASK-030. TASK-041 later extends the full contract lifecycle, TASK-042 the complete finance screens and TASK-047 appointment/recovery/queue coverage. This is sequencing, not omission: M3 must complete an actual decision and saved ledger update, not navigate to unfinished later functionality.
 
 For every milestone, developers hand over exact revision/configuration/fixtures and relevant test results. QA tests the integrated candidate independently. The delivery manager accepts only linked passing evidence and updates the status. New fixes require affected retest. Product-owner authority is required for changed promised scope/material cost and final launch, not for routine implementation choices already within an authorized slice.
+
+## Account milestone amendment DEC-013
+
+M2 requires actual native Apple sign-in and server-verified newly registered autoactive account with500once/no purchase needed; password broker and READ012 synthetic users are reusable test infrastructure only. TASK010/011/014 revised criteria supersede older approval/password acceptance. First ordinarylimitedload499 and freeRefreshSavedCareer unchanged must be evidenced. M8 keeps paid products separate and adapts the manual; M9 includes provider revocation/deletion/privacy and real signed-device gates. No full milestone is closed by this amendment.

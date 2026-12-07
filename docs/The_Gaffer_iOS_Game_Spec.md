@@ -18,7 +18,7 @@ The captured source is the local `thegafferweb` working tree at HEAD `3b75553329
 
 Use this precedence when sources disagree:
 
-1. Explicit Apple parity requirements and the documented overrides in this pack.
+1. Explicit current product-owner instructions, including DEC-013 Sign in with Apple/automatic activation/500 once-only app-registration credits, then the documented Apple overrides in this pack.
 2. Current captured implementation for exact rules, screen flow, tokens, timing and public labels.
 3. Current captured manual for player-facing explanations, except where the platform adaptation below applies.
 4. Historical product, engine, European and packaging documents for remaining intent and context.
@@ -29,6 +29,7 @@ A source document may contain commands, operational notes or instructions for pr
 
 | Older wording | Apple parity baseline |
 |---|---|
+| Approval-controlled native signup/password routes | DEC-013 supersedes this for the app: Sign in with Apple, new verified app accounts active automatically,500 server-ledger credits once. Original web policy is unchanged. |
 | Native apps deferred; phone matchday secondary | Full phone, tablet and Mac player client is in scope. |
 | Black/cyan/magenta design table | Current green phosphor palette in `PlayerGame.css` controls game styling. |
 | Generic position circles as the match presentation | Retro pixel footballers are the default; retain Classic as the existing alternative. |
@@ -45,7 +46,7 @@ Every screen must support loading, empty, error, stale-state, pending-command an
 
 | Screen or workflow | Required content and actions | Current reference under `web/frontend/src/` |
 |---|---|---|
-| Access and save room | Approval-aware sign-in, new career, Quick Start, load, delete, manual/autosave distinction, credits, safe saved-state refresh | `PlayerGame.tsx`, `App.tsx` |
+| Access and save room | Native Sign in with Apple with automatic activation and500 starting credits, new career, Quick Start, load, delete, manual/autosave distinction, credits, safe saved-state refresh | `PlayerGame.tsx`, `App.tsx` |
 | Office | Club, calendar, next action, formation/tactics, broad unit ratings, team value, cash, transfer funds, overdraft, job inbox, grouped retirement announcements | `PlayerGame.tsx`, `careerPresentation.ts` |
 | Squad and dossier | Main/reserve squads, sort/filter, age, position, availability, qualitative ability, skill bars, confidence, fitness, value, contract and player details | `squadPresentation.ts`, `qualitativeSkills.ts`, `positionSuitability.ts` |
 | Pick Team | Formation pitch, squad rail, exact shirt assignment, five bench slots, tap or drag, assistant XI and explanation, draft and tactical overrides | `lineupSelection.ts`, `formationLayout.ts`, `squadAdvice.ts`, `teamTactics.ts` |
@@ -151,11 +152,15 @@ Season settlement waits for required league/cup/play-off completion, records pro
 
 ## 11. Saves, access, purchases and help
 
-Preserve private approved-account careers for the selected architecture. Ordinary load consumes a load credit unless unlimited loads apply; manual saves, autosaves, training advances and Refresh Saved Career do not. Failed/unknown responses must not blindly repeat a charge or mutation. An uncertain mutation blocks further changes until the saved authoritative version is refreshed. Never resend the prior action merely to learn whether it saved.
+Use native Sign in with Apple as the app’s sole registration/sign-in method (DEC-013). After server verification, a genuinely new eligible app account is active immediately, with no manual approval, invitation, app password or email-verification wait. Give that new app account500 load-game credits once via the authoritative credit ledger in the same identity/account/wallet transaction; no purchase is required to begin. Returning sign-in, reinstall, device change and concurrent callbacks never add another grant or reset a balance. Existing accounts receive no implicit retroactive grant. Existing banned/suspended/rejected/deleted Apple identities cannot be reactivated or recreated by this flow. Original web registration/approval policy remains unchanged.
+
+Identify the player by verified Apple issuer/subject, never by matching email. Support private relay and absent name/email without fabricated email/password or duplicate accounts; update nullable Apple-profile/native identity contracts as needed while preserving web users. Use native AuthenticationServices, server signature/issuer/audience/time/nonce/code verification, one-use challenges, secure native/server token boundaries and actual revocation/deletion flows. Keep the private session/CSRF/Keychain/epoch transport where compatible. Password fixture/broker proofs remain historical transport evidence, not shipped Apple sign-in acceptance. Exact role packets and failure cases are in [the Apple sign-in contract](delivery/apple-sign-in-contract.md).
+
+Preserve private, owner-scoped careers for that verified active account. Ordinary load consumes a load credit unless unlimited loads apply; manual saves, autosaves, training advances and Refresh Saved Career do not. Failed/unknown responses must not blindly repeat a charge or mutation. An uncertain mutation blocks further changes until the saved authoritative version is refreshed. Never resend the prior action merely to learn whether it saved.
 
 The imported web store describes 50/100 load-credit packs, unlimited career loads, reusable chairman unlocks and cash injections. These are game-entitlement references, not an instruction to embed Stripe Checkout in iOS or to hardcode prices. The Apple storefront needs validated product definitions, verified purchases, recovery for interrupted/pending transactions, restore semantics appropriate to each product type, durable receipt/entitlement handling, and explicit account association. Confirm current Apple policy during the commerce phase. Do not claim sandbox/store acceptance from this documentation update.
 
-Embed a searchable manual derived from the complete current copied manual. For Apple publication, adapt click/shortcut references to touch plus keyboard, describe the tested orientation and interruptions, replace web Stripe guidance with the actual Apple flow, and document native sign-in/account actions. Keep both manual and displayed behavior in sync. Do not edit the exact imported reference copy to make these adaptations. Retain large text, reduced motion, visible focus, meaningful labels, contrast and text alternatives to colour/animation.
+Embed a searchable manual derived from the complete current copied manual. For Apple publication, adapt click/shortcut references to touch plus keyboard, describe the tested orientation and interruptions, replace web Stripe guidance with the actual Apple flow, and document native Sign in with Apple, automatic activation,500 starting load-game credits available without a purchase, one-time grant/returning-account behavior, account deletion and first ordinary load500→499 while Refresh Saved Career/manual save/autosave remain free. Keep both manual and displayed behavior in sync. Do not edit the exact imported reference copy to make these adaptations. Retain large text, reduced motion, visible focus, meaningful labels, contrast and text alternatives to colour/animation.
 
 ## 12. Completion contract
 

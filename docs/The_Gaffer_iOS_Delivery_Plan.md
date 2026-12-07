@@ -1,5 +1,8 @@
 # The Gaffer — Apple delivery and parity acceptance plan
 
+**DEC-013 product amendment:** [Sign in with Apple and500 starting credits](delivery/apple-sign-in-contract.md) supersedes native approval/password signup. New verified app accounts activate automatically, receive500 once atomically on server and can begin without buying credits; existing accounts/balances and original web approval policy are unchanged.
+
+
 **Revision:** 1.2, 7 December 2026; delivery-manager backlog and assignments linked. Supplements phases N0–N9 in the [migration assessment](../native-macos-ios-packaging-migration-plan.md). This update completes documentation capture only. All app-build, device, purchase and release work below remains to be delivered.
 
 ## Team ownership and acceptance
@@ -21,7 +24,7 @@ The older packaging assessment is an options analysis. Its line counts, framewor
 | P0 — Freeze and reconcile | N0 | This versioned spec pack, full imported references, manifest, current behavior overrides | Every copied file matches its recorded hash; source working-tree status is recorded; source web files unchanged by this task |
 | P1 — Visual foundation | N1 | Shared green palette, type, panels, controls, navigation, safe areas and accessibility settings | Matched save room/Office/table/dialog images at narrow phone, tablet and Mac sizes; no starter-theme text leakage |
 | P2 — Real match packaging spike | N2 | Candidate shell runs an actual captured report, sprites, stadium, goals, penalty, sound and lifecycle | Same fixture/action clips on physical iPhone and iPad, plus Mac; measured frame pacing, background/return, VoiceOver and keyboard behavior; choose shell from evidence |
-| P3 — Career and command safety | N3–N4 | Approved session, private save library, state refresh, version conflicts, dashboard/world/history | Existing career opens correctly, uncertain write cannot repeat, refresh does not debit credit, interruption resumes correctly |
+| P3 — Career and command safety | N3–N4 | Server-verified Apple session, autoactive new account/500 once, private save library, state refresh, version conflicts, dashboard/world/history | New Apple signup needs no approval, has500credits and one grant; first ordinary load499/free refresh unchanged; existing career opens correctly, uncertain write cannot repeat, refresh does not debit credit, interruption resumes correctly |
 | P4 — Team and tactical parity | N5 | XI/bench, formations, tap/drag paths, advice, dossiers, individual tactics and drafts | All formation IDs retained; no duplicate player; both tap orders; correct eligibility and bench warnings; identical submitted selection/tactics |
 | P5 — Market and money | N5 | Listed/free agents/scouting/shortlist, offers, personal terms, contracts, finance and spending forecasts | Current restrictions and reservations match; six-target cap; repeated-tap protection; renew/rebid/cancel/release; balances and saved state agree with web |
 | P6 — Living career | N5 | Club Decisions, board/job preferences/recovery, youth plans/trials, stadium and close season | No implicit acceptance; progress counted by correct clocks; summer training saves before next action; no friendly before training; board/history consistent |
@@ -35,7 +38,7 @@ P2 deliberately tests the actual retro highlight engine early. A text-only shell
 
 Use identical seed, engine version and initial career snapshot when comparing game outcomes. Rendering comparisons use the same immutable report and action IDs. At minimum verify:
 
-- New/Quick Start, approval-aware access, private load/delete, manual save/autosave and ordinary-load versus free-refresh credit behavior.
+- New/Quick Start, Apple-only signup/sign-in, automatic activation and once-only500-credit grant, private load/delete, manual save/autosave and ordinary-load versus free-refresh credit behavior.
 - Continue priority, employed job inbox versus unemployed recovery, pending contract/offer persistence, combined explicit renewals and academy decisions.
 - Every formation/role, individual instruction inheritance, assistant explanation, five-player bench, missing-slot feedback, both tap orders and pointer drag swaps.
 - Instant versus watched result equivalence; no accidental playback skip; live navigation locking; correct injury interruption and exhausted-substitution path.

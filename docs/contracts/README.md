@@ -1,5 +1,8 @@
 # Apple API contracts and deterministic replay handoff
 
+**Current app account contract:** [Apple sign-in/500 once-only allocation](../delivery/apple-sign-in-contract.md) supersedes final-product password/approval sign-in. Earlier SESSION-CONTRACT-004 remains reusable cookie/CSRF test infrastructure. New routes/provider verification are proposed/assigned, not already supported.
+
+
 **Source:** captured web HEAD `3b755533297da1ef0e521a8fcea5e05cf6e9a49c`. **Tasks:** TASK-004 / REQ-API-001 and TASK-005 / REQ-API-002. **Status:** actual contract inventory and replay fixtures delivered; native session/API agreement and complete transaction fixture catalogue remain open. These are development artifacts, not an accepted Apple app or proof of staging/production behavior.
 
 - [Machine-readable player operation inventory](api-inventory.json) contains all 35 player operations, current FormRequest validation source, controller identity, response-data description, effect/error classification and inspected-source hashes.

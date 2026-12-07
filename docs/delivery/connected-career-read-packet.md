@@ -1,5 +1,8 @@
 # NATIVE-CONNECTED-READS-012 — current-target account and owned library
 
+**DEC-013 supersession:** native product registration/sign-in is now [Sign in with Apple with500 once-only credits](apple-sign-in-contract.md), automatic activation and no manual approval. This packet’s synthetic password/native credential sheet cases remain transport/ownership fixtures, not final account UI or Apple acceptance. Continue free-read/security work, but replace final auth entry through APPLE-AUTH-014 and preserve amended TASK010/011/014 gates.
+
+
 **Priority:** first playable connected-career journey; TASK-007/010/011/013/014/015, partial M1/M2. The user has authorized implementation and slice commits. This packet runs beside FOCUS011; its source work does not wait for a conditional CSS fix or inspector measurement. No full task/milestone is accepted by this assignment.
 
 ## Ownership and handoffs

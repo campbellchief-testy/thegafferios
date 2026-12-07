@@ -1,6 +1,9 @@
 # Coordinated assignments and interface handoffs
 
-**Revision:** 1.0, 7 December 2026. The product owner has authorized committing the completed planning baseline and then starting the team on delivery. These are the first coordinated packets to activate after that commit; no further blanket implementation approval is needed. At this document revision, the manager/planning review are active and developer workspaces have not yet been dispatched; the coordinator records actual activation and revision.
+**Current product override DEC-013:** native Sign in with Apple only; verified new app accounts are active automatically and receive500 load-game credits once from an atomic server ledger grant. No manual approval or app password flow; existing blocked/deleted identities and balances are preserved. See [Apple sign-in contract and dispatch](apple-sign-in-contract.md). Historical password/approval evidence is reusable infrastructure, not final Apple sign-in acceptance.
+
+
+**Revision:** 1.0, 7 December 2026. The product owner has authorized committing the completed planning baseline and then starting the team on delivery. These are the first coordinated packets to activate after that commit; no further blanket implementation approval is needed. The initial role packets below retain their original sequencing context; isolated developer workspaces are now active and the coordinator records exact current dispatch/revision.
 
 ## Repository and isolation boundary
 
@@ -37,7 +40,7 @@ Agree these first interfaces with iOS and QA before dependent parallel work:
 
 | Contract | Required agreement and tests |
 |---|---|
-| Session/account | Native login/refresh/revoke, approval states, ownership, credential storage expectations and web guard compatibility |
+| Session/account | Native AuthenticationServices + verified Apple exchange/nonce/subject, automatic new-app activation/500 atomic grant, blocked/deleted states, owner isolation, secure session/revocation and unchanged web approval/CSRF compatibility |
 | Library/load/refresh | Read-only free refresh versus credit-consuming ordinary load; expected effects/version; duplicate/unknown-outcome lookup/reconciliation |
 | Career commands | Actual route/schema, expected version, request identity/idempotency where available, validation/conflict/timeout/maintenance responses and pending operation state |
 | Match report | Engine/report version, fixture/seed, immutable events/action IDs, packed/unpacked frames/identity map, resolved kits/stadium, goals versus shootout and old-report fallback |
@@ -62,3 +65,7 @@ Build normal/boundary/failure cases using [first-journey-and-qa.md](first-journe
 ## Dispatch readiness checklist
 
 Before any implementation packet starts: source baseline and isolated ownership recorded; relevant criteria independently reviewed; actual contracts/fixtures agreed; build/environment access or explicit blocked cases identified; routine decisions resolved within role authority; scope-changing decisions escalated only when material. Do not dispatch the whole product as one unbounded task. Activate one reviewable packet with its IDs/dependencies and concrete handoff expectation.
+
+## Current auth dispatch supersession
+
+[APPLE-AUTH-014A–D](apple-sign-in-contract.md) assigns backend contract/config then server identity+grant, native Apple UI/session adaptation and independent QA. These supersede final-product password/account-approval portions of earlier role packets; old fixture infrastructure remains test-only. Do not wait for the conditional focus CSS investigation to prepare native Apple source/interfaces. Backend owns actual provider verification, unique Apple mapping and atomic500 registration ledger; iOS owns system authorization/presentation and native-only secrets; QA owns amended task matrix and real signed-target versus stub attribution. Root assigns actual signing/key/resource access and serial checks; no new blanket permission stage.
