@@ -1,0 +1,1548 @@
+{
+    "schema_version": 1,
+    "source_head": "3b755533297da1ef0e521a8fcea5e05cf6e9a49c",
+    "data_bundle_sha256": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d",
+    "purpose": "Deterministic renderer fixtures; not a career/API transaction or evidence of live settlement.",
+    "inputs": {
+        "home_club_key": 0,
+        "away_club_key": 19,
+        "human_club_name": "Fixture FC",
+        "home_selection": {
+            "starting": [
+                1,
+                12,
+                3,
+                4,
+                5,
+                6,
+                8,
+                7,
+                9,
+                10,
+                11
+            ],
+            "bench": [
+                0,
+                2,
+                13,
+                14,
+                15
+            ],
+            "formation": "4-4-2-standard",
+            "mentality": "all-out",
+            "tactics": {
+                "positioning": "push-forward",
+                "possession": "pass-quickly",
+                "passing": "long-passes",
+                "aggression": "go-in-hard",
+                "defence": "full-pitch",
+                "offside": "play-safe",
+                "marking": "zonal"
+            },
+            "individual_tactics": [],
+            "compact_frames": true,
+            "user_controlled": true
+        },
+        "away_selection": {
+            "starting": [
+                380,
+                382,
+                383,
+                384,
+                385,
+                386,
+                387,
+                388,
+                389,
+                390,
+                391
+            ],
+            "bench": [
+                381,
+                392,
+                393,
+                394,
+                395
+            ],
+            "formation": "5-3-2",
+            "mentality": "all-out",
+            "tactics": {
+                "positioning": "push-forward",
+                "possession": "pass-quickly",
+                "passing": "long-passes",
+                "aggression": "go-in-hard",
+                "defence": "full-pitch",
+                "offside": "offside-trap",
+                "marking": "zonal"
+            },
+            "individual_tactics": [],
+            "compact_frames": true,
+            "user_controlled": false
+        },
+        "fixture_date": "2026-11-07"
+    },
+    "state_effects": {
+        "career_version": null,
+        "ledger": null,
+        "credits": 0,
+        "database_touched": false
+    },
+    "reports": [
+        {
+            "fixture_id": "REPLAY-36896",
+            "path": "reports/seed-36896.json",
+            "sha256": "947dcb41258607d520432472c676accae16daa1a8b57a417c532553526bf8bdd",
+            "world_seed": 18241,
+            "match_seed": 36896,
+            "knockout": false,
+            "candidate_features": [
+                "goal"
+            ],
+            "engine_version": "spatial_v1",
+            "ruleset": "legacy_reconstructed_v1",
+            "score": [
+                3,
+                4
+            ],
+            "penalties": null,
+            "frames": 498,
+            "highlights": [
+                {
+                    "action_id": "A001",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A003",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A006",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A007",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A008",
+                    "outcome": "save",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A011",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A012",
+                    "outcome": "save",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A020",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A025",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                }
+            ]
+        },
+        {
+            "fixture_id": "REPLAY-1",
+            "path": "reports/seed-1.json",
+            "sha256": "c05973da6b149e005552373acd019991e83a80c6def7877eb3a5556403b788c2",
+            "world_seed": 18241,
+            "match_seed": 1,
+            "knockout": true,
+            "candidate_features": [
+                "penalty-post"
+            ],
+            "engine_version": "spatial_v1",
+            "ruleset": "legacy_reconstructed_v1",
+            "score": [
+                2,
+                2
+            ],
+            "penalties": {
+                "home": 5,
+                "away": 3,
+                "winner": "home",
+                "sudden_death": false,
+                "kicks": [
+                    {
+                        "side": "home",
+                        "player_key": 6,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 1,
+                        "round": 1,
+                        "sudden_death": false,
+                        "home": 1,
+                        "away": 0
+                    },
+                    {
+                        "side": "away",
+                        "player_key": 390,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 2,
+                        "round": 1,
+                        "sudden_death": false,
+                        "home": 1,
+                        "away": 1
+                    },
+                    {
+                        "side": "home",
+                        "player_key": 8,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 3,
+                        "round": 2,
+                        "sudden_death": false,
+                        "home": 2,
+                        "away": 1
+                    },
+                    {
+                        "side": "away",
+                        "player_key": 387,
+                        "scored": false,
+                        "miss_type": "post",
+                        "miss_direction": -1,
+                        "kick_number": 4,
+                        "round": 2,
+                        "sudden_death": false,
+                        "home": 2,
+                        "away": 1
+                    },
+                    {
+                        "side": "home",
+                        "player_key": 7,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 5,
+                        "round": 3,
+                        "sudden_death": false,
+                        "home": 3,
+                        "away": 1
+                    },
+                    {
+                        "side": "away",
+                        "player_key": 388,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 6,
+                        "round": 3,
+                        "sudden_death": false,
+                        "home": 3,
+                        "away": 2
+                    },
+                    {
+                        "side": "home",
+                        "player_key": 10,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 7,
+                        "round": 4,
+                        "sudden_death": false,
+                        "home": 4,
+                        "away": 2
+                    },
+                    {
+                        "side": "away",
+                        "player_key": 389,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 8,
+                        "round": 4,
+                        "sudden_death": false,
+                        "home": 4,
+                        "away": 3
+                    },
+                    {
+                        "side": "home",
+                        "player_key": 11,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 9,
+                        "round": 5,
+                        "sudden_death": false,
+                        "home": 5,
+                        "away": 3
+                    }
+                ]
+            },
+            "frames": 605,
+            "highlights": [
+                {
+                    "action_id": "A002",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A003",
+                    "outcome": "save",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A009",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A012",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A014",
+                    "outcome": "save",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A026",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A031",
+                    "outcome": "save",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A032",
+                    "outcome": "save",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A033",
+                    "outcome": "penalty-kick-scored",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A034",
+                    "outcome": "penalty-kick-scored",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A035",
+                    "outcome": "penalty-kick-scored",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A036",
+                    "outcome": "penalty-kick-missed",
+                    "side": "away",
+                    "penalty_miss_type": "post"
+                },
+                {
+                    "action_id": "A037",
+                    "outcome": "penalty-kick-scored",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A038",
+                    "outcome": "penalty-kick-scored",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A039",
+                    "outcome": "penalty-kick-scored",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A040",
+                    "outcome": "penalty-kick-scored",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A041",
+                    "outcome": "penalty-kick-scored",
+                    "side": "home",
+                    "penalty_miss_type": null
+                }
+            ]
+        },
+        {
+            "fixture_id": "REPLAY-2",
+            "path": "reports/seed-2.json",
+            "sha256": "db3340af97c8ff716fa79437b4d4a250880651b693f973a4aa9cca014d6366c4",
+            "world_seed": 18241,
+            "match_seed": 2,
+            "knockout": true,
+            "candidate_features": [
+                "injury-away",
+                "penalty-crossbar"
+            ],
+            "engine_version": "spatial_v1",
+            "ruleset": "legacy_reconstructed_v1",
+            "score": [
+                1,
+                2
+            ],
+            "penalties": null,
+            "frames": 479,
+            "highlights": [
+                {
+                    "action_id": "A006",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A009",
+                    "outcome": "injury",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A016",
+                    "outcome": "crossbar",
+                    "side": "home",
+                    "penalty_miss_type": "crossbar"
+                },
+                {
+                    "action_id": "A017",
+                    "outcome": "save",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A023",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A026",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                }
+            ]
+        },
+        {
+            "fixture_id": "REPLAY-5",
+            "path": "reports/seed-5.json",
+            "sha256": "629a9caf10b8f801477d9ff090af036cebf5d4dce46cf8c67eb61af34ccfb2e8",
+            "world_seed": 18241,
+            "match_seed": 5,
+            "knockout": true,
+            "candidate_features": [
+                "injury-home"
+            ],
+            "engine_version": "spatial_v1",
+            "ruleset": "legacy_reconstructed_v1",
+            "score": [
+                1,
+                0
+            ],
+            "penalties": null,
+            "frames": 471,
+            "highlights": [
+                {
+                    "action_id": "A004",
+                    "outcome": "injury",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A005",
+                    "outcome": "save",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A009",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                }
+            ]
+        },
+        {
+            "fixture_id": "REPLAY-21",
+            "path": "reports/seed-21.json",
+            "sha256": "85114ec7e0900ec0b9ea91dae62385fd992537457f5ec591be276999d204e862",
+            "world_seed": 18241,
+            "match_seed": 21,
+            "knockout": true,
+            "candidate_features": [
+                "penalty-saved"
+            ],
+            "engine_version": "spatial_v1",
+            "ruleset": "legacy_reconstructed_v1",
+            "score": [
+                1,
+                1
+            ],
+            "penalties": {
+                "home": 4,
+                "away": 2,
+                "winner": "home",
+                "sudden_death": false,
+                "kicks": [
+                    {
+                        "side": "home",
+                        "player_key": 6,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 1,
+                        "round": 1,
+                        "sudden_death": false,
+                        "home": 1,
+                        "away": 0
+                    },
+                    {
+                        "side": "away",
+                        "player_key": 390,
+                        "scored": false,
+                        "miss_type": "post",
+                        "miss_direction": 1,
+                        "kick_number": 2,
+                        "round": 1,
+                        "sudden_death": false,
+                        "home": 1,
+                        "away": 0
+                    },
+                    {
+                        "side": "home",
+                        "player_key": 8,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 3,
+                        "round": 2,
+                        "sudden_death": false,
+                        "home": 2,
+                        "away": 0
+                    },
+                    {
+                        "side": "away",
+                        "player_key": 387,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 4,
+                        "round": 2,
+                        "sudden_death": false,
+                        "home": 2,
+                        "away": 1
+                    },
+                    {
+                        "side": "home",
+                        "player_key": 7,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 5,
+                        "round": 3,
+                        "sudden_death": false,
+                        "home": 3,
+                        "away": 1
+                    },
+                    {
+                        "side": "away",
+                        "player_key": 388,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 6,
+                        "round": 3,
+                        "sudden_death": false,
+                        "home": 3,
+                        "away": 2
+                    },
+                    {
+                        "side": "home",
+                        "player_key": 10,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 7,
+                        "round": 4,
+                        "sudden_death": false,
+                        "home": 4,
+                        "away": 2
+                    },
+                    {
+                        "side": "away",
+                        "player_key": 389,
+                        "scored": false,
+                        "miss_type": "saved",
+                        "miss_direction": -1,
+                        "kick_number": 8,
+                        "round": 4,
+                        "sudden_death": false,
+                        "home": 4,
+                        "away": 2
+                    }
+                ]
+            },
+            "frames": 615,
+            "highlights": [
+                {
+                    "action_id": "A002",
+                    "outcome": "save",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A006",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A011",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A013",
+                    "outcome": "save",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A022",
+                    "outcome": "save",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A032",
+                    "outcome": "save",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A033",
+                    "outcome": "save",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A034",
+                    "outcome": "penalty-kick-scored",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A035",
+                    "outcome": "penalty-kick-missed",
+                    "side": "away",
+                    "penalty_miss_type": "post"
+                },
+                {
+                    "action_id": "A036",
+                    "outcome": "penalty-kick-scored",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A037",
+                    "outcome": "penalty-kick-scored",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A038",
+                    "outcome": "penalty-kick-scored",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A039",
+                    "outcome": "penalty-kick-scored",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A040",
+                    "outcome": "penalty-kick-scored",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A041",
+                    "outcome": "penalty-kick-missed",
+                    "side": "away",
+                    "penalty_miss_type": "saved"
+                }
+            ]
+        },
+        {
+            "fixture_id": "REPLAY-33",
+            "path": "reports/seed-33.json",
+            "sha256": "a6f28195e66584df64f9f1b953160602bbc565df8203b34f36d17fc9998d7d5a",
+            "world_seed": 18241,
+            "match_seed": 33,
+            "knockout": true,
+            "candidate_features": [
+                "penalty-over"
+            ],
+            "engine_version": "spatial_v1",
+            "ruleset": "legacy_reconstructed_v1",
+            "score": [
+                1,
+                1
+            ],
+            "penalties": {
+                "home": 5,
+                "away": 3,
+                "winner": "home",
+                "sudden_death": false,
+                "kicks": [
+                    {
+                        "side": "home",
+                        "player_key": 6,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 1,
+                        "round": 1,
+                        "sudden_death": false,
+                        "home": 1,
+                        "away": 0
+                    },
+                    {
+                        "side": "away",
+                        "player_key": 390,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 2,
+                        "round": 1,
+                        "sudden_death": false,
+                        "home": 1,
+                        "away": 1
+                    },
+                    {
+                        "side": "home",
+                        "player_key": 8,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 3,
+                        "round": 2,
+                        "sudden_death": false,
+                        "home": 2,
+                        "away": 1
+                    },
+                    {
+                        "side": "away",
+                        "player_key": 387,
+                        "scored": false,
+                        "miss_type": "over",
+                        "miss_direction": 1,
+                        "kick_number": 4,
+                        "round": 2,
+                        "sudden_death": false,
+                        "home": 2,
+                        "away": 1
+                    },
+                    {
+                        "side": "home",
+                        "player_key": 7,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 5,
+                        "round": 3,
+                        "sudden_death": false,
+                        "home": 3,
+                        "away": 1
+                    },
+                    {
+                        "side": "away",
+                        "player_key": 388,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 6,
+                        "round": 3,
+                        "sudden_death": false,
+                        "home": 3,
+                        "away": 2
+                    },
+                    {
+                        "side": "home",
+                        "player_key": 10,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 7,
+                        "round": 4,
+                        "sudden_death": false,
+                        "home": 4,
+                        "away": 2
+                    },
+                    {
+                        "side": "away",
+                        "player_key": 389,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 8,
+                        "round": 4,
+                        "sudden_death": false,
+                        "home": 4,
+                        "away": 3
+                    },
+                    {
+                        "side": "home",
+                        "player_key": 11,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 9,
+                        "round": 5,
+                        "sudden_death": false,
+                        "home": 5,
+                        "away": 3
+                    }
+                ]
+            },
+            "frames": 575,
+            "highlights": [
+                {
+                    "action_id": "A008",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A017",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A023",
+                    "outcome": "injury",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A034",
+                    "outcome": "save",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A035",
+                    "outcome": "save",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A036",
+                    "outcome": "penalty-kick-scored",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A037",
+                    "outcome": "penalty-kick-scored",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A038",
+                    "outcome": "penalty-kick-scored",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A039",
+                    "outcome": "penalty-kick-missed",
+                    "side": "away",
+                    "penalty_miss_type": "over"
+                },
+                {
+                    "action_id": "A040",
+                    "outcome": "penalty-kick-scored",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A041",
+                    "outcome": "penalty-kick-scored",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A042",
+                    "outcome": "penalty-kick-scored",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A043",
+                    "outcome": "penalty-kick-scored",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A044",
+                    "outcome": "penalty-kick-scored",
+                    "side": "home",
+                    "penalty_miss_type": null
+                }
+            ]
+        },
+        {
+            "fixture_id": "REPLAY-43",
+            "path": "reports/seed-43.json",
+            "sha256": "695bf8b8309ac4a9d8f73f90996dbabf9d09b43655202810e0a47e9beaa3a67f",
+            "world_seed": 18241,
+            "match_seed": 43,
+            "knockout": true,
+            "candidate_features": [
+                "penalty-wide"
+            ],
+            "engine_version": "spatial_v1",
+            "ruleset": "legacy_reconstructed_v1",
+            "score": [
+                4,
+                4
+            ],
+            "penalties": {
+                "home": 11,
+                "away": 10,
+                "winner": "home",
+                "sudden_death": true,
+                "kicks": [
+                    {
+                        "side": "home",
+                        "player_key": 6,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 1,
+                        "round": 1,
+                        "sudden_death": false,
+                        "home": 1,
+                        "away": 0
+                    },
+                    {
+                        "side": "away",
+                        "player_key": 390,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 2,
+                        "round": 1,
+                        "sudden_death": false,
+                        "home": 1,
+                        "away": 1
+                    },
+                    {
+                        "side": "home",
+                        "player_key": 8,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 3,
+                        "round": 2,
+                        "sudden_death": false,
+                        "home": 2,
+                        "away": 1
+                    },
+                    {
+                        "side": "away",
+                        "player_key": 387,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 4,
+                        "round": 2,
+                        "sudden_death": false,
+                        "home": 2,
+                        "away": 2
+                    },
+                    {
+                        "side": "home",
+                        "player_key": 7,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 5,
+                        "round": 3,
+                        "sudden_death": false,
+                        "home": 3,
+                        "away": 2
+                    },
+                    {
+                        "side": "away",
+                        "player_key": 388,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 6,
+                        "round": 3,
+                        "sudden_death": false,
+                        "home": 3,
+                        "away": 3
+                    },
+                    {
+                        "side": "home",
+                        "player_key": 10,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 7,
+                        "round": 4,
+                        "sudden_death": false,
+                        "home": 4,
+                        "away": 3
+                    },
+                    {
+                        "side": "away",
+                        "player_key": 389,
+                        "scored": false,
+                        "miss_type": "wide",
+                        "miss_direction": -1,
+                        "kick_number": 8,
+                        "round": 4,
+                        "sudden_death": false,
+                        "home": 4,
+                        "away": 3
+                    },
+                    {
+                        "side": "home",
+                        "player_key": 11,
+                        "scored": false,
+                        "miss_type": "wide",
+                        "miss_direction": -1,
+                        "kick_number": 9,
+                        "round": 5,
+                        "sudden_death": false,
+                        "home": 4,
+                        "away": 3
+                    },
+                    {
+                        "side": "away",
+                        "player_key": 382,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 10,
+                        "round": 5,
+                        "sudden_death": false,
+                        "home": 4,
+                        "away": 4
+                    },
+                    {
+                        "side": "home",
+                        "player_key": 5,
+                        "scored": false,
+                        "miss_type": "saved",
+                        "miss_direction": -1,
+                        "kick_number": 11,
+                        "round": 6,
+                        "sudden_death": true,
+                        "home": 4,
+                        "away": 4
+                    },
+                    {
+                        "side": "away",
+                        "player_key": 383,
+                        "scored": false,
+                        "miss_type": "post",
+                        "miss_direction": -1,
+                        "kick_number": 12,
+                        "round": 6,
+                        "sudden_death": true,
+                        "home": 4,
+                        "away": 4
+                    },
+                    {
+                        "side": "home",
+                        "player_key": 9,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 13,
+                        "round": 7,
+                        "sudden_death": true,
+                        "home": 5,
+                        "away": 4
+                    },
+                    {
+                        "side": "away",
+                        "player_key": 384,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 14,
+                        "round": 7,
+                        "sudden_death": true,
+                        "home": 5,
+                        "away": 5
+                    },
+                    {
+                        "side": "home",
+                        "player_key": 12,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 15,
+                        "round": 8,
+                        "sudden_death": true,
+                        "home": 6,
+                        "away": 5
+                    },
+                    {
+                        "side": "away",
+                        "player_key": 385,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 16,
+                        "round": 8,
+                        "sudden_death": true,
+                        "home": 6,
+                        "away": 6
+                    },
+                    {
+                        "side": "home",
+                        "player_key": 3,
+                        "scored": false,
+                        "miss_type": "wide",
+                        "miss_direction": 1,
+                        "kick_number": 17,
+                        "round": 9,
+                        "sudden_death": true,
+                        "home": 6,
+                        "away": 6
+                    },
+                    {
+                        "side": "away",
+                        "player_key": 386,
+                        "scored": false,
+                        "miss_type": "post",
+                        "miss_direction": 1,
+                        "kick_number": 18,
+                        "round": 9,
+                        "sudden_death": true,
+                        "home": 6,
+                        "away": 6
+                    },
+                    {
+                        "side": "home",
+                        "player_key": 6,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 19,
+                        "round": 10,
+                        "sudden_death": true,
+                        "home": 7,
+                        "away": 6
+                    },
+                    {
+                        "side": "away",
+                        "player_key": 390,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 20,
+                        "round": 10,
+                        "sudden_death": true,
+                        "home": 7,
+                        "away": 7
+                    },
+                    {
+                        "side": "home",
+                        "player_key": 8,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 21,
+                        "round": 11,
+                        "sudden_death": true,
+                        "home": 8,
+                        "away": 7
+                    },
+                    {
+                        "side": "away",
+                        "player_key": 387,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 22,
+                        "round": 11,
+                        "sudden_death": true,
+                        "home": 8,
+                        "away": 8
+                    },
+                    {
+                        "side": "home",
+                        "player_key": 7,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 23,
+                        "round": 12,
+                        "sudden_death": true,
+                        "home": 9,
+                        "away": 8
+                    },
+                    {
+                        "side": "away",
+                        "player_key": 388,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 24,
+                        "round": 12,
+                        "sudden_death": true,
+                        "home": 9,
+                        "away": 9
+                    },
+                    {
+                        "side": "home",
+                        "player_key": 10,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 25,
+                        "round": 13,
+                        "sudden_death": true,
+                        "home": 10,
+                        "away": 9
+                    },
+                    {
+                        "side": "away",
+                        "player_key": 389,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 26,
+                        "round": 13,
+                        "sudden_death": true,
+                        "home": 10,
+                        "away": 10
+                    },
+                    {
+                        "side": "home",
+                        "player_key": 11,
+                        "scored": true,
+                        "miss_type": null,
+                        "miss_direction": 0,
+                        "kick_number": 27,
+                        "round": 14,
+                        "sudden_death": true,
+                        "home": 11,
+                        "away": 10
+                    },
+                    {
+                        "side": "away",
+                        "player_key": 382,
+                        "scored": false,
+                        "miss_type": "saved",
+                        "miss_direction": -1,
+                        "kick_number": 28,
+                        "round": 14,
+                        "sudden_death": true,
+                        "home": 11,
+                        "away": 10
+                    }
+                ]
+            },
+            "frames": 646,
+            "highlights": [
+                {
+                    "action_id": "A001",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A002",
+                    "outcome": "save",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A006",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A007",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A011",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A015",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A017",
+                    "outcome": "goal",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A022",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A027",
+                    "outcome": "save",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A028",
+                    "outcome": "goal",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A032",
+                    "outcome": "save",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A033",
+                    "outcome": "save",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A034",
+                    "outcome": "penalty-kick-scored",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A035",
+                    "outcome": "penalty-kick-scored",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A036",
+                    "outcome": "penalty-kick-scored",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A037",
+                    "outcome": "penalty-kick-scored",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A038",
+                    "outcome": "penalty-kick-scored",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A039",
+                    "outcome": "penalty-kick-scored",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A040",
+                    "outcome": "penalty-kick-scored",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A041",
+                    "outcome": "penalty-kick-missed",
+                    "side": "away",
+                    "penalty_miss_type": "wide"
+                },
+                {
+                    "action_id": "A042",
+                    "outcome": "penalty-kick-missed",
+                    "side": "home",
+                    "penalty_miss_type": "wide"
+                },
+                {
+                    "action_id": "A043",
+                    "outcome": "penalty-kick-scored",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A044",
+                    "outcome": "penalty-kick-missed",
+                    "side": "home",
+                    "penalty_miss_type": "saved"
+                },
+                {
+                    "action_id": "A045",
+                    "outcome": "penalty-kick-missed",
+                    "side": "away",
+                    "penalty_miss_type": "post"
+                },
+                {
+                    "action_id": "A046",
+                    "outcome": "penalty-kick-scored",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A047",
+                    "outcome": "penalty-kick-scored",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A048",
+                    "outcome": "penalty-kick-scored",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A049",
+                    "outcome": "penalty-kick-scored",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A050",
+                    "outcome": "penalty-kick-missed",
+                    "side": "home",
+                    "penalty_miss_type": "wide"
+                },
+                {
+                    "action_id": "A051",
+                    "outcome": "penalty-kick-missed",
+                    "side": "away",
+                    "penalty_miss_type": "post"
+                },
+                {
+                    "action_id": "A052",
+                    "outcome": "penalty-kick-scored",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A053",
+                    "outcome": "penalty-kick-scored",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A054",
+                    "outcome": "penalty-kick-scored",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A055",
+                    "outcome": "penalty-kick-scored",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A056",
+                    "outcome": "penalty-kick-scored",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A057",
+                    "outcome": "penalty-kick-scored",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A058",
+                    "outcome": "penalty-kick-scored",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A059",
+                    "outcome": "penalty-kick-scored",
+                    "side": "away",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A060",
+                    "outcome": "penalty-kick-scored",
+                    "side": "home",
+                    "penalty_miss_type": null
+                },
+                {
+                    "action_id": "A061",
+                    "outcome": "penalty-kick-missed",
+                    "side": "away",
+                    "penalty_miss_type": "saved"
+                }
+            ]
+        }
+    ],
+    "unresolved_generated_features": [],
+    "pending_fixtures": [
+        "real saved-career happy/decisions/unknown-write transactions",
+        "substitutions exhausted interruption",
+        "legacy report compatibility projection",
+        "transfer eligibility and budget boundary states",
+        "European legs/groups and season rollover"
+    ]
+}
