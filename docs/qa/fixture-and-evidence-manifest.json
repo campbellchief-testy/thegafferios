@@ -176,6 +176,16 @@
       "case_id": "QA-RND-001/Mac basic smoke",
       "status": "coordinator-run actual Xcode UI build/native Mac replay smoke pass; not independent QA execution",
       "artifact": "evidence/coordinator-native-mac-smoke.json"
+    },
+    {
+      "case_id": "BUG-002 focused domain fix",
+      "status": "23tests/2112assertions and4original Euro-origin probes pass independently",
+      "artifact": "evidence/bug002-fixed-candidate.json"
+    },
+    {
+      "case_id": "IOS-TRANSPORT-002",
+      "status": "corrected candidate89tests and production build pass independently; no live/native acceptance",
+      "artifact": "transport-review.md"
     }
   ],
   "observed_defects": [
@@ -196,9 +206,18 @@
       "criterion": "TASK-015/034/035/052 world movement invariant",
       "severity": "P1",
       "owner": "backend developer/domain owner",
-      "status": "open on captured source; pure in-memory Euro-boundary probe",
+      "status": "fixed and independently verified on isolated backend candidate; integration/commit identity pending",
       "evidence": "evidence/captured-euro-exchange-probe.json",
-      "details": "defects.md"
+      "details": "defects.md",
+      "fixed_evidence": "evidence/bug002-fixed-candidate.json"
+    },
+    {
+      "id": "BUG-003",
+      "criterion": "TASK-004/013 actual numeric ID and refresh contract",
+      "severity": "P1 for future connected recovery",
+      "owner": "iOS developer",
+      "status": "fixed and independently verified on disconnected candidate; integration/commit identity pending",
+      "evidence": "transport-review.md"
     }
   ],
   "native_environment": {

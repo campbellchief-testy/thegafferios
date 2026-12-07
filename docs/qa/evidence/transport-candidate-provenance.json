@@ -1,0 +1,19 @@
+{
+  "scope": "IOS-TRANSPORT-002 corrected candidate; disconnected injected-adapter unit boundary only",
+  "candidate_path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/ios",
+  "qa_copy_path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/qa-browser-candidate",
+  "base_revision": "11612429a7b2b06b251eaa4a39ad6bf43aecf76f",
+  "integrated_revision": null,
+  "files_sha256": {
+    "app/client/src/platform/README.md": "f8a3d1fe25c5ac431c964089685115973b37d6595e0160d630c1789acf905b44",
+    "app/client/src/platform/careerTransport.test.ts": "f65df528989d84c5ebca552f04cb6f8622ed255c2abc958d36c759bd04f1b4b5",
+    "app/client/src/platform/careerTransport.ts": "c861e1bae9ee05852c82ec80fca04b422214e240af2759fbf0773e2f7eefa474"
+  },
+  "not_verified": [
+    "live Laravel HTTP/database/credit outcomes",
+    "native sessions/cookies/CSRF origin integration",
+    "durable process-death recovery",
+    "physical devices",
+    "full-career journey"
+  ]
+}

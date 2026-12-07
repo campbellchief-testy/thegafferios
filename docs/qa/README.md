@@ -45,4 +45,7 @@ The QA agent will independently attempt available build/browser/unit checks when
 
 ## Follow-on results
 
-See [first foundation review](first-foundation-review.md), [expanded fixture review](expanded-fixture-review.md) and [defects](defects.md). BUG-001 is closed on its exact corrected candidate after attributed coordinator browser retest and independent patch/build checks. BUG-002 is open on captured season movement; current16-club-world policy is independently confirmed, but lower-division European finalists can leave an upper division short. This does not change read-only fixture outcomes or imply full-world acceptance.
+See [first foundation review](first-foundation-review.md), [expanded fixture review](expanded-fixture-review.md) and [defects](defects.md). BUG-001 is closed on its exact corrected candidate after attributed coordinator browser retest and independent patch/build checks. BUG-002 is fixed and independently verified on an isolated backend candidate; the immutable captured source still records the original lower-division Euro-finalist size defect. This does not change read-only fixture outcomes or imply full-world acceptance.
+
+
+[Disconnected transport review](transport-review.md) records89independently passing tests/build and the corrected numeric-ID contract defect BUG-003. Backend BUG-002 has23independently passing regressions plus the original boundary probes now passing. Commit/integration identities are tracked by the coordinator; these scoped passes do not close native account/transaction/full-career gates.

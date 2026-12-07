@@ -40,7 +40,7 @@ An initial HMR check loaded a stale Vite transform; the coordinator restarted th
 
 ## BUG-002 — a lower-division European finalist leaves an upper division short
 
-**Severity:** P1, season-world structure invariant. **Owner:** backend developer/domain owner. **Status:** open, demonstrated on captured current source; not introduced by the Apple prototype. **Affected acceptance:** TASK-015/034/035/052 world/movement criteria and DEC-012 source-policy correction. This does not block integrating a read-only renderer foundation.
+**Severity:** P1, season-world structure invariant. **Owner:** backend developer/domain owner. **Status:** fixed and independently verified on isolated backend candidate; commit/integration identity pending. Original defect remains documented in frozen source; not introduced by the Apple prototype. **Affected acceptance:** TASK-015/034/035/052 world/movement criteria and DEC-012 source-policy correction. This does not block integrating a read-only renderer foundation.
 
 **Exact baseline:** source HEAD `3b755533297da1ef0e521a8fcea5e05cf6e9a49c`; `SeasonMovement.php` SHA-256 `8278d0a78df98a0ea1faed4393ce676934c0ee4fe7e0756db194bcf728b5c7e9`; world bundle `81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d`. All five starting divisions have 16 clubs. Historical 20/24-club sizes are superseded, not runtime truth.
 
@@ -53,3 +53,23 @@ An initial HMR check loaded a stale Vite transform; the coordinator restarted th
 **Source cause:** promotion candidates are fixed to lower division's top two plus playoff winner, then clubs promoted to Europe are removed without backfilling. Where an eligible domestic promotion candidate has left for Europe, the loop can promote fewer than its calculated count while still relegating its calculated count. The size difference is not repaired in the affected upper division.
 
 **Required handling:** retain the current16-club baseline correction, but record global size preservation as an acceptance invariant with this demonstrated backend gap. Do not claim captured source already satisfies every Euro-exchange case or silently modify immutable references. A scoped backend fix needs ordinary and Euro-adjusted movement regressions, deterministic destinations, uniqueness/conservation and complete-season coverage before the affected criteria close.
+
+## BUG-002 fixed-candidate verification
+
+Independent QA reran the23focused regression cases (2112assertions) on the isolated backend-live checkout; all passed. Reflection confirms the loaded SeasonMovement class is from that checkout. Its candidate source SHA-256 is `8c78dd6ba3c85d3791113ddcc738e6a0ad14ec978416243f690440eb8120fc3e`. Reusing the original four English-origin Euro-finalist probes on the fix now preserves all five16-club division sizes. Ranked fallback preserves ordinary top-two/playoff priority; exceptional deficits/surpluses balance without an artificial three-place cap.
+
+[Exact candidate and independent results](evidence/bug002-fixed-candidate.json), [regression log](evidence/bug002-independent-regression.log), [fixed boundary probe](evidence/bug002-fixed-boundary-probe.json). The developer additionally reports56broader season/cup/European tests/2598assertions passing; that broader execution is attributed to the developer. BUG-002 is fixed and independently verified on this candidate, awaiting the coordinator's commit/integration identity. The frozen source snapshot remains unchanged and still documents the original defect. No whole-season API/native acceptance follows from these domain checks.
+
+## BUG-003 — actual numeric career IDs rejected by the first transport decoder
+
+**Severity:** P1 for future saved-state recovery; disconnected module, no preview user affected. **Owner:** iOS developer. **Status:** fixed and independently verified on the corrected candidate; coordinator integration/commit record pending.
+
+**Criterion:** TASK-004/013 actual API contract and free-refresh reconciliation; QA-API-001/QA-ERR-001.
+
+**Detection/reproduction:** independent QA compared the initial string-ID helper and `career-1` test responses against actual CareerController/Eloquent numeric IDs and existing PlayerGame. The developer then added the real `{career:{id:1,version:4},state:{...}}` case and observed its failure before fixing the decoder/types. This was a contract-level candidate defect, not an observed live-server transaction.
+
+**Expected:** valid current integer career IDs and saved responses are accepted, wrong-career/malformed data remains rejected, and recovery can be deliberately acknowledged after reconciliation.
+
+**Actual before fix:** strict string-versus-number comparison rejected the valid response as unexpected saved state, so recovery could never proceed.
+
+**Verified fix:** helper and SavedCareer types use positive safe integer IDs; valid1/2responses and wrong-career behavior are covered; invalid numeric IDs reject before dispatch. Helper SHA-256 `c861e1bae9ee05852c82ec80fca04b422214e240af2759fbf0773e2f7eefa474`; tests `f65df528989d84c5ebca552f04cb6f8622ed255c2abc958d36c759bd04f1b4b5`. Independent89tests and production build passed. [Transport review](transport-review.md). No native authentication/live API/durable recovery acceptance is implied.

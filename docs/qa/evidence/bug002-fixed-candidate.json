@@ -1,0 +1,31 @@
+{
+  "candidate_path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/backend-live",
+  "base_revision": "3b755533297da1ef0e521a8fcea5e05cf6e9a49c",
+  "integrated_revision": null,
+  "files_sha256": {
+    "web/backend/app/Domain/Football/SeasonMovement.php": "8c78dd6ba3c85d3791113ddcc738e6a0ad14ec978416243f690440eb8120fc3e",
+    "web/backend/tests/Unit/Domain/Football/SeasonEngineTest.php": "7671cb3c9582e740cd55f7be3d1de66b7e05bad5153b125fc5263972078cd9f3"
+  },
+  "patch_sha256": "aedb8af515f4fbc706ef56a4882986b15681ed934d81c1d3c7ea02abc564ffb5",
+  "loaded_class_path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/backend-live/web/backend/app/Domain/Football/SeasonMovement.php",
+  "independent_regression_log": "bug002-independent-regression.log",
+  "scope": "independent focused backend domain regressions in isolated live-fix checkout; no native/API/whole-career acceptance",
+  "independent_results": {
+    "focused_regressions": {
+      "tests": 23,
+      "assertions": 2112,
+      "status": "pass",
+      "log": "bug002-independent-regression.log"
+    },
+    "original_boundary_probe": {
+      "cases": 4,
+      "status": "pass; all five division sizes16",
+      "artifact": "bug002-fixed-boundary-probe.json"
+    },
+    "developer_broader_suite": {
+      "tests": 56,
+      "assertions": 2598,
+      "status": "developer-reported pass, not independent QA execution"
+    }
+  }
+}

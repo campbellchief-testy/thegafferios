@@ -1,0 +1,66 @@
+{
+    "check": "isolated BUG-002 fixed-candidate Euro-exchange boundary probe",
+    "source_head": "3b755533297da1ef0e521a8fcea5e05cf6e9a49c",
+    "source": "SeasonMovement.php SHA2568c78dd6ba3c85d3791113ddcc738e6a0ad14ec978416243f690440eb8120fc3e",
+    "setup": "Pure in-memory seeded world; known league ranks; one lower\/upper English finalist against existing Euro club; prepareSuperLeagueExchange then apply; no HTTP\/.env\/account\/database",
+    "expected": "Every division preserves its original16club size",
+    "cases": [
+        {
+            "from": "Premier League",
+            "english_promoted": "England",
+            "relegated_country": "Scotland",
+            "sizes": {
+                "Premier League": 16,
+                "Championship": 16,
+                "League One": 16,
+                "League Two": 16,
+                "Euro Super League": 16
+            },
+            "national_promotions": 1,
+            "national_relegations": 0
+        },
+        {
+            "from": "Championship",
+            "english_promoted": "England",
+            "relegated_country": "Scotland",
+            "sizes": {
+                "Premier League": 16,
+                "Championship": 16,
+                "League One": 16,
+                "League Two": 16,
+                "Euro Super League": 16
+            },
+            "national_promotions": 1,
+            "national_relegations": 0
+        },
+        {
+            "from": "League One",
+            "english_promoted": "England",
+            "relegated_country": "Scotland",
+            "sizes": {
+                "Premier League": 16,
+                "Championship": 16,
+                "League One": 16,
+                "League Two": 16,
+                "Euro Super League": 16
+            },
+            "national_promotions": 1,
+            "national_relegations": 0
+        },
+        {
+            "from": "League Two",
+            "english_promoted": "England",
+            "relegated_country": "Scotland",
+            "sizes": {
+                "Premier League": 16,
+                "Championship": 16,
+                "League One": 16,
+                "League Two": 16,
+                "Euro Super League": 16
+            },
+            "national_promotions": 1,
+            "national_relegations": 0
+        }
+    ],
+    "result": "All four English-origin exchange cases independently checked against original16club target; not full season\/native\/API acceptance"
+}
