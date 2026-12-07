@@ -1,0 +1,28 @@
+{
+  "reviewer": "independent QA",
+  "scope": "Pre-freeze provider/verifier source and tiny pure key-validation probe; no liveApple/network/account/DBexecution",
+  "source_hashes": {
+    "AppleTokenVerifier.php": "6cbcb47d6915ab7e0c74869ac102b6908e96b2c1badd3aaa6dca5970cb330291",
+    "AppleProvider.php": "dbe694779cc09aa8160f7c0102177ae5f114f48c190c4599fe701483b1033d62"
+  },
+  "findings": [
+    {
+      "finding": "stream=true bypasses installedGuzzle bufferedbodydeadline; timeout(10) alone doesnotbound manualreadloop",
+      "evidence": "InstalledStreamHandler wrapscreateDeadlineSource only fornonstream responses; manualbodyloop onlyhasbytebound",
+      "kind": "Source finding, notactualnetworktimingmeasurement",
+      "resolution": "Backendpreparingboundedbufferedsink/handleroptions andtests"
+    },
+    {
+      "finding": "InvalidtrustedRSApublicexponents accepted",
+      "kind": "Independent actualPHPpureprobe using transient2048bitmodulus, no privatekeydump",
+      "observed": {
+        "base64url_AA_exponent0": "accepted",
+        "base64url_AQ_exponent1": "accepted",
+        "base64url_Ag_exponent2": "accepted",
+        "base64url_Aw_exponent3": "accepted"
+      },
+      "expected": "Reject exponent0/1/even beforetrustedkeyacceptance; legitimateodd exponent policyexplicit",
+      "resolution": "Pendingguard+focusedregressions"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "reviewer": "independent QA",
+  "status": "PASS bounded source-only provider/verifier foundation",
+  "isolated_revision": "f064d8e7f07984a5b308c4771e4de1cdbc3f040c",
+  "source_hashes": {
+    "web/backend/app/Application/Identity/AppleJson.php": "ccbad6ed8d460a105bcadf8de750729630a0f25ac62e619b26790d3e5557dfb0",
+    "web/backend/app/Application/Identity/AppleTokenVerifier.php": "fe19f87c0e1178025c223d1d69ab2d35d400290d296e966733b78c757dcee5fc",
+    "web/backend/app/Application/Identity/AppleSignInRejected.php": "1642f2a362d0b6e8c0ab5b46b0dcaf3bfdc60f49376c8d9df5570591c3f647d7",
+    "web/backend/app/Application/Identity/AppleSignInUnavailable.php": "89ffa625e20e0411d5015107fd8ce8247609f75ca0c7a86690e5282949bc925c",
+    "web/backend/app/Application/Identity/AppleClientSecret.php": "9376ee50fdb0904f39711eff5d355189a93e88712d0809a6eda6b2fe0f4553d7",
+    "web/backend/app/Application/Identity/AppleProvider.php": "03140018284e44344033eb0695adc06dda244f482a7b9d6241ffaab8a2ae0a57",
+    "web/backend/config/apple.php": "06652583f3ec1a01b2c58fc913697aeab7b267f8183ee3603ee80502bff0d2a7",
+    "web/backend/tests/Unit/Application/Identity/AppleJsonTest.php": "cbdbe64f75aa5b1821edb0bda9189b4e45ae35fde8c57f5cf7f4de3852537dc7",
+    "web/backend/tests/Unit/Application/Identity/AppleTokenVerifierTest.php": "56e09fd5e51ae5f6b2f7c8535805fd8dd462aa7ebd7c1b9bad4361e1ec587938",
+    "web/backend/tests/Feature/Application/Identity/AppleProviderTest.php": "3b088694374331c30ab2f2ee560af9cf4c6ea944f30117e406422892d46d61a7",
+    "web/contracts/apple-nonce-vectors.json": "7ab34ea792e9ab2f379c4edae72bfded523412e9287415af42c7252dec6d32f3",
+    "web/docs/runbooks/apple-verification-provider.md": "536405d4c59ddbe90a875d1f43a19c07793cb6de192a2e39f6342acdb5fdeed9"
+  },
+  "execution": {
+    "result": "53tests166assertionsPASS1357ms",
+    "actor": "independent QA",
+    "log": "apple014b-independent-focused.log",
+    "kind": "ActualinstalledJWT/OpenSSL syntheticcrypto; LaravelHttpfake forprovider; noAppleHTTP/account/DBexecution",
+    "before": {
+      "focused_source_hashes": {
+        "web/backend/app/Application/Identity/AppleJson.php": "ccbad6ed8d460a105bcadf8de750729630a0f25ac62e619b26790d3e5557dfb0",
+        "web/backend/app/Application/Identity/AppleTokenVerifier.php": "fe19f87c0e1178025c223d1d69ab2d35d400290d296e966733b78c757dcee5fc",
+        "web/backend/app/Application/Identity/AppleSignInRejected.php": "1642f2a362d0b6e8c0ab5b46b0dcaf3bfdc60f49376c8d9df5570591c3f647d7",
+        "web/backend/app/Application/Identity/AppleSignInUnavailable.php": "89ffa625e20e0411d5015107fd8ce8247609f75ca0c7a86690e5282949bc925c",
+        "web/backend/app/Application/Identity/AppleClientSecret.php": "9376ee50fdb0904f39711eff5d355189a93e88712d0809a6eda6b2fe0f4553d7",
+        "web/backend/app/Application/Identity/AppleProvider.php": "03140018284e44344033eb0695adc06dda244f482a7b9d6241ffaab8a2ae0a57",
+        "web/backend/config/apple.php": "06652583f3ec1a01b2c58fc913697aeab7b267f8183ee3603ee80502bff0d2a7",
+        "web/backend/tests/Unit/Application/Identity/AppleJsonTest.php": "cbdbe64f75aa5b1821edb0bda9189b4e45ae35fde8c57f5cf7f4de3852537dc7",
+        "web/backend/tests/Unit/Application/Identity/AppleTokenVerifierTest.php": "56e09fd5e51ae5f6b2f7c8535805fd8dd462aa7ebd7c1b9bad4361e1ec587938",
+        "web/backend/tests/Feature/Application/Identity/AppleProviderTest.php": "3b088694374331c30ab2f2ee560af9cf4c6ea944f30117e406422892d46d61a7",
+        "web/contracts/apple-nonce-vectors.json": "7ab34ea792e9ab2f379c4edae72bfded523412e9287415af42c7252dec6d32f3",
+        "web/docs/runbooks/apple-verification-provider.md": "536405d4c59ddbe90a875d1f43a19c07793cb6de192a2e39f6342acdb5fdeed9"
+      },
+      "head": "f064d8e7f07984a5b308c4771e4de1cdbc3f040c",
+      "uncommitted_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": ""
+    },
+    "after": {
+      "focused_source_hashes": {
+        "web/backend/app/Application/Identity/AppleJson.php": "ccbad6ed8d460a105bcadf8de750729630a0f25ac62e619b26790d3e5557dfb0",
+        "web/backend/app/Application/Identity/AppleTokenVerifier.php": "fe19f87c0e1178025c223d1d69ab2d35d400290d296e966733b78c757dcee5fc",
+        "web/backend/app/Application/Identity/AppleSignInRejected.php": "1642f2a362d0b6e8c0ab5b46b0dcaf3bfdc60f49376c8d9df5570591c3f647d7",
+        "web/backend/app/Application/Identity/AppleSignInUnavailable.php": "89ffa625e20e0411d5015107fd8ce8247609f75ca0c7a86690e5282949bc925c",
+        "web/backend/app/Application/Identity/AppleClientSecret.php": "9376ee50fdb0904f39711eff5d355189a93e88712d0809a6eda6b2fe0f4553d7",
+        "web/backend/app/Application/Identity/AppleProvider.php": "03140018284e44344033eb0695adc06dda244f482a7b9d6241ffaab8a2ae0a57",
+        "web/backend/config/apple.php": "06652583f3ec1a01b2c58fc913697aeab7b267f8183ee3603ee80502bff0d2a7",
+        "web/backend/tests/Unit/Application/Identity/AppleJsonTest.php": "cbdbe64f75aa5b1821edb0bda9189b4e45ae35fde8c57f5cf7f4de3852537dc7",
+        "web/backend/tests/Unit/Application/Identity/AppleTokenVerifierTest.php": "56e09fd5e51ae5f6b2f7c8535805fd8dd462aa7ebd7c1b9bad4361e1ec587938",
+        "web/backend/tests/Feature/Application/Identity/AppleProviderTest.php": "3b088694374331c30ab2f2ee560af9cf4c6ea944f30117e406422892d46d61a7",
+        "web/contracts/apple-nonce-vectors.json": "7ab34ea792e9ab2f379c4edae72bfded523412e9287415af42c7252dec6d32f3",
+        "web/docs/runbooks/apple-verification-provider.md": "536405d4c59ddbe90a875d1f43a19c07793cb6de192a2e39f6342acdb5fdeed9"
+      },
+      "head": "f064d8e7f07984a5b308c4771e4de1cdbc3f040c",
+      "uncommitted_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": ""
+    },
+    "focused_sources_unchanged": true
+  },
+  "key_guard_retest": {
+    "independent_actualPHP": "Freshtransient2048bitmodulus; no privatekeyoutput",
+    "exponent0_AA": "rejected",
+    "exponent1_AQ": "rejected",
+    "even2_Ag": "rejected",
+    "odd3_Aw": "accepted",
+    "leadingzero65537_AAEAAQ": "rejected",
+    "valid65537_AQAB": "accepted"
+  },
+  "source_findings_resolved": [
+    "RSApublicexponents0/1/even/leadingzero rejected, privatekeyfieldsincludingnull rejected",
+    "Streamedmanualbodyreading replaced bybufferedtransfer and64KiBguardedPSR7sink; configuredGuzzledeadline retained"
+  ],
+  "reviewed_boundaries": [
+    "CanonicalJWTsegments/rawduplicateJSON/objecttypes/bytes/depth",
+    "RS256only trustedpublicRSAkeys/kid/algorithm/headerURLrefusal",
+    "Actualsignature followedbystrict issuer/audience/opaque subject/nonce/integeriat exp nbf checks",
+    "Both initialandcode-returnedidtoken sameidentity/audience/nonce",
+    "FixedofficialHTTPSURLs/no redirects/noautomaticcodePOSTretry",
+    "JWKSvalidatedpositivecache/expiry/no staleonoutage/age/maxage/coalescedunknownkidrotation",
+    "ES256P256configuredclientsecret/privatekeyreadbound andsafeexceptions",
+    "Sharednoncevectorbytesmatchnativefixture"
+  ],
+  "limits": [
+    "No liveApple/networktiming/TLS/providerconfiguration acceptance",
+    "Bufferedrequestoptions+actualsinkwriteguardtested; LaravelHTTPfake doesnotmodelrealGuzzletransfer/sink",
+    "At this committedscope services unusedbyroutes/account/session/grant; verticalimplementationis separate",
+    "No500grant/Appleidentitymigration/realCSRFauthhandler/nativeKeychain/UI acceptance",
+    "23existingframeworkadvisories remainunresolvedreleasegate"
+  ]
+}
