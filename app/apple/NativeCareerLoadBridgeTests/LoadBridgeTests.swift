@@ -55,6 +55,7 @@ private final class Server {
     var receiptReads = 0
     var key: String?
     var receiptMode = "completed"
+    var failNormalReceipt = true
     var losePOST = false
     var freeFailure = false
     var outsider = false
@@ -90,6 +91,7 @@ private final class Server {
         }
         if path.hasPrefix("/api/v1/careers/3/loads/") {
             receiptReads += 1; onReceipt?()
+            if failNormalReceipt && posts > 0 && !losePOST && receiptReads == 1 { return (503, headers, Data("{\"error\":{\"code\":\"unavailable\",\"message\":\"Safe\"}}".utf8)) }
             if receiptMode == "failed" { return (503, headers, Data("{\"error\":{\"code\":\"unavailable\",\"message\":\"Safe\"}}".utf8)) }
             return (200, headers, data(receipt(key: request.url!.lastPathComponent, account: accountID)))
         }
@@ -290,6 +292,63 @@ private actor Gate {
         let blocked = try await dispatchJournal.snapshot()
         try check(api.posts == 0 && blocked?.phase == .rejected && blocked?.rejection == .preDispatchValidation, "invalid final fence no request and retained rejected intent")
         await portBroker.close()
+        // UX017 authority exists only on the direct positively returned dispatch, not recovered phase.
+        for mode in ["normal", "not_observed", "malformed", "failed", "lostPOST", "freeFailure", "view"] {
+            let dir = try directory(); defer { try? FileManager.default.removeItem(at: dir) }
+            let api = Server(); api.failNormalReceipt = false
+            if ["not_observed", "malformed", "failed"].contains(mode) { api.receiptMode = mode }
+            api.losePOST = mode == "lostPOST"
+            let broker = try await makeBroker(api); let captured = await broker.status().epoch
+            let fence = NativeLoadFence(); let current = try access(epoch: captured, fence: fence)
+            if mode == "view" { api.onReceipt = { fence.invalidate() } }
+            var mints = 0
+            let service = NativeCareerLoadController(broker: broker, directory: dir, operationID: { mints += 1; return key })
+            if mode == "view" {
+                try await fails("original view revoked during positive receipt") { _ = try await service.perform(request(.begin, epoch: captured), access: current) }
+                let next = try await service.perform(request(.status, epoch: captured), access: access(epoch: captured, view: "new-document"))
+                try check(next.phase == "unknown" && !next.canResume && api.posts == 1, "view revocation preserves unknown not ack")
+            } else {
+                let direct = try await service.perform(request(.begin, epoch: captured), access: current)
+                try check(api.posts == 1 && mints == 1, "normal/recovery begins exactly one POST/UUID")
+                if ["normal", "freeFailure"].contains(mode) {
+                    try check(direct.phase == "confirmed" && direct.canResume && !direct.canContinue && direct.confirmationID == nil && api.receiptReads == 1, "one live positive action explicitly receipt-checks and atomically acknowledges")
+                    try check(try json(direct).count == 8, "normal begin no new public fields")
+                    if mode == "freeFailure" {
+                        api.freeFailure = true
+                        try await fails("normal ack followed by free read failure") { _ = try await service.perform(request(.resume, epoch: captured), access: current) }
+                        let saved = try await service.perform(request(.status, epoch: captured), access: current)
+                        try check(saved.phase == "confirmed" && saved.canResume && api.posts == 1, "free failure retains confirmed authority without debit")
+                        api.freeFailure = false
+                    }
+                    let opened = try await service.perform(request(.resume, epoch: captured), access: current)
+                    try check(opened.phase == "consumed" && opened.career?.version == 17 && api.posts == 1 && api.receiptReads == 1, "existing free continuation follows original click")
+                } else {
+                    try check(direct.phase == "unknown" && !direct.canResume, "failed original proof falls back to manual recovery")
+                    if mode == "lostPOST" { try check(api.receiptReads == 0, "lost POST cannot borrow later completed receipt automatically") }
+                    let lookups = api.receiptReads
+                    api.receiptMode = "completed"
+                    _ = try await service.perform(request(.status, epoch: captured), access: current)
+                    try check(api.receiptReads == lookups, "status cannot revive discarded normal action")
+                    let recovery = try await service.perform(request(.check, epoch: captured), access: current)
+                    try check(recovery.phase == "unknown" && recovery.canContinue && !recovery.canResume, "standalone check only offers separate explicit confirm")
+                }
+            }
+            await broker.close()
+        }
+        let supersededRoot = try directory(); defer { try? FileManager.default.removeItem(at: supersededRoot) }
+        let supersededAPI = Server(); supersededAPI.failNormalReceipt = false
+        let supersededBroker = try await makeBroker(supersededAPI); let supersededEpoch = await supersededBroker.status().epoch
+        let superseded = NativeCareerLoadController(broker: supersededBroker, directory: supersededRoot, operationID: { key })
+        let originalAccess = try access(epoch: supersededEpoch)
+        let started = DispatchSemaphore(value: 0); let finish = DispatchSemaphore(value: 0)
+        supersededAPI.onReceipt = { started.signal(); _ = finish.wait(timeout: .now() + 5) }
+        let original = Task { try await superseded.perform(request(.begin, epoch: supersededEpoch), access: originalAccess) }
+        let receiptStarted = await Task.detached { signalReady(started) }.value
+        try check(receiptStarted, "normal action receipt awaits")
+        try await fails("later failed check supersedes normal action") { _ = try await superseded.perform(request(.check, epoch: supersededEpoch), access: originalAccess) }
+        finish.signal(); let supersededResult = try await original.value
+        try check(supersededResult.phase == "unknown" && !supersededResult.canResume && supersededAPI.posts == 1, "newer observation cannot lend authority back to original action")
+        await supersededBroker.close()
         print("Native load bridge: \(checks) checks passed")
     }
 }

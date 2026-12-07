@@ -26,6 +26,25 @@ public actor NativeCareerLoadController {
         let fence: NativeLoadFence
         let sequence: UUID
     }
+    // Created only from the direct successful dispatch return, never from a recovered snapshot.
+    private final class PositiveLoadAction {
+        let record: LoadJournalRecord
+        let context: LoadSessionContext
+        let viewID: String
+        let fence: NativeLoadFence
+        private let lock = NSLock()
+        private var used = false
+        init(record: LoadJournalRecord, context: LoadSessionContext, viewID: String, fence: NativeLoadFence) {
+            self.record = record; self.context = context; self.viewID = viewID; self.fence = fence
+        }
+        func consume(observed: LoadJournalRecord, context: LoadSessionContext, access: NativeLoadAccess) throws {
+            lock.lock(); defer { lock.unlock() }
+            guard !used, !Task.isCancelled, self.context == context, viewID == access.viewID,
+                  observed.intent == record.intent, observed.revision == record.revision, observed.phase == .unknown else { throw CareerLoadBridgeFailure.staleConfirmation }
+            try fence.requireValid(); try access.requireValid()
+            used = true
+        }
+    }
     private let broker: NativeSessionBroker
     private let directory: URL
     private let operationID: () throws -> String
@@ -34,13 +53,14 @@ public actor NativeCareerLoadController {
     private var currentSession: Session?
     private var candidate: Candidate?
     private var acknowledgingFence: NativeLoadFence?
+    private var normalActionFence: NativeLoadFence?
     private var latestCheck = UUID()
     public init(broker: NativeSessionBroker, directory: URL, operationID: @escaping () throws -> String = NativeSecureRandom.operationID) {
         self.broker = broker; self.directory = directory; self.operationID = operationID
     }
     private func clearCandidate() {
         candidate?.fence.invalidate(); candidate = nil
-        acknowledgingFence?.invalidate()
+        acknowledgingFence?.invalidate(); normalActionFence?.invalidate()
         latestCheck = UUID()
     }
     public func invalidateConfirmation() async {
@@ -73,7 +93,7 @@ public actor NativeCareerLoadController {
             throw CareerLoadBridgeFailure.busy
         }
         busy = true
-        defer { busy = false; currentSession?.authority.install(nil); acknowledgingFence = nil }
+        defer { busy = false; currentSession?.authority.install(nil); acknowledgingFence = nil; normalActionFence?.invalidate(); normalActionFence = nil }
         let selected: Session
         do { selected = try session(expected) }
         catch { try access.requireValid(); return unavailable(request) }
@@ -92,14 +112,27 @@ public actor NativeCareerLoadController {
                 let existing = try await selected.flow.pendingState()
                 guard existing?.blocksNewIntent != true else { throw CareerLoadBridgeFailure.unresolved }
                 clearCandidate()
+                let actionFence = NativeLoadFence(); normalActionFence = actionFence
+                let actionGeneration = latestCheck
                 try await ownership(careerID: careerID, request: request, access: access, expected: expected)
                 // Mint once only after ownership/current-context validation; never recover with another POST.
                 let key = try operationID()
                 guard key != existing?.intent.idempotencyKey else { throw CareerLoadBridgeFailure.unavailable }
-                do { _ = try await selected.flow.attemptNewLoad(careerID: careerID, idempotencyKey: key) }
+                let originalIntent = try LoadIntent(scope: expected.scope, careerID: careerID, idempotencyKey: key)
+                var positive: LoadJournalRecord?
+                do {
+                    let direct = try await selected.flow.attemptNewLoad(careerID: careerID, idempotencyKey: key)
+                    if direct.phase == .unknown { positive = direct }
+                }
                 catch {
                     try await checked(request, access: access, expected: expected)
                     guard let saved = try await selected.flow.pendingState(), saved.intent.careerID == careerID, saved.intent.idempotencyKey == key else { throw CareerLoadBridgeFailure.unavailable }
+                }
+                if let positive {
+                    guard positive.intent == originalIntent, positive.revision > (existing?.revision ?? 0) else { throw CareerLoadBridgeFailure.unavailable }
+                    let action = PositiveLoadAction(record: positive, context: expected, viewID: access.viewID, fence: actionFence)
+                    do { try await completePositiveLoad(action, request: request, access: access, session: selected, generation: actionGeneration) }
+                    catch { actionFence.invalidate() } // Keep durable unknown/confirmed; recovery never borrows this action.
                 }
                 reply = try await snapshotReply(request, session: selected)
             case .check:
@@ -111,7 +144,7 @@ public actor NativeCareerLoadController {
                     guard sequence == latestCheck, let latest = try await selected.flow.pendingState() else { throw CareerLoadBridgeFailure.staleConfirmation }
                     // Prepared/rejected stay blocked under this UI packet, even if a lookup returns a receipt.
                     if ![.unknown, .dispatched].contains(latest.phase) {
-                                    reply = try await snapshotReply(request, session: selected)
+                        reply = try await snapshotReply(request, session: selected)
                     } else {
                         let token = try Self.confirmationID()
                         candidate = Candidate(acknowledgement: acknowledgement, context: expected, viewID: access.viewID,
@@ -157,6 +190,21 @@ public actor NativeCareerLoadController {
             if let safe = error as? CareerLoadBridgeFailure { throw safe }
             throw CareerLoadBridgeFailure.unavailable
         }
+    }
+    private func completePositiveLoad(_ action: PositiveLoadAction, request: CareerLoadBridgeRequest, access: NativeLoadAccess, session: Session, generation: UUID) async throws {
+        try action.fence.requireValid()
+        try await checked(request, access: access, expected: action.context)
+        guard generation == latestCheck, action.record.intent.careerID == request.careerID else { throw CareerLoadBridgeFailure.staleConfirmation }
+        let acknowledgement = try await session.flow.observeReceipt()
+        try await checked(request, access: access, expected: action.context)
+        guard generation == latestCheck, let observed = try await session.flow.pendingState(),
+              observed.intent == action.record.intent, observed.revision == action.record.revision, observed.phase == .unknown else { throw CareerLoadBridgeFailure.staleConfirmation }
+        try await broker.acknowledgeNativeLoad(accountID: request.accountID, expectedEpoch: request.epoch) {
+            _ = try await session.flow.acknowledge(acknowledgement) {
+                try action.consume(observed: observed, context: action.context, access: access)
+            }
+        }
+        try await checked(request, access: access, expected: action.context)
     }
     private func ownership(careerID: Int, request: CareerLoadBridgeRequest, access: NativeLoadAccess, expected: LoadSessionContext) async throws {
         let result = try await broker.perform(.read(path: "/careers/\(careerID)", accountID: request.accountID, epoch: request.epoch))
