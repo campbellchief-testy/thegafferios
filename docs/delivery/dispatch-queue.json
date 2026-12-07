@@ -1,6 +1,6 @@
 {
   "standing_authorization": "Commit every delivery slice and keep coordinating/developing across M0-M9; final launch remains separately authorized.",
-  "integration_baseline": "b7e666c61e8ca8982c8315dd1ef2b5a862dd32aa",
+  "integration_baseline": "8897ee3beccb7130e4488b2950f5e1f5a386d887",
   "packets": [
     {
       "id": "FOUNDATION-001",
@@ -418,7 +418,7 @@
     {
       "id": "APPLE-AUTH-014B",
       "owner": "backend,QA",
-      "state": "Server implementation after committed dependencyab8f054 and its independentQA: verified Apple identity/challenge/session, neweligibleautoactive and atomic500onceledger; actualprovider/server500 acceptance remains open.",
+      "state": "Provider verification committedf064d8e with independentQAdf82282 (53cases166assertions). One actual controller feature1case26assertions demonstrates active500; full9case/schema/nullable compatibility vertical under development. No real signupCSRF/liveApple acceptance.",
       "tasks": [
         "TASK-004",
         "TASK-010",
@@ -435,7 +435,7 @@
     {
       "id": "APPLE-AUTH-014C",
       "owner": "iOS,QA,coordinator",
-      "state": "Standalone pure core committedfa0393c; independent134checks QA3aa22f1+78a20cf. Privatebroker/rawcodec integration active next; actual host/systemApple/provider/Keychain/500server gates open.",
+      "state": "Native Apple UI committedeed0aac with independentQA0d48b4a (67driverchecks); earlier134purecore and181typedtransport/103compat checks remain bounded. Actual Debug build/install21hashes passed, CUA runtime blocked Maclock; no signup/Appleprovider/Keychain/librarypass.",
       "tasks": [
         "TASK-007",
         "TASK-010",
@@ -490,7 +490,7 @@
     {
       "id": "NATIVE-CAREER-LOAD-015",
       "owner": "iOS,backend fixture,QA,coordinator",
-      "state": "Ready for source preparation now; host/bridge integration after active typed Apple auth boundary handoff, no dependency on external real-provider configuration for labelled controlled tests",
+      "state": "Clientadapter877379b and independentQA8897ee3 committed:36postfixaffected checks/provenance; browser86checks/6prior+3postfix cases developerattributed. Swift host/finaldispatch+journalackatomicfence work active; no actual loadedOffice/loaddebit/Keychainruntime acceptance.",
       "tasks": [
         "TASK-007",
         "TASK-010",
@@ -504,6 +504,34 @@
       "depends_on": [
         "NATIVE-LOAD-WIRE-010"
       ],
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "NATIVE-FIRST-FRIENDLY-016",
+      "owner": "iOS,client developer,backend fixture,QA,coordinator",
+      "state": "016A match-specific canonical/receipt/durable-core source ready independently of GUIlock; host/client integration sequenced after load owner/fence and Apple typed authority handoff",
+      "tasks": [
+        "TASK-007",
+        "TASK-013",
+        "TASK-016",
+        "TASK-019",
+        "TASK-020",
+        "TASK-021",
+        "TASK-027",
+        "TASK-029",
+        "TASK-030"
+      ],
+      "depends_on": [
+        "MATCH013-HTTP-LOSS"
+      ],
+      "integration_prerequisites": [
+        "NATIVE-CAREER-LOAD-015",
+        "APPLE-AUTH-014C",
+        "controlled signed Apple server fixture"
+      ],
+      "scope": "Exact firstfriendly-4 native durableintent/ownedreceipt/latestexplicitack, pendingload/match atomicadmission, typed command+actualPlayerGame selection/report/Retro renderer; no genericPOST/reroll/otherfixtureunlock. Compact fallback cannot fabricate lost fullframes; actualweeklyledger/renewalacademy subsequent.",
+      "contract": "native-first-friendly-integration-packet.md",
       "commit_required": true,
       "whole_tasks_accepted": false
     }
@@ -569,13 +597,20 @@
     "native_apple_core_sdk_qa": "78a20cf",
     "match_http_loss_isolated": "6637bef",
     "match_http_loss_qa_main": "b7e666c",
-    "jwt_722_dependency_isolated": "ab8f054533941900cb783718f39166060d574f6c"
+    "jwt_722_dependency_isolated": "ab8f054533941900cb783718f39166060d574f6c",
+    "native_apple_ui": "eed0aac",
+    "native_apple_ui_qa": "0d48b4a",
+    "load_client_adapter": "877379b",
+    "load_client_qa": "8897ee3",
+    "apple_provider_isolated": "f064d8e",
+    "apple_provider_qa": "df82282"
   },
   "environment_gates": [
     "Root serializes heavy checks and one simulator/device on the8GB host; no unrelated large suite repetition.",
     "Simulator26.5 recovered and existing Preview0.1.0 launched; the observed binary is the older19:54 bridge build, not current load-target integration. Manual/replay subset only, no full match/final result.",
     "Actual current-target Keychain/WK privileged-frame/navigation/custom-scheme crypto, connected career, physical device, accessibility/performance and productionTLS gates remain open.",
-    "Actual corrected manual focus/geometry subset passed on pinned current candidate; actual full Keychain/WK/Apple provider/physical-device/connected-journey gates remain open."
+    "Actual corrected manual focus/geometry subset passed on pinned current candidate; actual full Keychain/WK/Apple provider/physical-device/connected-journey gates remain open.",
+    "Current native Debug build/install on sourceeed0aac21hashes passed, actualUIinteraction held bylockedMac/userunlockpending. Independentcode/sourcecheckscontinue; no signup/Keychain/Officepass inferred."
   ],
   "gating_decisions": [
     "All create/match/economy/season/manualsave/commerce command families remain disabled in native app.",
