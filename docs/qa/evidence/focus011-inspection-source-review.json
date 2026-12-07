@@ -1,0 +1,27 @@
+{
+  "scope": "Independent source/document/installedSDK/project configuration review; no new compilation or runtime attachment",
+  "source_sha256": {
+    "app/apple/TheGaffer/TheGafferApp.swift": "29a1e4edddada9975bc9f99b71eb848e11b9c1422ac182909069cf6bea8d56da",
+    "app/apple/FOCUS011-INSPECTION.md": "ef2d4800a84801ce71a3e1e5d3fceabf593a43be6a35d94fafd3e051a6651902"
+  },
+  "candidate_base": "9bcb37861d0c59028e866fe348c9e8930d721ef6",
+  "code_delta": "Exactly3guardedlines; onepublic view.isInspectable setter inside DEBUG only",
+  "release_boundary": "ProjectRelease has no DEBUG condition; setter absent on normalReleasepath; installedpublicSDK defaultNO. RuntimeRelease not executed.",
+  "installed_header_sha256": "3f5a06e25156f0cdbcddef68a0cf42e4f60fdd342eee25960e19066fdcb19fb0",
+  "SDK_availability": {
+    "iOS": "16.4",
+    "macOS": "13.3"
+  },
+  "project_targets": {
+    "iOS": "17.0",
+    "macOS": "14.0"
+  },
+  "geometry_expression_review": "Actualmanualselector/backlabel confirmed; expression reads field value/styles/geometry/viewport only, no bridge/cookie/storage/credential calls",
+  "developer_checks_attributed": "Four serial Debug/Release Mac/iOS fullhost source checks exit0, not independently repeated for3guardedlines",
+  "result": "Bounded inspection prerequisite source PASS",
+  "open": [
+    "ActualSafariInspectorattachment and runtimeinspectability notobserved.",
+    "No nativequeryvalue/viewport metrics/search/focusbugfix acceptance.",
+    "No CSS/viewport/bridge/Release behavior change or connectedcareer proof."
+  ]
+}
