@@ -79,3 +79,11 @@ Independent QA reran the23focused regression cases (2112assertions) on the isola
 **Severity:** P1 contract candidate; no deployed runtime change. **Owner:** backend developer. **Status:** corrected candidate independently verified, awaiting integration commit identity.
 
 QA compared the new EconomyData schema with EconomyService and PlayerGame and found the actual club-name-keyed object declared as an array. Consumers following that type would receive the wrong collection shape. The corrected schema uses object/additionalProperties ClubFinanceSummary, with all seven actual integer fields required. An actual GET regression now checks a non-list club-name map; compiler cases accept the map and reject an array. Independent 26 controller cases / 184 assertions, seven compiler cases and deterministic generation pass. [Exact candidate](evidence/api003-candidate-review.json), [review](api-contracts-003-review.md). No deployed issue or native integration pass is claimed.
+
+## BUG-005 — real HTTP ownership404 misses shared error envelope
+
+**Severity:** P2 contract/integration mismatch; access remains denied. **Owner:** backend developer. **Status:** open; scoped normalization fix authorized separately.
+
+**Observed:** real local HTTP cross-owner career show/load/save all return404 with stock `{message: "Not Found"}` instead of shared ApiResponse error envelope. The framework transforms status-bearing policy AuthorizationException into generic HttpException before existing application render callbacks, so feature-test expectations did not establish real HTTP shape. No unauthorized career data or wallet/head/ledger change occurred.
+
+**Required fix/verification:** normalize the actual real HTTP path without weakening404 isolation, add a failing regression before the fix, and rerun real HTTP cross-owner show/load/save plus persisted no-side-effect assertions. Keep intended not-found semantics and avoid exposing ownership details. [Observed exact proof](evidence/api005-coordinator-http.json), [bounded review](api005-career-http-review.md).

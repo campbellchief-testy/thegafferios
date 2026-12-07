@@ -1,0 +1,16 @@
+{
+  "candidate_revision": "1dd18289d1e9ecf542e393e917d580602c937b9e",
+  "coordinator_http_checks": 72,
+  "session_checks": 43,
+  "career_checks": 29,
+  "all_source_hashes_verified": true,
+  "evidence_sha256": "8e7653eed5749a5b532b2eb0a364a0d67a838a68b114b789cabcae21555ac76b",
+  "independent_execution": "Source/evidence/invariant review only; HTTP execution attributed to coordinator. Prior child bind/start blocked.",
+  "source_review": "Actual persisted owner ledger, wallet, career head and snapshot assertions cover load replay, stale/reused save rejection, zero-credit free reads/save and cross-owner no side effects.",
+  "result": "bounded existing career/save/load/credit HTTP proof PASS; BUG005 envelope gap remains open",
+  "limitations": [
+    "No new unrestricted native mutations.",
+    "No lost-response/cold-process operation recovery or full game journey acceptance.",
+    "Opening credits seeded by existing CreditService using synthetic administrator; not administrator API proof."
+  ]
+}

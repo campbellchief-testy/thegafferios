@@ -58,3 +58,5 @@ See [first foundation review](first-foundation-review.md), [expanded fixture rev
 - [Real HTTP session and CSRF review](session-004-http-review.md): coordinator43checks passed; independent source/evidence and cookie-parser review passed; native execution remains separate.
 
 - [Match-input contract correction](api-input004-review.md): independent four controller cases/33assertions and ten compiler cases pass on1dd1828.
+
+- [Real career/save/load credit proof](api005-career-http-review.md): coordinator72actualHTTP checks reviewed independently; cross-owner access denied with BUG-005 envelope mismatch left open.
