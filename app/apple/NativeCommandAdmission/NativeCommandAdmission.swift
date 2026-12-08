@@ -40,7 +40,7 @@ public final class NativeCommandAdmission: LoadJournalAdmission {
             if let old = try match.snapshot(),old.acknowledged { _ = try witnessedSource(old) }
             let cycles=try cycle(intent.careerID)
             let previous=try activeCycle(intent.careerID)
-            if [-3,-2].contains(intent.fixtureIndex) { try requireNextMatchLocked(careerID:intent.careerID,expectedVersion:intent.expectedVersion,targetFixtureIndex:intent.fixtureIndex) }
+            if [-3,-2,-1].contains(intent.fixtureIndex) { try requireNextMatchLocked(careerID:intent.careerID,expectedVersion:intent.expectedVersion,targetFixtureIndex:intent.fixtureIndex) }
             else { guard previous == nil,try continuation(intent.careerID).snapshot() == nil else { throw JournalFailure.pendingOutcome } }
             try cycles.prepare(intent:intent,expectedPredecessor:previous)
             try match.begin(intent)
@@ -90,7 +90,7 @@ public final class NativeCommandAdmission: LoadJournalAdmission {
     }
     @discardableResult private func requireNextSourceLocked(careerID:Int,expectedVersion:Int,targetFixtureIndex:Int)throws->[NativeJourneySource] {
             let prior:Int
-            switch targetFixtureIndex { case -3:prior = -4;case -2:prior = -3;default:throw JournalFailure.invalidIntent }
+            switch targetFixtureIndex { case -3:prior = -4;case -2:prior = -3;case -1:prior = -2;default:throw JournalFailure.invalidIntent }
             guard let active=try activeCycle(careerID),let source=try continuation(careerID).snapshot(),source.phase == .settled,
                   source.intent.fixtureIndex == prior,active.identity.sourceOperationID==source.intent.operationID,
                   let finance=try weeklyStore(careerID).snapshot(),finance.phase == .acknowledged,
@@ -98,20 +98,40 @@ public final class NativeCommandAdmission: LoadJournalAdmission {
                   source.weekly?.operationID==finance.intent.operationID,source.weekly?.intentDigest==finance.intent.digest,
                   source.weekly?.acknowledgementRevision==finance.acknowledgementRevision else { throw JournalFailure.pendingOutcome }
             let latest=try decisionStore(careerID).latest()
+            var currentDecision:NativeDecisionSource?
+            var historicalDecision:NativeDecisionSource?
             if let latest {
-                guard latest.intent.sourceMatchOperationID==source.intent.operationID,latest.intent.weeklyOperationID==finance.intent.operationID else { throw JournalFailure.mismatchedIntent }
+                if latest.intent.sourceMatchOperationID==source.intent.operationID {
+                    guard latest.intent.weeklyOperationID==finance.intent.operationID else { throw JournalFailure.mismatchedIntent }
+                    currentDecision=latest
+                } else {
+                    guard latest.intent.expectedVersion+1<=source.intent.expectedVersion else { throw JournalFailure.mismatchedIntent }
+                    historicalDecision=latest
+                }
             }
-            let version=(latest?.intent.expectedVersion ?? finance.intent.expectedVersion)+1
+            let version=(currentDecision?.intent.expectedVersion ?? finance.intent.expectedVersion)+1
             guard expectedVersion==version else { throw JournalFailure.mismatchedIntent }
-            if targetFixtureIndex == -3 { return [source] }
+            if targetFixtureIndex == -3 {
+                guard historicalDecision==nil else { throw JournalFailure.mismatchedIntent }
+                return [source]
+            }
             let cycles=try cycle(careerID)
-            guard let predecessor=try cycles.predecessor(of:active),
-                  let first=try cycles.retainedMatch(operationID:predecessor.identity.sourceOperationID),
-                  first.intent.fixtureIndex == -4,first.phase == .settled,
-                  let originalWeekly=try weeklyStore(careerID,sourceOperationID:first.intent.operationID).snapshot(),originalWeekly.phase == .acknowledged,
-                  first.weekly?.operationID==originalWeekly.intent.operationID,first.weekly?.intentDigest==originalWeekly.intent.digest,
-                  first.weekly?.acknowledgementRevision==originalWeekly.acknowledgementRevision else { throw JournalFailure.mismatchedIntent }
-            return [first,source]
+            let expectedIndices = targetFixtureIndex == -2 ? [-4]:[-3,-4]
+            let predecessors=try cycles.predecessors(of:active,count:expectedIndices.count)
+            var history:[NativeJourneySource]=[]
+            for (predecessor,index) in zip(predecessors,expectedIndices) {
+                guard let earlier=try cycles.retainedMatch(operationID:predecessor.identity.sourceOperationID),
+                      earlier.intent.fixtureIndex==index,earlier.phase == .settled,
+                      let originalWeekly=try weeklyStore(careerID,sourceOperationID:earlier.intent.operationID).snapshot(),originalWeekly.phase == .acknowledged,
+                      earlier.weekly?.operationID==originalWeekly.intent.operationID,earlier.weekly?.intentDigest==originalWeekly.intent.digest,
+                      earlier.weekly?.acknowledgementRevision==originalWeekly.acknowledgementRevision else { throw JournalFailure.mismatchedIntent }
+                history.append(earlier)
+            }
+            if let historicalDecision {
+                guard let predecessor=history.first(where:{$0.intent.operationID==historicalDecision.intent.sourceMatchOperationID}),
+                      predecessor.weekly?.operationID==historicalDecision.intent.weeklyOperationID else { throw JournalFailure.mismatchedIntent }
+            }
+            return history.reversed()+[source]
     }
     public func cycleStage(careerID:Int)throws->NativeCycleStage {
         try locked {
@@ -150,7 +170,7 @@ public final class NativeCommandAdmission: LoadJournalAdmission {
             try requireWeeklyCompleted()
             try requireDecisionCompleted()
             guard let pending = try match.snapshot(),!pending.acknowledged else { throw JournalFailure.mismatchedIntent }
-            if [-3,-2].contains(pending.intent.fixtureIndex) { try requireNextSourceLocked(careerID:pending.intent.careerID,expectedVersion:pending.intent.expectedVersion,targetFixtureIndex:pending.intent.fixtureIndex) }
+            if [-3,-2,-1].contains(pending.intent.fixtureIndex) { try requireNextSourceLocked(careerID:pending.intent.careerID,expectedVersion:pending.intent.expectedVersion,targetFixtureIndex:pending.intent.fixtureIndex) }
             let cycles=try cycle(pending.intent.careerID)
             if pending.intent.fixtureIndex == -4,try cycles.active()==nil { try cycles.prepare(intent:pending.intent,expectedPredecessor:nil) }
             let previous=try cycles.requirePredecessor(pending.intent)
@@ -185,7 +205,7 @@ public final class NativeCommandAdmission: LoadJournalAdmission {
             guard let current = try match.snapshot(), current.intent == intent, current.revision == revision,
                   !current.acknowledged else { throw JournalFailure.mismatchedIntent }
             _=try cycle(intent.careerID).requirePredecessor(intent)
-            if [-3,-2].contains(intent.fixtureIndex) { try requireNextSourceLocked(careerID:intent.careerID,expectedVersion:intent.expectedVersion,targetFixtureIndex:intent.fixtureIndex) }
+            if [-3,-2,-1].contains(intent.fixtureIndex) { try requireNextSourceLocked(careerID:intent.careerID,expectedVersion:intent.expectedVersion,targetFixtureIndex:intent.fixtureIndex) }
             try consume()
         }
     }

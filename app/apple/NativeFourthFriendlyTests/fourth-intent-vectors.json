@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "family": "career-match",
+  "provenance": "Synthetic fourth request-shape only, not playable selection or actual outcome; unchanged CORE010 canonical14.",
+  "vectors": [
+    {
+      "name": "fourth-after-settled-third",
+      "account_id": 1,
+      "career_id": 7,
+      "request": {
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789ae",
+        "expected_version": 12,
+        "fixture_index": -1,
+        "playback_mode": "full",
+        "formation": "4-4-2-standard",
+        "starting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "canonical": [
+        "career-match",
+        1,
+        1,
+        7,
+        "01234567-89ab-4cde-8fab-0123456789ae",
+        12,
+        -1,
+        "full",
+        "4-4-2-standard",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          "stay-back",
+          "keep-ball",
+          "short-passes",
+          "avoid-injury",
+          "half-pitch",
+          "play-safe",
+          "zonal"
+        ],
+        [],
+        []
+      ],
+      "intent_sha256": "5d5c0e486431b7c7d224c80d0fce1e3d7e9ef9aa170f177463d54757ac25ff47"
+    }
+  ]
+}

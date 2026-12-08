@@ -5,12 +5,13 @@ enum NativeNextFriendlyPreflight {
     static func require(_ data:[String:Any],careerID:Int,version:Int,source:MatchEffect)throws {
         try require(data,careerID:careerID,version:version,sources:[source],targetFixtureIndex:-3)
     }
-    // Bounded two/third-friendly mapping; server owns historical financial interval authority.
+    // Exact preseason targets; server owns historical financial interval authority.
     static func require(_ data:[String:Any],careerID:Int,version:Int,sources:[MatchEffect],targetFixtureIndex:Int)throws {
         let targetSlot:Int,daysBeforeLeague:Int
         switch targetFixtureIndex {
         case -3:targetSlot=1;daysBeforeLeague=21
         case -2:targetSlot=2;daysBeforeLeague=14
+        case -1:targetSlot=3;daysBeforeLeague=7
         default:throw CareerMatchFailure.forbidden
         }
         guard sources.count==targetSlot,
@@ -31,7 +32,7 @@ enum NativeNextFriendlyPreflight {
         var utc=Calendar(identifier:.gregorian);utc.timeZone=TimeZone(secondsFromGMT:0)!
         let parts=leagueDate.split(separator:"-").compactMap { Int($0) }
         guard let league=utc.date(from:DateComponents(year:parts[0],month:parts[1],day:parts[2])) else { throw CareerMatchFailure.unavailable }
-        let histories:[(index:Int,round:Int,days:Int,humanHome:Bool)]=[(-4,1,28,true),(-3,2,21,false)]
+        let histories:[(index:Int,round:Int,days:Int,humanHome:Bool)]=[(-4,1,28,true),(-3,2,21,false),(-2,3,14,true)]
         for (slot,source) in sources.enumerated() {
             let mapping=histories[slot],opponent=try MatchJSON.integer(opponents[slot],max:clubs.count-1)
             let home=mapping.humanHome ? human:opponent,away=mapping.humanHome ? opponent:human

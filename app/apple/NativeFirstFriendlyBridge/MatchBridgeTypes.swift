@@ -11,8 +11,9 @@ public enum CareerMatchAction: String {
     case confirm = "confirmMatchReceipt", resume = "resumeMatchWithoutSubmission"
     case beginNext = "beginNextFriendly"
     case beginThird = "beginThirdFriendly"
-    var begins:Bool { self == .begin || self == .beginNext || self == .beginThird }
-    var fixtureIndex:Int { switch self { case .beginThird:return -2;case .beginNext:return -3;default:return -4 } }
+    case beginFourth = "beginFourthFriendly"
+    var begins:Bool { self == .begin || self == .beginNext || self == .beginThird || self == .beginFourth }
+    var fixtureIndex:Int { switch self { case .beginFourth:return -1;case .beginThird:return -2;case .beginNext:return -3;default:return -4 } }
 }
 public struct CareerMatchBridgeRequest {
     public let action: CareerMatchAction

@@ -157,7 +157,7 @@ private final class Server {
         let raw = String(decoding:canonical,as:UTF8.self)
         let target = try NativeMatchTarget(careerID:7,operationID:key,accountID:1,epoch:access.epoch)
         var invalidAdmissions = 0
-        for invalid in ["{\"expected\\u005fversion\":3," + raw.dropFirst(),raw.replacingOccurrences(of:"\"expected_version\":3",with:"\"expected_version\":3e0"),raw.replacingOccurrences(of:"\"fixture_index\":-4",with:"\"fixture_index\":-1")] {
+        for invalid in ["{\"expected\\u005fversion\":3," + raw.dropFirst(),raw.replacingOccurrences(of:"\"expected_version\":3",with:"\"expected_version\":3e0"),raw.replacingOccurrences(of:"\"fixture_index\":-4",with:"\"fixture_index\":0")] {
             try await rejects("invalid raw native submission before dispatch") {
                 _ = try await broker.performNativeFirstFriendly(target,submission:Data(invalid.utf8),authorize:{invalidAdmissions += 1; throw TestFailure.failed("invalid submission reached admission")})
             }

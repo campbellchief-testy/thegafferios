@@ -65,7 +65,7 @@ private func saved(_ effects:[MatchEffect])throws->[String:Any] {
             try check(try MatchJSON.ascii(v["canonical"]!)==String(intent.preimage.dropFirst("career-match:v1\n".count).dropLast()),"approved positional canonical14 unchanged")
         }
         for (index,round) in [(-4,1),(-3,2),(-2,3)] { try check(MatchIntent.supportedFriendlyRound(index)==round,"exact supported pair") }
-        for index in [-5,-1,0,1] { try check(MatchIntent.supportedFriendlyRound(index)==nil,"unsupported fixture stays forbidden") }
+        for index in [-5,-6,0,1] { try check(MatchIntent.supportedFriendlyRound(index)==nil,"unsupported fixture stays forbidden") }
         let root=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString);defer { try? FileManager.default.removeItem(at:root) }
         let ready=root.appendingPathComponent("ready"),a=try seed(ready),cycles=try NativeCareerCycle(directory:ready,scope:scope,careerID:career)
         let secondPointer=try cycles.active()!,firstPointer=try cycles.predecessor(of:secondPointer)!

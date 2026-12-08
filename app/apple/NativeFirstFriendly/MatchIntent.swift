@@ -114,7 +114,7 @@ public struct MatchIntent: Equatable {
         return result
     }
     public static func supportedFriendlyRound(_ index:Int)->Int? {
-        switch index { case -4:return 1;case -3:return 2;case -2:return 3;default:return nil }
+        switch index { case -4:return 1;case -3:return 2;case -2:return 3;case -1:return 4;default:return nil }
     }
     public init(scope: JournalScope, careerID: Int, input: [String: Any]) throws {
         guard JournalScope.validID(careerID), JournalScope.validID(scope.accountID),

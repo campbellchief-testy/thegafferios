@@ -1,0 +1,11 @@
+# Native fourth-friendly preparation022
+
+Run `DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer sh app/apple/test-native-fourth-friendly.sh` in a coordinated serial test window.
+
+The explicit `beginFourthFriendly` action is native-fixed-1/round4; existing first/next/third actions remain unchanged. Required history is the immediate financially settled third plus the second and first through immutable durable predecessor plans. All raw report/action identities and latest financial head remain checked before creating the intent and again at final admission.
+
+This preparation suite uses the committed genuine third-friendly public fixture solely for prior histories. Its fourth selection, eligibility-state composition and prepared operation are synthetic test inputs, not a fourth outcome or an observed fourth saved state. It submits no HTTP, generates no match result and publishes no fourth source. The real fourth positive/full/compact/weekly tests require the separately reviewed actual HTTP capture.
+
+The generic request allowlist, broker/view/epoch gates, journal acknowledgements, pointer CAS and explicit financial actions remain shared. No fifth friendly, league, transfer-inbox bypass or automatic stage exit is enabled. Existing canonical/report goldens are retained; supported-target rejection tests move from newly supported-1 to forbidden league0/out-of-range-6.
+
+The first developer run exposed a native eligibility error: a completed second-cycle Decision10 was incorrectly required to belong to the third cycle even when genuine third weekly12 had no subsequent decision. The corrected admission accepts that historical decision only when its source is an exact retained predecessor, its weekly UUID matches that predecessor's acknowledged weekly, and its resulting version predates the immediate source. Current-source decisions still require the current weekly. Rechecksummed malformed historical source/weekly/version records reject; pending family commands remain blocking. Final preparation44 checks and existing150 canonical/report checks passed. Actual fourth positive tests, affected controller compatibility and full-target SDK checks remain separate next gates.

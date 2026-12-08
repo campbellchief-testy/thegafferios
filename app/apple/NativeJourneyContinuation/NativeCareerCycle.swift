@@ -101,6 +101,21 @@ public final class NativeCareerCycle {
     public func predecessor(of current:NativeCareerCyclePointer)throws->NativeCareerCyclePointer? {
         try pointer.locked {
             guard try currentLocked()==current else { throw JournalFailure.staleReceipt }
+            return try predecessorLocked(current)
+        }
+    }
+    public func predecessors(of current:NativeCareerCyclePointer,count:Int)throws->[NativeCareerCyclePointer] {
+        try pointer.locked {
+            guard count==1 || count==2,try currentLocked()==current else { throw JournalFailure.staleReceipt }
+            var result:[NativeCareerCyclePointer]=[],cursor=current
+            for _ in 0..<count {
+                guard let previous=try predecessorLocked(cursor) else { throw JournalFailure.corrupt }
+                result.append(previous);cursor=previous
+            }
+            return result
+        }
+    }
+    private func predecessorLocked(_ current:NativeCareerCyclePointer)throws->NativeCareerCyclePointer? {
             let file=try planFile(current.identity.sourceOperationID)
             guard let plan=try file.locked({try readPlan(file)}),plan.operationID==current.identity.sourceOperationID,
                   plan.intentDigest==current.identity.intentDigest else { throw JournalFailure.corrupt }
@@ -111,7 +126,6 @@ public final class NativeCareerCycle {
                   let source=try match(previous.identity.sourceOperationID).snapshot(),
                   try NativeCareerCycleIdentity(source)==previous.identity else { throw JournalFailure.corrupt }
             return previous
-        }
     }
     public func retainedMatch(operationID:String)throws->NativeJourneySource? { try match(operationID).snapshot() }
     public func retainedWeekly(sourceMatchOperationID:String)throws->NativeWeeklySource? { try weekly(sourceMatchOperationID).snapshot() }
