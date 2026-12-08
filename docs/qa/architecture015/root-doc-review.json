@@ -1,0 +1,69 @@
+{
+  "reviewer": "root independent of document author",
+  "manifest_sha256": "ce0309be70d7b3b25a5d8ce1f9b953ebad669873939b6c1980a120b31f0286ba",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "1e188b501dc1d85e1f7709e4259aeb9a3fd780eb8f75e091f4bac74a836fa8e6"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "ca0f424a69e887f7e416b2d32bb0c179f31063742b28bc550d000b679caa7980"
+    },
+    {
+      "path": "docs/The_Gaffer_Agentic_Development_Team.md",
+      "sha256": "0ee2f5bbfe47461bd0b8838870676e363c6914b920349f6e4a778af29441d833"
+    },
+    {
+      "path": "docs/The_Gaffer_iOS_Delivery_Plan.md",
+      "sha256": "5c5686170a2cfc4cc88d96b0449a01fd6f572ccfd82755575d51f0a014587ce5"
+    },
+    {
+      "path": "docs/The_Gaffer_iOS_Game_Spec.md",
+      "sha256": "d346fde53df1ed947f0c3990fbe24cac6578db706bb0fc8359f229035812c57e"
+    },
+    {
+      "path": "docs/contracts/local-swift-game-engine.md",
+      "sha256": "ac70ea12a2338b2a1b7075c7db54f803ebdb35fe9f6827ce42a1bfd7ca201f54"
+    },
+    {
+      "path": "docs/contracts/native-architecture-governance.md",
+      "sha256": "b0443431872272a2bb5b0ed80355da5dd6e862f51f9d3dd2d1354aa600fa5011"
+    },
+    {
+      "path": "docs/delivery/README.md",
+      "sha256": "7485d8e2e6125109edb3482922bfdc2f5144c4c6b2ecfe6d61fe46aa2ee08439"
+    },
+    {
+      "path": "docs/delivery/assignments.md",
+      "sha256": "4ea5316d44a0fc58c0ae84666db4ebd5bafe1c72ad508aa08a3ce9ddaf8302f3"
+    },
+    {
+      "path": "docs/delivery/coordination.md",
+      "sha256": "bebf21557610a88dfe454836c355ae585b1430a632c86ad4d959ef0dbf13bbe1"
+    },
+    {
+      "path": "docs/delivery/decisions-and-risks.md",
+      "sha256": "4d71374190722d5184aecb516245a5760bc8cfc25fc8ea9cb8738918048e2b8d"
+    },
+    {
+      "path": "docs/delivery/local-first-playable-assignment.md",
+      "sha256": "24f86e795b5b7309ed2566a57d580cedf43d9c741f5c06bfed9eac91f355a2a6"
+    }
+  ],
+  "checks": {
+    "source12_hashes_branch_base": "PASS",
+    "changed_document_local_links_resolve": 110,
+    "no_app_reference_or_backlog_edits": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "semantic_review": [
+    "Five clear roles with Architectdesignauthority and separate QA/productowner powers",
+    "All mechanics/database/accounts/credits localSwift; Apple/AppStore only external calls",
+    "Contradictorycurrentserver/fourrole/notstartedwordingreplaced; immutablehistoryretained",
+    "Significantdesignchecks proportional; routineapproved implementationcontinues",
+    "Existingparityevidencepreserved and no iOS/runtime/releaseacceptanceclaimed"
+  ],
+  "result": "PASS documentation scope",
+  "limitations": "Architect firstdesignverdict and liveiOS/offlineintegration gates are separate."
+}
