@@ -52,8 +52,9 @@ private func saved(_ effects:[MatchEffect])throws->[String:Any] {
     return ["career":["id":career,"version":10],"state":["football":["human_club_key":0,"clubs":clubs,"players":[["club_key":0,"age":17,"contract":["expires_tick":1]]],"fixtures":[["date":"2026-08-08","home_goals":NSNull(),"away_goals":NSNull()]],"calendar":["friendly_results":results,"friendly_match_reports":reports,"friendly_opponents":[effects[0].awayClubKey,effects[1].homeClubKey,42,43],"contract_tick":2,"tick":2,"season":1,"stage":"pre-season"],"economy":["market_tick":2],"living":["manager":["status":"employed"],"youth":["trialists":[],"pending_review_count":999]]]]]
 }
 @main private struct ThirdFriendlyTests {
-    static func main()throws {
+    static func main()async throws {
         let apple=URL(fileURLWithPath:CommandLine.arguments[1])
+        if CommandLine.arguments.count>2,CommandLine.arguments[2]=="--third-crash" { _=try await NativeThirdActualTests.run(apple);return }
         first=try MatchJSON.parse(Data(contentsOf:apple.appendingPathComponent("NativeDecisionBridgeTests/fix-j02-public.json")))
         second=try MatchJSON.parse(Data(contentsOf:apple.appendingPathComponent("NativeCareerCycleIntegrationTests/actual-second-friendly-public.json")))
         let vectors=try MatchJSON.parse(Data(contentsOf:apple.appendingPathComponent("NativeThirdFriendlyTests/third-intent-vectors.json")))
@@ -119,5 +120,7 @@ private func saved(_ effects:[MatchEffect])throws->[String:Any] {
         }
         try check(try MatchJournal(root:ready,scope:scope).snapshot()?.intent==third,"new reader preserves prepared third intent across fresh instance")
         print("Native third preparation: \(checks) checks PASS; synthetic request/raw-state negatives and actual prior public history only; no third result/HTTP claim")
+        let actual=try await NativeThirdActualTests.run(apple)
+        print("Native third actual fixture: \(actual) checks PASS; genuine public003, URLProtocol faults and real file/SIGKILL recovery; no live HTTP/UI claim")
     }
 }

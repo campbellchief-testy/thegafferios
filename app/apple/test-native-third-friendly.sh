@@ -10,6 +10,6 @@ trap 'rm -rf "$build_dir"' EXIT
  "$apple_dir"/NativeJournal/*.swift "$apple_dir"/NativeFirstFriendly/*.swift "$apple_dir"/NativeWeeklyAccounts/*.swift "$apple_dir"/NativeClubDecisions/*.swift \
  "$apple_dir"/NativeCommandAdmission/*.swift "$apple_dir"/NativeJourneyContinuation/*.swift "$apple_dir"/NativeLoadFlow/*.swift \
  "$apple_dir"/NativeLoadPort/*.swift "$apple_dir"/NativeCareerLoadBridge/*.swift "$apple_dir"/NativeFirstFriendlyBridge/*.swift \
- "$apple_dir"/NativeWeeklyBridge/*.swift "$apple_dir"/NativeDecisionBridge/*.swift "$apple_dir/NativeThirdFriendlyTests/ThirdFriendlyTests.swift" \
+ "$apple_dir"/NativeWeeklyBridge/*.swift "$apple_dir"/NativeDecisionBridge/*.swift "$apple_dir"/NativeThirdFriendlyTests/*.swift \
  -framework Security -o "$build_dir/third-tests"
 "$build_dir/third-tests" "$apple_dir"
