@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "family": "career-offer-review",
+  "provenance": "Synthetic accepted intent examples, not owned-save or provider proof. Native shared admission remains per-origin/account with exact career binding.",
+  "vectors": [
+    {
+      "name": "ordered-keys-0",
+      "account_id": 1,
+      "career_id": 7,
+      "input": {
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789a0",
+        "expected_version": 12,
+        "source_match_operation_id": "01234567-89ab-4cde-8fab-0123456789ad",
+        "weekly_operation_id": "01234567-89ab-4cde-8fab-0123456789ae",
+        "offer_keys": [
+          "market-3-0",
+          "market-3-12"
+        ]
+      },
+      "canonical": [
+        "career-offer-review",
+        1,
+        1,
+        7,
+        "01234567-89ab-4cde-8fab-0123456789a0",
+        12,
+        "01234567-89ab-4cde-8fab-0123456789ad",
+        "01234567-89ab-4cde-8fab-0123456789ae",
+        [
+          "market-3-0",
+          "market-3-12"
+        ]
+      ],
+      "preimage": "career-offer-review:v1\n[\"career-offer-review\",1,1,7,\"01234567-89ab-4cde-8fab-0123456789a0\",12,\"01234567-89ab-4cde-8fab-0123456789ad\",\"01234567-89ab-4cde-8fab-0123456789ae\",[\"market-3-0\",\"market-3-12\"]]\n",
+      "intent_sha256": "aedce8aae0208ddf64636342d9b60d389fde5c1dc18e4c7bded44e82b14bee50"
+    },
+    {
+      "name": "ordered-keys-1",
+      "account_id": 1,
+      "career_id": 7,
+      "input": {
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789a1",
+        "expected_version": 13,
+        "source_match_operation_id": "01234567-89ab-4cde-8fab-0123456789ad",
+        "weekly_operation_id": "01234567-89ab-4cde-8fab-0123456789ae",
+        "offer_keys": [
+          "Offer.A",
+          "offer-a"
+        ]
+      },
+      "canonical": [
+        "career-offer-review",
+        1,
+        1,
+        7,
+        "01234567-89ab-4cde-8fab-0123456789a1",
+        13,
+        "01234567-89ab-4cde-8fab-0123456789ad",
+        "01234567-89ab-4cde-8fab-0123456789ae",
+        [
+          "Offer.A",
+          "offer-a"
+        ]
+      ],
+      "preimage": "career-offer-review:v1\n[\"career-offer-review\",1,1,7,\"01234567-89ab-4cde-8fab-0123456789a1\",13,\"01234567-89ab-4cde-8fab-0123456789ad\",\"01234567-89ab-4cde-8fab-0123456789ae\",[\"Offer.A\",\"offer-a\"]]\n",
+      "intent_sha256": "6ea56816c852d980110ee08639aad43f96942f34d414fcad60caaa4a98019598"
+    }
+  ]
+}
