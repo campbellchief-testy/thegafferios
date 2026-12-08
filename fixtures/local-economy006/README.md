@@ -1,0 +1,21 @@
+# Actual weekly branch parity
+
+Development-only PHP source oracle for explicitly derived financial inputs. Production gameplay remains local Swift. Reproduce: `php -d memory_limit=512M app/tools/capture_local_weekly_branch_oracles.php --oracle-root=/path/to/immutable3bb`. `--verify` recomputes without writes; `--output=/fresh/path.json` selects a separate output.
+
+The unchanged, hash-pinned D CLI generates actual fresh post-match contexts. Its isolated memory-only developer scaffolding is unchanged. This parent invokes no Application, environment, account, database or HTTP path. It uses a plain Container and actual EconomyService with only its three pure dependencies initialized; SnapshotService remains deliberately uninitialized. Actual ensureEconomy prepares a copy of each post-match context; source post-match and normalized-preparation hashes are recorded. Every subsequent synthetic input patch is explicit. No production source, old fixture or expected result is modified.
+
+Schema1 cases carry complete input.world, source-context ID/hashes, source-normalization description, declared mutations and pre_world_sha256; outputs are complete expected_world and exact ten-field expected_finance with canonical hashes. Recursive float paths retain PHP type, IEEE754 bits and canonical wrapper bytes with explicit zero counts. Native tests consume these only as controlled component inputs, never as a production rules implementation or initialization shortcut.
+
+Seven cases target monthly interest, due chairman support, wage-budget forced sale, overdraft acceptance of a pending offer, model1/null/default/history migration plus260-row ledger cap, and new-season reduced/injected allocation. Positive support/sale is checked from actual ledger categories and ownership changes; a missing branch fails capture rather than inventing an expected result. The offer amount uses actual PlayerValuation and actual TransferDestination selects eligible buyers. Legacy pending terms and zero-amount historical entries are explicitly synthetic inputs, not claims of naturally generated negotiations or270 elapsed weeks.
+
+These component states supplement D's three normal complete transitions. Full fresh local match/aftermath/weekly coordination, explicit user choices, atomic local credits/save/restart, offline UI/device performance and the rest of the game remain separate gates.
+
+## Actual developer execution
+
+All seven JSON cases are explicitly derived component inputs; declared_mutations apply after the actual source normalization boundary. Capture, nonwriting verify and a fresh separate-output capture pass byte-identically: SHA256 `a1705c610fd604780d8dc350e6caf5c289d87fbc747fa2cb3a423fe00e198657`,41,878,904 bytes,88 source pins, peak199,180,288 bytes under512M. Independent Python checks recompute every pre-world/full-output/finance canonical hash, exact ten finance fields and all source-file hashes. All observed float counts are zero.
+
+Actual effects include9,429,663 minor units monthly interest;628,000,000 support;2,124,000,000 wage forced-sale proceeds;2,360,000,000 overdraft-sale proceeds; model version2 and260 retained ledger rows; and actual reduced/injected allocation entries. Input controls can interact: reducing the club reputation also lowers its overdraft facility, so that case legitimately includes a later automatic sale. Complete states and ledger order, not these summaries, are the parity target. No support input scan was needed.
+
+The initial run exited1 because the capture's allocation branch assertion inspected only returned finance.entries. Actual source funding occurs before market_tick advances, so its tick0 entry is omitted from the tick1 returned entries. The tool now checks the new required category in the COMPLETE source ledger against the input ledger and records those exact entries, including tick. This was a proof-oracle mistake; no business source, input or expected output was changed. No partial fixture was written; safe failure metadata is retained workspace-only. Corrected full generation/verify/repeat are the accepted execution history.
+
+The Swift branch comparison and independent source/replay QA remain open at this developer handoff. Successful PHP branch capture alone does not close their native parity.
