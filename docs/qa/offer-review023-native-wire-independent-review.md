@@ -1,0 +1,15 @@
+# Combined native offer-review and fourth wire audit
+
+PASS for delivery-manager execution of source475e8e8 against immutable backend1a49933. The retained parent95144/chunk18c331 exits0 after fixture shutdown and reports **167 native assertions**. Independent audit recomputed the check-list length, verified the empty compile log, all exported source/artifact pins, exact120 installed package references and the closed owned18860 listener. No compiler, server or native rerun was performed.
+
+The native SIGN10 path observes third weekly12, explicit original three-offer review13, fourth match14 with **485 frames / 29 actions**, and explicit weekly15. That new source actually creates a one-offer unreviewed batch; a separate explicit review reaches16. Four offers remain pending, now all reviewed. Wallet is499 with one500-credit grant and pointer revision4. No numeric fourth score is exported or inferred from HTTP479/28/3–2 evidence.
+
+The source’s normal action compares original owned receipt, journal acknowledgement and retained witness before free continuation. It asserts complete raw/public batch and descriptor/count/flag binding, whole-state flag-only changes, genuine third predecessor, full versus fresh compact timeline/score consistency, exact ledger chain, immutable earlier histories and latest-family selection. These body/file comparisons are attributed to the pinned successful execution: their raw reports, review receipt bodies and journals were ephemeral and are not available for independent recomputation. The exported third and fourth canonical14 intent digests were independently reconstructed from the pinned controlled selection and exported account/career/UUID/version; both match.
+
+All61 native,40 fixture,22 match,6 weekly,9 Decision,17 Review and135 dependency/shell artifact pins match current files (groups overlap). The earlier109 assertion order is preserved with108 identical labels and one explicit-mode required-choice label mapping; old CLI modes were not rerun. Raw third_friendly:false denotes the explicit flag, while offer_review_fourth activates the effective third path.
+
+The portable package retains the raw native/source/backend-effects/parent objects exactly and pins all five original artifacts. Independent extraction/privacy/link checks passed. The README is an appended factual update; execution used its8e8d37cd hash, while the final documentation hash differs. No raw saves, keys, cookies, credentials or private paths are copied.
+
+No blocking finding remains. This proves controlled actual Foundation/native-owner→PHP behavior with memory-only credentials and a synthetic signed provider, plus fresh controllers in one process. It does not establish actual Keychain, SwiftUI/WebKit screens, watched replay, process-loss recovery, physical-device, live Apple or complete-career acceptance. It makes no physical HTTP-attempt claim.
+
+[Independent pins and audit boundaries](evidence/offer-review023-native-wire-independent-review.json) · [Portable executed result](evidence/offer-review023-native-wire-proof.json)

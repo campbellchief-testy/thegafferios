@@ -1,0 +1,214 @@
+{
+  "result": "PASS",
+  "execution_attribution": "Delivery manager actual parent run95144/chunk18c331; independent source/artifact/package audit without rerun",
+  "executed_native_revision": "475e8e838264b225c228b3bfaf382a8a6084778f",
+  "backend_revision": "1a49933aa044f568484566f9dcf01495b24c47b7",
+  "package_scope": [
+    {
+      "path": "app/apple/NativeAppleWireTests/README.md",
+      "sha256": "1a1a4fca518c55f69d55b19500931817e8d27cdcd73758864165cc8447337c4e"
+    },
+    {
+      "path": "docs/qa/evidence/offer-review023-native-wire-proof.json",
+      "sha256": "70dee679418c4812cdaa29f8c7f04ef1778863eebd580f299479846ea5676bf1"
+    }
+  ],
+  "raw_artifact_sha256": {
+    "source.json": "bd5b82de8044d28a3f323f4d1ca13565197a38a1b4d948b3bc45c05dd1b6a146",
+    "native.json": "04e1f3e81684c5e08b9e1f8303f666fb9d2f273a4274e945e5ae3958c44f864d",
+    "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parent-completion.json": "0ae4e2f0b6ac129682151c2dce2e5be880201adb360316eaa9ff10ae65d5bc83",
+    "backend.json": "b17195310a0c685acb3a4b0044304d591e80ab38a490f0490152678f7f5ae135"
+  },
+  "parent_completion": {
+    "session_id": 95144,
+    "chunk_id": "18c331",
+    "exit_code": 0,
+    "final_result": "PASS",
+    "native_checks": 167,
+    "backend_balance": 499,
+    "completion_scope": "Actual parent tool exit0/final stdout after fixture shutdown guard; not inferred from source.json"
+  },
+  "independent_checks": {
+    "check_list_length": 167,
+    "source_pins_current_match": {
+      "native": 61,
+      "fixture": 40,
+      "match_runtime": 22,
+      "weekly_runtime": 6,
+      "decision_runtime": 9,
+      "review_runtime": 17,
+      "dependency_and_shell_artifacts": 135
+    },
+    "installed_exact_lock_version_source_dist_refs": 120,
+    "backend_tracked_clean_and_detached": true,
+    "compile_log_empty": true,
+    "owned_listener18860_closed": true,
+    "package_raw_object_extraction_exact": true,
+    "package_privacy_and_new_link": true,
+    "reconstructed_native_canonicals": [
+      {
+        "canonical": [
+          "career-match",
+          1,
+          8,
+          1,
+          "b1de2b16-f5de-4842-8e36-984083bfb7e5",
+          10,
+          -2,
+          "full",
+          "4-4-2-standard",
+          [
+            1,
+            12,
+            3,
+            4,
+            5,
+            6,
+            8,
+            7,
+            9,
+            10,
+            11
+          ],
+          [
+            0,
+            2,
+            13,
+            14,
+            15
+          ],
+          [
+            "push-forward",
+            "pass-quickly",
+            "long-passes",
+            "go-in-hard",
+            "full-pitch",
+            "play-safe",
+            "zonal"
+          ],
+          [],
+          []
+        ],
+        "intent_sha256": "017380a4afc46f94b9c730ee2e1e8830de50d1d12cac7cd35dbbedd9273f8eac"
+      },
+      {
+        "canonical": [
+          "career-match",
+          1,
+          8,
+          1,
+          "c71a0bb0-b2aa-451b-b844-50dcf0c868e0",
+          13,
+          -1,
+          "full",
+          "4-4-2-standard",
+          [
+            1,
+            12,
+            3,
+            4,
+            5,
+            6,
+            8,
+            7,
+            9,
+            10,
+            11
+          ],
+          [
+            0,
+            2,
+            13,
+            14,
+            15
+          ],
+          [
+            "push-forward",
+            "pass-quickly",
+            "long-passes",
+            "go-in-hard",
+            "full-pitch",
+            "play-safe",
+            "zonal"
+          ],
+          [],
+          []
+        ],
+        "intent_sha256": "ba76c03e3979ae89a06bed4e9cd590c471d1f46d7c05729b409e3fc5f815a2d8"
+      }
+    ],
+    "prior109_ordered_sequence": {
+      "exact_labels_preserved": 108,
+      "one_conditional_label_mapping": {
+        "native third saved Office has no unresolved required senior or academy choices": "fourth source preparation requires explicit senior and academy choices to be resolved"
+      },
+      "ordered_with_mapping": true,
+      "old_mode_rerun": false
+    }
+  },
+  "observed_result": {
+    "action_count": 29,
+    "active_pointer_revision": 4,
+    "closing_credits": 499,
+    "competition_round": 4,
+    "final_pending_offer_count": 4,
+    "final_unreviewed_pending_offer_count": 0,
+    "fixture_index": -1,
+    "frame_count": 485,
+    "match_result_version": 14,
+    "original_intent_sha256": "ba76c03e3979ae89a06bed4e9cd590c471d1f46d7c05729b409e3fc5f815a2d8",
+    "original_operation_id": "c71a0bb0-b2aa-451b-b844-50dcf0c868e0",
+    "reviews": [
+      {
+        "acknowledgement_revision": 3,
+        "expected_version": 12,
+        "intent_sha256": "f84a104fdc63331b98c40f24fad287e76fb256555fab25fb15f1d2d4734ec7b4",
+        "only_selected_reviewed_flags_changed": true,
+        "original_operation_id": "d9e1b956-251e-4f9c-bf34-040e2fd962de",
+        "pending_offer_count": 3,
+        "receipt_sha256": "5477d5165368d7ee31fdece847c0ab920445aec5eaf3406de01262c351f715f0",
+        "result_version": 13,
+        "reviewed_offer_count": 3,
+        "source_match_operation_id": "b1de2b16-f5de-4842-8e36-984083bfb7e5",
+        "weekly_operation_id": "31628e92-67df-4529-8cf7-c27f902e4142"
+      },
+      {
+        "acknowledgement_revision": 6,
+        "expected_version": 15,
+        "intent_sha256": "39ff06bf3e4a65587da51a084ad85f67e37ccafe42a1b73611bc5c0771890c90",
+        "only_selected_reviewed_flags_changed": true,
+        "original_operation_id": "8dfe4fe4-b5a0-4d1f-8175-8506c54ac072",
+        "pending_offer_count": 4,
+        "receipt_sha256": "c7f399a321620ae22d54df2e8b11752032a6a7ab897e06e608b39e11e84cbb8d",
+        "result_version": 16,
+        "reviewed_offer_count": 1,
+        "source_match_operation_id": "c71a0bb0-b2aa-451b-b844-50dcf0c868e0",
+        "weekly_operation_id": "8026e3f2-a949-4ad3-b614-128de883fff6"
+      }
+    ],
+    "saved_version": 16,
+    "third_academy_path": "actual-native-sign10",
+    "weekly_result_version": 15
+  },
+  "boundaries": [
+    "Actual167 assertions include controller/broker/receipt/ack/history/full-state/ledger checks, attributed to pinned executed source; raw full reports, review receipt bodies and journal files are not retained for independent body/hash recomputation.",
+    "Only exported third/fourth canonical14 intent digests independently reconstructed from pinned controlled selection, account/career/UUID/version. No reviewcanonical keys or numeric fourth score inferred from absent raw bodies.",
+    "485frames/29actions are this native SIGN10 execution; do not borrow HTTP RELEASE10 479/28 or its3\u20132 score.",
+    "Finalreview16 follows actualnewsource batch1; fourpending offers remain reviewed, not sold/rejected/removed.",
+    "third_friendly:false is raw explicit CLI metadata; offer_review_fourth implies effective third path.",
+    "Receipt/check/recovery calls are not counted as physical network attempts; no such attempt-count proof."
+  ],
+  "limits": [
+    "Memory-only secure store; no actual Keychain",
+    "Synthetic signed Apple provider and credential-state callback",
+    "Fresh controllers in one process; no process-kill/fault proof",
+    "No WebKit/SwiftUI/Office rendering, watched replay, simulator UI or physical device",
+    "Controlled FIX-J02 when explicitly selected; no complete connected-career acceptance"
+  ],
+  "developer_or_coordinator_not_independent_execution": [
+    "The one fresh shared Swift compile and actualFoundation/PHP run are delivery-manager execution",
+    "Independent review does not rerun engine/network/native code"
+  ],
+  "findings": []
+}
