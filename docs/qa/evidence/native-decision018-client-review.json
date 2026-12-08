@@ -1,0 +1,71 @@
+{
+  "result": "PASS bounded Decision client; HOLD main pairing for matching native host review",
+  "candidate": {
+    "checkout": "/Users/lukecampbell/.codex/worktrees/gaffer-load015/thegafferios",
+    "branch": "delivery/native-load-ui",
+    "base": "c61d746",
+    "files": {
+      "app/README.md": "74d577ad9384f57da22161a4ddf4b5f94a0c96eb7f6e5dda54bd13f19c445c3b",
+      "app/client/src/App.tsx": "29ab276c7988788435483ca102ea5a488b6642176feb8e66dc2f09a7ec88a9a4",
+      "app/client/src/NativeApp.tsx": "77318420b0c375a7ac624ce5c5b32fc991a5de472daf407d0ab6dd77822199c9",
+      "app/client/src/game/PlayerGame.tsx": "9d28023fac2c04f39ac76640c04acaf8a073c014d65a391670b3ccf99a00eb15",
+      "app/client/src/platform/playerGamePlatform.ts": "0acb1d5df44475d34c5f0636c2620ea82458f64d24ed9c444f90ea89b3427552",
+      "app/client/src/platform/nativeClubDecisions.ts": "0dbc2b47337fdfd84db9544be07f9858e94325ffde3befe9e5dbdaaab3263854",
+      "app/client/src/platform/nativeClubDecisions.test.ts": "7044c487c64040c28ea3030e6c1ca793aad306a44a51c7045671d11fe898f638",
+      "app/client/upstream.json": "62926499836555cd3eb9d03c68bb0fead05b351801489e7183991bf428366746",
+      "app/client/e2e/native-decision.fixture.tsx": "b4930bc7ea2bfe047d13e2f139e2cb6a18da787334e2092fc444de10ead33359",
+      "app/client/e2e/native-decision.html": "55be039a90b63cd4b894daf52686f005bcfc8ea2df6220527af52a4f55cb116d",
+      "app/client/e2e/native-decision.spec.ts": "cdcbccbc0d085acb168c686ca253ada01bd60d36d7d41525a9aaec77a75b8cbf",
+      "app/client/e2e/fixtures/native-decision-public.json": "d395e04ea8854bb52dd3994461ae84608b13ba1ee8f809b15e3b48b88e45933b",
+      "app/client/e2e/fixtures/native-decision-public.provenance.json": "d19ba5ca71b2c9edf66b2e3c1c44f333c4caaf9fb386f6289e06ff5d69d9ba0f",
+      "app/client/e2e/native-load.fixture.tsx": "40e23e6fbec25e03b9e8939e5480421a61ff38661c6baffaa7bd9cc95cbbaaf2",
+      "app/client/e2e/native-load.spec.ts": "b243f965cdd5ee1acac28eee9d982f3e94d156bc89fc1ae2f529dba0c9735109",
+      "app/client/e2e/native-match.fixture.tsx": "3a28fad8baf687dbb22ca67cd46334570950c3866f029f50ce5b0d28bba42fbc",
+      "app/client/e2e/native-weekly.fixture.tsx": "3126d7a28818d0e0acec5c0e19330ddc3b5f85e489298065250c299121a08464"
+    },
+    "subject": "Connect explicit native Club Decisions to real renewal and academy controls",
+    "body": "Implement NATIVE-DECISION-018C with five exact native actions, strict action-specific player/academy terms and the fixed17 actual effect with explicit null inactive branches. Intercept only current owned expired senior renewal/release and sign/retain/release academy handlers; native owns source/weekly/operation identities. All other generic POST remains denied. A direct confirmed begin performs one free resume, while unknown/failed receipt/restored outcomes use explicit saved-decision recovery without retries/version substitution.\n\nHydrate seven real projections and independent wallet at the decision result version, check actual saved queue counts, and reuse source contract demand/fee/counteroffer and academy controls. Rejected renewal is a committed game outcome; final no-pending choices open the saved Office at the latest decision version. Decision recovery precedes old weekly/match/load equality, explicit career opens clear old presentation, and view cancellation retains safe Refresh recovery. Correct the App connection notice when native actions are enabled; read-only preview notice and renderer/styles/manual remain unchanged.\n\nValidated209 focused tests,37 affected stage browser checks plus3 disconnected/read-only App regressions, TypeScript/Vite97-module build and diff checks. Browser fixtures retain actual signed synthetic FIX-J02 stages4/5/6/7 and exact fee/counteroffer/queue data, with only unrelated market catalogues removed and identical projections deduplicated. Native actions remain mocked. Actual native admission/source binding/receipt/ack/crash, real provider/device/UI and full journey acceptance remain open.",
+    "checks": [
+      {
+        "command": "./app/client/node_modules/.bin/vitest run app/client/src/platform/nativeClubDecisions.test.ts app/client/src/platform/nativeWeeklyAccounts.test.ts app/client/src/platform/nativeCareerLoad.test.ts app/client/src/platform/nativeFirstFriendly.test.ts app/client/src/platform/playerGamePlatform.test.ts app/client/src/platform/upstreamProvenance.test.ts",
+        "result": "209 passed across6files:46Decision,40weekly,39load,49match,31genericGET,4provenance"
+      },
+      {
+        "command": "./app/client/node_modules/.bin/playwright test --config=/tmp/gaffer-load015-playwright.config.mjs native-decision.spec.ts native-weekly.spec.ts native-match.spec.ts native-load.spec.ts --max-failures=1",
+        "result": "37 passed:10Decision,12weekly,10match,5load; initial view-cancellation recovery failure fixed before final passing run"
+      },
+      {
+        "command": "./app/client/node_modules/.bin/playwright test --config=/tmp/gaffer-load015-playwright.config.mjs full-game.spec.ts",
+        "result": "3 passed after App notice update"
+      },
+      {
+        "command": "npm run build",
+        "result": "TypeScript/Vite97modules production build passed"
+      },
+      {
+        "command": "git diff --check",
+        "result": "passed"
+      }
+    ],
+    "limitations": [
+      "Browser bridge/native actions are mocked; actual native source/admission/receipt/ack/crash/provider/device/UI/fulljourney acceptance remains separate.",
+      "Actual browser FIX-J02 path covers rejected5/agreed6/retained7 and final Office7; failed/released contract and signed/released academy have bounded schema unit coverage only.",
+      "Positive browser first offer uses the source range minimum low offer; response is the actual saved rejected outcome. Native intent/term binding remains native acceptance, not mocked browser proof.",
+      "Shared Git metadata repeatedly denied to child; coordinator exact scoped commit fallback required.",
+      "No native Swift/host/core/backend/dependency/style/immutable reference changes; all copied source except recorded PlayerGame remains byte-identical.",
+      "Capture and backend evidence hashes/paths are recorded separately; unrelated market catalogue trimming and identical-projection deduplication are explicit fixture adaptations."
+    ]
+  },
+  "independent": {
+    "checks": 129,
+    "decision": 46,
+    "weekly": 40,
+    "load_coherence": 39,
+    "provenance": 4,
+    "exit_code": 0,
+    "scope": "isolated exact-source client tests"
+  },
+  "browser_and_build": "developer attributed37 stage cases+3App regressions/build, not independently repeated",
+  "hashes_final": "all17 and both capture/backend hashes match",
+  "no_native_runtime_acceptance": true
+}
