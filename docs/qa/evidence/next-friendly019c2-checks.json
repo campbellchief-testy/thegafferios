@@ -1,0 +1,58 @@
+{
+  "result": "PASS bounded C2 native source/URLProtocol/tempfile integration",
+  "attribution": "Independent exact-copy compilation/execution and source/hash/public-fixture audit; no real server or installed app execution",
+  "independent_runs": [
+    {
+      "command": "DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer sh app/apple/test-native-career-cycle-integration.sh",
+      "exit_code": 0,
+      "expected_checks": 68,
+      "output": "Native cycle integration: 68 checks PASS; URLProtocol/synthetic preflight + actual public reports, not live HTTP/UI\n"
+    },
+    {
+      "command": "DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer sh app/apple/test-native-career-cycle.sh",
+      "exit_code": 0,
+      "expected_checks": 103,
+      "output": "Native career cycle C1: 103 checks PASS; storage-only synthetic cycles, real CAS/SIGKILL, no -3/runtime enablement\n"
+    },
+    {
+      "command": "DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer sh app/apple/test-native-first-friendly.sh",
+      "exit_code": 0,
+      "expected_checks": 150,
+      "output": "PASS 150 checks, 18 intent goldens, 4 report/action goldens; pure 016A only\n"
+    }
+  ],
+  "project_lint": "Independent plutil OK; NativeCareerCycle and NativeNextFriendlyPreflight have references and Sources entries. Actual53source SDK checks remain owner-attributed.",
+  "verified_regressions": [
+    "Fresh direct controller Resume FIRST after actual MatchJournal ack/witness SIGKILL repairs witness/pointer before selecting old weekly source. No priming status call.",
+    "Already witnessed match publishes predecessor CAS again, idempotently, while actual journal/source revision identity retained.",
+    "Eight invalid raw schedule/queue cases assert zero nonce allocations/POSTs and unchanged original match journal; source human/date/report/actions/clubs and next slot validated before UUID.",
+    "Exact -4/round1 and -3/round2 reader pairs, first actionfixed-4, next actionfixed-3, no caller source/UUID/fixture selector.",
+    "Any-family pending and old-financial suppression; negative/lost outcomes preserve original pending operation, explicit check/confirm, no resend.",
+    "Broker/view/epoch guards and exact journal/predecessor final dispatch and ack fences stay within shared admission; no lock across await or retained-lock-to-pointer inversion.",
+    "Real temporary files/CAS/SIGKILL and original150coregoldens pass; C1 legacy layout seed bypasses new auto-migrating admission, not an old binary execution."
+  ],
+  "public_fixture": {
+    "sha256": "1adc69c2b951fc73099b128a0b4caf1de0d1440656343a56504f09b7a5df533a",
+    "actual_capture": "workspace work/next-friendly019-http-003/backend.json",
+    "capture_sha256": "ba83bf1715f69b4191155c9d594590f3321240f649740df39464fb9afb460e22",
+    "audit": "Canonical, match/weekly/Decision receipts, original report and summary exact. Stages8/9/10 select six unchanged nested public objects and flatten labels; no outcome changes. No raw save in captured fixture.",
+    "synthetic_boundary": "Raw saved-state preflight and joined prior public fixture are explicitly synthetic unit setup, not new wire evidence."
+  },
+  "developer_only": {
+    "journey": 33,
+    "first_bridge": 65,
+    "weekly": 59,
+    "decision": 97,
+    "target_sdk": "All53actualtargetsources Mac14Release/iOS17simDebug; not independently repeated."
+  },
+  "review_corrections": [
+    "Source-review findings on lazy publication/direct-resume caller order and actual schedule before UUID are resolved in frozen source and passing regressions. No executed pre-fix red claim.",
+    "Tests previously touching legacy per-career files now target actual retained active files; migration setup still genuinely constructs legacy layout."
+  ],
+  "limits": [
+    "URLProtocol/mock store and temp journals only; no native liveHTTP/real Apple/Keychain/UI/device acceptance.",
+    "Process SIGKILL is not physical power-loss or reinstall/discovery proof.",
+    "Third/fourth friendlies/generic mutations disabled; old-reader rollback after -3 state unsupported and failclosed.",
+    "Root paired signed-wire/currenttarget and clientC3 remain separate gates."
+  ]
+}
