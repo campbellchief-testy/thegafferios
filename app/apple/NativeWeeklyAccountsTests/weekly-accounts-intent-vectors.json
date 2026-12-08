@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "family": "career-weekly-accounts",
+  "vectors": [
+    {
+      "name": "ordinary",
+      "account_id": 1,
+      "career_id": 2,
+      "match_operation_id": "87654321-abcd-0000-0000-123456789Abc",
+      "command": {
+        "operation_id": "12345678-abcd-0000-0000-123456789aBc",
+        "expected_version": 2
+      },
+      "canonical": [
+        "career-weekly-accounts",
+        1,
+        1,
+        2,
+        "12345678-abcd-0000-0000-123456789aBc",
+        2,
+        "87654321-abcd-0000-0000-123456789Abc"
+      ],
+      "preimage": "career-weekly-accounts:v1\n[\"career-weekly-accounts\",1,1,2,\"12345678-abcd-0000-0000-123456789aBc\",2,\"87654321-abcd-0000-0000-123456789Abc\"]\n",
+      "intent_sha256": "9c19d613fc79d31290aaff59920b09ef482837bc860c4e88a10f0b3540d4df97"
+    },
+    {
+      "name": "case-preserved",
+      "account_id": 1,
+      "career_id": 2,
+      "match_operation_id": "87654321-abcd-0000-0000-123456789Abc",
+      "command": {
+        "operation_id": "12345678-abcd-0000-0000-123456789abc",
+        "expected_version": 2
+      },
+      "canonical": [
+        "career-weekly-accounts",
+        1,
+        1,
+        2,
+        "12345678-abcd-0000-0000-123456789abc",
+        2,
+        "87654321-abcd-0000-0000-123456789Abc"
+      ],
+      "preimage": "career-weekly-accounts:v1\n[\"career-weekly-accounts\",1,1,2,\"12345678-abcd-0000-0000-123456789abc\",2,\"87654321-abcd-0000-0000-123456789Abc\"]\n",
+      "intent_sha256": "ced1dd5cfec28bb9df40d9a45b160af60d2231cc05f98bfb265afb636a128189"
+    },
+    {
+      "name": "maximum-safe-version",
+      "account_id": 9007199254740991,
+      "career_id": 9007199254740991,
+      "match_operation_id": "FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF",
+      "command": {
+        "operation_id": "00000000-0000-0000-0000-000000000000",
+        "expected_version": 9007199254740990
+      },
+      "canonical": [
+        "career-weekly-accounts",
+        1,
+        9007199254740991,
+        9007199254740991,
+        "00000000-0000-0000-0000-000000000000",
+        9007199254740990,
+        "FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF"
+      ],
+      "preimage": "career-weekly-accounts:v1\n[\"career-weekly-accounts\",1,9007199254740991,9007199254740991,\"00000000-0000-0000-0000-000000000000\",9007199254740990,\"FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF\"]\n",
+      "intent_sha256": "da5b1c705f2d2d8917c5a114b67a7ae7bb56d211e9743c19886fd269ec2d5454"
+    }
+  ]
+}
