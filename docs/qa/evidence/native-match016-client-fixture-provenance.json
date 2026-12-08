@@ -1,0 +1,53 @@
+{
+  "provenance": {
+    "source": "Actual engine firstfriendly and real public pre/post reads from resettable synthetic HTTP fixture; browser/native adapters remain mocked in subsequent e2e. Career responses metadata only; no credentials/cookies/raw save state.",
+    "source_sha256": "2cde71a599ee8ebab221d5ecd5454d0ccc23f37e09bc50fba7212baa6896576e",
+    "backend_evidence": "workspace work/client016-actual-match-http-evidence.json",
+    "accountID": 9,
+    "careerID": 1,
+    "versions": [
+      1,
+      2
+    ],
+    "adaptations": [
+      "Remove unrelated market catalogues for size only: {'before': 3500, 'after': 3500}.",
+      "Unwrap public data and strip request-ID metadata; career show contains metadata only.",
+      "Map backend public compact summary effect+timeline to frozen ten-field native UI DTO. No receipt/digest/UUID returned to browser fixture.",
+      "Remove operation_id and fixed fixture_index from caller selection; add empty personal overrides. Seed same XI/bench/tactics locally to match accepted source selection.",
+      "Original actual server firstfriendly report bytes/data and all remaining pre/post projections preserved; native bridge/ack and errors remain mocked. Not Apple grant/provider/native acceptance."
+    ],
+    "fixture_sha256": "45958e07c2f43e202e9f85c3479b782917a20240b8a5e5200c6bc9311b702eff",
+    "original_report_sha256": "c6111896df5468f5722ce59b2526676cf0060b3f9ff1cff2b270815787195d89",
+    "source_capture": "workspace work/client016-actual-match-and-projections.json",
+    "backend_evidence_sha256": "ca688f14d9cc4bfcb7180a24bf611caf8da153cd5a2901ce62eed89ab009a7a8"
+  },
+  "independent_report_equals_source_capture": true,
+  "independent_original_report_hash": "c6111896df5468f5722ce59b2526676cf0060b3f9ff1cff2b270815787195d89",
+  "projection_comparisons": {
+    "before": {
+      "/careers": "exact unwrapped match",
+      "/me/credits": "exact unwrapped match",
+      "/careers/1": "exact unwrapped match",
+      "/careers/1/football/club": "exact unwrapped match",
+      "/careers/1/football/squad": "exact unwrapped match",
+      "/careers/1/football/divisions": "exact unwrapped match",
+      "/careers/1/football/fixtures": "exact unwrapped match",
+      "/careers/1/football/calendar": "exact unwrapped match",
+      "/careers/1/economy": "documented unrelated economy catalogue trimming",
+      "/careers/1/living-career": "exact unwrapped match"
+    },
+    "after": {
+      "/careers": "exact unwrapped match",
+      "/me/credits": "exact unwrapped match",
+      "/careers/1": "exact unwrapped match",
+      "/careers/1/football/club": "exact unwrapped match",
+      "/careers/1/football/squad": "exact unwrapped match",
+      "/careers/1/football/divisions": "exact unwrapped match",
+      "/careers/1/football/fixtures": "exact unwrapped match",
+      "/careers/1/football/calendar": "exact unwrapped match",
+      "/careers/1/economy": "documented unrelated economy catalogue trimming",
+      "/careers/1/living-career": "exact unwrapped match"
+    }
+  },
+  "compact_commentary_equals_original_actions": true
+}

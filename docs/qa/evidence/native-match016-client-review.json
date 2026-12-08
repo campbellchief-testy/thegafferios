@@ -1,0 +1,68 @@
+{
+  "result": "PASS bounded 016C client",
+  "candidate": {
+    "checkout": "/Users/lukecampbell/.codex/worktrees/gaffer-load015/thegafferios",
+    "branch": "delivery/native-load-ui",
+    "base": "c3a0246",
+    "files": {
+      "app/README.md": "24f24ee64ee523981a7d2b605c346db5f7bf856b44b3258fb49269baabbe4886",
+      "app/client/src/NativeApp.tsx": "df1752810cf1b8801cd788acfe812f0f8e50f94d7de29e2f853ecaa2d723d8ed",
+      "app/client/src/game/PlayerGame.tsx": "52eaf0eb359019a26307535d26e7b3e92b5adee5457e547e4f3ae4b2e91268d8",
+      "app/client/src/platform/playerGamePlatform.ts": "15239fa96a401b0db4af9e7df9f4040b479c5b3297293a94a17fc3322146b43c",
+      "app/client/src/platform/nativeFirstFriendly.ts": "488ff66fb83ca6c4314865862c15b96b9757ecbf268ea539a7bb2258ae0a0683",
+      "app/client/src/platform/nativeFirstFriendly.test.ts": "afa98c945949fe1849af2c07d92d8f8c300f292c5da7bd7e852b70c2d96138a6",
+      "app/client/upstream.json": "cb8d3438efb4f7e95c533a1fae5e85369e4b2fd81ecfaeadb5db6e1f3abe93c3",
+      "app/client/e2e/native-match.fixture.tsx": "12e628f181b6c3eb8fe4a87759a385d9efdda4459371fe33a8ccf559d140abd1",
+      "app/client/e2e/native-match.html": "db70026478eaca9ebbffd5a758cc40d850c6eff1d76c9ec0bd07a8208ed4326f",
+      "app/client/e2e/native-match.spec.ts": "5151324278acf2c63c28af9eac9c9996c266c0542904dd1d1a4638830927b659",
+      "app/client/e2e/fixtures/native-match-public.json": "45958e07c2f43e202e9f85c3479b782917a20240b8a5e5200c6bc9311b702eff",
+      "app/client/e2e/fixtures/native-match-public.provenance.json": "0f805728ddea7e553f410de064b13ba706853dcab8ca46b69115610ac28406e6"
+    },
+    "subject": "Connect native first-friendly kickoff to the real player client",
+    "body": "Implement NATIVE-FIRST-FRIENDLY-016C with the frozen five-action strict native capability and actual source firstfriendly -4 kickoff. Native owns UUID/intent/receipt/ack; generic player requests stay GET-only and other fixture families remain unavailable. Direct still-live confirmed begin sequences one free resume; unknown/restored outcomes use explicit saved-match recovery.\n\nReuse original source season preview, LineupPreview and Retro renderer for the validated original full report. Present compact historical score/commentary separately with an unavailable-replay label. Hydrate current career version, all seven real projections and independent wallet before presentation; owner/epoch/mount/hash guards discard stale replies and remove obsolete unbracketed async postmatch projections. Update exact intentional PlayerGame provenance; all other copied source stays unchanged.\n\nValidated 123 focused platform/coherence/provenance tests,14 affected browser cases (nine match/five load), an additional immediate double-kickoff regression check, TypeScript/Vite production build and diff checks. Browser fixtures reuse actual controlled password-funded synthetic HTTP firstfriendly original report, compact summary and pre/post public read models; native actions remain mocked. Actual native admission/receipt/ack/process restart, Apple grant/provider/device and full journey acceptance remain open.",
+    "checks": [
+      {
+        "command": "./app/client/node_modules/.bin/vitest run app/client/src/platform/nativeFirstFriendly.test.ts app/client/src/platform/nativeCareerLoad.test.ts app/client/src/platform/playerGamePlatform.test.ts app/client/src/platform/upstreamProvenance.test.ts",
+        "result": "123 passed:49 match/fixture,39 load/coherence,31 generic GET-only,4 source provenance"
+      },
+      {
+        "command": "./app/client/node_modules/.bin/playwright test --config=/tmp/gaffer-load015-playwright.config.mjs native-match.spec.ts native-load.spec.ts --max-failures=1",
+        "result": "14 passed:9 actual PlayerGame match fixture cases,5 affected load cases"
+      },
+      {
+        "command": "./app/client/node_modules/.bin/playwright test --config=/tmp/gaffer-load015-playwright.config.mjs native-match.spec.ts --grep 'one explicit firstfriendly'",
+        "result": "1 passed after extending first normal browser case with two immediate kickoff clicks; one begin and one free resume"
+      },
+      {
+        "command": "npm run build",
+        "result": "TypeScript and Vite production build passed;96 modules"
+      },
+      {
+        "command": "git diff --check",
+        "result": "passed"
+      }
+    ],
+    "limitations": [
+      "Native bridge is mocked in browser; source/rendering wiring and safe UI state only.",
+      "Fixture is actual password-funded synthetic transport account/career and original engine output; not Apple signup/500-credit/provider acceptance.",
+      "Actual native journal/admission/receipt/ack/process restart/device/full journey acceptance remains open.",
+      "Unrelated public market catalogues only are trimmed for test fixture size; provenance records source hashes and transformations.",
+      "No Swift/host/project/backend/dependency/styles/immutable reference changes.",
+      "Shared Git metadata inaccessible to child in prior repeated attempts; coordinator exact scoped commit fallback required."
+    ],
+    "coordinator_provenance_note": "Add explicit source_capture path for existing source_sha256, and distinct backend_evidence_sha256. No source export/report/app-code mutation."
+  },
+  "independent_checks": {
+    "distinct_total": 123,
+    "match": 49,
+    "load_coherence": 39,
+    "generic_get_only": 31,
+    "copied_source_provenance": 4,
+    "final_metadata_fixture_check": 1,
+    "setup_note": "Initial one ENOENT reference archive resolved by read-only reference link; no code changes"
+  },
+  "browser": "developer-attributed 14 cases and double-kickoff extension; not independently repeated",
+  "build": "developer attributed",
+  "hashes": "all twelve candidate hashes match final freeze",
+  "runtime_acceptance": false
+}
