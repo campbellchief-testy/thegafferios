@@ -1,0 +1,81 @@
+{
+  "observed_at_utc": "2026-12-08T12:00:23.958037+00:00",
+  "source_revision": "9faa741db80bd39b69d369251703247cebca6d78",
+  "build": {
+    "source_revision": "9faa741db80bd39b69d369251703247cebca6d78",
+    "configuration": "Debug",
+    "build": "BUILD SUCCEEDED",
+    "signing": "Local ad-hoc simulator signature; no Team/capability changes",
+    "executable_sha256": "f08c959fe63de852bff0293f5c89273586c3907a7df821c7c3f7c816f15b3a94",
+    "bundled_assets": {
+      "Web/assets/DevelopmentPreview-D0QlBs7I.js": "36ec8a84df8846166597e33bdad1cacec486c11b365612a69d0f4610ca37fba1",
+      "Web/assets/MatchViewer-BQX_Yfab.css": "4342bd1943bf530379367f614d88b6366f37b72487354ca82f8935f8078508a3",
+      "Web/assets/MatchViewer-D8EwZKD9.js": "38302756133e730c2d7e1ed7b529f2df96f7d168af6350fd44a1404aca2b9bb2",
+      "Web/assets/PlayerGame-BzjPWPC5.js": "a74589cc1112b7929cd24b54dc28c9e09a358bcf9ed18634199e85ca05dc9f5c",
+      "Web/assets/compact-legacy-CvZUgVJT.js": "716c792b18771a79fd3c823244fa8461434e1d6541af5637f2953999000c4e49",
+      "Web/assets/generated-kit-fallback-DyVk4gxn.js": "124e4ce8f99d01b9d292a309264b4a59012395c7118145feb63bc82467fbb5d9",
+      "Web/assets/index-BjbVvuF3.js": "fb72b30ecbb25c9602fec2171d17d7738bc30711d46e4f6ec6381e3e068d1523",
+      "Web/assets/index-UNl0YqNc.css": "44b4a8e66a054c86e2ada7b028ba715de850ff7539621588bbe6f300a137dd31",
+      "Web/assets/large-day-clash-C0dcdi8o.js": "3b1806b918c477f4e4510259ee92710a0e3bdad3315800e0dec0d91d6fec9328",
+      "Web/assets/medium-day-BORZLesx.js": "53f6a92ac927bad7a70979578c52ea243eea01600228cc60c2f2d5d3809edad4",
+      "Web/assets/medium-night-B87UfJqO.js": "402ec5b9a46628e68ec9319a61ce2a0f57a23b8dd291432a06b916d66927e4ca",
+      "Web/assets/seed-1-CNoEzukv.js": "824cf78ed6f9d3a250c447bce2a270b2e3f56d7c3f8a5bfdaaa724a23602dff7",
+      "Web/assets/seed-2-Czinbofx.js": "18bfdd20d081439ff33e823cc7584dce78cd0a4de5d5b75bac9fb266561dd4ce",
+      "Web/assets/seed-21-AAIm4L0h.js": "4625057c59a94d124a010adba360faa5f48a5f11abb6673f8ceccc58b7c1baea",
+      "Web/assets/seed-33-kONqYT-2.js": "25064fa94aa850e971db58200b185868a387fa675b053d1ca5f17f2c7fd32c8b",
+      "Web/assets/seed-36896-CSLg4q8J.js": "39811a432033fab366b0448b787de78fd53e1d42dd4981071fe33f2f8ad35162",
+      "Web/assets/seed-43-DtOzSCqj.js": "75fee4cb509b1e0c1b670a592b10a15c4735d824f7327a808772db84efa3d545",
+      "Web/assets/seed-5-D4JoX0RY.js": "fa517a5109f0dcc3f8779945cff9b27e71a8fe5415d05d74cf58f451c812a38a",
+      "Web/assets/small-day-yBB_i-Hf.js": "5e4ac4c6920f7e6f3555e7406bee09c9bd73b424f2a46b59f0eadfb10dba0bd0",
+      "Web/assets/small-night-D5KvqrIn.js": "197781011cbbaca0484a77c5ce0e1bd187b54f29f708fb2480b4c3363626240f",
+      "Web/index.html": "9b4800071a81fe576aca9baa091df5ab14dc838f3dd57bbd04ef62b20e481e55"
+    },
+    "build_log_sha256": "8b199bca98a78a86086040b1b6dacd533fef7399241b93ddc74a8fbd5f360e58",
+    "installed": false
+  },
+  "installation": {
+    "backend_revision": "13be5b88c68508971955ac5f4587f9fe91d30168",
+    "source_revision": "9faa741db80bd39b69d369251703247cebca6d78",
+    "executable_sha256": "f08c959fe63de852bff0293f5c89273586c3907a7df821c7c3f7c816f15b3a94",
+    "verified_bundled_asset_count": 21,
+    "installed": true,
+    "synthetic_provider": true,
+    "journey_fixture": "FIX-J02-v1"
+  },
+  "backend_effects": {
+    "account_id": null,
+    "account_state": null,
+    "email_null": true,
+    "password_null": true,
+    "identity_count": 0,
+    "balance": null,
+    "careers": [],
+    "grants": [],
+    "rows_sha256": {
+      "users": "9cb33cc91d83834a92bfdd4fdb2204ec8d1d9dea3174593827a2cb4ebe001f3b",
+      "apple_identities": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+      "credit_wallets": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+      "credit_ledger": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+      "careers": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+      "career_snapshots": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+      "career_heads": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+    }
+  },
+  "screen_check": {
+    "result": "BLOCKED",
+    "reason": "CUA Device Hub reports The Mac is locked and automatic unlock could not unlock it.",
+    "new_target_screen_actions": 0,
+    "request": "Async manual-unlock question pending; no further CUA calls while waiting"
+  },
+  "earlier_readiness": "Existing source733 first-cycle Office was visibly available before the new build; this does not validate the installed paired source.",
+  "artifact_sha256": {
+    "work/next-friendly-native-023a-build-evidence.json": "15d66a0d36a489b40c2c0b3d8a0eea527eb6bfba749c68b8a2a212c342574a52",
+    "work/next-friendly-native-023a-ui/installation.json": "a61e0b340c86b8db25f827cb2727a9db9fd0ffb6fa81ff21ee45094f6c50c6d9",
+    "work/next-friendly-native-023a-ui/backend.initial.json": "dda72311f2e9b25f615970e70bfa91901e93451fb3556d5ad8680549b22b1dc6"
+  },
+  "limits": [
+    "Installed source is not screen-verified while Mac is locked.",
+    "Fresh isolated UI fixture has no registered native account or career yet; no sign-in, load or match screen action was attempted.",
+    "Earlier first-cycle UI readiness was a different installed build."
+  ]
+}
