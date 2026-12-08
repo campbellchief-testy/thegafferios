@@ -1,0 +1,48 @@
+{
+  "reviewer": "Coordinator independent of backend author",
+  "status": "PASS bounded weekly accounts capability",
+  "candidate_base": "27308736863d04f9d10ab1b8459f8d8b72b0582f",
+  "source_sha256": {
+    "web/backend/app/Application/Careers/SnapshotService.php": "6bc10d39ff146feb632b3aa31f818343ff9ee7c6d67311d6eba74e26b54bdc57",
+    "web/backend/app/Application/Careers/WeeklyAccountsConflict.php": "fc13514969a0293818bed4a6b654c66ee4ce0891e0a7d54c4d82b1c2b6919556",
+    "web/backend/app/Application/Careers/WeeklyAccountsReceiptService.php": "36f7c6eefdcc49626656ecbbf5fb601811dbc2707c747ee75873536ff8e05aea",
+    "web/backend/app/Application/Careers/WeeklyAccountsService.php": "ccaafe624a296d0ac29bc71bc7840d31bf5b90178a4a462468c4e945b26d7848",
+    "web/backend/app/Domain/Football/WeeklyAccountsIntent.php": "a8b93891262e5f6ce8203ce67b5be2ffff7ebfe28beb1a6e926b5f6bd638bbac",
+    "web/backend/app/Http/Controllers/Api/V1/WeeklyAccountsController.php": "c82e81c52742f46c0ba6e10952f1ae0a92c52b02b2bd77a7e13d48b3c6e88f16",
+    "web/backend/app/Http/Requests/WeeklyAccountsRequest.php": "d1e817cd1f066ce5f2921f479d77aedc4d161335fee3c98c9f588765aee85fec",
+    "web/backend/routes/web.php": "66226a8e589619f5d6288f1683e2957881db0858727cc10728010564d50c306c",
+    "web/backend/tests/Feature/Api/V1/WeeklyAccountsControllerTest.php": "bab3d518b741531b42b55bd179c2da9004b5835e7986ce816e5892dba36dba20",
+    "web/backend/tests/Unit/Domain/Football/WeeklyAccountsIntentTest.php": "7b5c2b24cb9410c2ab5670044b532dcd6d39fe2e488c85f3f2df496b28a97f00",
+    "web/contracts/openapi.json": "3e05ea91640d0d2b2545b11cf3283fb89d217e071d29f0d8dd8a8b1d8ca1858d",
+    "web/contracts/weekly-accounts-intent-vectors.json": "b5b67f0defe521ea54c00c629b552615cff50441e1f25ebf6088f14c147a368a",
+    "web/docs/runbooks/source-bound-weekly-accounts.md": "79cb1082822a4bf98138bdd48fd037d5adad5b8ec6edc9a3006169c07041b658",
+    "web/frontend/src/api/generated.ts": "0dbc5f6f5deb902a6f069022d294f1b56164efe37784d6821d508f05bbd11f93",
+    "web/tools/test_generate_openapi_types.py": "561928c28c5dee519f9b73e4d9626475fb583b8869a729aebe5692b46bc43348"
+  },
+  "executed": [
+    {
+      "command": "phpunit WeeklyAccountsControllerTest WeeklyAccountsIntentTest MatchReceiptEnvelopeCompatibilityTest",
+      "result": "19 passed /176 assertions; actual source-engine friendlies and finance service"
+    },
+    {
+      "command": "NullableApiTypesTest.test_weekly_receipt_types_preserve_nonterminal_nulls_and_strict_money",
+      "result": "1 passed /2 TypeScript checks"
+    }
+  ],
+  "review": [
+    "Original-match snapshot key and head row lock prevent another settlement with a fresh UUID/version",
+    "Actual existing weekly finance service, complete balance chain, budgets/payroll and immutable source/report binding; atomic snapshot/head/receipt commit",
+    "Historical receipt and free-read row hashes, corrupt evidence and insert rollback guards; no app-credit debit",
+    "Real expiry and academy review queues remain explicit after settlement",
+    "Legacy later unrestricted web market-tick remains an existing policy; new protocol guarantee is per source"
+  ],
+  "prefreeze_corrections": [
+    "Owner policy moved before body parsing; malformed/duplicate/query/content-type wrong-owner inputs opaque404",
+    "Strict current-world shape and integer validation separates corrupt503 from legitimate changed-interval409; distinct current snapshot corruption leaves original match valid"
+  ],
+  "limits": [
+    "No actual HTTP CSRF/lost-response proof for weekly capability yet",
+    "No native weekly journal/UI integration or complete career acceptance",
+    "SQLite feature proof; concurrent MySQL and unrestricted later web commands not accepted"
+  ]
+}
