@@ -116,6 +116,11 @@ private enum WireFailure: Error { case assertion, configuration }
             guard let compact = recovered.object["result"] as? [String: Any], let summary = compact["summary"] as? [String: Any] else { throw WireFailure.assertion }
             try check(compact["presentation"] as? String == "compact" && compact["resultingVersion"] as? Int == 2 && compact["match"] == nil, "fresh owner recovers actual compact summary without fabricated replay")
             try check(summary["home_goals"] as? Int == homeGoals && summary["away_goals"] as? Int == awayGoals, "full and recovered compact scores agree")
+            let scope = try JournalScope(applicationBase: base, accountID: account.id, allowDebugLoopbackHTTP: true)
+            let admission = try NativeCommandAdmission(directory: URL(fileURLWithPath: directory), scope: scope)
+            guard let due = try admission.journeySource(careerID: career), let acknowledged = try admission.matchSnapshot() else { throw WireFailure.assertion }
+            try check(due.phase == .due && due.intent == acknowledged.intent && due.acknowledgementRevision == acknowledged.revision, "actual per-career source retains the matching durable acknowledgement witness")
+            try check(due.receipt.completed && due.receipt.effect?.homeGoals == homeGoals && due.receipt.effect?.awayGoals == awayGoals, "retained source binds the actual completed match outcome")
             let saved = try payload(await next.perform(.read(path: "/careers/\(career)", accountID: account.id, epoch: identity.epoch)))
             try check((saved["career"] as? [String: Any])?["version"] as? Int == 2, "exactly one match advances the saved career to version two")
             for suffix in ["/football/club", "/football/squad", "/football/divisions", "/football/fixtures", "/football/calendar", "/economy", "/living-career"] {

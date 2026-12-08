@@ -28,7 +28,8 @@ The native owner creates its UUID, submits the actual first friendly, validates
 the receipt and summary, and retains the original full report and spatial frames.
 A fresh controller reads the acknowledged journal and returns the actual compact
 summary without constructing a replay. All seven actual post-match projections
-are read, and logout clears the mock credential. Final database evidence checks
+are read. The per-career source must retain the exact durable acknowledgement
+witness and completed outcome. Logout clears the mock credential. Final database evidence checks
 one grant, one career at version two and balance 499.
 
 Credentials use an in-memory test store; provider authorization and credential
