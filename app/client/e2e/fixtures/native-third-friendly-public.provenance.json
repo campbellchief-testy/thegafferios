@@ -1,0 +1,119 @@
+{
+  "scope": "Actual audited third-cycle public HTTP data; browser native bridge/actions remain mocked.",
+  "capture_label": "third-friendly020/http-run-003/backend.json",
+  "capture_sha256": "333d78e2466915e6192e8ccc9c67cd878134e2e708e904396a99459351971917",
+  "backend_source_commit": "0317b7c74a33a9122daab969e173130aba3d3707",
+  "source_file_sha256": {
+    "tools/session_probe.php": "fbd163b8a39bba373d433276325f252bbd87097c1b3117e8028a2de6ddd2ba8d",
+    "tools/test_real_session.py": "937c79315de3c2f7779262c2a87faf05f64f6a1ca787756bbada04543debc0cc",
+    "backend/routes/web.php": "ecd3a4e4e1c765e2878997bff5d3ae3634dce5946686458916c06a31a3893ed9",
+    "backend/app/Http/Controllers/Api/V1/Auth/LoginController.php": "2a8ce6da8fc096350f77bb3d9eaa194a3523bf60d1bdb95edc18df920ba5be4a",
+    "backend/app/Http/Controllers/Api/V1/Auth/LogoutController.php": "461f8d7c9fcddb3d4957ec7c5df170a987397389194920cb7c017d83150afa90",
+    "backend/app/Http/Middleware/EnsureActiveAccount.php": "c91ee32c9215703d7b79c26476f377c4fe14cd5e6caceca05d883f807e24158b",
+    "backend/app/Application/Identity/SessionRevoker.php": "83ce466d0e792f22ae0353a029b56667eaa777a026db84b9c50edc360eea506a",
+    "backend/config/session.php": "64272cfbef6f47c65bf857f1c5b1e853700c0d0278de46b86663fd83ef4aeed8",
+    "backend/bootstrap/app.php": "de886cc1e8e09d9d3d81ca43c292eb32a8fda2472690edd2bbd5a2c4db9f21ba",
+    "backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestForgery.php": "d636885af0f2c06d244a2dfb9ae754af89694c8e9f099ca94946cf5e37bbf04d",
+    "tools/apple_sign_in_proof.py": "df668d61263bd755288b6db01f15a6192be58ad6a9ce8c1db74224ae28b7af59",
+    "backend/tests/Support/SignedAppleProvider.php": "e5f30de22468058105a931c95762c7fad1fe69ea2594e9ddb145d567667183d4",
+    "backend/app/Application/Identity/AppleSignInService.php": "481cfb800c00bdbe06986948f2ce6db19e53563d9e61fbfd34b8b389c6def180",
+    "backend/app/Application/Identity/AppleProvider.php": "03140018284e44344033eb0695adc06dda244f482a7b9d6241ffaab8a2ae0a57",
+    "backend/app/Application/Identity/AppleTokenVerifier.php": "fe19f87c0e1178025c223d1d69ab2d35d400290d296e966733b78c757dcee5fc",
+    "backend/app/Application/Identity/AppleClientSecret.php": "9376ee50fdb0904f39711eff5d355189a93e88712d0809a6eda6b2fe0f4553d7",
+    "backend/app/Http/Controllers/Api/V1/Auth/AppleChallengeController.php": "8b82a2f4007dd420a40b0c560ca25b5be8038b1c19aa6394be0d40049b9f031e",
+    "backend/app/Http/Controllers/Api/V1/Auth/AppleExchangeController.php": "86f67fc359bc128ad8c1ef215b1c1aa76437ea5d57171c84bab3205fa3263b88",
+    "backend/app/Http/Requests/Api/V1/Auth/AppleAuthRequest.php": "7783fb8a65552012f70611bd724c7770e4db61be3f2e2bf420ca8de8d417afde",
+    "backend/app/Http/Requests/Api/V1/Auth/AppleChallengeRequest.php": "efa9bdd0bb8cb798798b59ad8a0cd7e939b9476852c08d7acbc50b13d1ca3da6",
+    "backend/app/Http/Requests/Api/V1/Auth/AppleExchangeRequest.php": "97a063a5b0fb2bdbd8e2ec2cc888fc9ad96c8cb8a994fd8fc04eef3afaa534f4",
+    "backend/database/migrations/2026_12_07_000001_add_verified_apple_accounts.php": "15c4663de938938419226ca00060e5be48107db89fc8ad7d4d09c044d3c8b92e",
+    "backend/app/Application/Credits/CreditService.php": "2a527af5ca03b58d259d18fdd406046b262350842e8235f6d04dc30b12c1d6a9",
+    "backend/app/Models/User.php": "46b45eb6f9ea9a3a152fe9d12b6668535ffe234161c8328c5de5216ecbf5fc72",
+    "backend/app/Models/AppleIdentity.php": "588e8ca4fddb68b8c41ed640a9b025edb10725d9042d0ede5c794e31510afcd6",
+    "backend/app/Models/AppleAuthChallenge.php": "24d2f038c4a932196f08e88bcaf860bdfed60784a577ba6b0031810772608565",
+    "backend/app/Http/Controllers/Api/V1/CareerController.php": "63daa122634586c2fd8282dbca24e68e3b9aac22cbf2d3ffb341c0a01fc5c05d",
+    "backend/app/Http/Controllers/Api/V1/CareerLoadController.php": "3af3165e0159ccbc1ea1c7b0d97d803269e39d6d3f3bb4ec611a5acb51414364",
+    "tools/native_apple_fixture.py": "4677e6eb46e39165af44fa0a0d7b3ddcff47120099e19d3b95e706a61440a54a",
+    "backend/tests/Support/NativeAppleFixture.php": "3962f5346ed118b40c14d82310c157a95d197aa78eec61af0fff7fbd683a0419",
+    "tools/native_journey_fixture.py": "05a6b6e6d4b6a51394b8587fe3a94bde512c71679faf589a9bf9838afe4c042a",
+    "backend/tests/Support/NativeJourneyFixture.php": "b209b8e45850e122b2bfc7a7635ccba1c3dea72f9735a955e0f4c679773accfa",
+    "backend/app/Application/Careers/WeeklyAccountsService.php": "ccaafe624a296d0ac29bc71bc7840d31bf5b90178a4a462468c4e945b26d7848",
+    "backend/app/Application/Careers/WeeklyAccountsReceiptService.php": "9c2a6d85e3f675aa57eecf59f840ac1f7ee66d4944b24cb6a6d8913ed5422649",
+    "backend/app/Application/Careers/ClubDecisionService.php": "243d3808fad9623103f1e6f7372cb44b0c531743f3af1f1d8a868ec5caa34b1a",
+    "backend/app/Application/Careers/ClubDecisionReceiptService.php": "b879c569592b2aa770079f31f0107d000a4bc926fe8d472608a556016797a7ff",
+    "backend/app/Domain/Football/ClubDecisionProjection.php": "7b6441cfa30aff32c812c7be1c74d0d462d8dbcc9facfe8705700e63ddd8aef9",
+    "backend/app/Application/Careers/SnapshotService.php": "d5a4b1b4059c45c7b08367f0e3cb633cb3e3186b768b80d4f5e2bbce1ddf178b",
+    "backend/app/Application/Careers/EconomyService.php": "4f9c3ba76c71d268f1ef83112a935c348c3bb6bcaa611b9e48a186ca5fc64414",
+    "backend/app/Domain/Football/LivingCareerEngine.php": "133975d561ae83bc030224a6fd812192bb133783a0c682e4d0152f9efbb3642f"
+  },
+  "original_canonical": [
+    "career-match",
+    1,
+    8,
+    1,
+    "00000000-abcd-4000-8000-000000200005",
+    10,
+    -2,
+    "full",
+    "4-4-2-standard",
+    [
+      1,
+      12,
+      3,
+      4,
+      5,
+      6,
+      8,
+      7,
+      9,
+      10,
+      11
+    ],
+    [
+      0,
+      2,
+      13,
+      14,
+      15
+    ],
+    [
+      "stay-back",
+      "keep-ball",
+      "short-passes",
+      "avoid-injury",
+      "half-pitch",
+      "play-safe",
+      "zonal"
+    ],
+    [],
+    []
+  ],
+  "intent_sha256": "2fe2f84b6c979973f252475ea32d75fd03147a23b96af99b15578bfe808c1533",
+  "report_identity_sha256": "732359724b32c611e9d39ad58788d71361f6cc6098b9c8475ba0befd5bab4d2e",
+  "original_receipt_sha256": "0883aac28476b672a96069c47632b5027fbe4c079e08601016eff0698eea93eb",
+  "original_report_sha256": "f8878b661beeb16b320a59faa4d1fb0f4a9b542c2492e2185c52f25348f499cf",
+  "original_summary_sha256": "1446c396cf50fdfe50790367d9c69b53f7be9f43434a81b2b58fc43283b75549",
+  "earlier_history": [
+    {
+      "receipt_sha256": "fe6e627e1a74f46d1f328af3502c4b59cdc02aa044f9ec4b7bfd08764ee6905a",
+      "report_sha256": "d1d76443fd65d361abb70ee0e20348a3e270aed99412ad6f1e4abc4f96842f35"
+    },
+    {
+      "receipt_sha256": "b9cf97bc20f877a6bb56e9be04af449176f33c480c2c026ee43c9370af9bc199",
+      "report_sha256": "a03e79849fc9bffce22e048c1bbbdb0fc2713a498a036b2b1ed51cf3f1dd366c"
+    }
+  ],
+  "adaptations": [
+    "Select original canonical by exact completed receipt operation_id; rejected third canonicals are not fixture authority.",
+    "Keep saved.career public metadata only; raw saved.state is excluded.",
+    "Deduplicate byte-identical seven public models by SHA256; clear unrelated economy.market arrays only.",
+    "Preserve actual offers/contracts/queues/ledger/full495frames/30actions and original compact commentary. No extra decision at weekly12; actual queues empty."
+  ],
+  "browser_variants": [
+    "Unknown/receipt failure, compact restart and shared admission are mocked native-boundary outcomes.",
+    "Read/version failures and changed epoch are test-only boundary faults.",
+    "pending-third deliberately exposes older completed Decision/weekly statuses alongside pending match to stress client precedence; native normal pending policy hides them.",
+    "Mixed fixture pair is a negative display clone only.",
+    "Last-action playback cursor accelerates presentation only, never native authority."
+  ],
+  "fixture_sha256": "8c5c1713da7b9633f6e380ccda46350c7d9715b97e7981846e3397312c95ec00"
+}
