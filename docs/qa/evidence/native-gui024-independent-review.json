@@ -1,0 +1,78 @@
+{
+  "status": "PASS: independent packaging/provenance audit of coordinator observed native GUI",
+  "method": "Read-only JSON/source/archive/binary/asset/journal hash checks plus independent inspection of four packaged PNGs; no CUA/UI/compiler/engine rerun, no Keychain secret or raw save read",
+  "reviewed_package": [
+    {
+      "path": "docs/qa/evidence/native-gui024/first-retro-paused.png",
+      "sha256": "c2288a265252f6199cd48703e4227263090065a53ddd8acf7188e199ebf14ea9"
+    },
+    {
+      "path": "docs/qa/evidence/native-gui024/free-load-recovered.png",
+      "sha256": "0cea39304cfeb36f21a1e5f1bf85717b86e812155d596740de26713cb5de7905"
+    },
+    {
+      "path": "docs/qa/evidence/native-gui024/restored-saved-office.png",
+      "sha256": "cea94ce942a46220b125f2dc4a88d28a40b7db4986e7b3d8780714677f404efd"
+    },
+    {
+      "path": "docs/qa/evidence/native-gui024/second-final-newspaper.png",
+      "sha256": "a6ab750574c877521870b58a1a7a42a027d43c234c6cb67a3b4f2cb990f4842e"
+    },
+    {
+      "path": "docs/qa/evidence/native-gui024-journey.json",
+      "sha256": "6c4931eac0cc73ced92d51016ec5d86b13ce7ec126fe45a7d82a247c69d83f34"
+    },
+    {
+      "path": "docs/qa/native-gui024-journey.md",
+      "sha256": "cef19779def90ccf6ec4629831eeb4418c313f12b67eb358a5da4d7ed787c2f5"
+    }
+  ],
+  "source_revision": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+  "backend_revision": "13be5b88c68508971955ac5f4587f9fe91d30168",
+  "source_tar_sha256": "b1c8bffde33ccf1a955eb6b99306f72c4ce3e503d6d283c9eae197f675a0edd5",
+  "source_tar_matches_git_archive": true,
+  "build_and_installed": {
+    "executable_sha256": "726cd0274a01a9b8a2f95c000b640f8abbb8e8bc3f5eb33b948592a45b7b3ed8",
+    "complete_web_assets": 21,
+    "all_hashes_match": true,
+    "build_log_sha256": "f15c7af9104db4e3c140f50581c94599ccc5d5da3e15af0f2742c02b3d8feebb"
+  },
+  "independent_oracles": {
+    "before_after_backend_objects": "byte-identical and effects exact; all7 row hashes preserved",
+    "before_after_restart_command_files": 28,
+    "retained_presecond_to_current_files": 16,
+    "preinstall_to_corrected_install_files": 12,
+    "public_json_scan": "No private command-root, key/cookie/token/password/world fields, machine-container paths or PEM content",
+    "four_images": "Personally inspected: free499, paused18min1\u20130, second finalAnderlecht1\u20130, postrestart signed academy0/0/499"
+  },
+  "scope_distinction": "Preinstall12 are compared to the corrected installation inventory, not to later intentionally advanced global files. Retained16 and restart28 use their respective temporal baselines.",
+  "independent_artifact_pins": {
+    "work/next-friendly-native-023a-ui/native-ui-result.json": "26c2e1ccf2b4d476b85b3ab658e7dcfcccdb12040601dff694eda4474036acdd",
+    "work/next-friendly-native-023a-ui/backend.before-restart.json": "f429ca07c2174f4f48d3f73a3f6448507b6c7de28521f2ebe2c16088e132ac4a",
+    "work/next-friendly-native-023a-ui/backend.after-restart.json": "f429ca07c2174f4f48d3f73a3f6448507b6c7de28521f2ebe2c16088e132ac4a",
+    "work/next-friendly-native-023a-ui/journals.before-restart.json": "3f6da2e74c8b2431329fb1c0d0834dd4c9a4a2ceb7d2505cfdbcc8a0cb333475",
+    "work/next-friendly019/pre-status-fix-journal-hashes.json": "90e829630ec244c4e6ffaed978486d0e6ce7cdd8446de76de1acfda07c34f431",
+    "work/native-status-fixed-024a-installation.json": "8033be2be0f0c110db1e7afe2ea7691ad2cf488dd1579720625703aa8141bd5c",
+    "work/next-friendly019/pre-second-match-journal-hashes.json": "721810c6df2748331ed1ca45a21809096863674e2ca2551ec0f3a74ff53095e3"
+  },
+  "coordinator_observed_only": [
+    "Actual free recovery of already-paid499/head2 after old9faa library500 error",
+    "First3\u20131 and second away0\u20131 actual renderer motion/controls/injury and explicit financial/academy actions through head10",
+    "Normal app termination/relaunch and actual Keychain-backed Restore saved Apple session followed by free career/latest Decision resume"
+  ],
+  "limitations": [
+    "Synthetic signed Apple provider; no live Apple provider/signing acceptance.",
+    "Actual simulator/native UI and normal completed-outcome Keychain restore; no pending-outcome network/process-loss, reinstall, physical device or physical power-loss proof.",
+    "Third-friendly runtime/native/UI, wider game, accessibility/performance, MySQL concurrency and full JOURNEY variants remain open.",
+    "Screenshot labels are actual frames; motion/control sequences are coordinator-observed, not inferred from a still image.",
+    "No raw save, private key, cookie, credential or native command-root path is included."
+  ],
+  "findings": [],
+  "post_commit_precision": {
+    "commit": "dd2498e6207e6c46283965aa64f31153135b7566",
+    "path": "docs/qa/native-gui024-journey.md",
+    "previous_sha256": "a9f8d2e1ef90f309a895fae16f2156fcbb09dc1cfd203c7d4882d04e699ceebf",
+    "corrected_sha256": "cef19779def90ccf6ec4629831eeb4418c313f12b67eb358a5da4d7ed787c2f5",
+    "review": "Only effect-oracle boundary wording changed. Unchanged rows prove no added charge/grant/saved-state mutation, not a physical HTTP count. Original broad no-resubmission wording is superseded; no rerun needed."
+  }
+}
