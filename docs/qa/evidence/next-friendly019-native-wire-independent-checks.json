@@ -1,0 +1,81 @@
+{
+  "result": "PASS bounded actual native signedHTTP normal two-cycle proof",
+  "attribution": {
+    "execution": "Coordinator actual Security/Foundation/session/native owners/temp journals against real isolatedLaravel; QA did not rerun",
+    "independent": "Source/oracle/lifecycle/guard/pin review and exact raw002-to-combined extraction audit"
+  },
+  "actual_result": {
+    "checks": 87,
+    "native_result": "PASS",
+    "native_transport": "Actual native Security signer, session driver/coordinator, Foundation HTTP, shared load/match/weekly admission, native owners and durable journals against isolated Laravel",
+    "backend_revision": "13be5b88c68508971955ac5f4587f9fe91d30168",
+    "backend_final": {
+      "account_id": 8,
+      "account_state": "active",
+      "email_null": true,
+      "password_null": true,
+      "identity_count": 1,
+      "balance": 499,
+      "careers": [
+        {
+          "id": 1,
+          "version": 10
+        }
+      ],
+      "grants": [
+        {
+          "amount": 500,
+          "balance_after": 500
+        }
+      ],
+      "rows_sha256": {
+        "users": "7a00fd7549bf307277c58eaf6bb78f62a70a18ff3414572e788cc2ee192e481e",
+        "apple_identities": "3f998ea9fbf7a5c7ce190cca91414878ce26828462b808c867a5109e9a55f994",
+        "credit_wallets": "31ec991a5ac94253e6abf4535d79ab5b37a0a7005d84ea79c852d567dec674b8",
+        "credit_ledger": "0308774cc5d4777148bcd54fc58bfe9167eaf269811ab2b6c32cb5c7137c8526",
+        "careers": "0c7fdd701fe777b66461d460b14f69f2f016d17581c7375f3a303c1d9b2dc555",
+        "career_snapshots": "f24b25369df2c9f5127a1fc42756baf6edac624ecef31749343235d1011cd6da",
+        "career_heads": "23b7dd2f0be36f2e38d40630a5fe507a1afc76c8635f2c83e2eddd92ba6268ac"
+      }
+    },
+    "same_process_fresh_owners": true,
+    "default39_rerun": false,
+    "old59_names_remain_ordered_subsequence": true
+  },
+  "independent_pin_checks": {
+    "candidate": 5,
+    "artifact": 5,
+    "native": 52,
+    "fixture": 40,
+    "match": 22,
+    "weekly": 6,
+    "decision": 9,
+    "backend_clean_exact13be5b8": true,
+    "compile_log_bytes": 0
+  },
+  "oracles_reviewed": [
+    "Second full report strict pair-3/round2/away and actualframes; fresh compact round/score and exactactionID/minute/commentary timeline compared to full.",
+    "Second pointer identity directly equals retained completed receipt/intent/result/ack identity and actual durable MatchJournal ack intent/revision.",
+    "Second weekly opening equals prior fee-adjusted accepted cash; every ledger row balances, four income/wage/cost categories once, tick1\u21922/version8\u21929.",
+    "Pointer unchanged after settlement; first retained match/accounts receipt bytes unchanged.",
+    "New zero-remaining academyreview explicitly signed9\u219210; fresh Decision owner resumes latest10; allseven projections read, strict publicsenior queue/academy clear.",
+    "Parent independently verifies one500grant/balance499/version10, sourcehashes before/after and fixturestop exit0 before finalPASS.",
+    "Optmode requiresFIX-J02, rejects original/dirtybackend and wrong Composer classlocation. Defaults remain outofnew branch; actualdefault39not rerun.",
+    "Each spawnedcompiler/fixture/probe owns processgroup; failurecleanup and explicitfixturestop/wait preserved; credentials/key transfer privateprocess/pipe, erroroutput generic."
+  ],
+  "correction": {
+    "prior001": "Passed87 normal-shape baseline preserved; not a failedrun",
+    "finding": "Finalcontractprojection fallback could treat missing array/age as an empty seniorqueue",
+    "final002": "Guard requires actualcontractarray and strictintegerage before finalseniorcheck; fresh87 run passed at new Swiftprobe hash",
+    "no_old_failure_claim": true
+  },
+  "limitations": [
+    "Memory-only secure store; no actual Keychain",
+    "Synthetic signed Apple provider and credential-state callback",
+    "Fresh controllers in one process; no process-kill/fault proof",
+    "No WebKit/SwiftUI/Office rendering, watched replay, simulator UI or physical device",
+    "Controlled FIX-J02 when explicitly selected; no complete connected-career acceptance",
+    "No fullgame/MySQL/reinstall/physical-powerloss acceptance; separate C2 SIGKILL suite is not networkloss proof.",
+    "QA has assertion names/pinnedsource/finalDB projections; does not invent numeric secondscore absent from wire report. Numeric0\u20132 belongs separately captured HTTP/browser fixture."
+  ]
+}
