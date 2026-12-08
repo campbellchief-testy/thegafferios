@@ -1,0 +1,43 @@
+{
+  "build": {
+    "source_revision": "733c2626795c6ee2d883e531736e30e296098d12",
+    "configuration": "Debug",
+    "build": "BUILD SUCCEEDED",
+    "signing": "Local ad-hoc simulator signature; no Team/capability changes",
+    "executable_sha256": "83af4c0dbcbacf11bfb951fc020e1ada2e385dc33969202d590e113317ba8d62",
+    "bundled_assets": {
+      "Web/assets/DevelopmentPreview-BvZh8LaY.js": "99997258e3c7be23e95815bc950b886ba27998a91227298f4970676c889e83ad",
+      "Web/assets/MatchViewer-BQX_Yfab.css": "4342bd1943bf530379367f614d88b6366f37b72487354ca82f8935f8078508a3",
+      "Web/assets/MatchViewer-DrNjmeyV.js": "749c49efb718374f3ee4a2467259aa640c8bb39996c56a022715cda7bf5f9d6f",
+      "Web/assets/PlayerGame-D9W4r9Aj.js": "dfba970caf554659c9662b7dab3a7c34f235fc74952f1ba5a11e8e16162dae7a",
+      "Web/assets/index-IDO2-NEg.js": "358a7a61cda57af4f8bf92396f4452cf0a990de1898b8a97638846bcd9cdd085",
+      "Web/assets/index-UNl0YqNc.css": "44b4a8e66a054c86e2ada7b028ba715de850ff7539621588bbe6f300a137dd31",
+      "Web/index.html": "1ff67485391fb968bea3708843dfc5ca8d39c5025f1fd0f1fec8b5dc112ce6fd"
+    },
+    "build_log_sha256": "c19047cdbd717df726eecba13317e409211dff520e316de9043d11a2d9e3bfa9",
+    "installed": false
+  },
+  "installation": {
+    "source_revision": "733c2626795c6ee2d883e531736e30e296098d12",
+    "executable_sha256": "83af4c0dbcbacf11bfb951fc020e1ada2e385dc33969202d590e113317ba8d62",
+    "verified_bundled_asset_count": 7,
+    "installed": true,
+    "synthetic_provider": true,
+    "journey_fixture": "FIX-J02-v1"
+  },
+  "unchanged_css": {
+    "Web/assets/MatchViewer-BQX_Yfab.css": "4342bd1943bf530379367f614d88b6366f37b72487354ca82f8935f8078508a3",
+    "Web/assets/index-UNl0YqNc.css": "44b4a8e66a054c86e2ada7b028ba715de850ff7539621588bbe6f300a137dd31"
+  },
+  "screen_check": "CUA reported Mac locked again before current-build screen interaction; unlock requested. Earlier edadceb partial simulator evidence remains separate.",
+  "prior_build_failure": {
+    "revision": "153b463",
+    "log_sha256": "23891dec273cf8715ad0281ea881f167f0cbb0461840ae031d2b31ce6abd290a",
+    "cause": "Coordinator Account footer wording referenced missing connection.account; corrected to connection.status?.account in733c262."
+  },
+  "limits": [
+    "No current-build watched match or Decision screens accepted",
+    "No actual app process-restart/reinstall acceptance",
+    "Synthetic Apple provider only; no live Apple Account"
+  ]
+}
