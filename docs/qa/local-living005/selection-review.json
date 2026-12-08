@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "reviewer": "delivery_manager, independent of source authors",
+  "verdict": "PASS bounded source component parity",
+  "packet": "Actual Swift season selection and emergency players",
+  "source_commit": "57889b6157b38de33bcea8e9d32b091d8871c417",
+  "main_source_commit": "592d1a1cdb560e245a99920a5e55e2431d488fa1",
+  "scope": [
+    {
+      "path": "app/apple/LocalGameEngine/LocalSeasonSelection.swift",
+      "sha256": "16d154d9f66669c2f861f391927eadcda0fc4b64605abe3481bee64cb96528a5",
+      "bytes": 7869
+    },
+    {
+      "path": "app/apple/LocalGameEngineTests/SeasonSelectionTests.swift",
+      "sha256": "cc38cc9e7822c019cc0c4fc091e432f430523e5c06caf46af1e313d386f73057",
+      "bytes": 5137
+    },
+    {
+      "path": "app/apple/test-native-local-season-selection.sh",
+      "sha256": "2d4675258249296021f5275134cb7fb398587e1acb83fa14a4c077070928a413",
+      "bytes": 920
+    },
+    {
+      "path": "app/apple/LocalGameEngine/SeasonSelection-README.md",
+      "sha256": "65865bdc98bd5e4a9a3b168e6e213974cb08e20aad37ebea95ec3e58ae867feb",
+      "bytes": 2375
+    }
+  ],
+  "baseline_dependency_pins": [
+    {
+      "path": "app/apple/LocalGameEngine/GameDataBundle.swift",
+      "sha256": "93d2f47bf8b682c4f948bd4804d5e080b2c18fde5e9403cecc77a5a236c8c3b3",
+      "kind": "compiled Swift source"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalAttemptResolver.swift",
+      "sha256": "cce354adecd1c4675d6caf75c1d0fe2270ec9a4ff86dab8f9cbc90fb4b87521f",
+      "kind": "compiled Swift source"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalContractClock.swift",
+      "sha256": "6636febb861a1c18d3961adf0b57dae6a6024878ed84e67ba0c7a8759ff09447",
+      "kind": "compiled Swift source"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalCountryCatalogue.swift",
+      "sha256": "181190ff7d64d26d2dc53c1b4638060829da6f0eba9c5d2d2d59c446680baa0f",
+      "kind": "compiled Swift source"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalGoalPatterns.swift",
+      "sha256": "1e0d03d7a71c9faa85e136b422efb16ff924f91b8184b1d882592e882cb53522",
+      "kind": "compiled Swift source"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalJSONValue.swift",
+      "sha256": "6f642abb1a5713064163c798821cb39da1a4ac303eac793b5a37847148eef7e5",
+      "kind": "compiled Swift source"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalLineupValidator.swift",
+      "sha256": "c7e3ddbdf9c4200c19488a003bf6d3657bf65c299ea407c7986cf289542559ff",
+      "kind": "compiled Swift source"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalMatchRules.swift",
+      "sha256": "dcc2ed46872515c46f8f8845394ad8dbfc77e70d70e5c95abb920701dae7b246",
+      "kind": "compiled Swift source"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalMatchSkills.swift",
+      "sha256": "35d8d347bf318e2c5b86ec208f01fe38683e05e940daccff8231e54bccf70f4c",
+      "kind": "compiled Swift source"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalPHPNumber.swift",
+      "sha256": "77e1cdd6381679851ae85dfb6676cc93ab754abff2b466fdb6371f5a987f9af7",
+      "kind": "compiled Swift source"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalPlayerFitness.swift",
+      "sha256": "0374ffd78805939fa2e1b7927cc69ac10c2ab5f76b79c8e71016a4b4e73df000",
+      "kind": "compiled Swift source"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalPostMatchDevelopment.swift",
+      "sha256": "8931b2828f50b8a5bd7b64432a2ca726e4a7c54e381e37e3270a446bbf675b2b",
+      "kind": "compiled Swift source"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalTeamStrength.swift",
+      "sha256": "64e2200215367e0129a6ad9fc2070fc11f1335788b72632cc7aefe431f49df92",
+      "kind": "compiled Swift source"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalTeamTactics.swift",
+      "sha256": "6d2751cef672ef8554cf81e967a6126d94ee2e41ec31da74ff08c4e57c3f9ebb",
+      "kind": "compiled Swift source"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldClubRules.swift",
+      "sha256": "a6d0ddc1b39ba204fd29aa2eaa464396aa8520de3585813e85e8e30ca71dad1a",
+      "kind": "compiled Swift source"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldCompetitions.swift",
+      "sha256": "1515ce8d6d15205f136c883a4dcc646858f43023b7d56c583bbe7e3b5a13060d",
+      "kind": "compiled Swift source"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldFactory.swift",
+      "sha256": "d010f9377a98d6602de5de6f1a7ad197315fd02105f5f392f7e5b6b02b566da1",
+      "kind": "compiled Swift source"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldPlayers.swift",
+      "sha256": "36b053272d4549bb70744cd85ea21a67da49a8fcbbed9f065a4e83357d568831",
+      "kind": "compiled Swift source"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldState.swift",
+      "sha256": "723934b1358293e1eeaadbc50836bc1e066e20ae86e50dd84dc72413ea5b3207",
+      "kind": "compiled Swift source"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/SeededRandom.swift",
+      "sha256": "4476ae9698dd4a1c963397676b1f49a6b81ea852cc06677cbda9ad199b2bd9fc",
+      "kind": "compiled Swift source"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Resources/countries-manifest.json",
+      "sha256": "02065b6a03eb7364f4d7fc55de0fa473e6f20cd98869c83467f13f5a0b383e68",
+      "kind": "unchanged resource"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Resources/countries-v1.json",
+      "sha256": "4ef4425fdc1ffe09860135f4ffc0eb0a3cb9e51c684ae8a65be1d585cf644ad2",
+      "kind": "unchanged resource"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Resources/next-world-v1.json",
+      "sha256": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d",
+      "kind": "unchanged resource"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Resources/resource-manifest.json",
+      "sha256": "31253d9c96963ecc331ca894fff3938b4b81506ba094c29a95f697f158b3019b",
+      "kind": "unchanged resource"
+    }
+  ],
+  "independent_run": {
+    "exit_code": 0,
+    "stdout": "PASS local season selection: 1381180 checks, 8 cases, 13 source-identical emergency players\n",
+    "stderr": "",
+    "elapsed_seconds": 68.332,
+    "isolated_copy": true,
+    "baseline_dependency_pins": 24
+  },
+  "posthashes": "All four scope and24 unchanged baseline source/resource fingerprints match owner and isolated copy",
+  "source_review": [
+    "Eligibility/callup filtering, exact six-field result, original ordered bench and deterministic suitability/ability/key ordering inspected.",
+    "Bitmask assignment retains source insertion order and strict greater-score ties; emergency fields, stable maximum-key allocation, wages/contracts/attributes computed locally.",
+    "All eight captured selector scenarios and13 complete emergency players matched full mutated worlds/prehashes/canonical hashes; correct human insufficient error leaves input unchanged."
+  ],
+  "history": [
+    "Default compiler module-cache writes were denied before product compilation; scoped runner-owned temporary cache solved environment boundary without rule changes."
+  ],
+  "limits": [
+    "No friendly coordinator or Living/Economy integration",
+    "No application/device/UI/localpersistence acceptance",
+    "No arbitrary restored malformed data or full season claim"
+  ]
+}

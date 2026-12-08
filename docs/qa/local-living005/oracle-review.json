@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "reviewer": "delivery_manager, independent of source authors",
+  "verdict": "PASS bounded source component parity",
+  "packet": "Living and selection PHP component capture",
+  "source_commit": "069224f3d943d6ec0738a01064357d2389e59f7a",
+  "main_source_commit": "047fa1337864b5674d8cad56600d638d76c0b8f8",
+  "scope": [
+    {
+      "path": "app/tools/capture_local_living_oracles.php",
+      "sha256": "bad8c396fe480b41e4368349f32f16ee070d26a37ceb2e94cb627b9ffe4e95b3",
+      "bytes": 13548
+    },
+    {
+      "path": "fixtures/local-living005/living-selection-v1.json",
+      "sha256": "0db933be2f125ec494ecb16a466fed94e4d341bc16b311c1f9877b80412b0a51",
+      "bytes": 62715110
+    },
+    {
+      "path": "fixtures/local-living005/README.md",
+      "sha256": "105e42c50a2cd0a8e18d1ca70d331dc21880ddae62dcb0455b93c85a1ca676a2",
+      "bytes": 4441
+    }
+  ],
+  "static_audit": {
+    "result": "PASS",
+    "scope_files": 3,
+    "source_pins": 52,
+    "cases": 12,
+    "steps": 21,
+    "successful_selection_steps": 9,
+    "expected_human_errors": 1,
+    "emergency_appended_count": 13,
+    "all_pre_world_hashes": true,
+    "all_complete_step_world_hashes": true,
+    "selection_exact_six_keys": true,
+    "countries": 268
+  },
+  "independent_php_replay": {
+    "result": "PASS",
+    "checks": [
+      {
+        "name": "verify",
+        "exit_code": 0,
+        "elapsed_seconds": 4.527,
+        "stdout": "{\"result\":\"verified\",\"sha256\":\"0db933be2f125ec494ecb16a466fed94e4d341bc16b311c1f9877b80412b0a51\",\"bytes\":62715110,\"cases\":12,\"source_pins\":52,\"peak_memory_bytes\":211615744}",
+        "stderr": ""
+      },
+      {
+        "name": "fresh-repeat",
+        "exit_code": 0,
+        "elapsed_seconds": 4.28,
+        "stdout": "{\"result\":\"captured\",\"sha256\":\"0db933be2f125ec494ecb16a466fed94e4d341bc16b311c1f9877b80412b0a51\",\"bytes\":62715110,\"cases\":12,\"source_pins\":52,\"peak_memory_bytes\":211615744}",
+        "stderr": ""
+      },
+      {
+        "name": "mismatch-nonwriting",
+        "exit_code": 1,
+        "elapsed_seconds": 4.288,
+        "stdout": "",
+        "stderr": "RuntimeException: Actual component fixture mismatch."
+      },
+      {
+        "name": "memory-guard",
+        "exit_code": 1,
+        "elapsed_seconds": 0.039,
+        "stdout": "",
+        "stderr": "RuntimeException: Requires64-bit PHP512M."
+      }
+    ],
+    "fresh_capture_byte_identical": true,
+    "mismatching_fixture_nonwriting": true,
+    "fixture_sha256": "0db933be2f125ec494ecb16a466fed94e4d341bc16b311c1f9877b80412b0a51",
+    "reviewer": "delivery_manager"
+  },
+  "source_review": [
+    "Actual fresh B generator followed by actual Living/Season methods in plain Container, no Application/account/server/parent database.",
+    "All labelled input mutations and pre-world hashes validated;21 ordered full output worlds/canonical hashes and source52 fingerprints verified.",
+    "Only explicitly expected human insufficient DomainException is captured; input remains unchanged. Source warning fixed with actual optional knockout false default, outcomes unchanged."
+  ],
+  "history": [
+    "Initial optional knockout warning capture retained; final source recapture/verify/fresh repeat and independent replay are warning-free with identical outcome bytes."
+  ],
+  "limits": [
+    "Development-only PHP reference; no production PHP runtime.",
+    "Twelve cases and21 steps do not exhaust arbitrary restored state or whole seasons."
+  ]
+}
