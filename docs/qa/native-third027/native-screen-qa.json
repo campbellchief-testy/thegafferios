@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "scope": "Actual native screens with simulated Apple provider; normal completed-outcome restart only",
+  "ios_source": "807a690f3be809d00ae537ee36de0f7655c8a97b",
+  "backend_source": "0317b7c74a33a9122daab969e173130aba3d3707",
+  "actual_scores": {
+    "first_root_observed": "My Club 3\u20131 Hibernians",
+    "second": "Anderlecht 1\u20130 My Club",
+    "third": "My Club 2\u20131 Q.P.R"
+  },
+  "restart": {
+    "backend_effects_identical": true,
+    "row_hashes_before": {
+      "users": "417dcaa91ad509aeb557a2441cf7c844a571598884a93b6f57b84bf5bfc6d876",
+      "apple_identities": "d260ce356729063889c037a226f81b62a038cf7df0d8c755be171eafd9f43194",
+      "credit_wallets": "2f3caf7dfb699afbfc0f0fd575c835a10f01abeebfd78ecabfeb06671bd40500",
+      "credit_ledger": "2432dac0913835f724f4f24fd4a7898c9e31739910e8d5c60e975eaed229829e",
+      "careers": "8372b733a4d736ec044f7f38991589138e36fab2cc34dcdfb265ffce62bf9d5f",
+      "career_snapshots": "c037ee6c244f8e16d2235009618f61f7105237d88f0000f18f41c148985a1985",
+      "career_heads": "e151f8666e4f94abb45eb7e147a59b26393062f5b48428634245f08b96f64562"
+    },
+    "row_hashes_after": {
+      "users": "417dcaa91ad509aeb557a2441cf7c844a571598884a93b6f57b84bf5bfc6d876",
+      "apple_identities": "d260ce356729063889c037a226f81b62a038cf7df0d8c755be171eafd9f43194",
+      "credit_wallets": "2f3caf7dfb699afbfc0f0fd575c835a10f01abeebfd78ecabfeb06671bd40500",
+      "credit_ledger": "2432dac0913835f724f4f24fd4a7898c9e31739910e8d5c60e975eaed229829e",
+      "careers": "8372b733a4d736ec044f7f38991589138e36fab2cc34dcdfb265ffce62bf9d5f",
+      "career_snapshots": "c037ee6c244f8e16d2235009618f61f7105237d88f0000f18f41c148985a1985",
+      "career_heads": "e151f8666e4f94abb45eb7e147a59b26393062f5b48428634245f08b96f64562"
+    },
+    "career_version": 12,
+    "credit_balance": 499,
+    "initial_grants": [
+      {
+        "amount": 500,
+        "balance_after": 500
+      }
+    ],
+    "journal_comparison": {
+      "before_count": 48,
+      "after_count": 48,
+      "all_bytes_equal": true,
+      "changed": 0,
+      "added": 0,
+      "missing": 0,
+      "older_history_unchanged": 28
+    }
+  },
+  "delivery_boundary": "TRANSFER INBOX REVIEW UNAVAILABLE",
+  "exact_queue_count_claimed": false,
+  "live_apple_acceptance": false,
+  "physical_device_acceptance": false,
+  "pending_fault_acceptance": false
+}
