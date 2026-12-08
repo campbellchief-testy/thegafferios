@@ -1,0 +1,121 @@
+{
+  "result": "PASS bounded refrozen pure core",
+  "candidate": {
+    "slice": "NATIVE-FIRST-FRIENDLY-016A",
+    "created_at": "2026-12-08T07:09:19.539661+00:00",
+    "repository": "/Users/lukecampbell/.codex/worktrees/gaffer-match016/thegafferios",
+    "branch": "delivery/native-match-core",
+    "base": "8db49f2e3479b08f4e17d753426ced2fc327e742",
+    "files": [
+      {
+        "path": "app/apple/NativeFirstFriendly/MatchIntent.swift",
+        "sha256": "0954f570cad3ca025c26102e5e97772b0674129d542ae273d2ca6a6670002e15"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendly/MatchJournal.swift",
+        "sha256": "c315c4653919171e9460c9c5a7cc9442ce52edeb7a09594c7a1ce8c1b008f7af"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendly/MatchReceipt.swift",
+        "sha256": "2a230670e382f10a165c1371dca33df008eeea54b0a64a9816b72199fe262d38"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendly/README.md",
+        "sha256": "1357a70fe02dafdcdd2b36be1cc7343a09b88dcea6677f0ae412bd629bec70e4"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendlyTests/MatchTests.swift",
+        "sha256": "2ffeb1b4fbbb568dfb3e6d1f8bdd10e8ad249b62e06c28688a8c619b5c42a095"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendlyTests/match-intent-vectors.json",
+        "sha256": "e5d3069950c131f2ff87cdb1c4422c88d58ca0ad644a7857e95aa303113502e5"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendlyTests/match-report-identity-vectors.json",
+        "sha256": "a75fb530e04cdf33274b6e0094fe527448d93f9924cf56dd1d8e784093acf05c"
+      },
+      {
+        "path": "app/apple/test-native-first-friendly.sh",
+        "sha256": "d406a05bacb498cf09384c8b79f76084bf2f278ea65ebfd3f89c62ff52f955bf"
+      }
+    ],
+    "inspected_sources": [
+      {
+        "path": "/Users/lukecampbell/.codex/worktrees/gaffer-match016/thegafferios/docs/delivery/match-intent-vectors.json",
+        "sha256": "e5d3069950c131f2ff87cdb1c4422c88d58ca0ad644a7857e95aa303113502e5"
+      },
+      {
+        "path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/backend-live/web/contracts/match-report-identity-vectors.json",
+        "sha256": "a75fb530e04cdf33274b6e0094fe527448d93f9924cf56dd1d8e784093acf05c"
+      },
+      {
+        "path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/backend-live/web/backend/app/Domain/Football/Match/MatchIntentCanonicalizer.php",
+        "sha256": "c0c850d5fb3a67d0848e81dfd42846e00400d645b1f6bb85f298642029acb9de"
+      },
+      {
+        "path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/backend-live/web/backend/app/Domain/Football/Match/MatchReportIdentity.php",
+        "sha256": "2b0866e5ac2ae71a7aae81a5808877a98de47c142e1a7c99c8820cbefb70a27f"
+      },
+      {
+        "path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/backend-live/web/backend/app/Application/Careers/MatchReceiptService.php",
+        "sha256": "0f6a887e12f69735f278bbdb57c1ddd11190193279620a9b73442080670853a5"
+      },
+      {
+        "path": "/Users/lukecampbell/.codex/worktrees/gaffer-match016/thegafferios/app/apple/NativeJournal/AtomicJournalFile.swift",
+        "sha256": "8e5f528fa0e11bcdd7c592eb13314dd50795f0942305e0dc2d3826548a54b5d0"
+      },
+      {
+        "path": "/Users/lukecampbell/.codex/worktrees/gaffer-match016/thegafferios/app/apple/NativeJournal/LoadIntent.swift",
+        "sha256": "028e75ec8f118bdbb90befcae6fdd62acb5a05ebac3b068dfa11a5100c360c68"
+      }
+    ],
+    "checks": [
+      {
+        "command": "DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer sh app/apple/test-native-first-friendly.sh",
+        "result": "PASS 150 checks, 18 intent goldens, 4 report/action goldens; pure 016A only",
+        "scope": "focused swiftc pure Foundation/CryptoKit executable; includes actual subprocess restore and two-process match-local admission; no host/SDK app build"
+      },
+      {
+        "command": "sh -n app/apple/test-native-first-friendly.sh",
+        "result": "PASS"
+      }
+    ],
+    "commit_subject": "Add pure native first-friendly intent and recovery core",
+    "commit_body": "Implement NATIVE-FIRST-FRIENDLY-016A accepted selection and exact CORE010 canonical identity, strict MATCH013 eleven-field receipts and seventeen-field report effects. Reuse private atomic journal storage for server/account-scoped pending intent with checksum verification, process restore as unknown, durable latest-observation revision fencing and explicit acknowledgement. Reject stale callbacks before clearing the current candidate; expose an immutable snapshot to distinguish pending, acknowledged and absent records after restart.\n\nValidation: focused Swift suite passes 150 checks, all 18 shared intent vectors and four report/action identity vectors; subprocess restore and competing match writers included. Vector copies retain original hashes.\n\nNo host, network, target inclusion or client changes. Cross-family load/match atomic admission, epoch/view-bound typed dispatch, full report validation/presentation, controlled runtime and the full weekly-ledger/renewal/academy/saved-Office journey remain open.",
+    "git_fallback": "git add failed because shared Git metadata index.lock creation is not permitted; coordinator must stage exact manifest file scope and commit on named branch",
+    "open_gates": [
+      "016B shared per-origin/account atomic load+match admission before dispatch",
+      "native secure UUID generation and one-use dispatch authority",
+      "account/epoch/view-bound handle and full report versus receipt validation",
+      "actual network/loss/restart/replay integration and complete JOURNEY001"
+    ],
+    "qa_correction": {
+      "probe": "work/match016-stale-observation-probe.json",
+      "behavior": "Move transient candidate invalidation after matching lookup scope/digest/revision guard; a stale failed or positive callback cannot erase newer completed observation. Current failed callback still invalidates.",
+      "regressions": [
+        "same-instance late old failure preserves new acknowledgement",
+        "same-instance late old positive preserves new acknowledgement",
+        "current lookup failure rejects acknowledgement",
+        "empty/pending/acknowledged restored snapshots remain distinguishable"
+      ],
+      "caller_inspection": "rg across app found MatchJournal callers only in dedicated tests and README; no host or client imports/target inclusion changed."
+    }
+  },
+  "independent": {
+    "checks": 150,
+    "intent_goldens": 18,
+    "report_goldens": 4,
+    "exit_code": 0,
+    "execution": "isolated exact-source macOS SDK executable"
+  },
+  "hashes_before_after": "all eight candidate and seven inspected sources matched",
+  "resolved_finding": {
+    "prior_journal_sha256": "108ba991ae42dfe6bb84b5dce3bda2627c983162f65519b0f23017bd2e3da6f2",
+    "current_journal_sha256": "c315c4653919171e9460c9c5a7cc9442ce52edeb7a09594c7a1ce8c1b008f7af",
+    "old_probe_preserves_newer_ack": false,
+    "final_regression_preserves_newer_ack": true,
+    "current_failed_observation_invalidates": true
+  },
+  "runtime_acceptance": false
+}

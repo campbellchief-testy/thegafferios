@@ -1,0 +1,15 @@
+{
+  "candidate_journal_sha256": "108ba991ae42dfe6bb84b5dce3bda2627c983162f65519b0f23017bd2e3da6f2",
+  "scope": "Independent extra compiled temporary test against frozen core, original source unchanged",
+  "sequence": [
+    "begin original intent",
+    "older = beginObservation()",
+    "newer = beginObservation()",
+    "current = observe(newer, valid completed receipt)",
+    "observe(older, nil) correctly rejects",
+    "acknowledge(current) unexpectedly rejects"
+  ],
+  "output": "QA stale earlier completion preserves newer observation: false\nPASS 139 checks, 18 intent goldens, 4 report/action goldens; pure 016A only",
+  "classification": "Conservative availability issue; never false acknowledgement",
+  "recommendation": "Validate lookup scope/digest/revision before invalidating in-memory latest; preserve latest on stale earlier completion, invalidate on current failed observation"
+}
