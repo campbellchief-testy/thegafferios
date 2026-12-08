@@ -1,0 +1,121 @@
+{
+  "result": "PASS bounded pure weekly core",
+  "candidate": {
+    "slice": "NATIVE-WEEKLY-ACCOUNTS-018A",
+    "created_at": "2026-12-08T07:41:40.608512+00:00",
+    "repository": "/Users/lukecampbell/.codex/worktrees/gaffer-weekly018/thegafferios",
+    "branch": "delivery/native-weekly-core",
+    "base": "512bc230ad400173467254209d2ad582ca7971c0",
+    "backend_weekly_contract_commit": "590b882",
+    "files": [
+      {
+        "path": "app/apple/NativeWeeklyAccounts/README.md",
+        "sha256": "ff09cee2dc22718b5958aaa568f9259e4ac6e543e5258b273cba3e459b387e83"
+      },
+      {
+        "path": "app/apple/NativeWeeklyAccounts/WeeklyIntent.swift",
+        "sha256": "04213c99677648b2f9af945d2645c4f78e66a6f7883b65ac2470b4baf908430e"
+      },
+      {
+        "path": "app/apple/NativeWeeklyAccounts/WeeklyJournal.swift",
+        "sha256": "7de07b562a7b157366433ba5b78fbe948b4c6be8abbe637dc7288bfeb3f55385"
+      },
+      {
+        "path": "app/apple/NativeWeeklyAccounts/WeeklyReceipt.swift",
+        "sha256": "782c134cf1e4282d7e0f8bdbbe9fa095bab62ae0042de2cf543e22975746f9f4"
+      },
+      {
+        "path": "app/apple/NativeWeeklyAccountsTests/WeeklyTests.swift",
+        "sha256": "9ecb6ca2e61c3fd16a51c2336a0ce467e103958c28fa1fd8cfa9c81384d4d50c"
+      },
+      {
+        "path": "app/apple/NativeWeeklyAccountsTests/weekly-accounts-intent-vectors.json",
+        "sha256": "b5b67f0defe521ea54c00c629b552615cff50441e1f25ebf6088f14c147a368a"
+      },
+      {
+        "path": "app/apple/test-native-weekly-accounts.sh",
+        "sha256": "77a5001edb4234a7389f39a7827fa2342330e19b677f153f89c06bf99a59b4e2"
+      }
+    ],
+    "inspected_sources": [
+      {
+        "path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/backend-live/web/backend/app/Domain/Football/WeeklyAccountsIntent.php",
+        "sha256": "a8b93891262e5f6ce8203ce67b5be2ffff7ebfe28beb1a6e926b5f6bd638bbac"
+      },
+      {
+        "path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/backend-live/web/backend/app/Application/Careers/WeeklyAccountsReceiptService.php",
+        "sha256": "36f7c6eefdcc49626656ecbbf5fb601811dbc2707c747ee75873536ff8e05aea"
+      },
+      {
+        "path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/backend-live/web/contracts/weekly-accounts-intent-vectors.json",
+        "sha256": "b5b67f0defe521ea54c00c629b552615cff50441e1f25ebf6088f14c147a368a"
+      },
+      {
+        "path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/backend-live/web/docs/runbooks/source-bound-weekly-accounts.md",
+        "sha256": "79cb1082822a4bf98138bdd48fd037d5adad5b8ec6edc9a3006169c07041b658"
+      },
+      {
+        "path": "/Users/lukecampbell/.codex/worktrees/gaffer-weekly018/thegafferios/app/apple/NativeJournal/AtomicJournalFile.swift",
+        "sha256": "8e5f528fa0e11bcdd7c592eb13314dd50795f0942305e0dc2d3826548a54b5d0"
+      },
+      {
+        "path": "/Users/lukecampbell/.codex/worktrees/gaffer-weekly018/thegafferios/app/apple/NativeJournal/LoadIntent.swift",
+        "sha256": "028e75ec8f118bdbb90befcae6fdd62acb5a05ebac3b068dfa11a5100c360c68"
+      },
+      {
+        "path": "/Users/lukecampbell/.codex/worktrees/gaffer-weekly018/thegafferios/app/apple/NativeFirstFriendly/MatchIntent.swift",
+        "sha256": "0954f570cad3ca025c26102e5e97772b0674129d542ae273d2ca6a6670002e15"
+      },
+      {
+        "path": "/Users/lukecampbell/.codex/worktrees/gaffer-weekly018/thegafferios/app/apple/NativeFirstFriendly/MatchReceipt.swift",
+        "sha256": "2a230670e382f10a165c1371dca33df008eeea54b0a64a9816b72199fe262d38"
+      },
+      {
+        "path": "/Users/lukecampbell/.codex/worktrees/gaffer-weekly018/thegafferios/app/apple/NativeFirstFriendly/MatchJournal.swift",
+        "sha256": "02553073a171058f2b216f7c4715701332c2daab283c99c62a3753f63672eb34"
+      }
+    ],
+    "environment": {
+      "compiler": "Apple Swift 6.4 (swiftlang-6.4.0.25.4 clang-2100.3.25.1), -swift-version 5, target arm64-apple-macosx14.0",
+      "host": "macOS26.5 build25F71",
+      "developer_dir": "/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer"
+    },
+    "checks": [
+      {
+        "command": "DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer sh app/apple/test-native-weekly-accounts.sh",
+        "result": "PASS 150 checks, 3 weekly intent goldens; pure weekly018 only",
+        "scope": "focused pure Swift source and disposable process tests; no app/SDK target build, network or UI"
+      },
+      {
+        "command": "sh -n app/apple/test-native-weekly-accounts.sh",
+        "result": "PASS"
+      },
+      {
+        "command": "shasum -a256 weekly vector copy and backend vector",
+        "result": "both b5b67f0defe521ea54c00c629b552615cff50441e1f25ebf6088f14c147a368a"
+      }
+    ],
+    "commit_subject": "Add pure source-bound native weekly accounts core",
+    "commit_body": "Implement NATIVE-WEEKLY-ACCOUNTS-018A against the committed first-friendly weekly protocol: exact seven-position intent and shared goldens, strict eleven-field public receipts, twelve-field authoritative ledger effect validation, and a small origin/account-scoped checksummed journal using existing atomic storage. Preserve original source UUID and revision, restore unresolved state as unknown, reject stale callbacks without clobbering newer observations, and support an optional synchronous acknowledgement authorizer.\n\nValidation: focused Swift suite passes 150 checks and all three backend vectors, including signed-safe ledger chains, strict types/UTF8/row bounds, duplicate decoded keys, subprocess restore, competing weekly writers, receipt fencing, file corruption/permissions/symlinks and acknowledgement authorization.\n\nNo target, host, broker, network, client or shared-admission changes. Durable per-career match-source handoff, shared load/match/weekly/decisions admission, typed wire/runtime, operation-specific reply limits, decisions and the full saved-Office journey remain separate gates.",
+    "git_fallback": "git add failed creating shared Git metadata index.lock (Operation not permitted); root must verify exact manifest and stage/commit these seven files on the named branch",
+    "open_gates": [
+      "durable per-origin/account/career due-source binding before matchack and overwrite, pendingmatch crash fence, weeklyack before binding settled",
+      "extend shared load/match admission atomically to weekly and decisions; one-use native dispatch authority and current account/epoch/view binding",
+      "later weekly-specific response budget must explicitly cover16MiB decoder or state narrower envelope; existing globalSessionHTTP8MiB unchanged",
+      "actual native/server weekly HTTP-loss and UI ledger verification; explicit renewal/academy choices and saved Office full journey"
+    ],
+    "notes": [
+      "Synthetic receipt examples are protocol-format checks, not server settlement evidence.",
+      "No decisions B codec is implemented or inferred.",
+      "Weekly source UUID is separate from the exact operation_id/expected_version command and must later come from native durable acknowledged match evidence."
+    ]
+  },
+  "independent": {
+    "checks": 150,
+    "goldens": 3,
+    "exit_code": 0,
+    "execution": "isolated exact-source Foundation/CryptoKit executable and disposable journal/process tests"
+  },
+  "hashes_before_after": "all seven candidate/nine inspected-source hashes match",
+  "runtime_acceptance": false
+}
