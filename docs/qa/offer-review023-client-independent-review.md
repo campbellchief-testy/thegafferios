@@ -1,0 +1,13 @@
+# Offer-review client independent review
+
+PASS for the frozen 21-file client slice based on0ec05d0. Independent exact-copy execution passed **87 unit/provenance checks** and **20 new browser cases** (32.9s, one worker, no retries or flaky results). All 21 source hashes matched before and after; the owned4198 server stopped. Existing build and one older affected Load browser result remain developer-attributed and were not repeated.
+
+The extractor reproduces both the genuine fixture and portable provenance byte for byte from audited HTTP003. Seven earlier public fixture JSONs remain unchanged. Only unrelated market catalogues are trimmed and identical public models deduplicated. Actual offers, contracts, queues, ledger, full479-frame/28-action Sparta Prague3–2 result and compact commentary remain intact: review13→fourth14→weekly15/499, with the real new unreviewed market-4-3 offer retained. No review16 outcome is invented.
+
+The strict five-action adapter exposes no JS UUID/source/weekly/key/URL authority. Result/effect/rows are exact2/6/6 shapes with scope, integer, boolean, ordering and descriptor guards. Four family statuses are serialized with live-context checks between awaits. Recovery prioritizes unresolved commands and current review over older financial outcomes; later-source priority remains native-authoritative. Operation-start generation, hash, career, account and epoch guards reject late/ABA commits.
+
+The actual Offers flow performs one explicit review. Only its confirmed live result or explicit recovery confirmation can use existing free Resume; absent/failed/stale/malformed outcomes do not retry, rekey or auto-confirm. Hydration brackets exact resulting version across seven projections and wallet, then verifies complete pending count, flags and reviewed descriptors. Zero/over-ten/malformed batches stay unavailable, absent/false flags remain unreviewed, and the fourth inbox guard is preserved. Browser cases cover these paths, failed free hydration, timers, latest weekly15 restoration, honest compact recovery and stale-status/view/epoch boundaries.
+
+No blocking finding remains. Main pairing requires the matching native host. These are mocked native actions through the actual client over genuine public data, not new native Foundation/server writes, installed-app inbox acceptance, Keychain, live Apple, process loss or physical-device proof. Generic offer acceptance/rejection/sale or arbitrary POST is not enabled.
+
+[Exact pins and test cases](evidence/offer-review023-client-independent-review.json) · [Independent execution](evidence/offer-review023-client-independent-execution.txt)

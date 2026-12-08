@@ -1,0 +1,219 @@
+{
+  "result": "PASS",
+  "candidate_base": "0ec05d01091f8a263df47f8593cf6a9b8bcd4919",
+  "source_manifest_sha256": "30e5826372712fd57c37e03ddb0d1d4255c6d5a3e1cec4d0c8bfc80f3bc5edf0",
+  "source_before_after": [
+    {
+      "path": "app/client/src/platform/nativeOfferReview.ts",
+      "sha256": "f94022bed5b24412b02b09f4efee4b45af2c57cb7a0dadfa2a9aa57491a9e254",
+      "bytes": 8606
+    },
+    {
+      "path": "app/client/src/platform/nativeOfferReview.test.ts",
+      "sha256": "f46a4f1e26056536340d281e152f1383991e39123053cfa5a0e10672164f66b9",
+      "bytes": 11035
+    },
+    {
+      "path": "app/client/src/platform/playerGamePlatform.ts",
+      "sha256": "d46896d7b0048472e503a728930ae2e2bb8fd4d334be1e3235487472d4e891e5",
+      "bytes": 2625
+    },
+    {
+      "path": "app/client/src/NativeApp.tsx",
+      "sha256": "46762b41bf64008fe44f9b56418f87f0597979f635606e5890b4b6694a334aa0",
+      "bytes": 2533
+    },
+    {
+      "path": "app/client/src/game/PlayerGame.tsx",
+      "sha256": "f13d3f945bbdfb47c965ca9e071dd894c211f3477d99f1ff1c0fa5c141ac28f2",
+      "bytes": 509749
+    },
+    {
+      "path": "app/client/upstream.json",
+      "sha256": "cdfea29f86121d5a39eb8895d67f9f3a6d3e894c31206859393624d0c3da8c91",
+      "bytes": 23159
+    },
+    {
+      "path": "app/README.md",
+      "sha256": "682b3e169c1d5600a50e43d39934cafe7eaed446d7dfe2faae02c97468afa7d9",
+      "bytes": 17497
+    },
+    {
+      "path": "app/client/e2e/native-offer-review.html",
+      "sha256": "6cb9124372c7dc8551d61f3ebf908644ec72260d8a312e1e526ab22f449716dd",
+      "bytes": 288
+    },
+    {
+      "path": "app/client/e2e/native-offer-review.fixture.tsx",
+      "sha256": "d0a5d212771406061215239efe0cae6d5cc5c37fbd939f087920c2e2faf6af9c",
+      "bytes": 11347
+    },
+    {
+      "path": "app/client/e2e/native-offer-review.spec.ts",
+      "sha256": "fa4742a8a26bf84e7654650d80c9d7a44d50bb645a19c04e7b650f3efc8bdaab",
+      "bytes": 16883
+    },
+    {
+      "path": "app/client/e2e/fixtures/extract-native-offer-review.py",
+      "sha256": "02d942978216e4fde322381a811f926f5b42f2b1c48b40575de31974852ca54b",
+      "bytes": 8095
+    },
+    {
+      "path": "app/client/e2e/fixtures/native-offer-review-public.json",
+      "sha256": "eba919ecfd2f6838f507009b6964294bfe42460bcf7ab526ddaadc8eb108974d",
+      "bytes": 1944227
+    },
+    {
+      "path": "app/client/e2e/fixtures/native-offer-review-public.provenance.json",
+      "sha256": "dcbc2d65f9311de967b65a36e35a815c798f8df9b8c3a5389944318b3f1a6f9d",
+      "bytes": 8530
+    },
+    {
+      "path": "app/client/e2e/native-load.fixture.tsx",
+      "sha256": "1684a74cfba91db93029e5b48178b5eda81e95024f8ac4273d3bb8cc83f09e4b",
+      "bytes": 5237
+    },
+    {
+      "path": "app/client/e2e/native-match.fixture.tsx",
+      "sha256": "e68a4385f029e6af9e0abcf24b4d8c963e219ed86081d8faa82d72567e5df358",
+      "bytes": 5903
+    },
+    {
+      "path": "app/client/e2e/native-weekly.fixture.tsx",
+      "sha256": "f5e09c0433efb709a832a499118236dd64746d9c739593e9fca2493779c549a7",
+      "bytes": 5375
+    },
+    {
+      "path": "app/client/e2e/native-decision.fixture.tsx",
+      "sha256": "402f55f66f5ce4fb60ac4a658408f3f48e9842f57f06371f973e6f2406aa42d9",
+      "bytes": 6535
+    },
+    {
+      "path": "app/client/e2e/native-next-friendly.fixture.tsx",
+      "sha256": "b612afd3fb71a377ba93c4d13dcc45261177699f08f1f350d4b54324d3aee59f",
+      "bytes": 11686
+    },
+    {
+      "path": "app/client/e2e/native-third-friendly.fixture.tsx",
+      "sha256": "9c03c047c7b70a9b1d21a2620d88bf22f7b32a1829e9b0b7e5f96223894f4e14",
+      "bytes": 8070
+    },
+    {
+      "path": "app/client/e2e/native-fourth-friendly.fixture.tsx",
+      "sha256": "17da86396b5c271d3b35c0cd36fcc79d0e78bbe65d456149e2fc1a904262b9ab",
+      "bytes": 4736
+    },
+    {
+      "path": "app/client/e2e/native-load.spec.ts",
+      "sha256": "28a53c529262389a253558400fc956a78bf3c035974e32d394b1738dda21fb3c",
+      "bytes": 5592
+    }
+  ],
+  "independent_checks": {
+    "unit": {
+      "tests": 87,
+      "files": 3,
+      "duration_ms": 348,
+      "exit_code": 0
+    },
+    "browser": {
+      "tests": 20,
+      "duration_ms": 32906.954,
+      "unexpected": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "workers": 1,
+      "owned_port": 4198,
+      "listener_closed": true,
+      "test_titles": [
+        "actual Keep open review13\u2192explicit fourth14 renderer\u2192weekly15 retains new unreviewed offer without invented16",
+        "unknown review uses explicit Check and Continue, preserving one original operation",
+        "pending-review: restored review owns continuation over old financial outcomes with no begin",
+        "restore-review: restored review owns continuation over old financial outcomes with no begin",
+        "receiptfail: failed observation cannot continue or resubmit review",
+        "stale-confirm: failed observation cannot continue or resubmit review",
+        "freefail: acknowledged review failed hydration offers only explicit free Resume",
+        "versionrace: acknowledged review failed hydration offers only explicit free Resume",
+        "read-flags: acknowledged review failed hydration offers only explicit free Resume",
+        "zero: unsupported inbox stays unavailable without review or fourth dispatch",
+        "oversize: unsupported inbox stays unavailable without review or fourth dispatch",
+        "corrupt-flags: unsupported inbox stays unavailable without review or fourth dispatch",
+        "explicit false flags remain unreviewed and use the same strict original review",
+        "mount/hash/elapsed time in Offers cannot submit a review",
+        "late-status-view: mid-sequence invalidation stops later family calls and review state commit",
+        "late-status-epoch: mid-sequence invalidation stops later family calls and review state commit",
+        "late begin epoch change revokes original click before free resume",
+        "operation-start generation prevents same-career/hash ABA review hydration",
+        "latest weekly15 restore does not resume old review13 and keeps new pending offer",
+        "saved fourth compact recovery remains honest and does not borrow review history"
+      ]
+    },
+    "actual_fixture_and_provenance_reextraction": "byte-identical",
+    "old_fixture_JSON_unchanged": [
+      {
+        "path": "app/client/e2e/fixtures/native-decision-public.json",
+        "sha256": "d395e04ea8854bb52dd3994461ae84608b13ba1ee8f809b15e3b48b88e45933b"
+      },
+      {
+        "path": "app/client/e2e/fixtures/native-fourth-friendly-public.json",
+        "sha256": "324da76d289198d1f81db65bbe35cac5a73a393545c2f07401983e5745ce3709"
+      },
+      {
+        "path": "app/client/e2e/fixtures/native-match-public.json",
+        "sha256": "45958e07c2f43e202e9f85c3479b782917a20240b8a5e5200c6bc9311b702eff"
+      },
+      {
+        "path": "app/client/e2e/fixtures/native-navigation-public.json",
+        "sha256": "366e8dbf3ac19f468abf3c86559c5aeca11fe4629e2a0a30f9db68e323455d12"
+      },
+      {
+        "path": "app/client/e2e/fixtures/native-next-friendly-public.json",
+        "sha256": "7ff97048682c17bb5478b0ad0b9838ff57b0cbb9b4e0ded0c46cc039af198e89"
+      },
+      {
+        "path": "app/client/e2e/fixtures/native-third-friendly-public.json",
+        "sha256": "8c5c1713da7b9633f6e380ccda46350c7d9715b97e7981846e3397312c95ec00"
+      },
+      {
+        "path": "app/client/e2e/fixtures/native-weekly-public.json",
+        "sha256": "9d1f926f3ef142605181b7b2f615154ea630ac6330563e9e378b5b6a2369592b"
+      }
+    ]
+  },
+  "actual_capture": {
+    "sha256": "7a0442a4e04753afb61a273bfc38c724ecdf9cea85ba319ccc7ff8a2b5451474",
+    "backend_revision": "1a49933aa044f568484566f9dcf01495b24c47b7",
+    "fixture_sha256": "eba919ecfd2f6838f507009b6964294bfe42460bcf7ab526ddaadc8eb108974d",
+    "review_version": 13,
+    "fourth_version": 14,
+    "weekly_version": 15,
+    "fourth_frames": 479,
+    "fourth_actions": 28,
+    "fourth_score": "Sparta Prague3\u20132My Club",
+    "balance": 499,
+    "new_unreviewed_offer": "market-4-3",
+    "adaptations": [
+      "Seven public models deduplicated by hash",
+      "Unrelated economy.market arrays cleared only",
+      "No outcome/offer/contract/queue/ledger/report/commentary mutation"
+    ]
+  },
+  "source_review": {
+    "boundary": "Exact five typed actions; begin supplies expected_version only, no JS UUID/source/weekly/keys/URL selector. Exact result2/effect6/rows6 with strict safe integer, boolean, key/order/case and scope checks.",
+    "flow": "One live original positive/explicit confirm may free-resume only after confirmed+canResume; uncertain/status/restored outcomes require explicit recovery and never resend/rekey. Hydration verifies exact version and seven projections plus wallet.",
+    "lifecycle": "Four family status reads are serialized with current guards between awaits; request-start generation/hash/career/account/epoch guards cover later commits and ABA. All-family pending takes priority; current review supersedes old financial outcomes while native authority filters later weekly sources.",
+    "inbox": "Absent/false flags remain unreviewed; malformed flags and zero/over10 disable review. Complete pending counts and each descriptor/order are reconciled before Office hydration. Original offers stay pending; fourth guard remains; weekly15 new offer preserved and no fake16 injected.",
+    "provenance": "Only copied PlayerGame is adapted game-runtime source. Seven minimal existing fixture status replies and one old positive-load assertion support new capability composition; prior public fixtures unchanged."
+  },
+  "developer_only": [
+    "TypeScript and Vite98 build",
+    "One affected older Load browser case"
+  ],
+  "limits": [
+    "Browser native bridge is mocked over actual publicHTTP data",
+    "No native Foundation/server mutation, installed UI, Keychain, live Apple, process-loss or device acceptance from these client checks",
+    "Main integration must pair matching native host; no generic POST/accept/reject/sale authority enabled"
+  ],
+  "findings": []
+}

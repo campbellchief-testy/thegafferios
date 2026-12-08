@@ -1,0 +1,7 @@
+Independent execution against temporary exact0ec05d0+21-file candidate copy.
+Command: ./app/client/node_modules/.bin/vitest run app/client/src/platform/nativeOfferReview.test.ts app/client/src/platform/playerGamePlatform.test.ts app/client/src/platform/upstreamProvenance.test.ts
+Exit:0;3 files/87 tests passed;348ms.
+Command: ./node_modules/.bin/playwright test --config=qa-offer-playwright.config.ts native-offer-review.spec.ts --max-failures=1
+Owned isolated local Vite4198; one worker; no retries.
+Exit:0;20 passed32.9s;0 unexpected/0 flaky/0 skipped.
+Owned4198listener absent after completion. All21 actor/copy source hashes unchanged. Extractor output and portable provenance byte-identical to committed candidate;7 earlier public fixture JSONs unchanged frombase.
