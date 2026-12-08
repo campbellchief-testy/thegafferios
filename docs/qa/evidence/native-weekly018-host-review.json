@@ -1,0 +1,352 @@
+{
+  "result": "PASS bounded refrozen native weekly host",
+  "candidate": {
+    "checkout": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/ios",
+    "branch": "delivery/ios-foundation",
+    "subject": "Connect source-bound weekly accounts with durable per-career receipt recovery",
+    "body": "Add five exact weekly-account actions behind the existing trusted view/provider/account/epoch gate. Persist the source-bound original intent before one typed private POST and revalidate all three durable command families under shared admission at dispatch and acknowledgement. Retain the full completed weekly receipt per career before journal acknowledgement, then publish the exact acknowledgement witness and only afterward mark the source settled. Keep historical per-career financial outcomes across global journal reuse; restore via explicit free reads at the weekly version instead of the old match version. Add a dedicated16MiB weekly reply purpose and32MiB private receipt file budget without changing generic8MiB/default journal8KiB/match-source256KiB limits. Include actual app/project/callers, exact contract and focused URLProtocol/file/crash/budget tests. Decisions and all other generic commands remain disabled.",
+    "files": [
+      {
+        "path": "app/apple/NativeCommandAdmission/NativeCommandAdmission.swift",
+        "sha256": "0e0c3377ca7f1f11c1343554068244bc241dc090bc639502838cb511736392ed"
+      },
+      {
+        "path": "app/apple/NativeJourneyContinuation/NativeJourneyContinuation.swift",
+        "sha256": "cc5df68d65675ed21d92484ea9a4a479d8d5477c550a311d35ef7e77a069eb22"
+      },
+      {
+        "path": "app/apple/NativeJourneyContinuation/NativeWeeklyContinuation.swift",
+        "sha256": "6d1fa95bcf05eefb9207422257511281325a381487e1e6dad817582b6cfab59e"
+      },
+      {
+        "path": "app/apple/NativeJourneyContinuation/README.md",
+        "sha256": "df0960daff681254dd7a8e37b77c1bf4095509e52a8c507d98ee40cec414ae65"
+      },
+      {
+        "path": "app/apple/NativeSession/NativeWeeklyTarget.swift",
+        "sha256": "8bd43dd48291f426f2f4810a0b266139dbf05669f787a60ae63d8f9415bd4337"
+      },
+      {
+        "path": "app/apple/NativeSession/SessionBroker.swift",
+        "sha256": "330a37842658a0746c54d77419cf8559b26a0fad1590385a7edf0d73ef65292c"
+      },
+      {
+        "path": "app/apple/NativeSession/SessionHTTP.swift",
+        "sha256": "fabf28402c5a04aee563eaaf5f499f80435658780a4834d4fc89d92e0d40be0b"
+      },
+      {
+        "path": "app/apple/NativeWeeklyBridge/NativeWeeklyController.swift",
+        "sha256": "9ba2c3d7fe2b70c21e3ef66c3fc7c67a4a3967a1011991c13905b94a97519d52"
+      },
+      {
+        "path": "app/apple/NativeWeeklyBridge/NativeWeeklyPort.swift",
+        "sha256": "959178cd1985cc452267f1e750824d7c9885bd1ebb1224f75ae8fed32df08e81"
+      },
+      {
+        "path": "app/apple/NativeWeeklyBridge/README.md",
+        "sha256": "c3404049c7b3e25e645bf83b78b963947d7bf90844afada2f99361c97a4261ac"
+      },
+      {
+        "path": "app/apple/NativeWeeklyBridge/WeeklyBridgeTypes.swift",
+        "sha256": "550c481d004ec62b68ff19b904b905291c02a082bd7fd8a0c979bb5afd796894"
+      },
+      {
+        "path": "app/apple/NativeWeeklyBridgeTests/WeeklyBridgeTests.swift",
+        "sha256": "a4919a504b7fca59acc22f096f9a6b6f92af3bf72021b2297dacd6392a574384"
+      },
+      {
+        "path": "app/apple/TheGaffer.xcodeproj/project.pbxproj",
+        "sha256": "a09435d16fe5a9d6d35740fe7713034d24877023dd3289d616dfa99bef5e19e6"
+      },
+      {
+        "path": "app/apple/TheGaffer/NativeConnection.swift",
+        "sha256": "ef8aa9858cded5bd1652519aaa23a22baa6b5d65bf448a621be6a6f434775ef0"
+      },
+      {
+        "path": "app/apple/TheGaffer/ReadOnlyWebBridge.swift",
+        "sha256": "acb1414eecf11b3654dd1c402fdc9b50c6e75ae0b1140bcf1f3a8003dac6ea06"
+      },
+      {
+        "path": "app/apple/test-native-command-admission.sh",
+        "sha256": "3f3348967c3c205d054e9a86c03a04f3052f90d3ea63a4c339d7c54cc26769ce"
+      },
+      {
+        "path": "app/apple/test-native-first-friendly-bridge.sh",
+        "sha256": "ec01d8b3c4ff2c7881cce133fdbe5d26182a5f833ac4528bafb2ddb3a60f5246"
+      },
+      {
+        "path": "app/apple/test-native-journey-continuation.sh",
+        "sha256": "c0331a68e7a4d474d5f4fc723b7f1e403cfee7286e0720a3cb283f43afd5a615"
+      },
+      {
+        "path": "app/apple/test-native-load-bridge.sh",
+        "sha256": "5c1010118b77dee6c06652236200b303c6b87e33285af8930bbcfc81b59db77f"
+      },
+      {
+        "path": "app/apple/test-native-weekly-bridge.sh",
+        "sha256": "2bc28d4b98675c806e70866d403d4dd6d57561b1599597d1e1d772bea9dff0c7"
+      },
+      {
+        "path": "docs/contracts/native-weekly-bridge.md",
+        "sha256": "0d7a97f93317eb8ff531bc1a72f172a8b3fa6b11c81a425987597aa5e8c308a7"
+      }
+    ],
+    "dependencies": [
+      {
+        "path": "app/apple/NativeWeeklyAccounts/WeeklyIntent.swift",
+        "sha256": "04213c99677648b2f9af945d2645c4f78e66a6f7883b65ac2470b4baf908430e"
+      },
+      {
+        "path": "app/apple/NativeWeeklyAccounts/WeeklyReceipt.swift",
+        "sha256": "782c134cf1e4282d7e0f8bdbbe9fa095bab62ae0042de2cf543e22975746f9f4"
+      },
+      {
+        "path": "app/apple/NativeWeeklyAccounts/WeeklyJournal.swift",
+        "sha256": "7de07b562a7b157366433ba5b78fbe948b4c6be8abbe637dc7288bfeb3f55385"
+      },
+      {
+        "path": "app/apple/NativeJournal/AtomicJournalFile.swift",
+        "sha256": "8d035c90a9f8068f17a73ba00204983581ac58f0626a64309cecc5b339daebb0"
+      },
+      {
+        "path": "app/apple/NativeJournal/LoadJournal.swift",
+        "sha256": "c28be95803cdfd943548fefa46177a77db94a3ed2948cd14739b3799aef14a6d"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendly/MatchIntent.swift",
+        "sha256": "0954f570cad3ca025c26102e5e97772b0674129d542ae273d2ca6a6670002e15"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendly/MatchReceipt.swift",
+        "sha256": "2a230670e382f10a165c1371dca33df008eeea54b0a64a9816b72199fe262d38"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendly/MatchJournal.swift",
+        "sha256": "02553073a171058f2b216f7c4715701332c2daab283c99c62a3753f63672eb34"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendlyBridge/NativeFirstFriendlyPort.swift",
+        "sha256": "6b0608770d725051ef9a73caad22c6977da587005720ee10d63cffc64db45998"
+      },
+      {
+        "path": "app/apple/NativeCareerLoadBridge/LoadBridgeTypes.swift",
+        "sha256": "63d3a500d901384e56ca6b959120a4de12eccda07fdcdece7f6e63d0ed06692e"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendlyTests/match-report-identity-vectors.json",
+        "sha256": "a75fb530e04cdf33274b6e0094fe527448d93f9924cf56dd1d8e784093acf05c"
+      }
+    ],
+    "checks": [
+      "59 focused weekly bridge checks PASS after status-order correction",
+      "33 existing journey-source checks PASS",
+      "34 existing shared-admission checks PASS",
+      "65 existing match bridge checks PASS",
+      "105 existing load bridge checks PASS",
+      "103 existing native session checks PASS",
+      "Full-host Mac14Debug/iOS17simDebug+Release source SDK checks all0 BEFORE Foundation-only status ordering correction; corrected source compiled/executed in focused59",
+      "plutil project and git diffcheck PASS"
+    ],
+    "test_command": "DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer sh app/apple/test-native-weekly-bridge.sh",
+    "limits": [
+      "No new actual Laravel/socket-fault/Keychain/WebKit/provider/UI/device acceptance from these checks",
+      "Actual financial effects in focused tests are synthetic valid contract rows, not engine or live-ledger claims",
+      "Budget tests cover configured stream limits, weekly declared16MiB limit, nested-base64 bound and actual>256KiB retention; not an actual16MiB network stream benchmark",
+      "Club Decisions are not exposed; safe Office/full JOURNEY001 remain incomplete",
+      "Later decision checkpoints require their own resume; weekly preserves historical receipt/resultversion and rejects unrelated head advances"
+    ],
+    "new_root_wire_dependencies": [
+      "NativeWeeklyAccounts/*.swift",
+      "NativeWeeklyBridge/*.swift if using NativeWeeklyController",
+      "NativeJourneyContinuation/*.swift now contains per-career weekly retention"
+    ],
+    "frozen": true,
+    "qa_correction": {
+      "changed": [
+        "app/apple/NativeWeeklyBridge/NativeWeeklyController.swift",
+        "app/apple/NativeWeeklyBridge/README.md",
+        "app/apple/NativeWeeklyBridgeTests/WeeklyBridgeTests.swift",
+        "docs/contracts/native-weekly-bridge.md"
+      ],
+      "reason": "No weekly authority must expose empty before checking conflicting match/load states. Both absent and staged-only source cases now retain fresh match unknown/Check recovery, with no UUID, weekly intent or POST. Final write admission unchanged.",
+      "rerun": "Affected weekly59 only; previous compatibility runs retained, no broad rerun."
+    }
+  },
+  "prior_candidate": {
+    "checkout": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/ios",
+    "branch": "delivery/ios-foundation",
+    "subject": "Connect source-bound weekly accounts with durable per-career receipt recovery",
+    "body": "Add five exact weekly-account actions behind the existing trusted view/provider/account/epoch gate. Persist the source-bound original intent before one typed private POST and revalidate all three durable command families under shared admission at dispatch and acknowledgement. Retain the full completed weekly receipt per career before journal acknowledgement, then publish the exact acknowledgement witness and only afterward mark the source settled. Keep historical per-career financial outcomes across global journal reuse; restore via explicit free reads at the weekly version instead of the old match version. Add a dedicated16MiB weekly reply purpose and32MiB private receipt file budget without changing generic8MiB/default journal8KiB/match-source256KiB limits. Include actual app/project/callers, exact contract and focused URLProtocol/file/crash/budget tests. Decisions and all other generic commands remain disabled.",
+    "files": [
+      {
+        "path": "app/apple/NativeCommandAdmission/NativeCommandAdmission.swift",
+        "sha256": "0e0c3377ca7f1f11c1343554068244bc241dc090bc639502838cb511736392ed"
+      },
+      {
+        "path": "app/apple/NativeJourneyContinuation/NativeJourneyContinuation.swift",
+        "sha256": "cc5df68d65675ed21d92484ea9a4a479d8d5477c550a311d35ef7e77a069eb22"
+      },
+      {
+        "path": "app/apple/NativeJourneyContinuation/NativeWeeklyContinuation.swift",
+        "sha256": "6d1fa95bcf05eefb9207422257511281325a381487e1e6dad817582b6cfab59e"
+      },
+      {
+        "path": "app/apple/NativeJourneyContinuation/README.md",
+        "sha256": "df0960daff681254dd7a8e37b77c1bf4095509e52a8c507d98ee40cec414ae65"
+      },
+      {
+        "path": "app/apple/NativeSession/NativeWeeklyTarget.swift",
+        "sha256": "8bd43dd48291f426f2f4810a0b266139dbf05669f787a60ae63d8f9415bd4337"
+      },
+      {
+        "path": "app/apple/NativeSession/SessionBroker.swift",
+        "sha256": "330a37842658a0746c54d77419cf8559b26a0fad1590385a7edf0d73ef65292c"
+      },
+      {
+        "path": "app/apple/NativeSession/SessionHTTP.swift",
+        "sha256": "fabf28402c5a04aee563eaaf5f499f80435658780a4834d4fc89d92e0d40be0b"
+      },
+      {
+        "path": "app/apple/NativeWeeklyBridge/NativeWeeklyController.swift",
+        "sha256": "c1171a32ee4a4980fcc24186c4a9eb0ecb249913df300d77ddfe65c06e32980a"
+      },
+      {
+        "path": "app/apple/NativeWeeklyBridge/NativeWeeklyPort.swift",
+        "sha256": "959178cd1985cc452267f1e750824d7c9885bd1ebb1224f75ae8fed32df08e81"
+      },
+      {
+        "path": "app/apple/NativeWeeklyBridge/README.md",
+        "sha256": "dd6c30a5023a8114f15009221764be78405734123cb94da5f9418e60e4baeb4e"
+      },
+      {
+        "path": "app/apple/NativeWeeklyBridge/WeeklyBridgeTypes.swift",
+        "sha256": "550c481d004ec62b68ff19b904b905291c02a082bd7fd8a0c979bb5afd796894"
+      },
+      {
+        "path": "app/apple/NativeWeeklyBridgeTests/WeeklyBridgeTests.swift",
+        "sha256": "e12ebc30c7e95641cab221f62c6a81591ff9bd060ce70d438ae092547678c793"
+      },
+      {
+        "path": "app/apple/TheGaffer.xcodeproj/project.pbxproj",
+        "sha256": "a09435d16fe5a9d6d35740fe7713034d24877023dd3289d616dfa99bef5e19e6"
+      },
+      {
+        "path": "app/apple/TheGaffer/NativeConnection.swift",
+        "sha256": "ef8aa9858cded5bd1652519aaa23a22baa6b5d65bf448a621be6a6f434775ef0"
+      },
+      {
+        "path": "app/apple/TheGaffer/ReadOnlyWebBridge.swift",
+        "sha256": "acb1414eecf11b3654dd1c402fdc9b50c6e75ae0b1140bcf1f3a8003dac6ea06"
+      },
+      {
+        "path": "app/apple/test-native-command-admission.sh",
+        "sha256": "3f3348967c3c205d054e9a86c03a04f3052f90d3ea63a4c339d7c54cc26769ce"
+      },
+      {
+        "path": "app/apple/test-native-first-friendly-bridge.sh",
+        "sha256": "ec01d8b3c4ff2c7881cce133fdbe5d26182a5f833ac4528bafb2ddb3a60f5246"
+      },
+      {
+        "path": "app/apple/test-native-journey-continuation.sh",
+        "sha256": "c0331a68e7a4d474d5f4fc723b7f1e403cfee7286e0720a3cb283f43afd5a615"
+      },
+      {
+        "path": "app/apple/test-native-load-bridge.sh",
+        "sha256": "5c1010118b77dee6c06652236200b303c6b87e33285af8930bbcfc81b59db77f"
+      },
+      {
+        "path": "app/apple/test-native-weekly-bridge.sh",
+        "sha256": "2bc28d4b98675c806e70866d403d4dd6d57561b1599597d1e1d772bea9dff0c7"
+      },
+      {
+        "path": "docs/contracts/native-weekly-bridge.md",
+        "sha256": "65f8a10bf59633307b79b2159438286df6ba28f4094ba9b7bb8ab0b008632e5e"
+      }
+    ],
+    "dependencies": [
+      {
+        "path": "app/apple/NativeWeeklyAccounts/WeeklyIntent.swift",
+        "sha256": "04213c99677648b2f9af945d2645c4f78e66a6f7883b65ac2470b4baf908430e"
+      },
+      {
+        "path": "app/apple/NativeWeeklyAccounts/WeeklyReceipt.swift",
+        "sha256": "782c134cf1e4282d7e0f8bdbbe9fa095bab62ae0042de2cf543e22975746f9f4"
+      },
+      {
+        "path": "app/apple/NativeWeeklyAccounts/WeeklyJournal.swift",
+        "sha256": "7de07b562a7b157366433ba5b78fbe948b4c6be8abbe637dc7288bfeb3f55385"
+      },
+      {
+        "path": "app/apple/NativeJournal/AtomicJournalFile.swift",
+        "sha256": "8d035c90a9f8068f17a73ba00204983581ac58f0626a64309cecc5b339daebb0"
+      },
+      {
+        "path": "app/apple/NativeJournal/LoadJournal.swift",
+        "sha256": "c28be95803cdfd943548fefa46177a77db94a3ed2948cd14739b3799aef14a6d"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendly/MatchIntent.swift",
+        "sha256": "0954f570cad3ca025c26102e5e97772b0674129d542ae273d2ca6a6670002e15"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendly/MatchReceipt.swift",
+        "sha256": "2a230670e382f10a165c1371dca33df008eeea54b0a64a9816b72199fe262d38"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendly/MatchJournal.swift",
+        "sha256": "02553073a171058f2b216f7c4715701332c2daab283c99c62a3753f63672eb34"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendlyBridge/NativeFirstFriendlyPort.swift",
+        "sha256": "6b0608770d725051ef9a73caad22c6977da587005720ee10d63cffc64db45998"
+      },
+      {
+        "path": "app/apple/NativeCareerLoadBridge/LoadBridgeTypes.swift",
+        "sha256": "63d3a500d901384e56ca6b959120a4de12eccda07fdcdece7f6e63d0ed06692e"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendlyTests/match-report-identity-vectors.json",
+        "sha256": "a75fb530e04cdf33274b6e0094fe527448d93f9924cf56dd1d8e784093acf05c"
+      }
+    ],
+    "checks": [
+      "51 focused weekly bridge checks PASS (URLProtocol/memory store/private files/SIGKILL)",
+      "33 existing journey-source checks PASS",
+      "34 existing shared-admission checks PASS",
+      "65 existing match bridge checks PASS",
+      "105 existing load bridge checks PASS",
+      "103 existing native session checks PASS",
+      "Current full-host Mac14Debug/iOS17simDebug+Release source SDK checks all0",
+      "plutil project and git diffcheck PASS"
+    ],
+    "test_command": "DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer sh app/apple/test-native-weekly-bridge.sh",
+    "limits": [
+      "No new actual Laravel/socket-fault/Keychain/WebKit/provider/UI/device acceptance from these checks",
+      "Actual financial effects in focused tests are synthetic valid contract rows, not engine or live-ledger claims",
+      "Budget tests cover configured stream limits, weekly declared16MiB limit, nested-base64 bound and actual>256KiB retention; not an actual16MiB network stream benchmark",
+      "Club Decisions are not exposed; safe Office/full JOURNEY001 remain incomplete",
+      "Later decision checkpoints require their own resume; weekly preserves historical receipt/resultversion and rejects unrelated head advances"
+    ],
+    "new_root_wire_dependencies": [
+      "NativeWeeklyAccounts/*.swift",
+      "NativeWeeklyBridge/*.swift if using NativeWeeklyController",
+      "NativeJourneyContinuation/*.swift now contains per-career weekly retention"
+    ],
+    "frozen": true
+  },
+  "independent": {
+    "prior_focused_checks": 51,
+    "final_focused_checks": 59,
+    "exit_code": 0,
+    "scope": "isolated exact-source SDK executable; URLProtocol/memory store/private files/SIGKILL"
+  },
+  "resolved_finding": "Absent/staged-only weekly evidence no longer masks unresolved native match recovery; write admission unchanged",
+  "hashes_final": "all21 candidate and11 dependency hashes match",
+  "sdk_checks": "developer attributed before final status-only correction, not independently repeated",
+  "no_acceptance": [
+    "actual weekly HTTP/loss",
+    "current-target UI/ledger",
+    "Keychain/live Apple",
+    "Club Decisions/full saved-Office journey"
+  ]
+}
