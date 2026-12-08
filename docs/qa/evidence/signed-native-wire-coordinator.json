@@ -1,0 +1,189 @@
+{
+  "execution_attribution": "Coordinator /root corrected actual wire, independently reviewed source/hash/evidence only",
+  "native": {
+    "check_count": 13,
+    "checks": [
+      "actual native signed exchange verifies active nullable identity",
+      "actual new-account wallet starts at 500",
+      "verified provider identifier bound in mock secure store",
+      "real fixture career belongs to authenticated account",
+      "status creates no paid intent",
+      "one native Load dispatch verifies receipt and acknowledges",
+      "single native Load consumes exactly one credit",
+      "free continuation reads the saved career",
+      "fresh controller restores consumed journal without dispatch",
+      "restored free continuation reads the same career",
+      "fresh broker restores session and reads unchanged wallet",
+      "actual first-friendly remains available after load",
+      "confirmed logout clears mock credential"
+    ],
+    "limits": [
+      "Memory-only secure store; no actual Keychain",
+      "Synthetic signed Apple provider and credential-state callback",
+      "No WebKit/SwiftUI/Office rendering, simulator UI or physical device",
+      "No match submission or complete connected-career acceptance"
+    ],
+    "result": "PASS",
+    "transport": "Actual native Security signer, session driver/coordinator, Foundation HTTP, load controller and durable journal against isolated Laravel"
+  },
+  "backend": {
+    "schema_version": 1,
+    "scope": "Controlled signed Apple fixture infrastructure; no native/Keychain/live Apple acceptance",
+    "fixture_config": {
+      "application_base": "http://127.0.0.1:18775/",
+      "api_base": "http://127.0.0.1:18775/api/v1/",
+      "session_cookie_name": "gaffer_probe_session",
+      "client_id": "uk.co.thegafferfootballgame.preview",
+      "fixture_mode": "signed-loopback-v1",
+      "fixture_subject": "native.fixture.player",
+      "fixture_kid": "fixtureAppleRSA",
+      "label": "SIMULATED APPLE PROVIDER \u2014 no Apple Account"
+    },
+    "source": {
+      "revision": "7ef0587b7baa38b2c9601049f7c259e3e8edcbf6",
+      "sha256": {
+        "tools/session_probe.php": "568ee71c403249d270342c8a036931478e5bdef24bb24b913aa89c36ee1cc93f",
+        "tools/test_real_session.py": "dd4f3ed3caf9aff5c696e23a3ba8e1cf363bea19fb42b030efc6e9705b2ea641",
+        "backend/routes/web.php": "df5ab3fb26c041a3dc566e71f7ca277822fc694ab68b7076200d8ed88c3701ff",
+        "backend/app/Http/Controllers/Api/V1/Auth/LoginController.php": "2a8ce6da8fc096350f77bb3d9eaa194a3523bf60d1bdb95edc18df920ba5be4a",
+        "backend/app/Http/Controllers/Api/V1/Auth/LogoutController.php": "461f8d7c9fcddb3d4957ec7c5df170a987397389194920cb7c017d83150afa90",
+        "backend/app/Http/Middleware/EnsureActiveAccount.php": "c91ee32c9215703d7b79c26476f377c4fe14cd5e6caceca05d883f807e24158b",
+        "backend/app/Application/Identity/SessionRevoker.php": "83ce466d0e792f22ae0353a029b56667eaa777a026db84b9c50edc360eea506a",
+        "backend/config/session.php": "64272cfbef6f47c65bf857f1c5b1e853700c0d0278de46b86663fd83ef4aeed8",
+        "backend/bootstrap/app.php": "de886cc1e8e09d9d3d81ca43c292eb32a8fda2472690edd2bbd5a2c4db9f21ba",
+        "backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestForgery.php": "d636885af0f2c06d244a2dfb9ae754af89694c8e9f099ca94946cf5e37bbf04d",
+        "tools/apple_sign_in_proof.py": "df668d61263bd755288b6db01f15a6192be58ad6a9ce8c1db74224ae28b7af59",
+        "backend/tests/Support/SignedAppleProvider.php": "e5f30de22468058105a931c95762c7fad1fe69ea2594e9ddb145d567667183d4",
+        "backend/app/Application/Identity/AppleSignInService.php": "481cfb800c00bdbe06986948f2ce6db19e53563d9e61fbfd34b8b389c6def180",
+        "backend/app/Application/Identity/AppleProvider.php": "03140018284e44344033eb0695adc06dda244f482a7b9d6241ffaab8a2ae0a57",
+        "backend/app/Application/Identity/AppleTokenVerifier.php": "fe19f87c0e1178025c223d1d69ab2d35d400290d296e966733b78c757dcee5fc",
+        "backend/app/Application/Identity/AppleClientSecret.php": "9376ee50fdb0904f39711eff5d355189a93e88712d0809a6eda6b2fe0f4553d7",
+        "backend/app/Http/Controllers/Api/V1/Auth/AppleChallengeController.php": "8b82a2f4007dd420a40b0c560ca25b5be8038b1c19aa6394be0d40049b9f031e",
+        "backend/app/Http/Controllers/Api/V1/Auth/AppleExchangeController.php": "86f67fc359bc128ad8c1ef215b1c1aa76437ea5d57171c84bab3205fa3263b88",
+        "backend/app/Http/Requests/Api/V1/Auth/AppleAuthRequest.php": "7783fb8a65552012f70611bd724c7770e4db61be3f2e2bf420ca8de8d417afde",
+        "backend/app/Http/Requests/Api/V1/Auth/AppleChallengeRequest.php": "efa9bdd0bb8cb798798b59ad8a0cd7e939b9476852c08d7acbc50b13d1ca3da6",
+        "backend/app/Http/Requests/Api/V1/Auth/AppleExchangeRequest.php": "97a063a5b0fb2bdbd8e2ec2cc888fc9ad96c8cb8a994fd8fc04eef3afaa534f4",
+        "backend/database/migrations/2026_12_07_000001_add_verified_apple_accounts.php": "15c4663de938938419226ca00060e5be48107db89fc8ad7d4d09c044d3c8b92e",
+        "backend/app/Application/Credits/CreditService.php": "2a527af5ca03b58d259d18fdd406046b262350842e8235f6d04dc30b12c1d6a9",
+        "backend/app/Models/User.php": "46b45eb6f9ea9a3a152fe9d12b6668535ffe234161c8328c5de5216ecbf5fc72",
+        "backend/app/Models/AppleIdentity.php": "588e8ca4fddb68b8c41ed640a9b025edb10725d9042d0ede5c794e31510afcd6",
+        "backend/app/Models/AppleAuthChallenge.php": "24d2f038c4a932196f08e88bcaf860bdfed60784a577ba6b0031810772608565",
+        "backend/app/Http/Controllers/Api/V1/CareerController.php": "63daa122634586c2fd8282dbca24e68e3b9aac22cbf2d3ffb341c0a01fc5c05d",
+        "backend/app/Http/Controllers/Api/V1/CareerLoadController.php": "3af3165e0159ccbc1ea1c7b0d97d803269e39d6d3f3bb4ec611a5acb51414364",
+        "tools/native_apple_fixture.py": "ce8bc8df990547be4464e5bd2335f71af8f1468b4d4f9324b0c2b1557862f4ac",
+        "backend/tests/Support/NativeAppleFixture.php": "3962f5346ed118b40c14d82310c157a95d197aa78eec61af0fff7fbd683a0419"
+      }
+    },
+    "baseline": {
+      "account_id": null,
+      "account_state": null,
+      "email_null": true,
+      "password_null": true,
+      "identity_count": 0,
+      "balance": null,
+      "careers": [],
+      "grants": [],
+      "rows_sha256": {
+        "users": "29324ca6ec77912bd052ff12a9350e1779b3e5077c9f24bc67779917799db8ba",
+        "apple_identities": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+        "credit_wallets": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+        "credit_ledger": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+        "careers": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+        "career_snapshots": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+        "career_heads": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+      }
+    },
+    "backend_effects": {
+      "account_id": 8,
+      "account_state": "active",
+      "email_null": true,
+      "password_null": true,
+      "identity_count": 1,
+      "balance": 499,
+      "careers": [
+        {
+          "id": 1,
+          "version": 1
+        }
+      ],
+      "grants": [
+        {
+          "amount": 500,
+          "balance_after": 500
+        }
+      ],
+      "rows_sha256": {
+        "users": "79a37530b50c6748a4f5a17d4ee07d23f5502fcb84ca6d6b9037c33bdb163e54",
+        "apple_identities": "d2d3ec116f1888e26206ab303b512365e2d7f0cd314470463d83c3eec88b234f",
+        "credit_wallets": "2cf0aa3af18289a3d429ab47a66688f4bf619ca3772acd85c050526ca3314395",
+        "credit_ledger": "bc2a5c35c835a2cfe50eca90d1b72e019ac13797976af918d56bfcb38ae45529",
+        "careers": "dc9d34dc79dc44b0af490ba4c721895c39aad34e727235b3b60310aa39a6b582",
+        "career_snapshots": "0164bf916ba43b85ad5a9fdf071327d6d68566166cc3464436468b78d52544f6",
+        "career_heads": "efe1ad6a6e38855802fe9b6f8a5ce95b69fcd5ae9464ba8f9062a9a056120c0c"
+      }
+    }
+  },
+  "source": {
+    "native_revision": "1d0c7ccd334e8b4405a7b722b1659422f2692fe2",
+    "native_source_sha256": {
+      "apple/NativeAppleAuth/AppleAuthCoordinator.swift": "f91b2f291020b15e74c946aab95b22ac3045ecd38cd90e7219b0bcb53381792a",
+      "apple/NativeAppleAuth/AppleAuthModels.swift": "4f515bb43ea98a73c23b9d6d15ee01104f21cff5b739523a1b8d5a04f41afe43",
+      "apple/NativeAppleAuth/AppleAuthWire.swift": "85ffc96bcd3a65574f001b838ef49ad6d6d06e94dc96afa2f8f90ed7683e2d7d",
+      "apple/NativeAppleFixture/FixtureRSASigner.swift": "331e8abd0f4716fd04013aa094518383a7404abec74496843ed2d6ce69a7a0b7",
+      "apple/NativeAppleSession/AppleReadiness.swift": "950bd1a91685ac3038c42464e32ece9b0d567c7dca703d3cd601c76715a4ccf1",
+      "apple/NativeAppleSession/AppleSessionDriver.swift": "2fd53c258acc0b5ca4c3c346df377dbabca8265f4d7c123abb3efd8e93ee8d1c",
+      "apple/NativeAppleWireTests/SignedAppleWireProbe.swift": "9e63072ebf503f0526ef0b84c321e8fbdff772fba75a97dc6a3b667b15819032",
+      "apple/NativeCareerLoadBridge/LoadBridgeTypes.swift": "63d3a500d901384e56ca6b959120a4de12eccda07fdcdece7f6e63d0ed06692e",
+      "apple/NativeCareerLoadBridge/NativeCareerLoadController.swift": "fccbfde10e5132b305f73d02dd6ba4a5d9c8b5ca1eb318fffbf1918978cd0d48",
+      "apple/NativeJournal/AtomicJournalFile.swift": "8e5f528fa0e11bcdd7c592eb13314dd50795f0942305e0dc2d3826548a54b5d0",
+      "apple/NativeJournal/LoadIntent.swift": "028e75ec8f118bdbb90befcae6fdd62acb5a05ebac3b068dfa11a5100c360c68",
+      "apple/NativeJournal/LoadJournal.swift": "d519cf35e3103480522c9a072081984c881fc63c66772a896f10a399d00be4be",
+      "apple/NativeJournal/LoadReceipt.swift": "41c3ed00c6821807b3995d057351652ac103414947c645445a73a599ac731aa1",
+      "apple/NativeLoadFlow/LoadFlow.swift": "9407337a388ee9c32aff51e310d11f5a1b9f5a1544f886bd64497e1fc07b108c",
+      "apple/NativeLoadPort/NativeCareerLoadPort.swift": "fa8de6a2bf2044b5e4b8a3c64dc598a010b4909d327425bb5fd093cbc3db1984",
+      "apple/NativeSession/PrivateCookies.swift": "49766c1161ac787034673721a46763041a5716c47f0ab3724623a2a5ce0cadca",
+      "apple/NativeSession/ReadBridgeRequest.swift": "2c7417f5b6c7cc4bc3931777843f6a8e76bd2245a0435e1a538284b70b9deb94",
+      "apple/NativeSession/SessionBroker.swift": "267b4a009c0b27a94106f17afe7715372db76f83ab4ad6cb235ed6909b3bb1f6",
+      "apple/NativeSession/SessionHTTP.swift": "2d22b62c94702e2cc152e9f654a3777b596beabda57d33cc210d185cd1bb2bc9",
+      "apple/NativeSession/SessionPolicy.swift": "be4b7d029046be9296f91378341e04bb4d22127768ba2e87cb4b710a5071aa72",
+      "apple/NativeSession/SessionSecretStore.swift": "32199d195fc9957e9e838f5cecde8a4750bb0f16f03595b5c2f191646de7b647",
+      "apple/test-native-apple-wire.sh": "4b0dad30057f3f23f99c0215b63dfa34c17822049fbd24e6242e47c47745978f",
+      "tools/test_signed_apple_wire.py": "02e9cec4087caf9e2c6e761884afdf4b82ac17a2af341ac63ee496ae6173bb81"
+    },
+    "backend_source": {
+      "revision": "7ef0587b7baa38b2c9601049f7c259e3e8edcbf6",
+      "sha256": {
+        "tools/session_probe.php": "568ee71c403249d270342c8a036931478e5bdef24bb24b913aa89c36ee1cc93f",
+        "tools/test_real_session.py": "dd4f3ed3caf9aff5c696e23a3ba8e1cf363bea19fb42b030efc6e9705b2ea641",
+        "backend/routes/web.php": "df5ab3fb26c041a3dc566e71f7ca277822fc694ab68b7076200d8ed88c3701ff",
+        "backend/app/Http/Controllers/Api/V1/Auth/LoginController.php": "2a8ce6da8fc096350f77bb3d9eaa194a3523bf60d1bdb95edc18df920ba5be4a",
+        "backend/app/Http/Controllers/Api/V1/Auth/LogoutController.php": "461f8d7c9fcddb3d4957ec7c5df170a987397389194920cb7c017d83150afa90",
+        "backend/app/Http/Middleware/EnsureActiveAccount.php": "c91ee32c9215703d7b79c26476f377c4fe14cd5e6caceca05d883f807e24158b",
+        "backend/app/Application/Identity/SessionRevoker.php": "83ce466d0e792f22ae0353a029b56667eaa777a026db84b9c50edc360eea506a",
+        "backend/config/session.php": "64272cfbef6f47c65bf857f1c5b1e853700c0d0278de46b86663fd83ef4aeed8",
+        "backend/bootstrap/app.php": "de886cc1e8e09d9d3d81ca43c292eb32a8fda2472690edd2bbd5a2c4db9f21ba",
+        "backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestForgery.php": "d636885af0f2c06d244a2dfb9ae754af89694c8e9f099ca94946cf5e37bbf04d",
+        "tools/apple_sign_in_proof.py": "df668d61263bd755288b6db01f15a6192be58ad6a9ce8c1db74224ae28b7af59",
+        "backend/tests/Support/SignedAppleProvider.php": "e5f30de22468058105a931c95762c7fad1fe69ea2594e9ddb145d567667183d4",
+        "backend/app/Application/Identity/AppleSignInService.php": "481cfb800c00bdbe06986948f2ce6db19e53563d9e61fbfd34b8b389c6def180",
+        "backend/app/Application/Identity/AppleProvider.php": "03140018284e44344033eb0695adc06dda244f482a7b9d6241ffaab8a2ae0a57",
+        "backend/app/Application/Identity/AppleTokenVerifier.php": "fe19f87c0e1178025c223d1d69ab2d35d400290d296e966733b78c757dcee5fc",
+        "backend/app/Application/Identity/AppleClientSecret.php": "9376ee50fdb0904f39711eff5d355189a93e88712d0809a6eda6b2fe0f4553d7",
+        "backend/app/Http/Controllers/Api/V1/Auth/AppleChallengeController.php": "8b82a2f4007dd420a40b0c560ca25b5be8038b1c19aa6394be0d40049b9f031e",
+        "backend/app/Http/Controllers/Api/V1/Auth/AppleExchangeController.php": "86f67fc359bc128ad8c1ef215b1c1aa76437ea5d57171c84bab3205fa3263b88",
+        "backend/app/Http/Requests/Api/V1/Auth/AppleAuthRequest.php": "7783fb8a65552012f70611bd724c7770e4db61be3f2e2bf420ca8de8d417afde",
+        "backend/app/Http/Requests/Api/V1/Auth/AppleChallengeRequest.php": "efa9bdd0bb8cb798798b59ad8a0cd7e939b9476852c08d7acbc50b13d1ca3da6",
+        "backend/app/Http/Requests/Api/V1/Auth/AppleExchangeRequest.php": "97a063a5b0fb2bdbd8e2ec2cc888fc9ad96c8cb8a994fd8fc04eef3afaa534f4",
+        "backend/database/migrations/2026_12_07_000001_add_verified_apple_accounts.php": "15c4663de938938419226ca00060e5be48107db89fc8ad7d4d09c044d3c8b92e",
+        "backend/app/Application/Credits/CreditService.php": "2a527af5ca03b58d259d18fdd406046b262350842e8235f6d04dc30b12c1d6a9",
+        "backend/app/Models/User.php": "46b45eb6f9ea9a3a152fe9d12b6668535ffe234161c8328c5de5216ecbf5fc72",
+        "backend/app/Models/AppleIdentity.php": "588e8ca4fddb68b8c41ed640a9b025edb10725d9042d0ede5c794e31510afcd6",
+        "backend/app/Models/AppleAuthChallenge.php": "24d2f038c4a932196f08e88bcaf860bdfed60784a577ba6b0031810772608565",
+        "backend/app/Http/Controllers/Api/V1/CareerController.php": "63daa122634586c2fd8282dbca24e68e3b9aac22cbf2d3ffb341c0a01fc5c05d",
+        "backend/app/Http/Controllers/Api/V1/CareerLoadController.php": "3af3165e0159ccbc1ea1c7b0d97d803269e39d6d3f3bb4ec611a5acb51414364",
+        "tools/native_apple_fixture.py": "ce8bc8df990547be4464e5bd2335f71af8f1468b4d4f9324b0c2b1557862f4ac",
+        "backend/tests/Support/NativeAppleFixture.php": "3962f5346ed118b40c14d82310c157a95d197aa78eec61af0fff7fbd683a0419"
+      }
+    }
+  }
+}

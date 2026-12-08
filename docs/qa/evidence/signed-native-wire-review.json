@@ -1,0 +1,44 @@
+{
+  "result": "PASS bounded source/coordinator wire proof; independent HTTP blocked",
+  "candidate": {
+    "checkout": "/Users/lukecampbell/GitHub/thegafferios",
+    "base": "1d0c7cc",
+    "files": {
+      "app/apple/NativeAppleWireTests/SignedAppleWireProbe.swift": "9e63072ebf503f0526ef0b84c321e8fbdff772fba75a97dc6a3b667b15819032",
+      "app/apple/NativeAppleWireTests/README.md": "d9d1998e3cea58e4513be75c09a351349b4e9b45774dbc6288da03151e3ff78a",
+      "app/apple/test-native-apple-wire.sh": "4b0dad30057f3f23f99c0215b63dfa34c17822049fbd24e6242e47c47745978f",
+      "app/tools/test_signed_apple_wire.py": "02e9cec4087caf9e2c6e761884afdf4b82ac17a2af341ac63ee496ae6173bb81"
+    },
+    "subject": "Exercise signed native registration and one-action load over real HTTP",
+    "body": "Add a controlled native Security signer/session-driver/private broker and Load controller wire probe with private pipe key delivery, actual isolated Laravel CSRF and temporary durable journals. Verify 13 real checks including active nullable identity, wallet500, one-action load499, free continuation, fresh controller and broker restore, first-friendly availability and logout. Pin all native compiled source and backend fixture source hashes.\n\nMemory-only secret store and synthetic Apple authorization/credential state; no actual Keychain, app factory/UI, Office rendering, match or full-career acceptance. Processes/temporary journals cleaned and no secrets logged.\n\nQA prefreeze harness corrections gate PASS on successful fixture shutdown and clean all owned process groups on normal/timeout/interruption paths. Backend source hashes are rechecked after execution.",
+    "evidence": "work/signed-native-wire-corrected",
+    "checks": [
+      "13nativechecksPASS",
+      "Backendbalance499/one500grant/onecareer/version1",
+      "Nativehashesbeforeafterstable",
+      "gitdiffcheckPASS"
+    ],
+    "qa_correction": "Gate overall PASS on fixture shutdown exit0; isolate compiler/fixture/probe process groups with finally cleanup including exited leaders; SIGTERM/KeyboardInterrupt cleanup; verify30backend hashes afterrun."
+  },
+  "coordinator_native_checks": 13,
+  "independent": {
+    "exact_copy_compile": "PASS",
+    "wire": "blocked at fixture-start; no HTTP acceptance",
+    "cleanup": "sandbox killpg EPERM",
+    "mocked_nonzero_fixture_shutdown_oracle": "PASS",
+    "actual_exited_leader_cleanup_probe": "blocked killpg EPERM"
+  },
+  "source_current_backend_differences_since_execution": [],
+  "coordinator_evidence_sha256": {
+    "native.json": "ee4c18e8d2a1980e2c7dfb1cc6d7a9dd8d0d7c548f513bffed78541c89b25897",
+    "backend.json": "0ad38de7e823e2dcc39d4b42b5f369e3db614165df292dab7683fac814918a4c",
+    "source.json": "c1297fb6bf654be7831c280dd9aa5b4df3a9d662c9ae6f62479658f74641eebc",
+    "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "no_acceptance": [
+    "actual Keychain",
+    "live Apple account/provider",
+    "simulator UI/app factory",
+    "Office/full career gameplay"
+  ]
+}
