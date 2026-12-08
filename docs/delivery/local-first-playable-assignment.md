@@ -1,6 +1,6 @@
 # LOCAL-SWIFT001 — first on-device playable
 
-Authority: [DEC-014](../contracts/local-swift-game-engine.md). Baseline iOS `ffaf3fe`; read-only PHP oracle `3bb0dc5`. Existing remote gameplay work is halted and preserved, not promoted as the native engine.
+Authority: [DEC-014](../contracts/local-swift-game-engine.md) and [DEC-015 Architect/Apple-only boundary](../contracts/native-architecture-governance.md). All production mechanics and database/persistent data stay on-device; external calls are Apple services only, never a custom account/game API. Baseline iOS `ffaf3fe`; read-only PHP oracle `3bb0dc5`. Existing remote gameplay work is halted and preserved, not promoted as the native engine.
 
 ## Immediate implementation packet A — real RNG and local catalogue
 
@@ -24,4 +24,4 @@ The PHP→Swift inventory determines each following exact source/file/test scope
 
 ## Current ownership
 
-Delivery manager: architecture/backlog, dependencies and reviewed commits. PHP/domain developer: read-only service inventory and deterministic parity capture. iOS developer: local Swift engine implementation and local persistence. QA: independent parity, offline/process recovery and actual UI evidence. Old hybrid HTTP/proof owners stop transport expansion and can be reassigned to the local simulation port once a bounded module is ready.
+Architect: significant native design checks, local database/persistence, trust boundary, lifecycle/performance/UX. Delivery manager: backlog, design referrals, dependencies and reviewed commits. PHP/domain developer: read-only service inventory and deterministic parity capture. iOS developer: local Swift engine implementation and local persistence. QA: independent parity, offline/process recovery and actual UI evidence. Old hybrid HTTP/proof owners stop transport expansion and can be reassigned to the local simulation port once a bounded module is ready.

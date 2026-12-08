@@ -13,7 +13,7 @@ The player is a football manager: select a team, choose a coherent tactical syst
 
 The Apple application is a complete player client. Phone users must be able to complete a career season, including watched matches, without switching to a browser. Portrait management and a usable portrait match experience are required; landscape supplies more pitch space. iPad and Mac retain useful side-by-side information. These are Apple delivery requirements, not claims that they already work in this repository.
 
-The selected architecture is an on-device Swift translation of the actual PHP game rules. World generation, simulation, AI/CPU results, weekly finances, transfers/contracts/academy, calendars/seasons and save/load/credit effects execute locally without gameplay HTTP. Existing green UI and Retro rendering may be an interim view layer over authoritative Swift state; an API wrapper or fixed fixture replay is insufficient. Initial Apple identity and optional purchase/restore are separate explicit steps, not game runtime dependencies. Optional cloud sync is not selected. The game economy and complete feature scope remain unchanged.
+The selected architecture is an on-device Swift translation of the actual PHP game rules. World generation, simulation, AI/CPU results, weekly finances, transfers/contracts/academy, calendars/seasons and save/load/credit effects execute locally without gameplay HTTP. Existing green UI and Retro rendering may be an interim view layer over authoritative Swift state; an API wrapper or fixed fixture replay is insufficient. Initial Apple identity and optional purchase/restore are separate explicit steps, not game runtime dependencies. DEC-015 requires all production game data/database on-device and external calls only to Apple identity/App Store services; no custom account API or remote verification service is permitted. Optional cloud sync is not selected. The game economy and complete feature scope remain unchanged.
 
 ## 2. How to read the baseline
 
@@ -21,7 +21,7 @@ The captured source is the local `thegafferweb` working tree at HEAD `3b75553329
 
 Use this precedence when sources disagree:
 
-1. Explicit current product-owner instructions, especially DEC-014 local Swift authority and DEC-013 initial Apple identity/automatic activation/500 once-only starting credits, with DEC-014 governing local ledger and runtime behavior.
+1. Explicit current product-owner instructions, especially DEC-015 Architect/on-device database/Apple-only external authority and DEC-014 local Swift authority and DEC-013 initial Apple identity/automatic activation/500 once-only starting credits, with DEC-014 governing local ledger and runtime behavior.
 2. Current captured implementation for exact rules, screen flow, tokens, timing and public labels.
 3. Current captured manual for player-facing explanations, except where the platform adaptation below applies.
 4. Historical product, engine, European and packaging documents for remaining intent and context.
@@ -155,7 +155,7 @@ Season settlement waits for required league/cup/play-off completion, records pro
 
 ## 11. Saves, access, purchases and help
 
-Use native Sign in with Apple as the initial registration/sign-in method (DEC-013). Verification and account establishment are separate from the game runtime. A genuinely new eligible local account is active immediately and receives 500 credits once in an atomic local account/wallet/grant transaction; no purchase is needed. Returning use preserves its local balance. Existing identity restrictions remain explicit. Reinstall, deleted local data and cross-device balance recovery need a defined and tested recovery protocol before release; do not silently reset a balance, promise another grant or introduce required cloud sync. Original web policy is unchanged.
+Use native Sign in with Apple as the initial registration/sign-in method (DEC-013). Verification and account establishment use native Apple services and are separate from the game runtime; no custom account server is allowed. Significant native trust/persistence/lifecycle designs are checked by the Architect before dependent integration, with QA execution still required. A genuinely new eligible local account is active immediately and receives 500 credits once in an atomic local account/wallet/grant transaction; no purchase is needed. Returning use preserves its local balance. Existing identity restrictions remain explicit. Reinstall, deleted local data and cross-device balance recovery need a defined and tested recovery protocol before release; do not silently reset a balance, promise another grant or introduce required cloud sync. Original web policy is unchanged.
 
 Identify the player by verified Apple identity, never email. Support private relay and absent name/email, native AuthenticationServices and Keychain identity boundaries. Initial identity verification and optional purchase services must not sit on the gameplay/save/load path. Revocation/deletion and account switching need explicit local-data policy and tests. Historical Laravel challenge/session/CSRF proofs remain prototype evidence, not a local game implementation or live-provider acceptance.
 

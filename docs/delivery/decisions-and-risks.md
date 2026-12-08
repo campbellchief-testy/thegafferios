@@ -13,6 +13,7 @@
 | DEC-010 | Captured reference `3b755533297da1ef0e521a8fcea5e05cf6e9a49c` and all 199 immutable hashes | Preserve original snapshot; current PHP parity oracle is separately pinned `3bb0dc5` |
 | DEC-011 | Real weekly and explicit contract/academy choices belong in the first complete journey | Retained, now implemented locally in Swift; no placeholder or queue bypass |
 | DEC-013 | Initial native Apple-only identity, automatic eligible account activation and 500 starting credits once | Identity/product policy retained; local wallet/runtime and recovery terms now governed by DEC-014 |
+| DEC-015 | Architect added as design authority; all production game mechanics and database/persistent data on-device; external calls only Apple identity/App Store services, no custom account API | Current user direction; five-role design/conformance workflow, prior progress preserved, runtime acceptance remains independent |
 | DEC-014 | Explicit user clarification: translate underlying PHP game logic to Swift; all gameplay, AI, finances, progression, saves/loads and credits run on-device without gameplay APIs | Selected architecture; PHP is oracle only, old hybrid proofs historical, optional cloud sync not selected |
 
 ## Open decisions with owners and closure gates
@@ -21,7 +22,7 @@
 |---|---|---|---|
 | DEC-002 | Shell choice: reuse-first candidate versus fallback; no chosen production shell yet | Delivery manager; M1 exit, product owner for rewrite/material cost | Matched real-device renderer/auth/lifecycle/accessibility/plugin/build evidence; TASK-008/009 |
 | DEC-003 | Minimum supported OS/devices, actual signing access and measured local startup/memory/simulation/save budgets | Delivery manager with QA/iOS; before corresponding spike/quality closure | Inventory and measured protocol including open hardware gaps; TASK-003 |
-| DEC-004 | Local domain protocols, atomic save/wallet recovery and initial identity boundary | Swift/domain owners and QA; before dependent local integration | PHP-to-Swift rule inventory, local transaction/parity fixtures and offline tests; no gameplay API expansion; TASK-004/010–014 |
+| DEC-004 | Local domain protocols, atomic save/wallet recovery and initial identity boundary | Architect with Swift/domain owners and QA; before dependent local integration | PHP-to-Swift rule inventory, local transaction/parity fixtures and offline tests; no gameplay API expansion; TASK-004/010–014 |
 | DEC-005 | Store territories, product IDs/types/prices/terms, account association, refund/revoke/restore semantics | Product owner with backend/iOS; before M8 implementation/enabling commerce | Current official policy/product configuration reviewed at that stage, test environment and verified ledger contract; TASK-053–055 |
 | DEC-006 | Mac App Store/direct/both, universal entitlements, update/coexistence/support policy | Product owner with delivery manager; before related packaging/commerce/release closure | Distribution/cost and signing/notarization/update evidence; TASK-003/008/053/060 |
 | DEC-007 | Initial baseline/isolated ownership resolved: planning 27cd7e2 and separate role branches / worktrees are recorded, scopedintegrationcommits verified | Delivery manager; initial decision closed | Later baseline refresh/rollback/reproduction checks remain tracked under TASK-002; current source is no longer an uncommitted-only planning tree |
@@ -30,7 +31,7 @@
 
 ## Working assumptions
 
-Local Swift authority and offline game/save/load are now selected, not a deferred alternative. PHP remains a read-only development oracle. Preserve the actual game, five sixteen-club playable divisions, complete feature scope and Retro feel. Optional cloud sync is not selected. Initial Apple identity and purchases are separate from gameplay; global reinstall/cross-device balance recovery, store policy, actual hardware and release remain owned open gates. The user authorizes scoped implementation, independent QA and local commits without repeated blanket approval.
+Local Swift authority and offline game/save/load are now selected, not a deferred alternative. PHP remains a read-only development oracle. Preserve the actual game, five sixteen-club playable divisions, complete feature scope and Retro feel. Optional cloud sync is not selected. The Architect checks significant native/interface/storage/trust/lifecycle designs with independent QA evidence kept separate. All production game data/database is local and external production calls are limited to Apple services; no custom account API or remote validation exception. Initial Apple identity and purchases are separate from gameplay; global reinstall/cross-device balance recovery, store policy, actual hardware and release remain owned open gates. The user authorizes scoped implementation, independent QA and local commits without repeated blanket approval.
 
 ## Historical environment observations
 
@@ -47,8 +48,8 @@ Root located Xcode at `/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Dev
 | RISK-003 | Devices/signing/staging unavailable leaves shell/lifecycle/purchase claims unproven; high / unknown access | Delivery manager | Inventory resource owner and keep device gate blocked instead of simulator substitution; TASK-003/008/057; Open |
 | RISK-004 | Wrapper performs poorly with full sprite/crowd/cutaway/audio workload; high / unmeasured | iOS | Real report spike/full and three-match profile early; evidence-based shell choice; Open |
 | RISK-005 | Old palette/credit clocks/postmatch flow or live simulation proposal leaks into implementation; high / observed source conflicts | Delivery manager+QA | Source precedence, full heading disposition, concrete AC and no independent client simulation; Open |
-| RISK-006 | API gaps or concurrent web changes cause native contract drift; high / plausible | Backend | Versioned inventory/fixed snapshot, scoped gaps, compatibility tests and reviewed baseline refresh; Open |
-| RISK-007 | Store/purchase/account-linking/refund rules invalidate product assumptions; high / not yet researched | Product owner+backend | DEC-005/006 before M8; server-verified durable ledger/store testing; Open |
+| RISK-006 | Rule-port gaps or concurrent source changes cause local parity drift; high / plausible | Backend | Versioned inventory/fixed snapshot, scoped gaps, compatibility tests and reviewed baseline refresh; Open |
+| RISK-007 | Store/purchase/account-linking/refund rules invalidate product assumptions; high / not yet researched | Product owner+backend | DEC-005/006 before M8; Apple-verified purchases and durable local ledger/store testing; Open |
 | RISK-008 | UI passes tests while visual/touch/VoiceOver/large-text state is unusable; high / plausible | QA | Matched gallery, actual input/accessibility matrix and device clips; TASK-057; Open |
 | RISK-009 | Long-run world/finance/migration growth corrupts careers or stalls calendar; high / unmeasured | Backend+QA | TASK-052/058 deterministic/property/long-run/corruption recovery; Open |
 | RISK-010 | First journey only routes to incomplete decision UI or defers account mutation; high / addressed in plan, unverified implementation | iOS+QA | TASK-030 genuine handlers and FIX-J02/04 required before TASK-031; Open until runtime evidence |

@@ -1,12 +1,14 @@
 # Local Swift delivery plan
 
-Current authority is [DEC-014](../contracts/local-swift-game-engine.md): the full game runs on-device in Swift, with no gameplay/save/load API dependency. Start with [the first local playable assignment](local-first-playable-assignment.md), [PHP-to-Swift module inventory](php-to-swift-port-inventory.md), [Swift source plan](local-swift-source-plan.md), [revised 61-task/183-criterion backlog](backlog.md), [current roles](assignments.md), [local journey](first-journey-and-qa.md) and [decisions/risks](decisions-and-risks.md).
+Current authority is [DEC-015 Architect and Apple-only boundary](../contracts/native-architecture-governance.md) alongside [DEC-014](../contracts/local-swift-game-engine.md): the full game runs on-device in Swift, with no gameplay/save/load API dependency. Start with [the first local playable assignment](local-first-playable-assignment.md), [PHP-to-Swift module inventory](php-to-swift-port-inventory.md), [Swift source plan](local-swift-source-plan.md), [revised 61-task/183-criterion backlog](backlog.md), [current roles](assignments.md), [local journey](first-journey-and-qa.md) and [decisions/risks](decisions-and-risks.md).
 
 The original game/visual scope and immutable reference remain unchanged. [Verbatim old authored documents](history/hybrid-v1/README.md) and existing prototype QA records remain historical. The old criterion scorecard does not measure the new local engine; no new completion percentage has been assigned. Independent QA must verify actual Swift simulation, local transactions, offline execution and device behavior before acceptance.
 
-# Delivery manager's first assignment — The Gaffer Apple game
+# Historical initial planning record — The Gaffer Apple game
 
-**Current product override DEC-013:** native Sign in with Apple only; verified new app accounts are active automatically and receive500 load-game credits once from an atomic server ledger grant. No manual approval or app password flow; existing blocked/deleted identities and balances are preserved. See [Apple sign-in contract and dispatch](apple-sign-in-contract.md). Historical password/approval evidence is reusable infrastructure, not final Apple sign-in acceptance.
+All subsections below record the earlier planning state. They do not authorize server authority, report current implementation readiness or override DEC-014/015. Current assignments, commits and QA records govern active delivery.
+
+**Historical DEC-013 wording, superseded for server/account/ledger authority by DEC-014/015:** native Sign in with Apple only; verified new app accounts are active automatically and receive500 load-game credits once from an atomic server ledger grant. No manual approval or app password flow; existing blocked/deleted identities and balances are preserved. See [Apple sign-in contract and dispatch](apple-sign-in-contract.md). Historical password/approval evidence is reusable infrastructure, not final Apple sign-in acceptance.
 
 
 **Revision:** 1.0, 7 December 2026. **Status:** baseline committed, team active and bounded delivery slices being committed and integrated. Full task acceptance remains evidence-gated. The delivery manager has started and produced this planning baseline. No developer implementation, runtime QA, integration branch, app build or release is claimed complete.
@@ -29,7 +31,7 @@ The package turns the current full game, manual, visual and migration specificat
 
 Complete independent criteria review (TASK-001), establish reproducible iOS baseline and isolated workspaces (TASK-002), record support/environment/budget evidence needs (TASK-003), and agree actual contracts and deterministic fixtures (TASK-004/005). The product owner has now authorized committing the completed plan and starting the team; activate the immediate iOS/backend/QA packets after that baseline commit, recording actual dispatch and readiness without requesting duplicate blanket approval. Material platform/store choices remain owned gates; they did not prevent this backlog being produced.
 
-Source precedence, complete player scope, green/Retro look, fixed longer highlights, compact routine full-time flow, free saved-state refresh, different system clocks and batch-only live changes remain explicit criteria. Backend feature tasks mean verify/reuse current authoritative behavior and address demonstrated Apple gaps; they do not start a duplicate engine project.
+Source precedence, complete player scope, green/Retro look, fixed longer highlights, compact routine full-time flow, free saved-state refresh, different system clocks and batch-only live changes remain explicit criteria. The earlier backend-task interpretation below is historical. Current domain work translates actual rules into Swift, with PHP used only for development parity; no production game or account backend is authorized.
 
 Current execution: [continuous coordination and slice commits](coordination.md), [dispatch queue](dispatch-queue.json), [independent QA](../qa/README.md), [API contracts](../contracts/README.md) and [application foundation](../../app/README.md).
 

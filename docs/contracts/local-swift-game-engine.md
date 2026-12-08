@@ -4,9 +4,11 @@ Status: explicit product-owner architecture correction, 8 December 2026. This de
 
 ## Required runtime boundary
 
+DEC-015 adds [Architect design authority and the Apple-only external boundary](native-architecture-governance.md). All production game data and its database/persistent store reside on-device.
+
 All football and career rules execute on the device in Swift: world generation, legal selection and assistant/AI decisions, match simulation and reports, CPU results and tables, fixtures/calendar/cups/seasons, finances, transfers/contracts/academy, board/jobs/development, saves, loads and the local credit balance. PHP is a read-only parity oracle and source specification. It is not a production gameplay dependency.
 
-An already established local account must be able to create and play careers, settle weeks, make supported decisions, save, load and restart with networking disabled. There is no gameplay POST/GET, remote save/head, per-load API debit or mandatory cloud synchronization. Apple sign-in is a separate initial account/identity step. Optional store purchase/restore may use Apple services at that explicit step; previously verified local entitlements do not require a per-action network check. Cloud sync is not selected and needs separate scope.
+An already established local account must be able to create and play careers, settle weeks, make supported decisions, save, load and restart with networking disabled. There is no gameplay POST/GET, remote save/head, per-load API debit or mandatory cloud synchronization. Apple sign-in is a separate initial account/identity step using Apple services directly; no custom account API or remote application-server verification is allowed. Optional store purchase/restore may use Apple services at that explicit step; previously verified local entitlements do not require a per-action network check. Cloud sync is not selected or authorized; future scope cannot imply a non-Apple external service exception.
 
 Swift owns domain state and transactions. The existing green UI and actual Retro renderer may be reused as an interim view layer over local Swift projections/reports. JavaScript presentation never supplies goals, cash, standings, credits or accepted save state. A new bridge must call local Swift services directly; forwarding to existing SessionBroker/gameplay HTTP is not a Swift engine implementation.
 
@@ -30,6 +32,6 @@ A successful RNG port, catalogue loader, boot screen, renderer replay or API wra
 
 ## Delivery and evidence disposition
 
-Keep the delivery manager, iOS/Swift developer, PHP/domain parity developer and independent QA roles. Freeze small file scopes, run meaningful parity/offline tests, independently review and locally commit each completed implementation/fix/verification slice. No push, deployment or release is implied.
+Use five roles: Architect, delivery manager, iOS/Swift developer, PHP/domain parity developer and independent QA. Significant native interface/storage/trust/lifecycle designs are checked by the Architect before dependent implementation or promotion; independent QA still verifies execution. Preserve safely completed in-flight slices and historical evidence. Freeze small file scopes, run meaningful parity/offline tests, independently review and locally commit each completed implementation/fix/verification slice. No push, deployment or release is implied.
 
 The previous hybrid four-friendly/inbox/restart checks prove that prototype's UI/transport behavior. They do not establish the selected on-device engine. The old criterion scorecard is historical; its percentages are not local-native app completion. The revised backlog keeps stable task/criterion IDs, explicitly records architecture amendments and requires local evidence reassessment.

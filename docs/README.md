@@ -3,7 +3,7 @@
 **Current user architecture DEC-014:** [all game logic runs on-device in Swift](contracts/local-swift-game-engine.md), including simulation/AI, progression, local 500-credit wallet and local saves/loads. No gameplay API or required cloud sync. Start with [the current local assignment](delivery/local-first-playable-assignment.md) and [PHP-to-Swift inventory](delivery/php-to-swift-port-inventory.md). Existing hybrid checkpoints are historical prototype evidence, not a native game engine.
 
 
-**Earlier account amendment (read under DEC-014 local authority):** [DEC-013 Apple sign-in](delivery/apple-sign-in-contract.md) overrides older native approval/password wording: Sign in with Apple only, new verified app accounts active automatically and500 server-ledger load-game credits once; no purchase needed to begin. Existing balances/web approval policy are unchanged. Team implementation is active; [checkpoint028](delivery/connected-career028-checkpoint.md) records the latest controlled inbox/fourth-friendly and restart evidence. Full acceptance and release gates remain in [delivery status](delivery/registers.md).
+**Earlier account amendment (read under DEC-014/015 local authority):** [DEC-013 Apple sign-in](delivery/apple-sign-in-contract.md) overrides older native approval/password wording: Sign in with Apple only, new verified app accounts active automatically and 500 local-ledger load-game credits once; no purchase needed to begin. Existing balances/web approval policy are unchanged. Team implementation is active; [checkpoint028](delivery/connected-career028-checkpoint.md) records the latest controlled inbox/fourth-friendly and restart evidence. Full acceptance and release gates remain in [delivery status](delivery/registers.md).
 
 
 **Baseline:** 7 December 2026. **Target:** complete iPhone, iPad and Mac player experience with close parity to the current web game. **Status:** local Swift architecture rebaseline and real port implementation; prior prototype evidence is retained, with local-engine and full-game acceptance open.
@@ -12,7 +12,7 @@ Start with the [full game specification](The_Gaffer_iOS_Game_Spec.md), then the 
 
 ## Development team
 
-The [agentic development team and working agreement](The_Gaffer_Agentic_Development_Team.md) defines the delivery manager, iOS developer, backend developer and independent QA roles, shared records, isolated working, handoffs, acceptance gates and milestone reporting. The [supplied original plan](reference/Agentic_Development_Team_Original.txt) is preserved verbatim. The delivery manager has been started on the first assignment, with an independent QA planning review. Developers are delivering isolated reviewed slices; current status and limits are in the delivery register.
+The [agentic development team and working agreement](The_Gaffer_Agentic_Development_Team.md) defines five roles: Architect design authority, delivery manager, iOS/Swift developer, backend/domain parity developer and independent QA, shared records, isolated working, handoffs, acceptance gates and milestone reporting. The [supplied original plan](reference/Agentic_Development_Team_Original.txt) is preserved verbatim. [DEC-015](contracts/native-architecture-governance.md) requires significant bounded design checks and the on-device database/Apple-only external-service boundary. No custom account/game API is permitted. Developers are delivering isolated reviewed slices; current status and limits are in the delivery register.
 
 ## Delivery backlog and coordinated assignments
 

@@ -1,6 +1,6 @@
 # The Gaffer — local Swift delivery and parity acceptance
 
-[DEC-014](contracts/local-swift-game-engine.md) is the explicit user architecture: every game rule, simulation/AI, career/economy, local save/load and credit effect runs on-device in Swift. PHP is a development parity oracle only. Initial Apple identity and explicit optional purchases are separate steps, never per-action game dependencies. The complete original game, five sixteen-club playable divisions and Retro feel remain required.
+[DEC-014](contracts/local-swift-game-engine.md) is the explicit user architecture: every game rule, simulation/AI, career/economy, local save/load and credit effect runs on-device in Swift. PHP is a development parity oracle only. [DEC-015](contracts/native-architecture-governance.md) adds Architect design authority and requires the complete production database/persistent data on-device, with external calls only to Apple identity/App Store services and no custom account API. Initial Apple identity and explicit optional purchases are separate steps, never per-action game dependencies. The complete original game, five sixteen-club playable divisions and Retro feel remain required.
 
 ## Delivery sequence
 
@@ -25,6 +25,6 @@ The local account starts with 500 credits once, limited ordinary load consumes o
 
 ## Verification and closure
 
-For each bounded slice freeze exact source/resource/schema/seed inputs, implement and run meaningful parity/boundary checks, independently verify the integrated candidate, and commit all source/tests/resources/docs. Run actual offline UI and process restart, with unchanged accepted state/ledger and no gameplay HTTP invocation. Physical-device, accessibility, performance, StoreKit, live Apple, long-career and release gates remain separate; no missing run is marked passed. No push/deploy/submission is implied by local development authorization.
+For each bounded slice obtain a focused Architect check for significant interface/storage/trust/lifecycle designs, then freeze exact source/resource/schema/seed inputs, implement and run meaningful parity/boundary checks, independently verify the integrated candidate, and commit all source/tests/resources/docs. Run actual offline UI and process restart, with unchanged accepted state/ledger and no gameplay HTTP invocation. Physical-device, accessibility, performance, StoreKit, live Apple, long-career and release gates remain separate; no missing run is marked passed. No push/deploy/submission is implied by local development authorization.
 
 Historical plans and prototype observations remain in the [verbatim archive](delivery/history/hybrid-v1/README.md) and QA records; they do not establish local-native completion. Never modify the 199 immutable source references to hide a parity mismatch. A later source refresh requires a new explicit version/hash manifest.
