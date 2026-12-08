@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "reviewer": "root independent of backend author",
+  "source_base": "1a49933aa044f568484566f9dcf01495b24c47b7",
+  "source_files": {
+    "web/backend/app/Domain/Football/Match/FirstLeagueReportIdentity.php": "274fee365c9f372316bce0dbed2f09fda52746cab2293ae9a9064e39c63ba44e",
+    "web/backend/tests/Unit/Domain/Football/Match/FirstLeagueReportIdentityTest.php": "7a3bc1469335dd22d8c43aff5cb971b8db0acc8e2ae162d5ec6548ba8487003f",
+    "web/contracts/first-league-report-identity-vectors.json": "6e1ac201ad8d26ff6ea69fa241f30e756202acd0d71376760b60443a62e62b14",
+    "web/docs/runbooks/first-league-report-identity.md": "a0032ea9a5e891c268b203288986c1746d73b50479f7be8d72283cf7a9086b8f"
+  },
+  "source_review": "No blocker in bounded unwired supplied-state candidate/report helper; original owned prestate/financial authority and all production readers remain future gates.",
+  "executed": {
+    "command": "php -d memory_limit=512M vendor/bin/phpunit --do-not-cache-result tests/Unit/Domain/Football/Match/FirstLeagueReportIdentityTest.php tests/Unit/Domain/Football/Match/MatchReportIdentityTest.php",
+    "exit_code": 0,
+    "tests": 43,
+    "assertions": 110,
+    "duration_ms": 27,
+    "tool_completion_chunk": "b1a414"
+  },
+  "independent_static_checks": {
+    "all_four_hashes_before_after_match": true,
+    "two_action_report_preimages_recomputed": true,
+    "tracked_existing_source_unchanged": true,
+    "helper_unwired": true
+  },
+  "limits": [
+    "Supplied synthetic worlds only; no operation authorization or original pre-row ownership proof.",
+    "No engine/DB/HTTP/native/UI/MySQL or league runtime activation.",
+    "Separate runtime must classify valid ineligibility409 versus corrupt saved state503 without parsing helper messages."
+  ],
+  "observed_source_defects": []
+}
