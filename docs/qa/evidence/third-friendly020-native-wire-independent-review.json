@@ -1,0 +1,72 @@
+{
+  "status": "PASS: independent source and actual actor-execution artifact audit",
+  "attribution": "Backend delivery actor executed coordinator-approved native parent; independent QA source/data audit and CLI negative only, no compile/HTTP rerun",
+  "candidate_base": "609d5fb63ffd5b6e26cf0f32bae9d8147999fd63",
+  "final_four_files": {
+    "app/apple/NativeAppleWireTests/SignedAppleWireProbe.swift": "6ed75e597e5bc1a8194330427e4167574544e12b83f836665e150b645f62f7be",
+    "app/tools/test_signed_apple_wire.py": "fd836ae73a8c3d30a4c2587177a1a7a63a7dc9b6ac502eb8b3cff711e118c7d7",
+    "app/apple/NativeAppleWireTests/README.md": "5950b498d9f9466cd88b443fa38e5beb2290b044f23aa7535f627fc5f58179af",
+    "app/apple/NativeAppleWireTests/third-native-wire-evidence.json": "934c63f00aea0f47c36d570ec3f55951d99c12762838624a4073a59b924c1561"
+  },
+  "execution_time_readme_sha256": "0b932d05741c038394bcb72147172f5f2db626a92808210de8598f5f07f62ed3",
+  "independent_source_checks": [
+    "Finalthree source hashes exact before actualrun; AST PASS",
+    "CLI--third-friendly withoutFIX rejects exit2 before evidence/fixture",
+    "Additive thirdimpliessecond; protected existing mode branches reviewed without old39/59/87 reruns",
+    "Preacceptance proof-only queue oracle hardened to CFBoolean every owned/expired/reviewflag +integer count; no product/oldexecutedfailure claimed",
+    "Exact owned schedule/fullreport/compacttimeline/pointer/ack/history/ledger/version/currentwallet and rawqueue assertions reviewed"
+  ],
+  "actual_observed_artifacts": {
+    "native_checks": 109,
+    "prior87_check_names": "Exact ordered subsequence retained",
+    "third_cycle": {
+      "action_count": 28,
+      "active_pointer_revision": 3,
+      "closing_credits": 499,
+      "competition_round": 3,
+      "fixture_index": -2,
+      "frame_count": 458,
+      "original_intent_sha256": "85fbbea2c3c4a7f01e5d469c1c55886167f41ba2b357398fad7ac8f836a3de28",
+      "original_operation_id": "fdd4d168-3fb6-4d4a-b378-3b15e8c39f1d",
+      "result_version": 11,
+      "saved_version": 12,
+      "second_academy_choice": "signed"
+    },
+    "backend_balance": 499,
+    "backend_saved_version": 12,
+    "registration_grants": [
+      {
+        "amount": 500,
+        "balance_after": 500
+      }
+    ],
+    "parent_exit": 0,
+    "completion_tool_chunk": "ec713e",
+    "completion_call_id": "call_9fc2b001c7ee481cbd540a82ad9b5f04",
+    "cleanup": "Recovered exact retained final parentexit0/stdoutPASS, emitted only after fixture.wait0 and cleanupguard; no duplicate run"
+  },
+  "independent_fingerprints": {
+    "native_sources": 52,
+    "fixture_backend_sources": 40,
+    "match_runtime_sources": 22,
+    "weekly_runtime_sources": 6,
+    "decision_runtime_sources": 9,
+    "dependency_and_generated_artifacts": 15,
+    "installed_lock_versions_source_dist_refs": 120,
+    "backend": "Clean physical detached0317b7c74a33a9122daab969e173130aba3d3707; allpins currentexact"
+  },
+  "package_extraction": "Native/effects/provenance/parentcompletion equal originalraw001; four artifactpins exact; structuralprivacy scan no key/cookie/password/raw-world/privatecontainerpath fields",
+  "raw_artifact_sha256": {
+    "native.json": "140d8bc2c3dcb6c3dd52f308a0d5d254f3f914b8b6e752656f4464a9183490fa",
+    "backend.json": "aa204a170d6656c9e30979b632e8e38a032fc4ec732c62f662ded33e37985f10",
+    "source.json": "7db64fd402687bb603371114dab421cab64b28ad062dcc42d1615dfa23c3eb31",
+    "parent-completion.json": "12652cdc7a080f5e433b463b9e37e52d667feb95951a43bdf59865b2a8be1da7"
+  },
+  "distinctions": [
+    "Actual native SIGN10 path third458frames/28actions differs from HTTP/clientRELEASE10 path495/30",
+    "Actual nativeJSON does not export numeric score; none borrowed from clientfixture",
+    "Normal wire parent does not measure physical HTTP attempts; no no-resend or one-physical-request claim",
+    "Fresh controllers in one process/memorycredentials; not processloss/Keychain/watchedUI/liveApple/device/MySQL/fulljourney"
+  ],
+  "findings": []
+}

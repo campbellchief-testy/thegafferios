@@ -1,0 +1,6 @@
+Independentsource/extractionaudit, no nativeHTTP rerun
+CLI--third-friendly withoutFIX exit2 before evidencecreation; PythonAST PASS
+Actualactor native109checks PASS; recoveredparenttoolchunkec713e exit0/stdoutPASS109/499 afterfixtureexitguard
+52native+40fixturebackend+22match+6weekly+9Decision+15deps-dist hashes exactcurrent;120installed refs matchlock; clean detached0317
+Final4package hashes and rawpayloads/artifactpins exact; privacy structural scan PASS
+Prior87 assertion names orderedsubsequence of actual109; unchangeddefault39/FIX59 notrerun
