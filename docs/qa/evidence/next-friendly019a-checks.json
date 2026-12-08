@@ -1,0 +1,33 @@
+{
+  "attribution": "Independent QA source review and focused execution",
+  "result": "PASS pure supplied-snapshot consistency scope",
+  "phpunit": {
+    "command": "cd web/backend && php vendor/bin/phpunit tests/Unit/Domain/Football/Match/FriendlyReportIdentityTest.php tests/Unit/Domain/Football/Match/MatchReportIdentityTest.php",
+    "passed": 41,
+    "assertions": 54,
+    "duration_ms": 18,
+    "exit_code": 0,
+    "application_database_engine_booted": false,
+    "warning": "Default PHPUnit result-cache write denied by sandbox; test runner completed all cases successfully. No application defect inferred."
+  },
+  "class_provenance": "ReflectionClass reports FriendlyReportIdentity and existing MatchReportIdentity files in the new gaffer-nextfriendly019 checkout",
+  "goldens": "Python independently recomputed both synthetic action and report SHA256 preimages, all four digests exact",
+  "coverage": [
+    "Strict index integer -4/slot0/round1 and -3/slot1/round2 only",
+    "Wrong/missing/associative/moved slots rejected",
+    "Family/date/home-away/clubs/result/engine/seed/action consistency rejected when mismatched",
+    "First report identity unchanged after second present; input not mutated",
+    "Consistent replacement changes fingerprint and can pass: explicit trust-boundary test"
+  ],
+  "criteria_clarifications": [
+    "Helper has no account/original row/UUID/canonical intent/header/checksum and cannot establish immutable operation provenance. A self-consistent current-head replacement is not rejected by this helper; future receipt integration must bind original owned snapshot and compare metadata/effect.",
+    "Pure selection does not prove sequencing: first match/weekly acknowledgement, required queues cleared and absence of pending financial operations remain future admission gates.",
+    "MatchSummaryService timeline[0] and WeeklyAccountsReceiptService independent report/results[0] require separate reviewed changes, alongside MatchReceiptService. No first-timeline/second-metadata mix allowed."
+  ],
+  "not_accepted": [
+    "Production writer/request/route/OpenAPI widening",
+    "Actual second-match or weekly simulation/controller/HTTP/native dispatch",
+    "Crash-safe source-cycle rotation/native DTO/client capability",
+    "Real Apple provider, Keychain/device, full journey or release"
+  ]
+}

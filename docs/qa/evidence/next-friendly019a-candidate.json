@@ -1,0 +1,24 @@
+{
+  "packet": "NEXT-FRIENDLY-019A",
+  "scope": "Four new unwired pure helper/test/vector/contract files only",
+  "checkout": "/Users/lukecampbell/.codex/worktrees/gaffer-nextfriendly019/thegafferweb",
+  "branch": "delivery/next-friendly019-core",
+  "base": "065f79e882de72d4b3fca6e5a9f435cd1de97740",
+  "files": {
+    "web/backend/app/Domain/Football/Match/FriendlyReportIdentity.php": "88e078e4ed23c3b85a98942f6983a6fa80d9d3f82b39d25734b4bc4fe3e20ad4",
+    "web/backend/tests/Unit/Domain/Football/Match/FriendlyReportIdentityTest.php": "73f3a4f6c8797bc952520397076212cd55b8bfe6395964a3f1fd911f36fd4cba",
+    "web/contracts/friendly-report-identity-vectors.json": "492ff3e97994eb1acbd7c2d8c5fdf2048f50097f967ca91de736349a57e4919c",
+    "web/docs/runbooks/next-friendly-report-identity.md": "4291f660a9c4cf0cd6bcf24770f3fc4851fecf42c5d284c8c55b17a57c61b686"
+  },
+  "unchanged_runtime_and_canonical_sources": {
+    "web/backend/app/Domain/Football/Match/MatchIntentCanonicalizer.php": "c0c850d5fb3a67d0848e81dfd42846e00400d645b1f6bb85f298642029acb9de",
+    "web/backend/app/Domain/Football/Match/MatchReportIdentity.php": "2b0866e5ac2ae71a7aae81a5808877a98de47c142e1a7c99c8820cbefb70a27f",
+    "web/backend/app/Application/Careers/MatchReceiptService.php": "0f6a887e12f69735f278bbdb57c1ddd11190193279620a9b73442080670853a5",
+    "web/backend/app/Application/Careers/MatchSummaryService.php": "76a81ec356289ff9078b0f0fd00c2c08eaa4b81347c8b8964a03867de35df351",
+    "web/backend/app/Application/Careers/WeeklyAccountsReceiptService.php": "36f7c6eefdcc49626656ecbbf5fb601811dbc2707c747ee75873536ff8e05aea",
+    "web/backend/app/Application/Careers/PlayMatchService.php": "7977528d36cb65e645d80fbdaafda52e98f64e22a503746ff0eafb6783d1f59d"
+  },
+  "authoritative_contract_review": "workspace work/next-friendly019/read-only-contract-review.md",
+  "candidate_manifest": "workspace work/next-friendly019/backend-core-candidate.json",
+  "candidate_manifest_sha256": "4bdc142f4a3ab6e5ffad6d70f6f1fd767864a65421a0151f4fd8525e9d6be378"
+}
