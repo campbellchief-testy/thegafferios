@@ -1,0 +1,110 @@
+{
+  "status": "PASS: independent audit of actor/coordinator actual headless native process proof",
+  "execution_attribution": "iOS delivery actor executed committed parent; independent QA read-only source/evidence audit, no rerun",
+  "package_files": [
+    {
+      "path": "docs/qa/pending-match021-http-proof.md",
+      "sha256": "b8da2ef9057215fe9b982638a3cbdfb49a6368058eb4edcded74fb7edfe31b78"
+    },
+    {
+      "path": "docs/qa/evidence/native-pending-match021-http.json",
+      "sha256": "af1511629a3493ec9cc128c347efcaa621f445e6016cb4d4f93f5a52d2af17d9"
+    }
+  ],
+  "actual_native_revision": "4b2254d687791d4b990dda8a4d1ac8b9ce661215",
+  "actual_backend_revision": "13be5b88c68508971955ac5f4587f9fe91d30168",
+  "scenarios": [
+    {
+      "name": "before-forward",
+      "physical_counts": {
+        "match_attempts": 1,
+        "match_forwards": 0,
+        "match_drops": 1,
+        "load_attempts": 1,
+        "load_forwards": 1,
+        "unexpected_resends": 0,
+        "withheld_bytes": 0
+      },
+      "process_exits": [
+        -9,
+        0,
+        0
+      ],
+      "original_operation_id": "d8bbe1f2-ee3f-4da3-8c64-bc1544f73abf",
+      "intent_sha256": "d0519a6195371af492b0a9d097cb6611abe3fd07cb846dd8cb5caf9e3b85ce17",
+      "submission_sha256": "c40a4b672dc97e991f6cf644ee4c1d2e2274380e11f2c506a86ac02cac854bc0",
+      "final_head": 2,
+      "balance": 499,
+      "grant_count": 1,
+      "checks_in_final_success_events": 22,
+      "call_count": 35
+    },
+    {
+      "name": "after-commit",
+      "physical_counts": {
+        "match_attempts": 1,
+        "match_forwards": 1,
+        "match_drops": 1,
+        "load_attempts": 1,
+        "load_forwards": 1,
+        "unexpected_resends": 0,
+        "withheld_bytes": 268008
+      },
+      "process_exits": [
+        -9,
+        -9,
+        0
+      ],
+      "original_operation_id": "6c55abcc-6258-46ea-b808-1db3ebc7d2a5",
+      "intent_sha256": "c406a3b0a26c2cf00779db4fa58ce3027c90aa46330f1d3725626ceff868b7b3",
+      "submission_sha256": "174012c30812a3728e4c671fbd3e787e26a05f80ca6c95d9812e84ddb17f9b8f",
+      "final_head": 3,
+      "balance": 499,
+      "grant_count": 1,
+      "checks_in_final_success_events": 27,
+      "call_count": 65
+    }
+  ],
+  "derived_totals": {
+    "native_processes": 6,
+    "actual_exit_minus9": 3,
+    "relay_calls": 100,
+    "physical_match_requests": 2,
+    "upstream_match_forwards": 1,
+    "unexpected_resends": 0
+  },
+  "independent_verification": [
+    "Same original UUID/canonical digest/submission hash and exact journal hashes across fresh executable boundaries; all pre-ack milestones acknowledgedfalse",
+    "Third-process Resume/valid-format Confirm rejected before new Check; failed503/malformed observations invalidate older authority; revoked view/outsider404/account epoch guards recorded",
+    "Observed positive report identity equals final explicit-ack recovered identity; compact action/summary hashes recorded, no reconstructed frames claim",
+    "55 native/test and297 backend source pins match current bytes; selected backend clean exact13be and physical loader metadata",
+    "11 loader/package metadata before/after/current pins,120 installed versions/source/dist refs match lock;5 approved ignored generated artifacts exact",
+    "Package counters/calls/milestones/private effect snapshots exact raw003; only PID/process ordinal sanitization changes",
+    "Public JSON structural scan excludes credential/key/cookie/raw-world/native-command-root fields or absolute container paths",
+    "Per-case one real500 grant and single load\u2192499; beforeforwardhead2/noeffects, aftercommithead3/financialhashes unchanged fromload; DB never recovery authority",
+    "Parent source gates PASS after clean fixture exit/group teardown; binary hash is actor-recorded, not independently recompiled"
+  ],
+  "artifact_sha256": {
+    "work/pending-match021-http-003/result.json": "6dae2aa8a1dd1cc8964eec6db3866626e257ae6bfd1d7f1b090e435904a0841c",
+    "work/pending-match021-http-003/source.json": "5671654825e083ef01e9b449b575d9e3c4073fbef7ad7b4f1c1156793ed17ab9",
+    "work/pending-match021-http-003/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/pending-match021-http-003/before-forward/result.json": "6903c8386eccf66d39a4bb339f27b2552e990773d0232e45045cd2e7fa13256c",
+    "work/pending-match021-http-003/after-commit/result.json": "049c769cdccb4e9696723125104a69e4d4cbc99d1051831b4d7aeba1c5d6048a",
+    "work/pending-match021/runtime-dependencies-before.json": "48978fb52d9391e13a5834315aa0cb652e2a7b224de8027c3c58cfd3b6be9b83",
+    "work/pending-match021/runtime-dependencies-after.json": "daf14bb032644c3b84f99f3d9cad72d869c6f63e419439667f521af5e2c9ca79",
+    "work/pending-match021/frontend-prerequisite-copy.json": "7a7d0ef13800560ff819cc3a2c221fdd76d09c4d1fca6ba7a820abec9f881963"
+  },
+  "earlier_attempts": [
+    "001 prerequisite failure before fixture startup: missing ignored frontend index; approved exact-source five-file generated copy, no product mutation",
+    "002 beforeforward passed; committed case stopped in test outsider auth because logout clearedCSRF and harness lacked bootstrap. One-call corrected4b2254d;003 full rerun, no product bug claim"
+  ],
+  "limits": [
+    "Headless actual Foundation/Security/private broker and real Laravel HTTP with signed synthetic Apple provider; no live Apple authorization.",
+    "Memory credentials and explicit fresh same-subject authentication in new executable processes; not Keychain or installed-app restart.",
+    "No WebKit trusted-frame/UI/reinstall/physical-device/power-loss acceptance.",
+    "Before-forward record remains unresolved until controlled teardown; no product reset/new command.",
+    "Private DB head/grant/balance/table hashes are independent effects oracles, never recovery authority; no per-snapshot row-count claim.",
+    "Lost original response recovers honest compact summary, without reconstructed frames or watched replay."
+  ],
+  "findings": []
+}
