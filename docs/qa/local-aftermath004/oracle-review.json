@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "reviewer": "delivery_manager, independent of source authors",
+  "verdict": "PASS bounded development parity / helper slice",
+  "packet": "LOCAL-AFTERMATH004 actual source transitions",
+  "source_commit": "7acb1a51206429cfd612fe7fbaa88def81bccac2",
+  "main_source_commit": "0f5f7c1b05bb7599fe1d73f1955398e3166de6af",
+  "scope": [
+    {
+      "path": "app/tools/capture_local_aftermath_oracles.php",
+      "sha256": "8b89cfd06efdad3d61ea15c71d16bc745fdc7a2940fa10f5948d4a2ed7a1ea36",
+      "bytes": 24725
+    },
+    {
+      "path": "fixtures/local-aftermath004/aftermath-weekly-v1.json",
+      "sha256": "4fae5e14e61b0be8625884108fb3206229ef1acdc8616be4ba36210823800ad7",
+      "bytes": 18567527
+    },
+    {
+      "path": "fixtures/local-aftermath004/README.md",
+      "sha256": "e77b1403f64ec6b5f8785016d22ca9f07b762e84c6f0e9e3fce2d9d051b36c0c",
+      "bytes": 9588
+    }
+  ],
+  "static_audit": {
+    "result": "PASS",
+    "scope_files": 3,
+    "source_pins": 87,
+    "normal_case_count": 3,
+    "helpers": 13,
+    "countries": 268,
+    "all_full_and_section_hashes": true,
+    "three_original_normative_cases_unchanged": true,
+    "derived_changed_counts": [
+      2,
+      3,
+      3,
+      6
+    ],
+    "float_counts": [
+      0,
+      0,
+      0
+    ],
+    "old_fixture_byte_retained": true,
+    "all_three_original_cases_and_nine_helpers_unchanged": true,
+    "physical_packages_exact_lock_version_source_dist": 120
+  },
+  "actual_replay": {
+    "result": "PASS",
+    "checks": [
+      {
+        "name": "verify",
+        "exit_code": 0,
+        "elapsed_seconds": 5.82,
+        "stdout": "{\"result\":\"verified\",\"fixture_sha256\":\"4fae5e14e61b0be8625884108fb3206229ef1acdc8616be4ba36210823800ad7\",\"bytes\":18567527,\"cases\":3,\"countries\":268,\"source_pins\":87,\"peak_memory_bytes\":148602880}",
+        "stderr": ""
+      },
+      {
+        "name": "fresh-repeat",
+        "exit_code": 0,
+        "elapsed_seconds": 5.767,
+        "stdout": "{\"result\":\"captured\",\"fixture_sha256\":\"4fae5e14e61b0be8625884108fb3206229ef1acdc8616be4ba36210823800ad7\",\"bytes\":18567527,\"cases\":3,\"countries\":268,\"source_pins\":87,\"peak_memory_bytes\":148602880}",
+        "stderr": ""
+      },
+      {
+        "name": "mismatch-nonwriting",
+        "exit_code": 1,
+        "elapsed_seconds": 5.958,
+        "stdout": "",
+        "stderr": "RuntimeException: Aftermath fixture differs from actual PHP capture."
+      },
+      {
+        "name": "memory-guard",
+        "exit_code": 1,
+        "elapsed_seconds": 0.039,
+        "stdout": "",
+        "stderr": "RuntimeException: Requires64-bit PHP with memory_limit=512M."
+      }
+    ],
+    "fresh_capture_byte_identical": true,
+    "mismatching_fixture_nonwriting": true,
+    "fixture_sha256": "4fae5e14e61b0be8625884108fb3206229ef1acdc8616be4ba36210823800ad7",
+    "source_owners": "backend_developer",
+    "reviewer": "delivery_manager"
+  },
+  "source_review": [
+    "Actual unkeyed PlayMatchService invoked through11 real dependencies in hard-guarded fresh SQLite :memory: with only career/head/snapshot tables. No accounts/auth/wallet/receipt/API rule substitutes.",
+    "Actual pure EconomyService.processWeeklyTick invoked once after each actual match; full three resulting football states and reports retained.",
+    "Source float paths record PHP type/bits/canonical wrapped bytes, all zero; ICU countries/order/version pinned."
+  ],
+  "history": [
+    "Initial281e capture and manifest retained workspace-only; full three cases and first nine helpers are unchanged in corrected4fae capture.",
+    "Independent review required numeric provenance plus nonvacuous derived U18/legacy-clock/fitness cases; four added helper controls change2/3/3/6players."
+  ],
+  "limits": [
+    "PHP is development oracle only, never installed gameplay.",
+    "Three normal/derived transitions and helper controls do not exhaust monthly/forced-sale/season or all input branches.",
+    "Pure weekly settlement is not an atomic once-only operation; local storage/integration remains open."
+  ]
+}
