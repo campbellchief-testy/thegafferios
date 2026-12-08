@@ -8,6 +8,7 @@ import type {
 } from "react";
 import "./PlayerGame.css";
 import { createReadOnlyPlayerGame, disconnectedPlayerGame, type PlayerGamePlatform } from "../platform/playerGamePlatform";
+import type { DecisionStatus, ClubDecision, ClubDecisionInput } from "../platform/nativeClubDecisions";
 import { weeklyFinanceReport as mapWeeklyFinanceReport, type WeeklyStatus } from "../platform/nativeWeeklyAccounts";
 import type { NativeMatchStatus, CompactMatchSummary, FirstFriendlySelection } from "../platform/nativeFirstFriendly";
 import { coherentCareerRead, scopedGameStorage, type CareerLoadStatus } from "../platform/nativeCareerLoad";
@@ -1106,6 +1107,13 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
   const loadCapability = platform.careerLoad;
   const matchCapability = platform.firstFriendly;
   const weeklyCapability = platform.weeklyAccounts;
+  const decisionCapability = platform.clubDecisions;
+  const [nativeDecision, setNativeDecision] = useState<DecisionStatus | null>(null);
+  const [decisionRecoveryCareer, setDecisionRecoveryCareer] = useState<Career | null>(null);
+  const [decisionResult, setDecisionResult] = useState<ClubDecision | null>(null);
+  const [decisionBusy, setDecisionBusy] = useState(false);
+  const decisionBusyRef = useRef(false);
+  const decisionOwnsStage = nativeDecision && ["unknown", "confirmed", "unavailable"].includes(nativeDecision.phase);
   const [nativeWeekly, setNativeWeekly] = useState<WeeklyStatus | null>(null);
   const [weeklyRecoveryCareer, setWeeklyRecoveryCareer] = useState<Career | null>(null);
   const [nativeMatch, setNativeMatch] = useState<NativeMatchStatus | null>(null);
@@ -1743,6 +1751,9 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
   }
 
   async function openCareer(item: Career, restoreOffice = false) {
+    setDecisionResult(null);
+    setNativeDecision(null);
+    setDecisionRecoveryCareer(null);
     setWeeklyFinanceReport(null);
     setWeeklyRecoveryCareer(null);
     setNativeWeekly(null);
@@ -1754,6 +1765,16 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     }
     try {
       if (!loadCapability) throw new ApiRequestError(403, "Career loading requires saved-load recovery on a verified native connection.");
+      if (decisionCapability) {
+        const decision = await decisionCapability.status(item.id);
+        if (!mounted.current) return false;
+        setNativeDecision(decision);
+        if (["unknown", "confirmed", "unavailable"].includes(decision.phase)) {
+          setDecisionRecoveryCareer(item);
+          setStatus("Saved Club Decisions take priority. Use saved decision recovery to continue for free.");
+          return false;
+        }
+      }
       if (weeklyCapability) {
         const weekly = await weeklyCapability.status(item.id);
         if (!mounted.current) return false;
@@ -1972,10 +1993,92 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     }
   }
 
+  async function resumeNativeDecision(item: Career, hash: string) {
+    if (!decisionCapability) throw new Error("Decision recovery is unavailable.");
+    const live = () => mounted.current && window.location.hash === hash && (!careerRef.current || careerRef.current.id === item.id);
+    const result = await decisionCapability.resume(item.id);
+    if (!live()) return null;
+    const snapshot = await readCareerSnapshot(item.id, result.resultingVersion, decisionCapability.assertCurrent);
+    if (!live()) return null;
+    const pendingContracts = snapshot.economy.squad_contracts.filter((p) => p.renewal.expired).length;
+    if (pendingContracts !== result.decision.expired_contract_count || snapshot.living.youth.pending_review_count !== result.decision.pending_academy_review_count) throw new ApiRequestError(409, "Saved decision queues changed. Resume saved decision again for free.");
+    setCareer(snapshot.career);
+    setFootball(snapshot.football);
+    setEconomy(snapshot.economy);
+    setLiving(snapshot.living);
+    setCredits(snapshot.credits);
+    setDecisionResult(result.decision);
+    setDecisionRecoveryCareer(null);
+    setSavedMatchSummary(null);
+    setMatchInProgress(false);
+    setPostMatchAccountsProcessed(true);
+    const pending = pendingContracts + snapshot.living.youth.pending_review_count > 0;
+    setMatchDayStage(pending ? "trialists" : "none");
+    setTrialistReviewDestination("office");
+    setView(pending ? "report" : "dashboard");
+    if (!pending) setReport(null);
+    window.location.hash = `/career/${item.id}/${pending ? "report" : "dashboard"}`;
+    setStatus(result.decision.contract_outcome?.message ?? (pending ? "Academy decision saved. Choose the remaining Club Decisions." : "Club Decisions complete · saved manager office."));
+    return snapshot;
+  }
+  async function submitNativeDecision(input: ClubDecisionInput) {
+    if (!career || !decisionCapability || decisionBusyRef.current || processingEconomyCommandRef.current || processingLivingCommandRef.current || uncertainWriteRef.current) return null;
+    const item = career, hash = window.location.hash;
+    const live = () => mounted.current && careerRef.current?.id === item.id && window.location.hash === hash;
+    decisionBusyRef.current = true;
+    setDecisionBusy(true);
+    try {
+      setDecisionResult(null);
+      setNativeDecision(null);
+      const state = await decisionCapability.begin(item.id, item.version, input);
+      if (!live()) return null;
+      setNativeDecision(state);
+      if (state.phase === "confirmed" && state.canResume) return await resumeNativeDecision(item, hash);
+      setStatus("The decision outcome is unresolved. Close any open offer and use Check saved decision.");
+      return null;
+    } catch (error) {
+      if (!live()) return null;
+      setStatus(error instanceof ApiRequestError ? error.message : "The decision could not be verified. Use saved decision recovery.");
+      try { const state = await decisionCapability.status(item.id); if (live()) setNativeDecision(state); } catch { if (live()) setNativeDecision(null); }
+      return null;
+    } finally { decisionBusyRef.current = false; if (mounted.current) setDecisionBusy(false); }
+  }
+  async function recoverNativeDecision(action: "status" | "check" | "continue" | "resume") {
+    const item = decisionRecoveryCareer ?? career;
+    if (!item || !decisionCapability || decisionBusyRef.current) return;
+    const hash = window.location.hash;
+    const live = () => mounted.current && window.location.hash === hash && (!careerRef.current || careerRef.current.id === item.id);
+    decisionBusyRef.current = true;
+    setDecisionBusy(true);
+    try {
+      if (action === "resume") await resumeNativeDecision(item, hash);
+      else if (action === "continue") {
+        const state = await decisionCapability.confirm(item.id);
+        if (!live()) return;
+        setNativeDecision(state);
+        if (state.canResume) await resumeNativeDecision(item, hash);
+      } else {
+        setNativeDecision(null);
+        const state = await decisionCapability[action](item.id);
+        if (live()) setNativeDecision(state);
+      }
+    } catch (error) {
+      if (!live()) return;
+      setStatus(error instanceof ApiRequestError ? error.message : "Saved decision reads are unavailable. Resume saved decision for free.");
+      try { const state = await decisionCapability.status(item.id); if (live()) setNativeDecision(state); } catch { if (live()) setNativeDecision(null); }
+    } finally { decisionBusyRef.current = false; if (mounted.current) setDecisionBusy(false); }
+  }
+
   async function economyCommand(
     command: Record<string, unknown>,
     onError?: (message: string) => void,
   ): Promise<Economy | null> {
+    const expired = economy?.squad_contracts.some((p) => p.selection_key === command.player_key && p.renewal.expired && p.age >= 18);
+    if (decisionCapability && expired && (command.operation === "renew" || command.operation === "release-player")) {
+      const input = command.operation === "renew" ? { decisionAction: "renew", player_key: command.player_key, weekly_wage_minor_units: command.weekly_wage_minor_units, signing_fee_minor_units: command.signing_fee_minor_units, years: command.years } : { decisionAction: "release-expired-player", player_key: command.player_key };
+      const snapshot = await submitNativeDecision(input as ClubDecisionInput);
+      return snapshot?.economy ?? null;
+    }
     if (uncertainWriteRef.current) {
       onError?.(
         "Refresh the saved career before submitting another instruction.",
@@ -2327,7 +2430,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
   }
 
   async function resumeNativeWeekly(item: Career, hash: string) {
-    if (!weeklyCapability) throw new Error("Weekly recovery is unavailable.");
+    if (!weeklyCapability || decisionOwnsStage) throw new Error("Use saved decision recovery for the latest stage.");
     const result = await weeklyCapability.resume(item.id);
     if (!mounted.current || window.location.hash !== hash || (careerRef.current && careerRef.current.id !== item.id)) return;
     const snapshot = await readCareerSnapshot(item.id, result.resultingVersion, weeklyCapability.assertCurrent);
@@ -2406,6 +2509,11 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     command: Record<string, unknown>,
     onCompleted?: (updatedLiving: LivingCareer) => void,
   ) {
+    if (decisionCapability && ["sign-trialist", "retain-trialist", "release-trialist"].includes(String(command.operation))) {
+      const snapshot = await submitNativeDecision({ decisionAction: command.operation, trialist_key: command.trialist_key } as ClubDecisionInput);
+      if (snapshot) onCompleted?.(snapshot.living);
+      return;
+    }
     if (
       !career ||
       processingLivingCommandRef.current ||
@@ -2813,12 +2921,12 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     let active = true;
     setNativeMatch(null);
     setSavedMatchSummary(null);
-    if (matchCapability && career?.id && (!weeklyCapability || nativeWeekly?.phase === "empty")) {
+    if (!decisionOwnsStage && matchCapability && career?.id && (!weeklyCapability || nativeWeekly?.phase === "empty")) {
       const id = career.id;
       void matchCapability.status(id).then((state) => { if (active && mounted.current && careerRef.current?.id === id) setNativeMatch(state); }).catch(() => { /* Missing capability remains blocked; no submission or acknowledgement. */ });
     }
     return () => { active = false; };
-  }, [matchCapability, weeklyCapability, nativeWeekly?.phase, career?.id]);
+  }, [matchCapability, weeklyCapability, nativeWeekly?.phase, decisionOwnsStage, career?.id]);
 
   function matchViewCurrent(id: number, hash: string) {
     return mounted.current && careerRef.current?.id === id && window.location.hash === hash;
@@ -2836,7 +2944,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     setStatus(instantResult ? "Full time · match result saved." : "Match in progress · club navigation locked");
   }
   async function resumeNativeMatch(id: number, hash: string) {
-    if (!matchCapability || (weeklyCapability && nativeWeekly?.phase !== "empty")) throw new Error("Use weekly accounts recovery for the latest saved stage.");
+    if (decisionOwnsStage || !matchCapability || (weeklyCapability && nativeWeekly?.phase !== "empty")) throw new Error("Use weekly accounts recovery for the latest saved stage.");
     const result = await matchCapability.resume(id);
     if (!matchViewCurrent(id, hash)) return;
     const snapshot = await readCareerSnapshot(id, result.resultingVersion, matchCapability.assertCurrent);
@@ -3108,7 +3216,15 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     .filter(Boolean)
     .join(" ");
 
-  const weeklyRecoveryPanel = weeklyCapability && (career || weeklyRecoveryCareer) && nativeWeekly?.phase !== "empty" && !weeklyFinanceReport && (
+  const decisionRecoveryPanel = decisionCapability && (career || decisionRecoveryCareer) && !decisionResult && (decisionOwnsStage || decisionBusy || nativeDecision === null) && <section className="window" aria-label="Saved decision recovery">
+    <p>Use the latest saved Club Decision before an older weekly or match result.</p>
+    <button disabled={decisionBusy} onClick={() => void recoverNativeDecision("status")}>Refresh decision status</button>
+    {nativeDecision?.canCheckReceipt && <button disabled={decisionBusy} onClick={() => void recoverNativeDecision("check")}>Check saved decision</button>}
+    {nativeDecision?.canContinue && <button disabled={decisionBusy} onClick={() => void recoverNativeDecision("continue")}>Continue saved decision</button>}
+    {nativeDecision?.canResume && <button disabled={decisionBusy} onClick={() => void recoverNativeDecision("resume")}>Resume saved decision</button>}
+  </section>;
+
+  const weeklyRecoveryPanel = !decisionOwnsStage && weeklyCapability && (career || weeklyRecoveryCareer) && nativeWeekly?.phase !== "empty" && !weeklyFinanceReport && (
     <section className="window" aria-label="Saved weekly accounts recovery">
       <p>Continue the saved weekly accounts before returning to an older match result.</p>
       <button disabled={processingWeeklyFinances} onClick={() => void recoverNativeWeekly("status")}>Refresh weekly accounts status</button>
@@ -3173,6 +3289,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
         <StatusLine status={status} />
         <section className="window">
           <WindowTitle number="01" title="Saved careers" />
+          {decisionRecoveryPanel}
           {weeklyRecoveryPanel}
           {loadCapability && <p role="status">{loadBusy ? "Checking saved load…" : !nativeLoad ? "Saved-load recovery unavailable. Refresh the save room to retry." : nativeLoad.phase === "empty" ? "Choose Load career to start an ordinary load." : nativeLoad.reason ?? "An existing saved load must be resolved before another load."}</p>}
           {loadCapability && <button className="secondary" disabled={loadBusy} onClick={() => void loadLibrary()}>Refresh save room</button>}
@@ -3588,7 +3705,12 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     onContinue: () => void;
     disabled?: boolean;
   } | null =
-    weeklyCapability && nativeWeekly && nativeWeekly.phase !== "empty" && !weeklyFinanceReport
+    decisionCapability && decisionOwnsStage && !decisionResult
+      ? {
+          label: nativeDecision.canResume ? "RESUME SAVED DECISION →" : nativeDecision.canContinue ? "CONTINUE SAVED DECISION →" : nativeDecision.canCheckReceipt ? "CHECK SAVED DECISION →" : "REFRESH DECISION STATUS →",
+          onContinue: () => void recoverNativeDecision(nativeDecision.canResume ? "resume" : nativeDecision.canContinue ? "continue" : nativeDecision.canCheckReceipt ? "check" : "status"), disabled: decisionBusy,
+        }
+      : !decisionOwnsStage && weeklyCapability && nativeWeekly && nativeWeekly.phase !== "empty" && !weeklyFinanceReport
       ? {
           label: nativeWeekly.canResume ? "RESUME SAVED WEEKLY ACCOUNTS →" : nativeWeekly.canContinue ? "CONTINUE SAVED WEEKLY ACCOUNTS →" : nativeWeekly.canCheckReceipt ? "CHECK SAVED WEEKLY ACCOUNTS →" : nativeWeekly.phase === "due" ? "PROCESS WEEKLY ACCOUNTS →" : "REFRESH WEEKLY ACCOUNTS STATUS →",
           onContinue: () => { if (nativeWeekly.phase === "due") void processWeeklyFinances(); else void recoverNativeWeekly(nativeWeekly.canResume ? "resume" : nativeWeekly.canContinue ? "continue" : nativeWeekly.canCheckReceipt ? "check" : "status"); },
@@ -3742,8 +3864,10 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
         onLogout={() => void logout()}
       />
       <StatusLine status={status} />
+      {decisionRecoveryPanel}
       {weeklyRecoveryPanel}
-      {matchCapability && (!weeklyCapability || nativeWeekly?.phase === "empty") && !report && !savedMatchSummary && nativeMatch?.phase !== "empty" && <section className="window" aria-label="Saved match recovery">
+      {decisionResult && <section className="window" aria-label="Saved Club Decision outcome"><h2>Club Decision saved</h2><p>{decisionResult.contract_outcome?.message ?? `Academy outcome: ${decisionResult.academy_outcome}`}</p><p>{decisionResult.expired_contract_count} expired contracts · {decisionResult.pending_academy_review_count} academy reviews remaining.</p></section>}
+      {!decisionOwnsStage && matchCapability && (!weeklyCapability || nativeWeekly?.phase === "empty") && !report && !savedMatchSummary && nativeMatch?.phase !== "empty" && <section className="window" aria-label="Saved match recovery">
         <p>Only free saved-match recovery is available until the existing outcome is resolved.</p>
         <button disabled={processingMatchSubmission} onClick={() => void recoverNativeMatch("status")}>Refresh saved match status</button>
         {nativeMatch?.canCheckReceipt && <button disabled={processingMatchSubmission} onClick={() => void recoverNativeMatch("check")}>Check saved match</button>}
@@ -4190,7 +4314,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
               formation={formation}
               economyCommand={economyCommand}
               livingCommand={livingCommand}
-              processing={processingLivingCommand || processingEconomyCommand}
+              processing={decisionBusy || processingLivingCommand || processingEconomyCommand}
             />
           )}
           {matchDayStage === "assistant" && completedAssistantReport && (
@@ -4425,7 +4549,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
                   economyCommand={economyCommand}
                   livingCommand={livingCommand}
                   processing={
-                    processingLivingCommand || processingEconomyCommand
+                    decisionBusy || processingLivingCommand || processingEconomyCommand
                   }
                 />
               )}
@@ -4434,7 +4558,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
                   economy={economy}
                   command={economyCommand}
                   processing={
-                    processingLivingCommand || processingEconomyCommand
+                    decisionBusy || processingLivingCommand || processingEconomyCommand
                   }
                   pendingCommand={pendingEconomyCommand}
                   section={marketSection}

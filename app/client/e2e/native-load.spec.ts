@@ -8,7 +8,12 @@ const actions = (page: Page) =>
     ).__nativeLoadCalls
       .filter(
         (call) =>
-          !["status", "read", "careerWeeklyStatus"].includes(call.action),
+          ![
+            "status",
+            "read",
+            "careerWeeklyStatus",
+            "careerDecisionStatus",
+          ].includes(call.action),
       )
       .map((call) => call.action),
   );

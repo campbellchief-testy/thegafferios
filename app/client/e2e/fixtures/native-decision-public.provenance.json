@@ -1,0 +1,20 @@
+{
+  "source": "Controlled synthetic signed FIX-J02 real HTTP reads at each actual committed stage; no credentials/cookies/raw save state. Browser native adapter remains mocked.",
+  "source_capture": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/FIXJ02-client-public-stages.json",
+  "source_sha256": "4523571447ccb9be1ad9f2c25cca9c14010f2893741e39520d90a3649eb41852",
+  "backend_evidence": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/FIXJ02-client-stage-http-evidence.json",
+  "backend_evidence_sha256": "b3520448bea7194d8b910e275a07005e2d69f240406b63d4606550e99ce97cc1",
+  "versions": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "adaptations": [
+    "Remove only unrelated market catalogues for size: {'4': 3500, '5': 3500, '6': 3500, '7': 3500}.",
+    "Deduplicate byte-identical public projections by SHA256; preserve all remaining projection fields exactly.",
+    "Keep only bounded fixed12 weekly/fixed17 Decision effects from receipt wrappers. Drop receipt UUID/digest/authority envelopes; source IDs inside actual effects remain unchanged.",
+    "Stage4 weekly,5 rejected renewal,6 agreed renewal including actual fee,7 retained academy/final Office are actual signed synthetic server data; native bridge/actions are mocked."
+  ],
+  "fixture_sha256": "d395e04ea8854bb52dd3994461ae84608b13ba1ee8f809b15e3b48b88e45933b"
+}

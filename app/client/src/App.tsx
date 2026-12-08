@@ -47,7 +47,12 @@ export default function App({
     content = (
       <>
         <p className="connection-notice" role="status">
-          Read-only game connection · changes and purchases are unavailable.
+          {platform.careerLoad ||
+          platform.firstFriendly ||
+          platform.weeklyAccounts ||
+          platform.clubDecisions
+            ? "Verified game connection · purchases are unavailable in this build."
+            : "Read-only game connection · changes and purchases are unavailable."}
         </p>
         <PlayerGame platform={platform} />
       </>
