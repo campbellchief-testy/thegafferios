@@ -1,0 +1,33 @@
+{
+  "status": "PASS: contract only; bounded implementation assignment required",
+  "proposal_sha256": {
+    "contract.md": "c9b7ab49dbb92d6c52fe51d6ba3e550ab09f404b4872152151671c05177a59e8",
+    "intent-vector-proposal.json": "4b9c9a00095ef2aaaf3ecb63c70362e70840b1d245a13f0d51b61234d3d75153"
+  },
+  "reviewed_source_sha256": {
+    "web/backend/app/Application/Careers/NextFriendlyAdmission.php": "2525bd183dd28095b75895d77b8cce9863b04c531c539011bc3161a0427a21bb",
+    "web/backend/app/Application/Careers/PlayMatchService.php": "87c0e824e4158f806e34a37a586a41b1d91e9768a575a4d6a30612f893957c40",
+    "web/backend/app/Application/Careers/MatchReceiptService.php": "058d19eb2a435b4428f19aa8bb20e201fe4bd6ecb0b2d48c74269b72b0fe182f",
+    "web/backend/app/Application/Careers/MatchSummaryService.php": "8e99408a3eb3d476fd519c40f0ad644c3a155a6ecb6e097b1185855f75e13b8c",
+    "web/backend/app/Application/Careers/WeeklyAccountsReceiptService.php": "f38c44541f4b111fcaca106aee6d43a0bb2a298ec07eef2d27683f6f67ac2112",
+    "web/backend/app/Domain/Football/Match/FriendlyReportIdentity.php": "a5042dba14b9e062f8e31dce8a4cd850612c9b96ad715ddd1217d9dd05747331",
+    "web/contracts/match-intent-vectors.json": "e5d3069950c131f2ff87cdb1c4422c88d58ca0ad644a7857e95aa303113502e5",
+    "web/contracts/next-friendly-intent-vectors.json": "b2dc713a6608fa021be23d3466db3efd609b0384da4cdb562dbf442b53652dfb",
+    "web/contracts/friendly-report-identity-vectors.json": "b6611bd2400531ab82d255025713ec00cb5b417300faea18fd729dae90a8809a"
+  },
+  "independent_synthetic_canonical_sha256": "45ee555989f6ad2c4aa9e70c445ee5f02cd0784847f17e527bf448cd1559598a",
+  "findings": [],
+  "criteria": [
+    "Desired third-2 requires exact healthy SECOND-3 financial closure, never earliest first",
+    "THAT row and derived indexed match/weekly evidence fully validate under head lock; missing claimed503 versus valid manual/unattributed409",
+    "Prefix comparison is supplied-state consistency, not original first-UUID rediscovery; historical original receipts stay readable",
+    "Explicit exhausted academy release required before third; no automatic queue clearing or fee/cash false equivalence",
+    "Existing canonical14 and public DTO shapes retained; explicit projectThird dispatch only after separately assigned implementation"
+  ],
+  "not_executed": [
+    "Controller/engine tests",
+    "HTTP/socket loss",
+    "Native/client/UI",
+    "MySQL concurrency"
+  ]
+}
