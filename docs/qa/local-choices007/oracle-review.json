@@ -1,0 +1,75 @@
+{
+  "verdict": "PASS",
+  "reviewer": "delivery_manager independent of backend_developer",
+  "source_commit": "fa5935c6d6779e098e695c29c3dc2e4c57ba85f1",
+  "main_source_commit": "4b0184d3c0ace674a6b82b34d120c776aa9de43d",
+  "files": [
+    {
+      "path": "app/tools/capture_local_choice_oracles.php",
+      "sha256": "77cf909bd7a6fbd3c48faac1ddee4c653a469d19a879621e3e530e2c46cb8088",
+      "bytes": 19659
+    },
+    {
+      "path": "fixtures/local-choices007/club-choices-v1.json",
+      "sha256": "dab62971f071ebdb3343b2f98252ec52890151929c4b088bcd67b0744a0f46de",
+      "bytes": 44796512
+    },
+    {
+      "path": "fixtures/local-choices007/README.md",
+      "sha256": "670deb0f9b32bf618e814fdc45a23c8e739c7564f816bb5d0fc579867f8bc560",
+      "bytes": 4456
+    }
+  ],
+  "execution": {
+    "pass": true,
+    "fixture_sha256": "dab62971f071ebdb3343b2f98252ec52890151929c4b088bcd67b0744a0f46de",
+    "runs": [
+      {
+        "check": "verify",
+        "exit_code": 0,
+        "seconds": 12.547,
+        "stdout": "{\"result\":\"verified\",\"sha256\":\"dab62971f071ebdb3343b2f98252ec52890151929c4b088bcd67b0744a0f46de\",\"bytes\":44796512,\"cases\":20,\"source_pins\":90,\"peak_memory_bytes\":262914048}\n",
+        "stderr": ""
+      },
+      {
+        "check": "fresh",
+        "exit_code": 0,
+        "seconds": 12.814,
+        "stdout": "{\"result\":\"captured\",\"sha256\":\"dab62971f071ebdb3343b2f98252ec52890151929c4b088bcd67b0744a0f46de\",\"bytes\":44796512,\"cases\":20,\"source_pins\":90,\"peak_memory_bytes\":262914048}\n",
+        "stderr": ""
+      },
+      {
+        "check": "mismatch",
+        "exit_code": 1,
+        "seconds": 13.263,
+        "stdout": "",
+        "stderr": "RuntimeException: Choice fixture mismatch.\n"
+      },
+      {
+        "check": "wrong-memory-rejected",
+        "exit_code": 1,
+        "stderr": "RuntimeException: Requires64-bit PHP512M.\n"
+      }
+    ],
+    "posthashes_stable": true
+  },
+  "static": {
+    "verdict": "PASS",
+    "source_pins": 90,
+    "contexts": 2,
+    "cases": 20,
+    "successes": 12,
+    "errors": 18,
+    "raw_mutating_errors_discarded": 4,
+    "all_declared_inputs_reconstructed": true,
+    "all_success_and_committed_state_hashes_recomputed": true,
+    "frozen3hashes": true
+  },
+  "source_review": "Entire source tool and README read. Actual pinned source target/input guards precede contract, academy and offer methods. Actual demand/fee calculations drive explicit agreed terms. Fresh contexts are cloned without scalar/reference loss. Successful rejected renewal returns persist attempts and final release; thrown methods discard attempted copy, retaining the original published hash. Keep-open exact1..10 batch includes original app guard distinct from bare projection. No account/network/remote receipt identity.",
+  "history": "Initial80912 exit1 finalfile_put_contents permission only; safe metadata initial-capture-failure.json. Scoped actor write granted; unchanged source/commands then pass. No business or expected data corrections. README factual refresh only after runs.",
+  "limits": [
+    "Swift full-choice comparison remains pending at this oracle gate.",
+    "No once-only Store/controller choice integration, public UI or offline app acceptance.",
+    "Observed float counts zero; no general numeric formatting claim."
+  ]
+}
