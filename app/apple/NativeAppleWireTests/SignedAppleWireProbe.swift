@@ -24,6 +24,7 @@ private enum WireFailure: Error { case assertion, configuration }
         var stage = "configuration"
         var checks = [String]()
         var thirdEvidence = [String: Any]()
+        var offerFourthEvidence = [String: Any]()
         func check(_ value: Bool, _ name: String) throws {
             guard value else { throw WireFailure.assertion }
             checks.append(name)
@@ -46,6 +47,8 @@ private enum WireFailure: Error { case assertion, configuration }
             let journey = env["GAFFER_WIRE_JOURNEY_FIXTURE"] == "FIX-J02-v1"
             let secondFriendly = env["GAFFER_WIRE_NEXT_FRIENDLY"] == "1"
             let thirdFriendly = env["GAFFER_WIRE_THIRD_FRIENDLY"] == "1"
+            let offerReviewFourth = env["GAFFER_WIRE_OFFER_REVIEW_FOURTH"] == "1"
+            guard !offerReviewFourth || thirdFriendly && secondFriendly && journey else { throw WireFailure.configuration }
             guard !thirdFriendly || secondFriendly && journey else { throw WireFailure.configuration }
             guard !secondFriendly || journey else { throw WireFailure.configuration }
             let openingVersion = journey ? 2 : 1
@@ -412,8 +415,208 @@ private enum WireFailure: Error { case assertion, configuration }
                             requiredThirdReview = requiredThirdReview || pending
                         }
                         let thirdReviewCount = try MatchJSON.integer(thirdYouth["pending_review_count"])
-                        try check(!requiredThirdSenior && !requiredThirdReview && thirdReviewCount == 0, "native third saved Office has no unresolved required senior or academy choices")
+                        if !offerReviewFourth {
+                            try check(!requiredThirdSenior && !requiredThirdReview && thirdReviewCount == 0, "native third saved Office has no unresolved required senior or academy choices")
+                        } else {
+                            stage = requiredThirdSenior ? "native-fourth-required-senior-choice" : "native-fourth-required-academy-choice"
+                            try check(!requiredThirdSenior && !requiredThirdReview && thirdReviewCount == 0, "fourth source preparation requires explicit senior and academy choices to be resolved")
+                        }
                         thirdEvidence = ["fixture_index": -2, "competition_round": 3, "result_version": 11, "saved_version": 12, "frame_count": thirdFrames.count, "action_count": thirdTimeline.count, "active_pointer_revision": thirdPointer.revision, "original_operation_id": thirdSource.intent.operationID, "original_intent_sha256": thirdSource.intent.digest, "closing_credits": thirdWallet.balance, "second_academy_choice": "signed"]
+
+                        if offerReviewFourth {
+                            func canonical(_ value: Any) throws -> Data { try JSONSerialization.data(withJSONObject: value, options: [.sortedKeys, .withoutEscapingSlashes]) }
+                            func savedVersion(_ saved: [String: Any]) throws -> Int {
+                                guard let c = saved["career"] as? [String: Any], try MatchJSON.integer(c["id"], min: 1) == career,
+                                      c["recovery_status"] as? String == "healthy" else { throw WireFailure.assertion }
+                                return try MatchJSON.integer(c["version"], min: 1, max: MatchJSON.max - 1)
+                            }
+                            func coherentState() async throws -> (saved: [String: Any], economy: [String: Any], living: [String: Any]) {
+                                let a = try await read(""), economy = try await read("/economy"), living = try await read("/living-career"), b = try await read("")
+                                try check(try savedVersion(a) == savedVersion(b), "owned save brackets current economy and living at one unchanged version")
+                                return (a, economy, living)
+                            }
+                            func requireClearChoices(_ economy: [String: Any], _ living: [String: Any]) throws {
+                                guard let contracts = economy["squad_contracts"] as? [[String: Any]], let youth = living["youth"] as? [String: Any],
+                                      let trials = youth["trialists"] as? [[String: Any]] else { throw WireFailure.assertion }
+                                var senior = 0, academy = 0
+                                for c in contracts {
+                                    guard let renewal = c["renewal"] as? [String: Any] else { throw WireFailure.assertion }
+                                    let age = try MatchJSON.integer(c["age"]), owned = try wireBoolean(c["is_owned"]), expired = try wireBoolean(renewal["expired"])
+                                    if owned && age >= 18 && expired { senior += 1 }
+                                }
+                                for t in trials {
+                                    let pending = try wireBoolean(t["review_pending"])
+                                    _ = try MatchJSON.integer(t["trial_matches_remaining"]); _ = try MatchJSON.integer(t["trial_matches_completed"])
+                                    if pending { academy += 1 }
+                                }
+                                try check(try MatchJSON.integer(youth["pending_review_count"]) == academy, "actual pending academy count agrees with every strict review flag")
+                                if senior > 0 { stage = "native-fourth-required-senior-choice"; throw WireFailure.assertion }
+                                if academy > 0 { stage = "native-fourth-required-academy-choice"; throw WireFailure.assertion }
+                            }
+                            func batch(_ saved: [String: Any], _ economy: [String: Any]) throws -> (keys: [String], descriptors: [[String: Any]], pending: Int) {
+                                guard let state = saved["state"] as? [String: Any], let world = state["football"] as? [String: Any],
+                                      let rawEconomy = world["economy"] as? [String: Any], let raw = rawEconomy["incoming_offers"] as? [[String: Any]],
+                                      let visible = economy["incoming_offers"] as? [[String: Any]], raw.count == visible.count,
+                                      let players = world["players"] as? [[String: Any]], let clubs = world["clubs"] as? [[String: Any]] else { throw WireFailure.assertion }
+                                let human = try MatchJSON.integer(world["human_club_key"], max: clubs.count - 1)
+                                func reviewed(_ row: [String: Any]) throws -> Bool { guard let v = row["reviewed"] else { return false }; return try wireBoolean(v) }
+                                var seen = Set<String>(), keys: [String] = [], descriptors: [[String: Any]] = [], pending = 0
+                                for (row, pub) in zip(raw, visible) {
+                                    guard let key = row["offer_key"] as? String, key.range(of: "^[A-Za-z0-9._-]{1,50}\\z", options: .regularExpression) != nil,
+                                          seen.insert(key).inserted, pub["offer_key"] as? String == key,
+                                          let status = row["status"] as? String, !status.isEmpty, pub["status"] as? String == status else { throw WireFailure.assertion }
+                                    let player = try MatchJSON.integer(row["player_key"]), buyer = try MatchJSON.integer(row["club_key"], max: clubs.count - 1)
+                                    let amount = try MatchJSON.integer(row["amount_minor_units"], min: 1), flag = try reviewed(row)
+                                    guard let name = clubs[buyer]["name"] as? String, !name.isEmpty,
+                                          try MatchJSON.integer(pub["selection_key"]) == player, pub["club_name"] as? String == name,
+                                          try MatchJSON.integer(pub["amount_minor_units"], min: 1) == amount, try reviewed(pub) == flag else { throw WireFailure.assertion }
+                                    if status == "pending" {
+                                        pending += 1
+                                        if !flag {
+                                            let matches = try players.filter { try MatchJSON.integer($0["player_key"]) == player }
+                                            guard matches.count == 1, try MatchJSON.integer(matches[0]["club_key"], min: -1) == human, buyer != human else { throw WireFailure.assertion }
+                                            keys.append(key); descriptors.append(["offer_key": key, "selection_key": player, "club_name": name, "amount_minor_units": amount, "status": "pending", "reviewed": true])
+                                        }
+                                    }
+                                }
+                                return (keys, descriptors, pending)
+                            }
+                            func reviewRequest(_ action: CareerOfferReviewAction, version: Int? = nil) throws -> CareerOfferReviewBridgeRequest {
+                                var body: [String: Any] = ["version": 1, "binding": "wire", "action": action.rawValue, "accountID": account.id, "epoch": identity.epoch, "careerID": career]
+                                if let version { body["expected_version"] = version }
+                                return try CareerOfferReviewBridgeRequest(body: body, binding: "wire")
+                            }
+                            var reviewEvidence: [[String: Any]] = []
+                            func keepOpen(_ before: (saved: [String: Any], economy: [String: Any], living: [String: Any]), expectedSource: String, expectedWeekly: String) async throws -> Int {
+                                let version = try savedVersion(before.saved), selected = try batch(before.saved, before.economy)
+                                try check((1...10).contains(selected.keys.count), "explicit KeepOpen captures the complete nonempty bounded raw and public unreviewed inbox")
+                                let owner = NativeOfferReviewController(broker: next, directory: URL(fileURLWithPath: directory))
+                                let status = try await owner.perform(reviewRequest(.status), access: matchAccess)
+                                try check(status.object["phase"] as? String == "due", "native review status observes current batch without dispatch")
+                                let begun = try await owner.perform(reviewRequest(.begin, version: version), access: matchAccess)
+                                try check(begun.object["phase"] as? String == "confirmed", "one explicit KeepOpen action validates latest owned receipt and actual native acknowledgement")
+                                let resumed = try await owner.perform(reviewRequest(.resume), access: matchAccess)
+                                guard let result = resumed.object["result"] as? [String: Any], Set(result.keys) == Set(["resultingVersion", "review"]),
+                                      let effect = result["review"] as? [String: Any],
+                                      let snapshot = try admission.offerReviewSnapshot(), let retained = try admission.offerReviewSource(careerID: career),
+                                      let witness = retained.acknowledgementRevision else { throw WireFailure.assertion }
+                                let resultVersion = try MatchJSON.integer(result["resultingVersion"], min: 2)
+                                try check(resultVersion == version + 1 && snapshot.acknowledged && retained.acknowledged && snapshot.intent == retained.intent && snapshot.revision == witness, "durable original review snapshot and retained witness bind exactly one new saved version")
+                                try check(retained.intent.operationID == snapshot.intent.operationID && retained.intent.expectedVersion == version && retained.intent.offerKeys == selected.keys && retained.intent.sourceMatchOperationID == expectedSource && retained.intent.weeklyOperationID == expectedWeekly, "native privately derives original UUID and exact source weekly keys without caller selectors")
+                                try MatchJSON.keys(effect, ["source_match_operation_id", "weekly_operation_id", "offer_keys", "reviewed_offers", "pending_offer_count", "unreviewed_pending_offer_count"], exact: true)
+                                try check(effect["source_match_operation_id"] as? String == expectedSource && effect["weekly_operation_id"] as? String == expectedWeekly && effect["offer_keys"] as? [String] == selected.keys, "six-field review result binds the original source weekly and complete selected batch")
+                                try check(try MatchJSON.integer(effect["pending_offer_count"]) == selected.pending && MatchJSON.integer(effect["unreviewed_pending_offer_count"]) == 0 && canonical(effect["reviewed_offers"] as Any) == canonical(selected.descriptors), "all reviewed offers remain pending with unchanged player buyer price and strict true flags")
+                                let after = try await coherentState()
+                                try check(try savedVersion(after.saved) == resultVersion, "review advances the actual owned save exactly once")
+                                guard var expected = before.saved["state"] as? [String: Any], var world = expected["football"] as? [String: Any],
+                                      var economy = world["economy"] as? [String: Any], var offers = economy["incoming_offers"] as? [[String: Any]] else { throw WireFailure.assertion }
+                                for index in offers.indices where selected.keys.contains(offers[index]["offer_key"] as? String ?? "") { offers[index]["reviewed"] = true }
+                                economy["incoming_offers"] = offers; world["economy"] = economy; expected["football"] = world
+                                try check(try canonical(after.saved["state"] as Any) == canonical(expected), "only selected reviewed flags change; cash ledger clocks squad and all other saved state remain exact")
+                                guard var publicOffers = before.economy["incoming_offers"] as? [[String: Any]] else { throw WireFailure.assertion }
+                                for index in publicOffers.indices where selected.keys.contains(publicOffers[index]["offer_key"] as? String ?? "") { publicOffers[index]["reviewed"] = true }
+                                try check(try canonical(after.economy["incoming_offers"] as Any) == canonical(publicOffers), "fresh public offers preserve pending status and exact descriptors")
+                                let target = try NativeOfferReviewTarget(careerID: career, sourceMatchOperationID: retained.intent.sourceMatchOperationID, weeklyOperationID: retained.intent.weeklyOperationID, operationID: retained.intent.operationID, accountID: account.id, epoch: identity.epoch)
+                                let receipt = try OfferReviewReceipt(data: canonical(payload(await next.readNativeOfferReviewReceipt(target))), matching: retained.intent)
+                                try check(receipt.completed && receipt.effect == retained.receipt.effect && receipt.completedAt == retained.receipt.completedAt, "free owned GET validates the original native review UUID and immutable receipt history")
+                                let fresh = NativeOfferReviewController(broker: next, directory: URL(fileURLWithPath: directory))
+                                let freshStatus = try await fresh.perform(reviewRequest(.status), access: matchAccess), freshResume = try await fresh.perform(reviewRequest(.resume), access: matchAccess)
+                                try check(freshStatus.object["phase"] as? String == "confirmed" && (try canonical(freshResume.object["result"] as Any)) == canonical(result), "fresh native review owner resumes the newest acknowledged review for free")
+                                try check(try admission.cycleStage(careerID: career) == .review(resultVersion), "latest-family resolver selects review rather than an older financial or match outcome")
+                                reviewEvidence.append(["original_operation_id": retained.intent.operationID, "intent_sha256": retained.intent.digest, "source_match_operation_id": expectedSource, "weekly_operation_id": expectedWeekly, "expected_version": version, "result_version": resultVersion, "reviewed_offer_count": selected.keys.count, "pending_offer_count": selected.pending, "receipt_sha256": journalSHA256(retained.receipt.rawJSON), "acknowledgement_revision": witness, "only_selected_reviewed_flags_changed": true])
+                                return resultVersion
+                            }
+                            stage = "native-offer-review-before-fourth"
+                            let beforeReview = try await coherentState()
+                            try requireClearChoices(beforeReview.economy, beforeReview.living)
+                            let reviewedVersion = try await keepOpen(beforeReview, expectedSource: thirdSource.intent.operationID, expectedWeekly: thirdFinanceSource.intent.operationID)
+                            guard let reviewedThird = try admission.offerReviewSource(careerID: career) else { throw WireFailure.assertion }
+                            let reviewHistory = try NativeOfferReviewContinuation(directory: URL(fileURLWithPath: directory), scope: scope, careerID: career)
+                            stage = "native-fourth-friendly"
+                            let fourthSquad = try await read("/football/squad")
+                            guard let fourthPlayers = fourthSquad["players"] as? [[String: Any]] else { throw WireFailure.assertion }
+                            var availableFourth = Set<Int>()
+                            for player in fourthPlayers where player["availability"] as? String == "Available" { availableFourth.insert(try MatchJSON.integer(player["selection_key"])) }
+                            try check(Set(starting + bench).isSubset(of: availableFourth), "fourth selected XI and bench remain available in the actual public squad")
+                            let fourthFixtures = try await read("/football/fixtures")
+                            guard let fixtureRows = fourthFixtures["fixtures"] as? [[String: Any]], let fourthFixture = fixtureRows.first(where: { $0["fixture_index"] as? Int == -1 }),
+                                  let fourthDate = fourthFixture["date"] as? String else { throw WireFailure.assertion }
+                            func fourthRequest(_ action: CareerMatchAction) throws -> CareerMatchBridgeRequest {
+                                var body: [String: Any] = ["version": 1, "binding": "wire", "action": action.rawValue, "accountID": account.id, "epoch": identity.epoch, "careerID": career]
+                                if action == .beginFourth { body.merge(selection) { _, value in value }; body["expected_version"] = reviewedVersion }
+                                return try CareerMatchBridgeRequest(body: body, binding: "wire")
+                            }
+                            let fourthOwner = NativeFirstFriendlyController(broker: next, directory: URL(fileURLWithPath: directory))
+                            let fourthBegun = try await fourthOwner.perform(fourthRequest(.beginFourth), access: matchAccess)
+                            try check(fourthBegun.object["phase"] as? String == "confirmed", "explicit native beginFourth at actual reviewed version validates and acknowledges once")
+                            let fourthReply = try await fourthOwner.perform(fourthRequest(.resume), access: matchAccess)
+                            guard let fourth = fourthReply.object["result"] as? [String: Any], let fourthReport = fourth["match"] as? [String: Any],
+                                  let fourthFrames = fourthReport["frames"] as? [[String: Any]], let fourthTimeline = fourthReport["timeline"] as? [[String: Any]],
+                                  let fourthSource = try admission.journeySource(careerID: career), let fourthPointer = try cycles.active(),
+                                  let fourthAcknowledged = try admission.matchSnapshot() else { throw WireFailure.assertion }
+                            let fourthVersion = try MatchJSON.integer(fourth["resultingVersion"], min: 2)
+                            try check(fourth["presentation"] as? String == "full" && fourthVersion == reviewedVersion + 1 && MatchJSON.integer(fourthReport["fixture_index"], min: -4) == -1 && MatchJSON.integer(fourthReport["competition_round"], min: 1) == 4 && !fourthFrames.isEmpty, "actual fourth result is round four with original full spatial frames at one new version")
+                            try check(fourthReport["fixture_date"] as? String == fourthDate && fourthReport["home_club"] as? String == fourthFixture["home_club"] as? String && fourthReport["away_club"] as? String == fourthFixture["away_club"] as? String, "fourth actual clubs and date match the owned schedule")
+                            try check(fourthPointer.revision == thirdPointer.revision + 1 && fourthPointer.identity == NativeCareerCycleIdentity(fourthSource) && fourthAcknowledged.acknowledged && fourthAcknowledged.intent == fourthSource.intent && fourthAcknowledged.revision == fourthSource.acknowledgementRevision, "fourth active pointer retains genuine third financial predecessor and exact native match acknowledgement")
+                            let predecessor = try cycles.predecessor(of: fourthPointer)
+                            try check(predecessor == thirdPointer && fourthSource.intent.expectedVersion == reviewedVersion && fourthSource.intent.fixtureIndex == -1, "reviewed saved version does not substitute for third predecessor identity")
+                            let freshFourth = NativeFirstFriendlyController(broker: next, directory: URL(fileURLWithPath: directory))
+                            let compactFourth = try await freshFourth.perform(fourthRequest(.resume), access: matchAccess)
+                            guard let compactResult = compactFourth.object["result"] as? [String: Any], let compactSummary = compactResult["summary"] as? [String: Any] else { throw WireFailure.assertion }
+                            try check(compactResult["presentation"] as? String == "compact" && MatchJSON.integer(compactResult["resultingVersion"], min: 2) == fourthVersion && compactResult["match"] == nil, "fresh fourth owner freely resumes honest compact history without spatial replay regeneration")
+                            let fourthProjection = fourthTimeline.map { $0.filter { ["action_id", "minute", "commentary"].contains($0.key) } }
+                            try check(try canonical(compactSummary["timeline"] as Any) == canonical(fourthProjection) && MatchJSON.integer(compactSummary["home_goals"]) == MatchJSON.integer(fourthReport["home_goals"]) && MatchJSON.integer(compactSummary["away_goals"]) == MatchJSON.integer(fourthReport["away_goals"]), "fourth compact scores and every projected action identity match actual full report")
+                            stage = "native-fourth-weekly"
+                            func fourthWeeklyRequest(_ action: CareerWeeklyAction) throws -> CareerWeeklyBridgeRequest {
+                                var body: [String: Any] = ["version": 1, "binding": "wire", "action": action.rawValue, "accountID": account.id, "epoch": identity.epoch, "careerID": career]
+                                if action == .begin { body["expected_version"] = fourthVersion }
+                                return try CareerWeeklyBridgeRequest(body: body, binding: "wire")
+                            }
+                            let fourthWeekly = NativeWeeklyController(broker: next, directory: URL(fileURLWithPath: directory))
+                            let fourthDue = try await fourthWeekly.perform(fourthWeeklyRequest(.status), access: matchAccess)
+                            try check(fourthDue.object["phase"] as? String == "due", "historical reviewed third batch does not hide fourth financial due")
+                            let fourthSettled = try await fourthWeekly.perform(fourthWeeklyRequest(.begin), access: matchAccess)
+                            try check(fourthSettled.object["phase"] as? String == "confirmed", "explicit fourth weekly validates actual source ledger and acknowledgement")
+                            let fourthAccountsReply = try await fourthWeekly.perform(fourthWeeklyRequest(.resume), access: matchAccess)
+                            guard let fourthAccountsResult = fourthAccountsReply.object["result"] as? [String: Any], let fourthAccounts = fourthAccountsResult["accounts"] as? [String: Any],
+                                  let fourthEntries = fourthAccounts["entries"] as? [[String: Any]], let fourthFinance = try admission.weeklySource(careerID: career) else { throw WireFailure.assertion }
+                            let fourthWeeklyVersion = try MatchJSON.integer(fourthAccountsResult["resultingVersion"], min: 2)
+                            try check(fourthWeeklyVersion == fourthVersion + 1 && fourthFinance.phase == .acknowledged && fourthFinance.intent.sourceMatchOperationID == fourthSource.intent.operationID && MatchJSON.integer(fourthAccounts["opening_market_tick"]) == MatchJSON.integer(thirdAccounts["closing_market_tick"]) && MatchJSON.integer(fourthAccounts["closing_market_tick"]) == MatchJSON.integer(fourthAccounts["opening_market_tick"]) + 1, "fourth accounts advance actual version and tick once with exact newest source")
+                            var balance = try MatchJSON.integer(fourthAccounts["opening_balance_minor_units"], min: -MatchJSON.max)
+                            try check(balance == MatchJSON.integer(thirdAccounts["closing_balance_minor_units"], min: -MatchJSON.max), "fourth opening cash preserves prior financial balance through flag-only review and match")
+                            for entry in fourthEntries {
+                                let amount = try MatchJSON.integer(entry["amount_minor_units"], min: -MatchJSON.max), rowBalance = try MatchJSON.integer(entry["balance_minor_units"], min: -MatchJSON.max)
+                                let added = balance.addingReportingOverflow(amount)
+                                try check(!added.overflow && (-MatchJSON.max...MatchJSON.max).contains(added.partialValue) && added.partialValue == rowBalance, "fourth actual ledger validates every signed safe balance")
+                                balance = rowBalance
+                            }
+                            let fourthCategories = fourthEntries.compactMap { $0["category"] as? String }
+                            try check(balance == MatchJSON.integer(fourthAccounts["closing_balance_minor_units"], min: -MatchJSON.max) && ["wages", "gate-and-commercial", "television-income", "operating-costs"].allSatisfy { name in fourthCategories.filter { $0 == name }.count == 1 }, "fourth source charges actual wages and income once")
+                            let freshFourthWeekly = NativeWeeklyController(broker: next, directory: URL(fileURLWithPath: directory))
+                            let freshFourthWeeklyReply = try await freshFourthWeekly.perform(fourthWeeklyRequest(.resume), access: matchAccess)
+                            try check(try canonical(freshFourthWeeklyReply.object["result"] as Any) == canonical(fourthAccountsResult), "fresh fourth weekly owner freely resumes same actual ledger")
+                            try check(try admission.cycleStage(careerID: career) == .weekly(fourthWeeklyVersion), "new acknowledged weekly outranks historical review and old Decision outcomes")
+                            let afterFourthWeekly = try await coherentState()
+                            try requireClearChoices(afterFourthWeekly.economy, afterFourthWeekly.living)
+                            let nextBatch = try batch(afterFourthWeekly.saved, afterFourthWeekly.economy)
+                            var finalVersion = fourthWeeklyVersion
+                            if !nextBatch.keys.isEmpty {
+                                stage = "native-new-source-offer-review"
+                                finalVersion = try await keepOpen(afterFourthWeekly, expectedSource: fourthSource.intent.operationID, expectedWeekly: fourthFinance.intent.operationID)
+                            }
+                            let finalStage = try admission.cycleStage(careerID: career)
+                            try check(finalStage == (reviewEvidence.count == 2 ? .review(finalVersion) : .weekly(finalVersion)), "latest-family recovery selects only newest acknowledged weekly or actual new-source review")
+                            let historyReview = try reviewHistory.operation(reviewedThird.intent.operationID)
+                            try check(historyReview?.receipt.rawJSON == reviewedThird.receipt.rawJSON && historyReview?.acknowledgementRevision == reviewedThird.acknowledgementRevision, "historical original review receipt and durable acknowledgement remain unchanged")
+                            for (pointer, originalMatch, originalWeekly) in [(firstPointer, firstRetained, firstFinance), (secondPointer, secondRetained, secondFinance), (thirdPointer, thirdSource, thirdFinanceSource)] {
+                                let oldMatch = try cycles.retainedMatch(operationID: pointer.identity.sourceOperationID), oldWeekly = try cycles.retainedWeekly(sourceMatchOperationID: pointer.identity.sourceOperationID)
+                                try check(oldMatch?.receipt.rawJSON == originalMatch.receipt.rawJSON && oldWeekly?.receipt.rawJSON == originalWeekly.receipt.rawJSON, "fourth cycle preserves an earlier original match and weekly receipt byte for byte")
+                            }
+                            for suffix in ["/football/club", "/football/squad", "/football/divisions", "/football/fixtures", "/football/calendar", "/economy", "/living-career"] { _ = try await read(suffix) }
+                            let finalState = try await coherentState(), finalWallet = try await next.readNativeAppleWallet(accountID: account.id, expectedEpoch: identity.epoch)
+                            try check(try savedVersion(finalState.saved) == finalVersion && finalWallet.balance == 499 && cycles.active() == fourthPointer, "actual fourth saved Office projections current pointer and wallet499 remain coherent after free recovery")
+                            offerFourthEvidence = ["fixture_index": -1, "competition_round": 4, "match_result_version": fourthVersion, "weekly_result_version": fourthWeeklyVersion, "saved_version": finalVersion, "frame_count": fourthFrames.count, "action_count": fourthTimeline.count, "active_pointer_revision": fourthPointer.revision, "original_operation_id": fourthSource.intent.operationID, "original_intent_sha256": fourthSource.intent.digest, "reviews": reviewEvidence, "closing_credits": finalWallet.balance, "third_academy_path": "actual-native-sign10", "final_pending_offer_count": try batch(finalState.saved, finalState.economy).pending, "final_unreviewed_pending_offer_count": try batch(finalState.saved, finalState.economy).keys.count]
+                        }
 
                     }
                 }
@@ -426,6 +629,7 @@ private enum WireFailure: Error { case assertion, configuration }
                 "transport": "Actual native Security signer, session driver/coordinator, Foundation HTTP, shared load/match/weekly admission, native owners and durable journals against isolated Laravel",
                 "limits": ["Memory-only secure store; no actual Keychain", "Synthetic signed Apple provider and credential-state callback", "Fresh controllers in one process; no process-kill/fault proof", "No WebKit/SwiftUI/Office rendering, watched replay, simulator UI or physical device", "Controlled FIX-J02 when explicitly selected; no complete connected-career acceptance"]]
             if thirdFriendly { evidence["third_cycle"] = thirdEvidence }
+            if offerReviewFourth { evidence["offer_review_fourth"] = offerFourthEvidence }
             print(String(decoding: try JSONSerialization.data(withJSONObject: evidence, options: [.prettyPrinted, .sortedKeys]), as: UTF8.self))
         } catch {
             // Never interpolate arbitrary errors, credentials or response bodies.

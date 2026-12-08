@@ -144,3 +144,64 @@ not rerun. Physical HTTP attempt counts are outside this normal wire proof.
 Synthetic signed provider, memory credentials and fresh controllers in one process
 still do not prove actual Keychain, process-loss, watched UI/device, real Apple
 or full journey acceptance.
+
+## Prepared offer review and fourth native checkpoint
+
+`--journey-fixture FIX-J02-v1 --offer-review-fourth` is an additive explicit mode.
+It includes the native SIGN10 second path and third match/accounts, then reads the
+actual native inbox before one explicit Keep offers open review. It uses the
+separate clean detached backend `1a49933aa044f568484566f9dcf01495b24c47b7` and
+explicit512MiB PHP preflight. That backend's pinned test configuration also sets
+its actual PHP server and control commands to512MiB. The old third-only backend
+0317 guard remains intact. The original web checkout is refused; missing FIX or
+invalid port combinations reject before evidence/compile/fixture creation.
+
+The new mode requires the reviewed native OfferReview core/controller/bridge
+commits paired with the client and the shared runner's two dependency globs.
+The normal shared compiler remains the only compilation path; there is no Python
+compiler copy or extra Swift build mode. Source preparation alone is not a wire
+run. Wait for final paired source review and the coordinator's serial grant.
+
+The parent pins exact120 installed package version/source/dist references and
+physical package roots/manifests, Composer autoload/installed metadata, relevant
+backend review/fourth/fixture sources, and all five generated shell files before
+and after execution. These shell files are fixture infrastructure, not new client
+UI acceptance. No runtime tree or historical evidence is overwritten by the
+probe. The native sources and controlled selection are separately hashed.
+
+The native owner creates its review UUID, source/weekly binding and complete
+ordered key/descriptor batch privately. The request adds only expected_version
+to the six common bridge fields; no caller UUID, source, weekly, keys or URL is
+supplied. The probe independently compares raw and public inboxes, rejects
+malformed present reviewed flags, and requires the complete nonempty unreviewed
+pending batch of at most10 offers. Absent and false flags are unreviewed. It
+checks the strict six-field actual effect, original owned receipt GET, actual
+journal acknowledgement and retained witness, and a fresh controller's free
+Resume. The entire saved state comparison allows only those selected reviewed
+flags to change; offers remain pending with identical player/buyer/price, and
+cash/ledger/time/squad stay unchanged.
+
+Explicit native beginFourth then uses the actual reviewed version and fixed
+fixture-1/round4 while preserving the genuine third financial predecessor.
+Original full spatial frames and honest fresh-owner compact actions/scores are
+compared against each other and the owned schedule. The native SIGN10 result is
+derived independently; the HTTP RELEASE10 proof's479 frames/28 actions/score are
+never imported. All three earlier match/accounts histories and the original
+review witness must remain unchanged. Explicit fourth weekly validates its real
+ledger, original source, saved version, latest-family status and wallet499.
+
+Only if that new weekly actually creates another complete unreviewed inbox may a
+second explicit review run for the new source. The final saved version is read
+and checked against actual backend state, never forced to16. Pending offers stay
+pending; zero unreviewed flags are not an empty offer queue. Required senior or
+academy choices cannot be waived: this mode stops at a named required-choice gate
+if an additional one appears beyond the existing explicit native choices. Such a
+stop needs a separate explicit supported choice before continuation.
+
+The latest native family resolver must select current review or new weekly,
+rather than an old match/Decision/review. Evidence reports actual assertion counts,
+source/receipt identities, observed frames/actions/versions and clean fixture
+shutdown. It does not count physical socket attempts. No actual execution of this
+new source is claimed by this preparation note; later controlled Foundation
+proof, independent artifact audit, watched UI and native process-restart checks
+are separate. Credentials remain memory-only and provider trust synthetic.
