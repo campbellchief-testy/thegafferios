@@ -1,0 +1,417 @@
+{
+  "attribution": "Read actual app private command files only after controlled native GUI interactions and normal app termination/relaunch; no Keychain secret read",
+  "records": [
+    {
+      "file": "decision-latest-v1-5b315ec1c94c3ab30bceee6af3fcdf91c15ac1bbe3e83e6f892bc43a9925e110-career-1.json",
+      "sha256": "bf59cadf17115ca854c2b146bf74f9f02bcbcf824996fa92407131650adc89a5",
+      "checksum_verified": true,
+      "phase": null,
+      "acknowledged": null,
+      "acknowledgementRevision": 9,
+      "resultVersion": 7,
+      "receipt": null
+    },
+    {
+      "file": "decision-result-v1-5b315ec1c94c3ab30bceee6af3fcdf91c15ac1bbe3e83e6f892bc43a9925e110-1-6e7b05b0eb7169c1f4d6e76466df67021882bb219f6b4b2ec4b67b026ff650a8.json",
+      "sha256": "77119fcba7f01bc2dec9c33ecc40b315c86c73a4bb62376e479b39fa93441509",
+      "checksum_verified": true,
+      "phase": null,
+      "acknowledged": true,
+      "acknowledgementRevision": 3,
+      "resultVersion": null,
+      "receipt": {
+        "account_id": 8,
+        "career_id": 1,
+        "completed_at": "2026-12-08T10:29:14.835209Z",
+        "effect": {
+          "academy_outcome": null,
+          "action": "renew",
+          "cash_after_minor_units": 471355837,
+          "cash_before_minor_units": 471355837,
+          "contract": {
+            "expires_tick": 1,
+            "renewal_attempts": 1,
+            "renewal_status": "rejected",
+            "weekly_wage_minor_units": 6145833,
+            "youth_contract": false
+          },
+          "contract_outcome": {
+            "agreed_contract_games": null,
+            "agreed_contract_years": null,
+            "agreed_weekly_wage_minor_units": null,
+            "attempts": 1,
+            "attempts_remaining": 2,
+            "message": "The player rejected the offer and has increased their demands.",
+            "minimum_signing_fee_minor_units": 58723431,
+            "minimum_weekly_wage_minor_units": 9034374,
+            "player_name": "David Cech",
+            "status": "rejected"
+          },
+          "expired_contract_count": 1,
+          "ledger_entries": [],
+          "new_player_key": null,
+          "pending_academy_review_count": 1,
+          "player_key": 0,
+          "player_present": true,
+          "source_match_operation_id": "f7dc4627-a4d0-4753-acd8-720778e699e1",
+          "trialist": null,
+          "trialist_key": null,
+          "trialist_present": null,
+          "weekly_operation_id": "6d412ba7-da3e-4502-9f56-070d055bb1a8"
+        },
+        "expected_version": 4,
+        "family": "career-club-decision",
+        "intent_sha256": "2c1a3dee4a930ce8609372769e58894886256e6d2fcd1c9cf5eb90aff81fdf44",
+        "operation_id": "97c6fcac-7546-47d8-8b6f-a7aef9aaea90",
+        "result_version": 5,
+        "schema_version": 1,
+        "status": "completed"
+      }
+    },
+    {
+      "file": "decision-result-v1-5b315ec1c94c3ab30bceee6af3fcdf91c15ac1bbe3e83e6f892bc43a9925e110-1-85fea4a9343af388642cbeca1c7ab6ec6f6159a473cad283d358803effc1fa02.json",
+      "sha256": "9c1de6e8d04fc69b9c7328478336be094f9179e6f37af79dc0cd119a7c0e242d",
+      "checksum_verified": true,
+      "phase": null,
+      "acknowledged": true,
+      "acknowledgementRevision": 6,
+      "resultVersion": null,
+      "receipt": {
+        "account_id": 8,
+        "career_id": 1,
+        "completed_at": "2026-12-08T10:30:17.911484Z",
+        "effect": {
+          "academy_outcome": null,
+          "action": "renew",
+          "cash_after_minor_units": 412632406,
+          "cash_before_minor_units": 471355837,
+          "contract": {
+            "expires_tick": 157,
+            "renewal_attempts": 0,
+            "renewal_status": "agreed",
+            "weekly_wage_minor_units": 10900000,
+            "youth_contract": false
+          },
+          "contract_outcome": {
+            "agreed_contract_games": 156,
+            "agreed_contract_years": 3,
+            "agreed_weekly_wage_minor_units": 10900000,
+            "attempts": 2,
+            "attempts_remaining": 0,
+            "message": "The player has agreed a new contract.",
+            "minimum_signing_fee_minor_units": 58723431,
+            "minimum_weekly_wage_minor_units": 9034374,
+            "player_name": "David Cech",
+            "status": "agreed"
+          },
+          "expired_contract_count": 0,
+          "ledger_entries": [
+            {
+              "amount_minor_units": -58723431,
+              "balance_minor_units": 412632406,
+              "category": "signing-on-fee",
+              "description": "Renewal signing-on fee for David Cech",
+              "tick": 1
+            }
+          ],
+          "new_player_key": null,
+          "pending_academy_review_count": 1,
+          "player_key": 0,
+          "player_present": true,
+          "source_match_operation_id": "f7dc4627-a4d0-4753-acd8-720778e699e1",
+          "trialist": null,
+          "trialist_key": null,
+          "trialist_present": null,
+          "weekly_operation_id": "6d412ba7-da3e-4502-9f56-070d055bb1a8"
+        },
+        "expected_version": 5,
+        "family": "career-club-decision",
+        "intent_sha256": "c583125a21a32f053f34d0afbf44514cb7ef1ad1dd81bc7db3fe4f982cecad40",
+        "operation_id": "45a87c3a-fc4d-4ae7-b399-4acf31d758ae",
+        "result_version": 6,
+        "schema_version": 1,
+        "status": "completed"
+      }
+    },
+    {
+      "file": "decision-result-v1-5b315ec1c94c3ab30bceee6af3fcdf91c15ac1bbe3e83e6f892bc43a9925e110-1-9e1b6b551d7ead7cea59dee4c7d00dd1f70eb76d7b5e97352c5381618500d2f0.json",
+      "sha256": "17421d7b4c14579b52a0c703bb84328006179289281c15136bd14a431514c368",
+      "checksum_verified": true,
+      "phase": null,
+      "acknowledged": true,
+      "acknowledgementRevision": 9,
+      "resultVersion": null,
+      "receipt": {
+        "account_id": 8,
+        "career_id": 1,
+        "completed_at": "2026-12-08T10:30:53.673445Z",
+        "effect": {
+          "academy_outcome": "retained",
+          "action": "retain-trialist",
+          "cash_after_minor_units": 412632406,
+          "cash_before_minor_units": 412632406,
+          "contract": null,
+          "contract_outcome": null,
+          "expired_contract_count": 0,
+          "ledger_entries": [],
+          "new_player_key": null,
+          "pending_academy_review_count": 0,
+          "player_key": null,
+          "player_present": null,
+          "source_match_operation_id": "f7dc4627-a4d0-4753-acd8-720778e699e1",
+          "trialist": {
+            "review_pending": false,
+            "trial_matches_completed": 1,
+            "trial_matches_remaining": 1
+          },
+          "trialist_key": "open-trial-1-0",
+          "trialist_present": true,
+          "weekly_operation_id": "6d412ba7-da3e-4502-9f56-070d055bb1a8"
+        },
+        "expected_version": 6,
+        "family": "career-club-decision",
+        "intent_sha256": "c01bf228e4c10f833cafa4a81a15f8be97055cde67764778c305def70c83d90d",
+        "operation_id": "f61bf7bd-4e42-4cc8-8394-50f08312fa6c",
+        "result_version": 7,
+        "schema_version": 1,
+        "status": "completed"
+      }
+    },
+    {
+      "file": "journey-v1-5b315ec1c94c3ab30bceee6af3fcdf91c15ac1bbe3e83e6f892bc43a9925e110-career-1.json",
+      "sha256": "209c445dd4c3181ca6d180269d9bc51e196ba75b408013031402a0b0fb630c06",
+      "checksum_verified": true,
+      "phase": "settled",
+      "acknowledged": null,
+      "acknowledgementRevision": 3,
+      "resultVersion": null,
+      "receipt": {
+        "account_id": 8,
+        "career_id": 1,
+        "completed_at": "2026-12-08T10:26:06.336687Z",
+        "effect": {
+          "action_count": 29,
+          "action_ids_sha256": "8bc3d72b6264d607d1c7bf7c985725f215e909c4a29efa672684bf87ce2d3f61",
+          "away_club": "Hibernians",
+          "away_club_key": 162,
+          "away_goals": 1,
+          "competition": "Pre-season friendly",
+          "competition_round": 1,
+          "engine_version": "spatial_v1",
+          "final_seed": 32,
+          "fixture_date": "2026-07-11",
+          "fixture_index": -4,
+          "home_club": "My Club",
+          "home_club_key": 0,
+          "home_goals": 3,
+          "penalties": null,
+          "report_identity_sha256": "aeb1246f3c8ca7ccb3a1a847e56f6e7f5f9934656788623e9fa49dabdeac4bf6",
+          "report_version": 2
+        },
+        "expected_version": 2,
+        "family": "career-match",
+        "intent_sha256": "fd9b939c2c41ecb2bbce80ba6adf8254f47e93fb4235bf2acc4dd33c79d3b381",
+        "operation_id": "f7dc4627-a4d0-4753-acd8-720778e699e1",
+        "result_version": 3,
+        "schema_version": 1,
+        "status": "completed"
+      }
+    },
+    {
+      "file": "weekly-result-v1-5b315ec1c94c3ab30bceee6af3fcdf91c15ac1bbe3e83e6f892bc43a9925e110-career-1.json",
+      "sha256": "d80ab7f9b11ab92c9c42180405b98f7d7f1731c3979a49e858203660b9e43c69",
+      "checksum_verified": true,
+      "phase": "acknowledged",
+      "acknowledged": null,
+      "acknowledgementRevision": 3,
+      "resultVersion": null,
+      "receipt": {
+        "account_id": 8,
+        "career_id": 1,
+        "completed_at": "2026-12-08T10:27:44.752657Z",
+        "effect": {
+          "chairman_warning": null,
+          "closing_balance_minor_units": 471355837,
+          "closing_market_tick": 1,
+          "computer_transfers": [
+            {
+              "from_club": "Sunderland",
+              "player_name": "Richard Russell",
+              "position": "Defensive midfield",
+              "to_club": "Celtic"
+            },
+            {
+              "from_club": "Hibernian",
+              "player_name": "Alan Millen",
+              "position": "Striker",
+              "to_club": "Spartak Moscow"
+            },
+            {
+              "from_club": "Eendracht Aalst",
+              "player_name": "Dennis V D Hoorn",
+              "position": "Left back",
+              "to_club": "Lazio"
+            }
+          ],
+          "entries": [
+            {
+              "amount_minor_units": -125679163,
+              "balance_minor_units": 374320837,
+              "category": "wages",
+              "description": "Weekly player wages",
+              "tick": 1
+            },
+            {
+              "amount_minor_units": 25035000,
+              "balance_minor_units": 399355837,
+              "category": "gate-and-commercial",
+              "description": "Matchday and commercial income",
+              "tick": 1
+            },
+            {
+              "amount_minor_units": 90000000,
+              "balance_minor_units": 489355837,
+              "category": "television-income",
+              "description": "Premier League television distribution",
+              "tick": 1
+            },
+            {
+              "amount_minor_units": -18000000,
+              "balance_minor_units": 471355837,
+              "category": "operating-costs",
+              "description": "Weekly operating costs",
+              "tick": 1
+            }
+          ],
+          "opening_balance_minor_units": 500000000,
+          "opening_market_tick": 0,
+          "source_match_operation_id": "f7dc4627-a4d0-4753-acd8-720778e699e1",
+          "transfer_budget_minor_units": 500000000,
+          "wage_budget_minor_units": 1000000000,
+          "wage_variance_minor_units": 874320837,
+          "weekly_payroll_minor_units": 125679163
+        },
+        "expected_version": 3,
+        "family": "career-weekly-accounts",
+        "intent_sha256": "6b44936f579d311584644eb337778a9f15e10c7e97531c6edf70819f818bad20",
+        "operation_id": "6d412ba7-da3e-4502-9f56-070d055bb1a8",
+        "result_version": 4,
+        "schema_version": 1,
+        "status": "completed"
+      }
+    }
+  ],
+  "server_before_relaunch": {
+    "account_id": 8,
+    "account_state": "active",
+    "email_null": true,
+    "password_null": true,
+    "identity_count": 1,
+    "balance": 499,
+    "careers": [
+      {
+        "id": 1,
+        "version": 7
+      }
+    ],
+    "grants": [
+      {
+        "amount": 500,
+        "balance_after": 500
+      }
+    ],
+    "rows_sha256": {
+      "users": "4857551239b2f85bbeaa39299cfc814a26f15e7e1eb306245404ba276a3f77fb",
+      "apple_identities": "0b3385f504503394f1dfaf9d5ed48c48b56202233b2a928c201a3980dfd92e4b",
+      "credit_wallets": "9d965ae8a07c05bcbebab2b7fc07f2db29920cb74489ba012bc594fdf792c511",
+      "credit_ledger": "bee6798510cfcf09a3b1a837d4c0549f65525db8b10b1b0f52f4216b9743f5b7",
+      "careers": "dbf1ef3b2a92cf9b3d36a2091935fa99e03de0549e6252728e25b4ad76c0d562",
+      "career_snapshots": "9616b2263740c0da2b5e78bf76105ddada99c32f8cde948fd856bc5e932499d0",
+      "career_heads": "97d712e76e71a5b3ad1171bae6af2d3cf2a1ea8b052c56df68404773f157aa42"
+    }
+  },
+  "server_after_free_restore": {
+    "account_id": 8,
+    "account_state": "active",
+    "email_null": true,
+    "password_null": true,
+    "identity_count": 1,
+    "balance": 499,
+    "careers": [
+      {
+        "id": 1,
+        "version": 7
+      }
+    ],
+    "grants": [
+      {
+        "amount": 500,
+        "balance_after": 500
+      }
+    ],
+    "rows_sha256": {
+      "users": "4857551239b2f85bbeaa39299cfc814a26f15e7e1eb306245404ba276a3f77fb",
+      "apple_identities": "0b3385f504503394f1dfaf9d5ed48c48b56202233b2a928c201a3980dfd92e4b",
+      "credit_wallets": "9d965ae8a07c05bcbebab2b7fc07f2db29920cb74489ba012bc594fdf792c511",
+      "credit_ledger": "bee6798510cfcf09a3b1a837d4c0549f65525db8b10b1b0f52f4216b9743f5b7",
+      "careers": "dbf1ef3b2a92cf9b3d36a2091935fa99e03de0549e6252728e25b4ad76c0d562",
+      "career_snapshots": "9616b2263740c0da2b5e78bf76105ddada99c32f8cde948fd856bc5e932499d0",
+      "career_heads": "97d712e76e71a5b3ad1171bae6af2d3cf2a1ea8b052c56df68404773f157aa42"
+    }
+  },
+  "all_tracked_backend_effects_unchanged": true,
+  "source_revision": "733c2626795c6ee2d883e531736e30e296098d12",
+  "device": "79293331-1330-4E22-B237-2F1BDE7312C5",
+  "runtime": "iOS26.5 simulator in Device Hub",
+  "date": "2026-12-08",
+  "execution_attribution": "Coordinator native CUA interactions and actual app/server evidence; synthetic signed Apple provider explicitly labelled on screen",
+  "installation": {
+    "source_revision": "733c2626795c6ee2d883e531736e30e296098d12",
+    "executable_sha256": "83af4c0dbcbacf11bfb951fc020e1ada2e385dc33969202d590e113317ba8d62",
+    "verified_bundled_asset_count": 7,
+    "installed": true,
+    "synthetic_provider": true,
+    "journey_fixture": "FIX-J02-v1"
+  },
+  "build": {
+    "source_revision": "733c2626795c6ee2d883e531736e30e296098d12",
+    "configuration": "Debug",
+    "build": "BUILD SUCCEEDED",
+    "signing": "Local ad-hoc simulator signature; no Team/capability changes",
+    "executable_sha256": "83af4c0dbcbacf11bfb951fc020e1ada2e385dc33969202d590e113317ba8d62",
+    "bundled_assets": {
+      "Web/assets/DevelopmentPreview-BvZh8LaY.js": "99997258e3c7be23e95815bc950b886ba27998a91227298f4970676c889e83ad",
+      "Web/assets/MatchViewer-BQX_Yfab.css": "4342bd1943bf530379367f614d88b6366f37b72487354ca82f8935f8078508a3",
+      "Web/assets/MatchViewer-DrNjmeyV.js": "749c49efb718374f3ee4a2467259aa640c8bb39996c56a022715cda7bf5f9d6f",
+      "Web/assets/PlayerGame-D9W4r9Aj.js": "dfba970caf554659c9662b7dab3a7c34f235fc74952f1ba5a11e8e16162dae7a",
+      "Web/assets/index-IDO2-NEg.js": "358a7a61cda57af4f8bf92396f4452cf0a990de1898b8a97638846bcd9cdd085",
+      "Web/assets/index-UNl0YqNc.css": "44b4a8e66a054c86e2ada7b028ba715de850ff7539621588bbe6f300a137dd31",
+      "Web/index.html": "1ff67485391fb968bea3708843dfc5ca8d39c5025f1fd0f1fec8b5dc112ce6fd"
+    },
+    "build_log_sha256": "c19047cdbd717df726eecba13317e409211dff520e316de9043d11a2d9e3bfa9",
+    "installed": false
+  },
+  "observations": [
+    "Native Sign in with Apple fixture button completed and Account displayed500 credits",
+    "Explicit Load career1credit opened MyClub and showed499",
+    "Continue Prepare next match reached team selection, season newspaper and first-friendly preview despite unavailable transfer review",
+    "Explicit preview action submitted one native match; actual confirmed teamsheets rendered",
+    "Start Match rendered actual retro pitch, spatial player motion and goal celebration; clock advanced3 to9 minutes",
+    "Pause displayed Resume; speed3x and MAX controls responded; injury pause at48 returned to match; full-time saved status observed",
+    "Post-match Continue processed actual weekly accounts and autosaved; Cash-flow report showed opening5.0M, movement minus286K, closing4.7M",
+    "Club Decisions required DavidCech renewal and one JackMcKreth academy review",
+    "Explicit500GBP weekly wage/3year offer rejected with increased demands shown; durable receipt proves attempt1/no fee",
+    "New explicit109000GBP weekly wage/3year offer accepted using updated58723431minor signing fee; expired queue cleared",
+    "Explicit Continue trial retained the trialist; screen showed0expired contracts/0academy reviews and saved manager Office with499credits",
+    "Normal app termination and relaunch preserved private journals and Keychain; Account Restore saved Apple session displayed499 without new sign-in",
+    "Resume saved career offered latest Club Decision recovery before older weekly/match outcomes",
+    "Explicit Resume saved decision returned to Office with retained outcome,0/0queues and499; server state unchanged"
+  ],
+  "limits": [
+    "Controlled FIX-J02 snapshot2 and synthetic Apple provider; no real Apple Account authorization",
+    "Only first-friendly happy journey and completed-acknowledgement normal app restart tested here",
+    "No pending-outcome native socket-loss/process-kill, reinstall, physical device or broad game acceptance",
+    "Final3-1 score is from actual retained match receipt;3-0 was observed mid-match at48, not asserted as final UI score",
+    "No exported screenshot files; native visual observations are the CUA tool trace for this chat"
+  ]
+}
