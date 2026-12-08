@@ -172,6 +172,7 @@ private func data(_ reply:BrokerReply)throws->[String:Any] {
             let current=try await owner.perform(request(.check),access:access);guard let staleToken=current.object["confirmationID"] as? String,let password=env["GAFFER_PROBE_PASSWORD"],!password.isEmpty else { throw ProbeFailure.configuration }
             let oldAccess=access,oldEpoch=epoch,originalBytes=try journalHash()
             _=try await broker.perform(.logout)
+            _=try await broker.perform(.bootstrap)
             _=try await broker.perform(.signIn(email:"alpha@session-probe.example.test",password:password))
             let outsider=await broker.status();guard let other=outsider.account,other.id != account else { throw ProbeFailure.assertion }
             let otherAccess=try NativeLoadAccess(accountID:other.id,epoch:outsider.epoch,viewID:"outsider-wire",fences:[NativeLoadFence()])
