@@ -1,6 +1,6 @@
 {
   "standing_authorization": "Commit every delivery slice and keep coordinating/developing across M0-M9; final launch remains separately authorized.",
-  "integration_baseline": "1628956bf803d92d6fa3244049fee70accb3b6b0",
+  "integration_baseline": "4775f7b4c96182c6ac0cbc8accb90ea48b5b26eb",
   "packets": [
     {
       "id": "FOUNDATION-001",
@@ -575,7 +575,7 @@
     {
       "id": "FOLLOWON-FOOTBALL-019",
       "owner": "delivery manager,backend then iOS/client/QA",
-      "state": "019A purehelper committed6b915cf withQA120bde7\u2192main1628956;019B concretecontract draft active isolatednextfriendlyworktree. Runtime/native/clientwidening requiresindependentcontractreview+separateboundedassignment.",
+      "state": "Backend runtime13be5b8 and independent QA committed; normal two-cycle HTTP98 reviewed at4775f7b. Native C2 and client C3 active isolated implementation; second native wire/UI gates open.",
       "tasks": [
         "TASK-004",
         "TASK-013",
@@ -604,7 +604,7 @@
     {
       "id": "NEXT-FRIENDLY-019B-CONTRACT",
       "owner": "backend,QA,DM/root",
-      "state": "Active exactcontract/file/testpreparation in isolatednextfriendlyworktree; independentreviewbefore anyruntimewiring",
+      "state": "Contract952ecc0+clarification9661ece independently reviewed; runtime13be5b8 and QA65c011a committed. Bounded next-friendly -3 only; no wider families.",
       "tasks": [
         "TASK-004",
         "TASK-013",
@@ -617,6 +617,48 @@
       ],
       "scope": "Bounded-3/round2 writer/receipt/summary/weeklysource contract withold-4history, immutablemetadataandpriorcycleclosureauthority; no guessedJSclock/head/unhashedfields, no native/clientwidening or codeuntilreviewedassignment.",
       "contract": "next-friendly019A-assignment.md",
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "NATIVE-CYCLE-019C1",
+      "owner": "iOS, QA",
+      "state": "Completed storage103 checks; source645855c integrated1f6adab, independent QA440a02a integratedc88cf55; no host enablement in C1.",
+      "tasks": [
+        "TASK-013",
+        "TASK-021",
+        "TASK-030",
+        "TASK-033"
+      ],
+      "contract": "next-friendly019-delivery-checkpoint.md",
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "NATIVE-CYCLE-019C2",
+      "owner": "iOS, QA, root runtime",
+      "state": "Active integration from645855c in delivery/native-cycle019-c2; fixed beginNextFriendly, durable active cycle and source-filtered recovery. Focused65 compatibility pass; final tests and QA pending.",
+      "tasks": [
+        "TASK-013",
+        "TASK-021",
+        "TASK-030",
+        "TASK-033"
+      ],
+      "contract": "next-friendly019-delivery-checkpoint.md",
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "CLIENT-NEXT-FRIENDLY-019C3",
+      "owner": "client developer, QA",
+      "state": "Active PlayerGame/Continue/provenance and actual-data fixtures from4775f7b; final checks/QA/native runtime pending.",
+      "tasks": [
+        "TASK-013",
+        "TASK-021",
+        "TASK-030",
+        "TASK-033"
+      ],
+      "contract": "next-friendly019-delivery-checkpoint.md",
       "commit_required": true,
       "whole_tasks_accepted": false
     }
@@ -774,5 +816,14 @@
     "verified_assets_previous": 21,
     "current_executable_sha256": "83af4c0dbcbacf11bfb951fc020e1ada2e385dc33969202d590e113317ba8d62",
     "whole_journey_accepted": false
+  },
+  "current_checkpoint": "next-friendly019-delivery-checkpoint.md",
+  "current_delivery_status": {
+    "backend019B": "Committed13be5b8 and independent QA integrated473156b",
+    "normal_HTTP": "98 coordinator responses/independent audit integrated4775f7b; no native claim",
+    "native_C1": "Committed/integrated1f6adab +QAc88cf55,103 storage checks",
+    "native_C2": "Active isolated native-cycle019-c2; fixed beginNextFriendly and durable active-source admission, QA pending",
+    "client_C3": "Active isolated nextclient019-c3; actual PlayerGame and provenance/browser fixtures, QA pending",
+    "root_wire_UI": "Prepared opt-in source; awaits committed C2/QA, default39/FIX59 and actual native second-cycle gates open"
   }
 }
