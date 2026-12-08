@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "family": "career-club-decision",
+  "vectors": [
+    {
+      "name": "renew-terms-only-not-outcome",
+      "account_id": 1,
+      "career_id": 2,
+      "match_operation_id": "87654321-abcd-0000-0000-123456789Abc",
+      "input": {
+        "operation_id": "00000000-0000-4000-8000-000000000001",
+        "expected_version": 4,
+        "weekly_operation_id": "12345678-abcd-0000-0000-123456789aBc",
+        "action": "renew",
+        "player_key": 0,
+        "weekly_wage_minor_units": 100000,
+        "years": 3,
+        "signing_fee_minor_units": 0
+      },
+      "canonical": [
+        "career-club-decision",
+        1,
+        1,
+        2,
+        "00000000-0000-4000-8000-000000000001",
+        4,
+        "87654321-abcd-0000-0000-123456789Abc",
+        "12345678-abcd-0000-0000-123456789aBc",
+        "renew",
+        0,
+        [
+          100000,
+          3,
+          0
+        ]
+      ],
+      "preimage": "career-club-decision:v1\n[\"career-club-decision\",1,1,2,\"00000000-0000-4000-8000-000000000001\",4,\"87654321-abcd-0000-0000-123456789Abc\",\"12345678-abcd-0000-0000-123456789aBc\",\"renew\",0,[100000,3,0]]\n",
+      "intent_sha256": "164776299c0958d3591f8b999a12fcc38d5740d80d70c16a5f7f2630a577d971"
+    },
+    {
+      "name": "release-expired-player-terms-only-not-outcome",
+      "account_id": 1,
+      "career_id": 2,
+      "match_operation_id": "87654321-abcd-0000-0000-123456789Abc",
+      "input": {
+        "operation_id": "00000000-0000-4000-8000-000000000002",
+        "expected_version": 4,
+        "weekly_operation_id": "12345678-abcd-0000-0000-123456789aBc",
+        "action": "release-expired-player",
+        "player_key": 0
+      },
+      "canonical": [
+        "career-club-decision",
+        1,
+        1,
+        2,
+        "00000000-0000-4000-8000-000000000002",
+        4,
+        "87654321-abcd-0000-0000-123456789Abc",
+        "12345678-abcd-0000-0000-123456789aBc",
+        "release-expired-player",
+        0,
+        []
+      ],
+      "preimage": "career-club-decision:v1\n[\"career-club-decision\",1,1,2,\"00000000-0000-4000-8000-000000000002\",4,\"87654321-abcd-0000-0000-123456789Abc\",\"12345678-abcd-0000-0000-123456789aBc\",\"release-expired-player\",0,[]]\n",
+      "intent_sha256": "cac6aa7e1ae5eae71b0bc6306411897918828391a9b949f42e04a5b6af0747fd"
+    },
+    {
+      "name": "sign-trialist-terms-only-not-outcome",
+      "account_id": 1,
+      "career_id": 2,
+      "match_operation_id": "87654321-abcd-0000-0000-123456789Abc",
+      "input": {
+        "operation_id": "00000000-0000-4000-8000-000000000003",
+        "expected_version": 4,
+        "weekly_operation_id": "12345678-abcd-0000-0000-123456789aBc",
+        "action": "sign-trialist",
+        "trialist_key": "open-trial-1-0"
+      },
+      "canonical": [
+        "career-club-decision",
+        1,
+        1,
+        2,
+        "00000000-0000-4000-8000-000000000003",
+        4,
+        "87654321-abcd-0000-0000-123456789Abc",
+        "12345678-abcd-0000-0000-123456789aBc",
+        "sign-trialist",
+        "open-trial-1-0",
+        []
+      ],
+      "preimage": "career-club-decision:v1\n[\"career-club-decision\",1,1,2,\"00000000-0000-4000-8000-000000000003\",4,\"87654321-abcd-0000-0000-123456789Abc\",\"12345678-abcd-0000-0000-123456789aBc\",\"sign-trialist\",\"open-trial-1-0\",[]]\n",
+      "intent_sha256": "03147323df012871689e8cdf051f5703e64d19bea2bae8a0fd70be6c4d94c89a"
+    },
+    {
+      "name": "retain-trialist-terms-only-not-outcome",
+      "account_id": 1,
+      "career_id": 2,
+      "match_operation_id": "87654321-abcd-0000-0000-123456789Abc",
+      "input": {
+        "operation_id": "00000000-0000-4000-8000-000000000004",
+        "expected_version": 4,
+        "weekly_operation_id": "12345678-abcd-0000-0000-123456789aBc",
+        "action": "retain-trialist",
+        "trialist_key": "open-trial-1-0"
+      },
+      "canonical": [
+        "career-club-decision",
+        1,
+        1,
+        2,
+        "00000000-0000-4000-8000-000000000004",
+        4,
+        "87654321-abcd-0000-0000-123456789Abc",
+        "12345678-abcd-0000-0000-123456789aBc",
+        "retain-trialist",
+        "open-trial-1-0",
+        []
+      ],
+      "preimage": "career-club-decision:v1\n[\"career-club-decision\",1,1,2,\"00000000-0000-4000-8000-000000000004\",4,\"87654321-abcd-0000-0000-123456789Abc\",\"12345678-abcd-0000-0000-123456789aBc\",\"retain-trialist\",\"open-trial-1-0\",[]]\n",
+      "intent_sha256": "4dc4365650706d606ae666e442e1578dce3f06612f3b6a2d22f13096e860757e"
+    },
+    {
+      "name": "release-trialist-terms-only-not-outcome",
+      "account_id": 1,
+      "career_id": 2,
+      "match_operation_id": "87654321-abcd-0000-0000-123456789Abc",
+      "input": {
+        "operation_id": "00000000-0000-4000-8000-000000000005",
+        "expected_version": 4,
+        "weekly_operation_id": "12345678-abcd-0000-0000-123456789aBc",
+        "action": "release-trialist",
+        "trialist_key": "open-trial-1-0"
+      },
+      "canonical": [
+        "career-club-decision",
+        1,
+        1,
+        2,
+        "00000000-0000-4000-8000-000000000005",
+        4,
+        "87654321-abcd-0000-0000-123456789Abc",
+        "12345678-abcd-0000-0000-123456789aBc",
+        "release-trialist",
+        "open-trial-1-0",
+        []
+      ],
+      "preimage": "career-club-decision:v1\n[\"career-club-decision\",1,1,2,\"00000000-0000-4000-8000-000000000005\",4,\"87654321-abcd-0000-0000-123456789Abc\",\"12345678-abcd-0000-0000-123456789aBc\",\"release-trialist\",\"open-trial-1-0\",[]]\n",
+      "intent_sha256": "a6ffb4224f421be5d184e8154f37a84191a58999dd1cc080fcace6c4214687c5"
+    }
+  ]
+}
