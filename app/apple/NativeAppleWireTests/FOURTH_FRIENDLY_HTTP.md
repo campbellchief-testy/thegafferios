@@ -43,9 +43,13 @@ all protected proof hashes must match before/after.
 Workspace backend.json includes controlled public worlds/projections/full reports
 for downstream native/client fixture extraction. Commit only sanitized attribution,
 checks/counters/source hashes/receipts/compact/fingerprints, never raw worlds or
-credentials. Five pure oracle controls include an independently pinned synthetic
+credentials. Six pure oracle controls include an independently pinned synthetic
 fourth positive and fully rehashed unsupported-league/wrong-round negatives.
-Actual HTTP run and independent evidence audit remain pending at source freeze.
+Initial actual001 passed normal shapes, but independent QA found the proof helper
+compared nested JSON bool/int/float aliases as equal. A proof-only correction now
+compares nested types recursively; sixth pure controls reject those aliases.
+Fresh actual002 and its independent evidence audit remain pending at this freeze.
+No backend/history mutation failure was observed; original001 is retained.
 
 This proves no native/Foundation/Keychain/UI, live Apple, physical device,
 purchases, interrupted socket/process recovery, MySQL/concurrent-writer or whole

@@ -24,7 +24,17 @@ def digest(prefix, value):
 
 
 def strict(value, expected):
-    assert type(value) is type(expected) and value == expected
+    assert type(value) is type(expected)
+    if type(value) is dict:
+        assert all(type(key) is str for key in value) and set(value)==set(expected)
+        for key in value:
+            strict(value[key],expected[key])
+    elif type(value) is list:
+        assert len(value)==len(expected)
+        for actual,wanted in zip(value,expected):
+            strict(actual,wanted)
+    else:
+        assert value == expected
 
 
 def integer(value, minimum=0, maximum=MAXIMUM):

@@ -1,7 +1,7 @@
 """Synthetic public oracle controls; importing/running never starts a server."""
 import copy
 import unittest
-from test_fourth_friendly_http import validate_match, digest
+from test_fourth_friendly_http import validate_match, digest, strict
 
 EFFECT = {'report_version': 2, 'fixture_index': -1, 'fixture_date': '2026-08-08', 'competition': 'Pre-season friendly', 'competition_round': 4, 'home_club': 'Harbour', 'away_club': 'MyClub', 'home_goals': 1, 'away_goals': 0, 'penalties': None, 'engine_version': 'spatial_v1', 'final_seed': 6060, 'home_club_key': 52, 'away_club_key': 0, 'action_count': 4, 'action_ids_sha256': '41dc801a841dc476468ed88f90476731cf8f15bf20260df7962e4f58729ccdb1', 'report_identity_sha256': '03a6f8a2fcec9fe1a1e1d2f1dcda0ed0d4a80154ab5eb6628acaa51fdf260a5b'}
 CANONICAL = ['career-match', 1, 1, 7, '01234567-89ab-4cde-8fab-0123456789ad', 12, -1, 'full', '4-4-2-standard', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [11, 12, 13, 14, 15], ['stay-back', 'keep-ball', 'short-passes', 'avoid-injury', 'half-pitch', 'play-safe', 'zonal'], [], []]
@@ -69,5 +69,11 @@ class FourthHTTPOracleTest(unittest.TestCase):
             args[3]['effect']=copy.deepcopy(e)
             with self.subTest(index=index,round=round_number),self.assertRaises(AssertionError):
                 validate_match(canonical,*args)
+
+    def test_nested_history_types_reject_bool_int_and_float_aliases(self):
+        strict({'history':[{'effect':{'round':4},'rows':[1,True,1.0,None]}]}, {'history':[{'effect':{'round':4},'rows':[1,True,1.0,None]}]})
+        for actual,expected in [({'schema_version':True},{'schema_version':1}),([{'result_version':1.0}],[{'result_version':1}]),({'rows':[False]},{'rows':[0]}),({'effect':{'amount':1}},{'effect':{'amount':1.0}}),({'rows':[]},{'rows':[1]}),({'unexpected':1},{'expected':1})]:
+            with self.subTest(actual=actual),self.assertRaises(AssertionError):
+                strict(actual,expected)
 
 if __name__=='__main__':unittest.main()
