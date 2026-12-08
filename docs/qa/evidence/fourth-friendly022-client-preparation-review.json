@@ -1,0 +1,96 @@
+{
+  "status": "PASS for bounded preparation",
+  "candidate_files": 14,
+  "files": [
+    {
+      "path": "app/client/src/platform/nativeFirstFriendly.ts",
+      "sha256": "66b51d48dad8cedbfe9747406f4665f580ca5d56d98b6a4c1b46b64fd3e3a438",
+      "bytes": 14217
+    },
+    {
+      "path": "app/client/src/platform/nativeFirstFriendly.test.ts",
+      "sha256": "ce903749451a837362fcf9806adb53fbefab62b92ef423583c8a746dfc0763ad",
+      "bytes": 18081
+    },
+    {
+      "path": "app/client/src/game/PlayerGame.tsx",
+      "sha256": "f6c515bbfc16cb6a11dd714941a4159a99518009fd5a5b61d5c803d43e102380",
+      "bytes": 500293
+    },
+    {
+      "path": "app/client/upstream.json",
+      "sha256": "e74df3aa7bca1eaf961a6a6186b40bb907b581b63d8376d16a0bee3e21992101",
+      "bytes": 22624
+    },
+    {
+      "path": "app/README.md",
+      "sha256": "e3b203febdc0e550f3614cd458eb82ba92a8e01488cad4f4539f6daae6910ba6",
+      "bytes": 16722
+    },
+    {
+      "path": "app/client/src/platform/nativeFourthFriendlyFlow.test.ts",
+      "sha256": "61cf67549a187e54ef105e63f763232f7405b45c8704bd6b22b0acd1a6c3fb24",
+      "bytes": 5511
+    },
+    {
+      "path": "app/client/e2e/native-fourth-friendly.html",
+      "sha256": "835ce4290dc0a30a5e932e90a56ac2bf0c559d1a590540d1ebd65ba5c808f8e8",
+      "bytes": 304
+    },
+    {
+      "path": "app/client/e2e/native-fourth-friendly.fixture.tsx",
+      "sha256": "7f337d296cc7f22d19f32f9943614ec7bb994644a13b1049e00cb81e373f36d2",
+      "bytes": 4474
+    },
+    {
+      "path": "app/client/e2e/native-fourth-friendly.spec.ts",
+      "sha256": "590916d9575dd793d5d2849ebf21dcb696d95318a2e634ec934f1a28237041b2",
+      "bytes": 3688
+    },
+    {
+      "path": "app/client/e2e/fixtures/native-fourth-friendly-public.json",
+      "sha256": "324da76d289198d1f81db65bbe35cac5a73a393545c2f07401983e5745ce3709",
+      "bytes": 1792366
+    },
+    {
+      "path": "app/client/e2e/fixtures/native-fourth-friendly-public.provenance.json",
+      "sha256": "804f116059688dfe74fa357afba7253cbd1a4b0df7ca8bb4242838d3f34a3fc3",
+      "bytes": 7973
+    },
+    {
+      "path": "app/client/e2e/fixtures/extract-native-fourth-friendly.py",
+      "sha256": "1555f4a1caed27be59680299e017ec69b491b2692e836e403d2db673abb3da1a",
+      "bytes": 6966
+    },
+    {
+      "path": "app/client/e2e/native-next-friendly.spec.ts",
+      "sha256": "4330d4ff13601bfb3484381ca120f6fa4fd7e0f621491ecf4e0114a0844c9125",
+      "bytes": 15192
+    },
+    {
+      "path": "app/client/e2e/native-third-friendly.spec.ts",
+      "sha256": "17c8cf4b7b70b77c80f33f561505a5987597310970fa8fc957ed193aa362a290",
+      "bytes": 10272
+    }
+  ],
+  "review": [
+    "Explicit beginFourth/native-fixed action; exact(-1,4), no numeric-range selector",
+    "Actual fourth UI preview and dispatch entry guard unreviewed pending offers via reviewed!==true; Continue and fallback use same fourth-only semantics",
+    "No fake review capability or reviewed flags; unavailable inbox preserved",
+    "Existing serialized statuses, epoch/hash/generation fences and renderer preserved",
+    "Actual standalone compact/free recovery clearly separate from review-to-fourth acceptance",
+    "Portable extractor/fixture provenance and original capture hash checked; positive combined review path deferred"
+  ],
+  "owner_checks": "99 focused units/extractor reproducibility; not independently rerun yet",
+  "remaining": "Main pairing and combined real review\u2192fourth positive flow remain gated; this proves negative admission/honest compact recovery only.",
+  "source_commit": "93704150ab8914dd13164f2bbd2a1c597a0c2d61",
+  "independent_checks": {
+    "typescript_vite_build": "PASS",
+    "browser_new": 4,
+    "browser_old_compatibility": 2,
+    "browser_seconds": 9.9,
+    "extractor_byte_identical": 2,
+    "source_hashes_before_after": 14,
+    "server_stopped": true
+  }
+}
