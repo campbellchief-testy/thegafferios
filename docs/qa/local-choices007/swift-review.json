@@ -1,0 +1,201 @@
+{
+  "verdict": "PASS",
+  "reviewer": "delivery_manager independent of backend_developer",
+  "source_commit": "0cbcc418d12f05029dc14e63b60d84c610dfe2e0",
+  "main_source_commit": "dd2a1a18471bfab626500a35e70cd966c3a1de09",
+  "files": [
+    {
+      "path": "app/apple/LocalGameEngine/LocalContractDecisions.swift",
+      "sha256": "c95c8aeef3c6c731e7bceae635812b40983c4c742e5233b57e70714f061290de",
+      "bytes": 12291
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalAcademyDecisions.swift",
+      "sha256": "aef888ca8112be4a01d39ac58ed002f87991ba3ae239531833e76eace5691c16",
+      "bytes": 5673
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalOfferReview.swift",
+      "sha256": "6fb799365b0c060b043910c2a7eee1049b7ee379d42b881ecdbef80dcf95650c",
+      "bytes": 2741
+    },
+    {
+      "path": "app/apple/LocalGameEngineTests/ClubChoiceTests.swift",
+      "sha256": "d2c0da0182c7878e360e27334bdcc2dc7063514e5b82ec585892afc5e47e3801",
+      "bytes": 7992
+    },
+    {
+      "path": "app/apple/test-native-local-club-choices.sh",
+      "sha256": "1acc68a262874027ae71d62ba95cba83f63c5a57965f55265bcd3c03363b1163",
+      "bytes": 901
+    },
+    {
+      "path": "app/apple/LocalGameEngine/ClubChoices-README.md",
+      "sha256": "f6a6f08b55844a06e447f2b940b495e0b5002d23ae51a421e39051a573a5eb20",
+      "bytes": 3787
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWeeklyEconomy.swift",
+      "sha256": "6a68848caff91a0e265d7b8ccefe213c30cce9a579a03c666f1a30c786f5d1d0",
+      "bytes": 23897
+    }
+  ],
+  "compiled_dependencies": [
+    {
+      "path": "app/apple/LocalGameEngine/LocalLivingCareer.swift",
+      "sha256": "98ea922bd90395b60aa6ba0c448115340aa9c76eb4c7cd11dad9e95b4e906815"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalJSONValue.swift",
+      "sha256": "6f642abb1a5713064163c798821cb39da1a4ac303eac793b5a37847148eef7e5"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalMatchRules.swift",
+      "sha256": "dcc2ed46872515c46f8f8845394ad8dbfc77e70d70e5c95abb920701dae7b246"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalSeasonNarrative.swift",
+      "sha256": "f895898703c05f73f22dd6130cb3d74483da9ef25ac9635ce5d219ce83c00cf2"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalAttemptResolver.swift",
+      "sha256": "cce354adecd1c4675d6caf75c1d0fe2270ec9a4ff86dab8f9cbc90fb4b87521f"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldCompetitions.swift",
+      "sha256": "1515ce8d6d15205f136c883a4dcc646858f43023b7d56c583bbe7e3b5a13060d"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalTeamTactics.swift",
+      "sha256": "6d2751cef672ef8554cf81e967a6126d94ee2e41ec31da74ff08c4e57c3f9ebb"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalLineupValidator.swift",
+      "sha256": "c7e3ddbdf9c4200c19488a003bf6d3657bf65c299ea407c7986cf289542559ff"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/GameDataBundle.swift",
+      "sha256": "93d2f47bf8b682c4f948bd4804d5e080b2c18fde5e9403cecc77a5a236c8c3b3"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalIncomingTransferInterest.swift",
+      "sha256": "0112400016464f6869c5a4d15a1ea4e0eff316348afe076e9d6a736ba76559d7"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/SeededRandom.swift",
+      "sha256": "4476ae9698dd4a1c963397676b1f49a6b81ea852cc06677cbda9ad199b2bd9fc"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalClubFinance.swift",
+      "sha256": "cb1dcbca6f431e05204003bf946b9f1c59d4ed5abe5d4c36cb19a3065614a66f"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalPostMatchDevelopment.swift",
+      "sha256": "8931b2828f50b8a5bd7b64432a2ca726e4a7c54e381e37e3270a446bbf675b2b"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalPlayerFitness.swift",
+      "sha256": "0374ffd78805939fa2e1b7927cc69ac10c2ab5f76b79c8e71016a4b4e73df000"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalTransferPricing.swift",
+      "sha256": "ec094d718b74ad1a98a5775725fe80e6d5024ba0624419a92c8016e6a16aea71"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalGoalPatterns.swift",
+      "sha256": "1e0d03d7a71c9faa85e136b422efb16ff924f91b8184b1d882592e882cb53522"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalTeamStrength.swift",
+      "sha256": "64e2200215367e0129a6ad9fc2070fc11f1335788b72632cc7aefe431f49df92"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldState.swift",
+      "sha256": "723934b1358293e1eeaadbc50836bc1e066e20ae86e50dd84dc72413ea5b3207"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalPlayerCountries.swift",
+      "sha256": "65ea72ad9b1232325e50d26ea9cb4a024051c48b9b6c9854baf215438fd74f9e"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldPlayers.swift",
+      "sha256": "36b053272d4549bb70744cd85ea21a67da49a8fcbbed9f065a4e83357d568831"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalComputerTransferMarket.swift",
+      "sha256": "13b0bba3053e35ac7b006997e5ba2130331e3c4d8e1916ee4277fbdf2ddebeef"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldFactory.swift",
+      "sha256": "d010f9377a98d6602de5de6f1a7ad197315fd02105f5f392f7e5b6b02b566da1"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalSeasonSelection.swift",
+      "sha256": "16d154d9f66669c2f861f391927eadcda0fc4b64605abe3481bee64cb96528a5"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalCountryCatalogue.swift",
+      "sha256": "181190ff7d64d26d2dc53c1b4638060829da6f0eba9c5d2d2d59c446680baa0f"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalContractClock.swift",
+      "sha256": "6636febb861a1c18d3961adf0b57dae6a6024878ed84e67ba0c7a8759ff09447"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalLivingYouth.swift",
+      "sha256": "50f575ad4d9dab4addc135657800e88c4200c30c7538c1fc4d8c6a7751ec720a"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalMatchSkills.swift",
+      "sha256": "35d8d347bf318e2c5b86ec208f01fe38683e05e940daccff8231e54bccf70f4c"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldClubRules.swift",
+      "sha256": "a6d0ddc1b39ba204fd29aa2eaa464396aa8520de3585813e85e8e30ca71dad1a"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalManagerProfiles.swift",
+      "sha256": "4f08630daa6d6892356428be6b1ddf31573b388f120867847f690d3c6bfe56f3"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalPHPNumber.swift",
+      "sha256": "77e1cdd6381679851ae85dfb6676cc93ab754abff2b466fdb6371f5a987f9af7"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Resources/countries-manifest.json",
+      "sha256": "02065b6a03eb7364f4d7fc55de0fa473e6f20cd98869c83467f13f5a0b383e68"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Resources/resource-manifest.json",
+      "sha256": "31253d9c96963ecc331ca894fff3938b4b81506ba094c29a95f697f158b3019b"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Resources/next-world-v1.json",
+      "sha256": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Resources/countries-v1.json",
+      "sha256": "4ef4425fdc1ffe09860135f4ffc0eb0a3cb9e51c684ae8a65be1d585cf644ad2"
+    }
+  ],
+  "execution": {
+    "exit_code": 0,
+    "stdout": "PASS local club choices: 1750388 checks; 20 cases; 12 committed steps; 18 rejected steps; 4 raw-mutating errors discarded\n",
+    "stderr": "",
+    "seconds": 194.21,
+    "isolated_copy": true
+  },
+  "source_review": "All three production modules, test and runner read; public expired-owned guards, exact explicit terms, source-ordered negotiation attempts/fees/releases, actual academy ensure and registration, strict complete offer-batch flag changes and value-copy rollback reviewed. Weekly normalization diff is access-only.",
+  "posthashes_stable": true,
+  "architect_review": "../architecture015/choices-verdict.md",
+  "architect_integration_conditions": [
+    "A successful rejected renewal must commit once, preserving attempts and raised demands.",
+    "A thrown decision must not strand a pre-reserved pending action; typed controller requires a checked terminal/recovery design.",
+    "KeepOpen requires its own typed LocalStoredAction, not a saveCareer disguise."
+  ],
+  "limits": [
+    "No once-only Store/controller choice integration or complete weekly orchestration acceptance.",
+    "No installed UI, actual Keychain/device, offline restart or whole-game acceptance.",
+    "These20sourcecases do not exhaust every negotiation/academy/world variant."
+  ]
+}
