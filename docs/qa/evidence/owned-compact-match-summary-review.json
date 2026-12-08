@@ -1,0 +1,37 @@
+{
+  "reviewer": "Coordinator independent of backend source author",
+  "status": "PASS bounded compact read capability",
+  "candidate_base": "7ef0587b7baa38b2c9601049f7c259e3e8edcbf6",
+  "source_sha256": {
+    "web/backend/app/Application/Careers/MatchSummaryService.php": "76a81ec356289ff9078b0f0fd00c2c08eaa4b81347c8b8964a03867de35df351",
+    "web/backend/app/Http/Controllers/Api/V1/MatchSummaryController.php": "b682bf0c2522c50d0427a62fd273e4723a279276c340de05e2402c473df21b74",
+    "web/backend/routes/web.php": "df5ab3fb26c041a3dc566e71f7ca277822fc694ab68b7076200d8ed88c3701ff",
+    "web/backend/tests/Feature/Api/V1/MatchSummaryControllerTest.php": "9175f4e6b96b2896198bc0c882d324618a951fcdca206cbf48c0357c76370e03",
+    "web/contracts/openapi.json": "6e100a3126b72ab4e98653b4f7f4e4aa554963290950e383b09089df9cc8b807",
+    "web/docs/runbooks/owned-compact-match-summary.md": "a1279529779e07ff0e933cbc6f903267a24b15169755af7cf16fd07d94f48d63",
+    "web/frontend/src/api/generated.ts": "f34a3af7d530fa2e77fcb1aea36f0d44a988ac8ba0a126374add4ef608363f34",
+    "web/tools/test_generate_openapi_types.py": "42e19b8f10be3608f4be8acf692e5094e779a510dc81a99e8b402da052921622"
+  },
+  "executed": [
+    {
+      "command": "php vendor/bin/phpunit --no-progress tests/Feature/Api/V1/MatchSummaryControllerTest.php",
+      "result": "3 passed /168 assertions; two actual engine friendly simulations"
+    },
+    {
+      "command": "python3 web/tools/test_generate_openapi_types.py NullableApiTypesTest.test_compact_match_summary_contract_accepts_actual_effect_and_rejects_fake_full_report",
+      "result": "1 passed /2 TypeScript checks"
+    }
+  ],
+  "review": [
+    "Owner policy precedes immutable original-UUID lookup; malformed route and absent state opaque404",
+    "Existing receipt validator verifies canonical intent, account/career/UUID/version, supported header and saved report identity before commentary projection",
+    "Exact ten-field compact DTO; complete original action IDs/minutes/commentary, no frames/lineups/rawsave",
+    "Private no-store and512KiB bound; corruption503; no head repair, simulation or debit on read",
+    "Tests preserve row hashes across owned historical and denied/corrupt reads"
+  ],
+  "limits": [
+    "HTTP feature tests bypass actual CSRF/session transport",
+    "No native compact screen or original highlight replay acceptance",
+    "No additional keyed fixture families/MySQL concurrency/full journey acceptance"
+  ]
+}
