@@ -1764,11 +1764,13 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     const hash = window.location.hash;
     const current = () => mounted.current && generation === careerViewGeneration.current && window.location.hash === hash && isLive();
     if (!current()) throw new ApiRequestError(409, "The game view changed. Reopen the saved career.");
-    const [decision, weekly, match] = await Promise.all([
-      decisionCapability?.status(id) ?? null,
-      weeklyCapability?.status(id) ?? null,
-      matchCapability?.status(id) ?? null,
-    ]);
+    // Native status actors share one nonblocking journal admission.
+    const decision = await (decisionCapability?.status(id) ?? null);
+    if (!current()) throw new ApiRequestError(409, "The game view changed. Reopen the saved career.");
+    const weekly = await (weeklyCapability?.status(id) ?? null);
+    if (!current()) throw new ApiRequestError(409, "The game view changed. Reopen the saved career.");
+    const match = await (matchCapability?.status(id) ?? null);
+    if (!current()) throw new ApiRequestError(409, "The game view changed. Reopen the saved career.");
     const pending = decision && ["unknown", "unavailable"].includes(decision.phase) ? "decision"
       : weekly && ["unknown", "unavailable"].includes(weekly.phase) ? "weekly"
       : match && ["unknown", "unavailable"].includes(match.phase) ? "match" : null;

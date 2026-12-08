@@ -7,6 +7,9 @@ import "../src/foundation.css";
 const mode =
   new URLSearchParams(window.location.search).get("mode") ?? "normal";
 const calls: Record<string, unknown>[] = [];
+let statusAdmissionHeld = false;
+const statusOverlaps: string[] = [];
+Object.assign(window, { __statusOverlaps: statusOverlaps });
 Object.assign(window, { __nextFriendlyCalls: calls });
 const stages = fixture.stages as Record<
   string,
@@ -83,6 +86,20 @@ Object.assign(window, {
     version: 1,
     async request(message: Record<string, unknown>) {
       calls.push(message);
+      if (mode === "shared-status-admission" && ["careerDecisionStatus", "careerWeeklyStatus", "careerMatchStatus"].includes(String(message.action))) {
+        // Model the native actors' shared nonblocking journal admission, not independent mock locks.
+        if (statusAdmissionHeld) {
+          statusOverlaps.push(String(message.action));
+          throw new Error("journal_busy");
+        }
+        statusAdmissionHeld = true;
+        try {
+          await new Promise<void>((resolve) => setTimeout(resolve, 25));
+          return message.action === "careerDecisionStatus" ? decisionStatus() : message.action === "careerWeeklyStatus" ? weeklyStatus() : matchStatus();
+        } finally {
+          statusAdmissionHeld = false;
+        }
+      }
       switch (message.action) {
         case "status":
           return {

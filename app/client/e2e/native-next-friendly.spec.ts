@@ -309,6 +309,7 @@ test("deferred status after hash navigation cannot install a new weekly stage", 
       (window as unknown as { __nextStatusDeferred?: boolean })
         .__nextStatusDeferred,
   );
+  const matchReadsBeforeRelease = (await calls(page)).filter((m) => m.action === "careerMatchStatus").length;
   await page.evaluate(() => {
     window.location.hash = "/career/1/squad";
     (
@@ -327,6 +328,7 @@ test("deferred status after hash navigation cannot install a new weekly stage", 
       ),
   );
   await expect(page).toHaveURL(/#\/career\/1\/squad$/);
+  expect((await calls(page)).filter((m) => m.action === "careerMatchStatus")).toHaveLength(matchReadsBeforeRelease);
   await expect(
     page.getByRole("button", { name: "Process weekly accounts", exact: true }),
   ).toHaveCount(0);
@@ -343,6 +345,7 @@ test("deferred status after epoch change clears private game UI", async ({
       (window as unknown as { __nextStatusDeferred?: boolean })
         .__nextStatusDeferred,
   );
+  const matchReadsBeforeRelease = (await calls(page)).filter((m) => m.action === "careerMatchStatus").length;
   await page.evaluate(() =>
     (
       window as unknown as { __releaseNextStatus: () => void }
@@ -354,6 +357,7 @@ test("deferred status after epoch change clears private game UI", async ({
   expect(
     (await calls(page)).some((m) => m.action === "beginWeeklyAccounts"),
   ).toBe(false);
+  expect((await calls(page)).filter((m) => m.action === "careerMatchStatus")).toHaveLength(matchReadsBeforeRelease);
 });
 
 test("outer deferred resume cannot survive same-career same-hash reopen ABA", async ({
@@ -438,4 +442,17 @@ test("elapsed postmatch clock cannot submit weekly until explicit Continue", asy
   expect(
     (await calls(page)).filter((m) => m.action === "beginWeeklyAccounts"),
   ).toHaveLength(1);
+});
+
+
+test("shared native status admission serializes recovery reads without overlap or new submission", async ({ page }) => {
+  await office7(page, "shared-status-admission");
+  expect(await page.evaluate(() => (window as unknown as { __statusOverlaps: string[] }).__statusOverlaps)).toEqual([]);
+  const messages = await calls(page);
+  expect(messages.filter((m) => ["careerDecisionStatus", "careerWeeklyStatus", "careerMatchStatus"].includes(String(m.action))).map((m) => m.action)).toEqual([
+    "careerDecisionStatus", "careerWeeklyStatus", "careerMatchStatus",
+    "careerDecisionStatus", "careerWeeklyStatus", "careerMatchStatus",
+  ]);
+  expect(messages.filter((m) => String(m.action).startsWith("begin") || String(m.action).startsWith("confirm"))).toEqual([]);
+  expect(messages.filter((m) => m.action === "resumeDecisionWithoutSubmission")).toHaveLength(1);
 });
