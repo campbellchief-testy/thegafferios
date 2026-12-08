@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "method": "Coordinator actual CUA observations; packaged metadata consistency checks. Independent QA audit follows separately.",
+  "result": "PASS within controlled two-cycle happy path and completed-outcome normal restart only",
+  "source_revision": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+  "backend_revision": "13be5b88c68508971955ac5f4587f9fe91d30168",
+  "build_install": {
+    "build": "BUILD SUCCEEDED",
+    "configuration": "Debug",
+    "executable_sha256": "726cd0274a01a9b8a2f95c000b640f8abbb8e8bc3f5eb33b948592a45b7b3ed8",
+    "complete_bundled_asset_count": 21,
+    "complete_bundled_assets": {
+      "Web/assets/DevelopmentPreview-BL_pha0Q.js": "8334361498ce70b6d48e14d6cc918d9024da3d9d07be29e7bee8d09c7e3db248",
+      "Web/assets/MatchViewer-BQX_Yfab.css": "4342bd1943bf530379367f614d88b6366f37b72487354ca82f8935f8078508a3",
+      "Web/assets/MatchViewer-DbNX0-Xd.js": "82848785091f5f0dcd25dbb9c8172d680b2760f4f574a43a9269c86254a68f31",
+      "Web/assets/PlayerGame-D9sIzJUP.js": "ee40b4e70de79a6ab3e66f9fa5fc541c1eb13166994707180f9d5599a233afbc",
+      "Web/assets/compact-legacy-CvZUgVJT.js": "716c792b18771a79fd3c823244fa8461434e1d6541af5637f2953999000c4e49",
+      "Web/assets/generated-kit-fallback-DyVk4gxn.js": "124e4ce8f99d01b9d292a309264b4a59012395c7118145feb63bc82467fbb5d9",
+      "Web/assets/index-DKAtBoBD.js": "6ff362144a38f2e18b4ad21be935b941d49e78d1c6f1c2591de22221110a2045",
+      "Web/assets/index-UNl0YqNc.css": "44b4a8e66a054c86e2ada7b028ba715de850ff7539621588bbe6f300a137dd31",
+      "Web/assets/large-day-clash-C0dcdi8o.js": "3b1806b918c477f4e4510259ee92710a0e3bdad3315800e0dec0d91d6fec9328",
+      "Web/assets/medium-day-BORZLesx.js": "53f6a92ac927bad7a70979578c52ea243eea01600228cc60c2f2d5d3809edad4",
+      "Web/assets/medium-night-B87UfJqO.js": "402ec5b9a46628e68ec9319a61ce2a0f57a23b8dd291432a06b916d66927e4ca",
+      "Web/assets/seed-1-CNoEzukv.js": "824cf78ed6f9d3a250c447bce2a270b2e3f56d7c3f8a5bfdaaa724a23602dff7",
+      "Web/assets/seed-2-Czinbofx.js": "18bfdd20d081439ff33e823cc7584dce78cd0a4de5d5b75bac9fb266561dd4ce",
+      "Web/assets/seed-21-AAIm4L0h.js": "4625057c59a94d124a010adba360faa5f48a5f11abb6673f8ceccc58b7c1baea",
+      "Web/assets/seed-33-kONqYT-2.js": "25064fa94aa850e971db58200b185868a387fa675b053d1ca5f17f2c7fd32c8b",
+      "Web/assets/seed-36896-CSLg4q8J.js": "39811a432033fab366b0448b787de78fd53e1d42dd4981071fe33f2f8ad35162",
+      "Web/assets/seed-43-DtOzSCqj.js": "75fee4cb509b1e0c1b670a592b10a15c4735d824f7327a808772db84efa3d545",
+      "Web/assets/seed-5-D4JoX0RY.js": "fa517a5109f0dcc3f8779945cff9b27e71a8fe5415d05d74cf58f451c812a38a",
+      "Web/assets/small-day-yBB_i-Hf.js": "5e4ac4c6920f7e6f3555e7406bee09c9bd73b424f2a46b59f0eadfb10dba0bd0",
+      "Web/assets/small-night-D5KvqrIn.js": "197781011cbbaca0484a77c5ce0e1bd187b54f29f708fb2480b4c3363626240f",
+      "Web/index.html": "d8ae9e11b2f7fd4434c42c578a8e84229b44737678ed891a4ace2bce7955c686"
+    },
+    "existing_journals_preserved_on_install": 12,
+    "existing_journal_hashes_unchanged_on_install": true,
+    "build_log_sha256": "f15c7af9104db4e3c140f50581c94599ccc5d5da3e15af0f2742c02b3d8feebb"
+  },
+  "initial_failure": {
+    "source_revision": "9faa741db80bd39b69d369251703247cebca6d78",
+    "observed": "Library UI500 and weekly-unverified while one paid load persisted wallet499/head2; no repeat paid request.",
+    "server_balance": 499,
+    "server_careers": [
+      {
+        "id": 1,
+        "version": 2
+      }
+    ],
+    "screenshot_sha256": "8a429be31866bb82a8b10df6e8471b408b06e08cb0888370f129186a06530c62",
+    "sanitized_work_record_sha256": "1899449c3a4d2c444050ed7d7c765b32ddbe2b6f9912efffa23a1958bfb3b10c"
+  },
+  "correction": {
+    "source_commit": "ce0189b74d008e6225758449e9fd159dcb068e97",
+    "integrated_runtime_commit": "9d50fd46204954baf105e6136487423e8db2e9a4",
+    "installed_source_revision": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+    "result": "Existing paid load recovered by free continuation; no additional paid Load.",
+    "cause": "Native failure was consistent with cross-family admission contention; old parallel browser regression reproduced shared-admission failure, and serialized status regression plus actual native free recovery passed."
+  },
+  "first_friendly": {
+    "score": "My Club 3-1 Hibernians",
+    "cycle": "match3 weekly4 rejectedrenewal5 acceptedrenewal146000GBP/week3years6 retainedtrial7"
+  },
+  "second_friendly": {
+    "score": "Anderlecht 1-0 My Club",
+    "cycle": "match8 explicitweekly9 explicitacademySign10",
+    "financial_route": "Continue ManagerOffice \u2192 Resume saved weekly accounts \u2192 accounts/transfer roundup \u2192 explicit trial review; honest explicit recovery, not an inferred normal-success auto-transition."
+  },
+  "native_observations": [
+    "First live renderer pause/resume/MAX/goal/injury interruption",
+    "Second available-team guard blocked injured Minto then assistant advice enabled kick-off",
+    "Second newspaper preview and confirmed home/away teamsheets",
+    "Second live Retro-style player motion at3 and33 minutes, MAX, injury Cech57 return",
+    "Second fulltime newspaper1-0",
+    "Academy skillbars; explicit Sign as youth; Office0expired0academy499",
+    "Terminate/relaunch same installedapp, Account Restore saved Apple session, Resume saved career, Resume saved decision; OfficeSigned0/0/499"
+  ],
+  "restart": {
+    "method": "Normal app terminate/relaunch; actual native Account Restore saved Apple session/Keychain \u2192 Resume saved career \u2192 Resume saved decision \u2192 Office0/0/499",
+    "before_backend_effects": {
+      "account_id": 8,
+      "account_state": "active",
+      "email_null": true,
+      "password_null": true,
+      "identity_count": 1,
+      "balance": 499,
+      "careers": [
+        {
+          "id": 1,
+          "version": 10
+        }
+      ],
+      "grants": [
+        {
+          "amount": 500,
+          "balance_after": 500
+        }
+      ],
+      "rows_sha256": {
+        "users": "9a9a8fd0b6b35e7efdc9094118befe2cc14bc1ce61a9b042099ea7718ce3c37a",
+        "apple_identities": "cc21cd4a93955dcbbab80dbea0c999e34b5b61adf196b93246193ca8f95a10bc",
+        "credit_wallets": "6e28ce81e4d41b2e6bfa3e8f1a029215a8a188dd72294fd111922a5bbea4bf67",
+        "credit_ledger": "0c6317db8db74a8fbbc29d03da984e81c3acdedbf18f0e8c4bac8fe9be58a8e2",
+        "careers": "ce002a7b6d40e04a44d057bb64db1ce7218b7282980c29e3299c378b0c74f348",
+        "career_snapshots": "e79b31a64baec0a0c8ba4a1d29510d4aaded09f571f78de2741aeaf94a8d3c50",
+        "career_heads": "4a73ef04531baa5079c3e2d070dd65cf122950c43a5f21df9e18956dfe014c0b"
+      }
+    },
+    "after_backend_effects": {
+      "account_id": 8,
+      "account_state": "active",
+      "email_null": true,
+      "password_null": true,
+      "identity_count": 1,
+      "balance": 499,
+      "careers": [
+        {
+          "id": 1,
+          "version": 10
+        }
+      ],
+      "grants": [
+        {
+          "amount": 500,
+          "balance_after": 500
+        }
+      ],
+      "rows_sha256": {
+        "users": "9a9a8fd0b6b35e7efdc9094118befe2cc14bc1ce61a9b042099ea7718ce3c37a",
+        "apple_identities": "cc21cd4a93955dcbbab80dbea0c999e34b5b61adf196b93246193ca8f95a10bc",
+        "credit_wallets": "6e28ce81e4d41b2e6bfa3e8f1a029215a8a188dd72294fd111922a5bbea4bf67",
+        "credit_ledger": "0c6317db8db74a8fbbc29d03da984e81c3acdedbf18f0e8c4bac8fe9be58a8e2",
+        "careers": "ce002a7b6d40e04a44d057bb64db1ce7218b7282980c29e3299c378b0c74f348",
+        "career_snapshots": "e79b31a64baec0a0c8ba4a1d29510d4aaded09f571f78de2741aeaf94a8d3c50",
+        "career_heads": "4a73ef04531baa5079c3e2d070dd65cf122950c43a5f21df9e18956dfe014c0b"
+      }
+    },
+    "all_seven_row_hashes_and_effects_unchanged": true,
+    "all_28_journal_file_bytes_unchanged": true,
+    "journal_inventory_sha256": "bf8994f7f93d179eeb086223d6a1237c562ce8f4b5625fe83a0e41fe84d15e82",
+    "journal_content_sha256": [
+      "0288e42399431a363eff93a8d15aeeca51d2efa725319db99dff7a4644ea4a81",
+      "0450c6270dc6144311497a9c31375b491ddecfc4606d51e152fa9104c6b37613",
+      "0e73a38e9b974d6c95acc4edc02288ecbf5ac36b77335ce35f3f49f0ef1ff7e2",
+      "10405e6b2ff6ca46cc9525cf3df627e3eecd4bc75285935780c181405a224c46",
+      "1447a79d112886e374b46ec571454a5486cda03bc5a1f967ad4a76e9270359e7",
+      "17421d7b4c14579b52a0c703bb84328006179289281c15136bd14a431514c368",
+      "209c445dd4c3181ca6d180269d9bc51e196ba75b408013031402a0b0fb630c06",
+      "3236b2b822a42eef2eacbe3d4f12420dbecec55fc58da8b442099ab8ef510d3e",
+      "481c9d80942a6dbbcf45a1c7fd3d655181f0ec5d429358dcae973e1eb1f82c79",
+      "4bc90b3f4d0efbb7cc75023aa019b0232f9a9ab5b2ea336bbe64711529cb341b",
+      "4bf1ebae8fbbbc4dd75d9e333c9b547e190026487d4a17712e7d04de3232ef6b",
+      "53559095844e11c9bd3b939a1f7c2ef9c207e840a6654da804ec0ce92b440590",
+      "546f7bc55e6c4e1357ff0f51250acf30c50dd941418189c2439ea4ac72c383d9",
+      "6080608d63b4e6582a83627375b45c2b6d5db490266aaaee9c3dc610280e0d95",
+      "6516fe697f01fd7f362385b9458e6ecc295e8f52cb73416bc29ec0728587382f",
+      "6ca259e2f71d0f497830d2ae24a8e13e4dd35845c3d58be3e21aba17a1aca82d",
+      "77119fcba7f01bc2dec9c33ecc40b315c86c73a4bb62376e479b39fa93441509",
+      "9c1de6e8d04fc69b9c7328478336be094f9179e6f37af79dc0cd119a7c0e242d",
+      "bf59cadf17115ca854c2b146bf74f9f02bcbcf824996fa92407131650adc89a5",
+      "bfb856446cc8102a53e52d0544c836de1c5d65aebc631c14819a5732dd3fea15",
+      "c0f40b57d8f1a3e48dae71e2473e9a363275b45ccd8e06169fc293e8aa5ff5de",
+      "c2ebe393e71a10e4b4df8613bf7c51659e8b214e04648a11555ce393627d5917",
+      "cd4b98f4523ff4eb0f4101624d33f3a140bceb34edc88e936e50b52d62657506",
+      "d2403ff79b6072d88a92b2d39d7a90cf53d318ea769a5239f269db915b3a5b3f",
+      "d80ab7f9b11ab92c9c42180405b98f7d7f1731c3979a49e858203660b9e43c69",
+      "df8ebf55e0921385d27b1f99f8ee29127a7d03f54e6a77c8801c4226733b2cf3",
+      "ef27a2a307a096d53a0e9fbfec7a4ab601fca031fbb965e7a607c84fad555658",
+      "fbf6d0f587d35cc4657490b46f9d44a554212f9befc3f4ac8a6fc0f416072918"
+    ],
+    "retained_first_cycle_and_older_fixture_files_unchanged": 16,
+    "retained_file_content_sha256": [
+      "0450c6270dc6144311497a9c31375b491ddecfc4606d51e152fa9104c6b37613",
+      "17421d7b4c14579b52a0c703bb84328006179289281c15136bd14a431514c368",
+      "209c445dd4c3181ca6d180269d9bc51e196ba75b408013031402a0b0fb630c06",
+      "3236b2b822a42eef2eacbe3d4f12420dbecec55fc58da8b442099ab8ef510d3e",
+      "481c9d80942a6dbbcf45a1c7fd3d655181f0ec5d429358dcae973e1eb1f82c79",
+      "4bc90b3f4d0efbb7cc75023aa019b0232f9a9ab5b2ea336bbe64711529cb341b",
+      "4bf1ebae8fbbbc4dd75d9e333c9b547e190026487d4a17712e7d04de3232ef6b",
+      "546f7bc55e6c4e1357ff0f51250acf30c50dd941418189c2439ea4ac72c383d9",
+      "6080608d63b4e6582a83627375b45c2b6d5db490266aaaee9c3dc610280e0d95",
+      "6516fe697f01fd7f362385b9458e6ecc295e8f52cb73416bc29ec0728587382f",
+      "6ca259e2f71d0f497830d2ae24a8e13e4dd35845c3d58be3e21aba17a1aca82d",
+      "77119fcba7f01bc2dec9c33ecc40b315c86c73a4bb62376e479b39fa93441509",
+      "9c1de6e8d04fc69b9c7328478336be094f9179e6f37af79dc0cd119a7c0e242d",
+      "bf59cadf17115ca854c2b146bf74f9f02bcbcf824996fa92407131650adc89a5",
+      "d2403ff79b6072d88a92b2d39d7a90cf53d318ea769a5239f269db915b3a5b3f",
+      "d80ab7f9b11ab92c9c42180405b98f7d7f1731c3979a49e858203660b9e43c69"
+    ]
+  },
+  "screenshots": [
+    {
+      "path": "docs/qa/evidence/native-gui024/free-load-recovered.png",
+      "sha256": "0cea39304cfeb36f21a1e5f1bf85717b86e812155d596740de26713cb5de7905",
+      "caption": "Free recovery of existing paid load: My Club and499 credits.",
+      "original_source_sha256": "0cea39304cfeb36f21a1e5f1bf85717b86e812155d596740de26713cb5de7905"
+    },
+    {
+      "path": "docs/qa/evidence/native-gui024/first-retro-paused.png",
+      "sha256": "c2288a265252f6199cd48703e4227263090065a53ddd8acf7188e199ebf14ea9",
+      "caption": "First friendly actual Retro pitch paused at18 minutes, My Club1\u20130Hibernians; final3\u20131 is separately recorded.",
+      "original_source_sha256": "c2288a265252f6199cd48703e4227263090065a53ddd8acf7188e199ebf14ea9"
+    },
+    {
+      "path": "docs/qa/evidence/native-gui024/second-final-newspaper.png",
+      "sha256": "a6ab750574c877521870b58a1a7a42a027d43c234c6cb67a3b4f2cb990f4842e",
+      "caption": "Second full-time newspaper: Anderlecht1\u20130My Club.",
+      "original_source_sha256": "a6ab750574c877521870b58a1a7a42a027d43c234c6cb67a3b4f2cb990f4842e"
+    },
+    {
+      "path": "docs/qa/evidence/native-gui024/restored-saved-office.png",
+      "sha256": "cea94ce942a46220b125f2dc4a88d28a40b7db4986e7b3d8780714677f404efd",
+      "caption": "Post-relaunch saved Office: signed academy,0expired/0academy and499credits.",
+      "original_source_sha256": "cea94ce942a46220b125f2dc4a88d28a40b7db4986e7b3d8780714677f404efd"
+    }
+  ],
+  "provenance_sha256": {
+    "native-ui-result.json": "26c2e1ccf2b4d476b85b3ab658e7dcfcccdb12040601dff694eda4474036acdd",
+    "backend.before-restart.json": "f429ca07c2174f4f48d3f73a3f6448507b6c7de28521f2ebe2c16088e132ac4a",
+    "backend.after-restart.json": "f429ca07c2174f4f48d3f73a3f6448507b6c7de28521f2ebe2c16088e132ac4a",
+    "journals.before-restart.json": "3f6da2e74c8b2431329fb1c0d0834dd4c9a4a2ceb7d2505cfdbcc8a0cb333475"
+  },
+  "limits": [
+    "Synthetic signed Apple provider; no live Apple provider/signing acceptance.",
+    "Actual simulator/native UI and normal completed-outcome Keychain restore; no pending-outcome network/process-loss, reinstall, physical device or physical power-loss proof.",
+    "Third-friendly runtime/native/UI, wider game, accessibility/performance, MySQL concurrency and full JOURNEY variants remain open.",
+    "Screenshot labels are actual frames; motion/control sequences are coordinator-observed, not inferred from a still image.",
+    "No raw save, private key, cookie, credential or native command-root path is included."
+  ]
+}
