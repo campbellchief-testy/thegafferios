@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "reviewer": "root independent artifact/source/image audit",
+  "screen_execution_observer": "native_screen_qa027",
+  "public_files": [
+    {
+      "path": "corrected-inbox-copy.png",
+      "bytes": 538445,
+      "sha256": "8a11b37e443b4189b6064c21714024229be3acadc3593259cf464f3182388bc5"
+    },
+    {
+      "path": "fourth-fulltime-3-2.png",
+      "bytes": 469124,
+      "sha256": "c5101098142a2c76492c043882014526f55928471705d7078afab8a1daef3fe6"
+    },
+    {
+      "path": "fourth-paused-18.png",
+      "bytes": 832173,
+      "sha256": "7dd80ffc04086c413673fa26db5bb267cf02a56890fdb1bc84b18833d733342f"
+    },
+    {
+      "path": "native-qa.json",
+      "bytes": 1727,
+      "sha256": "19028d109ba070f657d356a7347da6f9d25bb5493cc191721d5c7dd5325bc5c9"
+    },
+    {
+      "path": "native-qa.md",
+      "bytes": 4328,
+      "sha256": "27ec343d6cccc84d8d76cb589904886ffecf3aec018bac2a1f3fba3d0ed812c9"
+    },
+    {
+      "path": "office-after-normal-restart.png",
+      "bytes": 519242,
+      "sha256": "ea24286c636c866e4363aaaedd32fef8aca9081d2353165c9b620d6894c03383"
+    }
+  ],
+  "screenshots_individually_inspected": [
+    "corrected-inbox-copy.png",
+    "fourth-fulltime-3-2.png",
+    "fourth-paused-18.png",
+    "office-after-normal-restart.png"
+  ],
+  "restart_independent_audit": {
+    "result": "PASS",
+    "reviewer": "root independent artifact audit",
+    "source_builds": [
+      "fc4abc6459e900bcbbb37eaf50900457c8ee9ff6",
+      "7bc8d9d0fabed9609bc6f7df91ef1a0bbe72315d"
+    ],
+    "backend": "1a49933aa044f568484566f9dcf01495b24c47b7",
+    "journal_inventory_before_after_restart_equal": 74,
+    "journal_inventory_before_after_copy_install_equal": 74,
+    "current_physical_journal_hashes_verified": 74,
+    "older_pre028_journals_unchanged": 48,
+    "all_7_backend_row_hashes_and_effect_metadata_equal": true,
+    "career_version": 15,
+    "credits": 499,
+    "grants": [
+      {
+        "amount": 500,
+        "balance_after": 500
+      }
+    ],
+    "scope": "Completed normal same-install restart/retained state, not pending fault/reinstall discovery/live provider/device acceptance"
+  },
+  "before_restart_backend_effects": {
+    "account_id": 8,
+    "account_state": "active",
+    "email_null": true,
+    "password_null": true,
+    "identity_count": 1,
+    "balance": 499,
+    "careers": [
+      {
+        "id": 1,
+        "version": 15
+      }
+    ],
+    "grants": [
+      {
+        "amount": 500,
+        "balance_after": 500
+      }
+    ],
+    "rows_sha256": {
+      "users": "a648e78caa827fdb5ecd369c37356873cbfadbd3728b65552105fb2e61cf5a74",
+      "apple_identities": "afba305de6aeefe4d9044ebca81f685e923d442fe6b90bb0c81393c2dd312e32",
+      "credit_wallets": "7493f9b5c5666949505551af2009ce126859acc51b42c375d8e674962f9f21cf",
+      "credit_ledger": "1b233cd5799579141fbe812c25a5ecc172e069f566c4fe73f6fc5363b82ea65a",
+      "careers": "71156b40f70721742c68bd1dba802e027989f4915bc5c060df71347245ce3868",
+      "career_snapshots": "897aeb4788fef9f1fd05115d526cd36962cf46f553a06137ae250df1f46e2f74",
+      "career_heads": "de935bb832f3087b64152998ee3b1a8b516dfc9c6a9835289b6d32cee28b3012"
+    }
+  },
+  "after_restart_backend_effects": {
+    "account_id": 8,
+    "account_state": "active",
+    "email_null": true,
+    "password_null": true,
+    "identity_count": 1,
+    "balance": 499,
+    "careers": [
+      {
+        "id": 1,
+        "version": 15
+      }
+    ],
+    "grants": [
+      {
+        "amount": 500,
+        "balance_after": 500
+      }
+    ],
+    "rows_sha256": {
+      "users": "a648e78caa827fdb5ecd369c37356873cbfadbd3728b65552105fb2e61cf5a74",
+      "apple_identities": "afba305de6aeefe4d9044ebca81f685e923d442fe6b90bb0c81393c2dd312e32",
+      "credit_wallets": "7493f9b5c5666949505551af2009ce126859acc51b42c375d8e674962f9f21cf",
+      "credit_ledger": "1b233cd5799579141fbe812c25a5ecc172e069f566c4fe73f6fc5363b82ea65a",
+      "careers": "71156b40f70721742c68bd1dba802e027989f4915bc5c060df71347245ce3868",
+      "career_snapshots": "897aeb4788fef9f1fd05115d526cd36962cf46f553a06137ae250df1f46e2f74",
+      "career_heads": "de935bb832f3087b64152998ee3b1a8b516dfc9c6a9835289b6d32cee28b3012"
+    }
+  },
+  "before_restart_journal_inventory_sha256": "3192d2cc691a0646487f1ff46f63c1bb1dfa9bce61dd04261684fc622e682424",
+  "after_restart_journal_inventory_sha256": "3192d2cc691a0646487f1ff46f63c1bb1dfa9bce61dd04261684fc622e682424",
+  "first_review": {
+    "scope": "GUI first explicit Keep-open operation: sanitized retained native receipt plus server domain metadata",
+    "backend_revision": "1a49933aa044f568484566f9dcf01495b24c47b7",
+    "before_version": 11,
+    "after_version": 12,
+    "pending_offers_after": 3,
+    "reviewed_original_offers_after": 3,
+    "unreviewed_original_batch_after": 0,
+    "credits": 499,
+    "account_and_credit_four_table_hashes_unchanged": true,
+    "operation": {
+      "receipt": {
+        "account_id": 8,
+        "career_id": 1,
+        "completed_at": "2026-12-08T17:11:42.606284Z",
+        "effect": {
+          "offer_keys": [
+            "opening-offer",
+            "market-1-3",
+            "market-2-3"
+          ],
+          "pending_offer_count": 3,
+          "reviewed_offers": [
+            {
+              "amount_minor_units": 360000000,
+              "club_name": "Manchester Utd",
+              "offer_key": "opening-offer",
+              "reviewed": true,
+              "selection_key": 19,
+              "status": "pending"
+            },
+            {
+              "amount_minor_units": 4117875000,
+              "club_name": "Rangers",
+              "offer_key": "market-1-3",
+              "reviewed": true,
+              "selection_key": 3,
+              "status": "pending"
+            },
+            {
+              "amount_minor_units": 3735625000,
+              "club_name": "Part. Belgrade",
+              "offer_key": "market-2-3",
+              "reviewed": true,
+              "selection_key": 3,
+              "status": "pending"
+            }
+          ],
+          "source_match_operation_id": "fa86b42e-7a3b-43f3-83fd-6acf92825798",
+          "unreviewed_pending_offer_count": 0,
+          "weekly_operation_id": "1093a251-3e04-4354-a8f8-e276ea82c5d5"
+        },
+        "expected_version": 11,
+        "family": "career-offer-review",
+        "intent_sha256": "029f96c7f3fbc5a0f5ff2ade11d647110e71aa07cda76ccbe8f1ca19384e52b9",
+        "operation_id": "30840fd2-b795-4304-8d13-badbd5cd328c",
+        "result_version": 12,
+        "schema_version": 1,
+        "status": "completed"
+      },
+      "canonical_sha256": "029f96c7f3fbc5a0f5ff2ade11d647110e71aa07cda76ccbe8f1ca19384e52b9",
+      "retained_acknowledged": true,
+      "native_captured_descriptors_match": true,
+      "retained_file_sha256": "6b8ff883b733fb1faa7e57591279aa8ea034ce235ab876d1be4e91b66e0e9044"
+    },
+    "flag_only_evidence": "Backend1a OfferReviewProjection.project verifies entire state differs only by selected reviewed flags before commit/receipt; GUI snapshots alone do not independently expose raw pre/post worlds.",
+    "raw_pre_post_world_independently_compared_in_GUI": false,
+    "receipt_numeric_and_boolean_types_rechecked": true
+  },
+  "second_review": {
+    "scope": "GUI second explicit review after FOURTH weekly; sanitized retained native receipt and server metadata",
+    "before_version": 14,
+    "after_version": 15,
+    "selected_new_offer_count": 1,
+    "pending_total_after": 4,
+    "unreviewed_pending_after": 0,
+    "reviewed_pending_total_derived_from_counts": 4,
+    "credits": 499,
+    "account_and_credit_four_table_hashes_unchanged": true,
+    "first_review_retained_bytes_unchanged": true,
+    "operation": {
+      "receipt": {
+        "account_id": 8,
+        "career_id": 1,
+        "completed_at": "2026-12-08T17:18:44.180479Z",
+        "effect": {
+          "offer_keys": [
+            "market-4-3"
+          ],
+          "pending_offer_count": 4,
+          "reviewed_offers": [
+            {
+              "amount_minor_units": 3874625000,
+              "club_name": "Roma",
+              "offer_key": "market-4-3",
+              "reviewed": true,
+              "selection_key": 3,
+              "status": "pending"
+            }
+          ],
+          "source_match_operation_id": "f52d6c9d-138e-44b0-bc08-1ce9b136973a",
+          "unreviewed_pending_offer_count": 0,
+          "weekly_operation_id": "b9af54cd-f620-4a63-89a9-61f340e1c857"
+        },
+        "expected_version": 14,
+        "family": "career-offer-review",
+        "intent_sha256": "337dd6d2fa573437224cc4c6fca3b32c59d3e15b98f4f68263698bfda452c182",
+        "operation_id": "46bc2c11-256e-42b1-b015-3ec78e7b27a8",
+        "result_version": 15,
+        "schema_version": 1,
+        "status": "completed"
+      },
+      "canonical_sha256": "337dd6d2fa573437224cc4c6fca3b32c59d3e15b98f4f68263698bfda452c182",
+      "retained_acknowledged": true,
+      "native_captured_new_descriptor_matches": true,
+      "retained_file_sha256": "cda7f6ba26175f613068c8c08a6edacaf635ec24aba82cbe0565a615c0ac0a94"
+    },
+    "raw_pre_post_world_independently_compared_in_GUI": false,
+    "flag_only_evidence": "Source-attributed immutable backend1a OfferReviewProjection; effect describes ONE selected new offer, total4 pending/0unreviewed. Agent separately observes all four reviewed labels."
+  },
+  "original_build_audit": {
+    "source_revision": "fc4abc6459e900bcbbb37eaf50900457c8ee9ff6",
+    "checked_bundled_assets": 21,
+    "executable_sha256": "fa43b4dc23a2153035475cb1cef263830c1abce04e9c96317a945572792e1253",
+    "additional_macho_sha256": {
+      "TheGaffer.debug.dylib": "f2ef4e6d674dc612c54649579d5d89177480f956f2c73b841e56a153a9695b85",
+      "__preview.dylib": "900373e0354a0f2e6ffb12fc14349f1dce8fdd13c3d78a4199d0d78df3ad51c4"
+    },
+    "scope": "Independent built-artifact hashes; not installation or UI acceptance"
+  },
+  "corrected_build_audit": {
+    "source_revision": "7bc8d9d0fabed9609bc6f7df91ef1a0bbe72315d",
+    "checked_bundled_assets": 21,
+    "executable_sha256": "d73cb7c99a21f9c2ba9c46622d9d13c8d1d279c734b12510d34f694daa320b10",
+    "additional_macho_sha256": {
+      "TheGaffer.debug.dylib": "82f4443d83a6ec8ff2d9723b32fdfd19fa053e67e37eb48c90e611b7c4c7e027",
+      "__preview.dylib": "900373e0354a0f2e6ffb12fc14349f1dce8fdd13c3d78a4199d0d78df3ad51c4"
+    },
+    "corrected_literal_in_bundled_javascript": true,
+    "old_incorrect_literal_absent": true,
+    "scope": "Independent built-artifact/provenance only; installed UI and restart remain pending"
+  },
+  "runtime_source_equivalence": {
+    "original_live_build": "fc4abc6459e900bcbbb37eaf50900457c8ee9ff6",
+    "copy_fix_source": "7bc8d9d0fabed9609bc6f7df91ef1a0bbe72315d",
+    "changed_app_paths": [
+      "app/apple/NativeAppleWireTests/README.md",
+      "app/client/src/game/PlayerGame.tsx",
+      "app/client/upstream.json"
+    ],
+    "all_native_app_sources_and_project_unchanged": true,
+    "only_player_runtime_change": "one word reviewed\u2192rejected in help text",
+    "proof_runbook_change": "documentation only",
+    "provenance_runtime_hash_updated": true,
+    "scope": "Source equivalence; corrected build/install and actual fixed text/restart not yet verified"
+  },
+  "verification_methods": [
+    "Every final public artifact hash/byte count and four relative image links matched.",
+    "Individually inspected all four unaltered native screenshots. Dynamic pause/resume and routing observations are attributed to the screen executor.",
+    "Independently decoded only current controlled review retained records, checked checksums/canonical9 digest/acknowledgement/native descriptor and strict JSON types; no credentials/raw journals copied.",
+    "Compared 74 before/after install and restart hashes, reread all 74 current physical simulator JSON hashes, and matched all 48 older journal hashes.",
+    "Compared exact canonical JSON of all seven backend row hashes and effect metadata before/after normal restart.",
+    "Verified both built asset packages/Mach-O hashes and exact one-word runtime source delta; installed-package verification is screen-executor attributed."
+  ],
+  "limits": [
+    "Controlled signed simulated provider, no live Apple/physical-device/purchase acceptance.",
+    "Normal completed-outcome same-install restart only; no pending fault or reinstall discovery acceptance.",
+    "GUI flag-only whole-world effect is backend-source attributed; no raw GUI pre/post world comparison claimed.",
+    "No physical HTTP attempt count or wire frame/action counts inferred.",
+    "Sunderland league fixture displayed, not played."
+  ]
+}
