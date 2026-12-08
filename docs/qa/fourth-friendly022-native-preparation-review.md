@@ -1,0 +1,9 @@
+# Fourth-native preparation independent review
+
+PASS for the bounded preparation slice only. The delivery manager independently reviewed the implementation and ran the frozen runner in an isolated exact copy: **44 checks PASS**, exit0. All13 candidate files,46 compiled inputs and the genuine first-three-history fixture stayed hash-identical before/after. Old intent/report golden JSON remains byte-identical. The owner's separate150 core checks are attributed, not repeated independently.
+
+Reviewed isolated source commit `c456c4b102af9d4857cbee94e53a8d5bab919721` adds only the exact native-fixed fourth action -1/round4. It preserves existing actions/common replies, requires the settled immediate THIRD plus exact SECOND/FIRST immutable predecessors and acknowledged weekly witnesses, validates all three raw histories before UUID, and retains all-family pending/final one-use dispatch/CAS rules. Historical Decision10 may precede genuine third weekly12 only when its exact retained source/weekly and chronology validate. Unknown source, wrong weekly or newer historical version reject. This correction was prompted by the developer's actual preparation failure; it is not represented as an independently observed old red run or a backend defect.
+
+The test creates synthetic fourth eligibility from genuine earlier report identities. It does not create or prove a fourth match outcome, actual HTTP, SDK compatibility or installed gameplay. Positive capture/recovery checks, affected bridge/third regressions, full-target SDK checks and final independent QA remain open before paired main activation. Transfer-inbox acknowledgement must remain a separate prerequisite; a standalone fourth preparation pass cannot bypass it. No source reset, fixture mutation, league/stage widening or provider/device acceptance follows.
+
+Portable pins and exact execution result are in the [review evidence](evidence/fourth-friendly022-native-preparation-review.json).
