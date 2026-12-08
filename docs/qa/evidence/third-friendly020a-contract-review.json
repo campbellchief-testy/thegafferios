@@ -1,0 +1,45 @@
+{
+  "result": "PASS contract only for bounded four-file pure helper",
+  "contract_sha256": "ff1b337ca9dbebcfd544277b9601501df6ec78c3fefce31a6ed59d95bae624f9",
+  "golden_proposal_sha256": "bc138eb41ee5b3ce1d0f42233e16e6e3e6206b432f92155fa6660a41b719530a",
+  "checkout": "/Users/lukecampbell/.codex/worktrees/gaffer-thirdfriendly020/thegafferweb",
+  "base": "13be5b88c68508971955ac5f4587f9fe91d30168",
+  "source_baseline": {
+    "web/backend/app/Domain/Football/Match/FriendlyReportIdentity.php": "88e078e4ed23c3b85a98942f6983a6fa80d9d3f82b39d25734b4bc4fe3e20ad4",
+    "web/backend/app/Application/Careers/PlayMatchService.php": "87c0e824e4158f806e34a37a586a41b1d91e9768a575a4d6a30612f893957c40",
+    "web/backend/app/Http/Controllers/Api/V1/FootballWorldController.php": "ab06ea03dffb1e7a76987ad69c16ce300be7e14e9a4060054bba0f93813da092",
+    "web/backend/app/Domain/Football/SeasonEngine.php": "e52cffff0ed3fcd1c3fc215048c725f6978a81409918fda67bac5beccdadfbd8",
+    "web/backend/app/Application/Careers/NextFriendlyAdmission.php": "2525bd183dd28095b75895d77b8cce9863b04c531c539011bc3161a0427a21bb",
+    "web/backend/app/Application/Careers/MatchReceiptService.php": "058d19eb2a435b4428f19aa8bb20e201fe4bd6ecb0b2d48c74269b72b0fe182f",
+    "web/backend/app/Application/Careers/MatchSummaryService.php": "8e99408a3eb3d476fd519c40f0ad644c3a155a6ecb6e097b1185855f75e13b8c",
+    "web/backend/app/Application/Careers/WeeklyAccountsReceiptService.php": "f38c44541f4b111fcaca106aee6d43a0bb2a298ec07eef2d27683f6f67ac2112",
+    "web/contracts/friendly-report-identity-vectors.json": "492ff3e97994eb1acbd7c2d8c5fdf2048f50097f967ca91de736349a57e4919c",
+    "web/backend/app/Domain/Football/Match/MatchIntentCanonicalizer.php": "c0c850d5fb3a67d0848e81dfd42846e00400d645b1f6bb85f298642029acb9de"
+  },
+  "old_case_hashes": [
+    "6bfaae5f37f9d507142b3081fddc552bcccf4b87d51d2f8b02d0467e920695f7",
+    "e5132ae6872035cef87a17df7999f0986b0a617c5907aad60c793d3c631fcf81"
+  ],
+  "independent_checks": {
+    "baseline_clean": true,
+    "source_hashes": 10,
+    "old_case_hashes": 2,
+    "third_action_and_report_digest_preimages": 2,
+    "php_application_engine_or_controller_execution": false
+  },
+  "resolved_scope_issue": "Existing FriendlyReportIdentity.project is now production-wired. Merely extending its allowed indices would widen readers. Freeze additive unwired projectThird strict-2 instead; existing project remains first/second only and rejects-2.",
+  "required_implementation_tests": [
+    "Existing first/second whole effects+goldens unchanged after third append; old productionentry still rejects-2.",
+    "Third is exactinteger-2/slot2/round3/humanhome/opponent2away/dateleague\u22122weeks, as actual PlayMatch/publicfixture code, not extrapolated SeasonEngine.",
+    "Self-consistent reversed sides, moved first/second into slot2, wrongfamily/date/round/clubs/goals/reportmetadata/actions reject.",
+    "Malformed/sparse/missing containers and coerced index types reject; input unchanged.",
+    "Fully consistent substitute state may pass with changed fingerprint; do not claim original operation/row or sequencing authority.",
+    "No production caller/schema/writer/request/native/client changed; new method has no production callsites."
+  ],
+  "future_gates": [
+    "Third fresh runtime must derive completed SECOND match/weekly from exact attributable financial head, not first.",
+    "Historical row/UUID/hash/header/version binding, raw required queues and once-per-source settlement remain mandatory.",
+    "Manual/unattributed409 and missingclaimed503 preserved; local native ack/pending separate.",
+    "Explicit reader/writer/schema/native/client authorizations and actualengine/HTTP/loss/device/widergame separate."
+  ]
+}
