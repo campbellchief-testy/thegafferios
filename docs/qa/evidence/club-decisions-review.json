@@ -1,0 +1,42 @@
+{
+  "reviewer": "Coordinator independent of backend author",
+  "status": "PASS bounded explicit decision capability",
+  "candidate_base": "a23a6d0b9ddd8ae34668b1d09a9ff6b9df62cfb8",
+  "source_sha256": {
+    "web/backend/app/Application/Careers/ClubDecisionConflict.php": "4e78c7542700b2c809f188c39bbf264a1a915628a15433938e98e8baac69dedd",
+    "web/backend/app/Application/Careers/ClubDecisionReceiptService.php": "b879c569592b2aa770079f31f0107d000a4bc926fe8d472608a556016797a7ff",
+    "web/backend/app/Application/Careers/ClubDecisionService.php": "243d3808fad9623103f1e6f7372cb44b0c531743f3af1f1d8a868ec5caa34b1a",
+    "web/backend/app/Application/Careers/EconomyService.php": "4f9c3ba76c71d268f1ef83112a935c348c3bb6bcaa611b9e48a186ca5fc64414",
+    "web/backend/app/Application/Careers/SnapshotService.php": "d5a4b1b4059c45c7b08367f0e3cb633cb3e3186b768b80d4f5e2bbce1ddf178b",
+    "web/backend/app/Domain/Football/ClubDecisionIntent.php": "252afda444b1025c35ff32c0d92d9eeaf6f431bc1e2f465cd9f882efd4a42275",
+    "web/backend/app/Domain/Football/ClubDecisionProjection.php": "7b6441cfa30aff32c812c7be1c74d0d462d8dbcc9facfe8705700e63ddd8aef9",
+    "web/backend/app/Http/Controllers/Api/V1/ClubDecisionController.php": "571d14aa457bb9998e49b56867308207c562d8fd601fc54c05758abe85b70722",
+    "web/backend/app/Http/Requests/ClubDecisionRequest.php": "930ea25ae46ae5c771272ab5e690dba891435225c253acaa64df02b5f6303cea",
+    "web/backend/routes/web.php": "ecd3a4e4e1c765e2878997bff5d3ae3634dce5946686458916c06a31a3893ed9",
+    "web/backend/tests/Feature/Api/V1/ClubDecisionControllerTest.php": "9fcab7ee9fa139c69ad3e9f6c405150727e8ba358cbb66417e7d0dd86466c8f5",
+    "web/backend/tests/Unit/Domain/Football/ClubDecisionIntentTest.php": "b26cfa87abb7cb823f76c411c5d4582784d75cb87d30633e6846a1902b8aab6f",
+    "web/contracts/club-decision-intent-vectors.json": "3988cc2138a86f2b9d2fa2875bb9361eba736040d9b7c05cddcad1a77b133c5e",
+    "web/contracts/openapi.json": "48cde0c1ec64f8e6048d0990283cee5ccf76b4986add08135738f5dc1110ff1f",
+    "web/docs/runbooks/explicit-club-decisions.md": "9a4edaa209450d1437e7e851777bf7950e2a03dea8446d7e42ae9c120d80d0ff",
+    "web/frontend/src/api/generated.ts": "44dff9f6101d81d239b3a8e70eaabe94226b5c6abc92e6e4e6821b451d78782d",
+    "web/tools/test_generate_openapi_types.py": "dda99790eb368919e358c63973da681bb6ee0c116e084213ad7dade831d56cba"
+  },
+  "executed": [
+    "23 controller/canonical/envelope cases /221 assertions",
+    "2 legacy renewal cases /29 assertions",
+    "2 legacy academy cases /14 assertions",
+    "1 compiler case /3 TypeScript checks"
+  ],
+  "review": [
+    "Owner gate before strict raw body decoding; exact action-specific fields and original source/weekly binding",
+    "Head-lock existing nonce check precedes version; actual old contract and academy engines reused",
+    "Immutable actual before/after snapshots and original weekly context revalidate outcome; no mutation or head repair during receipt reads",
+    "Fixed17 effect with explicit null inactive branches, actual fee/ledger, attempts/counteroffers/releases and youth registrations",
+    "Atomic rollback/duplicate conflicts/NOCASE/history/corruption and app-credit invariants; legacy behavior unchanged"
+  ],
+  "limits": [
+    "No actual HTTP/session response-loss proof for decision capability yet",
+    "Native decision codec/port/client integration and full journey pending",
+    "MySQL concurrency and actual UI/Keychain/provider/device gates remain open"
+  ]
+}
