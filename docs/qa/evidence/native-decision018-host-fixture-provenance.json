@@ -1,0 +1,13 @@
+{
+  "fixture_path": "app/apple/NativeDecisionBridgeTests/fix-j02-public.json",
+  "fixture_sha256": "7ca2c37e6ba66ace52b673365b48a7cac85f11ec7f85158e4ea6d978811604e1",
+  "source_capture_sha256": "4523571447ccb9be1ad9f2c25cca9c14010f2893741e39520d90a3649eb41852",
+  "actual_receipts_equal_for_stages": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "nested_projection_subsets_and_order_unchanged": true,
+  "derived_case_note": "Separate B-career in-memory metadata/digest rebinding is filesystem isolation only, not an actual second engine run"
+}

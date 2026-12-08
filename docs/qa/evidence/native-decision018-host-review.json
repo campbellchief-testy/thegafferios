@@ -1,0 +1,235 @@
+{
+  "result": "PASS bounded native Decision host",
+  "source_commit": "6cd2cbd836355a1874955d4ec6947baa49c62538",
+  "candidate": {
+    "checkout": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/ios",
+    "branch": "delivery/ios-foundation",
+    "subject": "Connect explicit native Club Decisions with durable per-career outcome recovery",
+    "body": "Expose five exact Club Decision actions through the existing trusted-view/provider/account/epoch boundary. Preflight actual own expired senior/reviewed academy targets and bracketed versions before generating one operation UUID and durable intent. Resolve source match and weekly IDs only from witnessed native per-career records. Consume the one-use permit under four-family shared admission and authoritative broker admission; retain unknown outcomes for explicit Check/Continue with no offer/target/version retry. Stage each full validated outcome per operation before actual journal acknowledgement, publish its exact witness then the per-career latest index, and retain previous acknowledged outcomes while a new choice is pending. Resume latest decision version/cash/queues rather than old match/weekly versions. Include actual host/project/callers, exact protocol and actual controlled FIX-J02 public fixture values; constrain decision HTTP128KiB/receipt64KiB/outcome256KiB without widening generic/weekly budgets. No new external Apple capability, credentials or generic mutation proxy.",
+    "files": [
+      {
+        "path": "app/apple/NativeCommandAdmission/NativeCommandAdmission.swift",
+        "sha256": "ae0e0fc60fb5032a6f80dd909676f97f647016c3d39e4edab2b9d51e23632e7a"
+      },
+      {
+        "path": "app/apple/NativeDecisionBridge/DecisionBridgeTypes.swift",
+        "sha256": "f839595086885d26c38c2fe36d5a2c6d5316278fe36caf1b85cb215f96a659f2"
+      },
+      {
+        "path": "app/apple/NativeDecisionBridge/NativeDecisionController.swift",
+        "sha256": "aa8f64c8db769f95da422e7bb78f858104268223796856d0ccd088a21ba15707"
+      },
+      {
+        "path": "app/apple/NativeDecisionBridge/NativeDecisionPort.swift",
+        "sha256": "9f1630640700394c7a364abde5544937950b12f823b7a480e996aeeba4f5b005"
+      },
+      {
+        "path": "app/apple/NativeDecisionBridge/README.md",
+        "sha256": "a735e8c756b867fc65b9a69a8bb7648022ffa3fae0b096d05a073385191be0ce"
+      },
+      {
+        "path": "app/apple/NativeDecisionBridgeTests/DecisionBridgeTests.swift",
+        "sha256": "281d4daa1ef8613e8875bc9c08261286edf51a8fedf8e6d4d8d6e00cae7f166f"
+      },
+      {
+        "path": "app/apple/NativeDecisionBridgeTests/fix-j02-public.json",
+        "sha256": "7ca2c37e6ba66ace52b673365b48a7cac85f11ec7f85158e4ea6d978811604e1"
+      },
+      {
+        "path": "app/apple/NativeJourneyContinuation/NativeDecisionContinuation.swift",
+        "sha256": "1fe0bfdb418a9d89390a0ade64040f0c1334fa71f4209f9f8b04c4aea8872a5d"
+      },
+      {
+        "path": "app/apple/NativeSession/NativeDecisionTarget.swift",
+        "sha256": "f8bd11cbacbb3220e88cb17a4ae737220a2ec32de1b5616c7c81f8db9a8dacfd"
+      },
+      {
+        "path": "app/apple/NativeSession/SessionBroker.swift",
+        "sha256": "f34308239582953acd3ee9c5b4833ee6930565ffc569c8e019856530663aa559"
+      },
+      {
+        "path": "app/apple/NativeSession/SessionHTTP.swift",
+        "sha256": "e5e6edbdd4e00769e4f5d3ea8a88f2b5dd05d4cf2a4050fcb385f0013e3cfdde"
+      },
+      {
+        "path": "app/apple/TheGaffer.xcodeproj/project.pbxproj",
+        "sha256": "83261c2ad181872b01774eb8160b73e6b9376220855b6b53ed632fe54f820312"
+      },
+      {
+        "path": "app/apple/TheGaffer/NativeConnection.swift",
+        "sha256": "f6e7b0de6f509077078b875ab39386c6cfa594d2aa1bb334d3e6081a9a4a9264"
+      },
+      {
+        "path": "app/apple/TheGaffer/ReadOnlyWebBridge.swift",
+        "sha256": "e50369a5eb04f154fad650fec627faabdf047c5030782ed256276fe3714fac9f"
+      },
+      {
+        "path": "app/apple/test-native-command-admission.sh",
+        "sha256": "14f6f3addc479649464e44701964f8edce0df3547eee1e7f609ccffe88146cd9"
+      },
+      {
+        "path": "app/apple/test-native-decision-bridge.sh",
+        "sha256": "01d0c5465256789ffac43613b8cf1cc27f402a144464ec3208af1c81d3dd10ba"
+      },
+      {
+        "path": "app/apple/test-native-first-friendly-bridge.sh",
+        "sha256": "2d25412db9b9eac0005c6b7ee92f265798be0356743d145448d285f157ac83a0"
+      },
+      {
+        "path": "app/apple/test-native-journey-continuation.sh",
+        "sha256": "703839042e21b9b0de7872d3e9b69c903c2319dfe74d59fa7307dd7b54fa06fd"
+      },
+      {
+        "path": "app/apple/test-native-load-bridge.sh",
+        "sha256": "880fbd944c9c5cd52269d7ec1205583a9c2d79ee716747d9e228fbbac2f2a5b2"
+      },
+      {
+        "path": "app/apple/test-native-weekly-bridge.sh",
+        "sha256": "a93bb1dcd920115a01b817c3f71cdff3b070cfa635abfbacf648617fa8ef8bbc"
+      },
+      {
+        "path": "docs/contracts/native-club-decisions-bridge.md",
+        "sha256": "141f5bee4ba47014e5146468b12b15de6879c0f92ef5008e6757845b96e612de"
+      }
+    ],
+    "dependencies": [
+      {
+        "path": "app/apple/NativeClubDecisions/DecisionIntent.swift",
+        "sha256": "76bddfd6c98084d722f2a904eaeb49a32201ca6b900cec3f3448bd32c76ef18e"
+      },
+      {
+        "path": "app/apple/NativeClubDecisions/DecisionReceipt.swift",
+        "sha256": "5417b8c927e14c40eb9c9e1c435c52e0f77c29c1749e58ba2ebb10160ea7b5e6"
+      },
+      {
+        "path": "app/apple/NativeClubDecisions/DecisionJournal.swift",
+        "sha256": "bb2f1e336c0f1c6bc1aa55d5d6d7cee72dc10c002cf581e2c449d5be58e0f424"
+      },
+      {
+        "path": "app/apple/NativeJournal/AtomicJournalFile.swift",
+        "sha256": "8d035c90a9f8068f17a73ba00204983581ac58f0626a64309cecc5b339daebb0"
+      },
+      {
+        "path": "app/apple/NativeJournal/LoadJournal.swift",
+        "sha256": "c28be95803cdfd943548fefa46177a77db94a3ed2948cd14739b3799aef14a6d"
+      },
+      {
+        "path": "app/apple/NativeWeeklyAccounts/WeeklyIntent.swift",
+        "sha256": "04213c99677648b2f9af945d2645c4f78e66a6f7883b65ac2470b4baf908430e"
+      },
+      {
+        "path": "app/apple/NativeWeeklyAccounts/WeeklyReceipt.swift",
+        "sha256": "782c134cf1e4282d7e0f8bdbbe9fa095bab62ae0042de2cf543e22975746f9f4"
+      },
+      {
+        "path": "app/apple/NativeWeeklyAccounts/WeeklyJournal.swift",
+        "sha256": "7de07b562a7b157366433ba5b78fbe948b4c6be8abbe637dc7288bfeb3f55385"
+      },
+      {
+        "path": "app/apple/NativeJourneyContinuation/NativeWeeklyContinuation.swift",
+        "sha256": "6d1fa95bcf05eefb9207422257511281325a381487e1e6dad817582b6cfab59e"
+      },
+      {
+        "path": "app/apple/NativeJourneyContinuation/NativeJourneyContinuation.swift",
+        "sha256": "cc5df68d65675ed21d92484ea9a4a479d8d5477c550a311d35ef7e77a069eb22"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendlyBridge/NativeFirstFriendlyPort.swift",
+        "sha256": "6b0608770d725051ef9a73caad22c6977da587005720ee10d63cffc64db45998"
+      },
+      {
+        "path": "app/apple/NativeCareerLoadBridge/LoadBridgeTypes.swift",
+        "sha256": "63d3a500d901384e56ca6b959120a4de12eccda07fdcdece7f6e63d0ed06692e"
+      },
+      {
+        "path": "app/apple/NativeWeeklyBridge/NativeWeeklyController.swift",
+        "sha256": "9ba2c3d7fe2b70c21e3ef66c3fc7c67a4a3967a1011991c13905b94a97519d52"
+      }
+    ],
+    "checks": [
+      "97 focused Decision checks PASS using actual FIX-J02 values/URLProtocol/private files/four SIGKILL windows",
+      "59 existing weekly bridge checks PASS",
+      "65 existing match bridge checks PASS",
+      "105 existing load bridge checks PASS",
+      "33 existing journey-source checks PASS",
+      "34 existing shared-admission checks PASS",
+      "103 existing session core checks PASS",
+      "Exact current full-host Mac14Debug/iOS17simDebug+Release source SDK checks all0",
+      "plutil project and git diffcheck PASS"
+    ],
+    "test_command": "DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer sh app/apple/test-native-decision-bridge.sh",
+    "limits": [
+      "No actual Decision native HTTP/socket-loss/UI/Keychain/provider/device acceptance from these component checks",
+      "Fixture contains actual controlled public values; in-memory B-career case explicitly rebinds metadata/digests for filesystem isolation, not an actual second engine run",
+      "HTTP budget tests use configured stream limits/header cap and nested-base64 bound, not a full128KiB network benchmark",
+      "Pending unauthenticated/unsupported/corrupt states fail closed; no source discovery/reinstall repair invented",
+      "Current account footer remains known misleading wording for a separate scoped fix after this commit"
+    ],
+    "new_root_wire_dependencies": [
+      "NativeClubDecisions/*.swift",
+      "NativeDecisionBridge/*.swift for NativeDecisionController",
+      "NativeJourneyContinuation/*.swift now includes per-operation Decision retention"
+    ],
+    "frozen": true,
+    "attribution": "97 focused execution preceded only the admission description comment update; subsequent compatibility/SDK checks include that comment. No functional source changed afterward."
+  },
+  "independent": {
+    "checks": 97,
+    "exit_code": 0,
+    "scope": "exact temporary SDK executable; actual captured values via URLProtocol/private files/four SIGKILL boundaries"
+  },
+  "compiled_source_sha256": {
+    "app/apple/NativeSession/NativeDecisionTarget.swift": "f8bd11cbacbb3220e88cb17a4ae737220a2ec32de1b5616c7c81f8db9a8dacfd",
+    "app/apple/NativeSession/PrivateCookies.swift": "49766c1161ac787034673721a46763041a5716c47f0ab3724623a2a5ce0cadca",
+    "app/apple/NativeSession/SessionHTTP.swift": "e5e6edbdd4e00769e4f5d3ea8a88f2b5dd05d4cf2a4050fcb385f0013e3cfdde",
+    "app/apple/NativeSession/SessionBroker.swift": "f34308239582953acd3ee9c5b4833ee6930565ffc569c8e019856530663aa559",
+    "app/apple/NativeSession/SessionSecretStore.swift": "32199d195fc9957e9e838f5cecde8a4750bb0f16f03595b5c2f191646de7b647",
+    "app/apple/NativeSession/ReadBridgeRequest.swift": "2c7417f5b6c7cc4bc3931777843f6a8e76bd2245a0435e1a538284b70b9deb94",
+    "app/apple/NativeSession/SessionPolicy.swift": "be4b7d029046be9296f91378341e04bb4d22127768ba2e87cb4b710a5071aa72",
+    "app/apple/NativeSession/NativeMatchTarget.swift": "627fcdcfad9c4415a804b7f5ee18ed2780e43145fb61fef9a13c93d0d8b340bb",
+    "app/apple/NativeSession/NativeWeeklyTarget.swift": "8bd43dd48291f426f2f4810a0b266139dbf05669f787a60ae63d8f9415bd4337",
+    "app/apple/NativeAppleAuth/AppleAuthWire.swift": "85ffc96bcd3a65574f001b838ef49ad6d6d06e94dc96afa2f8f90ed7683e2d7d",
+    "app/apple/NativeAppleAuth/AppleAuthModels.swift": "4f515bb43ea98a73c23b9d6d15ee01104f21cff5b739523a1b8d5a04f41afe43",
+    "app/apple/NativeAppleAuth/AppleAuthCoordinator.swift": "f91b2f291020b15e74c946aab95b22ac3045ecd38cd90e7219b0bcb53381792a",
+    "app/apple/NativeJournal/LoadIntent.swift": "028e75ec8f118bdbb90befcae6fdd62acb5a05ebac3b068dfa11a5100c360c68",
+    "app/apple/NativeJournal/LoadJournal.swift": "c28be95803cdfd943548fefa46177a77db94a3ed2948cd14739b3799aef14a6d",
+    "app/apple/NativeJournal/AtomicJournalFile.swift": "8d035c90a9f8068f17a73ba00204983581ac58f0626a64309cecc5b339daebb0",
+    "app/apple/NativeJournal/LoadReceipt.swift": "41c3ed00c6821807b3995d057351652ac103414947c645445a73a599ac731aa1",
+    "app/apple/NativeFirstFriendly/MatchIntent.swift": "0954f570cad3ca025c26102e5e97772b0674129d542ae273d2ca6a6670002e15",
+    "app/apple/NativeFirstFriendly/MatchReceipt.swift": "2a230670e382f10a165c1371dca33df008eeea54b0a64a9816b72199fe262d38",
+    "app/apple/NativeFirstFriendly/MatchJournal.swift": "02553073a171058f2b216f7c4715701332c2daab283c99c62a3753f63672eb34",
+    "app/apple/NativeWeeklyAccounts/WeeklyIntent.swift": "04213c99677648b2f9af945d2645c4f78e66a6f7883b65ac2470b4baf908430e",
+    "app/apple/NativeWeeklyAccounts/WeeklyJournal.swift": "7de07b562a7b157366433ba5b78fbe948b4c6be8abbe637dc7288bfeb3f55385",
+    "app/apple/NativeWeeklyAccounts/WeeklyReceipt.swift": "782c134cf1e4282d7e0f8bdbbe9fa095bab62ae0042de2cf543e22975746f9f4",
+    "app/apple/NativeClubDecisions/DecisionIntent.swift": "76bddfd6c98084d722f2a904eaeb49a32201ca6b900cec3f3448bd32c76ef18e",
+    "app/apple/NativeClubDecisions/DecisionJournal.swift": "bb2f1e336c0f1c6bc1aa55d5d6d7cee72dc10c002cf581e2c449d5be58e0f424",
+    "app/apple/NativeClubDecisions/DecisionReceipt.swift": "5417b8c927e14c40eb9c9e1c435c52e0f77c29c1749e58ba2ebb10160ea7b5e6",
+    "app/apple/NativeCommandAdmission/NativeCommandAdmission.swift": "ae0e0fc60fb5032a6f80dd909676f97f647016c3d39e4edab2b9d51e23632e7a",
+    "app/apple/NativeJourneyContinuation/NativeJourneyContinuation.swift": "cc5df68d65675ed21d92484ea9a4a479d8d5477c550a311d35ef7e77a069eb22",
+    "app/apple/NativeJourneyContinuation/NativeWeeklyContinuation.swift": "6d1fa95bcf05eefb9207422257511281325a381487e1e6dad817582b6cfab59e",
+    "app/apple/NativeJourneyContinuation/NativeDecisionContinuation.swift": "1fe0bfdb418a9d89390a0ade64040f0c1334fa71f4209f9f8b04c4aea8872a5d",
+    "app/apple/NativeLoadFlow/LoadFlow.swift": "9407337a388ee9c32aff51e310d11f5a1b9f5a1544f886bd64497e1fc07b108c",
+    "app/apple/NativeLoadPort/NativeCareerLoadPort.swift": "75dd07885cbab590017fb8c51aa815241dcbce03dc40fcbabe03caa582b5c1f6",
+    "app/apple/NativeCareerLoadBridge/LoadBridgeTypes.swift": "63d3a500d901384e56ca6b959120a4de12eccda07fdcdece7f6e63d0ed06692e",
+    "app/apple/NativeCareerLoadBridge/NativeCareerLoadController.swift": "7b73cdda0a9abb1f89c85babba23ffe7309f13c9d41f040aceb4f4f239e0ecc0",
+    "app/apple/NativeFirstFriendlyBridge/NativeFirstFriendlyController.swift": "c9992b26cf52f941081b0a676a3f4226b387c679a115409fe4bfb34c0fdb06db",
+    "app/apple/NativeFirstFriendlyBridge/MatchPresentation.swift": "b6d95213c7aa6657b391af41685f041508835ee571195ba8ed081c6124536250",
+    "app/apple/NativeFirstFriendlyBridge/NativeFirstFriendlyPort.swift": "6b0608770d725051ef9a73caad22c6977da587005720ee10d63cffc64db45998",
+    "app/apple/NativeFirstFriendlyBridge/MatchBridgeTypes.swift": "28475eaf2a7c6f15a3978a8ab7133bc8cc72a71633b7f45beffd21535912758d",
+    "app/apple/NativeWeeklyBridge/NativeWeeklyController.swift": "9ba2c3d7fe2b70c21e3ef66c3fc7c67a4a3967a1011991c13905b94a97519d52",
+    "app/apple/NativeWeeklyBridge/NativeWeeklyPort.swift": "959178cd1985cc452267f1e750824d7c9885bd1ebb1224f75ae8fed32df08e81",
+    "app/apple/NativeWeeklyBridge/WeeklyBridgeTypes.swift": "550c481d004ec62b68ff19b904b905291c02a082bd7fd8a0c979bb5afd796894",
+    "app/apple/NativeDecisionBridge/NativeDecisionPort.swift": "9f1630640700394c7a364abde5544937950b12f823b7a480e996aeeba4f5b005",
+    "app/apple/NativeDecisionBridge/NativeDecisionController.swift": "aa8f64c8db769f95da422e7bb78f858104268223796856d0ccd088a21ba15707",
+    "app/apple/NativeDecisionBridge/DecisionBridgeTypes.swift": "f839595086885d26c38c2fe36d5a2c6d5316278fe36caf1b85cb215f96a659f2",
+    "app/apple/NativeDecisionBridgeTests/DecisionBridgeTests.swift": "281d4daa1ef8613e8875bc9c08261286edf51a8fedf8e6d4d8d6e00cae7f166f"
+  },
+  "hashes_before_after": "all21+13 and44 compiledSwift matched",
+  "project_new_sources_in_build_phase": 8,
+  "no_acceptance": [
+    "actual native Decision HTTP/loss",
+    "current-target UI/Office",
+    "Keychain/live provider",
+    "complete native journey"
+  ]
+}
