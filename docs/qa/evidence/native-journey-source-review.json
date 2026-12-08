@@ -1,0 +1,119 @@
+{
+  "result": "PASS bounded durable per-career source slice",
+  "candidate": {
+    "checkout": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/ios",
+    "branch": "delivery/ios-foundation",
+    "subject": "Retain per-career post-match sources before acknowledging or replacing match journals",
+    "body": "Stage the exact original match intent and immutable completed receipt per origin/account/career inside fenced shared admission before MatchJournal acknowledgement. Persist a matching local acknowledgement witness before global journal replacement; recover only an existing staged binding from the exact durable local acknowledgement. Retain career A source while career B uses the account journal, fail closed on corrupt/missing/conflicting storage, and block same-career due-source overwrite. Keep default journal8KiB and all HTTP budgets unchanged; use an explicit256KiB per-file match continuation cap. Wire current app project/admission call sites and tests; no weekly financial POST enabled in this slice.",
+    "files": [
+      {
+        "path": "app/apple/NativeCommandAdmission/NativeCommandAdmission.swift",
+        "sha256": "9cac5c8d81fb6965f674b28c916ea537720c28bb0779147d7d454b1c5ad7c4b7"
+      },
+      {
+        "path": "app/apple/NativeJournal/AtomicJournalFile.swift",
+        "sha256": "8d035c90a9f8068f17a73ba00204983581ac58f0626a64309cecc5b339daebb0"
+      },
+      {
+        "path": "app/apple/NativeJourneyContinuation/NativeJourneyContinuation.swift",
+        "sha256": "4527b5faa3eb74eae8b0c6e2723f502771b0c18a21041e1b4a32de87f129e4e2"
+      },
+      {
+        "path": "app/apple/NativeJourneyContinuation/README.md",
+        "sha256": "26215f210840a66a8022ca656d70c0a0da9d0ec69d513a0a04cbb75d65a5f248"
+      },
+      {
+        "path": "app/apple/NativeJourneyContinuationTests/JourneyTests.swift",
+        "sha256": "7ef22d020a2218e78ccf9847f673f7183f86bf688cc4cafbbd8d9d994824a413"
+      },
+      {
+        "path": "app/apple/TheGaffer.xcodeproj/project.pbxproj",
+        "sha256": "3bbb3830da7ff244dab993695f736a91d4fef0a02520a567670d1795906c5487"
+      },
+      {
+        "path": "app/apple/test-native-command-admission.sh",
+        "sha256": "65bbda4bfe28d6038da93a1ee631ad6fc7c0bfdaa70d0cbbcd2599c5df10a6d3"
+      },
+      {
+        "path": "app/apple/test-native-first-friendly-bridge.sh",
+        "sha256": "aa44f0e3551c855bb20caf6b55ae846acaa3da026b5e5e2141c7422ccf1f3ba1"
+      },
+      {
+        "path": "app/apple/test-native-journey-continuation.sh",
+        "sha256": "104ae4b20219d57c044e4d831ab91e094ad19c523ef85a2b2b038f5ba6ea9592"
+      },
+      {
+        "path": "app/apple/test-native-load-bridge.sh",
+        "sha256": "77033129585675689a9247f793230465a225d573989633b4949c3ab19466ec23"
+      }
+    ],
+    "checks": [
+      "33 continuation checks PASS (actual private files and three SIGKILL boundaries)",
+      "34 existing command admission checks PASS",
+      "65 existing first-friendly bridge checks PASS",
+      "105 existing load bridge checks PASS",
+      "90 existing load journal checks PASS",
+      "Full-host Mac14Debug/iOS17simDebug+Release source SDK checks all exit0",
+      "Project plutil and git diffcheck PASS"
+    ],
+    "limits": [
+      "No financial POST or weekly receipt staging/settled state enabled yet",
+      "256KiB budget covers original match submission/receipt only, not16MiB weekly receipt maximum",
+      "No physical power-loss/Keychain/device/UI or new actualHTTP acceptance",
+      "Legacy acknowledged match without retained source fails closed; discovery/migration remains open"
+    ],
+    "new_root_wire_dependency": "NativeJourneyContinuation/*.swift whenever NativeCommandAdmission is compiled",
+    "frozen": true,
+    "dependencies": [
+      {
+        "path": "app/apple/NativeFirstFriendly/MatchIntent.swift",
+        "sha256": "0954f570cad3ca025c26102e5e97772b0674129d542ae273d2ca6a6670002e15"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendly/MatchReceipt.swift",
+        "sha256": "2a230670e382f10a165c1371dca33df008eeea54b0a64a9816b72199fe262d38"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendly/MatchJournal.swift",
+        "sha256": "02553073a171058f2b216f7c4715701332c2daab283c99c62a3753f63672eb34"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendlyBridge/NativeFirstFriendlyController.swift",
+        "sha256": "c9992b26cf52f941081b0a676a3f4226b387c679a115409fe4bfb34c0fdb06db"
+      },
+      {
+        "path": "app/apple/NativeCareerLoadBridge/NativeCareerLoadController.swift",
+        "sha256": "7b73cdda0a9abb1f89c85babba23ffe7309f13c9d41f040aceb4f4f239e0ecc0"
+      },
+      {
+        "path": "app/apple/NativeJournal/LoadJournal.swift",
+        "sha256": "c28be95803cdfd943548fefa46177a77db94a3ed2948cd14739b3799aef14a6d"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendlyTests/match-report-identity-vectors.json",
+        "sha256": "a75fb530e04cdf33274b6e0094fe527448d93f9924cf56dd1d8e784093acf05c"
+      }
+    ],
+    "focused_command": "DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer sh app/apple/test-native-journey-continuation.sh"
+  },
+  "independent": {
+    "continuation_checks": 33,
+    "admission_compatibility_checks": 34,
+    "exit_codes": [
+      0,
+      0
+    ],
+    "scope": "isolated exact-source SDK executables; real private files and SIGKILL subprocesses"
+  },
+  "hashes_before_after": "all ten candidate and seven dependency hashes matched",
+  "critical_verified": [
+    "stage before actual local match ack",
+    "staged alone never due",
+    "exact durable ack required before due witness/replacement",
+    "career A source survives B then A",
+    "failed post-stage view keeps pending",
+    "legacy missing binding fail closed",
+    "default8KiB retained explicit match256KiB only"
+  ],
+  "runtime_acceptance": false
+}
