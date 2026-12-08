@@ -110,11 +110,12 @@ public final class MatchJournal {
         let lookup = try beginObservation()
         return try observe(lookup, receiptData: receiptData)
     }
-    public func acknowledge(_ observation: MatchObservation) throws {
+    public func acknowledge(_ observation: MatchObservation, authorize: (() throws -> Void)? = nil) throws {
         try file.locked {
             guard let r = try read(), !r.0.acknowledged, latest == observation, observedRecord == r.2,
                   observation.revision == r.0.revision, observation.receipt.completed else { throw MatchCoreFailure.staleObservation }
             guard r.0.revision + 1 < MatchJSON.max else { throw JournalFailure.corrupt }
+            try authorize?()
             try write(Record(schema: 1, scope: scope, careerID: r.0.careerID, submission: r.0.submission, digest: r.0.digest, revision: r.0.revision + 1, acknowledged: true))
             latest = nil; observedRecord = nil
         }

@@ -23,19 +23,29 @@ public struct ReceiptObservation: Equatable {
 }
 private struct JournalEnvelope: Codable { let schemaVersion: Int; let payload: Data; let checksum: String }
 
+// Optional host admission; standalone load callers retain their existing single-family behavior.
+public protocol LoadJournalAdmission {
+    func locked<T>(_ action: () throws -> T) throws -> T
+    func validateNewLoad() throws
+}
+
 public actor LoadJournal {
     public let scope: JournalScope
     private let file: AtomicJournalFile
+    private let admission: (any LoadJournalAdmission)?
     private var poisoned = false
     private var preparedHereRevision: Int?
     private var candidate: (ReceiptObservation, LoadReceipt)?
 
-    public init(directory: URL, scope: JournalScope) throws {
-        self.scope = scope; file = try AtomicJournalFile(root: directory, key: scope.storageKey)
+    public init(directory: URL, scope: JournalScope, admission: (any LoadJournalAdmission)? = nil) throws {
+        self.scope = scope; file = try AtomicJournalFile(root: directory, key: scope.storageKey); self.admission = admission
     }
     private func transaction<T>(_ action: () throws -> T) throws -> T {
         guard !poisoned else { throw JournalFailure.persistenceFailed }
-        do { return try file.locked(action) }
+        do {
+            if let admission { return try admission.locked { try file.locked(action) } }
+            return try file.locked(action)
+        }
         catch let error as JournalFailure {
             if [.inaccessible, .corrupt, .persistenceFailed].contains(error) {
                 poisoned = true; candidate = nil; preparedHereRevision = nil
@@ -50,7 +60,15 @@ public actor LoadJournal {
     }
     private func decodeRecord() throws -> LoadJournalRecord? {
         guard !poisoned else { throw JournalFailure.persistenceFailed }
-        guard let data = try file.read() else { return nil }
+        return try Self.decode(try file.read(), scope: scope)
+    }
+    // Synchronous disk oracle for cross-family admission. Never substitutes an actor cache.
+    public nonisolated static func readSnapshot(directory: URL, scope: JournalScope) throws -> LoadJournalRecord? {
+        let file = try AtomicJournalFile(root: directory, key: scope.storageKey)
+        return try file.locked { try decode(file.read(), scope: scope) }
+    }
+    private nonisolated static func decode(_ data: Data?, scope: JournalScope) throws -> LoadJournalRecord? {
+        guard let data else { return nil }
         guard let envelope = try? JSONDecoder().decode(JournalEnvelope.self, from: data), envelope.schemaVersion == 1,
               envelope.checksum == journalSHA256(envelope.payload),
               let record = try? JSONDecoder().decode(LoadJournalRecord.self, from: envelope.payload),
@@ -77,6 +95,7 @@ public actor LoadJournal {
     public func prepare(_ intent: LoadIntent) throws -> LoadJournalRecord {
         try transaction {
             try intent.validated(for: scope)
+            try admission?.validateNewLoad()
             let old = try readRecord()
             guard old?.blocksNewIntent != true else { throw JournalFailure.pendingOutcome }
             let record = LoadJournalRecord(schemaVersion: 1, family: "career-load", intent: intent,
