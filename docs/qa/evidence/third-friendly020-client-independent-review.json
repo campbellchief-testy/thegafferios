@@ -1,0 +1,135 @@
+{
+  "status": "PASS: explicit third-friendly client source, actual-data fixture and mocked native boundary browser",
+  "candidate_base": "b9f579e04e4f703e4cd0fc5a59dfbaab706b8251",
+  "checkout": "/Users/lukecampbell/.codex/worktrees/gaffer-thirdclient020/thegafferios",
+  "overall13_before_and_after": [
+    {
+      "path": "app/client/src/platform/nativeFirstFriendly.ts",
+      "sha256": "8f59f25662a68845786abe5698969d23b08738fb7dc7cb0f22a6121eb5865019",
+      "bytes": 13836
+    },
+    {
+      "path": "app/client/src/platform/nativeFirstFriendly.test.ts",
+      "sha256": "32356b7ac281125d144013f574d02b47753bd1eec437e84c9d624ffcf622b1ac",
+      "bytes": 17626
+    },
+    {
+      "path": "app/client/src/game/PlayerGame.tsx",
+      "sha256": "8ee9778d0e1a6dd2228c33b6e936b43561b530bf2c0dc69295fb77b04960ba3f",
+      "bytes": 499588
+    },
+    {
+      "path": "app/client/upstream.json",
+      "sha256": "741ca07539dac7228390a4fc6a372265c783b8e2447d6858a9982e5c78fc1897",
+      "bytes": 22234
+    },
+    {
+      "path": "app/README.md",
+      "sha256": "31a368a30f82073917439ea7d73e0c9e134577166f73116bc50be91a21908297",
+      "bytes": 16078
+    },
+    {
+      "path": "app/client/src/platform/nativeThirdFriendlyFlow.test.ts",
+      "sha256": "0dc9fa8db741602de9c6226d63657e4379c6d1c5d76d9034f89bd466bc07fc30",
+      "bytes": 5215
+    },
+    {
+      "path": "app/client/e2e/native-third-friendly.html",
+      "sha256": "8a35ddc942ae8f67f183d6a340733f49c577ab83d474c4363a0cb9d6bdabc831",
+      "bytes": 292
+    },
+    {
+      "path": "app/client/e2e/native-third-friendly.fixture.tsx",
+      "sha256": "e58108b73d24a288fa8e17e0537f355627e92d16b3f794f62f563c9dcdba7e11",
+      "bytes": 7808
+    },
+    {
+      "path": "app/client/e2e/native-third-friendly.spec.ts",
+      "sha256": "05f7edbcf30f28b7341bb742de94e71b3f693efad3bb36eedab45d74fcd683dc",
+      "bytes": 10273
+    },
+    {
+      "path": "app/client/e2e/fixtures/native-third-friendly-public.json",
+      "sha256": "8c5c1713da7b9633f6e380ccda46350c7d9715b97e7981846e3397312c95ec00",
+      "bytes": 1754852
+    },
+    {
+      "path": "app/client/e2e/fixtures/native-third-friendly-public.provenance.json",
+      "sha256": "f1fe0428aced05a1da0200246d3ba07ceffab48267bc61f5c584878ed7720a1c",
+      "bytes": 7911
+    },
+    {
+      "path": "app/client/e2e/fixtures/extract-native-third-friendly.py",
+      "sha256": "827ee14d4025276fbec24e4427e04c81d1939c8643b31a9554555b081d950268",
+      "bytes": 7172
+    },
+    {
+      "path": "app/client/e2e/native-next-friendly.spec.ts",
+      "sha256": "6880d806f9308377b7a804e3f5f8c0aac67f0d28435eb64c0b2ccb878380b33b",
+      "bytes": 15193
+    }
+  ],
+  "commit_delta9": [
+    "app/README.md",
+    "app/client/e2e/native-next-friendly.spec.ts",
+    "app/client/src/platform/nativeThirdFriendlyFlow.test.ts",
+    "app/client/e2e/native-third-friendly.html",
+    "app/client/e2e/native-third-friendly.fixture.tsx",
+    "app/client/e2e/native-third-friendly.spec.ts",
+    "app/client/e2e/fixtures/native-third-friendly-public.json",
+    "app/client/e2e/fixtures/native-third-friendly-public.provenance.json",
+    "app/client/e2e/fixtures/extract-native-third-friendly.py"
+  ],
+  "independent_checks": [
+    {
+      "command": "node app/client/node_modules/vitest/vitest.mjs run app/client/src/platform/nativeThirdFriendlyFlow.test.ts app/client/src/platform/nativeFirstFriendly.test.ts app/client/src/platform/upstreamProvenance.test.ts",
+      "tests": 88,
+      "files": 3,
+      "milliseconds": 378,
+      "exit": 0
+    },
+    {
+      "command": "node app/client/node_modules/@playwright/test/cli.js test --config=qa-playwright.mjs native-third-friendly.spec.ts --max-failures=1",
+      "tests": 10,
+      "seconds": 19.4,
+      "exit": 0,
+      "port": 4197,
+      "server": "Playwright-owned server stopped on completion"
+    },
+    {
+      "command": "python3 app/client/e2e/fixtures/extract-native-third-friendly.py <exact raw003> extracted; cmp fixture; cmp provenance",
+      "exit": 0,
+      "result": "Both byte-identical"
+    }
+  ],
+  "qa_copy": "/var/folders/q5/kp5zdvh94c1by1q99n654kp80000gn/T/qa-thirdclient020-8y_d_qt9",
+  "fixture_audit": {
+    "raw_capture_sha256": "333d78e2466915e6192e8ccc9c67cd878134e2e708e904396a99459351971917",
+    "fixture_sha256": "8c5c1713da7b9633f6e380ccda46350c7d9715b97e7981846e3397312c95ec00",
+    "canonical": "Actual completed receiptUUID expected10/index-2, excludes negative7/8/9 canonicals",
+    "full_report": "Exact genuine495 frames/30 actions MyClub2\u20131Q.P.R",
+    "report_identity_sha256": "732359724b32c611e9d39ad58788d71361f6cc6098b9c8475ba0befd5bab4d2e",
+    "public_projections": "All21 model reads at10/11/12 exact raw except documented unrelated economy.market trim; career/current wallet499 exact",
+    "effects": "Actual release10/weekly12; genuine empty final requiredqueues, no fabricated laterDecision",
+    "preimages": "Independent Python canonical/action/report digests exact; compact/full ordered commentary exact"
+  },
+  "source_review": [
+    "Exactly named beginThird fixes native target without JS selector/UUID/source/digest; strict pair table includes only-4/1,-3/2,-2/3",
+    "Actual kickoff/Continue choose correlated target; serial Decision\u2192weekly\u2192match status and original-operation view/epoch/hash/ABA fences preserved",
+    "No new mutation on mount/hash/status/restart; unknown/manual recovery and free-read retries remain explicit",
+    "Normal10\u219211\u2192explicitweekly12 follows real3AItransfer roundup toOffice; countdown cannot submit finance, compact has no stadium",
+    "Root-approved old mixed-pair spec changes wording only; old fixture bytes untouched"
+  ],
+  "preacceptance_correction": "Source-only test gap: offer continuity originally compared stage12 against itself; corrected to actualstage10\u219212, plus misleading pair title fixed. No old executed-red or product bug claimed. Final88 includes corrected test.",
+  "developer_attribution_only": [
+    "Old15 affected browser PASS",
+    "TypeScript/97-module production build PASS"
+  ],
+  "integration_gate": "Pair with independently reviewed matching native020C before main runtime integration",
+  "limits": [
+    "Native bridge mocked in browser",
+    "Accelerated last-action playback cursor proves renderer reachability/flow, not complete watched495-frame replay/performance",
+    "No actual native third/Keychain/UI/device/provider/fulljourney acceptance"
+  ],
+  "findings": []
+}

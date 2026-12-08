@@ -1,0 +1,5 @@
+Exact frozen snapshot independent execution
+Vitest3files88tests PASS378ms; exit0
+Playwright native-third-friendly.spec.ts10tests PASS19.4s; exit0; owned4197server stopped
+Actual raw003 extractor regenerated fixture and provenance byte-identically; exit0
+All13 owner/copy source hashes unchanged before/after.
