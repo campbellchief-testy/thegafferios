@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "method": "Independent root read-only audit of frozen003 public data/source hashes; no replay or additional server execution",
+  "checks": [
+    "133 recordedHTTPcalls/49first+84extensionchecks",
+    "5 positive extension mutation invocations",
+    "Both canonical/action/report identities and ordered compact projections independently recomputed",
+    "Both weekly minor-unit ledger chains independently summed",
+    "Thirdhumanhome/opponent2/dateleague-minus14 bound to actualprethirdpublicsave",
+    "Explicitrelease10/actualmatch11/weekly12/queues0/credits499/one500grant",
+    "All recorded actual source/dependency/proof pins still exact"
+  ],
+  "source_manifest_sha256": "0fe53b89a48a12bff3a7983613a72c3285f58d8c465a7bdbce414b6e490517c9",
+  "backend_evidence_sha256": "333d78e2466915e6192e8ccc9c67cd878134e2e708e904396a99459351971917",
+  "limits": [
+    "Controlledsignedprovider/SQLiteHTTPonly; no native/client/UI/physicaldevice/MySQL acceptance",
+    "Historical GET/readpurity assertions attributed to frozen executing wrapper; no raw database rerun"
+  ]
+}
