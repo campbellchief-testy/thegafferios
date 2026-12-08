@@ -1,0 +1,7 @@
+# Native FIX-J02 HTTP journey review
+
+The developer executed the actual private signed-provider Foundation/HTTP probe against immutable backend `41e1095`. The coordinator inspected the decision sequence, fixture selection and source fencing, then independently verified every frozen source/evidence hash and all compiled native/relevant backend source fingerprints. The source is committed as `bff734a`.
+
+The controlled FIX-J02 run passed59 checks: actual signed registration500, one native load499 at version2, native first friendly3 with full spatial report and compact recovery, actual weekly ledger4, explicit renewal rejection5, new offer using the updated public quote and one signing fee6, then explicit academy retention7. A fresh Decision owner resumed latest7, all seven public projections remained readable, both queues were clear and credits stayed499. Server evidence confirms one500 grant and one owned career at7. The unchanged default journey passed39 checks and ended at3 with499.
+
+This is developer execution with coordinator source/evidence review, using memory-only credentials, synthetic signed Apple provider/credential-state callback and fresh controllers in one process. It establishes actual native HTTP behavior, not watched WKWebView replay, actual app Keychain, process-loss/reinstall recovery, live Apple or complete native journey acceptance. See [evidence](evidence/native-FIX-J02-http-review.json) and the separate [partial simulator check](native-weekly018-simulator-partial.md).
