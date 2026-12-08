@@ -1,0 +1,54 @@
+{
+  "source_revision": "edadceb690a64af95735a54ba461e11e9cd990a0",
+  "device": "79293331-1330-4E22-B237-2F1BDE7312C5",
+  "observed": [
+    "Device Hub live display works without DeviceKit4002",
+    "Actual native Sign in with Apple button using explicitly labelled simulated provider",
+    "Account showed active saved careers and500 credits",
+    "Explicit Load career1credit charged once and actual WK game opened MyClub",
+    "Account Refresh saved Apple session succeeded; balance remained499"
+  ],
+  "backend_effects": {
+    "account_id": 8,
+    "account_state": "active",
+    "email_null": true,
+    "password_null": true,
+    "identity_count": 1,
+    "balance": 499,
+    "careers": [
+      {
+        "id": 1,
+        "version": 2
+      }
+    ],
+    "grants": [
+      {
+        "amount": 500,
+        "balance_after": 500
+      }
+    ],
+    "rows_sha256": {
+      "users": "2299e436ba5f8d3d12242d2da48be1cbab6c0e922c2b2bd313d52e1e6e1a7ee6",
+      "apple_identities": "69ca623ca90389168643361683ec0bef59f8708fa4c3f942aa7cfe4e4f1a35db",
+      "credit_wallets": "102c50ff29cd43ceb298cdc3647efc0dec72cd5d3e922fc3b1a0a1aab978aebc",
+      "credit_ledger": "0fe39928e51203d642b6f9f62640d7f9d3fef259c405b0b9ef7ed093034fbe30",
+      "careers": "f210e0495f417e0a1cd9fd2b1b0074c14d65df93bc29b6a00895ae4857727d5c",
+      "career_snapshots": "9c9c8acd04defb900b5211400cebe3e9aeb49da8f86b41eed9090320f9ce3e76",
+      "career_heads": "d4865437b3e0baaa112cdf8732fea1c5370bcf137ef28619e1d6d0009486a0d3"
+    }
+  },
+  "blocker": "Continue Review transfer inbox requires unsupported generic review-offers, denied; no native match attempted. Assigned separate client slice.",
+  "limits": [
+    "Synthetic Apple provider; no real Apple account acceptance",
+    "No watched match, weekly or Decision UI acceptance yet",
+    "No process restart or reinstall tested"
+  ],
+  "installation": {
+    "source_revision": "edadceb690a64af95735a54ba461e11e9cd990a0",
+    "executable_sha256": "902ac83e2a10ca8c32b525bab22bbcd27bcc3749e20eee422c5648f430c9cd6e",
+    "verified_bundled_asset_count": 21,
+    "installed": true,
+    "synthetic_provider": true,
+    "journey_fixture": "FIX-J02-v1"
+  }
+}
