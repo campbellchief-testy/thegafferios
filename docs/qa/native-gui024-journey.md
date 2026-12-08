@@ -15,7 +15,7 @@ The actual rebuilt snapshot was **7db183c**, not an assumed9d50 source label. Bu
 3. Second accounts used an honest explicit recovery route: Continue ManagerOffice → Resume saved weekly accounts → accounts/transfer roundup, weekly9. Explicit **Sign as youth** saved10; Office showed0expired/0academy/499. Optional transfer review is still unavailable in this bounded build; the screenshot does not imply that wider flow is implemented.
 4. Normal termination/relaunch of the same installed app, Account **Restore saved Apple session** (actual app Keychain path), Resume saved career, Resume saved decision returned signed Office0/0/499. This was a completed-outcome normal restart, not a crash with an unknown command.
 
-All seven backend table hashes **and effects** match exactly before/after restart: one500 grant, wallet499, saved head10. All28 native command/journal files match byte for byte;16 retained first-cycle/older-fixture files also remain unchanged. Native command-root paths and raw save/key/cookie contents are excluded. These read-only effect oracles confirm no recharge/regrant/resubmission on restart; they are not client recovery APIs.
+All seven backend table hashes **and effects** match exactly before/after restart: one500 grant, wallet499, saved head10. All28 native command/journal files match byte for byte;16 retained first-cycle/older-fixture files also remain unchanged. Native command-root paths and raw save/key/cookie contents are excluded. These read-only effect oracles confirm no additional charge, grant or saved-state mutation on restart; they do not count physical HTTP attempts and are not client recovery APIs.
 
 ## Inspected native screenshots
 
