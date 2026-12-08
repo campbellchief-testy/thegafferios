@@ -41,8 +41,9 @@ private func saved(_ sources:[NativeJourneySource])throws->[String:Any] {
     var head=value["career"] as! [String:Any];head["version"]=12;value["career"]=head;return value
 }
 @main private struct FourthFriendlyTests {
-    static func main()throws {
+    static func main()async throws {
         let apple=URL(fileURLWithPath:CommandLine.arguments[1]);fixture=try MatchJSON.parse(Data(contentsOf:apple.appendingPathComponent("NativeThirdFriendlyTests/actual-third-public.json")))
+        if CommandLine.arguments.count>2,CommandLine.arguments[2]=="--fourth-crash" { _=try await NativeFourthActualTests.run(apple);return }
         let vectors=try MatchJSON.parse(Data(contentsOf:apple.appendingPathComponent("NativeFourthFriendlyTests/fourth-intent-vectors.json")))
         for value in vectors["vectors"] as! [[String:Any]] {
             let vectorScope=try JournalScope(applicationBase:URL(string:"https://fixture.invalid/")!,accountID:value["account_id"] as! Int),intent=try MatchIntent(scope:vectorScope,careerID:value["career_id"] as! Int,input:value["request"] as! [String:Any])
@@ -115,5 +116,7 @@ private func saved(_ sources:[NativeJourneySource])throws->[String:Any] {
         try rejects("no repeated permit") { try a.authorizeMatchDispatch(intent:intent,revision:snapshot.revision) { try permit.consume(intent:intent,revision:snapshot.revision,context:context) } }
         try check(consumed==1,"one-use prepared permit only; no HTTP/result invented")
         print("Native fourth preparation: \(checks) checks PASS; synthetic eligibility with genuine prior history; no fourth result/HTTP claim")
+        let actual=try await NativeFourthActualTests.run(apple)
+        print("Native fourth actual fixture: \(actual) checks PASS; genuine public HTTP002, URLProtocol faults and real SIGKILL recovery; no live HTTP/UI claim")
     }
 }
