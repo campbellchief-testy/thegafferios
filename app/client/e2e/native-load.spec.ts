@@ -13,6 +13,7 @@ const actions = (page: Page) =>
             "read",
             "careerWeeklyStatus",
             "careerDecisionStatus",
+            "careerMatchStatus",
           ].includes(call.action),
       )
       .map((call) => call.action),
