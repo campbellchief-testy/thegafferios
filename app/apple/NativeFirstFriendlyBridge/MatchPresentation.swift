@@ -83,7 +83,8 @@ struct NativeOriginalMatch {
     }
     func validated(against summary: NativeMatchSummary) throws -> [String:Any] {
         let e = summary.effect
-        guard try MatchJSON.integer(report["fixture_index"],min:-4) == -4,
+        guard try MatchJSON.integer(report["fixture_index"],min:-4) == intent.fixtureIndex,
+              e.fixtureIndex == intent.fixtureIndex,MatchIntent.supportedFriendlyRound(intent.fixtureIndex) == e.competitionRound,
               report["fixture_date"] as? String == e.fixtureDate, report["competition"] as? String == e.competition,
               try MatchJSON.integer(report["competition_round"]) == e.competitionRound,
               report["home_club"] as? String == e.homeClub, report["away_club"] as? String == e.awayClub,

@@ -53,7 +53,7 @@ public final class MatchJournal {
             guard r.schema == 1, r.scope == scope, r.revision >= 1,
                   let input = try JSONSerialization.jsonObject(with: r.submission) as? [String: Any] else { throw JournalFailure.corrupt }
             let intent = try MatchIntent(scope: scope, careerID: r.careerID, input: input)
-            guard intent.fixtureIndex == -4, intent.digest == r.digest, intent.submissionJSON == r.submission else { throw JournalFailure.corrupt }
+            guard MatchIntent.supportedFriendlyRound(intent.fixtureIndex) != nil, intent.digest == r.digest, intent.submissionJSON == r.submission else { throw JournalFailure.corrupt }
             return (r, intent, data)
         } catch { throw JournalFailure.corrupt }
     }
@@ -65,7 +65,7 @@ public final class MatchJournal {
     // Persist before any later dispatch. This API does not grant dispatch authority.
     public func begin(_ intent: MatchIntent) throws {
         try file.locked {
-            guard intent.scope == scope, intent.fixtureIndex == -4 else { throw MatchCoreFailure.invalidInput }
+            guard intent.scope == scope, MatchIntent.supportedFriendlyRound(intent.fixtureIndex) != nil else { throw MatchCoreFailure.invalidInput }
             let old = try read()
             guard old == nil || old!.0.acknowledged else { throw MatchCoreFailure.pending }
             let revision = old.map { $0.0.revision + 1 } ?? 1

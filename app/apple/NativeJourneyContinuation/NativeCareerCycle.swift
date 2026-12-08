@@ -125,6 +125,20 @@ public final class NativeCareerCycle {
             try file.replace(encoded(plan))
         }
     }
+    public func prepare(intent:MatchIntent,expectedPredecessor:NativeCareerCyclePointer?)throws {
+        try pointer.locked {
+            guard try currentLocked()==expectedPredecessor else { throw JournalFailure.staleReceipt }
+            try savePlan(intent:intent,expected:expectedPredecessor)
+        }
+    }
+    public func requirePredecessor(_ intent:MatchIntent)throws->NativeCareerCyclePointer? {
+        try pointer.locked {
+            let file=try planFile(intent.operationID)
+            guard let plan=try file.locked({try readPlan(file)}),plan.operationID==intent.operationID,
+                  plan.intentDigest==intent.digest,try currentLocked()==plan.predecessor else { throw JournalFailure.staleReceipt }
+            return plan.predecessor
+        }
+    }
     public func stage(intent:MatchIntent,observation:MatchObservation,expectedPredecessor:NativeCareerCyclePointer?)throws {
         try pointer.locked {
             guard try currentLocked()==expectedPredecessor else { throw JournalFailure.staleReceipt }

@@ -55,7 +55,7 @@ public actor NativeFirstFriendlyController {
             switch request.action {
             case .status:
                 reply = try status(request,selected:selected)
-            case .begin:
+            case .begin,.beginNext:
                 invalidateConfirmation()
                 let actionFence = NativeLoadFence(); activeFence = actionFence
                 let ticket = generation
@@ -63,6 +63,10 @@ public actor NativeFirstFriendlyController {
                 let old = try selected.admission.matchSnapshot()
                 guard old?.acknowledged != false else { throw CareerMatchFailure.unresolved }
                 guard request.expectedVersion == version else { throw CareerMatchFailure.versionChanged }
+                if request.action == .beginNext {
+                    try selected.admission.requireNextMatch(careerID:request.careerID,expectedVersion:version)
+                    try await selected.port.requireNextQueues(careerID:request.careerID,version:version,context:expected,access:access)
+                }
                 let intent = try request.intent(scope:expected.scope,operationID:operationID())
                 guard intent.expectedVersion == version, intent.operationID != old?.intent.operationID else { throw CareerMatchFailure.versionChanged }
                 let created = try selected.admission.beginMatch(intent)
@@ -107,9 +111,9 @@ public actor NativeFirstFriendlyController {
                 candidate = nil
                 reply = try status(request,selected:selected)
             case .resume:
-                guard let snapshot = try selected.admission.matchSnapshot(),snapshot.acknowledged,
-                      snapshot.intent.careerID == request.careerID else { throw CareerMatchFailure.unresolved }
-                let intent = snapshot.intent
+                guard let source = try selected.admission.journeySource(careerID:request.careerID),source.phase != .staged,
+                      try selected.admission.cycleStage(careerID:request.careerID) == .match(source.intent.expectedVersion+1) else { throw CareerMatchFailure.unresolved }
+                let intent = source.intent
                 guard try await selected.port.careerVersion(careerID:request.careerID,context:expected,access:access) == intent.expectedVersion + 1 else { throw CareerMatchFailure.versionChanged }
                 let receipt = try await selected.port.receipt(intent,context:expected,access:access)
                 let summary = try await selected.port.summary(intent,receipt:receipt,context:expected,access:access)
@@ -117,7 +121,8 @@ public actor NativeFirstFriendlyController {
                 if let (original,context,view) = selected.original, original.intent == intent,context == expected,view == access.viewID {
                     result = ["presentation":"full","resultingVersion":intent.expectedVersion + 1,"match":try original.validated(against:summary)]
                 }
-                guard try selected.admission.matchSnapshot() == snapshot,
+                guard try selected.admission.journeySource(careerID:request.careerID) == source,
+                      try selected.admission.cycleStage(careerID:request.careerID) == .match(intent.expectedVersion+1),
                       try await selected.port.careerVersion(careerID:request.careerID,context:expected,access:access) == intent.expectedVersion + 1 else { throw CareerMatchFailure.versionChanged }
                 reply = CareerMatchBridgeReply(request:request,phase:"confirmed",result:result)
             }
@@ -130,9 +135,12 @@ public actor NativeFirstFriendlyController {
         }
     }
     private func status(_ request: CareerMatchBridgeRequest, selected: Session) throws -> CareerMatchBridgeReply {
-        guard let snapshot = try selected.admission.matchSnapshot() else { return CareerMatchBridgeReply(request:request,phase:"empty") }
-        guard snapshot.intent.careerID == request.careerID else { return CareerMatchBridgeReply(request:request,phase:"unavailable",reason:"match_other_career_pending") }
-        return CareerMatchBridgeReply(request:request,phase:snapshot.acknowledged ? "confirmed":"unknown",reason:snapshot.acknowledged ? nil:"match_check_saved_result")
+        switch try selected.admission.cycleStage(careerID:request.careerID) {
+        case .recover(.match):return CareerMatchBridgeReply(request:request,phase:"unknown",reason:"match_check_saved_result")
+        case .match:return CareerMatchBridgeReply(request:request,phase:"confirmed")
+        case .blockedOtherCareer,.unavailable:return CareerMatchBridgeReply(request:request,phase:"unavailable",reason:"match_other_command_pending")
+        default:return CareerMatchBridgeReply(request:request,phase:"empty")
+        }
     }
     private func observe(_ session: Session, intent: MatchIntent, expected: LoadSessionContext, access: NativeLoadAccess) async throws -> (MatchObservation,NativeMatchSummary) {
         let lookup = try session.admission.beginMatchObservation()

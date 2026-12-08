@@ -38,8 +38,11 @@ public final class NativeCommandAdmission: LoadJournalAdmission {
             try requireWeeklyCompleted()
             try requireDecisionCompleted()
             if let old = try match.snapshot(),old.acknowledged { _ = try witnessedSource(old) }
-            // Keep a career's due source until its explicit downstream settlement can retire it.
-            guard try continuation(intent.careerID).snapshot() == nil else { throw JournalFailure.pendingOutcome }
+            let cycles=try cycle(intent.careerID)
+            let previous=try activeCycle(intent.careerID)
+            if intent.fixtureIndex == -3 { try requireNextMatchLocked(careerID:intent.careerID,expectedVersion:intent.expectedVersion) }
+            else { guard previous == nil,try continuation(intent.careerID).snapshot() == nil else { throw JournalFailure.pendingOutcome } }
+            try cycles.prepare(intent:intent,expectedPredecessor:previous)
             try match.begin(intent)
             guard let created = try match.snapshot(), created.intent == intent, !created.acknowledged else { throw JournalFailure.persistenceFailed }
             return created
@@ -52,14 +55,62 @@ public final class NativeCommandAdmission: LoadJournalAdmission {
             return current
         }
     }
-    private func continuation(_ careerID: Int) throws -> NativeJourneyContinuation {
-        try NativeJourneyContinuation(directory:directory,scope:scope,careerID:careerID)
+    private func cycle(_ careerID:Int)throws->NativeCareerCycle { try NativeCareerCycle(directory:directory,scope:scope,careerID:careerID) }
+    private func activeCycle(_ careerID:Int)throws->NativeCareerCyclePointer? { try cycle(careerID).importLegacy() }
+    private func continuation(_ careerID: Int,operationID:String? = nil) throws -> NativeJourneyContinuation {
+        let operation=try operationID ?? activeCycle(careerID)?.identity.sourceOperationID
+        return try NativeJourneyContinuation(directory:directory,scope:scope,careerID:careerID,retainedOperationID:operation)
     }
     private func witnessedSource(_ current: MatchJournalSnapshot) throws -> NativeJourneySource {
-        try continuation(current.intent.careerID).witness(current)
+        let cycles=try cycle(current.intent.careerID)
+        if let retained=try cycles.retainedMatch(operationID:current.intent.operationID) {
+            if retained.phase != .staged {
+                let value=try continuation(current.intent.careerID,operationID:current.intent.operationID).witness(current)
+                _=try cycles.publish(operationID:current.intent.operationID);return value
+            }
+            let value=try cycles.witness(current);_=try cycles.publish(operationID:current.intent.operationID);return value
+        }
+        let legacy=try NativeJourneyContinuation(directory:directory,scope:scope,careerID:current.intent.careerID)
+        _=try legacy.witness(current)
+        guard let pointer=try cycles.importLegacy(),pointer.identity.sourceOperationID==current.intent.operationID,
+              let value=try cycles.retainedMatch(operationID:current.intent.operationID) else { throw JournalFailure.mismatchedIntent }
+        return value
+    }
+    public func requireNextMatch(careerID:Int,expectedVersion:Int)throws {
+        try locked { try requireNextMatchLocked(careerID:careerID,expectedVersion:expectedVersion) }
+    }
+    private func requireNextMatchLocked(careerID:Int,expectedVersion:Int)throws {
+            try requireLoadCompleted();try requireMatchCompleted();try requireWeeklyCompleted();try requireDecisionCompleted()
+            try requireNextSourceLocked(careerID:careerID,expectedVersion:expectedVersion)
+    }
+    private func requireNextSourceLocked(careerID:Int,expectedVersion:Int)throws {
+            guard let active=try activeCycle(careerID),let source=try continuation(careerID).snapshot(),source.phase == .settled,
+                  source.intent.fixtureIndex == -4,active.identity.sourceOperationID==source.intent.operationID,
+                  let finance=try weeklyStore(careerID).snapshot(),finance.phase == .acknowledged,
+                  finance.intent.sourceMatchOperationID==source.intent.operationID else { throw JournalFailure.pendingOutcome }
+            let latest=try decisionStore(careerID).latest()
+            if let latest {
+                guard latest.intent.sourceMatchOperationID==source.intent.operationID,latest.intent.weeklyOperationID==finance.intent.operationID else { throw JournalFailure.mismatchedIntent }
+            }
+            let version=(latest?.intent.expectedVersion ?? finance.intent.expectedVersion)+1
+            guard expectedVersion==version else { throw JournalFailure.mismatchedIntent }
+    }
+    public func cycleStage(careerID:Int)throws->NativeCycleStage {
+        try locked {
+            var pending:[NativeCyclePending]=[]
+            if let value=try LoadJournal.readSnapshot(directory:directory,scope:scope),value.blocksNewIntent { pending.append(try NativeCyclePending(scope:scope,family:.load,careerID:value.intent.careerID)) }
+            if let value=try match.snapshot(),!value.acknowledged { pending.append(try NativeCyclePending(scope:scope,family:.match,careerID:value.intent.careerID)) }
+            if let value=try weekly.snapshot(),!value.acknowledged { pending.append(try NativeCyclePending(scope:scope,family:.weekly,careerID:value.intent.careerID)) }
+            if let value=try decision.snapshot(),!value.acknowledged { pending.append(try NativeCyclePending(scope:scope,family:.decision,careerID:value.intent.careerID)) }
+            if !pending.isEmpty { return try NativeCareerCycleResolver.resolve(scope:scope,careerID:careerID,active:nil,match:nil,weekly:nil,decision:nil,pending:pending) }
+            try requireMatchCompleted();try requireWeeklyCompleted();try requireDecisionCompleted()
+            let active=try activeCycle(careerID)
+            return try NativeCareerCycleResolver.resolve(scope:scope,careerID:careerID,active:active,match:continuation(careerID).snapshot(),weekly:weeklyStore(careerID).snapshot(),decision:decisionStore(careerID).latest(),pending:[])
+        }
     }
     public func journeySource(careerID: Int) throws -> NativeJourneySource? {
         try locked {
+            if let current=try match.snapshot(),current.acknowledged,current.intent.careerID==careerID { _=try witnessedSource(current) }
             if let weekly = try weeklyStore(careerID).snapshot(),weekly.phase == .acknowledged {
                 return try continuation(careerID).settle(weekly)
             }
@@ -81,16 +132,21 @@ public final class NativeCommandAdmission: LoadJournalAdmission {
             try requireWeeklyCompleted()
             try requireDecisionCompleted()
             guard let pending = try match.snapshot(),!pending.acknowledged else { throw JournalFailure.mismatchedIntent }
-            let source = try continuation(pending.intent.careerID)
+            let cycles=try cycle(pending.intent.careerID)
+            if pending.intent.fixtureIndex == -4,try cycles.active()==nil { try cycles.prepare(intent:pending.intent,expectedPredecessor:nil) }
+            let previous=try cycles.requirePredecessor(pending.intent)
+            let source=try previous == nil ? NativeJourneyContinuation(directory:directory,scope:scope,careerID:pending.intent.careerID):continuation(pending.intent.careerID,operationID:pending.intent.operationID)
             try match.acknowledge(observation) {
                 try authorize()
-                try source.stage(intent:pending.intent,observation:observation)
+                if previous == nil { try source.stage(intent:pending.intent,observation:observation) }
+                try cycles.stage(intent:pending.intent,observation:observation,expectedPredecessor:previous)
                 // Persisting the source can take time; recheck the synchronous view fence before match ack.
                 try authorize()
             }
             guard let acknowledged = try match.snapshot(),acknowledged.acknowledged,
                   acknowledged.intent == pending.intent,acknowledged.revision == observation.revision + 1 else { throw JournalFailure.mismatchedIntent }
-            _ = try source.witness(acknowledged)
+            if previous == nil { _=try source.witness(acknowledged) }
+            _ = try witnessedSource(acknowledged)
         }
     }
     // Last durable check + one-use permit consumption happen in this same critical section.
@@ -109,15 +165,18 @@ public final class NativeCommandAdmission: LoadJournalAdmission {
             try requireDecisionCompleted()
             guard let current = try match.snapshot(), current.intent == intent, current.revision == revision,
                   !current.acknowledged else { throw JournalFailure.mismatchedIntent }
+            _=try cycle(intent.careerID).requirePredecessor(intent)
+            if intent.fixtureIndex == -3 { try requireNextSourceLocked(careerID:intent.careerID,expectedVersion:intent.expectedVersion) }
             try consume()
         }
     }
-    private func weeklyStore(_ careerID:Int) throws -> NativeWeeklyContinuation {
-        try NativeWeeklyContinuation(directory:directory,scope:scope,careerID:careerID)
+    private func weeklyStore(_ careerID:Int,sourceOperationID:String? = nil) throws -> NativeWeeklyContinuation {
+        let operation=try sourceOperationID ?? activeCycle(careerID)?.identity.sourceOperationID
+        return try NativeWeeklyContinuation(directory:directory,scope:scope,careerID:careerID,retainedSourceMatchOperationID:operation)
     }
     private func witnessedWeekly(_ current:WeeklyJournalSnapshot) throws -> NativeWeeklySource {
-        let result = try weeklyStore(current.intent.careerID).witness(current)
-        _ = try continuation(current.intent.careerID).settle(result)
+        let result = try weeklyStore(current.intent.careerID,sourceOperationID:current.intent.sourceMatchOperationID).witness(current)
+        _ = try continuation(current.intent.careerID,operationID:current.intent.sourceMatchOperationID).settle(result)
         return result
     }
     private func requireWeeklyCompleted() throws {
@@ -223,7 +282,9 @@ public final class NativeCommandAdmission: LoadJournalAdmission {
     public func decisionSource(careerID:Int)throws->NativeDecisionSource?{
         try locked{
             if let current=try decision.snapshot(),current.acknowledged,current.intent.careerID==careerID{_=try witnessedDecision(current)}
-            return try decisionStore(careerID).latest()
+            let source=try decisionStore(careerID).latest()
+            guard source?.intent.sourceMatchOperationID == (try activeCycle(careerID))?.identity.sourceOperationID else { return nil }
+            return source
         }
     }
     public func requireDecisionStageAvailable()throws{

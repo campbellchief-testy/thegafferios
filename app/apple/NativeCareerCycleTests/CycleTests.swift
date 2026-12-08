@@ -28,18 +28,22 @@ private func receipt(_ intent:MatchIntent)throws->Data {
     return try raw(value)
 }
 private func seedLegacy(_ root:URL,finance:Bool=true)throws {
-    let admission=try NativeCommandAdmission(directory:root,scope:scope);let original=try intent()
-    _=try admission.beginMatch(original);let lookup=try admission.beginMatchObservation()
-    try admission.acknowledgeMatch(admission.observeMatch(lookup,data:raw(originalReceipt))) {}
+    // Construct the actual pre-C2 file layout without invoking automatic cycle migration.
+    let original=try intent(),match=try MatchJournal(root:root,scope:scope)
+    let source=try NativeJourneyContinuation(directory:root,scope:scope,careerID:career)
+    try match.begin(original);let lookup=try match.beginObservation(),observation=try match.observe(lookup,receiptData:raw(originalReceipt))
+    try match.acknowledge(observation) { try source.stage(intent:original,observation:observation) };_=try source.witness(match.snapshot()!)
     if finance {
         let r=stages["4"]!["receipt"] as! [String:Any]
         let weekly=try WeeklyIntent(scope:scope,careerID:career,sourceMatchOperationID:original.operationID,input:["operation_id":r["operation_id"]!,"expected_version":r["expected_version"]!])
-        _=try admission.beginWeekly(weekly);let l=try admission.beginWeeklyObservation()
-        try admission.acknowledgeWeekly(admission.observeWeekly(l,data:raw(r))) {}
+        let journal=try WeeklyJournal(root:root,scope:scope),store=try NativeWeeklyContinuation(directory:root,scope:scope,careerID:career)
+        try journal.begin(weekly);let l=try journal.beginObservation(),o=try journal.observe(l,receiptData:raw(r))
+        try journal.acknowledge(o) { try store.stage(intent:weekly,observation:o) };_=try source.settle(store.witness(journal.snapshot()!))
         for n in 5...7 {
             let row=stages[String(n)]!;let decision=try DecisionIntent(scope:scope,careerID:career,sourceMatchOperationID:original.operationID,input:row["command"] as! [String:Any])
-            _=try admission.beginDecision(decision);let l=try admission.beginDecisionObservation()
-            try admission.acknowledgeDecision(admission.observeDecision(l,data:raw(row["receipt"]!))) {}
+            let journal=try DecisionJournal(root:root,scope:scope),store=try NativeDecisionContinuation(directory:root,scope:scope,careerID:career)
+            try journal.begin(decision);let l=try journal.beginObservation(),o=try journal.observe(l,receiptData:raw(row["receipt"]!))
+            try journal.acknowledge(o) { try store.stage(intent:decision,observation:o) };_=try store.publish(store.witness(journal.snapshot()!))
         }
     }
 }

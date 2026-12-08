@@ -82,7 +82,7 @@ private func request(_ action:CareerWeeklyAction,epoch:Int,token:String?=nil,ext
             if boundary=="stage"{var calls=0;try admission.acknowledgeWeekly(observation){calls+=1;if calls==2{kill(getpid(),SIGKILL)}}}
             else{
                 let journal=try WeeklyJournal(root:root,scope:scope);let lookup=try journal.beginObservation();let candidate=try journal.observe(lookup,receiptData:receipt(intent))
-                let store=try NativeWeeklyContinuation(directory:root,scope:scope,careerID:7)
+                let store=try NativeWeeklyContinuation(directory:root,scope:scope,careerID:7,retainedSourceMatchOperationID:matchKey)
                 try journal.acknowledge(candidate){try store.stage(intent:intent,observation:candidate)}
                 if boundary=="witness"{_=try store.witness(journal.snapshot()!)};kill(getpid(),SIGKILL)
             };fatalError("child did not die")
@@ -122,7 +122,7 @@ private func request(_ action:CareerWeeklyAction,epoch:Int,token:String?=nil,ext
             try check(server.posts==0 && (try admission.weeklySnapshot())==nil,"status chain mints no UUID, writes no weekly intent and submits no POST")
         }
         let(normal,broker,owner,access,admission,at)=try await environment("normal")
-        let sourceFile=at.appendingPathComponent("journey-v1-"+scope.storageKey+"-career-7.json")
+        let sourceFile=at.appendingPathComponent("journey-cycle-v1-"+scope.storageKey+"-7-"+journalSHA256(Data(matchKey.utf8))+".json")
         var oldEnvelope=try MatchJSON.parse(Data(contentsOf:sourceFile));let oldPayload=Data(base64Encoded:oldEnvelope["payload"] as! String)!
         var oldObject=try MatchJSON.parse(oldPayload);oldObject["schema"]=1;oldObject.removeValue(forKey:"weekly")
         let legacyPayload=try JSONSerialization.data(withJSONObject:oldObject,options:[.sortedKeys]);oldEnvelope["payload"]=legacyPayload.base64EncodedString();oldEnvelope["checksum"]=journalSHA256(legacyPayload)
@@ -177,7 +177,7 @@ private func request(_ action:CareerWeeklyAction,epoch:Int,token:String?=nil,ext
         let(blocked,_,blockedOwner,blockedAccess,blockedAdmission,blockedAt)=try await environment("pending-load")
         _=try await LoadJournal(directory:blockedAt,scope:scope,admission:blockedAdmission).prepare(LoadIntent(scope:scope,careerID:7,idempotencyKey:weeklyKey))
         let unavailable=try await blockedOwner.perform(request(.status,epoch:blockedAccess.epoch),access:blockedAccess)
-        try check(unavailable.object["phase"] as? String=="unavailable","unresolved other family prevents false weekly-ready status")
+        try check(unavailable.object["phase"] as? String=="empty" && unavailable.object["canResume"] as? Bool==false,"unresolved other family exposes its recovery instead of historical weekly status")
         try await rejects("pending load prevents weekly dispatch"){_=try await blockedOwner.perform(request(.begin,epoch:blockedAccess.epoch),access:blockedAccess)}
         try check(blocked.posts==0 && (try blockedAdmission.weeklySnapshot()) == nil,"cross-family denial persists no weekly intent or POST")
 

@@ -109,7 +109,7 @@ import Darwin
         _ = try corrupt.beginMatch(original);let corruptLookup = try corrupt.beginMatchObservation()
         let corruptCandidate = try corrupt.observeMatch(corruptLookup,data:receipt(original,effect:effect))
         try corrupt.acknowledgeMatch(corruptCandidate) {}
-        let sourceFile = corruptRoot.appendingPathComponent("journey-v1-" + scope.storageKey + "-career-7.json")
+        let sourceFile = corruptRoot.appendingPathComponent("journey-cycle-v1-" + scope.storageKey + "-7-" + journalSHA256(Data(original.operationID.utf8)) + ".json")
         try Data("torn".utf8).write(to:sourceFile)
         rejects("corrupt continuation cannot be used") { _ = try corrupt.journeySource(careerID:7) }
         rejects("corrupt source prevents global match overwrite") { _ = try corrupt.beginMatch(intent(8)) }

@@ -1,0 +1,11 @@
+# Native cycle integration tests
+
+Run `DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer sh app/apple/test-native-career-cycle-integration.sh` from this checkout. The runner uses a temporary executable, private temporary journal files and URLProtocol responses; it does not bind a server or use the installed app, real Keychain or live Apple credentials.
+
+`actual-second-friendly-public.json` is a byte-identical selected public export supplied by the coordinator: SHA256 `1adc69c2b951fc73099b128a0b4caf1de0d1440656343a56504f09b7a5df533a`. Its embedded provenance pins the immutable backend and original artifact. It contains actual canonical14, match receipt8, all-action compact summary, original full report (482 frames/31 actions), weekly9, explicit signed academy10 and their public stage projections. No raw private save is included. The existing FIX-J02 first-cycle fixture supplies earlier independently generated public outcomes for native storage setup. Joining those public fixtures tests native binding/recovery, not a new observed live two-cycle session.
+
+The minimal raw saved state used for native schedule/queue preflight is explicitly synthetic. Tests distinguish owned expired minors from required seniors and reject corrupt queues/clocks, played/malformed schedules, wrong human/opponent and invalid dates before a UUID, journal replacement or POST. Actual server preflight remains independently authoritative.
+
+The suite tests original positive reply→latest receipt→native acknowledgement, lost reply→explicit Check/Continue, before-forward→unresolved without resend, actual source rotation, old-financial status suppression, weekly9 and explicit review10, transient original full frames versus fresh-controller compact fallback, and three real SIGKILL boundaries. Fresh controller Resume is the first recovery entry after acknowledged/witnessed-before-pointer interruption; no status call primes the repair. These process checks are not physical power-loss or device-protection evidence.
+
+See [the cycle contract](../../../docs/contracts/native-career-cycle019.md) for immutable publication, lock ordering and rollback limits. Root-owned signed-wire and current-target UI checks remain separate acceptance gates.

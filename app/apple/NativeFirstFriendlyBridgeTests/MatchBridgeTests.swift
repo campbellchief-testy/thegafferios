@@ -38,7 +38,7 @@ private let scope = try! JournalScope(applicationBase:URL(string:"https://fixtur
 private func input() -> [String:Any] { ["expected_version":3,"starting":Array(0...10),"bench":[11,12],"formation":"4-4-2-standard","tactics":[:],"individual_tactics":[:],"playback_mode":"full"] }
 private func request(_ action:CareerMatchAction,epoch:Int,token:String? = nil,selection:[String:Any]? = nil) throws -> CareerMatchBridgeRequest {
     var data: [String:Any] = ["version":1,"binding":"view","action":action.rawValue,"accountID":1,"epoch":epoch,"careerID":7]
-    if action == .begin { data.merge(selection ?? input(),uniquingKeysWith:{$1}) }
+    if action == .begin || action == .beginNext { data.merge(selection ?? input(),uniquingKeysWith:{$1}) }
     if let token { data["confirmationID"] = token }
     return try CareerMatchBridgeRequest(body:data,binding:"view")
 }
@@ -157,7 +157,7 @@ private final class Server {
         let raw = String(decoding:canonical,as:UTF8.self)
         let target = try NativeMatchTarget(careerID:7,operationID:key,accountID:1,epoch:access.epoch)
         var invalidAdmissions = 0
-        for invalid in ["{\"expected\\u005fversion\":3," + raw.dropFirst(),raw.replacingOccurrences(of:"\"expected_version\":3",with:"\"expected_version\":3e0"),raw.replacingOccurrences(of:"\"fixture_index\":-4",with:"\"fixture_index\":-3")] {
+        for invalid in ["{\"expected\\u005fversion\":3," + raw.dropFirst(),raw.replacingOccurrences(of:"\"expected_version\":3",with:"\"expected_version\":3e0"),raw.replacingOccurrences(of:"\"fixture_index\":-4",with:"\"fixture_index\":-2")] {
             try await rejects("invalid raw native submission before dispatch") {
                 _ = try await broker.performNativeFirstFriendly(target,submission:Data(invalid.utf8),authorize:{invalidAdmissions += 1; throw TestFailure.failed("invalid submission reached admission")})
             }

@@ -106,6 +106,12 @@ public actor NativeWeeklyController {
         }
     }
     private func status(_ request:CareerWeeklyBridgeRequest,selected:Session) throws -> CareerWeeklyBridgeReply {
+        switch try selected.admission.cycleStage(careerID:request.careerID) {
+        case .recover(.weekly):return CareerWeeklyBridgeReply(request:request,phase:"unknown",reason:"weekly_check_saved_accounts")
+        case .recover,.decision:return CareerWeeklyBridgeReply(request:request,phase:"empty")
+        case .blockedOtherCareer,.unavailable:return CareerWeeklyBridgeReply(request:request,phase:"unavailable",reason:"weekly_other_command_pending")
+        default:break
+        }
         if let global = try selected.admission.weeklySnapshot(),!global.acknowledged {
             guard global.intent.careerID == request.careerID else { return CareerWeeklyBridgeReply(request:request,phase:"unavailable",reason:"weekly_other_career_pending") }
             return CareerWeeklyBridgeReply(request:request,phase:"unknown",reason:"weekly_check_saved_accounts")

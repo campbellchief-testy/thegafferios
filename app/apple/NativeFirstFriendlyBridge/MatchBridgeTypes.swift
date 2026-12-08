@@ -9,6 +9,9 @@ public enum CareerMatchFailure: String, Error {
 public enum CareerMatchAction: String {
     case status = "careerMatchStatus", begin = "beginFirstFriendly", check = "checkMatchReceipt"
     case confirm = "confirmMatchReceipt", resume = "resumeMatchWithoutSubmission"
+    case beginNext = "beginNextFriendly"
+    var begins:Bool { self == .begin || self == .beginNext }
+    var fixtureIndex:Int { self == .beginNext ? -3:-4 }
 }
 public struct CareerMatchBridgeRequest {
     public let action: CareerMatchAction
@@ -31,19 +34,19 @@ public struct CareerMatchBridgeRequest {
               let career = CareerLoadBridgeRequest.integer(data["careerID"]), career > 0 else { throw CareerMatchFailure.forbidden }
         var required: Set<String> = ["version","binding","action","accountID","epoch","careerID"]
         var optional: Set<String> = []
-        if action == .begin {
+        if action.begins {
             required.formUnion(["expected_version","starting","bench","formation","tactics","individual_tactics","playback_mode"])
             optional = ["mentality","planned_substitutions"]
         }
         if action == .confirm { required.insert("confirmationID") }
         guard required.isSubset(of: Set(data.keys)), Set(data.keys).isSubset(of: required.union(optional)),
               JSONSerialization.isValidJSONObject(data),
-              let encoded = try? JSONSerialization.data(withJSONObject: data), encoded.count <= (action == .begin ? 16384 : 2048) else { throw CareerMatchFailure.forbidden }
+              let encoded = try? JSONSerialization.data(withJSONObject: data), encoded.count <= (action.begins ? 16384 : 2048) else { throw CareerMatchFailure.forbidden }
         let confirmation = data["confirmationID"] as? String
         if action == .confirm, !CareerLoadBridgeRequest.validConfirmation(confirmation ?? "") { throw CareerMatchFailure.forbidden }
         self.action = action; accountID = account; self.epoch = epoch; careerID = career; confirmationID = confirmation
         var selected = data.filter { !["version","binding","action","accountID","epoch","careerID","confirmationID"].contains($0.key) }
-        if action == .begin {
+        if action.begins {
             selected = try Self.normalize(selected) as! [String: Any]
             // The native DTO is stricter than the server canonicalizer's legacy array compatibility.
             guard selected["tactics"] is [String:Any],
@@ -52,15 +55,15 @@ public struct CareerMatchBridgeRequest {
                   let starting = selected["starting"] as? [Int], let bench = selected["bench"] as? [Int],
                   Set(starting).isDisjoint(with:Set(bench)) else { throw CareerMatchFailure.forbidden }
             // Validate the real canonicalizer before any operation UUID is minted or journal written.
-            var probe = selected; probe["operation_id"] = "00000000-0000-0000-0000-000000000000"; probe["fixture_index"] = -4
+            var probe = selected; probe["operation_id"] = "00000000-0000-0000-0000-000000000000"; probe["fixture_index"] = action.fixtureIndex
             let scope = try JournalScope(applicationBase: URL(string:"https://validation.invalid/")!, accountID: account)
             _ = try MatchIntent(scope: scope, careerID: career, input: probe)
         }
         selection = selected
     }
     public func intent(scope: JournalScope, operationID: String) throws -> MatchIntent {
-        guard action == .begin, scope.accountID == accountID else { throw CareerMatchFailure.forbidden }
-        var input = selection; input["operation_id"] = operationID; input["fixture_index"] = -4
+        guard action.begins, scope.accountID == accountID else { throw CareerMatchFailure.forbidden }
+        var input = selection; input["operation_id"] = operationID; input["fixture_index"] = action.fixtureIndex
         return try MatchIntent(scope: scope, careerID: careerID, input: input)
     }
     private static func normalize(_ value: Any) throws -> Any {

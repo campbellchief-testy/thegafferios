@@ -76,4 +76,12 @@ final class NativeFirstFriendlyPort {
               let career = data["career"] as? [String:Any],try MatchJSON.integer(career["id"],min:1) == careerID else { throw CareerMatchFailure.unavailable }
         return try MatchJSON.integer(career["version"],min:1)
     }
+    func requireNextQueues(careerID:Int,version:Int,context:LoadSessionContext,access:NativeLoadAccess)async throws {
+        try await require(context,access:access)
+        guard let source=try admission.journeySource(careerID:careerID),source.phase == .settled,let effect=source.receipt.effect else { throw CareerMatchFailure.unresolved }
+        let reply=try await broker.perform(.read(path:"/careers/\(careerID)",accountID:context.scope.accountID,epoch:context.epoch))
+        try await require(context,access:access)
+        guard reply.status==200,reply.epoch==context.epoch,let data=try MatchJSON.parse(reply.body)["data"] as? [String:Any] else { throw CareerMatchFailure.unavailable }
+        try NativeNextFriendlyPreflight.require(data,careerID:careerID,version:version,source:effect)
+    }
 }

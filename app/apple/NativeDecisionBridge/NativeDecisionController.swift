@@ -86,6 +86,12 @@ public actor NativeDecisionController{
         }
     }
     private func status(_ request:CareerDecisionBridgeRequest,selected:Session,expected:LoadSessionContext,access:NativeLoadAccess)async throws->CareerDecisionBridgeReply{
+        switch try selected.admission.cycleStage(careerID:request.careerID) {
+        case .recover(.decision):return CareerDecisionBridgeReply(request:request,phase:"unknown",reason:"decision_check_saved_outcome")
+        case .recover,.match:return CareerDecisionBridgeReply(request:request,phase:"empty")
+        case .blockedOtherCareer,.unavailable:return CareerDecisionBridgeReply(request:request,phase:"unavailable",reason:"decision_other_command_pending")
+        default:break
+        }
         if let global=try selected.admission.decisionSnapshot(),!global.acknowledged{
             guard global.intent.careerID==request.careerID else{return CareerDecisionBridgeReply(request:request,phase:"unavailable",reason:"decision_other_career_pending")}
             return CareerDecisionBridgeReply(request:request,phase:"unknown",reason:"decision_check_saved_outcome")

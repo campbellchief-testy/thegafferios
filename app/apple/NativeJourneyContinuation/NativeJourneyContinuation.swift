@@ -62,7 +62,7 @@ final class NativeJourneyContinuation {
                   try MatchJSON.integer(payload["expectedAcknowledgementRevision"],min:2,max:MatchJSON.max - 1) == record.expectedAcknowledgementRevision,
                   record.scope == scope, record.submission.count <= 16384 else { throw JournalFailure.corrupt }
             let intent = try MatchIntent(scope:scope,careerID:careerID,input:MatchJSON.parse(record.submission))
-            guard intent.fixtureIndex == -4,intent.digest == record.digest,intent.submissionJSON == record.submission,
+            guard MatchIntent.supportedFriendlyRound(intent.fixtureIndex) != nil,intent.digest == record.digest,intent.submissionJSON == record.submission,
                   retainedOperationID == nil || retainedOperationID == intent.operationID else { throw JournalFailure.corrupt }
             let receipt = try MatchReceipt(data:record.receipt,matching:intent)
             guard receipt.completed else { throw JournalFailure.corrupt }

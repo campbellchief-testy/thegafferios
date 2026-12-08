@@ -86,7 +86,7 @@ public struct MatchReceipt: Equatable {
                   let object = o["effect"] as? [String: Any], let time = o["completed_at"] as? String,
                   Self.validTime(time) else { throw MatchCoreFailure.invalidReceipt }
             let effect = try MatchEffect(object: object)
-            guard intent.fixtureIndex == -4, effect.fixtureIndex == -4, effect.competitionRound == 1 else { throw MatchCoreFailure.invalidReceipt }
+            guard let round=MatchIntent.supportedFriendlyRound(intent.fixtureIndex),effect.fixtureIndex == intent.fixtureIndex,effect.competitionRound == round else { throw MatchCoreFailure.invalidReceipt }
             self.effect = effect; completedAt = time
         } else {
             guard ["intent_sha256", "expected_version", "result_version", "effect", "completed_at"].allSatisfy({ o[$0] is NSNull }) else { throw MatchCoreFailure.invalidReceipt }

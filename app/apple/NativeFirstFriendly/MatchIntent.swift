@@ -113,6 +113,7 @@ public struct MatchIntent: Equatable {
         for (i, field) in fields.enumerated() where o[field] != nil { result[field] = try MatchJSON.choice(o[field], choices[i]) }
         return result
     }
+    public static func supportedFriendlyRound(_ index:Int)->Int? { index == -4 ? 1:(index == -3 ? 2:nil) }
     public init(scope: JournalScope, careerID: Int, input: [String: Any]) throws {
         guard JournalScope.validID(careerID), JournalScope.validID(scope.accountID),
               let base = URL(string: scope.applicationBase),
