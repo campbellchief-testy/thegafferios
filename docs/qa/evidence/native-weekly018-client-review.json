@@ -1,0 +1,88 @@
+{
+  "result": "PASS bounded refrozen weekly client; main integration HOLD for matching native bridge",
+  "candidate": {
+    "checkout": "/Users/lukecampbell/.codex/worktrees/gaffer-load015/thegafferios",
+    "branch": "delivery/native-load-ui",
+    "base": "a285563",
+    "files": {
+      "app/README.md": "c61b64f96774a26e3da63d28109d550d894886a0980a16e05bfcc625120a0a0a",
+      "app/client/src/NativeApp.tsx": "7e3433b0b3e3689df6f9bf8911319dd26cb294fb9dd5a637f748bb0c88cde807",
+      "app/client/src/game/PlayerGame.tsx": "ee4a5b2ec607775f64a1fe205b0c7ee8dcc38df4002db396cd5465860a680d09",
+      "app/client/src/platform/playerGamePlatform.ts": "e23850290f647522fc80c0fa0b1fc00e3aeab5e69c4a528964c4d94ae793269d",
+      "app/client/src/platform/nativeWeeklyAccounts.ts": "d8297a3ad7e43319dddd75c7a33a90915ef38c05b522ab1d4072693b4043cf7a",
+      "app/client/src/platform/nativeWeeklyAccounts.test.ts": "d7f6631f57b7455c0c7e8b87d996b3cb0d575bc4daa7f7d3e024dad5126620d2",
+      "app/client/upstream.json": "9c133dc322d48231be7c83c4c948b35230b04dced5b76979cb94017482a34078",
+      "app/client/e2e/native-weekly.fixture.tsx": "a0f8feca6ff68bc24904c1e8620353876b2725f40fbe6d941e8af1d300d2719a",
+      "app/client/e2e/native-weekly.html": "9a7ab1e3ee68d98eff99f8f367f6158b67492a73fb2a6735c045a2bd9a73daa7",
+      "app/client/e2e/native-weekly.spec.ts": "0c73ea5ef71b749dc6f59f67536b7e8d12c9d1982796110beb62feb8ca8214a8",
+      "app/client/e2e/fixtures/native-weekly-public.json": "9d1f926f3ef142605181b7b2f615154ea630ac6330563e9e378b5b6a2369592b",
+      "app/client/e2e/fixtures/native-weekly-public.provenance.json": "e51750bdca6a545cafec3bca46eca144b0a51744ecf90760b501ee90be77f99a",
+      "app/client/e2e/native-load.fixture.tsx": "f007f5f6085241bc41f8b85e7a145b9cba4d69972f519fba37872c818c42cd26",
+      "app/client/e2e/native-load.spec.ts": "5767d0c1a1eba4863b52e8dd6e05679f5e1bfafa366eb23ebe3ebc0977d2ecda",
+      "app/client/e2e/native-match.fixture.tsx": "4c748a2213850911b2b3d53d1905d6b13cd67278d9cfc1865ade01bdab73d7d5"
+    },
+    "subject": "Connect native weekly accounts to explicit post-match Continue",
+    "body": "Implement NATIVE-WEEKLY-018C with exact five-action native weekly capability, due/unknown/confirmed recovery and strict12-field actual ledger validation. Only explicit post-match Continue or restored due action begins accounts; native owns source and operation UUIDs. Remove legacy market-tick POST, JavaScript weekly UUID and409 new-version retry. Confirmed original begin resumes once for free; unknown/restored records require explicit Check/Continue/Resume.\n\nMap actual accounts to the existing WeeklyFinanceResult after result-version-bracketed seven projections and independent wallet. Restored weekly stage takes priority over old match/load result, preserving version3 recovery without reopening match version2. Financial continuation reads current queues coherently and fails closed; decisions remain disabled, no queue accepted. Retain acknowledged historical ledger state when leaving its presentation. Update exact intentional PlayerGame provenance; copied renderer/styles/manual remain unchanged.\n\nValidated163 focused tests (40weekly plus load/match/GET/provenance),25 affected browser cases (11weekly/9match/5load), TypeScript/Vite build and diff checks. Browser fixtures reuse actual signed synthetic Apple500\u2192load499\u2192match\u2192weekly public pre/post/effect with native bridge mocked and final-action presentation cursor; financial source authority is never inferred from browser storage. Native durable source/admission/receipt/ack/crash/provider/device/full journey acceptance remain open.\n\nApply QA presentation correction before commit: every explicit career open clears prior ledger presentation and recovery selection before weekly status can early-return. Retained historical ledger remains available only within the current career flow; Save Room recovery cannot be hidden by an old same-career ledger. Targeted regression proves ledger\u2192Save Room\u2192same-career weekly Resume sends only free weekly continuation and no old match/new financial begin. Provenance separately pins exact source capture path/hash and actual backend evidence path/hash.",
+    "checks": [
+      {
+        "command": "./app/client/node_modules/.bin/vitest run app/client/src/platform/nativeWeeklyAccounts.test.ts app/client/src/platform/nativeCareerLoad.test.ts app/client/src/platform/nativeFirstFriendly.test.ts app/client/src/platform/playerGamePlatform.test.ts app/client/src/platform/upstreamProvenance.test.ts",
+        "result": "163 passed across5files:40weekly,39load,49match,31genericGET,4provenance"
+      },
+      {
+        "command": "./app/client/node_modules/.bin/playwright test --config=/tmp/gaffer-load015-playwright.config.mjs native-weekly.spec.ts native-match.spec.ts native-load.spec.ts --max-failures=1",
+        "result": "25 passed:11weekly/9match/5load; native mocked; actual public source data; isolated4195"
+      },
+      {
+        "command": "npm run build",
+        "result": "TypeScript/Vite production build passed;96modules"
+      },
+      {
+        "command": "git diff --check",
+        "result": "passed"
+      },
+      {
+        "command": "./app/client/node_modules/.bin/vitest run app/client/src/platform/nativeWeeklyAccounts.test.ts app/client/src/platform/upstreamProvenance.test.ts",
+        "result": "44 affected weekly/provenance tests passed after QA correction; prior163 tests remain separately attributed"
+      },
+      {
+        "command": "./app/client/node_modules/.bin/playwright test --config=/tmp/gaffer-load015-playwright.config.mjs native-weekly.spec.ts --grep 'ledger to Save Room|ledger continuation|restored weekly version3' --max-failures=1",
+        "result": "3 passed after QA correction including new same-career Save Room regression; prior25 cases remain separately attributed"
+      },
+      {
+        "command": "npm --prefix app/client run build",
+        "result": "TypeScript/Vite96modules passed after QA correction"
+      },
+      {
+        "command": "git diff --check",
+        "result": "passed after QA correction"
+      }
+    ],
+    "limitations": [
+      "Actual native durable percareer due binding/admission/receipt/ack/crash/financial POST correctness remains owned native acceptance; no native proof inferred from browser mocks.",
+      "Actual backend signed synthetic Apple fixture is exported evidence, not real Apple authorization/provider/device/fulljourney acceptance.",
+      "Decision commands are intentionally disabled until backend B and native exact contract are frozen; actual pending4academy queues remain unresolved.",
+      "Only unrelated market catalogues/HTTP metadata are removed from public fixtures; report and12-field accounts remain actual. Presentation-only final-action cursor shortens source fulltime UI and never authorizes financial dispatch.",
+      "Ledger continuation reaches pending Club Decisions without accepting any queue; no full post-decision savedOffice journey is claimed.",
+      "No Swift/host/project/core/backend/dependency/style/immutable-reference edits.",
+      "Shared Git metadata was repeatedly denied to child; coordinator exact scoped commit fallback required.",
+      "New browser regression covers same-career re-entry; additional cross-career library fixture not added because the existing fixture has one career and one consumed load binding. Presentation is unconditionally cleared for every explicit career open."
+    ],
+    "freeze": "Refrozen after QA presentation and provenance corrections;15exact intended files, no commit yet."
+  },
+  "independent": {
+    "before_fix_focused_checks": 163,
+    "after_fix_affected_checks": 44,
+    "exit_codes": [
+      0,
+      0
+    ],
+    "scope": "exact temporary copy; client adapter/coherence/provenance tests"
+  },
+  "resolved_findings": [
+    "explicit open clears ledger/recovery/status presentation before early weekly recovery return",
+    "capture/backend provenance paths and hashes explicitly distinguished"
+  ],
+  "browser_execution": "developer attributed, including same-career reentry; cross-career browser case open",
+  "hashes_final": "all15 and both capture/backend evidence hashes match",
+  "no_runtime_acceptance": true
+}

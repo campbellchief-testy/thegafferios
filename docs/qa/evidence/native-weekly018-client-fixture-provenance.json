@@ -1,0 +1,39 @@
+{
+  "provenance": {
+    "source": "Actual source-engine match and weekly ledger/public reads from signed synthetic Apple fixture. Browser/native actions remain mocked in e2e; no credentials/cookies/raw save state. Career metadata only.",
+    "source_sha256": "59783e19a62a80cac851c4dcef437f4e011526cafd6bef72b22258cfcd3eba9b",
+    "backend_evidence": "workspace work/weekly018-actual-http-evidence.json",
+    "versions": [
+      2,
+      3
+    ],
+    "adaptations": [
+      "Remove only unrelated market catalogues for size: {'before': 3500, 'after': 3500}.",
+      "Unwrap public data and strip request-ID metadata; career show is metadata only.",
+      "Retain actual original match, all12weeklyeffect fields and every ledger row. Native bridge remains mocked.",
+      "Normal browser case seeds the original report playback cursor at its final action solely to reach the real post-match Continue; no browser marker authorizes financial dispatch.",
+      "Actual signed synthetic Apple fixture previously500 then499 afteroneLoad; match and weekly do not consume additional credits. This browser test is not native/provider/device acceptance."
+    ],
+    "fixture_sha256": "9d1f926f3ef142605181b7b2f615154ea630ac6330563e9e378b5b6a2369592b",
+    "source_capture": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/weekly018-actual-effect-and-projections.json",
+    "backend_evidence_sha256": "17862879457cbc7cda61dfb540c639837720cdf799287b7550f8fac4c42b7ff0"
+  },
+  "actual_match_equals_capture": true,
+  "actual_twelve_field_accounts_equal_capture": true,
+  "unwrapped_projection_differences": [
+    [
+      "before",
+      "/careers/1/economy"
+    ],
+    [
+      "after",
+      "/careers/1/economy"
+    ]
+  ],
+  "projection_difference_scope": "documented unrelated economy catalogue trimming only",
+  "versions": [
+    2,
+    3
+  ],
+  "app_credit_balance": 499
+}
