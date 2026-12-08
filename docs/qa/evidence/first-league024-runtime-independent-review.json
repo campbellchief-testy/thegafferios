@@ -1,0 +1,132 @@
+{
+  "result": "PASS",
+  "candidate_base": "8ef1104e1b0fe3d8d6d29516cf39303c6af725ec",
+  "candidate_manifest_sha256": "fda5fe0e40617690c6387589dc658d7fa7cd83acd9349ea0da2c655835988eba",
+  "source_before_after": [
+    {
+      "path": "web/backend/app/Application/Careers/NextFriendlyAdmission.php",
+      "sha256": "d46fd4bcae58be66b6764bab979902efc25fa0c56a52142a3ba7355f3649c59d"
+    },
+    {
+      "path": "web/backend/app/Application/Careers/FirstLeagueAdmission.php",
+      "sha256": "6467292fdcf7e35163ac5bb8631ec221378e18dae359febf74d6a890c97da869"
+    },
+    {
+      "path": "web/backend/app/Application/Careers/PlayMatchService.php",
+      "sha256": "b064866477ec315bfcefd90a79d5d4a8e75a584b5bbe809166e8d8bd3501ccd3"
+    },
+    {
+      "path": "web/backend/app/Application/Careers/MatchReceiptService.php",
+      "sha256": "bb2e030c219b6183b39ab05b3731343ef00c95264de9e53ee51b04072cba1771"
+    },
+    {
+      "path": "web/backend/app/Application/Careers/MatchSummaryService.php",
+      "sha256": "8ad6bd8d7a6ab7d5b7febcea0b36233b3858c83df8c22119d908b6e8496d54c9"
+    },
+    {
+      "path": "web/backend/app/Application/Careers/WeeklyAccountsReceiptService.php",
+      "sha256": "6fb1d239988c19dc34398c64a1766c42af07bd5b58d37344155b9003ea209c24"
+    },
+    {
+      "path": "web/contracts/openapi.json",
+      "sha256": "7987c0493ecebdc3ee009be17d2cb47e765ab5859364fa75ea6bb6b989fb14b1"
+    },
+    {
+      "path": "web/frontend/src/api/generated.ts",
+      "sha256": "a0b48121f95c1375c5722c37db1ee7e4ec916fef2b38e81530c787f36d87b65a"
+    },
+    {
+      "path": "web/backend/tests/Feature/Api/V1/FirstLeagueControllerTest.php",
+      "sha256": "98cc9cfe85c478c155e92d4babbdcda97e373a9653c7440e9c109c8d15351b15"
+    },
+    {
+      "path": "web/contracts/first-league-intent-vectors.json",
+      "sha256": "85cb50067afbce0af1601eb2dc7290321d7fef0f2d6173c37aa84d95feaa8c7d"
+    },
+    {
+      "path": "web/tools/test_generate_openapi_types.py",
+      "sha256": "5fc67f59d5dfdf3e92de1d3561069bff83614ca3220bd9c7da13aac0c8f0dd1a"
+    },
+    {
+      "path": "web/docs/runbooks/first-league-runtime.md",
+      "sha256": "3d5963dea9ebc08a8510afc9bf9c340410ae3e36a6a20ec4d13af74d7eb025d6"
+    }
+  ],
+  "unchanged_guards": [
+    {
+      "path": "web/backend/app/Domain/Football/Match/FirstLeagueReportIdentity.php",
+      "sha256": "58691e7ef5a1bb61984a5cd2156c206e7850c31d1ac5dbada8b5a86f091babba"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Match/FirstLeagueCandidateConflict.php",
+      "sha256": "8d5bb092d3652784680d7322d9de3af40e8fc26e648b012e154d46d6d77c76a3"
+    },
+    {
+      "path": "web/contracts/first-league-report-identity-vectors.json",
+      "sha256": "6e1ac201ad8d26ff6ea69fa241f30e756202acd0d71376760b60443a62e62b14"
+    },
+    {
+      "path": "web/contracts/match-intent-vectors.json",
+      "sha256": "e5d3069950c131f2ff87cdb1c4422c88d58ca0ad644a7857e95aa303113502e5"
+    },
+    {
+      "path": "web/contracts/next-friendly-intent-vectors.json",
+      "sha256": "b2dc713a6608fa021be23d3466db3efd609b0384da4cdb562dbf442b53652dfb"
+    },
+    {
+      "path": "web/contracts/third-friendly-intent-vectors.json",
+      "sha256": "7d6bf5a064fe5aaae1e0c4ad682f78b9fd671eb0b5787f1dba32527ba09ccee8"
+    },
+    {
+      "path": "web/contracts/fourth-friendly-intent-vectors.json",
+      "sha256": "0a58a4934656d939e5022db9d3a08dd8265d956648696aa8c178b852a3786c2d"
+    }
+  ],
+  "independent_execution": {
+    "whole_final_controller": {
+      "tests": 7,
+      "assertions": 760,
+      "duration_ms": 70004,
+      "exit_code": 0
+    },
+    "new_schema_compiler": {
+      "tests": 1,
+      "tsc_invocations": 4,
+      "duration_seconds": 0.754,
+      "exit_code": 0
+    },
+    "PHPmemory": "512M",
+    "logging": "LOG_CHANNEL=null",
+    "physical_vendor": true,
+    "installed_exact_lock_refs": 120,
+    "reflection_class_resolves_selected_checkout": true,
+    "new_canonical_preimages_recomputed": true
+  },
+  "source_review": {
+    "fresh_admission": "Exact healthy owned current FOURTH financial head or one validated review wrapper; reviewed current state retained. Strict interval/queues and allfour prefix identities checked; candidate from actual original date/index/human unique division, no index0 assumption or unrestricted positive permission.",
+    "historical_receipts": "Resolve original owned expected-generation row; negativeFOURTH routing guard before financial positive traversal prevents recursive/self-positive source. Deferred application resolution avoids constructor cycle. Historical failures map503; typed fresh unsupported conflicts409.",
+    "report_and_weekly_prefix": "Final positive postworld and subsequent weekly each compare allfour friendly identities against authenticated original/source; corrupt retained prefix fails503. Original receipt/summary/weekly histories remain immutable/free.",
+    "engine": "Existing actual competitive engine handles eligible CPU fixtures, real tableplayed/points, board presence/stage/clocks/development; full original report and exact compact ordered commentary checked without synthetic outcome. Post-simulation snapshot callback rollback verifies no extra domain effects.",
+    "continuity": "Explicit league weekly, renewal and review continuity, oldreview flags and exhaustedbatch rejection covered. Owner before rawJSON parsing, replay/conflict/stale/manual/unclosed/missing claimed/corrupt namespaces checked.",
+    "schema": "No route changes; onlyKeyedPlayMatchInput fixture_index property changes among existing schemas, with explicit integer-shape-only description. TypeScript number is not contextual authority."
+  },
+  "prior_developer_evidence": {
+    "prefix_corruption_RED": "Checksummed post-league friendly0 mutation returned200 before guard; developer observed, independently finalgreen tested only.",
+    "initial_whole_runs": "Developer6/7 then targeted correction; independent finalwhole7green above, no old failure represented as product/releasedbug.",
+    "not_repeated": [
+      "63familytests/1436assertions before prefix hardening",
+      "Finalreceipt/weekly/envelope19/280",
+      "Legacyunkeyed2/15",
+      "Scoped Pint and deterministic regeneration"
+    ]
+  },
+  "limits": [
+    "No actualHTTP/CSRF, native Foundation/clientUI, live Apple or MySQL concurrency acceptance",
+    "No later human league/cup/final/season authorization",
+    "Controller prerequisites extend contracts/clear academy/seed owned offer before firstpublicmatch; not migration or normal nativefixture proof",
+    "Direct keyed backend may retain offers under approvedcontract; future native/clientpositive fixtures must use actual reviewed context and local acknowledgment",
+    "No engine outcomes or replay metrics borrowed from synthetichelpergoldens"
+  ],
+  "findings": [],
+  "reviewed_source_commit": "3bb0dc5576841afe3cd68cf4910514b552dc1c67"
+}

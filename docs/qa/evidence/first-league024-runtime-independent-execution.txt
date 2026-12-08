@@ -1,0 +1,7 @@
+Independent frozen first-league backend candidate at8ef1104e; physical vendor120 exact lock refs; ReflectionClass resolves FirstLeagueAdmission in selected isolatedcheckout; PHPmemory512M.
+Command: LOG_CHANNEL=null php -d memory_limit=512M vendor/bin/phpunit --do-not-cache-result tests/Feature/Api/V1/FirstLeagueControllerTest.php --no-progress
+Exit:0
+{"tool":"phpunit","result":"passed","tests":7,"passed":7,"assertions":760,"duration_ms":70004}
+Command: PYTHONDONTWRITEBYTECODE=1 python3 web/tools/test_generate_openapi_types.py NullableApiTypesTest.test_keyed_initial_league_shape_preserves_canonical_and_rejects_wrong_types
+Exit:0; Ran1test in0.754s;OK;four TypeScript invocations.
+All12scoped +7unchanged helper/golden guard hashes matched before/after. Independent new positive canonical preimage/digest calculations passed. OnlyKeyedPlayMatchInput index property changed among existing schemas.
