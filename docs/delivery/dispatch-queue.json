@@ -1,6 +1,6 @@
 {
   "standing_authorization": "Commit every delivery slice and keep coordinating/developing across M0-M9; final launch remains separately authorized.",
-  "integration_baseline": "7eb4687384c33c6084ae392ea3d629385a6a2d8e",
+  "integration_baseline": "f8ccd24ff54b56f466938dbe0977d508794e087a",
   "packets": [
     {
       "id": "FOUNDATION-001",
@@ -510,7 +510,7 @@
     {
       "id": "NATIVE-FIRST-FRIENDLY-016",
       "owner": "iOS,client developer,backend fixture,QA,coordinator",
-      "state": "016A match_developer owns ONLY new NativeFirstFriendly in isolatedgaffer-match016; developer121focusedchecks reported, duplicate/process/crossinstance/latestobservation regressions in progress, noQApass yet.016B admission/interface review canprepare; nohost/clientdispatchuntilDTOfreeze.",
+      "state": "Client016C27b5670/QA512bc23 independently123checks(14browserdeveloper);nativehostc776830/QAf8ccd24 independently65match+105load;standaloneadmission2ed9ca8/QA620ad08(34+90+150). Actualnativefullmatch/Office remainsunverified;rootwireextension/buildnext.",
       "tasks": [
         "TASK-007",
         "TASK-013",
@@ -551,6 +551,24 @@
       ],
       "scope": "Smallsharedorigin/accountload+matchatomicadmission, durablecrossinstancelatest-observationfence, exacttypednative/clientDTOandactualPlayerGamekickoff/reportownership; no genericframework/POST/reroll",
       "contract": "native-match-admission-and-interface-handoff.md",
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "NATIVE-WEEKLY-DECISIONS-018-HANDOFF",
+      "owner": "root temporaryDTOowner,iOS,client developer,match_developer weeklycore,backend,QA",
+      "state": "Pureweeklysource active inweekly018worktree only; native/client handshake candidate for exactschemafreeze. Financialenablement blocked on durablepercareer due-source writeahead binding and hostfences, not on GUI/sourcepreparation.",
+      "tasks": [
+        "TASK-007",
+        "TASK-013",
+        "TASK-030",
+        "TASK-031",
+        "TASK-041",
+        "TASK-042",
+        "TASK-047"
+      ],
+      "scope": "Actualsource-boundweeklyledger\u2192explicitrequiredrenewalacademy\u2192savedOffice;exact5+5typedactions/fixed12weekly+17decisioneffects;percareer matchsource+weeklyackdurability/crossfamilyadmission and stage-aware versionrecovery;no autoPOST/newkey/legacy retry.",
+      "contract": "weekly-and-decisions-native-handshake.md",
       "commit_required": true,
       "whole_tasks_accepted": false
     }
@@ -632,7 +650,19 @@
     "apple_signed_http_qa": "8516d56",
     "debug_signed_native_fixture_isolated": "7ef0587",
     "debug_signed_native_fixture_qa_branch": "8ee316d",
-    "debug_signed_native_fixture_qa_main": "7eb4687"
+    "debug_signed_native_fixture_qa_main": "7eb4687",
+    "native_match_client": "27b5670",
+    "native_match_client_qa": "512bc23",
+    "native_match_host": "c776830",
+    "native_match_host_qa": "f8ccd24",
+    "native_admission": "2ed9ca8",
+    "native_admission_qa": "620ad08",
+    "signed_native_wire": "c170bf9",
+    "signed_native_wire_qa": "161a65c",
+    "weekly_A_backend": "590b882",
+    "weekly_A_qa": "ef29ded",
+    "compact_summary_backend": "2730873",
+    "compact_summary_qa": "85224b7"
   },
   "environment_gates": [
     "Root serializes heavy checks and one simulator/device on the8GB host; no unrelated large suite repetition.",
@@ -650,6 +680,7 @@
     "DEC013 supersedes final native approval/password auth: Apple-only, newverified appaccountautoactive,500once atomicgrant; existingbalances/webpolicy unchanged. No auth/credit acceptance inferred from old fixtures.",
     "Product owner explicitly approved firebase/php-jwt7.2.2 only; root exact install retained all old lockrecords. No unrelated dependency upgrades. Dependencyab8f054 is committed with8crypto/38assertions; independentQA must finish before server auth integration.",
     "Composer audit reports23 existing advisories across4 preexisting packages; JWT7.2.2 has none in that exact audit. Backend+QA own prerelease triage/remediation proposal and release disposition underTASK057/060; this does not claim auditclear or authorize unrelated upgrades.",
-    "Controlled signed synthetic Apple provider can prove labelled runtime gameflow through real handlers; actual Apple provider/team/signing/Keychain/device remain release gates. Do not block independent load/match source on external credentials."
+    "Controlled signed synthetic Apple provider can prove labelled runtime gameflow through real handlers; actual Apple provider/team/signing/Keychain/device remain release gates. Do not block independent load/match source on external credentials.",
+    "Beforeweeklyenablement persist perorigin/account/career sourcebinding at fencedmatchack BEFOREreplaceableaccountMatchJournalcanoverwrite;crash-safeorderedwrites,weeklyackbeforecleardue,nostoredclock/head/JSinference. Rootowns018DTOcandidateuntilreview."
   ]
 }
