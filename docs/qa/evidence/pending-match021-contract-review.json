@@ -1,0 +1,28 @@
+{
+  "status": "PASS: source-only six-file implementation contract; execution not accepted",
+  "contract_sha256": "f3430e4d5fd505d877dcd884fe11c251ac74ef6183de883f1e3b11b022c990a1",
+  "reviewed_checkout": "/Users/lukecampbell/.codex/worktrees/gaffer-pendingmatch021/thegafferios",
+  "reviewed_head": "9faa741db80bd39b69d369251703247cebca6d78",
+  "source_sha256": {
+    "app/apple/NativeFirstFriendlyBridge/NativeFirstFriendlyController.swift": "6b3a4b72a5955d4811c3978c69674d60dd910be82cf174eb099d1129322c7f48",
+    "app/apple/NativeSession/SessionBroker.swift": "f34308239582953acd3ee9c5b4833ee6930565ffc569c8e019856530663aa559"
+  },
+  "independent_checks": [
+    "Throwing operation-ID injection exists; invoked before beginMatch persistence; no product API change required",
+    "FIX-J02 opening2 and first friendly result3 remain explicit",
+    "One physical POST; before-forward0 / after-commit1 upstream; actual SIGKILL and fresh authentication preserve same journal and canonical identity",
+    "Latest receipt plus explicit acknowledgement required; restart/failed/malformed/context checks cannot discharge uncertainty",
+    "Private effect hashes are separate from public recovery predicates; memory store and seeded outsider auth are test infrastructure"
+  ],
+  "clarifications": [
+    "identity_ready requires a positive safe integer verified account ID; nullable/missing identity cannot pass readiness",
+    "Outsider password phase proves actual different-account test boundary only, not another Apple identity or product password flow"
+  ],
+  "not_executed": [
+    "Swift compilation",
+    "Relay/server/network",
+    "SIGKILL/process proof",
+    "Installed app or Keychain",
+    "Live Apple"
+  ]
+}
