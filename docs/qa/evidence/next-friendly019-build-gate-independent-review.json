@@ -1,0 +1,36 @@
+{
+  "result": "PASS build/installation metadata; watched screen gate remains BLOCKED",
+  "attribution": {
+    "build_install_lock": "Coordinator build/install/launch and CUA lock report",
+    "independent": "Read-only file/archive/log/built-and-installed-byte comparison; no simctl mutation/CUA/recompile/Keychain access"
+  },
+  "reviewed_files": {
+    "docs/qa/next-friendly019-paired-build-screen-gate.md": "968e1d4c6ffb7b282223cc85f9caac521c58269a282b959b015504c153284c6f",
+    "docs/qa/evidence/next-friendly019-paired-build-screen-gate.json": "539f4e7c382508fd245dfc4f03e63b52651fff29e7333887affa688358f51138"
+  },
+  "source_revision": "9faa741db80bd39b69d369251703247cebca6d78",
+  "source_archive_sha256": "0addc4f3c6db241e7ec160faeb4415ef04e949cd9dbfd0464fd2ae5a30d5275b",
+  "checks": [
+    "Snapshot revision.txt exact9faa741; source.tar bytehash equals independent git archive9faa app/docs/contracts/fixtures output.",
+    "Buildlog hash matches, contains actual BUILD SUCCEEDED; build eventmetadata matches rootrecord.",
+    "Built executable f08c959f... and installed executable exact; all21asset hashes and complete Web file inventories match in both.",
+    "Three underlying artifact hashes exact; installation metadata equals rootrecord.",
+    "Initialbackend artifact matches record: no registered native identity/account, no career/grant. This does not claim users table is empty.",
+    "Build installed:false is preinstallation capture; separate installation installed:true and actual bytes verified."
+  ],
+  "build_log_sha256": "8b199bca98a78a86086040b1b6dacd533fef7399241b93ddc74a8fbd5f360e58",
+  "executable_sha256": "f08c959fe63de852bff0293f5c89273586c3907a7df821c7c3f7c816f15b3a94",
+  "assets_checked": 21,
+  "screen_gate": {
+    "result": "BLOCKED",
+    "reason": "CUA Device Hub reports The Mac is locked and automatic unlock could not unlock it.",
+    "new_target_screen_actions": 0,
+    "request": "Async manual-unlock question pending; no further CUA calls while waiting"
+  },
+  "limits": [
+    "Root reports Maclocked and no paired-target screenaction; QA makes no CUA call while unlock pending.",
+    "Earlier733 first-cycle visual readiness is a different build and is not paired-target acceptance.",
+    "No watched second-friendly/restart/Keychain/liveApple/device/fullcareer acceptance from metadata or wire/browser evidence.",
+    "Fresh UI fixture preserved; no mutation/relaunch/network/engine/probe performed by independent QA."
+  ]
+}
