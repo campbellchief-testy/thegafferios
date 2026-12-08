@@ -1,0 +1,6 @@
+Independent native fourth-friendly execution from a temporary exact candidate copy.
+Command: DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer sh app/apple/test-native-fourth-friendly.sh
+Exit: 0
+Native fourth preparation: 44 checks PASS; synthetic eligibility with genuine prior history; no fourth result/HTTP claim
+Native fourth actual fixture: 157 checks PASS; genuine public HTTP002, URLProtocol faults and real SIGKILL recovery; no live HTTP/UI claim
+All16 combined-scope and47 compiled-source hashes matched in actor and independent copy before/after. Three child terminations were asserted SIGKILL; acknowledged/witnessed branches used direct fresh Resume without status priming.
