@@ -41,7 +41,7 @@ public enum SessionAction {
 public enum NativeLoadFailure: Error { case beforeDispatch, unknown }
 public enum NativeLoadResult { case responseReceived, explicitRejection }
 public enum NativeAppleFailure: String, Error { case beforeDispatch, knownRejected, uncertain }
-private enum RequestPurpose { case read, authenticationPreparation, authentication, careerLoad, careerMatch }
+private enum RequestPurpose { case read, weeklyRead, authenticationPreparation, authentication, careerLoad, careerMatch, careerWeekly }
 
 public actor NativeSessionBroker {
     public let configuration: SessionConfiguration
@@ -88,7 +88,8 @@ public actor NativeSessionBroker {
     }
     private func send(url: URL, bootstrap: Bool = false, method: String = "GET", body: [String: String]? = nil, nativeBody: Data? = nil,
                       purpose: RequestPurpose, authorize: (() async throws -> Void)? = nil) async throws -> SessionHTTPResponse {
-        guard (purpose == .read && method == "GET") || (purpose != .read && method == "POST") else { throw SessionFailure.forbiddenRequest }
+        let read = purpose == .read || purpose == .weeklyRead
+        guard (read && method == "GET") || (!read && method == "POST") else { throw SessionFailure.forbiddenRequest }
         var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: configuration.timeout)
         request.httpMethod = method
         request.setValue(bootstrap ? "text/html" : "application/json", forHTTPHeaderField: "Accept")
@@ -97,18 +98,18 @@ public actor NativeSessionBroker {
             _ = try jar.session(configuration: configuration)
             request.setValue(try jar.csrfToken(), forHTTPHeaderField: "X-XSRF-TOKEN")
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-            guard nativeBody == nil || (purpose == .careerMatch && body == nil) else { throw SessionFailure.forbiddenRequest }
+            guard nativeBody == nil || ([RequestPurpose.careerMatch,.careerWeekly].contains(purpose) && body == nil) else { throw SessionFailure.forbiddenRequest }
             request.httpBody = try nativeBody ?? JSONSerialization.data(withJSONObject: body ?? [:], options: [.sortedKeys])
             guard request.httpBody!.count <= 16 * 1024 else { throw SessionFailure.forbiddenRequest }
         }
         try Task.checkCancellation()
-        if purpose == .careerLoad || purpose == .careerMatch {
+        if purpose == .careerLoad || purpose == .careerMatch || purpose == .careerWeekly {
             guard let authorize else { throw NativeLoadFailure.beforeDispatch }
             try await authorize()
             domainDispatched = true
         } else if purpose == .authentication { authDispatched = true }
         let result: SessionHTTPResponse
-        do { result = try await http.send(request) }
+        do { result = try await http.send(request,budget:(purpose == .careerWeekly || purpose == .weeklyRead) ? .nativeWeeklyAccounts:.configured) }
         catch { throw SessionFailure.unknownOutcome }
         if (300...399).contains(result.response.statusCode) { throw SessionFailure.forbiddenRequest }
         try jar.ingest(result.response, configuration: configuration)
@@ -388,6 +389,32 @@ public actor NativeSessionBroker {
         if reply.status == 401 { try discardLocalSession(); throw SessionFailure.notSignedIn }
         try validateNativeMatch(target)
         return reply
+    }
+    private func validateNativeWeekly(_ target:NativeWeeklyTarget) throws {
+        guard account?.id == target.accountID,epoch == target.epoch,!uncertainAuthentication else { throw SessionFailure.staleReply }
+    }
+    public func performNativeWeekly(_ target:NativeWeeklyTarget,submission:Data,authorize:@escaping ()async throws->Void) async throws -> BrokerReply {
+        guard !pending else { throw NativeWeeklyFailure.beforeDispatch }
+        pending = true;domainDispatched = false;defer { pending = false;domainDispatched = false }
+        do {
+            try validateNativeWeekly(target);try target.validate(submission)
+            let result = try await send(url:configuration.nativeWeeklyURL(target,receipt:false),method:"POST",nativeBody:submission,purpose:.careerWeekly) {
+                try await authorize();try self.validateNativeWeekly(target)
+            }
+            let reply = try apiReply(result)
+            if reply.status == 401 { try discardLocalSession();throw SessionFailure.notSignedIn }
+            try validateNativeWeekly(target)
+            guard reply.status == 200 else { throw SessionFailure.unknownOutcome }
+            if let account { try saveSession(accountID:account.id) };return reply
+        } catch { throw domainDispatched ? NativeWeeklyFailure.unknown:NativeWeeklyFailure.beforeDispatch }
+    }
+    public func readNativeWeeklyReceipt(_ target:NativeWeeklyTarget) async throws -> BrokerReply {
+        guard !pending else { throw SessionFailure.busy };pending = true;defer { pending = false }
+        try validateNativeWeekly(target)
+        let result = try await send(url:configuration.nativeWeeklyURL(target,receipt:true),purpose:.weeklyRead)
+        let reply = try apiReply(result)
+        if reply.status == 401 { try discardLocalSession();throw SessionFailure.notSignedIn }
+        try validateNativeWeekly(target);return reply
     }
 
     private func performCurrent(_ action: SessionAction) async throws -> BrokerReply {

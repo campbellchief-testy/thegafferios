@@ -1,6 +1,12 @@
 import Foundation
 
-public enum NativeJourneyPhase: String, Codable { case staged, due }
+public enum NativeJourneyPhase: String, Codable { case staged, due, settled }
+public struct NativeJourneyWeeklyWitness: Codable, Equatable {
+    public let operationID: String
+    public let intentDigest: String
+    public let resultVersion: Int
+    public let acknowledgementRevision: Int
+}
 public struct NativeJourneySource: Equatable {
     public let intent: MatchIntent
     public let receipt: MatchReceipt
@@ -8,6 +14,7 @@ public struct NativeJourneySource: Equatable {
     public let phase: NativeJourneyPhase
     public let expectedAcknowledgementRevision: Int
     public let acknowledgementRevision: Int?
+    public let weekly: NativeJourneyWeeklyWitness?
 }
 
 // Per-career source, independent of the replaceable account match journal. Call under shared admission.
@@ -23,6 +30,7 @@ final class NativeJourneyContinuation {
         let phase: NativeJourneyPhase
         let expectedAcknowledgementRevision: Int
         let acknowledgementRevision: Int?
+        let weekly: NativeJourneyWeeklyWitness?
     }
     private struct Envelope: Codable { let payload: Data; let checksum: String }
     private let file: AtomicJournalFile
@@ -41,9 +49,9 @@ final class NativeJourneyContinuation {
             let envelope = try JSONDecoder().decode(Envelope.self,from:data)
             guard envelope.checksum == journalSHA256(envelope.payload) else { throw JournalFailure.corrupt }
             let payload = try MatchJSON.parse(envelope.payload)
-            try MatchJSON.keys(payload,["schema","scope","careerID","submission","digest","receipt","revision","phase","expectedAcknowledgementRevision","acknowledgementRevision"])
+            try MatchJSON.keys(payload,["schema","scope","careerID","submission","digest","receipt","revision","phase","expectedAcknowledgementRevision","acknowledgementRevision","weekly"])
             let record = try JSONDecoder().decode(Record.self,from:envelope.payload)
-            guard try MatchJSON.integer(payload["schema"]) == 1,
+            guard [1,2].contains(try MatchJSON.integer(payload["schema"])),
                   try MatchJSON.integer(payload["careerID"],min:1) == careerID,
                   try MatchJSON.integer(payload["revision"],min:1,max:MatchJSON.max - 1) == record.revision,
                   try MatchJSON.integer(payload["expectedAcknowledgementRevision"],min:2,max:MatchJSON.max - 1) == record.expectedAcknowledgementRevision,
@@ -52,19 +60,26 @@ final class NativeJourneyContinuation {
             guard intent.fixtureIndex == -4,intent.digest == record.digest,intent.submissionJSON == record.submission else { throw JournalFailure.corrupt }
             let receipt = try MatchReceipt(data:record.receipt,matching:intent)
             guard receipt.completed else { throw JournalFailure.corrupt }
-            if record.phase == .due {
+            if [.due,.settled].contains(record.phase) {
                 guard try MatchJSON.integer(payload["acknowledgementRevision"],min:2) == record.expectedAcknowledgementRevision,
                       record.acknowledgementRevision == record.expectedAcknowledgementRevision else { throw JournalFailure.corrupt }
             } else { guard record.acknowledgementRevision == nil else { throw JournalFailure.corrupt } }
+            if record.phase == .settled {
+                guard record.schema == 2,let weekly = record.weekly,let object = payload["weekly"] as? [String:Any] else { throw JournalFailure.corrupt }
+                try MatchJSON.keys(object,["operationID","intentDigest","resultVersion","acknowledgementRevision"],exact:true)
+                guard WeeklyIntent.validUUID(weekly.operationID),try MatchEffect.hash(weekly.intentDigest) == weekly.intentDigest,
+                      try MatchJSON.integer(object["resultVersion"],min:intent.expectedVersion + 2) == weekly.resultVersion,
+                      try MatchJSON.integer(object["acknowledgementRevision"],min:2) == weekly.acknowledgementRevision else { throw JournalFailure.corrupt }
+            } else { guard record.weekly == nil else { throw JournalFailure.corrupt } }
             return NativeJourneySource(intent:intent,receipt:receipt,revision:record.revision,phase:record.phase,
-                expectedAcknowledgementRevision:record.expectedAcknowledgementRevision,acknowledgementRevision:record.acknowledgementRevision)
+                expectedAcknowledgementRevision:record.expectedAcknowledgementRevision,acknowledgementRevision:record.acknowledgementRevision,weekly:record.weekly)
         } catch { throw JournalFailure.corrupt }
     }
-    private func write(intent: MatchIntent,receipt: MatchReceipt,revision: Int,phase: NativeJourneyPhase,expected: Int,witness: Int?) throws {
+    private func write(intent: MatchIntent,receipt: MatchReceipt,revision: Int,phase: NativeJourneyPhase,expected: Int,witness: Int?,weekly:NativeJourneyWeeklyWitness? = nil) throws {
         guard revision < MatchJSON.max else { throw JournalFailure.corrupt }
         let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
-        let record = Record(schema:1,scope:scope,careerID:careerID,submission:intent.submissionJSON,digest:intent.digest,receipt:receipt.rawJSON,
-            revision:revision,phase:phase,expectedAcknowledgementRevision:expected,acknowledgementRevision:witness)
+        let record = Record(schema:2,scope:scope,careerID:careerID,submission:intent.submissionJSON,digest:intent.digest,receipt:receipt.rawJSON,
+            revision:revision,phase:phase,expectedAcknowledgementRevision:expected,acknowledgementRevision:witness,weekly:weekly)
         let payload = try encoder.encode(record)
         try file.replace(encoder.encode(Envelope(payload:payload,checksum:journalSHA256(payload))))
     }
@@ -88,9 +103,23 @@ final class NativeJourneyContinuation {
         try file.locked {
             guard acknowledged.acknowledged,let old = try read(),old.intent == acknowledged.intent,
                   old.expectedAcknowledgementRevision == acknowledged.revision else { throw JournalFailure.mismatchedIntent }
-            if old.phase == .due { return old }
+            if [.due,.settled].contains(old.phase) { return old }
             try write(intent:old.intent,receipt:old.receipt,revision:old.revision + 1,phase:.due,expected:old.expectedAcknowledgementRevision,witness:acknowledged.revision)
             guard let published = try read() else { throw JournalFailure.persistenceFailed }; return published
+        }
+    }
+    func settle(_ weekly:NativeWeeklySource) throws -> NativeJourneySource {
+        try file.locked {
+            guard weekly.phase == .acknowledged,let ack = weekly.acknowledgementRevision,
+                  weekly.intent.scope == scope,weekly.intent.careerID == careerID,
+                  let old = try read(),old.phase != .staged,weekly.intent.sourceMatchOperationID == old.intent.operationID,
+                  weekly.intent.expectedVersion >= old.intent.expectedVersion + 1 else { throw JournalFailure.mismatchedIntent }
+            let witness = NativeJourneyWeeklyWitness(operationID:weekly.intent.operationID,intentDigest:weekly.intent.digest,
+                resultVersion:weekly.intent.expectedVersion + 1,acknowledgementRevision:ack)
+            if old.phase == .settled { guard old.weekly == witness else { throw JournalFailure.mismatchedIntent };return old }
+            try write(intent:old.intent,receipt:old.receipt,revision:old.revision + 1,phase:.settled,expected:old.expectedAcknowledgementRevision,
+                witness:old.acknowledgementRevision,weekly:witness)
+            guard let result = try read() else { throw JournalFailure.persistenceFailed };return result
         }
     }
 }

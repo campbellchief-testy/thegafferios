@@ -4,6 +4,7 @@ public struct SessionHTTPResponse {
     public let response: HTTPURLResponse
     public let data: Data
 }
+public enum SessionReplyBudget { case configured, nativeWeeklyAccounts }
 public final class SessionHTTPClient: NSObject, URLSessionTaskDelegate {
     private var session: URLSession!
     private let maximumReplyBytes: Int
@@ -31,15 +32,16 @@ public final class SessionHTTPClient: NSObject, URLSessionTaskDelegate {
                            completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
         completionHandler(challenge.protectionSpace.authenticationMethod == NSURLAuthenticationMethodServerTrust ? .performDefaultHandling : .cancelAuthenticationChallenge, nil)
     }
-    public func send(_ request: URLRequest) async throws -> SessionHTTPResponse {
+    public func send(_ request: URLRequest, budget: SessionReplyBudget = .configured) async throws -> SessionHTTPResponse {
+        let limit = budget == .nativeWeeklyAccounts ? 16 * 1024 * 1024 : maximumReplyBytes
         let (bytes, response) = try await session.bytes(for: request)
         defer { bytes.task.cancel() }
         guard let http = response as? HTTPURLResponse, http.url == request.url else { throw SessionFailure.unreadableResponse }
-        guard http.expectedContentLength <= maximumReplyBytes else { throw SessionFailure.responseTooLarge }
+        guard http.expectedContentLength <= limit else { throw SessionFailure.responseTooLarge }
         var data = Data()
-        data.reserveCapacity(min(maximumReplyBytes, max(0, Int(http.expectedContentLength))))
+        data.reserveCapacity(min(limit, max(0, Int(http.expectedContentLength))))
         for try await byte in bytes {
-            guard data.count < maximumReplyBytes else { throw SessionFailure.responseTooLarge }
+            guard data.count < limit else { throw SessionFailure.responseTooLarge }
             data.append(byte)
         }
         return SessionHTTPResponse(response: http, data: data)

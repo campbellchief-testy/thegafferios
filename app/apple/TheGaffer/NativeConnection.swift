@@ -16,6 +16,7 @@ final class NativeConnection: ObservableObject {
     private var loadReadinessFence = NativeLoadFence(valid: false)
     private var careerLoads: NativeCareerLoadController?
     private var careerMatches: NativeFirstFriendlyController?
+    private var careerWeekly: NativeWeeklyController?
     private var presentation = UUID()
     private var flow: AppleAuthCoordinator?
     private var authorizer: NativeAppleAuthorizing?
@@ -111,9 +112,7 @@ final class NativeConnection: ObservableObject {
     func performCareerLoad(_ request: CareerLoadBridgeRequest, access: NativeLoadAccess) async throws -> CareerLoadBridgeReply {
         guard let broker else { throw CareerLoadBridgeFailure.unavailable }
         if careerLoads == nil {
-            let root = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-                .appendingPathComponent("TheGaffer/NativeCareerLoad", isDirectory: true)
-            careerLoads = NativeCareerLoadController(broker: broker, directory: root)
+            careerLoads = NativeCareerLoadController(broker: broker, directory: try commandDirectory())
         }
         guard let careerLoads else { throw CareerLoadBridgeFailure.unavailable }
         do {
@@ -130,9 +129,7 @@ final class NativeConnection: ObservableObject {
         guard let broker else { throw CareerMatchFailure.unavailable }
         if careerMatches == nil {
             // Both families use the SAME directory and canonical origin/account admission lock.
-            let root = try FileManager.default.url(for:.applicationSupportDirectory,in:.userDomainMask,appropriateFor:nil,create:true)
-                .appendingPathComponent("TheGaffer/NativeCareerLoad",isDirectory:true)
-            careerMatches = NativeFirstFriendlyController(broker:broker,directory:root)
+            careerMatches = NativeFirstFriendlyController(broker:broker,directory:try commandDirectory())
         }
         guard let careerMatches else { throw CareerMatchFailure.unavailable }
         do {
@@ -145,8 +142,24 @@ final class NativeConnection: ObservableObject {
         }
     }
     func invalidateMatchConfirmation() async { await careerMatches?.invalidateConfirmation() }
+    private func commandDirectory() throws -> URL {
+        try FileManager.default.url(for:.applicationSupportDirectory,in:.userDomainMask,appropriateFor:nil,create:true)
+            .appendingPathComponent("TheGaffer/NativeCareerLoad",isDirectory:true)
+    }
+    func performWeeklyAccounts(_ request:CareerWeeklyBridgeRequest,access:NativeLoadAccess) async throws -> CareerWeeklyBridgeReply {
+        guard let broker else { throw CareerWeeklyFailure.unavailable }
+        if careerWeekly == nil { careerWeekly = NativeWeeklyController(broker:broker,directory:try commandDirectory()) }
+        guard let careerWeekly else { throw CareerWeeklyFailure.unavailable }
+        do {
+            let reply = try await careerWeekly.perform(request,access:access)
+            if clearAfterPending { await clearLocalAfterRevocation() };try access.requireValid();return reply
+        } catch {
+            if clearAfterPending { await clearLocalAfterRevocation() };throw (error as? CareerWeeklyFailure) ?? .unavailable
+        }
+    }
+    func invalidateWeeklyConfirmation() async { await careerWeekly?.invalidateConfirmation() }
     func invalidateLoadConfirmation() async {
-        await careerLoads?.invalidateConfirmation(); await careerMatches?.invalidateConfirmation()
+        await careerLoads?.invalidateConfirmation(); await careerMatches?.invalidateConfirmation();await careerWeekly?.invalidateConfirmation()
     }
     func updateWalletRead(_ reply: BrokerReply, accountID: Int, epoch: Int) async {
         guard await permitsGameRead(accountID: accountID, epoch: epoch), reply.epoch == epoch else { return }
