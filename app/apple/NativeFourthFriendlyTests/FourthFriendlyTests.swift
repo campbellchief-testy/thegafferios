@@ -77,7 +77,7 @@ private func saved(_ sources:[NativeJourneySource])throws->[String:Any] {
             try oldBytes.write(to:oldFile)
         }
         try check(try cycles.predecessors(of:pointer,count:2).map {$0.identity.sourceOperationID} == history.prefix(2).reversed().map {$0.intent.operationID},"immutable plan chain no history scan")
-        try rejects("unbounded predecessor walk") { _=try cycles.predecessors(of:pointer,count:3) }
+        try rejects("unbounded predecessor walk") { _=try cycles.predecessors(of:pointer,count:4) }
         let effects=history.map {$0.receipt.effect!},value=try saved(history)
         try NativeNextFriendlyPreflight.require(value,careerID:career,version:12,sources:effects,targetFixtureIndex:-1);try check(true,"synthetic preflight with genuine three identities")
         for slot in 0..<3 {

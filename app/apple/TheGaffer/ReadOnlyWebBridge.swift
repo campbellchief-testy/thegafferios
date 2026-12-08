@@ -39,6 +39,12 @@ final class ReadOnlyWebBridge: NSObject, WKScriptMessageHandlerWithReply, WKNavi
                 try messageFence.requireValid()
                 trustedFrame = true
                 guard let broker = connection.broker else { throw SessionFailure.unconfigured }
+                if CareerOfferReviewBridgeRequest.recognizes(message.body) {
+                    let request=try CareerOfferReviewBridgeRequest(body:message.body,binding:binding)
+                    let access=try await connection.loadAccess(accountID:request.accountID,epoch:request.epoch,viewID:viewID,documentFence:messageFence)
+                    let result=try await connection.performOfferReview(request,access:access)
+                    try access.requireValid();replyHandler(result.object,nil);return
+                }
                 if CareerDecisionBridgeRequest.recognizes(message.body){
                     let request=try CareerDecisionBridgeRequest(body:message.body,binding:binding)
                     let access=try await connection.loadAccess(accountID:request.accountID,epoch:request.epoch,viewID:viewID,documentFence:messageFence)
@@ -100,8 +106,9 @@ final class ReadOnlyWebBridge: NSObject, WKScriptMessageHandlerWithReply, WKNavi
                 if trustedFrame, (message.body as? [String:Any])?["action"] as? String == CareerMatchAction.check.rawValue { await connection.invalidateMatchConfirmation() }
                 if trustedFrame,(message.body as? [String:Any])?["action"] as? String == CareerWeeklyAction.check.rawValue { await connection.invalidateWeeklyConfirmation() }
                 if trustedFrame,(message.body as? [String:Any])?["action"] as? String == CareerDecisionAction.check.rawValue{await connection.invalidateDecisionConfirmation()}
+                if trustedFrame,(message.body as? [String:Any])?["action"] as? String == CareerOfferReviewAction.check.rawValue { await connection.invalidateOfferReviewConfirmation() }
                 await connection.refresh()
-                replyHandler(nil, (error as? SessionFailure)?.rawValue ?? (error as? CareerLoadBridgeFailure)?.rawValue ?? (error as? CareerMatchFailure)?.rawValue ?? (error as? CareerWeeklyFailure)?.rawValue ?? (error as? CareerDecisionFailure)?.rawValue ?? "native_bridge_failed")
+                replyHandler(nil, (error as? SessionFailure)?.rawValue ?? (error as? CareerLoadBridgeFailure)?.rawValue ?? (error as? CareerMatchFailure)?.rawValue ?? (error as? CareerWeeklyFailure)?.rawValue ?? (error as? CareerDecisionFailure)?.rawValue ?? (error as? CareerOfferReviewFailure)?.rawValue ?? "native_bridge_failed")
             }
         }
     }

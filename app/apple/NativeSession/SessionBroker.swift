@@ -41,7 +41,7 @@ public enum SessionAction {
 public enum NativeLoadFailure: Error { case beforeDispatch, unknown }
 public enum NativeLoadResult { case responseReceived, explicitRejection }
 public enum NativeAppleFailure: String, Error { case beforeDispatch, knownRejected, uncertain }
-private enum RequestPurpose { case read, weeklyRead, decisionRead, authenticationPreparation, authentication, careerLoad, careerMatch, careerWeekly, careerDecision }
+private enum RequestPurpose { case read, weeklyRead, decisionRead, offerReviewRead, authenticationPreparation, authentication, careerLoad, careerMatch, careerWeekly, careerDecision, careerOfferReview }
 
 public actor NativeSessionBroker {
     public let configuration: SessionConfiguration
@@ -88,7 +88,7 @@ public actor NativeSessionBroker {
     }
     private func send(url: URL, bootstrap: Bool = false, method: String = "GET", body: [String: String]? = nil, nativeBody: Data? = nil,
                       purpose: RequestPurpose, authorize: (() async throws -> Void)? = nil) async throws -> SessionHTTPResponse {
-        let read = purpose == .read || purpose == .weeklyRead || purpose == .decisionRead
+        let read = purpose == .read || purpose == .weeklyRead || purpose == .decisionRead || purpose == .offerReviewRead
         guard (read && method == "GET") || (!read && method == "POST") else { throw SessionFailure.forbiddenRequest }
         var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: configuration.timeout)
         request.httpMethod = method
@@ -98,12 +98,12 @@ public actor NativeSessionBroker {
             _ = try jar.session(configuration: configuration)
             request.setValue(try jar.csrfToken(), forHTTPHeaderField: "X-XSRF-TOKEN")
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-            guard nativeBody == nil || ([RequestPurpose.careerMatch,.careerWeekly,.careerDecision].contains(purpose) && body == nil) else { throw SessionFailure.forbiddenRequest }
+            guard nativeBody == nil || ([RequestPurpose.careerMatch,.careerWeekly,.careerDecision,.careerOfferReview].contains(purpose) && body == nil) else { throw SessionFailure.forbiddenRequest }
             request.httpBody = try nativeBody ?? JSONSerialization.data(withJSONObject: body ?? [:], options: [.sortedKeys])
             guard request.httpBody!.count <= 16 * 1024 else { throw SessionFailure.forbiddenRequest }
         }
         try Task.checkCancellation()
-        if purpose == .careerLoad || purpose == .careerMatch || purpose == .careerWeekly || purpose == .careerDecision {
+        if purpose == .careerLoad || purpose == .careerMatch || purpose == .careerWeekly || purpose == .careerDecision || purpose == .careerOfferReview {
             guard let authorize else { throw NativeLoadFailure.beforeDispatch }
             try await authorize()
             domainDispatched = true
@@ -112,6 +112,7 @@ public actor NativeSessionBroker {
         let budget:SessionReplyBudget
         if purpose == .careerWeekly || purpose == .weeklyRead{budget = .nativeWeeklyAccounts}
         else if purpose == .careerDecision || purpose == .decisionRead{budget = .nativeClubDecision}
+        else if purpose == .careerOfferReview || purpose == .offerReviewRead{budget = .nativeOfferReview}
         else{budget = .configured}
         do { result = try await http.send(request,budget:budget) }
         catch { throw SessionFailure.unknownOutcome }
@@ -441,6 +442,26 @@ public actor NativeSessionBroker {
         if reply.status==401{try discardLocalSession();throw SessionFailure.notSignedIn};try validateNativeDecision(target);return reply
     }
 
+    private func validateNativeOfferReview(_ target:NativeOfferReviewTarget)throws {
+        guard account?.id==target.accountID,epoch==target.epoch,!uncertainAuthentication else { throw SessionFailure.staleReply }
+    }
+    public func performNativeOfferReview(_ target:NativeOfferReviewTarget,submission:Data,authorize:@escaping ()async throws->Void)async throws->BrokerReply {
+        guard !pending else { throw NativeOfferReviewFailure.beforeDispatch };pending=true;domainDispatched=false;defer { pending=false;domainDispatched=false }
+        do {
+            try validateNativeOfferReview(target);try target.validate(submission)
+            let result=try await send(url:configuration.nativeOfferReviewURL(target,receipt:false),method:"POST",nativeBody:submission,purpose:.careerOfferReview) {
+                try await authorize();try self.validateNativeOfferReview(target)
+            }
+            let reply=try apiReply(result);if reply.status==401 { try discardLocalSession();throw SessionFailure.notSignedIn }
+            try validateNativeOfferReview(target);guard reply.status==200 else { throw SessionFailure.unknownOutcome }
+            if let account { try saveSession(accountID:account.id) };return reply
+        } catch { throw domainDispatched ? NativeOfferReviewFailure.unknown:NativeOfferReviewFailure.beforeDispatch }
+    }
+    public func readNativeOfferReviewReceipt(_ target:NativeOfferReviewTarget)async throws->BrokerReply {
+        guard !pending else { throw SessionFailure.busy };pending=true;defer { pending=false };try validateNativeOfferReview(target)
+        let result=try await send(url:configuration.nativeOfferReviewURL(target,receipt:true),purpose:.offerReviewRead);let reply=try apiReply(result)
+        if reply.status==401 { try discardLocalSession();throw SessionFailure.notSignedIn };try validateNativeOfferReview(target);return reply
+    }
     private func performCurrent(_ action: SessionAction) async throws -> BrokerReply {
         switch action {
         case .bootstrap:

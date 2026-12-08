@@ -18,6 +18,7 @@ final class NativeConnection: ObservableObject {
     private var careerMatches: NativeFirstFriendlyController?
     private var careerWeekly: NativeWeeklyController?
     private var careerDecisions:NativeDecisionController?
+    private var careerOfferReviews:NativeOfferReviewController?
     private var presentation = UUID()
     private var flow: AppleAuthCoordinator?
     private var authorizer: NativeAppleAuthorizing?
@@ -171,8 +172,20 @@ final class NativeConnection: ObservableObject {
         }
     }
     func invalidateDecisionConfirmation()async{await careerDecisions?.invalidateConfirmation()}
+    func performOfferReview(_ request:CareerOfferReviewBridgeRequest,access:NativeLoadAccess)async throws->CareerOfferReviewBridgeReply {
+        guard let broker else { throw CareerOfferReviewFailure.unavailable }
+        if careerOfferReviews==nil { careerOfferReviews=NativeOfferReviewController(broker:broker,directory:try commandDirectory()) }
+        guard let careerOfferReviews else { throw CareerOfferReviewFailure.unavailable }
+        do {
+            let reply=try await careerOfferReviews.perform(request,access:access)
+            if clearAfterPending { await clearLocalAfterRevocation() };try access.requireValid();return reply
+        } catch {
+            if clearAfterPending { await clearLocalAfterRevocation() };throw (error as? CareerOfferReviewFailure) ?? .unavailable
+        }
+    }
+    func invalidateOfferReviewConfirmation()async { await careerOfferReviews?.invalidateConfirmation() }
     func invalidateLoadConfirmation() async {
-        await careerLoads?.invalidateConfirmation(); await careerMatches?.invalidateConfirmation();await careerWeekly?.invalidateConfirmation();await careerDecisions?.invalidateConfirmation()
+        await careerLoads?.invalidateConfirmation(); await careerMatches?.invalidateConfirmation();await careerWeekly?.invalidateConfirmation();await careerDecisions?.invalidateConfirmation();await careerOfferReviews?.invalidateConfirmation()
     }
     func updateWalletRead(_ reply: BrokerReply, accountID: Int, epoch: Int) async {
         guard await permitsGameRead(accountID: accountID, epoch: epoch), reply.epoch == epoch else { return }

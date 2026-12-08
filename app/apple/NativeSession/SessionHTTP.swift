@@ -4,7 +4,7 @@ public struct SessionHTTPResponse {
     public let response: HTTPURLResponse
     public let data: Data
 }
-public enum SessionReplyBudget { case configured, nativeWeeklyAccounts, nativeClubDecision }
+public enum SessionReplyBudget { case configured, nativeWeeklyAccounts, nativeClubDecision, nativeOfferReview }
 public final class SessionHTTPClient: NSObject, URLSessionTaskDelegate {
     private var session: URLSession!
     private let maximumReplyBytes: Int
@@ -38,6 +38,7 @@ public final class SessionHTTPClient: NSObject, URLSessionTaskDelegate {
         case .configured:limit=maximumReplyBytes
         case .nativeWeeklyAccounts:limit=16*1024*1024
         case .nativeClubDecision:limit=128*1024
+        case .nativeOfferReview:limit=512*1024
         }
         let (bytes, response) = try await session.bytes(for: request)
         defer { bytes.task.cancel() }

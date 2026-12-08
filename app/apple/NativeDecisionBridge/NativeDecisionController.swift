@@ -67,7 +67,8 @@ public actor NativeDecisionController{
                     try selected.admission.acknowledgeDecision(stored.observation){try Task.checkCancellation();try stored.fence.requireValid();try access.requireValid()}
                 };candidate=nil;reply=try await status(request,selected:selected,expected:expected,access:access)
             case .resume:
-                guard let source=try selected.admission.decisionSource(careerID:request.careerID),source.acknowledged else{throw CareerDecisionFailure.unresolved}
+                guard let source=try selected.admission.decisionSource(careerID:request.careerID),source.acknowledged,
+                      try selected.admission.cycleStage(careerID:request.careerID) == .decision(source.intent.expectedVersion+1) else{throw CareerDecisionFailure.unresolved}
                 try selected.admission.requireDecisionStageAvailable()
                 let receipt=try await selected.port.receipt(source.intent,context:expected,access:access)
                 let state=try await selected.port.pending(careerID:request.careerID,context:expected,access:access)
@@ -88,7 +89,7 @@ public actor NativeDecisionController{
     private func status(_ request:CareerDecisionBridgeRequest,selected:Session,expected:LoadSessionContext,access:NativeLoadAccess)async throws->CareerDecisionBridgeReply{
         switch try selected.admission.cycleStage(careerID:request.careerID) {
         case .recover(.decision):return CareerDecisionBridgeReply(request:request,phase:"unknown",reason:"decision_check_saved_outcome")
-        case .recover,.match:return CareerDecisionBridgeReply(request:request,phase:"empty")
+        case .recover,.match,.review:return CareerDecisionBridgeReply(request:request,phase:"empty")
         case .blockedOtherCareer,.unavailable:return CareerDecisionBridgeReply(request:request,phase:"unavailable",reason:"decision_other_command_pending")
         default:break
         }

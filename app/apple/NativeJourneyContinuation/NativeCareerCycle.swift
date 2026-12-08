@@ -106,7 +106,7 @@ public final class NativeCareerCycle {
     }
     public func predecessors(of current:NativeCareerCyclePointer,count:Int)throws->[NativeCareerCyclePointer] {
         try pointer.locked {
-            guard count==1 || count==2,try currentLocked()==current else { throw JournalFailure.staleReceipt }
+            guard count==1 || count==2 || count==3,try currentLocked()==current else { throw JournalFailure.staleReceipt }
             var result:[NativeCareerCyclePointer]=[],cursor=current
             for _ in 0..<count {
                 guard let previous=try predecessorLocked(cursor) else { throw JournalFailure.corrupt }
@@ -230,7 +230,7 @@ public final class NativeCareerCycle {
     }
 }
 
-public enum NativeCycleFamily:String { case load,match,weekly,decision }
+public enum NativeCycleFamily:String { case load,match,weekly,decision,offerReview }
 public struct NativeCyclePending:Equatable {
     public let scope:JournalScope;public let family:NativeCycleFamily;public let careerID:Int
     public init(scope:JournalScope,family:NativeCycleFamily,careerID:Int)throws {
@@ -239,12 +239,12 @@ public struct NativeCyclePending:Equatable {
 }
 public enum NativeCycleStage:Equatable {
     case empty,unavailable,recover(NativeCycleFamily),blockedOtherCareer(NativeCycleFamily,Int)
-    case match(Int),weekly(Int),decision(Int)
+    case match(Int),weekly(Int),decision(Int),review(Int)
 }
 public enum NativeCareerCycleResolver {
     // Typed snapshots from one shared-admission read. No file/network calls or mutable global caches.
     public static func resolve(scope:JournalScope,careerID:Int,active:NativeCareerCyclePointer?,match:NativeJourneySource?,
-                               weekly:NativeWeeklySource?,decision:NativeDecisionSource?,pending:[NativeCyclePending])throws->NativeCycleStage {
+                               weekly:NativeWeeklySource?,decision:NativeDecisionSource?,pending:[NativeCyclePending],review:NativeOfferReviewSource? = nil)throws->NativeCycleStage {
         if pending.count>1 || pending.contains(where:{$0.scope != scope}) { return .unavailable }
         if let pending=pending.first { return pending.careerID==careerID ? .recover(pending.family):.blockedOtherCareer(pending.family,pending.careerID) }
         guard let active else { return .empty }
@@ -253,10 +253,13 @@ public enum NativeCareerCycleResolver {
         let finance=weekly.flatMap { $0.intent.scope==scope && $0.intent.careerID==careerID && $0.intent.sourceMatchOperationID==active.identity.sourceOperationID ? $0:nil }
         if let finance {
             guard finance.phase == .acknowledged else { return .unavailable }
+            let currentReview=review.flatMap { $0.acknowledged && $0.intent.scope==scope && $0.intent.careerID==careerID && $0.intent.sourceMatchOperationID==active.identity.sourceOperationID && $0.intent.weeklyOperationID==finance.intent.operationID ? $0:nil }
             if let decision,decision.acknowledged,decision.intent.scope==scope,decision.intent.careerID==careerID,
                decision.intent.sourceMatchOperationID==active.identity.sourceOperationID,decision.intent.weeklyOperationID==finance.intent.operationID {
+                if let currentReview,currentReview.intent.expectedVersion>=decision.intent.expectedVersion+1 { return .review(currentReview.intent.expectedVersion+1) }
                 return .decision(decision.intent.expectedVersion+1)
             }
+            if let currentReview { return .review(currentReview.intent.expectedVersion+1) }
             return .weekly(finance.intent.expectedVersion+1)
         }
         return match.phase == .settled ? .unavailable:.match(active.identity.resultVersion)
