@@ -1,0 +1,2 @@
+QA actual FIX-J02 receipts: 3 strict native decodes PASS; no dispatch/ack
+PASS 243 checks, 5 decision intent goldens; pure decision018 only

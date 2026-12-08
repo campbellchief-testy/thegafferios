@@ -1,0 +1,136 @@
+{
+  "result": "PASS bounded pure decision core",
+  "candidate": {
+    "slice": "NATIVE-CLUB-DECISION-018A",
+    "created_at": "2026-12-08T08:14:08.197864+00:00",
+    "repository": "/Users/lukecampbell/.codex/worktrees/gaffer-decision018/thegafferios",
+    "branch": "delivery/native-decision-core",
+    "base": "fe95cdd0bab6f8ca8e15832657ec155194122e4d",
+    "backend_contract_commit": "313281f",
+    "files": [
+      {
+        "path": "app/apple/NativeClubDecisions/DecisionIntent.swift",
+        "sha256": "76bddfd6c98084d722f2a904eaeb49a32201ca6b900cec3f3448bd32c76ef18e"
+      },
+      {
+        "path": "app/apple/NativeClubDecisions/DecisionJournal.swift",
+        "sha256": "bb2f1e336c0f1c6bc1aa55d5d6d7cee72dc10c002cf581e2c449d5be58e0f424"
+      },
+      {
+        "path": "app/apple/NativeClubDecisions/DecisionReceipt.swift",
+        "sha256": "5417b8c927e14c40eb9c9e1c435c52e0f77c29c1749e58ba2ebb10160ea7b5e6"
+      },
+      {
+        "path": "app/apple/NativeClubDecisions/README.md",
+        "sha256": "652d0d58622d68da87738c432946beb3557b4be67ec35e72befbbc9d9de985bf"
+      },
+      {
+        "path": "app/apple/NativeClubDecisionsTests/DecisionTests.swift",
+        "sha256": "40ab7e1aac26e73b35e40f980d26ec76fcdf74d185812f0cba65ce5fc6a3211e"
+      },
+      {
+        "path": "app/apple/NativeClubDecisionsTests/club-decision-intent-vectors.json",
+        "sha256": "3988cc2138a86f2b9d2fa2875bb9361eba736040d9b7c05cddcad1a77b133c5e"
+      },
+      {
+        "path": "app/apple/test-native-club-decisions.sh",
+        "sha256": "4fec3815da0531c2ac6a6b5f1a65af2dc52762d53b2e190681782ab85881f3df"
+      }
+    ],
+    "inspected_sources": [
+      {
+        "path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/backend-live/web/backend/app/Domain/Football/ClubDecisionIntent.php",
+        "sha256": "252afda444b1025c35ff32c0d92d9eeaf6f431bc1e2f465cd9f882efd4a42275"
+      },
+      {
+        "path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/backend-live/web/backend/app/Domain/Football/ClubDecisionProjection.php",
+        "sha256": "7b6441cfa30aff32c812c7be1c74d0d462d8dbcc9facfe8705700e63ddd8aef9"
+      },
+      {
+        "path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/backend-live/web/backend/app/Application/Careers/ClubDecisionReceiptService.php",
+        "sha256": "b879c569592b2aa770079f31f0107d000a4bc926fe8d472608a556016797a7ff"
+      },
+      {
+        "path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/backend-live/web/contracts/club-decision-intent-vectors.json",
+        "sha256": "3988cc2138a86f2b9d2fa2875bb9361eba736040d9b7c05cddcad1a77b133c5e"
+      },
+      {
+        "path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/backend-live/web/docs/runbooks/explicit-club-decisions.md",
+        "sha256": "9a4edaa209450d1437e7e851777bf7950e2a03dea8446d7e42ae9c120d80d0ff"
+      },
+      {
+        "path": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/backend-live/web/backend/app/Domain/Football/ContractClock.php",
+        "sha256": "8d416e7e82957a89454689c5222ecfc1ee494f2b0c535a67c197cebf29fa6551"
+      },
+      {
+        "path": "/Users/lukecampbell/.codex/worktrees/gaffer-decision018/thegafferios/app/apple/NativeJournal/AtomicJournalFile.swift",
+        "sha256": "8d035c90a9f8068f17a73ba00204983581ac58f0626a64309cecc5b339daebb0"
+      },
+      {
+        "path": "/Users/lukecampbell/.codex/worktrees/gaffer-decision018/thegafferios/app/apple/NativeJournal/LoadIntent.swift",
+        "sha256": "028e75ec8f118bdbb90befcae6fdd62acb5a05ebac3b068dfa11a5100c360c68"
+      },
+      {
+        "path": "/Users/lukecampbell/.codex/worktrees/gaffer-decision018/thegafferios/app/apple/NativeFirstFriendly/MatchIntent.swift",
+        "sha256": "0954f570cad3ca025c26102e5e97772b0674129d542ae273d2ca6a6670002e15"
+      },
+      {
+        "path": "/Users/lukecampbell/.codex/worktrees/gaffer-decision018/thegafferios/app/apple/NativeFirstFriendly/MatchReceipt.swift",
+        "sha256": "2a230670e382f10a165c1371dca33df008eeea54b0a64a9816b72199fe262d38"
+      },
+      {
+        "path": "/Users/lukecampbell/.codex/worktrees/gaffer-decision018/thegafferios/app/apple/NativeWeeklyAccounts/WeeklyJournal.swift",
+        "sha256": "7de07b562a7b157366433ba5b78fbe948b4c6be8abbe637dc7288bfeb3f55385"
+      }
+    ],
+    "environment": {
+      "compiler": "Apple Swift6.4, -swift-version5, targetarm64-apple-macosx14.0",
+      "host": "macOS26.5 build25F71",
+      "developer_dir": "/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer"
+    },
+    "checks": [
+      {
+        "command": "DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer sh app/apple/test-native-club-decisions.sh",
+        "result": "PASS 243 checks, 5 decision intent goldens; pure decision018 only",
+        "scope": "focused pure Swift source plus disposable actual process restore/race; no app/SDK target build, network or UI"
+      },
+      {
+        "command": "sh -n app/apple/test-native-club-decisions.sh",
+        "result": "PASS"
+      },
+      {
+        "command": "Compare actual backendB source to frozen commit manifest and vector copy",
+        "result": "all five protocol source/vector/runbook hashes match frozen manifest; vector3988cc2138a86f2b9d2fa2875bb9361eba736040d9b7c05cddcad1a77b133c5e"
+      }
+    ],
+    "commit_subject": "Add pure native explicit club decision core",
+    "commit_body": "Implement NATIVE-CLUB-DECISION-018A against backend313281f: exact eleven-position canonical intent for five explicit actions and strict eleven-field public receipt with fixed seventeen-field effects. Validate source match/weekly identity, action/target/terms, mutually exclusive null branches, actual renewal outcomes/attempts, academy registration/retention/release shape and exact zero-or-one signing fee ledger effect.\n\nReuse private atomic journal storage and existing security helpers for one scoped pending original decision, immutable snapshots, restore as unknown, durable latest observation revision fencing and optional synchronous acknowledgement authorization.\n\nValidation: focused Swift suite passes243 checks and all five backend vectors, including strict nested type/UTF8/bounds, raw duplicate aliases, fee/branch/outcome/source/version cases, private file corruption/permissions/symlinks, subprocess restore, competing writers, stale/current observations and authorization.\n\nNo host, target, network, client or shared-admission changes. Prior state/eligibility/exact expiry remain server authority. Per-career acknowledged source bindings, atomic cross-family admission, actual typed wire/UI decisions and the full saved-Office journey remain open.",
+    "git_fallback": "Shared Git metadata index.lock creation denied. Root must verify exact seven-file manifest and perform scoped stage/commit on named branch.",
+    "open_gates": [
+      "native per-career durable acknowledged original match+weekly binding through switches/restarts; JS cannot supply source IDs",
+      "extend actual shared load/match/weekly admission to decision creation/final dispatch/ack and one-use account/epoch/view authority",
+      "actual HTTP loss/CSRF and native/client five-action UI/outcome acknowledgement/refresh proof",
+      "full weekly-ledger/renewal/academy/saved-Office JOURNEY001; actual Apple/device/privacy/security/release gates"
+    ],
+    "notes": [
+      "All receipt examples are synthetic wire-shape tests, never generated contract/academy outcomes.",
+      "Exact expiry/prior attempt increment/unchanged old rejected contract terms require server before-state evidence and are not predicted locally.",
+      "Rejected renewal is completed saved domain outcome; no automatic offer retry or replacement UUID."
+    ]
+  },
+  "independent": {
+    "checks": 243,
+    "goldens": 5,
+    "exit_code": 0,
+    "actual_FIX_J02_receipt_decodes": 3,
+    "probe_dispatch_or_ack": false
+  },
+  "actual_receipt_source_sha256": "62852b75bce15afc3c47542c98bce033c4b844494f3caf23aa18517444891d7d",
+  "actual_probe_terms": [
+    "renew: wage1/years3/fee0",
+    "renew: actual agreed wage/years3/quoted minimum signing fee",
+    "retain-trialist: exact actual trialist key"
+  ],
+  "hashes_before_after": "all7 candidate/11 inspected-source fingerprints match",
+  "runtime_acceptance": false
+}
