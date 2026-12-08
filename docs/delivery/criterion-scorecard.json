@@ -1,0 +1,3455 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-08",
+  "review_status": "Independent QA classification review PASS; reporting coverage only, no formal task acceptance",
+  "evidence_cutoff_ios_commit": "6f17603b622795fa49a9436fa78bd992aad8ca92",
+  "canonical_backlog": "backlog.json",
+  "canonical_backlog_sha256": "ab9a8b56833108a41e2d9e437ac4ef61aa03b086ced772b6beaffe2e65e46543",
+  "criterion_fingerprint_sha256": "16ec915c1eb97365f04344a141327eb9207af573fdc0d4c007022429ff7ad447",
+  "definitions": {
+    "implementation": {
+      "Complete": "Code/integration for the entire criterion exists in the reviewed scope. This is not proof on every target and is not formal acceptance.",
+      "Partial": "Relevant reused code or a delivered subset exists; one or more behaviors/integrations in the criterion remain incomplete.",
+      "Open": "No applicable app implementation is evidenced beyond requirements/reference/planning."
+    },
+    "verification": {
+      "Complete": "Linked direct evidence covers every stated behavior in the criterion within its required scope. Full conjunctions are required; no fractional credit.",
+      "Partial": "Executed checks or direct review verify a relevant subset; at least one stated behavior or required environment remains unverified.",
+      "Open": "No applicable executed or direct-review evidence closes a stated behavior beyond source presence/planning."
+    },
+    "formal_acceptance": "No criterion is formally granted acceptance by this reporting exercise. Backlog task acceptance and product-owner release authorization remain separate."
+  },
+  "counting": {
+    "denominator": 183,
+    "method": "One unchanged criterion is one row. Complete alone enters the numerator; Partial earns no fractional credit. No weighting, inferred effort estimate or test-count conversion.",
+    "verified_criteria_percentage_formula": "100 * verification.Complete / 183",
+    "implementation_criteria_percentage_formula": "100 * implementation.Complete / 183; code-scope coverage, not app effort or release readiness"
+  },
+  "summary": {
+    "criteria": 183,
+    "tasks": 61,
+    "implementation": {
+      "Complete": 44,
+      "Partial": 127,
+      "Open": 12
+    },
+    "verification": {
+      "Complete": 9,
+      "Partial": 100,
+      "Open": 74
+    },
+    "verified_criteria_percentage": 4.92,
+    "implementation_criteria_percentage": 24.04,
+    "whole_task_statuses": {
+      "In progress": 27,
+      "Planned": 34
+    },
+    "formally_accepted_tasks": 0,
+    "release_readiness": "Not approved; live Apple, physical/support matrix, commerce, broader football, long-career and operational/release gates remain."
+  },
+  "scope_notes": [
+    "Current source import is 60/60 graph files (59 unchanged/one adapted at initial port); source presence is not verification of all native actions.",
+    "Controlled signed-provider simulator first/two-cycle happy journey and completed Keychain relaunch are accepted as bounded evidence, not real Apple provider acceptance.",
+    "Third backend HTTP133 and actual Foundation native109 are verified. Current installed807a690 third watched-screen/relaunch run is ongoing and excluded from this frozen classification.",
+    "Pending-match021 actual HTTP proof covers headless native processes/faults; it does not substitute for installed-app interruption or physical-device coverage.",
+    "Fourth helper is unwired and independently verified; fourth production integration and league paths are not delivered.",
+    "Evidence links on Partial/Open rows delimit delivered source/subset or document the open gate; they do not claim a complete test of that criterion.",
+    "Source review of copied components supports implementation classification; full timing/geometry/audio/accessibility proof is deliberately incomplete."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "TASK-001-AC1",
+      "task_id": "TASK-001",
+      "task_title": "Freeze traceability and review acceptance criteria",
+      "requirement_id": "REQ-PLAN-001",
+      "milestone": "M0",
+      "criterion_number": 1,
+      "criterion_text": "Every current game and visual section and every manual subsection appears in requirements.md with requirement/task IDs; historical conflicting or deferred content has an explicit disposition.",
+      "criterion_sha256": "3fc1b188a3d2a181e7d3a0877c748dc670376c1d220f8e5a5ca41dd45804d862",
+      "implementation": "Complete",
+      "verification": "Complete",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "qa-planning-review.md",
+        "../qa/apple014-planning-review.md",
+        "requirements.md"
+      ],
+      "scope_and_remaining": "Traceability source review complete; later product decisions remain explicitly superseding."
+    },
+    {
+      "criterion_id": "TASK-001-AC2",
+      "task_id": "TASK-001",
+      "task_title": "Freeze traceability and review acceptance criteria",
+      "requirement_id": "REQ-PLAN-001",
+      "milestone": "M0",
+      "criterion_number": 2,
+      "criterion_text": "QA records a planning review against this exact backlog revision; unresolved criteria defects are linked and corrected before affected implementation starts.",
+      "criterion_sha256": "699f4d8ba6c1803313513c4393682816ec502da74bc25378c76edae01fd59f14",
+      "implementation": "Complete",
+      "verification": "Complete",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "qa-planning-review.md",
+        "../qa/apple014-planning-review.md",
+        "requirements.md"
+      ],
+      "scope_and_remaining": "Planning QA and Apple amendment review recorded; runtime QA is separate."
+    },
+    {
+      "criterion_id": "TASK-001-AC3",
+      "task_id": "TASK-001",
+      "task_title": "Freeze traceability and review acceptance criteria",
+      "requirement_id": "REQ-PLAN-001",
+      "milestone": "M0",
+      "criterion_number": 3,
+      "criterion_text": "Implementation, device verification, QA acceptance and launch approval remain separate statuses; no task is marked Accepted without its required evidence.",
+      "criterion_sha256": "fadeb6e9d8cb28dcf859e0f453c3af377b6975327bc48769238ebd4917df1f7f",
+      "implementation": "Complete",
+      "verification": "Complete",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "qa-planning-review.md",
+        "../qa/apple014-planning-review.md",
+        "requirements.md"
+      ],
+      "scope_and_remaining": "No task or launch approval is inferred from implementation or bounded test evidence."
+    },
+    {
+      "criterion_id": "TASK-002-AC1",
+      "task_id": "TASK-002",
+      "task_title": "Establish source baseline and isolated delivery workspaces",
+      "requirement_id": "REQ-PLAN-002",
+      "milestone": "M0",
+      "criterion_number": 1,
+      "criterion_text": "Record the exact iOS repo baseline and manifest hash, current untracked/dirty files and agreed integration revision before creating any developer checkout; preserve all existing documents.",
+      "criterion_sha256": "250ea251a293664a0e0f025fb4e5bdee1c861e1ddfe37b34f54dadc985b675c8",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "coordination.md",
+        "assignments.md",
+        "../qa/full-game-port-review.md"
+      ],
+      "scope_and_remaining": "Historical initial dirty-state/baseline sequence has not been independently re-audited for this scorecard."
+    },
+    {
+      "criterion_id": "TASK-002-AC2",
+      "task_id": "TASK-002",
+      "task_title": "Establish source baseline and isolated delivery workspaces",
+      "requirement_id": "REQ-PLAN-002",
+      "milestone": "M0",
+      "criterion_number": 2,
+      "criterion_text": "Record unique branch/workspace ownership for iOS, backend inspection and QA; confirm target repository before every mutation and prevent concurrent edits to one working tree.",
+      "criterion_sha256": "a0674ad6df8ba6f5de710aa1ea1b97aad64eb50799f4a360f6e6691387448f35",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "coordination.md",
+        "assignments.md",
+        "../qa/full-game-port-review.md"
+      ],
+      "scope_and_remaining": "Named ownership and target guards are recorded; evidence does not audit confirmation/conflict prevention for every mutation."
+    },
+    {
+      "criterion_id": "TASK-002-AC3",
+      "task_id": "TASK-002",
+      "task_title": "Establish source baseline and isolated delivery workspaces",
+      "requirement_id": "REQ-PLAN-002",
+      "milestone": "M0",
+      "criterion_number": 3,
+      "criterion_text": "A clean checkout of the agreed baseline contains the spec and source reference; reviewed integration and rollback instructions are reproducible. No branch or baseline commit is claimed to exist until actually created.",
+      "criterion_sha256": "9eab8f655a65a8612c7a04396bdc6a1bbe111a0263818f89b857d9beb0b71d15",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "coordination.md",
+        "assignments.md",
+        "../qa/full-game-port-review.md"
+      ],
+      "scope_and_remaining": "Clean builds exist; complete rollback reproduction remains outside this classification."
+    },
+    {
+      "criterion_id": "TASK-003-AC1",
+      "task_id": "TASK-003",
+      "task_title": "Define support matrix, environments and measured budgets",
+      "requirement_id": "REQ-PLAT-001",
+      "milestone": "M0",
+      "criterion_number": 1,
+      "criterion_text": "Record minimum/current OS and physical iPhone/iPad/Mac coverage, owner/access for each device, staging and signing accounts, and a gap for each unavailable resource; no invented device availability.",
+      "criterion_sha256": "6a54d7bbb08c579eadbdf119eda6478101fc2bad6513ac5a90fa57860deec9a4",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "milestones.md",
+        "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md"
+      ],
+      "scope_and_remaining": "Physical device/account availability and final OS promises remain open."
+    },
+    {
+      "criterion_id": "TASK-003-AC2",
+      "task_id": "TASK-003",
+      "task_title": "Define support matrix, environments and measured budgets",
+      "requirement_id": "REQ-PLAT-001",
+      "milestone": "M0",
+      "criterion_number": 2,
+      "criterion_text": "QA approves a runnable matrix covering widths 320/375/390/430/768/1024/1440 CSS px, both phone orientations, large text, reduced motion, VoiceOver and Mac keyboard/pointer; layout widths do not imply an OS support promise.",
+      "criterion_sha256": "c0b5cece3f687efa83bd8c42d933cf93718aae28b9f9f9812bb6394a273641b2",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "milestones.md",
+        "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md"
+      ],
+      "scope_and_remaining": "Full accessibility/orientation/width matrix has not passed."
+    },
+    {
+      "criterion_id": "TASK-003-AC3",
+      "task_id": "TASK-003",
+      "task_title": "Define support matrix, environments and measured budgets",
+      "requirement_id": "REQ-PLAT-001",
+      "milestone": "M0",
+      "criterion_number": 3,
+      "criterion_text": "Record measurement procedures and pass/fail budgets before the shell decision: stable 30fps minimum-device target, exact tokens, proposed 2-logical-pixel static geometry tolerance and one-frame fixed-event scheduling tolerance; benchmark startup/memory/payload/API without claiming old targets measured.",
+      "criterion_sha256": "f16946eb6c68353557b9055e35f4e8d81997445d45341a35e9a6f3ab8273e07d",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "milestones.md",
+        "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md"
+      ],
+      "scope_and_remaining": "Budgets/procedures are proposed; minimum-device startup/memory/frame measurements remain open."
+    },
+    {
+      "criterion_id": "TASK-004-AC1",
+      "task_id": "TASK-004",
+      "task_title": "Inventory and agree Apple API/authority contracts",
+      "requirement_id": "REQ-API-001",
+      "milestone": "M0",
+      "criterion_number": 1,
+      "criterion_text": "For every player command/read model, record actual captured route, request/response schema, validation/authorization/conflict/maintenance/timeout behavior and whether idempotency/outcome lookup exists or needs a scoped change; do not substitute hypothetical routes from the old web spec.",
+      "criterion_sha256": "507db813a22bc58569a06988fada5a23f515b944b173586415f79470f64d1e95",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/api-contracts-003-review.md",
+        "../qa/third-friendly020-http-independent-review.md",
+        "../qa/financial-socket-loss-review.md"
+      ],
+      "scope_and_remaining": "Auth/load/friendly/weekly/decision contracts exist; the full player-command inventory is incomplete."
+    },
+    {
+      "criterion_id": "TASK-004-AC2",
+      "task_id": "TASK-004",
+      "task_title": "Inventory and agree Apple API/authority contracts",
+      "requirement_id": "REQ-API-001",
+      "milestone": "M0",
+      "criterion_number": 2,
+      "criterion_text": "iOS and backend owners agree contract examples for auth, library/load/refresh, career versions, match reports, post-match accounts and live-management replay updates before dependent implementation.",
+      "criterion_sha256": "7341acf14a993800ff23cb741bb9c0dda7ac5bd5de594527444dcdd7aa97a210",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/api-contracts-003-review.md",
+        "../qa/third-friendly020-http-independent-review.md",
+        "../qa/financial-socket-loss-review.md"
+      ],
+      "scope_and_remaining": "Current connected subset agreed; all live-management replay contract examples are not closed."
+    },
+    {
+      "criterion_id": "TASK-004-AC3",
+      "task_id": "TASK-004",
+      "task_title": "Inventory and agree Apple API/authority contracts",
+      "requirement_id": "REQ-API-001",
+      "milestone": "M0",
+      "criterion_number": 3,
+      "criterion_text": "Identify live-web gaps with proposed files/tests/compatibility impact; this initial assignment is inspection/contracts only and does not mutate or deploy the live web repo.",
+      "criterion_sha256": "92e3d63429cd172cdecc2212204b844f9afd583f74b3e2e77c0de604eaf98712",
+      "implementation": "Complete",
+      "verification": "Complete",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/api-contracts-003-review.md",
+        "../qa/third-friendly020-http-independent-review.md",
+        "../qa/financial-socket-loss-review.md"
+      ],
+      "scope_and_remaining": "Isolated compatibility/gap packets preserve the original live checkout; no deployment implied."
+    },
+    {
+      "criterion_id": "TASK-005-AC1",
+      "task_id": "TASK-005",
+      "task_title": "Prepare deterministic parity and failure fixtures",
+      "requirement_id": "REQ-API-002",
+      "milestone": "M0",
+      "criterion_number": 1,
+      "criterion_text": "Provide versioned, non-production fixtures with source snapshot/seed/engine/report/action identities and expected score, ledger, career version and credit effects; no credentials or real user saves in evidence.",
+      "criterion_sha256": "1b4b6ef948120f93b02402f7c96fa6d3d704ce9c6a89a826b35236521ec04152",
+      "implementation": "Complete",
+      "verification": "Complete",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/expanded-fixture-review.md",
+        "../qa/third-friendly020-native-independent-review.md",
+        "../qa/pending-match021-actual-independent-review.md"
+      ],
+      "scope_and_remaining": "Synthetic, signed-provider and actual report/failure fixtures are pinned and sanitized."
+    },
+    {
+      "criterion_id": "TASK-005-AC2",
+      "task_id": "TASK-005",
+      "task_title": "Prepare deterministic parity and failure fixtures",
+      "requirement_id": "REQ-API-002",
+      "milestone": "M0",
+      "criterion_number": 2,
+      "criterion_text": "Fixture catalogue covers happy friendly, managed/opponent injury and used-up substitutions, each penalty miss type, goal celebration, old report, stale/unknown write, pending Club Decisions, transfer boundaries, European tie/groups and season rollover.",
+      "criterion_sha256": "d78d273f0dfcccf00da16064e8944cc6f6864415b05e669583048a9445e8eef0",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/expanded-fixture-review.md",
+        "../qa/third-friendly020-native-independent-review.md",
+        "../qa/pending-match021-actual-independent-review.md"
+      ],
+      "scope_and_remaining": "Full penalties/European/rollover/used-substitution catalogue is not verified."
+    },
+    {
+      "criterion_id": "TASK-005-AC3",
+      "task_id": "TASK-005",
+      "task_title": "Prepare deterministic parity and failure fixtures",
+      "requirement_id": "REQ-API-002",
+      "milestone": "M0",
+      "criterion_number": 3,
+      "criterion_text": "QA can reset and replay each fixture without altering the original web reference or sharing a mutable career between agents.",
+      "criterion_sha256": "e5e3e383954dac91949b718a428a040eb2a8264f6b76248e9bce713b38f17eb4",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/expanded-fixture-review.md",
+        "../qa/third-friendly020-native-independent-review.md",
+        "../qa/pending-match021-actual-independent-review.md"
+      ],
+      "scope_and_remaining": "Disposable fixture reset is demonstrated; replay coverage for every required family remains incomplete."
+    },
+    {
+      "criterion_id": "TASK-006-AC1",
+      "task_id": "TASK-006",
+      "task_title": "Implement green terminal primitives and screen states",
+      "requirement_id": "REQ-VIS-001",
+      "milestone": "M1",
+      "criterion_number": 1,
+      "criterion_text": "Computed game tokens equal all nine values in visual §2, with Courier New/monospace 15px/1.4 reference styling, square controls, numbered panel titles, gold Continue and visible gold focus; starter-theme black text never appears on green panels.",
+      "criterion_sha256": "d1dc77f17f858dc6eea8f35b2300fd2a936c5f3a21187411c3491b1cbdcee620",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/first-foundation-review.md",
+        "../qa/native-gui024-independent-review.md"
+      ],
+      "scope_and_remaining": "Source tokens/components are reused; all computed-token/native states not audited."
+    },
+    {
+      "criterion_id": "TASK-006-AC2",
+      "task_id": "TASK-006",
+      "task_title": "Implement green terminal primitives and screen states",
+      "requirement_id": "REQ-VIS-001",
+      "milestone": "M1",
+      "criterion_number": 2,
+      "criterion_text": "Save-room/Office/table/dossier/dialog examples match the specified composition at review widths; no clipped heading or page overflow, and loading/empty/error/pending/completed/stale states have labelled content.",
+      "criterion_sha256": "726f6cb58e76916b7b92e70d7094a2905b19ebe52f94a8aff7d6f26cb209f183",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/first-foundation-review.md",
+        "../qa/native-gui024-independent-review.md"
+      ],
+      "scope_and_remaining": "Reusable compositions exist; all widths/states have not passed."
+    },
+    {
+      "criterion_id": "TASK-006-AC3",
+      "task_id": "TASK-006",
+      "task_title": "Implement green terminal primitives and screen states",
+      "requirement_id": "REQ-VIS-001",
+      "milestone": "M1",
+      "criterion_number": 3,
+      "criterion_text": "Capture matched static reference/Apple images with identical content and logical viewport; document safe-area/font differences rather than masking missing elements.",
+      "criterion_sha256": "7506381c6b13b592131e56ee554683d5fb3e23c6f65308bad01a6e79828d0b8a",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/first-foundation-review.md",
+        "../qa/native-gui024-independent-review.md"
+      ],
+      "scope_and_remaining": "Complete matched reference/native image catalogue remains open."
+    },
+    {
+      "criterion_id": "TASK-007-AC1",
+      "task_id": "TASK-007",
+      "task_title": "Create portable navigation, storage and platform adapters",
+      "requirement_id": "REQ-PLAT-002",
+      "milestone": "M1",
+      "criterion_number": 1,
+      "criterion_text": "Platform boundaries own credentials, ordinary preferences/cache, lifecycle, links and diagnostics; schema-versioned presentation state cannot become a source of scores, money or career authority.",
+      "criterion_sha256": "0f6ac6833adf374453379783c0f500378a32781dde66f26ccff377e75884a952",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-bridge-review.md",
+        "../qa/native-status-serialization-review.md",
+        "../qa/native-gui024-independent-review.md"
+      ],
+      "scope_and_remaining": "Native private boundaries and journals exist; full lifecycle/preferences/link coverage remains."
+    },
+    {
+      "criterion_id": "TASK-007-AC2",
+      "task_id": "TASK-007",
+      "task_title": "Create portable navigation, storage and platform adapters",
+      "requirement_id": "REQ-PLAT-002",
+      "milestone": "M1",
+      "criterion_number": 2,
+      "criterion_text": "All menu and modal routes restore safely; Back/Escape close/return without discarding accepted results, destructive actions have explicit confirmation, and all critical flows work without drag or hover.",
+      "criterion_sha256": "54665d896b54cce73dff1b1429417e31c96306b05448d14d679aedd81a40dc15",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-bridge-review.md",
+        "../qa/native-status-serialization-review.md",
+        "../qa/native-gui024-independent-review.md"
+      ],
+      "scope_and_remaining": "Broader navigation/destructive commands remain gated."
+    },
+    {
+      "criterion_id": "TASK-007-AC3",
+      "task_id": "TASK-007",
+      "task_title": "Create portable navigation, storage and platform adapters",
+      "requirement_id": "REQ-PLAT-002",
+      "milestone": "M1",
+      "criterion_number": 3,
+      "criterion_text": "Keyboard-open/orientation/safe-area tests keep Continue and modal actions reachable; dialogs restore focus; local cleanup removes user-specific data on account switch.",
+      "criterion_sha256": "c9219be69bebc90732b6f274ad777110ea4bca1236812274114c5d24cd22d5c2",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-bridge-review.md",
+        "../qa/native-status-serialization-review.md",
+        "../qa/native-gui024-independent-review.md"
+      ],
+      "scope_and_remaining": "Focus correction and account fences are tested; full keyboard/orientation/focus-return matrix remains."
+    },
+    {
+      "criterion_id": "TASK-008-AC1",
+      "task_id": "TASK-008",
+      "task_title": "Prove the real retro match in candidate Apple shells",
+      "requirement_id": "REQ-PLAT-003",
+      "milestone": "M1",
+      "criterion_number": 1,
+      "criterion_text": "Run the same immutable report in a unified-shell candidate and fallback where required; show actual 22-player retro pitch, goal/net/celebration, each penalty outcome, sound, controls and reduced motion, not a boot-only or static mock.",
+      "criterion_sha256": "e907c1343cc34a2f33037c7b1495e46f798d584eafa52e4405cbe3fe302df04b",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-journey.md",
+        "../qa/third-friendly020-native-wire-independent-review.md"
+      ],
+      "scope_and_remaining": "Real retro is watched in the controlled simulator; every penalty/sound/fallback-shell case remains."
+    },
+    {
+      "criterion_id": "TASK-008-AC2",
+      "task_id": "TASK-008",
+      "task_title": "Prove the real retro match in candidate Apple shells",
+      "requirement_id": "REQ-PLAT-003",
+      "milestone": "M1",
+      "criterion_number": 2,
+      "criterion_text": "Physical-device evidence records OS/build/settings, frame pacing across a full match and three consecutive matches, memory/thermal/audio/lifecycle behavior, VoiceOver and Mac keyboard/resize; unavailable hardware leaves its gate open.",
+      "criterion_sha256": "7724f7deeb6223c5b95a7ab373fda43281b8afa7ced7969660770067aee69558",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-journey.md",
+        "../qa/third-friendly020-native-wire-independent-review.md"
+      ],
+      "scope_and_remaining": "No physical-device full-match/thermal/audio/accessibility matrix evidence."
+    },
+    {
+      "criterion_id": "TASK-008-AC3",
+      "task_id": "TASK-008",
+      "task_title": "Prove the real retro match in candidate Apple shells",
+      "requirement_id": "REQ-PLAT-003",
+      "milestone": "M1",
+      "criterion_number": 3,
+      "criterion_text": "From a clean checkout produce reproducible development builds and record secure-storage, purchase-bridge test feasibility, plugin ownership and signing constraints; no real purchase or release is implied.",
+      "criterion_sha256": "41a0cc08412825b0e98bfb6d4bd8c63c880f4f8e95efb92e131ae591851b561d",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-journey.md",
+        "../qa/third-friendly020-native-wire-independent-review.md"
+      ],
+      "scope_and_remaining": "Reproducible Debug builds exist; final purchase bridge/signing feasibility remains open."
+    },
+    {
+      "criterion_id": "TASK-009-AC1",
+      "task_id": "TASK-009",
+      "task_title": "Select shell and record architecture/remaining blockers",
+      "requirement_id": "REQ-PLAN-003",
+      "milestone": "M1",
+      "criterion_number": 1,
+      "criterion_text": "Publish a comparison using the recorded performance, lifecycle, accessibility, plugin/native-code burden and clean-build results, with explicit failures and missing evidence.",
+      "criterion_sha256": "bce8218df682d41b40808da1efe2bfaafcde3e141d6f45f7b4092c89da0cf9ef",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "decisions-and-risks.md",
+        "../qa/native-gui024-independent-review.md"
+      ],
+      "scope_and_remaining": "Reuse shell works for a controlled journey; comparative device performance/accessibility is incomplete."
+    },
+    {
+      "criterion_id": "TASK-009-AC2",
+      "task_id": "TASK-009",
+      "task_title": "Select shell and record architecture/remaining blockers",
+      "requirement_id": "REQ-PLAN-003",
+      "milestone": "M1",
+      "criterion_number": 2,
+      "criterion_text": "Select a reuse-first route only when its gates pass; a rewrite, dropped Apple target, changed promised game or material cost requires a product-owner decision rather than silent fallback.",
+      "criterion_sha256": "2739b55b35a4e38cdff2c1b93f627e516a8b590b984723235de537d807ee9fee",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "decisions-and-risks.md",
+        "../qa/native-gui024-independent-review.md"
+      ],
+      "scope_and_remaining": "Native reuse is implemented; final architecture/support gate not closed."
+    },
+    {
+      "criterion_id": "TASK-009-AC3",
+      "task_id": "TASK-009",
+      "task_title": "Select shell and record architecture/remaining blockers",
+      "requirement_id": "REQ-PLAN-003",
+      "milestone": "M1",
+      "criterion_number": 3,
+      "criterion_text": "Record chosen architecture, support matrix and remaining actions in DEC-002/DEC-003; current planning docs do not assert either decision is closed.",
+      "criterion_sha256": "feef78beeed464990b4f0d710085e5356edaed7b3ea1b09304b7d114aaed08e5",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "decisions-and-risks.md",
+        "../qa/native-gui024-independent-review.md"
+      ],
+      "scope_and_remaining": "DEC-002/003 remaining physical/performance/distribution decisions are not closed."
+    },
+    {
+      "criterion_id": "TASK-010-AC1",
+      "task_id": "TASK-010",
+      "task_title": "Implement verified Apple accounts, automatic activation and secure sessions",
+      "requirement_id": "REQ-API-003",
+      "milestone": "M2",
+      "criterion_number": 1,
+      "criterion_text": "Native registration/sign-in uses server-verified Sign in with Apple: validate trusted signature/key/algorithm, issuer, configured audience, time, one-use challenge/state/nonce and authorization code; bind a unique verified issuer/subject, never email. A genuinely new eligible app identity is active immediately without manual approval, with account/wallet and one authoritative +500 registration ledger grant committed atomically; no session before commit. Missing name/email or private relay is supported without fabricated profile/password. Existing banned/suspended/rejected/deleted identities cannot be reactivated/recreated; owner isolation covers careers, snapshots, wallet, orders and entitlements.",
+      "criterion_sha256": "9f2965983b11461fa20f02459901f4475e08e9db1bfee3f1238e1568f7399438",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/apple014b-vertical-review.md",
+        "../qa/apple014-signed-http-review.md",
+        "../qa/native-gui024-independent-review.md"
+      ],
+      "scope_and_remaining": "Server identity/claims/atomic500 controlled-provider checks pass; live Apple and complete account-lifecycle scope remain."
+    },
+    {
+      "criterion_id": "TASK-010-AC2",
+      "task_id": "TASK-010",
+      "task_title": "Implement verified Apple accounts, automatic activation and secure sessions",
+      "requirement_id": "REQ-API-003",
+      "milestone": "M2",
+      "criterion_number": 2,
+      "criterion_text": "Reuse an agreed private native app-session/CSRF contract after Apple exchange; Keychain-backed app credentials and server-only Apple signing/refresh secrets never enter JS/logs/ordinary storage. Restore validates app identity and Apple credential state; expiry, suspension, revocation, deletion and account switch invalidate access and stale replies without clearing unresolved domain journals. Invalid/cancelled/unknown Apple authorization never fabricates login or automatically repeats an exchange.",
+      "criterion_sha256": "e6e0c6fe066ae2f630f446a5d8e634172644700dc7f9ca0c86b5815e634f0777",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/apple014b-vertical-review.md",
+        "../qa/apple014-signed-http-review.md",
+        "../qa/native-gui024-independent-review.md"
+      ],
+      "scope_and_remaining": "Actual normal Keychain restore observed; revocation/deletion/remote secret lifecycle remains incomplete."
+    },
+    {
+      "criterion_id": "TASK-010-AC3",
+      "task_id": "TASK-010",
+      "task_title": "Implement verified Apple accounts, automatic activation and secure sessions",
+      "requirement_id": "REQ-API-003",
+      "milestone": "M2",
+      "criterion_number": 3,
+      "criterion_text": "Original web password/approval/CSRF behavior remains compatible. Duplicate/concurrent callback or fresh sign-in/reinstall/device change yields one account and one500 grant; grant/identity failure rolls back, existing balances are unchanged and no retroactive grant occurs. Tests cover replay/code reuse, wrong claims/nonce, email collision/no auto-link, unavailable verification, session rotation/revocation and500→499 ordinary-load/free-refresh invariants. Backend changes require a named isolated scope; controlled password/stub proofs are not actual Apple/provider/Keychain acceptance.",
+      "criterion_sha256": "9e0834208f7e1caa9faea8121decaec4be444b7c7f6d17c1689b64c4f0f962a5",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/apple014b-vertical-review.md",
+        "../qa/apple014-signed-http-review.md",
+        "../qa/native-gui024-independent-review.md"
+      ],
+      "scope_and_remaining": "Compatibility and duplicate-grant tests exist; live-provider/reinstall/device-change matrix remains unverified."
+    },
+    {
+      "criterion_id": "TASK-011-AC1",
+      "task_id": "TASK-011",
+      "task_title": "Deliver native Sign in with Apple and account lifecycle",
+      "requirement_id": "REQ-PLAT-004",
+      "milestone": "M2",
+      "criterion_number": 1,
+      "criterion_text": "The shipped app uses native AuthenticationServices Sign in with Apple with supported system button/presentation on iPhone/iPad/Mac; no app email/password signup, invitation, approval wait, email-verification or password-reset detour. A new server-verified eligible account reaches its owned library immediately with fresh authoritative500-credit wallet; returning account keeps its balance. Nonce/state are native-bound, cancellation before exchange creates no account/session/credits; failed/replayed authorization creates no grant, late callbacks cannot hydrate a different account and an unknown dispatched exchange stays explicitly unresolved and codes/tokens never enter WebKit.",
+      "criterion_sha256": "d640d0eb1c74a9e5b50cbb29c5b5f655bcdcb90ad7ab00089d513205cc336389",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/apple014-ui-review.md",
+        "../qa/apple014-transport-review.md",
+        "../qa/native-gui024-journey.md"
+      ],
+      "scope_and_remaining": "Native AuthenticationServices code exists; actual live Apple supported-device signup remains unverified."
+    },
+    {
+      "criterion_id": "TASK-011-AC2",
+      "task_id": "TASK-011",
+      "task_title": "Deliver native Sign in with Apple and account lifecycle",
+      "requirement_id": "REQ-PLAT-004",
+      "milestone": "M2",
+      "criterion_number": 2,
+      "criterion_text": "Restore, sign-out, Apple credential revoked/notFound/account-change, in-app account deletion initiation/confirmation/status, privacy/data-export access and supported incoming links have explicit safe outcomes. Server Apple token revocation and app-session invalidation are verified; deletion is not stalled indefinitely by a remote revoke failure, deleted subjects cannot silently resurrect or repeat the grant. Unknown/malicious/expired/replayed links cannot execute a command; any retained browser fallback is account-safe.",
+      "criterion_sha256": "823267ff2d8782b032c874b73a7ca616470cd114132c3436a3770df71f76eb12",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/apple014-ui-review.md",
+        "../qa/apple014-transport-review.md",
+        "../qa/native-gui024-journey.md"
+      ],
+      "scope_and_remaining": "Deletion/export/remote revoke and complete link lifecycle are not delivered."
+    },
+    {
+      "criterion_id": "TASK-011-AC3",
+      "task_id": "TASK-011",
+      "task_title": "Deliver native Sign in with Apple and account lifecycle",
+      "requirement_id": "REQ-PLAT-004",
+      "milestone": "M2",
+      "criterion_number": 3,
+      "criterion_text": "Actual current-target Keychain/process-relaunch and native Apple authorization evidence verifies account/epoch transitions, no prior career/entitlement cache or stale callback hydration, no secret-bearing link/token logging, and correct handling of relay/absent email/name without email-based linking. Original web flows stay intact; historical password fixture or policy mocks do not close the Apple/device/Keychain gates.",
+      "criterion_sha256": "b319a8b8f76f3a878d9e485fbdf307c7ca3925652e59b54cb8536a3a2d5e54c2",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/apple014-ui-review.md",
+        "../qa/apple014-transport-review.md",
+        "../qa/native-gui024-journey.md"
+      ],
+      "scope_and_remaining": "Normal actual Keychain restore passes; actual Apple authorizations and full account/cache transitions remain."
+    },
+    {
+      "criterion_id": "TASK-012-AC1",
+      "task_id": "TASK-012",
+      "task_title": "Handle versions, maintenance and API compatibility",
+      "requirement_id": "REQ-API-004",
+      "milestone": "M2",
+      "criterion_number": 1,
+      "criterion_text": "Native requests identify platform/client version under an agreed contract; minimum/recommended-version, maintenance and feature-disabled responses have deterministic test fixtures.",
+      "criterion_sha256": "1debc651529da3eb23cf6decfad7cee9771c40f179b884d12952b4088e92e15d",
+      "implementation": "Open",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/api-contracts-003-review.md",
+        "../qa/third-friendly020-http-independent-review.md"
+      ],
+      "scope_and_remaining": "Minimum-client/maintenance/platform contract has not been delivered."
+    },
+    {
+      "criterion_id": "TASK-012-AC2",
+      "task_id": "TASK-012",
+      "task_title": "Handle versions, maintenance and API compatibility",
+      "requirement_id": "REQ-API-004",
+      "milestone": "M2",
+      "criterion_number": 2,
+      "criterion_text": "Stale expected career versions reject without partial mutation and return enough safe information for refresh; older supported app contracts remain compatible across a test deployment.",
+      "criterion_sha256": "1d1c24f70ed5bc74a0f75ebb7456b602c53577c1b7f05e639e42ce05bc91f1af",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/api-contracts-003-review.md",
+        "../qa/third-friendly020-http-independent-review.md"
+      ],
+      "scope_and_remaining": "Version conflicts reject in scoped operations; supported-version deployment compatibility remains."
+    },
+    {
+      "criterion_id": "TASK-012-AC3",
+      "task_id": "TASK-012",
+      "task_title": "Handle versions, maintenance and API compatibility",
+      "requirement_id": "REQ-API-004",
+      "milestone": "M2",
+      "criterion_number": 3,
+      "criterion_text": "iOS displays actionable maintenance/update/conflict states without losing accepted results or retrying an unconfirmed mutation.",
+      "criterion_sha256": "169863e6b966e21eaf6dcf7119d142641afe94273f227d55ab5acbe7dd460141",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/api-contracts-003-review.md",
+        "../qa/third-friendly020-http-independent-review.md"
+      ],
+      "scope_and_remaining": "Scoped uncertainty UI exists; maintenance/update/feature-disable flows remain."
+    },
+    {
+      "criterion_id": "TASK-013-AC1",
+      "task_id": "TASK-013",
+      "task_title": "Enforce single-command and unknown-outcome recovery",
+      "requirement_id": "REQ-API-005",
+      "milestone": "M2",
+      "criterion_number": 1,
+      "criterion_text": "Repeated taps and retries cannot duplicate match settlement, transfer/contract/finance/training changes, debit or entitlement; controls show operation-specific pending/completed feedback.",
+      "criterion_sha256": "6d8bae4f0bef084051f4fd9333d302dcb1e92f24ab8b114e62d256bf41813594",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/pending-match021-actual-independent-review.md",
+        "../qa/financial-socket-loss-review.md",
+        "../qa/native-command-admission-review.md"
+      ],
+      "scope_and_remaining": "Single-command admission covers connected families; transfer/training/commerce native writes remain gated."
+    },
+    {
+      "criterion_id": "TASK-013-AC2",
+      "task_id": "TASK-013",
+      "task_title": "Enforce single-command and unknown-outcome recovery",
+      "requirement_id": "REQ-API-005",
+      "milestone": "M2",
+      "criterion_number": 2,
+      "criterion_text": "Inject a lost response after server commit: further mutations block, Refresh Saved Career reads the authoritative saved version without resubmitting the prior action or consuming a load credit, and the UI reconciles the actual result.",
+      "criterion_sha256": "331959189cc98d70188b4f235ebf3f3caab506b886b8877c9fac077128b68ff9",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/pending-match021-actual-independent-review.md",
+        "../qa/financial-socket-loss-review.md",
+        "../qa/native-command-admission-review.md"
+      ],
+      "scope_and_remaining": "Actual headless lost-response/process proof passes; installed UI and all command families remain."
+    },
+    {
+      "criterion_id": "TASK-013-AC3",
+      "task_id": "TASK-013",
+      "task_title": "Enforce single-command and unknown-outcome recovery",
+      "requirement_id": "REQ-API-005",
+      "milestone": "M2",
+      "criterion_number": 3,
+      "criterion_text": "Inject failure before commit and stale conflict: no partial squad/ledger/version advance; a deliberate retry is permitted only after outcome reconciliation. Cancelled/timeout requests never imply rollback of a server commit.",
+      "criterion_sha256": "2215f933cbdbb9a29b39e613e27def8c0b78fb3ff1d65e044dfa7acadb911564",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/pending-match021-actual-independent-review.md",
+        "../qa/financial-socket-loss-review.md",
+        "../qa/native-command-admission-review.md"
+      ],
+      "scope_and_remaining": "Before-forward/rollback/stale probes pass for scoped families; broader command/retry matrix remains."
+    },
+    {
+      "criterion_id": "TASK-014-AC1",
+      "task_id": "TASK-014",
+      "task_title": "Deliver private save library and credit-correct saves",
+      "requirement_id": "REQ-COM-001",
+      "milestone": "M2",
+      "criterion_number": 1,
+      "criterion_text": "List/create/load/delete only owned careers; deletion needs in-app confirmation and never exposes another account's identifiers; last saved/play time and failure/retry states are visible.",
+      "criterion_sha256": "c77dc2e68dcaa9903017c33edc3ba7d38725524ba9d4974204a486b7cb91fc47",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/apple014-signed-http-review.md",
+        "../qa/api008-load-receipt-review.md",
+        "../qa/native-load-wire-review.md",
+        "../qa/native-gui024-independent-review.md"
+      ],
+      "scope_and_remaining": "Owned library/load exists; create/delete and full metadata/retry UI remain gated."
+    },
+    {
+      "criterion_id": "TASK-014-AC2",
+      "task_id": "TASK-014",
+      "task_title": "Deliver private save library and credit-correct saves",
+      "requirement_id": "REQ-COM-001",
+      "milestone": "M2",
+      "criterion_number": 2,
+      "criterion_text": "New eligible Apple app registration receives500 load-game credits once through the server account/wallet/grant transaction; no purchase is needed to begin, existing balances are not reset and no implicit retroactive grant applies. Fresh new wallet is500; first successful ordinary limited load is499, unless unlimited applies. Zero-credit/unlimited cases follow current services; autosave/manual save/free saved-state refresh/training do not consume load credits.",
+      "criterion_sha256": "742a6d8ede95487c87abfe9831c78f7084cb583a07f3b0d8b9decfc388994657",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/apple014-signed-http-review.md",
+        "../qa/api008-load-receipt-review.md",
+        "../qa/native-load-wire-review.md",
+        "../qa/native-gui024-independent-review.md"
+      ],
+      "scope_and_remaining": "New-only500, ordinary499, free refresh and unlimited/zero-credit checks pass; every autosave/manual-save/training no-debit case is not directly evidenced."
+    },
+    {
+      "criterion_id": "TASK-014-AC3",
+      "task_id": "TASK-014",
+      "task_title": "Deliver private save library and credit-correct saves",
+      "requirement_id": "REQ-COM-001",
+      "milestone": "M2",
+      "criterion_number": 3,
+      "criterion_text": "Duplicate/concurrent registration callbacks, returning sign-in/reinstall/device change and failed grant cannot multiply or partially commit the500 allocation. Failed/duplicate/unknown loads do not double-debit; use attributable operation receipts rather than balance inference. Corrupted/newest or migrated-save fixtures retain supported recovery and schema/data version rather than overwriting a good save.",
+      "criterion_sha256": "96e46272949fe06692b6e7b3c36081a8dc6431aff310d0106db08e841bc2076c",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/apple014-signed-http-review.md",
+        "../qa/api008-load-receipt-review.md",
+        "../qa/native-load-wire-review.md",
+        "../qa/native-gui024-independent-review.md"
+      ],
+      "scope_and_remaining": "Duplicate/unknown load recovery is proven; migrated/corrupt-newest saved-career recovery remains."
+    },
+    {
+      "criterion_id": "TASK-015-AC1",
+      "task_id": "TASK-015",
+      "task_title": "Create careers using the complete current football world",
+      "requirement_id": "REQ-GAME-001",
+      "milestone": "M2",
+      "criterion_number": 1,
+      "criterion_text": "Quick Start deterministically chooses a Premier club; Choose Club exposes only playable England/Europe divisions including Euro Super League, with names and reputation, not internal IDs.",
+      "criterion_sha256": "1778548039ef296eb86fab7bb06709081a7600d53008718eb4eb17ad591aa2d3",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "world-parity-evidence.json",
+        "../qa/evidence/captured-world-policy-review.json",
+        "../qa/evidence/bug002-fixed-candidate.json"
+      ],
+      "scope_and_remaining": "Quick Start/Choose Club commands are not enabled natively."
+    },
+    {
+      "criterion_id": "TASK-015-AC2",
+      "task_id": "TASK-015",
+      "task_title": "Create careers using the complete current football world",
+      "requirement_id": "REQ-GAME-001",
+      "milestone": "M2",
+      "criterion_number": 2,
+      "criterion_text": "New state starts Season 1 Week 1 with current imported identities, squads, seed/data versions, managers/chairmen, club strips, opening budgets and four friendlies; no independent iOS world generation changes these values.",
+      "criterion_sha256": "f7d8cbae637212126d73b5d7a96139fcdac31b7e707aa8499a59faf082ca29d3",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "world-parity-evidence.json",
+        "../qa/evidence/captured-world-policy-review.json",
+        "../qa/evidence/bug002-fixed-candidate.json"
+      ],
+      "scope_and_remaining": "Imported world/seed generation is reused; complete native career creation remains gated."
+    },
+    {
+      "criterion_id": "TASK-015-AC3",
+      "task_id": "TASK-015",
+      "task_title": "Create careers using the complete current football world",
+      "requirement_id": "REQ-GAME-001",
+      "milestone": "M2",
+      "criterion_number": 3,
+      "criterion_text": "Initial world has exactly16 clubs in each of Premier League, Championship, League One, League Two and Euro Super League (80 playable), matching captured next-world-v1.json/WorldFactory. Current SeasonMovement/SeasonEngine, not historical20/24 counts, control movement; non-playable countries do not become new leagues and world resources remain checksum/version bound.",
+      "criterion_sha256": "995cad18d5e8b05cd86d67e2ff3732f1b28b9212428eb176dc7da11a49ad5fe6",
+      "implementation": "Complete",
+      "verification": "Complete",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "world-parity-evidence.json",
+        "../qa/evidence/captured-world-policy-review.json",
+        "../qa/evidence/bug002-fixed-candidate.json"
+      ],
+      "scope_and_remaining": "Captured80-playable/five16-club world and corrected current movement policy are explicitly verified."
+    },
+    {
+      "criterion_id": "TASK-016-AC1",
+      "task_id": "TASK-016",
+      "task_title": "Deliver Office and exact Continue routing",
+      "requirement_id": "REQ-GAME-002",
+      "milestone": "M2",
+      "criterion_number": 1,
+      "criterion_text": "Office shows next fixture/action, tactical/formation/team-value summary, unit labels, cash/available transfers/overdraft and job/retirement inbox context.",
+      "criterion_sha256": "8e35b4c42356a650918f7209d370f1d8f22fb6e75e78f3d85b6181226b55837f",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-journey.md",
+        "../qa/third-friendly020-client-independent-review.md"
+      ],
+      "scope_and_remaining": "Office code reused and controlled actual Office observed; all job/retirement inbox combinations remain."
+    },
+    {
+      "criterion_id": "TASK-016-AC2",
+      "task_id": "TASK-016",
+      "task_title": "Deliver Office and exact Continue routing",
+      "requirement_id": "REQ-GAME-002",
+      "milestone": "M2",
+      "criterion_number": 2,
+      "criterion_text": "With competing fixture queues, Continue prioritizes explicit job offer, unemployed approach, unemployed week, incoming transfers, combined renewals/academy reviews, personal talks, summer training then fixture; each fixture case names destination before acting.",
+      "criterion_sha256": "62552670d14a4fe0602873153355cdb44bdb318a9b63c17bb136bd779c3151cb",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-journey.md",
+        "../qa/third-friendly020-client-independent-review.md"
+      ],
+      "scope_and_remaining": "Renewal/academy routing works; all higher-priority job/incoming/training cases remain."
+    },
+    {
+      "criterion_id": "TASK-016-AC3",
+      "task_id": "TASK-016",
+      "task_title": "Deliver Office and exact Continue routing",
+      "requirement_id": "REQ-GAME-002",
+      "milestone": "M2",
+      "criterion_number": 3,
+      "criterion_text": "Employed unsolicited approaches do not interrupt Continue; no decision timer silently accepts offers/renewals/trialist choices, and navigation cannot issue conflicting commands while saving.",
+      "criterion_sha256": "be523a98143d6580a5d445fa73a56a35f0283d708fafd2e38913955a58b5b29e",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-journey.md",
+        "../qa/third-friendly020-client-independent-review.md"
+      ],
+      "scope_and_remaining": "Explicit timers/pending guards tested; all approach/saving/navigation combinations remain."
+    },
+    {
+      "criterion_id": "TASK-017-AC1",
+      "task_id": "TASK-017",
+      "task_title": "Deliver squad dossiers and protected qualitative knowledge",
+      "requirement_id": "REQ-GAME-003",
+      "milestone": "M2",
+      "criterion_number": 1,
+      "criterion_text": "Ability/skill words use exactly None/Terrible/Bad/Not bad/Good/Very good/Excellent/Superb/Supremo/Ace; suitability uses Natural/Accomplished/Competent/Makeshift/Unsuitable; no raw ratings/potential/IDs/protected flags appear in visible or accessible copy.",
+      "criterion_sha256": "ad25422992d117522dd13c74fb7ee5b71559848efd978ff37b1d877643adcdd6",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/squadPresentation.ts",
+        "../../app/client/src/game/qualitativeSkills.ts"
+      ],
+      "scope_and_remaining": "Exact qualitative vocabulary is reused; full accessible-copy secret scan remains."
+    },
+    {
+      "criterion_id": "TASK-017-AC2",
+      "task_id": "TASK-017",
+      "task_title": "Deliver squad dossiers and protected qualitative knowledge",
+      "requirement_id": "REQ-GAME-003",
+      "milestone": "M2",
+      "criterion_number": 2,
+      "criterion_text": "Squad/dossier shows position, age, transfer value, fitness/injury/suspension, confidence/form, contract and full named skill bars, including specialist penalty/free-kick/keeper skills; broad/exact filters and canonical position/name ordering work.",
+      "criterion_sha256": "08f1ef3d1591d42ad4f880371d42315fe8e9cd88ae9bf7ec0356f174226cf84d",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/squadPresentation.ts",
+        "../../app/client/src/game/qualitativeSkills.ts"
+      ],
+      "scope_and_remaining": "Dossiers/filters implemented; complete native field/order coverage remains."
+    },
+    {
+      "criterion_id": "TASK-017-AC3",
+      "task_id": "TASK-017",
+      "task_title": "Deliver squad dossiers and protected qualitative knowledge",
+      "requirement_id": "REQ-GAME-003",
+      "milestone": "M2",
+      "criterion_number": 3,
+      "criterion_text": "Reopening a profile does not reroll assessment; current confidence and elite valuation fixtures yield the same saved assessment/value across web and Apple, and missing display names use public fallback wording rather than Club {id}.",
+      "criterion_sha256": "b1c077c6a1a1b494d773ff8e05d14c01dab14f939c03a99165c651834e98f3d5",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/squadPresentation.ts",
+        "../../app/client/src/game/qualitativeSkills.ts"
+      ],
+      "scope_and_remaining": "Deterministic assessment logic is reused; cross-platform elite/missing-name cases remain."
+    },
+    {
+      "criterion_id": "TASK-018-AC1",
+      "task_id": "TASK-018",
+      "task_title": "Deliver exact-slot XI/bench selection on touch and pointer",
+      "requirement_id": "REQ-GAME-004",
+      "milestone": "M2",
+      "criterion_number": 1,
+      "criterion_text": "Player-then-shirt and shirt-then-player produce the same assignment; selection guide/fit text and Cancel Selection reflect state; bench assignment remains player-first; opening Details alone never changes XI.",
+      "criterion_sha256": "de7cb281f868fc0c48daf401cd13339acbd21a0ae6b73d83ee3613cc4422b267",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/third-friendly020-client-independent-review.md",
+        "../qa/native-gui024-journey.md",
+        "../../app/client/src/game/lineupSelection.ts"
+      ],
+      "scope_and_remaining": "Actual selection/advice used; all shirt-first/player-first/Details/cancel paths remain."
+    },
+    {
+      "criterion_id": "TASK-018-AC2",
+      "task_id": "TASK-018",
+      "task_title": "Deliver exact-slot XI/bench selection on touch and pointer",
+      "requirement_id": "REQ-GAME-004",
+      "milestone": "M2",
+      "criterion_number": 2,
+      "criterion_text": "Pointer drag swaps exact shirt/bench slots; non-drag keyboard/touch alternatives give the same result; starter and bench never duplicate; eleven distinct available starters/GK constraints block invalid kick-off with named cause.",
+      "criterion_sha256": "969f080384e62849e4030556a273638a6661b1ab51fb058cac566df2473b6323",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/third-friendly020-client-independent-review.md",
+        "../qa/native-gui024-journey.md",
+        "../../app/client/src/game/lineupSelection.ts"
+      ],
+      "scope_and_remaining": "Distinct XI guard exists; full drag/keyboard/touch equivalence remains."
+    },
+    {
+      "criterion_id": "TASK-018-AC3",
+      "task_id": "TASK-018",
+      "task_title": "Deliver exact-slot XI/bench selection on touch and pointer",
+      "requirement_id": "REQ-GAME-004",
+      "milestone": "M2",
+      "criterion_number": 3,
+      "criterion_text": "Five bench places exist; empty bench/severe non-GK mismatches yield advice rather than blocking an otherwise valid XI; injured/suspended/reserve players are excluded and assigned role labels remain visible.",
+      "criterion_sha256": "98c8a898d015293dd58f0314c870ab98423aa53072f2e5bc1e01e3e710df9193",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/third-friendly020-client-independent-review.md",
+        "../qa/native-gui024-journey.md",
+        "../../app/client/src/game/lineupSelection.ts"
+      ],
+      "scope_and_remaining": "Bench rules implemented; severe-mismatch/empty-bench and all availability cases remain."
+    },
+    {
+      "criterion_id": "TASK-019-AC1",
+      "task_id": "TASK-019",
+      "task_title": "Preserve formations, seven tactics and deterministic coherence",
+      "requirement_id": "REQ-GAME-005",
+      "milestone": "M2",
+      "criterion_number": 1,
+      "criterion_text": "Every captured FormationName ID/slot is retained, including all CF/DM/AM/diamond/winger and back-five variants; paired ST/CF and CM↔AM/DM suitability follows source without changing natural position.",
+      "criterion_sha256": "b4b5b261170de4d1c984770c638d936c65a6ff98cbadd7bbd47c25a2f717a6fc",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/third-friendly020-native-independent-review.md",
+        "../../app/client/src/game/teamTactics.ts",
+        "../../app/client/src/game/formationLayout.ts"
+      ],
+      "scope_and_remaining": "Formation and pair tables reused; all formation/suitability native cases remain."
+    },
+    {
+      "criterion_id": "TASK-019-AC2",
+      "task_id": "TASK-019",
+      "task_title": "Preserve formations, seven tactics and deterministic coherence",
+      "requirement_id": "REQ-GAME-005",
+      "milestone": "M2",
+      "criterion_number": 2,
+      "criterion_text": "Team instructions preserve all seven paired keys and personal inherit/override values; confirmed submission matches UI and does not expose hidden numeric modifiers.",
+      "criterion_sha256": "5b2cd6714271b84f9147af33fe37c58598a1944af26a8dff8355924c8740f71d",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/third-friendly020-native-independent-review.md",
+        "../../app/client/src/game/teamTactics.ts",
+        "../../app/client/src/game/formationLayout.ts"
+      ],
+      "scope_and_remaining": "Seven tactics/personal intent is hashed and tested; complete UI submission combinations remain."
+    },
+    {
+      "criterion_id": "TASK-019-AC3",
+      "task_id": "TASK-019",
+      "task_title": "Preserve formations, seven tactics and deterministic coherence",
+      "requirement_id": "REQ-GAME-005",
+      "milestone": "M2",
+      "criterion_number": 3,
+      "criterion_text": "Identical seed/input reproduces the tactical profile/result; passive 3-4-3 versus supported sample, lone-CF long service, incompatible line/press/offside and back-five cases retain current deterministic coherence effects; no independent iOS simulation.",
+      "criterion_sha256": "659d2bef05caffaf42800f4d66d0e152d3bab4d9aa1c0c6d37414aff42bbcbbc",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/third-friendly020-native-independent-review.md",
+        "../../app/client/src/game/teamTactics.ts",
+        "../../app/client/src/game/formationLayout.ts"
+      ],
+      "scope_and_remaining": "Authoritative engine reused; all listed coherence samples remain unverified on native path."
+    },
+    {
+      "criterion_id": "TASK-020-AC1",
+      "task_id": "TASK-020",
+      "task_title": "Deliver assistant selection explanations and durable drafts",
+      "requirement_id": "REQ-GAME-006",
+      "milestone": "M2",
+      "criterion_number": 1,
+      "criterion_text": "Assistant selects eleven unique eligible starters plus balanced five-player cover including keeper where available, weighing actual current fitness/role/skill logic; player can edit any choice.",
+      "criterion_sha256": "b80bb8847b6f81d594cb09642c030ef1a5cb27b6b07ed3b2c2de26716b448141",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-journey.md",
+        "../../app/client/src/game/squadAdvice.ts",
+        "../../app/client/src/game/PlayerGame.tsx"
+      ],
+      "scope_and_remaining": "Assistant is actually used; full eligibility/cover boundary matrix remains."
+    },
+    {
+      "criterion_id": "TASK-020-AC2",
+      "task_id": "TASK-020",
+      "task_title": "Deliver assistant selection explanations and durable drafts",
+      "requirement_id": "REQ-GAME-006",
+      "milestone": "M2",
+      "criterion_number": 2,
+      "criterion_text": "Why the Assistant Chose This XI shows role/fitness/skill with strongest alternatives and warnings for readiness/confidence/overconfidence; advice is not presented as guaranteed truth.",
+      "criterion_sha256": "7951e7073e05258f0e9a58f969e4b928a00548a39ab3c14587c46abe9356e9b8",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-journey.md",
+        "../../app/client/src/game/squadAdvice.ts",
+        "../../app/client/src/game/PlayerGame.tsx"
+      ],
+      "scope_and_remaining": "Advice panel exists; all warnings/alternatives native cases remain."
+    },
+    {
+      "criterion_id": "TASK-020-AC3",
+      "task_id": "TASK-020",
+      "task_title": "Deliver assistant selection explanations and durable drafts",
+      "requirement_id": "REQ-GAME-006",
+      "milestone": "M2",
+      "criterion_number": 3,
+      "criterion_text": "Save Draft restores formation, XI/bench as supported, seven instructions and personal overrides on the intended career/device; account/career switch cannot leak another draft.",
+      "criterion_sha256": "7be1f12e3a426d400a6a6b1a0308755ad1ff83fb92a141c60e23a7a3e3aea630",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-journey.md",
+        "../../app/client/src/game/squadAdvice.ts",
+        "../../app/client/src/game/PlayerGame.tsx"
+      ],
+      "scope_and_remaining": "Native durable Save Draft/account-switch behavior remains gated."
+    },
+    {
+      "criterion_id": "TASK-021-AC1",
+      "task_id": "TASK-021",
+      "task_title": "Integrate authoritative match submission and report contract",
+      "requirement_id": "REQ-API-006",
+      "milestone": "M2",
+      "criterion_number": 1,
+      "criterion_text": "Same seed/version/pre-match command yields the same result and final seed for Full Text and Instant; outcome is committed before replay and cannot be supplied by client.",
+      "criterion_sha256": "48f656776a8e0533dc16e4d5f8a0973b2247dd0fc977624c63df5a4a78f9c83b",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/third-friendly020-native-wire-independent-review.md",
+        "../qa/pending-match021-actual-independent-review.md",
+        "../../app/client/src/game/MatchViewer.tsx"
+      ],
+      "scope_and_remaining": "Friendly server generation precedes replay; all Full Text/Instant families and deterministic equality remain."
+    },
+    {
+      "criterion_id": "TASK-021-AC2",
+      "task_id": "TASK-021",
+      "task_title": "Integrate authoritative match submission and report contract",
+      "requirement_id": "REQ-API-006",
+      "milestone": "M2",
+      "criterion_number": 2,
+      "criterion_text": "Report/event/frame schema retains stable action/player identities, packed/unpacked frames, resolved kits/stadium, timeline/statistics, ordinary score and separate shootout score; accepted goal events reconcile to ordinary score.",
+      "criterion_sha256": "90c8a742b4770f7f58fa69a4855f66f78a24d6a06c3e28dc75eac2307839cf0a",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/third-friendly020-native-wire-independent-review.md",
+        "../qa/pending-match021-actual-independent-review.md",
+        "../../app/client/src/game/MatchViewer.tsx"
+      ],
+      "scope_and_remaining": "Full/compact identities/frames verified for scoped friendlies; complete schema/score/shootout matrix remains."
+    },
+    {
+      "criterion_id": "TASK-021-AC3",
+      "task_id": "TASK-021",
+      "task_title": "Integrate authoritative match submission and report contract",
+      "requirement_id": "REQ-API-006",
+      "milestone": "M2",
+      "criterion_number": 3,
+      "criterion_text": "Old reports without newer frame/identity fields use readable deterministic fallback; malformed/unowned/stale fixture commands fail without settlement. Contract fixtures include both new/old versions.",
+      "criterion_sha256": "24b0d2f7b7bf534928a35667f938a5ccea394da0cac7edf6ec5ebf6555f3356b",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/third-friendly020-native-wire-independent-review.md",
+        "../qa/pending-match021-actual-independent-review.md",
+        "../../app/client/src/game/MatchViewer.tsx"
+      ],
+      "scope_and_remaining": "Readable compact fallback exists; all legacy-report malformed/unowned fixture variants remain."
+    },
+    {
+      "criterion_id": "TASK-022-AC1",
+      "task_id": "TASK-022",
+      "task_title": "Deliver pitch, stadium variants and whole/follow cameras",
+      "requirement_id": "REQ-VIS-002",
+      "milestone": "M3",
+      "criterion_number": 1,
+      "criterion_text": "Day/night small/medium/large stadiums use report capacity/variant and stable 1–3 fallback; gold frame, stands/crowds/roofs/aisles/lights, markings/nets and specified turf colours/insets match visual §6.",
+      "criterion_sha256": "42dd00be5b7f1903e1652193137a5bcd1e895096fdc3b5fcb85310b2cee7ec8f",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../qa/native-gui024-journey.md",
+        "../../app/client/src/game/RetroStadium.tsx"
+      ],
+      "scope_and_remaining": "Real pitch/stadium is watched; all sizes/day/night/reference geometry remains."
+    },
+    {
+      "criterion_id": "TASK-022-AC2",
+      "task_id": "TASK-022",
+      "task_title": "Deliver pitch, stadium variants and whole/follow cameras",
+      "requirement_id": "REQ-VIS-002",
+      "milestone": "M3",
+      "criterion_number": 2,
+      "criterion_text": "Whole camera defaults on; Follow uses 1.35 scale/current translation without losing action/ball readability; 22 players are represented whenever framing permits and no camera command changes result.",
+      "criterion_sha256": "07ed44b0bbba6e67b9b2172b3f407772a8ae829e95a580d6798dad2bc4d80c1c",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../qa/native-gui024-journey.md",
+        "../../app/client/src/game/RetroStadium.tsx"
+      ],
+      "scope_and_remaining": "Whole/follow reused; all framing/camera-result invariance cases remain."
+    },
+    {
+      "criterion_id": "TASK-022-AC3",
+      "task_id": "TASK-022",
+      "task_title": "Deliver pitch, stadium variants and whole/follow cameras",
+      "requirement_id": "REQ-VIS-002",
+      "milestone": "M3",
+      "criterion_number": 3,
+      "criterion_text": "Phone height/safe-area overrides avoid a forced 510px overflow; matched images show each stadium/day/night/camera case and document necessary native geometry differences.",
+      "criterion_sha256": "4269171a90f0faecdd575737cba3461a6d4e37f25b04152ff60f59b43e89ed42",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../qa/native-gui024-journey.md",
+        "../../app/client/src/game/RetroStadium.tsx"
+      ],
+      "scope_and_remaining": "Mobile code exists; complete matched phone/native camera matrix remains."
+    },
+    {
+      "criterion_id": "TASK-023-AC1",
+      "task_id": "TASK-023",
+      "task_title": "Deliver retro footballers, curated kits and Classic option",
+      "requirement_id": "REQ-VIS-003",
+      "milestone": "M3",
+      "criterion_number": 1,
+      "criterion_text": "Retro is default and Classic preference remains available; reference 30×38 wrapper, 20×29 figure, seven-pixel head, block limbs/boots/shadow, facing/depth/anchor and <=520px 0.78 scale remain recognizable in matched captures.",
+      "criterion_sha256": "686b95db6735e6d0990510982e33600284f8a3eea4003db6afc17e67d2428ff4",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/RetroMatchPlayer.tsx",
+        "../../app/client/src/game/retroStadiumPresentation.ts"
+      ],
+      "scope_and_remaining": "Retro/Classic source reused; exact dimensions across matched captures remain."
+    },
+    {
+      "criterion_id": "TASK-023-AC2",
+      "task_id": "TASK-023",
+      "task_title": "Deliver retro footballers, curated kits and Classic option",
+      "requirement_id": "REQ-VIS-003",
+      "milestone": "M3",
+      "criterion_number": 2,
+      "criterion_text": "Kits follow captured ClubColourResolver/report data for home/away/third/goalkeeper/shorts and all eleven patterns; away clash/fallback and renamed-club source identity are preserved without client re-resolution.",
+      "criterion_sha256": "077842465ba5cbd6b7dff369af854bc0077116b35f45cd4a68eb55616a2103c3",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/RetroMatchPlayer.tsx",
+        "../../app/client/src/game/retroStadiumPresentation.ts"
+      ],
+      "scope_and_remaining": "Kit resolver/report reuse exists; all patterns/clashes/renames remain unverified natively."
+    },
+    {
+      "criterion_id": "TASK-023-AC3",
+      "task_id": "TASK-023",
+      "task_title": "Deliver retro footballers, curated kits and Classic option",
+      "requirement_id": "REQ-VIS-003",
+      "milestone": "M3",
+      "criterion_number": 3,
+      "criterion_text": "Active/receiving rings differ; deterministic skin/hair/variant and current role/surname labeling remain stable through the same report; accessible player context stays readable.",
+      "criterion_sha256": "6e0c3ab5bbb469b18d587c75a8f57d39f8552ee46eaac59941e2c93b50048e7f",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/RetroMatchPlayer.tsx",
+        "../../app/client/src/game/retroStadiumPresentation.ts"
+      ],
+      "scope_and_remaining": "Stable figures/labels reused; complete accessible identity context matrix remains."
+    },
+    {
+      "criterion_id": "TASK-024-AC1",
+      "task_id": "TASK-024",
+      "task_title": "Deliver frame identity, movement and exact action pacing",
+      "requirement_id": "REQ-VIS-004",
+      "milestone": "M3",
+      "criterion_number": 1,
+      "criterion_text": "Packed/unpacked frame interpolation and legacy fallback keep ball flight/height and player identities coherent; a substituted outgoing player is never forced onto incoming frames and outcome reveal does not precede its action.",
+      "criterion_sha256": "24df4e2a6adb7adf6ee6f9748b31cda6f7c930d96188d00329ebb28957ad945a",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/retroMatchAnimation.ts",
+        "../../app/client/src/game/matchPlayback.ts"
+      ],
+      "scope_and_remaining": "Interpolation/identity code reused; all substitution/legacy/reveal cases remain."
+    },
+    {
+      "criterion_id": "TASK-024-AC2",
+      "task_id": "TASK-024",
+      "task_title": "Deliver frame identity, movement and exact action pacing",
+      "requirement_id": "REQ-VIS-004",
+      "milestone": "M3",
+      "criterion_number": 2,
+      "criterion_text": "Sprite cycles equal visual §8 table (run 240ms, ready 360, kick 300, tackle 320, celebrate 380, keeper dive 360/catch 420/beaten 520/celebrate 360) with stated stepped phases.",
+      "criterion_sha256": "bc30ab50031d3002265d67422a87ee7570341eb67b738c2472b226d0c23c6a49",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/retroMatchAnimation.ts",
+        "../../app/client/src/game/matchPlayback.ts"
+      ],
+      "scope_and_remaining": "Captured sprite timing constants reused; native phase timing not measured."
+    },
+    {
+      "criterion_id": "TASK-024-AC3",
+      "task_id": "TASK-024",
+      "task_title": "Deliver frame identity, movement and exact action pacing",
+      "requirement_id": "REQ-VIS-004",
+      "milestone": "M3",
+      "criterion_number": 3,
+      "criterion_text": "Action timing equals ordered visual §9 table: scoring/open-play penalty 4200ms or 2000 reduced, movement-wait 3200/2000, other critical 2000, routine 2000/speed or 120 reduced/Max. Fixed highlights are independent of speed; reveal scheduling meets agreed one-frame tolerance.",
+      "criterion_sha256": "e160b0b930e7170a1d9be84562828c0c4005df4a2154411fd6735fc560a0dac7",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/retroMatchAnimation.ts",
+        "../../app/client/src/game/matchPlayback.ts"
+      ],
+      "scope_and_remaining": "Scheduling constants reused; one-frame tolerance has not been measured."
+    },
+    {
+      "criterion_id": "TASK-025-AC1",
+      "task_id": "TASK-025",
+      "task_title": "Deliver goal announcement, net ripple and celebrations",
+      "requirement_id": "REQ-VIS-005",
+      "milestone": "M3",
+      "criterion_number": 1,
+      "criterion_text": "Goal sequence shows build-up/shot before accepted-score reveal, retro GOAL announcement, net reaction and cutaway before restart/period end; score increments exactly once through pause/filter/resume.",
+      "criterion_sha256": "fddcb63b687543400877ec875168c01f47e2d901d56c4ffd377f8af37167612b",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../qa/native-gui024-journey.md",
+        "../../app/client/src/game/RetroGoalCelebration.tsx"
+      ],
+      "scope_and_remaining": "Watched goals exist; pause/filter/resume once-only matrix remains."
+    },
+    {
+      "criterion_id": "TASK-025-AC2",
+      "task_id": "TASK-025",
+      "task_title": "Deliver goal announcement, net ripple and celebrations",
+      "requirement_id": "REQ-VIS-005",
+      "milestone": "M3",
+      "criterion_number": 2,
+      "criterion_text": "Cutaway uses matching scorer/teammate kits and close stand/crowd/lights; action ID deterministically selects knee-slide/jump-turn/arms-up-run/pile-on and direction.",
+      "criterion_sha256": "361d32370f9a28b7f996f1d0dd45858ae87fde8667c50fee0156cf9a51da2d74",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../qa/native-gui024-journey.md",
+        "../../app/client/src/game/RetroGoalCelebration.tsx"
+      ],
+      "scope_and_remaining": "Cutaway code retained; all deterministic celebration types/kits not compared."
+    },
+    {
+      "criterion_id": "TASK-025-AC3",
+      "task_id": "TASK-025",
+      "task_title": "Deliver goal announcement, net ripple and celebrations",
+      "requirement_id": "REQ-VIS-005",
+      "milestone": "M3",
+      "criterion_number": 3,
+      "criterion_text": "Correct scorer leads up to five outfield participants where available; keeper is excluded from outfield grouping; reduced motion retains labelled result without flashes/decorative motion.",
+      "criterion_sha256": "f4a9e4b51e5776b0ef98bcd5205029ba690759c97bab01577883c2de50fd905b",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../qa/native-gui024-journey.md",
+        "../../app/client/src/game/RetroGoalCelebration.tsx"
+      ],
+      "scope_and_remaining": "Participant/reduced-motion logic retained; full keeper/group variants remain."
+    },
+    {
+      "criterion_id": "TASK-026-AC1",
+      "task_id": "TASK-026",
+      "task_title": "Deliver penalties and separate shootout resolution",
+      "requirement_id": "REQ-VIS-006",
+      "milestone": "M3",
+      "criterion_number": 1,
+      "criterion_text": "Front-goal cutaway retains spot/net/taker/keeper/lifted ball; run-up ends .40, flight spans .40–.68 and keeper dive starts .46 over .20 progress, matching captured source staging.",
+      "criterion_sha256": "b74dc3ab7b11505ef531095b82c6fd608a35b2c6dd2b68279e3d5d3fce9a122d",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/RetroPenaltyCutaway.tsx"
+      ],
+      "scope_and_remaining": "Penalty geometry source retained; exact native staging not measured."
+    },
+    {
+      "criterion_id": "TASK-026-AC2",
+      "task_id": "TASK-026",
+      "task_title": "Deliver penalties and separate shootout resolution",
+      "requirement_id": "REQ-VIS-006",
+      "milestone": "M3",
+      "criterion_number": 2,
+      "criterion_text": "Scored/saved/wide/over/crossbar fixtures show distinct ball/keeper/result reveal and correct label, with no early final-score leak; normal and reduced timings follow TASK-024.",
+      "criterion_sha256": "11a28e0229900206c3f4c2e508ec08f13a5d2fd3f4a93932206fad8a1c4d1c33",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/RetroPenaltyCutaway.tsx"
+      ],
+      "scope_and_remaining": "Penalty variants source retained; all miss/reduced-timing native fixtures remain."
+    },
+    {
+      "criterion_id": "TASK-026-AC3",
+      "task_id": "TASK-026",
+      "task_title": "Deliver penalties and separate shootout resolution",
+      "requirement_id": "REQ-VIS-006",
+      "milestone": "M3",
+      "criterion_number": 3,
+      "criterion_text": "Shootout kicks and tie resolution display separately from normal/extra-time goals; replay, speed or resume cannot append a kick twice.",
+      "criterion_sha256": "1caf2b7c4afd668fc83efd2842cdb25b6ec5bfc5090fb0769567460d65f25e98",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/RetroPenaltyCutaway.tsx"
+      ],
+      "scope_and_remaining": "Shootout source exists; attributable native competitive settlement remains gated."
+    },
+    {
+      "criterion_id": "TASK-027-AC1",
+      "task_id": "TASK-027",
+      "task_title": "Deliver preview, teamsheets and complete playback controls",
+      "requirement_id": "REQ-GAME-007",
+      "milestone": "M3",
+      "criterion_number": 1,
+      "criterion_text": "Preview newspaper shows teams/form/expectation/fractional odds as assessment; Full Text displays confirmed XI/roles/qualitative ratings and competition/stage before explicit Start Match; Instant skips replay only by choice.",
+      "criterion_sha256": "59df95073593948d8655196ec3cce7143df53de648cca47477d49954e11ae653",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-journey.md",
+        "../qa/third-friendly020-client-independent-review.md",
+        "../../app/client/src/game/MatchViewer.tsx"
+      ],
+      "scope_and_remaining": "Actual preview/teamsheet/Start used; Full Text/Instant permutations remain."
+    },
+    {
+      "criterion_id": "TASK-027-AC2",
+      "task_id": "TASK-027",
+      "task_title": "Deliver preview, teamsheets and complete playback controls",
+      "requirement_id": "REQ-GAME-007",
+      "milestone": "M3",
+      "criterion_number": 2,
+      "criterion_text": "Play/Pause, 2×, 3×, Max(16), All/Promising/Major/Critical, Whole/Follow, Retro/Classic and text-only paths preserve event order/result and required decisions; no 0.5×/4× control is added solely from old spec.",
+      "criterion_sha256": "c52259de820847eb83828c8b69b1d1599890ee001d1d50a250086fe2eb884dde",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-journey.md",
+        "../qa/third-friendly020-client-independent-review.md",
+        "../../app/client/src/game/MatchViewer.tsx"
+      ],
+      "scope_and_remaining": "Playback controls retained/watched subset; every filter/style/text path remains."
+    },
+    {
+      "criterion_id": "TASK-027-AC3",
+      "task_id": "TASK-027",
+      "task_title": "Deliver preview, teamsheets and complete playback controls",
+      "requirement_id": "REQ-GAME-007",
+      "milestone": "M3",
+      "criterion_number": 3,
+      "criterion_text": "Score/minute/controls stay in mobile bottom strip while scrolling, Return to Match appears for panels, club navigation stays locked, commentary/semantic text remains complete without announcing each frame.",
+      "criterion_sha256": "df1d3f573fa74ae52081d30451985deac5ee5d6c7cfaf91b20594332a68d4d80",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-journey.md",
+        "../qa/third-friendly020-client-independent-review.md",
+        "../../app/client/src/game/MatchViewer.tsx"
+      ],
+      "scope_and_remaining": "Native mobile gameplay watched; all scroll/panel/semantic accessibility cases remain."
+    },
+    {
+      "criterion_id": "TASK-028-AC1",
+      "task_id": "TASK-028",
+      "task_title": "Deliver batch-semantic live changes and injury decisions",
+      "requirement_id": "REQ-GAME-008",
+      "milestone": "M3",
+      "criterion_number": 1,
+      "criterion_text": "Opening tactics/substitutions pauses; formation, all seven tactics and active-role swaps update replay/managed saved state using current contract, with honest text that neither generated past nor future result is rerolled.",
+      "criterion_sha256": "f02d8af88d7298b38ec47336e86a04ac93115ab328b498ac630ed14b168e3b1a",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-journey.md",
+        "../qa/api-contracts-003-review.md",
+        "../../app/client/src/game/PlayerGame.tsx"
+      ],
+      "scope_and_remaining": "Replay-management source retained; full native attributable tactical/substitution contract not integrated."
+    },
+    {
+      "criterion_id": "TASK-028-AC2",
+      "task_id": "TASK-028",
+      "task_title": "Deliver batch-semantic live changes and injury decisions",
+      "requirement_id": "REQ-GAME-008",
+      "milestone": "M3",
+      "criterion_number": 2,
+      "criterion_text": "Managed injury pauses and identifies outgoing injured player; opponent injury stays commentary-only; after three changes notify and expose tactical reorganization; fourth substitution is rejected and only named bench players enter.",
+      "criterion_sha256": "831a3aadcebf7859cf037db3689c93a492a1693e36313da6ee711aaaf5b9f4e8",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-journey.md",
+        "../qa/api-contracts-003-review.md",
+        "../../app/client/src/game/PlayerGame.tsx"
+      ],
+      "scope_and_remaining": "Actual managed injury handling observed; opponent/three-used/fourth-reject matrix remains."
+    },
+    {
+      "criterion_id": "TASK-028-AC3",
+      "task_id": "TASK-028",
+      "task_title": "Deliver batch-semantic live changes and injury decisions",
+      "requirement_id": "REQ-GAME-008",
+      "milestone": "M3",
+      "criterion_number": 3,
+      "criterion_text": "Match has at most three injury events; interrupted managed decision remains pending after return; close/resume respects pre-panel playback state without duplicate command/reveal.",
+      "criterion_sha256": "b8ccfe1f5438c1ff34627b24d83a5f370d0be4ba74de0e1e1e02b0a6cf631a78",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-journey.md",
+        "../qa/api-contracts-003-review.md",
+        "../../app/client/src/game/PlayerGame.tsx"
+      ],
+      "scope_and_remaining": "Source guards retained; interruption/pre-panel state/three-event coverage remains."
+    },
+    {
+      "criterion_id": "TASK-029-AC1",
+      "task_id": "TASK-029",
+      "task_title": "Deliver sound, lifecycle checkpoints and preferences",
+      "requirement_id": "REQ-PLAT-005",
+      "milestone": "M3",
+      "criterion_number": 1,
+      "criterion_text": "Effects/Crowd/Music start off and toggle independently, using source-original synth/crowd/chiptune behavior; mute/background/audio interruption/route change stop sound without overlapping contexts across three matches.",
+      "criterion_sha256": "01c99d36270fb1beaf20875659bbc029cc7e2147b7bb3eda9415197e2bc8a46b",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/pending-match021-actual-independent-review.md",
+        "../qa/native-gui024-journey.md",
+        "../../app/client/src/game/playbackPreference.ts"
+      ],
+      "scope_and_remaining": "No native three-match audio/interruption/route-change proof."
+    },
+    {
+      "criterion_id": "TASK-029-AC2",
+      "task_id": "TASK-029",
+      "task_title": "Deliver sound, lifecycle checkpoints and preferences",
+      "requirement_id": "REQ-PLAT-005",
+      "milestone": "M3",
+      "criterion_number": 2,
+      "criterion_text": "Background/lock/process-death recovery retains coherent report/cursor/reveal/progress/panel as supported by agreed checkpoint contract and reconciles unknown writes before further mutations; no resubmit/duplicate goal/ledger settlement.",
+      "criterion_sha256": "023b97522934666a497ccf930d8b28782903b6bea2bd636e73ba846643139a78",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/pending-match021-actual-independent-review.md",
+        "../qa/native-gui024-journey.md",
+        "../../app/client/src/game/playbackPreference.ts"
+      ],
+      "scope_and_remaining": "Completed restore and headless pending-write faults pass; full replay cursor/audio/panel lifecycle remains."
+    },
+    {
+      "criterion_id": "TASK-029-AC3",
+      "task_id": "TASK-029",
+      "task_title": "Deliver sound, lifecycle checkpoints and preferences",
+      "requirement_id": "REQ-PLAT-005",
+      "milestone": "M3",
+      "criterion_number": 3,
+      "criterion_text": "Persist deliberately documented preferences for speed/camera/filter/text-only/style/audio/large text/reduced motion; reduced mode removes sprite/crowd/camera decorative motion and rapid flashing while preserving readable event results.",
+      "criterion_sha256": "36bab787638f7df5714403a036bd4a481bb7e4ff892decc9f532da219ed064d9",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/pending-match021-actual-independent-review.md",
+        "../qa/native-gui024-journey.md",
+        "../../app/client/src/game/playbackPreference.ts"
+      ],
+      "scope_and_remaining": "Preferences source exists; complete durable preference/accessibility behavior remains."
+    },
+    {
+      "criterion_id": "TASK-030-AC1",
+      "task_id": "TASK-030",
+      "task_title": "Deliver compact full-time summaries and safe Continue",
+      "requirement_id": "REQ-GAME-009",
+      "milestone": "M3",
+      "criterion_number": 1,
+      "criterion_text": "Routine Full Text and Instant show Full Time/Instant Result respectively with newspaper expanded and statistics/ratings/assistant/relevant standings optional; pale text/gold score remain readable.",
+      "criterion_sha256": "e90b76c3a8431dfff19c9521d6d9918937584426e099e7c482d543812b71e774",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-journey.md",
+        "../qa/financial-socket-loss-review.md",
+        "../qa/native-weekly018-client-review.md",
+        "../qa/native-decision018-client-review.md"
+      ],
+      "scope_and_remaining": "Real full/compact results exist; Full Text/Instant/all optional panels remain."
+    },
+    {
+      "criterion_id": "TASK-030-AC2",
+      "task_id": "TASK-030",
+      "task_title": "Deliver compact full-time summaries and safe Continue",
+      "requirement_id": "REQ-GAME-009",
+      "milestone": "M3",
+      "criterion_number": 2,
+      "criterion_text": "One Continue performs real weekly account settlement exactly once. For the first journey, reuse/integrate actual expired-contract renewal/release and academy offer/release/retain handlers on the combined Club Decisions screen, preserve pending/rejected cases, and require explicit resolution before Office; a route or placeholder is insufficient. Later TASK-041/TASK-047 extend full contracts/appointments coverage.",
+      "criterion_sha256": "35fbf25f6c2e2f55cbf1ae248e73aa457840ee2c7cc1822bda0324cfc4e135a3",
+      "implementation": "Complete",
+      "verification": "Complete",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-journey.md",
+        "../qa/financial-socket-loss-review.md",
+        "../qa/native-weekly018-client-review.md",
+        "../qa/native-decision018-client-review.md"
+      ],
+      "scope_and_remaining": "Actual weekly settlement and explicit rejected/new renewal plus academy choices reach saved Office; duplicate/effect guards separately verified."
+    },
+    {
+      "criterion_id": "TASK-030-AC3",
+      "task_id": "TASK-030",
+      "task_title": "Deliver compact full-time summaries and safe Continue",
+      "requirement_id": "REQ-GAME-009",
+      "milestone": "M3",
+      "criterion_number": 3,
+      "criterion_text": "Assistant stays in Report and transfers in Finance. Season1/Week1 stays on first-friendly reports, Office advances afterward. Final/neutral/season branches retain separate guided flow and eligible15-second timer without autoaccepting decisions or skipping watched playback.",
+      "criterion_sha256": "ae91756ad5a70c657da30f53a442fe6092877eed117c414b2b3fa2cc136b5d22",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-journey.md",
+        "../qa/financial-socket-loss-review.md",
+        "../qa/native-weekly018-client-review.md",
+        "../qa/native-decision018-client-review.md"
+      ],
+      "scope_and_remaining": "Broader final/neutral/season routing and timer cases remain."
+    },
+    {
+      "criterion_id": "TASK-031-AC1",
+      "task_id": "TASK-031",
+      "task_title": "Verify the first complete saved-career journey",
+      "requirement_id": "REQ-PLAN-004",
+      "milestone": "M3",
+      "criterion_number": 1,
+      "criterion_text": "Execute JOURNEY-001 happy path and its required decision/unknown-outcome variants from first-journey-and-qa.md against the exact integrated revision; record each TEST-001–TEST-030 criterion result relevant to the journey.",
+      "criterion_sha256": "f578269496e83185f1bf9b78b34d8f40f6c4ccabc2a7148a16b1668c572da703",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-independent-review.md",
+        "../qa/pending-match021-actual-independent-review.md",
+        "first-journey-and-qa.md"
+      ],
+      "scope_and_remaining": "Controlled happy path is verified; all TEST-001–030/unknown-outcome installed variants remain."
+    },
+    {
+      "criterion_id": "TASK-031-AC2",
+      "task_id": "TASK-031",
+      "task_title": "Verify the first complete saved-career journey",
+      "requirement_id": "REQ-PLAN-004",
+      "milestone": "M3",
+      "criterion_number": 2,
+      "criterion_text": "Complete on the agreed iPhone/iPad/Mac matrix with matched imagery/motion, VoiceOver/keyboard alternatives and real device interruption evidence; no mocked app/API substitute counts as integrated closure.",
+      "criterion_sha256": "32bf5e583992d9be6eca6973440315e6ff099bcf4bb702883a10a7173bde7a4b",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-independent-review.md",
+        "../qa/pending-match021-actual-independent-review.md",
+        "first-journey-and-qa.md"
+      ],
+      "scope_and_remaining": "Full physical iPhone/iPad/Mac/accessibility/interruption matrix remains open."
+    },
+    {
+      "criterion_id": "TASK-031-AC3",
+      "task_id": "TASK-031",
+      "task_title": "Verify the first complete saved-career journey",
+      "requirement_id": "REQ-PLAN-004",
+      "milestone": "M3",
+      "criterion_number": 3,
+      "criterion_text": "QA issues pass/fail/blocked with defect/evidence IDs; delivery manager can accept the milestone only after all blocking criteria pass. Current planning review is not this runtime acceptance.",
+      "criterion_sha256": "0d4c9bee9026a2131d511ffae6e8c828aaaa72e413abec10b90b2b213a974116",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-independent-review.md",
+        "../qa/pending-match021-actual-independent-review.md",
+        "first-journey-and-qa.md"
+      ],
+      "scope_and_remaining": "Bounded QA verdicts exist; full journey gate recommendation/acceptance remains open."
+    },
+    {
+      "criterion_id": "TASK-032-AC1",
+      "task_id": "TASK-032",
+      "task_title": "Deliver main/reserve registration and capacity transitions",
+      "requirement_id": "REQ-GAME-010",
+      "milestone": "M4",
+      "criterion_number": 1,
+      "criterion_text": "25 main and 35 total contracted limits hold at boundary; a signing at main=25 joins reserves, total=35 blocks another contracted signing, and trialists do not consume contracted slots until signed.",
+      "criterion_sha256": "5d8439c704bc7aee6aafc3082824d047a6524a81ddab9b7b98b37c94cd5a063c",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-journey.md",
+        "../../app/client/src/game/PlayerGame.tsx"
+      ],
+      "scope_and_remaining": "Some actual youth signing exists; exact25/35 capacity boundary matrix remains."
+    },
+    {
+      "criterion_id": "TASK-032-AC2",
+      "task_id": "TASK-032",
+      "task_title": "Deliver main/reserve registration and capacity transitions",
+      "requirement_id": "REQ-GAME-010",
+      "milestone": "M4",
+      "criterion_number": 2,
+      "criterion_text": "Reserve players are unavailable to manual XI/bench, saved selections and assistant; promoting to a full main squad is handled explicitly without exceeding capacity.",
+      "criterion_sha256": "4cbb59f5869d4378b0da8ecf90159b5692f2947375c598c85222b02fc726d52f",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-journey.md",
+        "../../app/client/src/game/PlayerGame.tsx"
+      ],
+      "scope_and_remaining": "Reserve eligibility code reused; full-main promotion and assistant cases remain."
+    },
+    {
+      "criterion_id": "TASK-032-AC3",
+      "task_id": "TASK-032",
+      "task_title": "Deliver main/reserve registration and capacity transitions",
+      "requirement_id": "REQ-GAME-010",
+      "milestone": "M4",
+      "criterion_number": 3,
+      "criterion_text": "Leaving/dismissal restores old-club reserves to normal AI main squad once; moving squads preserves contracts/player identity and refreshes selection eligibility.",
+      "criterion_sha256": "f90689d9dee1af5b0facea0700138fe2cf2dcd271e4f4617822ee3fdd4687403",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-journey.md",
+        "../../app/client/src/game/PlayerGame.tsx"
+      ],
+      "scope_and_remaining": "Club-change registration transition not enabled/proven."
+    },
+    {
+      "criterion_id": "TASK-033-AC1",
+      "task_id": "TASK-033",
+      "task_title": "Deliver calendar, friendly and authoritative league views",
+      "requirement_id": "REQ-GAME-011",
+      "milestone": "M4",
+      "criterion_number": 1,
+      "criterion_text": "Chronological fixture view starts with four friendlies then actual managed fixtures; reserved cup slots state Bye/Draw pending/Eliminated as appropriate and do not list unrelated ties as club fixtures.",
+      "criterion_sha256": "1b297df93a84f82a165ee9dd244a5a18b98e36aba20dec3859d0fb9b79583a43",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/third-friendly020-http-independent-review.md",
+        "../../app/client/src/game/fixtureSchedule.ts",
+        "../../app/client/src/game/competitionStandings.ts"
+      ],
+      "scope_and_remaining": "Friendly calendar subset works; fourth/league/cup paths not fully delivered."
+    },
+    {
+      "criterion_id": "TASK-033-AC2",
+      "task_id": "TASK-033",
+      "task_title": "Deliver calendar, friendly and authoritative league views",
+      "requirement_id": "REQ-GAME-011",
+      "milestone": "M4",
+      "criterion_number": 2,
+      "criterion_text": "Friendly resolution changes readiness/form/confidence/injury as allowed but neither table nor unrelated league fixtures; competitive matchday resolves other league fixtures before authoritative table/board display.",
+      "criterion_sha256": "93563ec274c1ed127c9d67b9cf6d0e9fb049a1e42fc1e3c538ffa0013d0054a2",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/third-friendly020-http-independent-review.md",
+        "../../app/client/src/game/fixtureSchedule.ts",
+        "../../app/client/src/game/competitionStandings.ts"
+      ],
+      "scope_and_remaining": "Friendly server checks exist; competitive other-fixture/table update native path remains."
+    },
+    {
+      "criterion_id": "TASK-033-AC3",
+      "task_id": "TASK-033",
+      "task_title": "Deliver calendar, friendly and authoritative league views",
+      "requirement_id": "REQ-GAME-011",
+      "milestone": "M4",
+      "criterion_number": 3,
+      "criterion_text": "Tables default to managed division, rank points/GD/GF/stable name exactly as server and remain identical in board/report views; fixture navigation never advances calendar.",
+      "criterion_sha256": "2f7fef42e4293769ebab05167c141fe8ad4d13b42b55055f09fac55ca6ded5cd",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/third-friendly020-http-independent-review.md",
+        "../../app/client/src/game/fixtureSchedule.ts",
+        "../../app/client/src/game/competitionStandings.ts"
+      ],
+      "scope_and_remaining": "Table source retained; server/board/native ranking/navigation equivalence remains."
+    },
+    {
+      "criterion_id": "TASK-034-AC1",
+      "task_id": "TASK-034",
+      "task_title": "Deliver domestic cups, playoffs and honours",
+      "requirement_id": "REQ-GAME-012",
+      "milestone": "M4",
+      "criterion_number": 1,
+      "criterion_text": "FA/League Cup retain initial and progressive draws, named Quarter-finals/Semi-finals/Final, single ties/no replays, ET/penalties and neutral finals on source dates 15 May/1 March.",
+      "criterion_sha256": "08f045c8823b1f0b0bc407c3d3b17185dda3a8bd355c613625ba70852bcaceb6",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/evidence/bug002-fixed-candidate.json",
+        "world-parity-evidence.json",
+        "../../app/client/src/game/competitionResults.ts"
+      ],
+      "scope_and_remaining": "Cup renderer/rules retained; native attributable cup progression remains gated."
+    },
+    {
+      "criterion_id": "TASK-034-AC2",
+      "task_id": "TASK-034",
+      "task_title": "Deliver domestic cups, playoffs and honours",
+      "requirement_id": "REQ-GAME-012",
+      "milestone": "M4",
+      "criterion_number": 2,
+      "criterion_text": "For a16-club-per-division fixture with no Euro exchange, source movement swaps bottom3 from each of Premier/Championship/LeagueOne with top2 plus 3rd–6th play-off winner from Championship/LeagueOne/LeagueTwo; LeagueTwo swaps bottom1 with one seeded English non-league club. Additional fixtures with English Euro promotion/relegation match current SeasonMovement count adjustments and retain target sizes/valid unique membership. Historical20/24 and different EFL movement counts are superseded by DEC-012.",
+      "criterion_sha256": "bf475d1b4d15535c3839b0007d523938ee2cd1cf1eb7c9299023df95acde2921",
+      "implementation": "Complete",
+      "verification": "Complete",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/evidence/bug002-fixed-candidate.json",
+        "world-parity-evidence.json",
+        "../../app/client/src/game/competitionResults.ts"
+      ],
+      "scope_and_remaining": "Current movement regression verifies target16 sizes, unique membership and Euro/nonleague adjustments."
+    },
+    {
+      "criterion_id": "TASK-034-AC3",
+      "task_id": "TASK-034",
+      "task_title": "Deliver domestic cups, playoffs and honours",
+      "requirement_id": "REQ-GAME-012",
+      "milestone": "M4",
+      "criterion_number": 3,
+      "criterion_text": "Final win updates holder, club honours, manager trophies/reputation exactly once across reload and settlement; other-club finals allow Watch/Simulate, simulation advances directly and watched replay persists until Continue.",
+      "criterion_sha256": "035cd11e89907bd0d4adbc7a98695b14e00d4fdad90bc8099cad3482b34705a7",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/evidence/bug002-fixed-candidate.json",
+        "world-parity-evidence.json",
+        "../../app/client/src/game/competitionResults.ts"
+      ],
+      "scope_and_remaining": "Native finals/honours settlement/watch-simulate once-only path remains gated."
+    },
+    {
+      "criterion_id": "TASK-035-AC1",
+      "task_id": "TASK-035",
+      "task_title": "Deliver European legs, groups, draws and progression",
+      "requirement_id": "REQ-GAME-013",
+      "milestone": "M4",
+      "criterion_number": 1,
+      "criterion_text": "European Cup/Cup Winners' Cup/UEFA Cup and Euro Super League show current public labels, source entrant/holder qualification and seed/season/round reproducible draws; legacy modern-renaming proposals do not leak into UI.",
+      "criterion_sha256": "82f1bbe7ddf7330b19618cccb203bc5010f1540986c5d2bc314399d37082afd4",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/competitionResults.ts"
+      ],
+      "scope_and_remaining": "Labels/source client retained; no native qualification/draw proof."
+    },
+    {
+      "criterion_id": "TASK-035-AC2",
+      "task_id": "TASK-035",
+      "task_title": "Deliver European legs, groups, draws and progression",
+      "requirement_id": "REQ-GAME-013",
+      "milestone": "M4",
+      "criterion_number": 2,
+      "criterion_text": "Leg scores/aggregate/away goals/ET/penalties and European Cup group standings/final resolve using captured scheduler/TwoLegTie behavior with concrete tie/group fixtures; unknown legacy details are not invented as new rules.",
+      "criterion_sha256": "6eed9abc6b29a6c453aaa5c09c67e1e33cb439cc3d3f6bb65b086569d52ac33d",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/competitionResults.ts"
+      ],
+      "scope_and_remaining": "Tie/group presentation retained; no actual native competitive tie matrix."
+    },
+    {
+      "criterion_id": "TASK-035-AC3",
+      "task_id": "TASK-035",
+      "task_title": "Deliver European legs, groups, draws and progression",
+      "requirement_id": "REQ-GAME-013",
+      "milestone": "M4",
+      "criterion_number": 3,
+      "criterion_text": "Current reserved dates/group/neutral final paths reconcile to scheduler including European Cup final 13 March; whole season does not settle until all required competition completion checks pass.",
+      "criterion_sha256": "4b8cc24ec47441df0972320e1f893801f7d982b1e8516275f3b944a442b6a11a",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/competitionResults.ts"
+      ],
+      "scope_and_remaining": "Scheduler source retained; full-season competition-completion native proof remains."
+    },
+    {
+      "criterion_id": "TASK-036-AC1",
+      "task_id": "TASK-036",
+      "task_title": "Deliver scouting, listed/free-agent filtering and eligibility",
+      "requirement_id": "REQ-GAME-014",
+      "milestone": "M5",
+      "criterion_number": 1,
+      "criterion_text": "Scouting/Listed/Free Agents share dossier identity, broad/exact filters and canonical position order; available transfer/wage funds and pending commitments appear before action.",
+      "criterion_sha256": "a31f8dbd0bdd9e7e75ce8c62649b348430aeccbad7eb528fb31856dc2c682e67",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/scoutingFilters.ts"
+      ],
+      "scope_and_remaining": "Scouting UI retained; native actions/funds integration not complete."
+    },
+    {
+      "criterion_id": "TASK-036-AC2",
+      "task_id": "TASK-036",
+      "task_title": "Deliver scouting, listed/free-agent filtering and eligibility",
+      "requirement_id": "REQ-GAME-014",
+      "milestone": "M5",
+      "criterion_number": 2,
+      "criterion_text": "Age 17 versus 18 transfer/list/incoming boundaries are enforced in UI and server; hard rival refusal and direct-competition restrictions are distinguished from negotiable reputation concerns and same-division-only cases.",
+      "criterion_sha256": "d96eaed4fee75c04cc5d6fbf0f06313dc5fc11f59ab782a773b69324da362e08",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/scoutingFilters.ts"
+      ],
+      "scope_and_remaining": "Transfer/list age and rivalry boundary native proof remains."
+    },
+    {
+      "criterion_id": "TASK-036-AC3",
+      "task_id": "TASK-036",
+      "task_title": "Deliver scouting, listed/free-agent filtering and eligibility",
+      "requirement_id": "REQ-GAME-014",
+      "milestone": "M5",
+      "criterion_number": 3,
+      "criterion_text": "Free agent age27 stronger-than-best refuses talks; equal-to-best at27 and age28 stronger cases do not trigger that restriction; financial/reputation tests still apply and preview conditions revalidate on submission.",
+      "criterion_sha256": "36a4191e2a68e5fc2dc301d49ad022bf0b7cd108a3b8146cc1b4ad8c3355036c",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/scoutingFilters.ts"
+      ],
+      "scope_and_remaining": "Free-agent27/28 boundaries and final submit revalidation remain unverified."
+    },
+    {
+      "criterion_id": "TASK-037-AC1",
+      "task_id": "TASK-037",
+      "task_title": "Deliver bids, reservations and acceptance-to-contract flow",
+      "requirement_id": "REQ-GAME-015",
+      "milestone": "M5",
+      "criterion_number": 1,
+      "criterion_text": "Accessible bid slider offers chosen amount with numeric accessible output; exactly 175% valuation is allowed subject to normal rules and above cap rejected for both player and AI bids.",
+      "criterion_sha256": "bb71c4debf2962b5ad8e8ba69d34661e68b3b610a2d696a11d5524e79ae61332",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/transferBid.ts"
+      ],
+      "scope_and_remaining": "Bid UI retained; native purchase/bid command gated."
+    },
+    {
+      "criterion_id": "TASK-037-AC2",
+      "task_id": "TASK-037",
+      "task_title": "Deliver bids, reservations and acceptance-to-contract flow",
+      "requirement_id": "REQ-GAME-015",
+      "milestone": "M5",
+      "criterion_number": 2,
+      "criterion_text": "Accepted club bid reserves appropriate funds and opens personal terms without premature registration; rejected/pending/cancelled states preserve ownership and correct commitments.",
+      "criterion_sha256": "010f57d0753b4b2052c901dddae66fcf48f668df56747996efbad4ddea5b9da6",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/transferBid.ts"
+      ],
+      "scope_and_remaining": "Reservation/personal terms native transaction path gated."
+    },
+    {
+      "criterion_id": "TASK-037-AC3",
+      "task_id": "TASK-037",
+      "task_title": "Deliver bids, reservations and acceptance-to-contract flow",
+      "requirement_id": "REQ-GAME-015",
+      "milestone": "M5",
+      "criterion_number": 3,
+      "criterion_text": "Identical rejected commands cannot reroll outcomes; too little cash/budget, stale version and lost response cannot partially move squad/ledger or duplicate reservation.",
+      "criterion_sha256": "bf9a7e0ac6fb0759de0ac690da3891f38ca92eb43b20483c30f255d1e8cf4f7f",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/transferBid.ts"
+      ],
+      "scope_and_remaining": "Attributable transfer replay/rollback/lost-response native proof remains."
+    },
+    {
+      "criterion_id": "TASK-038-AC1",
+      "task_id": "TASK-038",
+      "task_title": "Deliver personal terms, role advice, rebid and cancellation",
+      "requirement_id": "REQ-GAME-016",
+      "milestone": "M5",
+      "criterion_number": 1,
+      "criterion_text": "Wage/term/signing/agent-fee/role controls show all known costs before submit, use accessible sliders where current UI does, and suggest role from position coverage while allowing override.",
+      "criterion_sha256": "b21b58d231ff3165a751c3d497e657f89f0c34ec770f2bac08ce0e5f6fe899b7",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/PlayerGame.tsx"
+      ],
+      "scope_and_remaining": "Terms UI retained; native command/funds integration gated."
+    },
+    {
+      "criterion_id": "TASK-038-AC2",
+      "task_id": "TASK-038",
+      "task_title": "Deliver personal terms, role advice, rebid and cancellation",
+      "requirement_id": "REQ-GAME-016",
+      "milestone": "M5",
+      "criterion_number": 2,
+      "criterion_text": "Accept/refuse/rebid fixtures preserve reputation/division/age demands, higher reopened demands and exceptional-agent persuasion without exposing hidden multipliers; wage colour also has text.",
+      "criterion_sha256": "75eab6c4e661567e40964e9efe0066005ad86fabd1d4b3b11a8e35bb473cf663",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/PlayerGame.tsx"
+      ],
+      "scope_and_remaining": "Demand/refusal/agent boundary native proof remains."
+    },
+    {
+      "criterion_id": "TASK-038-AC3",
+      "task_id": "TASK-038",
+      "task_title": "Deliver personal terms, role advice, rebid and cancellation",
+      "requirement_id": "REQ-GAME-016",
+      "milestone": "M5",
+      "criterion_number": 3,
+      "criterion_text": "Cancel pending/rejected talks removes negotiation/releases reservation atomically; success signs to eligible main/reserve squad and updates cash/fees/wages/history once; current-cycle confirmation cleanup retains pending talks.",
+      "criterion_sha256": "523d8a08e3397e15bfd87e46a9eefc347a6fa9175f4418a4bcb5e780eb3dfdef",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/PlayerGame.tsx"
+      ],
+      "scope_and_remaining": "Cancel/sign/cleanup atomic native transaction proof remains."
+    },
+    {
+      "criterion_id": "TASK-039-AC1",
+      "task_id": "TASK-039",
+      "task_title": "Deliver incoming inbox, cooldown and completed-offer cleanup",
+      "requirement_id": "REQ-GAME-017",
+      "milestone": "M5",
+      "criterion_number": 1,
+      "criterion_text": "Incoming cards show age/position/remaining term; Keep offers open & return to office preserves pending offers and permits progression without a sale.",
+      "criterion_sha256": "86d1300ecd7b15be514dc8ccd3f9170be9d9be486122692f38f5697235017941",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/third-friendly020-client-independent-review.md",
+        "../../app/client/src/game/PlayerGame.tsx"
+      ],
+      "scope_and_remaining": "Pending offers survive browser stages; native sale/progression combinations remain."
+    },
+    {
+      "criterion_id": "TASK-039-AC2",
+      "task_id": "TASK-039",
+      "task_title": "Deliver incoming inbox, cooldown and completed-offer cleanup",
+      "requirement_id": "REQ-GAME-017",
+      "milestone": "M5",
+      "criterion_number": 2,
+      "criterion_text": "Reject player: similar bids across buyers remain suppressed before five managed matches; at least10% improved offer may bypass; after five eligible matches ordinary generation resumes, with legacy tick-record compatibility tested.",
+      "criterion_sha256": "c1ea5d7e636dacc46b5cd77f1401694ba6fe58c6e469e96b8b95af11da01c5d4",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/third-friendly020-client-independent-review.md",
+        "../../app/client/src/game/PlayerGame.tsx"
+      ],
+      "scope_and_remaining": "Five-match/improved-offer/legacy cooldown native proof remains."
+    },
+    {
+      "criterion_id": "TASK-039-AC3",
+      "task_id": "TASK-039",
+      "task_title": "Deliver incoming inbox, cooldown and completed-offer cleanup",
+      "requirement_id": "REQ-GAME-017",
+      "milestone": "M5",
+      "criterion_number": 3,
+      "criterion_text": "Accepted sale removes player/updates fee and ledger once; accepted/rejected confirmations disappear after two market cycles while pending offers never expire from this cleanup; screen visits alone change neither clock.",
+      "criterion_sha256": "5061b5a8cf88ad13f16d90048aa3729c1d24d8e5c97d9395408f0061e964286c",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/third-friendly020-client-independent-review.md",
+        "../../app/client/src/game/PlayerGame.tsx"
+      ],
+      "scope_and_remaining": "Native sale and market-cleanup command proof remains."
+    },
+    {
+      "criterion_id": "TASK-040-AC1",
+      "task_id": "TASK-040",
+      "task_title": "Deliver persistent six-target shortlist and honest forecasts",
+      "requirement_id": "REQ-GAME-018",
+      "milestone": "M5",
+      "criterion_number": 1,
+      "criterion_text": "Add/remove persists across career reload from all three search sources; sixth target succeeds and seventh is refused until removal, including unavailable-target cleanup.",
+      "criterion_sha256": "b9b3065ae03abcf2d2ac2adb0f6be6c581582e74263bebe84e6330c82cef862b",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/transferShortlist.ts"
+      ],
+      "scope_and_remaining": "Shortlist client retained; native write/reload limit proof remains."
+    },
+    {
+      "criterion_id": "TASK-040-AC2",
+      "task_id": "TASK-040",
+      "task_title": "Deliver persistent six-target shortlist and honest forecasts",
+      "requirement_id": "REQ-GAME-018",
+      "milestone": "M5",
+      "criterion_number": 2,
+      "criterion_text": "Each comparison shows fit, assessed/unassessed fitness, upfront fees, weekly and full commitment, reservations and post-fee cash/transfer balances; estimates are visibly separate from known terms.",
+      "criterion_sha256": "fa2533b9f50ede6ebbb201b9e640eadaa11412be860286ab22219a7fb2d31568",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/transferShortlist.ts"
+      ],
+      "scope_and_remaining": "Comparison UI retained; native full financial examples remain."
+    },
+    {
+      "criterion_id": "TASK-040-AC3",
+      "task_id": "TASK-040",
+      "task_title": "Deliver persistent six-target shortlist and honest forecasts",
+      "requirement_id": "REQ-GAME-018",
+      "milestone": "M5",
+      "criterion_number": 3,
+      "criterion_text": "Forecast handles cash-limited and budget-limited cases one player at a time, includes free-agent compensation/cash rules, and never claims the six separate forecasts guarantee simultaneous affordability.",
+      "criterion_sha256": "d758d4ca5088f8dc5d018894bd7480c400846f198dbdb780f130381d5ff252bc",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/transferShortlist.ts"
+      ],
+      "scope_and_remaining": "Forecast source retained; complete native cash/budget/compensation proof remains."
+    },
+    {
+      "criterion_id": "TASK-041-AC1",
+      "task_id": "TASK-041",
+      "task_title": "Deliver match-count contracts, renewals and releases",
+      "requirement_id": "REQ-GAME-019",
+      "milestone": "M5",
+      "criterion_number": 1,
+      "criterion_text": "Contracts table has canonical order, age/value/wage/remaining games/role; every match advances countdown so expiry can occur midseason, not only at rollover.",
+      "criterion_sha256": "72c8a4a691e0b1b04a32f8793610f55248ff205865e6056a7276748621477256",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/club-decisions-review.md",
+        "../qa/native-gui024-journey.md",
+        "../qa/financial-socket-loss-review.md"
+      ],
+      "scope_and_remaining": "Actual countdown/expiry subset exists; full contracts table/midseason native proof remains."
+    },
+    {
+      "criterion_id": "TASK-041-AC2",
+      "task_id": "TASK-041",
+      "task_title": "Deliver match-count contracts, renewals and releases",
+      "requirement_id": "REQ-GAME-019",
+      "milestone": "M5",
+      "criterion_number": 2,
+      "criterion_text": "Zero-game player routes to explicit renewal/release in Club Decisions; renewal may fail or change wage allowance, and combined academy review never bulk-accepts.",
+      "criterion_sha256": "e4ad1ae653fb8002c28a4fa0b9564b877885e20d25a11ff5ea686fe3557d812f",
+      "implementation": "Complete",
+      "verification": "Complete",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/club-decisions-review.md",
+        "../qa/native-gui024-journey.md",
+        "../qa/financial-socket-loss-review.md"
+      ],
+      "scope_and_remaining": "Actual explicit expired renewal/release and combined academy choices are integrated and verified, including rejection."
+    },
+    {
+      "criterion_id": "TASK-041-AC3",
+      "task_id": "TASK-041",
+      "task_title": "Deliver match-count contracts, renewals and releases",
+      "requirement_id": "REQ-GAME-019",
+      "milestone": "M5",
+      "criterion_number": 3,
+      "criterion_text": "Release confirmation shows all remaining weekly-wage compensation plus remaining cash/budget; insufficient funds blocks, success moves player to free agents with one ledger/squad change.",
+      "criterion_sha256": "d3e28be3cbda12257ea0c83b919efb43fa353e57597f5c4f505b781378019c77",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/club-decisions-review.md",
+        "../qa/native-gui024-journey.md",
+        "../qa/financial-socket-loss-review.md"
+      ],
+      "scope_and_remaining": "Paid release/insufficient-funds native compensation path remains gated."
+    },
+    {
+      "criterion_id": "TASK-042-AC1",
+      "task_id": "TASK-042",
+      "task_title": "Deliver Spending Power and weekly ledger",
+      "requirement_id": "REQ-GAME-020",
+      "milestone": "M6",
+      "criterion_number": 1,
+      "criterion_text": "Cash, transfer allocation, reserved bids and available spending appear together in Market/talks/Finance; amounts use integer minor units with GBP formatting and limiting balance explicitly labelled.",
+      "criterion_sha256": "34db308364bded5e75bff73a7d2a63a38f44183f635c8f3eeee2eaa6a1cf565f",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/weekly-accounts-review.md",
+        "../qa/native-gui024-journey.md",
+        "../../app/client/src/game/financePresentation.ts"
+      ],
+      "scope_and_remaining": "Finance components and weekly subset integrated; all market/talk commitment views remain."
+    },
+    {
+      "criterion_id": "TASK-042-AC2",
+      "task_id": "TASK-042",
+      "task_title": "Deliver Spending Power and weekly ledger",
+      "requirement_id": "REQ-GAME-020",
+      "milestone": "M6",
+      "criterion_number": 2,
+      "criterion_text": "Cash pays all upfront fees including free-agent compensation; ordinary transfers also debit transfer budget. Known cash-limited/budget-limited/reserved-fund renewal/signing examples show exact post-fee balances.",
+      "criterion_sha256": "e0bbccc733e6a7eb8d3572349fc1209e8890536c3078b6355d3be7f967389dc7",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/weekly-accounts-review.md",
+        "../qa/native-gui024-journey.md",
+        "../../app/client/src/game/financePresentation.ts"
+      ],
+      "scope_and_remaining": "Actual renewal fee verified; transfer-budget/free-agent/full cash-limit matrix remains."
+    },
+    {
+      "criterion_id": "TASK-042-AC3",
+      "task_id": "TASK-042",
+      "task_title": "Deliver Spending Power and weekly ledger",
+      "requirement_id": "REQ-GAME-020",
+      "milestone": "M6",
+      "criterion_number": 3,
+      "criterion_text": "Weekly cashflow lists income/wages/operating/transaction effects/new balance and wage ceiling/payroll/signed variance; no duplicate income/fee after refresh or repeated Continue.",
+      "criterion_sha256": "ad1c5331eeb5dd79b4f4ac1d8b6ed85b7c4fbec9042958df27f7eecc25332262",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/weekly-accounts-review.md",
+        "../qa/native-gui024-journey.md",
+        "../../app/client/src/game/financePresentation.ts"
+      ],
+      "scope_and_remaining": "Weekly balanced ledger/once-only effects verified; full wage ceiling/payroll/variance UI matrix remains."
+    },
+    {
+      "criterion_id": "TASK-043-AC1",
+      "task_id": "TASK-043",
+      "task_title": "Deliver allocation transfer and seasonal wage-shortfall funding",
+      "requirement_id": "REQ-GAME-021",
+      "milestone": "M6",
+      "criterion_number": 1,
+      "criterion_text": "Allocation changes use remaining-season weeks, cannot lower ceiling below payroll or move reserved transfers, and atomically reconcile exact cash/budget figures.",
+      "criterion_sha256": "c771ad5e86deb585cae8f5524bb7cb4af6e5123b64f1a7fee519d7f53b421011",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/financePresentation.ts"
+      ],
+      "scope_and_remaining": "Allocation native transaction path gated."
+    },
+    {
+      "criterion_id": "TASK-043-AC2",
+      "task_id": "TASK-043",
+      "task_title": "Deliver allocation transfer and seasonal wage-shortfall funding",
+      "requirement_id": "REQ-GAME-021",
+      "milestone": "M6",
+      "criterion_number": 2,
+      "criterion_text": "Exact payroll shortfall×remainingweeks funding raises ceiling to payroll and debits uncommitted transfer budget once; equal funds succeeds, one minor unit short fails without partial change.",
+      "criterion_sha256": "0ccaac53337a617f699a82de639e473b466c836dceb4704035bbae6acf742781",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/financePresentation.ts"
+      ],
+      "scope_and_remaining": "Exact shortfall funding boundary native proof remains."
+    },
+    {
+      "criterion_id": "TASK-043-AC3",
+      "task_id": "TASK-043",
+      "task_title": "Deliver allocation transfer and seasonal wage-shortfall funding",
+      "requirement_id": "REQ-GAME-021",
+      "milestone": "M6",
+      "criterion_number": 3,
+      "criterion_text": "Weekly overspend confidence loss reflects amount/patience, listing mitigates rather than erases it and stops when payroll fits; season reset/forced-sale path remains source-authoritative.",
+      "criterion_sha256": "da9e80cdc686d8748dffca854227dd7eef5589680ee561af8fc09b2cad317b3e",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/financePresentation.ts"
+      ],
+      "scope_and_remaining": "Overspend/listing/forced-sale seasonal native proof remains."
+    },
+    {
+      "criterion_id": "TASK-044-AC1",
+      "task_id": "TASK-044",
+      "task_title": "Deliver opening revaluation, valuations, overdraft and embargo",
+      "requirement_id": "REQ-GAME-022",
+      "milestone": "M6",
+      "criterion_number": 1,
+      "criterion_text": "Opening budgets and elite valuation tiers follow source; legacy positive cash/budget revaluation applies once per migrated career, never repeatedly on load/refresh.",
+      "criterion_sha256": "7f08d379f9f62bd3c1ca6b62ccc79f52af41660699dd99fbf99216d95d04c167",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/financePresentation.ts"
+      ],
+      "scope_and_remaining": "World opening state reused; migrated revaluation native proof remains."
+    },
+    {
+      "criterion_id": "TASK-044-AC2",
+      "task_id": "TASK-044",
+      "task_title": "Deliver opening revaluation, valuations, overdraft and embargo",
+      "requirement_id": "REQ-GAME-022",
+      "milestone": "M6",
+      "criterion_number": 2,
+      "criterion_text": "Reputation-linked overdraft and1.5% monthly interest use source checkpoint/rounding; below/at/above facility fixtures agree with displayed balance/limit.",
+      "criterion_sha256": "ca5f9d0b64625c8884adf0f4329c14e65134e9e967545ec1ec91281b95e5b44e",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/financePresentation.ts"
+      ],
+      "scope_and_remaining": "Overdraft/monthly interest boundary native proof remains."
+    },
+    {
+      "criterion_id": "TASK-044-AC3",
+      "task_id": "TASK-044",
+      "task_title": "Deliver opening revaluation, valuations, overdraft and embargo",
+      "requirement_id": "REQ-GAME-022",
+      "milestone": "M6",
+      "criterion_number": 3,
+      "criterion_text": "Beyond facility embargo lists senior players and accepts corrective offers until balance recovers; under18s are never listed/sold through intervention and repeated recovery cannot duplicate fees or sales.",
+      "criterion_sha256": "ece2287141522a2a9268e62c8132db908e655e0d1648e0773b610f7ce10ab2d7",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/financePresentation.ts"
+      ],
+      "scope_and_remaining": "Embargo forced-sale/under18 native proof remains."
+    },
+    {
+      "criterion_id": "TASK-045-AC1",
+      "task_id": "TASK-045",
+      "task_title": "Deliver chairman profile and board evidence",
+      "requirement_id": "REQ-GAME-023",
+      "milestone": "M6",
+      "criterion_number": 1,
+      "criterion_text": "Chairman has persistent distinct name/profile and board confidence is separate from player confidence; current objective/table/recent league points/support change and scheduled review date are visible.",
+      "criterion_sha256": "bd6c37d11845a9598d9f165f1b911749b58fcb4ea6438fbbb57d07327a0841c5",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-journey.md",
+        "../../app/client/src/game/boardConfidence.ts"
+      ],
+      "scope_and_remaining": "Actual chairman/board subset seen; scheduled review/support detail matrix remains."
+    },
+    {
+      "criterion_id": "TASK-045-AC2",
+      "task_id": "TASK-045",
+      "task_title": "Deliver chairman profile and board evidence",
+      "requirement_id": "REQ-GAME-023",
+      "milestone": "M6",
+      "criterion_number": 2,
+      "criterion_text": "Dismissal and causal explanation persist atomically with result and survive changing clubs; win/vote-of-confidence fixtures do not falsely guarantee safety or erase wider evidence.",
+      "criterion_sha256": "13cc9389a2ce8bf4de59a42c6d49ec20eb8d44e9c27b13e058e3209ab8e78387",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-journey.md",
+        "../../app/client/src/game/boardConfidence.ts"
+      ],
+      "scope_and_remaining": "Native dismissal/club-change persistence proof remains."
+    },
+    {
+      "criterion_id": "TASK-045-AC3",
+      "task_id": "TASK-045",
+      "task_title": "Deliver chairman profile and board evidence",
+      "requirement_id": "REQ-GAME-023",
+      "milestone": "M6",
+      "criterion_number": 3,
+      "criterion_text": "Unstable-finance review uses source four-to-eight-week interval and profile-dependent support ledger; contribution is labelled possible support rather than guaranteed rescue.",
+      "criterion_sha256": "366788c6e14d80d6709bf2a53e140ab8b9e68d38146012f24b02460babdc40b2",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-journey.md",
+        "../../app/client/src/game/boardConfidence.ts"
+      ],
+      "scope_and_remaining": "Support interval/contribution native proof remains."
+    },
+    {
+      "criterion_id": "TASK-046-AC1",
+      "task_id": "TASK-046",
+      "task_title": "Deliver manager jobs, preferences and reputation",
+      "requirement_id": "REQ-GAME-024",
+      "milestone": "M7",
+      "criterion_number": 1,
+      "criterion_text": "Persistent AI managers enter unemployed pool/replacement jobs at appropriate club level; human can apply even at occupied playable club and explicitly accept/decline actual offer.",
+      "criterion_sha256": "7616a7a77469802eccf69cf13411e5a5e62e8934c8ee59eca0aefe74dd83ba1b",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/careerClubChange.ts"
+      ],
+      "scope_and_remaining": "Job/manager UI retained; native job command path remains gated."
+    },
+    {
+      "criterion_id": "TASK-046-AC2",
+      "task_id": "TASK-046",
+      "task_title": "Deliver manager jobs, preferences and reputation",
+      "requirement_id": "REQ-GAME-024",
+      "milestone": "M7",
+      "criterion_number": 2,
+      "criterion_text": "Considering Moves This Season suppresses new employed approaches until next season without deleting old messages; unemployment reopens recovery and Continue priorities remain correct.",
+      "criterion_sha256": "be8720ba4066fef6456a5efd3ab065c569994f0f636e02d359322d47b24a07fa",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/careerClubChange.ts"
+      ],
+      "scope_and_remaining": "Preferences/unemployment native recovery priority proof remains."
+    },
+    {
+      "criterion_id": "TASK-046-AC3",
+      "task_id": "TASK-046",
+      "task_title": "Deliver manager jobs, preferences and reputation",
+      "requirement_id": "REQ-GAME-024",
+      "milestone": "M7",
+      "criterion_number": 3,
+      "criterion_text": "Results/transfers/development/infrastructure reputation and dismissal/jobs/history persist across seasons and clubs; use current job flow, not mandatory old interview stages unless implementation inventory confirms them.",
+      "criterion_sha256": "80f59fc619e47581282cafd554896aaa011a9191d647b19da13bffc675bd1abd",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/careerClubChange.ts"
+      ],
+      "scope_and_remaining": "Cross-season/club reputation-history native proof remains."
+    },
+    {
+      "criterion_id": "TASK-047-AC1",
+      "task_id": "TASK-047",
+      "task_title": "Deliver appointment recovery plans and combined Club Decisions",
+      "requirement_id": "REQ-GAME-025",
+      "milestone": "M7",
+      "criterion_number": 1,
+      "criterion_text": "Appointment offers Stabilise First/Take the Initiative with formation/instructions/core/fitness-fit warnings; applying saves draft and clears personal overrides, with review before match.",
+      "criterion_sha256": "0eb0ddfe14036497e1da472712e21bfd961a6d13ba3e37bfd261ac11a78aa561",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-decision018-client-review.md",
+        "../qa/native-gui024-journey.md",
+        "../qa/third-friendly020-client-independent-review.md"
+      ],
+      "scope_and_remaining": "Appointment recovery client retained; native apply/draft flow remains gated."
+    },
+    {
+      "criterion_id": "TASK-047-AC2",
+      "task_id": "TASK-047",
+      "task_title": "Deliver appointment recovery plans and combined Club Decisions",
+      "requirement_id": "REQ-GAME-025",
+      "milestone": "M7",
+      "criterion_number": 2,
+      "criterion_text": "Briefing remains accessible during appointment season and adapts to changed squad without promising wins; stale job/club decisions cannot modify former club.",
+      "criterion_sha256": "f6db8972a217ac7812b6f11e5ec15ef59b6e9f3c9defad32860ff3aa6b623bac",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-decision018-client-review.md",
+        "../qa/native-gui024-journey.md",
+        "../qa/third-friendly020-client-independent-review.md"
+      ],
+      "scope_and_remaining": "Stale appointment/changed-squad/native former-club protection remains."
+    },
+    {
+      "criterion_id": "TASK-047-AC3",
+      "task_id": "TASK-047",
+      "task_title": "Deliver appointment recovery plans and combined Club Decisions",
+      "requirement_id": "REQ-GAME-025",
+      "milestone": "M7",
+      "criterion_number": 3,
+      "criterion_text": "Renewals and academy reviews appear together; each offer/release/sign/retain is explicit, queues survive reopen and Continue/timers cannot auto-accept or skip a pending choice.",
+      "criterion_sha256": "d98df577e93b68c0b1d02450389b2821c1b442345ef819426665745e4b7f3f62",
+      "implementation": "Complete",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-decision018-client-review.md",
+        "../qa/native-gui024-journey.md",
+        "../qa/third-friendly020-client-independent-review.md"
+      ],
+      "scope_and_remaining": "Combined choices, pending/reopen subset and timer guards pass; every offer/release/sign/retain installed-UI variant is not verified."
+    },
+    {
+      "criterion_id": "TASK-048-AC1",
+      "task_id": "TASK-048",
+      "task_title": "Deliver youth trials, registration and development limits",
+      "requirement_id": "REQ-GAME-026",
+      "milestone": "M7",
+      "criterion_number": 1,
+      "criterion_text": "Invite ages14–17 only, up to10 simultaneous trialists, chosen position and one-to-four-match term; boundary cases13/18,11th trialist,0/5 length reject appropriately.",
+      "criterion_sha256": "a6fe6e022374a9f2878f4a24b28325fd51b54018a6046cc373939303e437cc23",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-journey.md",
+        "../qa/club-decisions-review.md"
+      ],
+      "scope_and_remaining": "Native trial invitation and all age/count/term boundaries remain gated."
+    },
+    {
+      "criterion_id": "TASK-048-AC2",
+      "task_id": "TASK-048",
+      "task_title": "Deliver youth trials, registration and development limits",
+      "requirement_id": "REQ-GAME-026",
+      "milestone": "M7",
+      "criterion_number": 2,
+      "criterion_text": "At most10 contracted under18s, trialists do not occupy25/35 until signing, and after-match/finance review explicitly retain/release/offer; dossier shows skill bars without overall/potential.",
+      "criterion_sha256": "edf2715999c6d268ad4dd4f5ca7c59b68efdd5c1cb3d20633b9367c1e092eeba",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-journey.md",
+        "../qa/club-decisions-review.md"
+      ],
+      "scope_and_remaining": "Actual retained/released/signed youth subset verified; all registration limits/dossier privacy remain."
+    },
+    {
+      "criterion_id": "TASK-048-AC3",
+      "task_id": "TASK-048",
+      "task_title": "Deliver youth trials, registration and development limits",
+      "requirement_id": "REQ-GAME-026",
+      "milestone": "M7",
+      "criterion_number": 3,
+      "criterion_text": "Under18 involvement boosts development within hidden potential and cannot exceed Very good before18; reserves stay unselected automatically and release frees youth capacity.",
+      "criterion_sha256": "250049327d20d5fb7d992be4217308bf29d82978d37374518c70a68f149581ae",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-journey.md",
+        "../qa/club-decisions-review.md"
+      ],
+      "scope_and_remaining": "Development cap/reserve selection/youth capacity native proof remains."
+    },
+    {
+      "criterion_id": "TASK-049-AC1",
+      "task_id": "TASK-049",
+      "task_title": "Deliver prospect plans and correct competitive-minute clock",
+      "requirement_id": "REQ-GAME-027",
+      "milestone": "M7",
+      "criterion_number": 1,
+      "criterion_text": "Owned players age23 or less can set role/minute target; age24 not eligible; minutes start at plan creation and include substitute/extra-time competitive minutes, excluding friendly minutes.",
+      "criterion_sha256": "95f157d6b8435f01fcce3087a54b2795616bed52e58325dd7248ade44570285e",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/PlayerGame.tsx"
+      ],
+      "scope_and_remaining": "Prospect command and competitive-minute native path gated."
+    },
+    {
+      "criterion_id": "TASK-049-AC2",
+      "task_id": "TASK-049",
+      "task_title": "Deliver prospect plans and correct competitive-minute clock",
+      "requirement_id": "REQ-GAME-027",
+      "milestone": "M7",
+      "criterion_number": 2,
+      "criterion_text": "Review occurs every four competitive club matches; same-season edit retains earned progress and completed-season plan stays visible while player remains owned.",
+      "criterion_sha256": "911f9acd6809bbf2b6e10b62f96680b818442cb29fea82095f84a5803e3805af",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/PlayerGame.tsx"
+      ],
+      "scope_and_remaining": "Four-match review/edit/season progress native proof remains."
+    },
+    {
+      "criterion_id": "TASK-049-AC3",
+      "task_id": "TASK-049",
+      "task_title": "Deliver prospect plans and correct competitive-minute clock",
+      "requirement_id": "REQ-GAME-027",
+      "milestone": "M7",
+      "criterion_number": 3,
+      "criterion_text": "No plan grants automatic retraining or skill bonus; transfer/club-change/season transitions retain only applicable progress and labelled history.",
+      "criterion_sha256": "d5b1ca6163f331a0fa6f015a5358681f8b8dd2bda8abf16544998ae261758f19",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/PlayerGame.tsx"
+      ],
+      "scope_and_remaining": "Plan transfer/club-change/season history native proof remains."
+    },
+    {
+      "criterion_id": "TASK-050-AC1",
+      "task_id": "TASK-050",
+      "task_title": "Deliver career curves, retirement and summer training",
+      "requirement_id": "REQ-GAME-028",
+      "milestone": "M7",
+      "criterion_number": 1,
+      "criterion_text": "Source age/position/potential/involvement development/decline and later keeper peak remain seeded; retirements and AI replacements preserve population/position availability.",
+      "criterion_sha256": "b496102f53f75c0b28daaeac20958f6c691f1be00eee0475f31b1c91f5cafce6",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/seasonLaunch.ts"
+      ],
+      "scope_and_remaining": "Full development/retirement native season flow gated."
+    },
+    {
+      "criterion_id": "TASK-050-AC2",
+      "task_id": "TASK-050",
+      "task_title": "Deliver career curves, retirement and summer training",
+      "requirement_id": "REQ-GAME-028",
+      "milestone": "M7",
+      "criterion_number": 2,
+      "criterion_text": "Summer training names weekN, saves before next command, shows saving/completion, free-refreshes state and cannot consume load credit; client/server block friendly while close-season/preseason-weeks.",
+      "criterion_sha256": "ef90bc8347bb7a5955a4dec54efc5f4ece2407df9266ef6f64b156c9688584b5",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/seasonLaunch.ts"
+      ],
+      "scope_and_remaining": "Summer-training native command/free-refresh proof remains."
+    },
+    {
+      "criterion_id": "TASK-050-AC3",
+      "task_id": "TASK-050",
+      "task_title": "Deliver career curves, retirement and summer training",
+      "requirement_id": "REQ-GAME-028",
+      "milestone": "M7",
+      "criterion_number": 3,
+      "criterion_text": "After training week1 grouped retirement announcements and contract/wage flags identify retiring players; new-season fitness/confidence vary deterministically with assessment recalculated, rather than all returning fit or preserving prior extremes.",
+      "criterion_sha256": "a498b489093720563a1bd9356766337424af2d1e408fe6a3eab8b4283adda6f9",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/seasonLaunch.ts"
+      ],
+      "scope_and_remaining": "Retirement announcements/new-season fitness assessment native proof remains."
+    },
+    {
+      "criterion_id": "TASK-051-AC1",
+      "task_id": "TASK-051",
+      "task_title": "Deliver stadium construction and infrastructure consequences",
+      "requirement_id": "REQ-GAME-029",
+      "milestone": "M7",
+      "criterion_number": 1,
+      "criterion_text": "Expansion requests use source1000-seat blocks, demand/finance/board/commitment validation and clear cost/time/temporary capacity effects before confirmation.",
+      "criterion_sha256": "59736df8fbbcd2a3f91b9f69df567fe0e4b47a389478e352f245e4162dd5e1b1",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/PlayerGame.tsx"
+      ],
+      "scope_and_remaining": "Infrastructure request native command path gated."
+    },
+    {
+      "criterion_id": "TASK-051-AC2",
+      "task_id": "TASK-051",
+      "task_title": "Deliver stadium construction and infrastructure consequences",
+      "requirement_id": "REQ-GAME-029",
+      "milestone": "M7",
+      "criterion_number": 2,
+      "criterion_text": "Construction progresses under current service clock (historical target10–15 home matches must be checked in inventory), opens at the appropriate home fixture and updates capacity/revenue/expectations once.",
+      "criterion_sha256": "daf2f503b79383bd72d51d8cf8eac5ae7f697aa43c4603b337aa783be84a44f0",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/PlayerGame.tsx"
+      ],
+      "scope_and_remaining": "Construction clock/home-opening native proof remains."
+    },
+    {
+      "criterion_id": "TASK-051-AC3",
+      "task_id": "TASK-051",
+      "task_title": "Deliver stadium construction and infrastructure consequences",
+      "requirement_id": "REQ-GAME-029",
+      "milestone": "M7",
+      "criterion_number": 3,
+      "criterion_text": "Infrastructure reputation/history, current project and remaining commitments survive reload; insufficient/reserved money prevents duplicate or unaffordable project.",
+      "criterion_sha256": "7c42f09ed4f9ec9d18607978ece48d0c02a0a138751227879825e1b96a974505",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/PlayerGame.tsx"
+      ],
+      "scope_and_remaining": "Project persistence/reservations/idempotency native proof remains."
+    },
+    {
+      "criterion_id": "TASK-052-AC1",
+      "task_id": "TASK-052",
+      "task_title": "Deliver full-season settlement, movement and roster history",
+      "requirement_id": "REQ-GAME-030",
+      "milestone": "M7",
+      "criterion_number": 1,
+      "criterion_text": "All required league/cup/European/playoff completion checks precede settlement; repeated final/refresh cannot duplicate movement, development/ageing, reset budgets/reputation or next calendar.",
+      "criterion_sha256": "b5fc69a726203684989ab83f3d6340e32e90b8d73aee59feb229756063c4d5c7",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/seasonTransition.ts"
+      ],
+      "scope_and_remaining": "Season settlement native command path gated."
+    },
+    {
+      "criterion_id": "TASK-052-AC2",
+      "task_id": "TASK-052",
+      "task_title": "Deliver full-season settlement, movement and roster history",
+      "requirement_id": "REQ-GAME-030",
+      "milestone": "M7",
+      "criterion_number": 2,
+      "criterion_text": "Review lists every promoted/relegated club and destination including current Euro rules; manager season roster shows position/age/skill/apps/goals/assists/average rating with older-stat fallback and Return to Season.",
+      "criterion_sha256": "2aa2bc6cc38cecbb005c8d736e10be6e29e7a9080db11f24473365f8dc1027aa",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/seasonTransition.ts"
+      ],
+      "scope_and_remaining": "Season review/roster fallback native proof remains."
+    },
+    {
+      "criterion_id": "TASK-052-AC3",
+      "task_id": "TASK-052",
+      "task_title": "Deliver full-season settlement, movement and roster history",
+      "requirement_id": "REQ-GAME-030",
+      "milestone": "M7",
+      "criterion_number": 3,
+      "criterion_text": "Contracts remain match-counted, retained rosters/development/plans/honours remain valid, and new season leads into saved summer training rather than early friendly. Historical bounded-history/counter policies are verified against current services, with mismatches resolved before closure.",
+      "criterion_sha256": "a30fe2126e6b7d5368573aa4048ec420d80c3ba293b298ebb020651990ffeded",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../../app/client/src/game/seasonTransition.ts"
+      ],
+      "scope_and_remaining": "Next summer/contract/plans/history migration native proof remains."
+    },
+    {
+      "criterion_id": "TASK-053-AC1",
+      "task_id": "TASK-053",
+      "task_title": "Define Apple product catalogue, account entitlement and policy",
+      "requirement_id": "REQ-COM-002",
+      "milestone": "M8",
+      "criterion_number": 1,
+      "criterion_text": "Confirm store territories, product types/IDs, current policy and account association before implementation; record iOS/Mac universal entitlement and Mac distribution decisions with actual costs/limitations. Associate entitlements with the verified app account, not Apple relay/email; distinguish the free once-only500 registration grant from paid products and retain existing balances.",
+      "criterion_sha256": "b942bb811db8aa35165e5aecfd192b73a4712ba9dcc963ead8e94ef02da95db8",
+      "implementation": "Open",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "decisions-and-risks.md",
+        "../The_Gaffer_iOS_Game_Spec.md"
+      ],
+      "scope_and_remaining": "Apple store product/territory/distribution/account policy not frozen."
+    },
+    {
+      "criterion_id": "TASK-053-AC2",
+      "task_id": "TASK-053",
+      "task_title": "Define Apple product catalogue, account entitlement and policy",
+      "requirement_id": "REQ-COM-002",
+      "milestone": "M8",
+      "criterion_number": 2,
+      "criterion_text": "Catalogue preserves50/100 load packs, unlimited loads and reusable chairman unlock identity/cash semantics, with actual store-localized prices/terms rather than hardcoded old Stripe prices.",
+      "criterion_sha256": "4094ecd3245399a889713e60d3f126f901a0d9ff76259753a7e0751ad0411c90",
+      "implementation": "Open",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "decisions-and-risks.md",
+        "../The_Gaffer_iOS_Game_Spec.md"
+      ],
+      "scope_and_remaining": "No configured Apple catalogue/localized prices."
+    },
+    {
+      "criterion_id": "TASK-053-AC3",
+      "task_id": "TASK-053",
+      "task_title": "Define Apple product catalogue, account entitlement and policy",
+      "requirement_id": "REQ-COM-002",
+      "milestone": "M8",
+      "criterion_number": 3,
+      "criterion_text": "Classify restore behavior per consumable/permanent product, account-switch/refund/revoke rules and compatibility with web entitlements; no client callback alone grants goods and no web Stripe redirect is embedded as the native purchase path.",
+      "criterion_sha256": "ce2a83c7a6ce28295189d097ab08585ec8a67dd1a2307929e4e5269d3897c933",
+      "implementation": "Open",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "decisions-and-risks.md",
+        "../The_Gaffer_iOS_Game_Spec.md"
+      ],
+      "scope_and_remaining": "No approved product restore/refund/web compatibility implementation."
+    },
+    {
+      "criterion_id": "TASK-054-AC1",
+      "task_id": "TASK-054",
+      "task_title": "Deliver verified Apple transactions and durable entitlement ledger",
+      "requirement_id": "REQ-COM-003",
+      "milestone": "M8",
+      "criterion_number": 1,
+      "criterion_text": "Native purchase pending/cancel/failure/completion and interrupted delivery are verified by server transaction contract before one durable ledger/entitlement grant; duplicate/replayed/out-of-order notifications cannot double-grant.",
+      "criterion_sha256": "f8965f9a6c0219f365a7696974186f2c4b723b6c8060e5595f136fb8796d469a",
+      "implementation": "Open",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "decisions-and-risks.md",
+        "../The_Gaffer_iOS_Game_Spec.md"
+      ],
+      "scope_and_remaining": "No native StoreKit/server verified transaction delivery."
+    },
+    {
+      "criterion_id": "TASK-054-AC2",
+      "task_id": "TASK-054",
+      "task_title": "Deliver verified Apple transactions and durable entitlement ledger",
+      "requirement_id": "REQ-COM-003",
+      "milestone": "M8",
+      "criterion_number": 2,
+      "criterion_text": "Refund/revoke/reconcile and correct product-type restore behavior preserve auditable history and account association across restart/account switch; consumable credits are not promised automatic store restoration. Store restore, refund or a returning Apple sign-in must never repeat the500 registration grant or relink another account by email.",
+      "criterion_sha256": "3d437b7b05cfdbe60a892ada2ea2c07afdee89675e1d0a7e6889da0bf0cf2853",
+      "implementation": "Open",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "decisions-and-risks.md",
+        "../The_Gaffer_iOS_Game_Spec.md"
+      ],
+      "scope_and_remaining": "No Apple transaction restore/refund/revoke lifecycle."
+    },
+    {
+      "criterion_id": "TASK-054-AC3",
+      "task_id": "TASK-054",
+      "task_title": "Deliver verified Apple transactions and durable entitlement ledger",
+      "requirement_id": "REQ-COM-003",
+      "milestone": "M8",
+      "criterion_number": 3,
+      "criterion_text": "Store test and production environments remain separated; configured actual product/receipt fixtures test wrong product/account/environment and no secret/receipt leaks to diagnostics.",
+      "criterion_sha256": "5ebbfcc4155821fd1b4ac79f2f77b185af6b0c91c4bb99d110b1d718de97f6d7",
+      "implementation": "Open",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "decisions-and-risks.md",
+        "../The_Gaffer_iOS_Game_Spec.md"
+      ],
+      "scope_and_remaining": "No actual StoreKit environment/product receipt matrix."
+    },
+    {
+      "criterion_id": "TASK-055-AC1",
+      "task_id": "TASK-055",
+      "task_title": "Deliver storefront, load entitlements and chairman installation",
+      "requirement_id": "REQ-COM-004",
+      "milestone": "M8",
+      "criterion_number": 1,
+      "criterion_text": "Native store displays actual current terms/price, loading/unavailable/pending/cancel/recovery outcomes and wallet refresh;50/100 pack and unlimited behavior reconcile to ledger/load semantics. New eligible Apple players begin with500 credits without purchase; show fresh authoritative wallet and do not present the registration grant as a store purchase or top up existing balances.",
+      "criterion_sha256": "0c24989373ef586ff205710774fcc0e4bf8f8e992278f11f1c65858c35ea971c",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/apple014-signed-http-review.md",
+        "../The_Gaffer_iOS_Game_Spec.md"
+      ],
+      "scope_and_remaining": "Registration500/wallet works; StoreKit terms/pending/catalogue unavailable."
+    },
+    {
+      "criterion_id": "TASK-055-AC2",
+      "task_id": "TASK-055",
+      "task_title": "Deliver storefront, load entitlements and chairman installation",
+      "requirement_id": "REQ-COM-004",
+      "milestone": "M8",
+      "criterion_number": 2,
+      "criterion_text": "Chairman unlock is explicitly installed into a chosen eligible career; identity/injection/optional paid nature shown first, no silent career selection or purchase-triggered cash application.",
+      "criterion_sha256": "79738b158de9582eabb9898512a2e152121d9c03c56184d3e0c092ee67cf9eb7",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/apple014-signed-http-review.md",
+        "../The_Gaffer_iOS_Game_Spec.md"
+      ],
+      "scope_and_remaining": "Chairman native install flow not enabled."
+    },
+    {
+      "criterion_id": "TASK-055-AC3",
+      "task_id": "TASK-055",
+      "task_title": "Deliver storefront, load entitlements and chairman installation",
+      "requirement_id": "REQ-COM-004",
+      "milestone": "M8",
+      "criterion_number": 3,
+      "criterion_text": "Installation changes chairman/cash/history atomically once per permitted tier/career rule; repeated install cannot farm cash, unlock is reusable across eligible careers and installation is blocked during match/settlement.",
+      "criterion_sha256": "9f9481bf4099f9e44d9951d368008a671c14d61845865d5160a8f5bb95c11659",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/apple014-signed-http-review.md",
+        "../The_Gaffer_iOS_Game_Spec.md"
+      ],
+      "scope_and_remaining": "Chairman native atomic reusable install proof remains."
+    },
+    {
+      "criterion_id": "TASK-056-AC1",
+      "task_id": "TASK-056",
+      "task_title": "Publish searchable Apple manual and complete preferences",
+      "requirement_id": "REQ-GAME-031",
+      "milestone": "M8",
+      "criterion_number": 1,
+      "criterion_text": "Searchable manual covers every current imported section, adapts click/touch/keyboard/orientation/interruption/account/store wording and honestly states live controls' batch semantics; original copied manual stays byte-identical. Current Apple account/help text states native Apple-only registration, automatic activation,500 starting credits once/no purchase needed, returning-account balance preservation and actual revocation/deletion behavior; imported web approval/password guidance is explicitly platform-superseded.",
+      "criterion_sha256": "60ddfaa191da7f1a276a690c63c24aa014cec13d93c42895a61a0ef49c1a7007",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../qa/simulator-focus-zoom-followup.md",
+        "../../app/client/src/game/manualContent.ts"
+      ],
+      "scope_and_remaining": "Copied manual/search exists; full Apple-specific lifecycle/store adaptation remains."
+    },
+    {
+      "criterion_id": "TASK-056-AC2",
+      "task_id": "TASK-056",
+      "task_title": "Publish searchable Apple manual and complete preferences",
+      "requirement_id": "REQ-GAME-031",
+      "milestone": "M8",
+      "criterion_number": 2,
+      "criterion_text": "Displayed guidance matches tested credits, compact results, Club Decisions, youth clocks, spending restrictions and Apple purchase path; no hidden multipliers/IDs/flags/admin secrets are published.",
+      "criterion_sha256": "41faf81343fc481ef0ada58a10282e0cb705bc73cbbf21b28491fb20867cd06b",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../qa/simulator-focus-zoom-followup.md",
+        "../../app/client/src/game/manualContent.ts"
+      ],
+      "scope_and_remaining": "Guidance not fully aligned to unimplemented Apple purchase/deletion paths."
+    },
+    {
+      "criterion_id": "TASK-056-AC3",
+      "task_id": "TASK-056",
+      "task_title": "Publish searchable Apple manual and complete preferences",
+      "requirement_id": "REQ-GAME-031",
+      "milestone": "M8",
+      "criterion_number": 3,
+      "criterion_text": "Large text/reduced motion/audio/style preferences and help remain reachable; search/clear/no-results and relevant text-only accessibility paths work.",
+      "criterion_sha256": "6575ad4bcc835c5dc25a2df112148ac5b0da074d9d31456d27b0d50ec6b8dfa7",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/full-game-port-review.md",
+        "../qa/simulator-focus-zoom-followup.md",
+        "../../app/client/src/game/manualContent.ts"
+      ],
+      "scope_and_remaining": "Focus/search correction tested; full text/reduced/audio/style preference matrix remains."
+    },
+    {
+      "criterion_id": "TASK-057-AC1",
+      "task_id": "TASK-057",
+      "task_title": "Verify full-game accessibility, visual and performance matrix",
+      "requirement_id": "REQ-PLAT-006",
+      "milestone": "M9",
+      "criterion_number": 1,
+      "criterion_text": "All visual gallery cases in visual§12 and full functional checklist in delivery§3 execute on the agreed matrix, including smallest phone both orientations, iPad/Mac, keyboard/pointer/VoiceOver, large text and reduced motion.",
+      "criterion_sha256": "2fd6de875ddcc123cd429471c6ee8a80a53b9a3e2913f66aaf5818af8f381356",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-independent-review.md",
+        "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md"
+      ],
+      "scope_and_remaining": "Only bounded views tested; full platform/accessibility/gallery matrix remains."
+    },
+    {
+      "criterion_id": "TASK-057-AC2",
+      "task_id": "TASK-057",
+      "task_title": "Verify full-game accessibility, visual and performance matrix",
+      "requirement_id": "REQ-PLAT-006",
+      "milestone": "M9",
+      "criterion_number": 2,
+      "criterion_text": "Exact token/state/kit/score parity and agreed geometry/timing budgets pass documented comparisons; full match and three consecutive matches meet measured minimum30fps target without progressive leak/thermal failure under agreed protocol.",
+      "criterion_sha256": "d7afec1cb4b76bcf6f10c1efc1a9ee7bfd722f044be48fa5ca88b6f4e1d2e6ec",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-independent-review.md",
+        "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md"
+      ],
+      "scope_and_remaining": "No complete geometry/timing/30fps/thermal three-match measurements."
+    },
+    {
+      "criterion_id": "TASK-057-AC3",
+      "task_id": "TASK-057",
+      "task_title": "Verify full-game accessibility, visual and performance matrix",
+      "requirement_id": "REQ-PLAT-006",
+      "milestone": "M9",
+      "criterion_number": 3,
+      "criterion_text": "No inaccessible critical action/clipped command/page overflow remains; defects are reproduced/retested against actual build and no missing hardware run is marked passed.",
+      "criterion_sha256": "b2f5de8a47d2ddbe4006fff35aef9717722526368b7f277419e36a7c0746537a",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/native-gui024-independent-review.md",
+        "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md"
+      ],
+      "scope_and_remaining": "Specific defects retested; complete inaccessible/clipped-action audit remains."
+    },
+    {
+      "criterion_id": "TASK-058-AC1",
+      "task_id": "TASK-058",
+      "task_title": "Verify long-career, migration and corruption recovery",
+      "requirement_id": "REQ-API-007",
+      "milestone": "M9",
+      "criterion_number": 1,
+      "criterion_text": "Run fixed-seed long-career cases at20/50/100/200 seasons with bounded histories/save size/load time, no dead calendar/jobs/cups, money/population/role invariants and no wrapping counters.",
+      "criterion_sha256": "fe4e5d13b8428acecb6e2da49928c0789c3a7d2cf99d9cc6d55a3795f50cbeee",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "milestones.md",
+        "../The_Gaffer_iOS_Game_Spec.md"
+      ],
+      "scope_and_remaining": "No delivered20/50/100/200-season native measured proof."
+    },
+    {
+      "criterion_id": "TASK-058-AC2",
+      "task_id": "TASK-058",
+      "task_title": "Verify long-career, migration and corruption recovery",
+      "requirement_id": "REQ-API-007",
+      "milestone": "M9",
+      "criterion_number": 2,
+      "criterion_text": "At least three deterministic20-season runs meet inherited launch gate; any proposed exclusion/change to historical50/100/200 targets is recorded with rationale and product-owner decision where scope changes.",
+      "criterion_sha256": "d13f4778cb223843d19e435c851ea3e35dcf4e4b65b0537b7e0ab19abeb1fc14",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "milestones.md",
+        "../The_Gaffer_iOS_Game_Spec.md"
+      ],
+      "scope_and_remaining": "No inherited three20-season native launch-gate proof."
+    },
+    {
+      "criterion_id": "TASK-058-AC3",
+      "task_id": "TASK-058",
+      "task_title": "Verify long-career, migration and corruption recovery",
+      "requirement_id": "REQ-API-007",
+      "milestone": "M9",
+      "criterion_number": 3,
+      "criterion_text": "Old schema/partial/corrupted-newest fixtures preserve previous good state or explicit supported recovery; migration/reload never repeat financial revaluation, credit grant or season settlement.",
+      "criterion_sha256": "dbfc528d1145e404ea9e43e3bad21e646806b88325c5803540ba383913ec1a72",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "milestones.md",
+        "../The_Gaffer_iOS_Game_Spec.md"
+      ],
+      "scope_and_remaining": "Receipt corruption tests are not old-save/newest-corrupt migration proof."
+    },
+    {
+      "criterion_id": "TASK-059-AC1",
+      "task_id": "TASK-059",
+      "task_title": "Complete security, privacy and support operations",
+      "requirement_id": "REQ-PLAT-007",
+      "milestone": "M9",
+      "criterion_number": 1,
+      "criterion_text": "Account/native-auth/commerce/plugin/dependency review has no unresolved critical/high findings; permissions/privacy declarations, data retention/deletion/export and redacted logs match actual behavior.",
+      "criterion_sha256": "a2a721d3c19b18da05ab076fd34272cf54d8cf9367f4ff6908c1708369953236",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/apple014b-vertical-review.md",
+        "../qa/apple-jwt-dependency-review.md",
+        "../qa/pending-match021-actual-independent-review.md"
+      ],
+      "scope_and_remaining": "Security boundaries reviewed; old dependency advisories/privacy/lifecycle gaps remain."
+    },
+    {
+      "criterion_id": "TASK-059-AC2",
+      "task_id": "TASK-059",
+      "task_title": "Complete security, privacy and support operations",
+      "requirement_id": "REQ-PLAT-007",
+      "milestone": "M9",
+      "criterion_number": 2,
+      "criterion_text": "Documented backup restore into clean environment, API/store outage/unknown-write support, signing/certificate/reviewer accounts, feature kill/version rollback and diagnostic request IDs are exercised without exposing secrets.",
+      "criterion_sha256": "0b6fbc38b33f65ff4480819a7519a9f548f8eec19c6cab50fcf576dc59cf5704",
+      "implementation": "Partial",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/apple014b-vertical-review.md",
+        "../qa/apple-jwt-dependency-review.md",
+        "../qa/pending-match021-actual-independent-review.md"
+      ],
+      "scope_and_remaining": "No complete backup restore/signing/outage/rollback operations drill."
+    },
+    {
+      "criterion_id": "TASK-059-AC3",
+      "task_id": "TASK-059",
+      "task_title": "Complete security, privacy and support operations",
+      "requirement_id": "REQ-PLAT-007",
+      "milestone": "M9",
+      "criterion_number": 3,
+      "criterion_text": "Existing web admin approval/invite/suspension/audit and user ownership remain regression-safe; native admin UI is out of scope. No production migration or deployment is run merely to complete planning.",
+      "criterion_sha256": "aac1fae57aa87a512c27e914cd6e342e31f14e240471d64b0ca5bb86e652ead8",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "../qa/apple014b-vertical-review.md",
+        "../qa/apple-jwt-dependency-review.md",
+        "../qa/pending-match021-actual-independent-review.md"
+      ],
+      "scope_and_remaining": "Scoped original web compatibility/ownership checks pass; complete admin/invite audit regression remains."
+    },
+    {
+      "criterion_id": "TASK-060-AC1",
+      "task_id": "TASK-060",
+      "task_title": "Run beta, regression and release recommendation",
+      "requirement_id": "REQ-PLAN-005",
+      "milestone": "M9",
+      "criterion_number": 1,
+      "criterion_text": "TestFlight/Mac beta candidates use versioned integrated builds and complete realistic full-season/new-club journeys; triage feedback and rerun affected regression after fixes without expanding scope during stabilization.",
+      "criterion_sha256": "238948cd0ca3e767a449d202e9c686aa1b615057d1ad943ffb501a3c6a891ecc",
+      "implementation": "Open",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "milestones.md",
+        "../qa/native-gui024-independent-review.md"
+      ],
+      "scope_and_remaining": "No TestFlight/Mac beta/full-season/new-club candidate acceptance."
+    },
+    {
+      "criterion_id": "TASK-060-AC2",
+      "task_id": "TASK-060",
+      "task_title": "Run beta, regression and release recommendation",
+      "requirement_id": "REQ-PLAN-005",
+      "milestone": "M9",
+      "criterion_number": 2,
+      "criterion_text": "Release package has correct signing/entitlements/privacy/age rating/screenshots/review account/products/notes; direct-Mac notarization/update route is tested only if selected.",
+      "criterion_sha256": "a43b98d829509e75a1394a62ef03de4bc037948507fcae6a3692f9aec8162dd3",
+      "implementation": "Open",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "milestones.md",
+        "../qa/native-gui024-independent-review.md"
+      ],
+      "scope_and_remaining": "No release submission/signing/products/privacy package."
+    },
+    {
+      "criterion_id": "TASK-060-AC3",
+      "task_id": "TASK-060",
+      "task_title": "Run beta, regression and release recommendation",
+      "requirement_id": "REQ-PLAN-005",
+      "milestone": "M9",
+      "criterion_number": 3,
+      "criterion_text": "QA issues documented pass/fail/release-blocked recommendation naming unverified cases and remaining defect impact; no unresolved data-loss or intended-use blocker is accepted as closed.",
+      "criterion_sha256": "669786c0ad40897b8db1aaf9c22a2b7e8a2b4eb80df3b6ad9ffb691134e633a4",
+      "implementation": "Partial",
+      "verification": "Partial",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "milestones.md",
+        "../qa/native-gui024-independent-review.md"
+      ],
+      "scope_and_remaining": "Bounded QA recommendations exist; full integrated release recommendation remains."
+    },
+    {
+      "criterion_id": "TASK-061-AC1",
+      "task_id": "TASK-061",
+      "task_title": "Coordinate product-owner-authorized staged release and rollback monitoring",
+      "requirement_id": "REQ-PLAN-006",
+      "milestone": "M9",
+      "criterion_number": 1,
+      "criterion_text": "Product owner reviews exact build, known limitations, QA recommendation and evidence and explicitly authorizes submission/launch; no earlier planning/development acceptance substitutes for this decision.",
+      "criterion_sha256": "79ff4a91faf76f22ec4ac025df3c496e58f04373bb8d69c5ac08f8d7e88dd38e",
+      "implementation": "Open",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "milestones.md",
+        "decisions-and-risks.md"
+      ],
+      "scope_and_remaining": "No exact build launch/submission authorization granted."
+    },
+    {
+      "criterion_id": "TASK-061-AC2",
+      "task_id": "TASK-061",
+      "task_title": "Coordinate product-owner-authorized staged release and rollback monitoring",
+      "requirement_id": "REQ-PLAN-006",
+      "milestone": "M9",
+      "criterion_number": 2,
+      "criterion_text": "Approved release follows chosen distribution/cohort rollout, with crash/auth/commands/purchases/support signals and rollback/feature-disable drill before expansion.",
+      "criterion_sha256": "bc39bbe32ca44994241ce46ab9c834c6608e9bd0b8d0f9cad95ce4c0e02e0c21",
+      "implementation": "Open",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "milestones.md",
+        "decisions-and-risks.md"
+      ],
+      "scope_and_remaining": "No release/cohort monitoring or expansion drill executed."
+    },
+    {
+      "criterion_id": "TASK-061-AC3",
+      "task_id": "TASK-061",
+      "task_title": "Coordinate product-owner-authorized staged release and rollback monitoring",
+      "requirement_id": "REQ-PLAN-006",
+      "milestone": "M9",
+      "criterion_number": 3,
+      "criterion_text": "Record observed launch status and actual artifact/release versions; failed/withheld authorization leaves release pending rather than marked complete.",
+      "criterion_sha256": "326bb7acda254a743cac276c38fd72f2f66be6b631e36f5c9fd2ebb9ae6b81f4",
+      "implementation": "Open",
+      "verification": "Open",
+      "formal_acceptance": "Not granted",
+      "evidence": [
+        "milestones.md",
+        "decisions-and-risks.md"
+      ],
+      "scope_and_remaining": "No launch artifact/version observation; release remains pending."
+    }
+  ],
+  "independent_review": "../qa/criterion-scorecard-independent-review.md"
+}
