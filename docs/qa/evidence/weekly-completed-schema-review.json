@@ -1,0 +1,48 @@
+{
+  "result": "PASS bounded weekly completed-schema correction",
+  "candidate": {
+    "packet": "Fix completed weekly receipt finance schema",
+    "base": "590b882362779339d5977386b94f7959aa9ae347",
+    "files": [
+      {
+        "path": "web/contracts/openapi.json",
+        "sha256": "0633ee8a11ebd772035def0b365abd3952edbedd749c8611b9a0e589ab06edb3"
+      },
+      {
+        "path": "web/frontend/src/api/generated.ts",
+        "sha256": "73dfebee586a11c3385a4a2ba154ceb95f38875688d01d0560704529583dde17"
+      },
+      {
+        "path": "web/tools/test_generate_openapi_types.py",
+        "sha256": "2a96a3b52f31c328562e03ed60dcf5ae0ebfc0c89b8b4cb7280cd7f0e0b0fd4b"
+      },
+      {
+        "path": "web/backend/tests/Feature/Api/V1/WeeklyAccountsControllerTest.php",
+        "sha256": "f18213a89e6884a2ede1dab098e85eaa2b1c40fcdccb12d673a4c8f7e10e3df6"
+      }
+    ],
+    "red": "Actual completed-controller field-set regression failed17match-vs12finance; completed TS regression failed source_match_operation_id unknown",
+    "green": "1 actual controller case/38 assertions PASS; 2 compiler cases/4 TypeScript invocations PASS; scoped Pint/diff PASS",
+    "scope": "Only contracts/generated/client compiler/actual controller schema binding; no runtime service/route/write changes. Uncommitted B source explicitly excluded.",
+    "subject": "fix(contracts): bind completed weekly receipts to finance effects"
+  },
+  "independent": {
+    "controller": {
+      "tests": 1,
+      "assertions": 38,
+      "exit_code": 0,
+      "duration_ms": 1909
+    },
+    "compiler": {
+      "python_cases": 2,
+      "tsc_invocations": 4,
+      "exit_code": 0
+    }
+  },
+  "semantic_assertions": [
+    "only receipt inline effect OpenAPI node changed",
+    "inline object equals12-field WeeklyAccountsEffect plus nullable type",
+    "all four final file hashes match"
+  ],
+  "runtime_changes": false
+}
