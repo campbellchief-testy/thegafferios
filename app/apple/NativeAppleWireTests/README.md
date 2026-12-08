@@ -76,3 +76,30 @@ versions were7 and3 respectively. The current native code and relevant backend
 match, weekly and Decision source hashes were unchanged before/after each run.
 These are developer-executed controlled HTTP checks with the limitations above;
 independent QA and any watched UI acceptance are separate.
+
+## Optional second friendly
+
+`--journey-fixture FIX-J02-v1 --next-friendly` adds a separate explicit second
+native match, weekly settlement and academy signing after the first cycle.
+Use the paired native C2 reader/host and isolated backend `13be5b8` or its
+reviewed successor. The default and first-cycle FIX modes retain their scope.
+
+The native owner fixes the second fixture to index -3. The probe checks the
+controlled XI against actual public availability, preserves original full frames,
+checks the managed club is away, and verifies fresh-owner compact continuation.
+The second durable acknowledgement must advance the active pointer once, leave
+first match/accounts receipts unchanged, and expose second accounts as due.
+Explicit accounts advance 8→9 and tick 1→2 with each ledger row balanced.
+An actual zero-remaining academy review requires an explicit signing to 10;
+a fresh Decision owner must resume that latest outcome with 499 credits.
+
+Executed on 8 December 2026 against reviewed native C2 `06c71c4` (paired checkout
+`2cf6a3d`) and immutable backend `13be5b8`: all 87 native checks passed. Final
+server state was version 10, balance 499 and one 500-credit grant. The original
+first-cycle checks run within this optional two-cycle path; the preserved default
+39-check mode was not rerun for this packet. This adds
+no app automation and establishes no Keychain, simulator UI, process-loss or
+live Apple acceptance. The parent checks the final database at version 10 and
+pins the additional second-friendly backend admission/report-identity sources.
+The second-cycle mode also requires a clean isolated backend and checks Composer
+resolves its admission class inside that exact checkout.

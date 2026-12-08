@@ -38,6 +38,8 @@ private enum WireFailure: Error { case assertion, configuration }
                   let cookie = env["GAFFER_NATIVE_COOKIE_NAME"],
                   let directory = env["GAFFER_WIRE_JOURNAL_DIRECTORY"] else { throw WireFailure.configuration }
             let journey = env["GAFFER_WIRE_JOURNEY_FIXTURE"] == "FIX-J02-v1"
+            let secondFriendly = env["GAFFER_WIRE_NEXT_FRIENDLY"] == "1"
+            guard !secondFriendly || journey else { throw WireFailure.configuration }
             let openingVersion = journey ? 2 : 1
             let matchVersion = openingVersion + 1
             let weeklyVersion = matchVersion + 1
@@ -229,6 +231,93 @@ private enum WireFailure: Error { case assertion, configuration }
                 try check(!finalContracts.contains { ($0["renewal"] as? [String: Any])?["expired"] as? Bool == true } && (finalLiving["youth"] as? [String: Any])?["pending_review_count"] as? Int == 0, "saved public queues remain clear")
                 let finalWallet = try await next.readNativeAppleWallet(accountID: account.id, expectedEpoch: identity.epoch)
                 try check(finalWallet.balance == 499, "all explicit club decisions and free resumes preserve 499 credits")
+                if secondFriendly {
+                    stage = "native-second-friendly"
+                    let cycles = try NativeCareerCycle(directory: URL(fileURLWithPath: directory), scope: admission.scope, careerID: career)
+                    guard let firstPointer = try cycles.active(),
+                          let firstRetained = try cycles.retainedMatch(operationID: firstPointer.identity.sourceOperationID),
+                          let firstFinance = try cycles.retainedWeekly(sourceMatchOperationID: firstPointer.identity.sourceOperationID) else { throw WireFailure.assertion }
+                    let currentSquad = try await read("/football/squad")
+                    let available = Set((currentSquad["players"] as? [[String: Any]] ?? []).filter { $0["availability"] as? String == "Available" }.compactMap { $0["selection_key"] as? Int })
+                    try check(Set(starting + bench).isSubset(of: available), "controlled second XI remains available in the actual public squad")
+                    func nextMatchRequest(_ action: CareerMatchAction) throws -> CareerMatchBridgeRequest {
+                        var body: [String: Any] = ["version": 1, "binding": "wire", "action": action.rawValue, "accountID": account.id, "epoch": identity.epoch, "careerID": career]
+                        if action == .beginNext { body.merge(selection) { _, value in value }; body["expected_version"] = 7 }
+                        return try CareerMatchBridgeRequest(body: body, binding: "wire")
+                    }
+                    let secondOwner = NativeFirstFriendlyController(broker: next, directory: URL(fileURLWithPath: directory))
+                    let secondPlayed = try await secondOwner.perform(nextMatchRequest(.beginNext), access: matchAccess)
+                    try check(secondPlayed.object["phase"] as? String == "confirmed", "explicit native second friendly verifies its original receipt")
+                    let secondResult = try await secondOwner.perform(nextMatchRequest(.resume), access: matchAccess)
+                    guard let second = secondResult.object["result"] as? [String: Any], let secondReport = second["match"] as? [String: Any],
+                          let secondFrames = secondReport["frames"] as? [[String: Any]], let secondSource = try admission.journeySource(careerID: career),
+                          let secondPointer = try cycles.active() else { throw WireFailure.assertion }
+                    try check(second["presentation"] as? String == "full" && second["resultingVersion"] as? Int == 8 && secondReport["fixture_index"] as? Int == -3 && secondReport["competition_round"] as? Int == 2 && !secondFrames.isEmpty, "second native continuation retains actual round two full report and spatial frames")
+                    try check(secondReport["away_club"] as? String == report["home_club"] as? String, "second friendly places the actual managed club away")
+                    try check(secondPointer.revision == firstPointer.revision + 1 && secondPointer.identity.sourceOperationID != firstPointer.identity.sourceOperationID && secondPointer.identity.resultVersion == 8 && secondSource.phase == .due, "actual second acknowledgement publishes one new active source without overwriting first history")
+                    guard let secondAcknowledged = try MatchJournal(root: URL(fileURLWithPath: directory), scope: scope).snapshot() else { throw WireFailure.assertion }
+                    try check(secondAcknowledged.acknowledged && secondAcknowledged.intent == secondSource.intent && secondAcknowledged.revision == secondSource.acknowledgementRevision && secondPointer.identity == NativeCareerCycleIdentity(secondSource), "second active pointer binds exact retained receipt, intent and actual durable match acknowledgement")
+                    let secondFresh = NativeFirstFriendlyController(broker: next, directory: URL(fileURLWithPath: directory))
+                    let secondCompactReply = try await secondFresh.perform(nextMatchRequest(.resume), access: matchAccess)
+                    let secondCompact = secondCompactReply.object["result"] as? [String: Any]
+                    try check(secondCompact?["presentation"] as? String == "compact" && secondCompact?["resultingVersion"] as? Int == 8 && secondCompact?["match"] == nil, "fresh second match owner returns honest compact history without fabricated replay")
+                    guard let secondSummary = secondCompact?["summary"] as? [String: Any], let secondTimeline = secondReport["timeline"] as? [[String: Any]] else { throw WireFailure.assertion }
+                    let projectedTimeline = secondTimeline.map { row in row.filter { ["action_id", "minute", "commentary"].contains($0.key) } }
+                    try check(secondSummary["fixture_index"] as? Int == -3 && secondSummary["competition_round"] as? Int == 2 && secondSummary["home_goals"] as? Int == secondReport["home_goals"] as? Int && secondSummary["away_goals"] as? Int == secondReport["away_goals"] as? Int, "second compact round and score match the actual full second report")
+                    try check(JSONSerialization.data(withJSONObject: secondSummary["timeline"] as Any, options: [.sortedKeys]) == JSONSerialization.data(withJSONObject: projectedTimeline, options: [.sortedKeys]), "second compact action IDs, minutes and commentary match the original full report")
+                    let secondWeeklyOwner = NativeWeeklyController(broker: next, directory: URL(fileURLWithPath: directory))
+                    func secondWeeklyRequest(_ action: CareerWeeklyAction) throws -> CareerWeeklyBridgeRequest {
+                        var body: [String: Any] = ["version": 1, "binding": "wire", "action": action.rawValue, "accountID": account.id, "epoch": identity.epoch, "careerID": career]
+                        if action == .begin { body["expected_version"] = 8 }
+                        return try CareerWeeklyBridgeRequest(body: body, binding: "wire")
+                    }
+                    let secondDue = try await secondWeeklyOwner.perform(secondWeeklyRequest(.status), access: matchAccess)
+                    try check(secondDue.object["phase"] as? String == "due", "old acknowledged weekly and Decision outcomes cannot mask second weekly due")
+                    let secondSettled = try await secondWeeklyOwner.perform(secondWeeklyRequest(.begin), access: matchAccess)
+                    try check(secondSettled.object["phase"] as? String == "confirmed", "explicit second native weekly settles and acknowledges once")
+                    let secondAccountsReply = try await secondWeeklyOwner.perform(secondWeeklyRequest(.resume), access: matchAccess)
+                    guard let secondAccountsResult = secondAccountsReply.object["result"] as? [String: Any], let secondAccounts = secondAccountsResult["accounts"] as? [String: Any],
+                          let secondEntries = secondAccounts["entries"] as? [[String: Any]], let secondOpening = secondAccounts["opening_balance_minor_units"] as? Int,
+                          let secondClosing = secondAccounts["closing_balance_minor_units"] as? Int else { throw WireFailure.assertion }
+                    try check(secondAccountsResult["resultingVersion"] as? Int == 9 && secondAccounts["opening_market_tick"] as? Int == 1 && secondAccounts["closing_market_tick"] as? Int == 2, "second weekly advances saved version eight to nine and tick one to two")
+                    try check(secondOpening == accepted["cash_after_minor_units"] as? Int, "second opening cash includes the actual previously acknowledged signing fee")
+                    var secondBalance = secondOpening
+                    for entry in secondEntries {
+                        guard let amount = entry["amount_minor_units"] as? Int, let rowBalance = entry["balance_minor_units"] as? Int else { throw WireFailure.assertion }
+                        secondBalance += amount
+                        try check(secondBalance == rowBalance, "second actual ledger preserves every row balance")
+                    }
+                    let secondCategories = secondEntries.compactMap { $0["category"] as? String }
+                    try check(secondBalance == secondClosing && ["wages", "gate-and-commercial", "television-income", "operating-costs"].allSatisfy { category in secondCategories.filter { $0 == category }.count == 1 }, "second actual wages, income and costs occur once")
+                    try check(try cycles.active() == secondPointer, "settlement preserves immutable active pointer identity")
+                    let secondLiving = try await read("/living-career")
+                    guard let secondYouth = secondLiving["youth"] as? [String: Any], let secondTrialists = secondYouth["trialists"] as? [[String: Any]],
+                          let requiredTrial = secondTrialists.first(where: { $0["review_pending"] as? Bool == true }), let requiredKey = requiredTrial["trialist_key"] as? String else { throw WireFailure.assertion }
+                    try check(requiredTrial["trial_matches_remaining"] as? Int == 0, "actual second cycle requires a zero-remaining academy decision")
+                    let signed = try await explicitDecision(["decisionAction": "sign-trialist", "expected_version": 9, "trialist_key": requiredKey], version: 10, outcome: "signed")
+                    try check(signed["expired_contract_count"] as? Int == 0 && signed["pending_academy_review_count"] as? Int == 0, "explicit native academy signing clears second required queues")
+                    let finalOwner = NativeDecisionController(broker: next, directory: URL(fileURLWithPath: directory))
+                    let finalResume = try await finalOwner.perform(decisionRequest(.resume), access: matchAccess)
+                    try check((finalResume.object["result"] as? [String: Any])?["resultingVersion"] as? Int == 10, "fresh native Decision continuation prioritizes latest acknowledged version ten")
+                    let retainedFirst = try cycles.retainedMatch(operationID: firstPointer.identity.sourceOperationID)
+                    let retainedFinance = try cycles.retainedWeekly(sourceMatchOperationID: firstPointer.identity.sourceOperationID)
+                    try check(retainedFirst?.receipt.rawJSON == firstRetained.receipt.rawJSON && retainedFinance?.receipt.rawJSON == firstFinance.receipt.rawJSON, "second cycle preserves exact original native match and weekly receipts")
+                    for suffix in ["/football/club", "/football/squad", "/football/divisions", "/football/fixtures", "/football/calendar", "/economy", "/living-career"] { _ = try await read(suffix) }
+                    let lastEconomy = try await read("/economy"), lastLiving = try await read("/living-career")
+                    guard let lastContracts = lastEconomy["squad_contracts"] as? [[String: Any]] else { throw WireFailure.assertion }
+                    var lastRequiredContract = false
+                    for contract in lastContracts {
+                        let age = try MatchJSON.integer(contract["age"])
+                        guard let owned = contract["is_owned"] as? Bool, let renewal = contract["renewal"] as? [String: Any], let expired = renewal["expired"] as? Bool else { throw WireFailure.assertion }
+                        lastRequiredContract = lastRequiredContract || owned && age >= 18 && expired
+                    }
+                    guard let lastYouth = lastLiving["youth"] as? [String: Any], let lastTrials = lastYouth["trialists"] as? [[String: Any]] else { throw WireFailure.assertion }
+                    try check(!lastRequiredContract && !lastTrials.contains { $0["review_pending"] as? Bool == true } && lastYouth["pending_review_count"] as? Int == 0, "all final public projections remain readable and actual required senior/academy queues are clear")
+                    let finalSaved = try await read("")
+                    let twoCycleWallet = try await next.readNativeAppleWallet(accountID: account.id, expectedEpoch: identity.epoch)
+                    try check((finalSaved["career"] as? [String: Any])?["version"] as? Int == 10 && twoCycleWallet.balance == 499, "native two-cycle journey finishes version ten with499 credits")
+                }
+
             }
             _ = try await next.perform(.logout)
             try check(store.saved == nil, "confirmed logout clears mock credential")
