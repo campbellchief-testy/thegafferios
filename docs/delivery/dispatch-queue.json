@@ -1,6 +1,6 @@
 {
   "standing_authorization": "Commit every delivery slice and keep coordinating/developing across M0-M9; final launch remains separately authorized.",
-  "integration_baseline": "8897ee3beccb7130e4488b2950f5e1f5a386d887",
+  "integration_baseline": "7eb4687384c33c6084ae392ea3d629385a6a2d8e",
   "packets": [
     {
       "id": "FOUNDATION-001",
@@ -418,7 +418,7 @@
     {
       "id": "APPLE-AUTH-014B",
       "owner": "backend,QA",
-      "state": "Provider verification committedf064d8e with independentQAdf82282 (53cases166assertions). One actual controller feature1case26assertions demonstrates active500; full9case/schema/nullable compatibility vertical under development. No real signupCSRF/liveApple acceptance.",
+      "state": "Capability744a39f and actualsignedHTTPfeac6b9/QA8516d56 committed. DEBUGnativefixture7ef0587/QA8ee316d\u2192main7eb4687;root16actualHTTPchecks500\u2192499/freeunchanged/returningnoregrantnoreseed. Syntheticprovideronly,noactualApple/nativeUIacceptance.",
       "tasks": [
         "TASK-004",
         "TASK-010",
@@ -435,7 +435,7 @@
     {
       "id": "APPLE-AUTH-014C",
       "owner": "iOS,QA,coordinator",
-      "state": "Native Apple UI committedeed0aac with independentQA0d48b4a (67driverchecks); earlier134purecore and181typedtransport/103compat checks remain bounded. Actual Debug build/install21hashes passed, CUA runtime blocked Maclock; no signup/Appleprovider/Keychain/librarypass.",
+      "state": "NativeAppleUI/typedtransport committed; iOSowner currentlyimplementsDEBUGsimulatorSecuritysigner/privateenv+badge, noReleaseselector. MaclockednoUIcalls/userunlockpending; actualsignup/Keychain/Office remainsunverified.",
       "tasks": [
         "TASK-007",
         "TASK-010",
@@ -490,7 +490,7 @@
     {
       "id": "NATIVE-CAREER-LOAD-015",
       "owner": "iOS,backend fixture,QA,coordinator",
-      "state": "Clientadapter877379b and independentQA8897ee3 committed:36postfixaffected checks/provenance; browser86checks/6prior+3postfix cases developerattributed. Swift host/finaldispatch+journalackatomicfence work active; no actual loadedOffice/loaddebit/Keychainruntime acceptance.",
+      "state": "LOADhost/client and UX017followup committed:oneactionclient52071c5/QA41a2854(39checks),native413193c/QAb4337d8(105checks). Exactreceipt/fencedack stillrequired; controllednativeOffice/debit/Keychainruntime open.",
       "tasks": [
         "TASK-007",
         "TASK-010",
@@ -510,7 +510,7 @@
     {
       "id": "NATIVE-FIRST-FRIENDLY-016",
       "owner": "iOS,client developer,backend fixture,QA,coordinator",
-      "state": "016A match-specific canonical/receipt/durable-core source ready independently of GUIlock; host/client integration sequenced after load owner/fence and Apple typed authority handoff",
+      "state": "016A match_developer owns ONLY new NativeFirstFriendly in isolatedgaffer-match016; developer121focusedchecks reported, duplicate/process/crossinstance/latestobservation regressions in progress, noQApass yet.016B admission/interface review canprepare; nohost/clientdispatchuntilDTOfreeze.",
       "tasks": [
         "TASK-007",
         "TASK-013",
@@ -532,6 +532,25 @@
       ],
       "scope": "Exact firstfriendly-4 native durableintent/ownedreceipt/latestexplicitack, pendingload/match atomicadmission, typed command+actualPlayerGame selection/report/Retro renderer; no genericPOST/reroll/otherfixtureunlock. Compact fallback cannot fabricate lost fullframes; actualweeklyledger/renewalacademy subsequent.",
       "contract": "native-first-friendly-integration-packet.md",
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "NATIVE-MATCH-016BC-HANDOFF",
+      "owner": "iOS,match_developer,client developer,QA,coordinator",
+      "state": "Source/design preparation ready; exactcore/nativeDTO+crossfamilyadmissionfreeze beforeclientimplementation/rootdispatch",
+      "tasks": [
+        "TASK-007",
+        "TASK-013",
+        "TASK-021",
+        "TASK-027",
+        "TASK-030"
+      ],
+      "depends_on": [
+        "NATIVE-FIRST-FRIENDLY-016"
+      ],
+      "scope": "Smallsharedorigin/accountload+matchatomicadmission, durablecrossinstancelatest-observationfence, exacttypednative/clientDTOandactualPlayerGamekickoff/reportownership; no genericframework/POST/reroll",
+      "contract": "native-match-admission-and-interface-handoff.md",
       "commit_required": true,
       "whole_tasks_accepted": false
     }
@@ -603,7 +622,17 @@
     "load_client_adapter": "877379b",
     "load_client_qa": "8897ee3",
     "apple_provider_isolated": "f064d8e",
-    "apple_provider_qa": "df82282"
+    "apple_provider_qa": "df82282",
+    "ux017_client": "52071c5",
+    "ux017_client_qa": "41a2854",
+    "ux017_native": "413193c",
+    "ux017_native_qa": "b4337d8",
+    "apple_server_capability_isolated": "744a39f",
+    "apple_signed_http_isolated": "feac6b9",
+    "apple_signed_http_qa": "8516d56",
+    "debug_signed_native_fixture_isolated": "7ef0587",
+    "debug_signed_native_fixture_qa_branch": "8ee316d",
+    "debug_signed_native_fixture_qa_main": "7eb4687"
   },
   "environment_gates": [
     "Root serializes heavy checks and one simulator/device on the8GB host; no unrelated large suite repetition.",
