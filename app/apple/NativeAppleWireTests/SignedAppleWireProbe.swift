@@ -37,6 +37,10 @@ private enum WireFailure: Error { case assertion, configuration }
             guard let base = env["GAFFER_NATIVE_BASE"].flatMap(URL.init(string:)),
                   let cookie = env["GAFFER_NATIVE_COOKIE_NAME"],
                   let directory = env["GAFFER_WIRE_JOURNAL_DIRECTORY"] else { throw WireFailure.configuration }
+            let journey = env["GAFFER_WIRE_JOURNEY_FIXTURE"] == "FIX-J02-v1"
+            let openingVersion = journey ? 2 : 1
+            let matchVersion = openingVersion + 1
+            let weeklyVersion = matchVersion + 1
             let config = try SessionConfiguration(applicationBase: base, sessionCookieName: cookie, allowDebugLoopbackHTTP: true, appleClientID: NativeSignedFixtureConfiguration.audience)
             guard let fixture = try NativeSignedFixtureConfiguration.parse(environment: env, configuration: config, bundleID: NativeSignedFixtureConfiguration.audience) else { throw WireFailure.configuration }
             let signer = try NativeFixtureRSASigner(der: fixture.privateDER)
@@ -70,7 +74,7 @@ private enum WireFailure: Error { case assertion, configuration }
             let afterLoad = try await broker.readNativeAppleWallet(accountID: account.id, expectedEpoch: status.epoch)
             try check(afterLoad.balance == 499, "single native Load consumes exactly one credit")
             let resumed = try await controller.perform(request(.resume), access: access)
-            try check(resumed.phase == "consumed" && resumed.career?.id == career && resumed.career?.version == 1, "free continuation reads the saved career")
+            try check(resumed.phase == "consumed" && resumed.career?.id == career && resumed.career?.version == openingVersion, "free continuation reads the saved career")
             let reopened = NativeCareerLoadController(broker: broker, directory: URL(fileURLWithPath: directory))
             let restored = try await reopened.perform(request(.status), access: access)
             try check(restored.phase == "consumed" && restored.canResume, "fresh controller restores consumed journal without dispatch")
@@ -94,7 +98,7 @@ private enum WireFailure: Error { case assertion, configuration }
             let matchAccess = try NativeLoadAccess(accountID: account.id, epoch: identity.epoch, viewID: "controlled-match-view", fences: [NativeLoadFence()])
             func matchRequest(_ action: CareerMatchAction) throws -> CareerMatchBridgeRequest {
                 var body: [String: Any] = ["version": 1, "binding": "wire", "action": action.rawValue, "accountID": account.id, "epoch": identity.epoch, "careerID": career]
-                if action == .begin { body.merge(selection) { _, value in value } }
+                if action == .begin { body.merge(selection) { _, value in value }; body["expected_version"] = openingVersion }
                 return try CareerMatchBridgeRequest(body: body, binding: "wire")
             }
             let matchOwner = NativeFirstFriendlyController(broker: next, directory: URL(fileURLWithPath: directory))
@@ -107,14 +111,14 @@ private enum WireFailure: Error { case assertion, configuration }
                   let report = full["match"] as? [String: Any],
                   let frames = report["frames"] as? [[String: Any]],
                   let homeGoals = report["home_goals"] as? Int, let awayGoals = report["away_goals"] as? Int else { throw WireFailure.assertion }
-            try check(full["presentation"] as? String == "full" && full["resultingVersion"] as? Int == 2 && report["fixture_index"] as? Int == -4, "same native owner retains the actual original full report")
+            try check(full["presentation"] as? String == "full" && full["resultingVersion"] as? Int == matchVersion && report["fixture_index"] as? Int == -4, "same native owner retains the actual original full report")
             try check(!frames.isEmpty, "actual native match retains spatial replay frames")
             let freshMatchOwner = NativeFirstFriendlyController(broker: next, directory: URL(fileURLWithPath: directory))
             let matchRestored = try await freshMatchOwner.perform(matchRequest(.status), access: matchAccess)
             try check(matchRestored.object["phase"] as? String == "confirmed", "fresh native owner restores acknowledged original match intent")
             let recovered = try await freshMatchOwner.perform(matchRequest(.resume), access: matchAccess)
             guard let compact = recovered.object["result"] as? [String: Any], let summary = compact["summary"] as? [String: Any] else { throw WireFailure.assertion }
-            try check(compact["presentation"] as? String == "compact" && compact["resultingVersion"] as? Int == 2 && compact["match"] == nil, "fresh owner recovers actual compact summary without fabricated replay")
+            try check(compact["presentation"] as? String == "compact" && compact["resultingVersion"] as? Int == matchVersion && compact["match"] == nil, "fresh owner recovers actual compact summary without fabricated replay")
             try check(summary["home_goals"] as? Int == homeGoals && summary["away_goals"] as? Int == awayGoals, "full and recovered compact scores agree")
             let scope = try JournalScope(applicationBase: base, accountID: account.id, allowDebugLoopbackHTTP: true)
             let admission = try NativeCommandAdmission(directory: URL(fileURLWithPath: directory), scope: scope)
@@ -122,7 +126,7 @@ private enum WireFailure: Error { case assertion, configuration }
             try check(due.phase == .due && due.intent == acknowledged.intent && due.acknowledgementRevision == acknowledged.revision, "actual per-career source retains the matching durable acknowledgement witness")
             try check(due.receipt.completed && due.receipt.effect?.homeGoals == homeGoals && due.receipt.effect?.awayGoals == awayGoals, "retained source binds the actual completed match outcome")
             let saved = try payload(await next.perform(.read(path: "/careers/\(career)", accountID: account.id, epoch: identity.epoch)))
-            try check((saved["career"] as? [String: Any])?["version"] as? Int == 2, "exactly one match advances the saved career to version two")
+            try check((saved["career"] as? [String: Any])?["version"] as? Int == matchVersion, "exactly one match advances the saved career by one version")
             for suffix in ["/football/club", "/football/squad", "/football/divisions", "/football/fixtures", "/football/calendar", "/economy", "/living-career"] {
                 _ = try payload(await next.perform(.read(path: "/careers/\(career)" + suffix, accountID: account.id, epoch: identity.epoch)))
             }
@@ -132,7 +136,7 @@ private enum WireFailure: Error { case assertion, configuration }
             stage = "native-weekly-accounts"
             func weeklyRequest(_ action: CareerWeeklyAction) throws -> CareerWeeklyBridgeRequest {
                 var body: [String: Any] = ["version": 1, "binding": "wire", "action": action.rawValue, "accountID": account.id, "epoch": identity.epoch, "careerID": career]
-                if action == .begin { body["expected_version"] = 2 }
+                if action == .begin { body["expected_version"] = matchVersion }
                 return try CareerWeeklyBridgeRequest(body: body, binding: "wire")
             }
             let weeklyOwner = NativeWeeklyController(broker: next, directory: URL(fileURLWithPath: directory))
@@ -144,7 +148,7 @@ private enum WireFailure: Error { case assertion, configuration }
             guard let result = weeklyResult.object["result"] as? [String: Any], let accounts = result["accounts"] as? [String: Any],
                   let entries = accounts["entries"] as? [[String: Any]], !entries.isEmpty,
                   let opening = accounts["opening_balance_minor_units"] as? Int, let closing = accounts["closing_balance_minor_units"] as? Int else { throw WireFailure.assertion }
-            try check(result["resultingVersion"] as? Int == 3 && accounts.count == 12, "native weekly continuation returns the actual twelve-field ledger at version three")
+            try check(result["resultingVersion"] as? Int == weeklyVersion && accounts.count == 12, "native weekly continuation returns the actual twelve-field ledger at next saved version")
             var total = opening
             for row in entries {
                 guard let amount = row["amount_minor_units"] as? Int, let balance = row["balance_minor_units"] as? Int else { throw WireFailure.assertion }
@@ -162,15 +166,76 @@ private enum WireFailure: Error { case assertion, configuration }
             guard let sourceAfter = try admission.journeySource(careerID: career), let weeklySource = try admission.weeklySource(careerID: career) else { throw WireFailure.assertion }
             try check(sourceAfter.phase == .settled && weeklySource.phase == .acknowledged && sourceAfter.weekly?.intentDigest == weeklySource.intent.digest, "actual weekly acknowledgement settles the retained per-career source")
             let afterWeekly = try payload(await next.perform(.read(path: "/careers/\(career)", accountID: account.id, epoch: identity.epoch)))
-            try check((afterWeekly["career"] as? [String: Any])?["version"] as? Int == 3, "one native financial settlement advances the saved career once")
+            try check((afterWeekly["career"] as? [String: Any])?["version"] as? Int == weeklyVersion, "one native financial settlement advances the saved career once")
             let financialWallet = try await next.readNativeAppleWallet(accountID: account.id, expectedEpoch: identity.epoch)
             try check(financialWallet.balance == 499, "native weekly accounts and free recovery preserve 499 app credits")
+            if journey {
+                stage = "native-explicit-club-decisions"
+                func read(_ suffix: String) async throws -> [String: Any] {
+                    try payload(await next.perform(.read(path: "/careers/\(career)" + suffix, accountID: account.id, epoch: identity.epoch)))
+                }
+                let economy = try await read("/economy")
+                guard let contracts = economy["squad_contracts"] as? [[String: Any]],
+                      let expired = contracts.first(where: { row in
+                          (row["age"] as? Int ?? 0) >= 18 && (row["renewal"] as? [String: Any])?["expired"] as? Bool == true
+                      }), let player = expired["selection_key"] as? Int else { throw WireFailure.assertion }
+                try check(player == 0, "actual controlled expired senior target selection key includes zero")
+                let living = try await read("/living-career")
+                guard let youth = living["youth"] as? [String: Any], let trialists = youth["trialists"] as? [[String: Any]],
+                      let trialist = trialists.first(where: { ($0["review_pending"] as? Bool) == true && ($0["trial_matches_remaining"] as? Int ?? 0) > 0 }),
+                      let trialistKey = trialist["trialist_key"] as? String else { throw WireFailure.assertion }
+                try check(youth["pending_review_count"] as? Int == 1, "actual public academy presents one explicit pending review")
+                let decisionOwner = NativeDecisionController(broker: next, directory: URL(fileURLWithPath: directory))
+                func decisionRequest(_ action: CareerDecisionAction, command: [String: Any] = [:]) throws -> CareerDecisionBridgeRequest {
+                    var body: [String: Any] = ["version": 1, "binding": "wire", "action": action.rawValue, "accountID": account.id, "epoch": identity.epoch, "careerID": career]
+                    body.merge(command) { _, value in value }
+                    return try CareerDecisionBridgeRequest(body: body, binding: "wire")
+                }
+                func explicitDecision(_ command: [String: Any], version: Int, outcome: String) async throws -> [String: Any] {
+                    let reply = try await decisionOwner.perform(decisionRequest(.begin, command: command), access: matchAccess)
+                    try check(reply.object["phase"] as? String == "confirmed", "explicit native decision dispatch verifies and acknowledges original receipt")
+                    let resumed = try await decisionOwner.perform(decisionRequest(.resume), access: matchAccess)
+                    guard let result = resumed.object["result"] as? [String: Any], let effect = result["decision"] as? [String: Any] else { throw WireFailure.assertion }
+                    try check(result["resultingVersion"] as? Int == version && effect.count == 17, "native decision returns exact seventeen-field historical effect and expected next version")
+                    let actual = (effect["contract_outcome"] as? [String: Any])?["status"] as? String ?? effect["academy_outcome"] as? String
+                    try check(actual == outcome, "actual explicit decision outcome is " + outcome)
+                    return effect
+                }
+                let rejection = try await explicitDecision(["decisionAction": "renew", "expected_version": 4, "player_key": player, "weekly_wage_minor_units": 1, "years": 3, "signing_fee_minor_units": 0], version: 5, outcome: "rejected")
+                try check((rejection["ledger_entries"] as? [[String: Any]])?.isEmpty == true && rejection["cash_before_minor_units"] as? Int == rejection["cash_after_minor_units"] as? Int, "rejected renewal commits one attempt without a fee")
+                let quoted = try await read("/economy")
+                guard let quotedContracts = quoted["squad_contracts"] as? [[String: Any]],
+                      let quotedPlayer = quotedContracts.first(where: { $0["selection_key"] as? Int == player }),
+                      let quote = quotedPlayer["renewal"] as? [String: Any] else { throw WireFailure.assertion }
+                let wage = try MatchJSON.integer(quote["minimum_weekly_wage_minor_units"], min: 1)
+                let fee = try MatchJSON.integer(quote["minimum_signing_fee_minor_units"], min: 1)
+                let accepted = try await explicitDecision(["decisionAction": "renew", "expected_version": 5, "player_key": player, "weekly_wage_minor_units": wage, "years": 3, "signing_fee_minor_units": fee], version: 6, outcome: "agreed")
+                guard let fees = accepted["ledger_entries"] as? [[String: Any]], fees.count == 1 else { throw WireFailure.assertion }
+                try check(fees[0]["category"] as? String == "signing-on-fee" && fees[0]["amount_minor_units"] as? Int == -fee, "new public quote produces exactly one actual signing fee")
+                let retained = try await explicitDecision(["decisionAction": "retain-trialist", "expected_version": 6, "trialist_key": trialistKey], version: 7, outcome: "retained")
+                try check(retained["expired_contract_count"] as? Int == 0 && retained["pending_academy_review_count"] as? Int == 0, "explicit renewal and academy choices clear actual required queues")
+                let freshDecision = NativeDecisionController(broker: next, directory: URL(fileURLWithPath: directory))
+                let freshStatus = try await freshDecision.perform(decisionRequest(.status), access: matchAccess)
+                let freshResult = try await freshDecision.perform(decisionRequest(.resume), access: matchAccess)
+                try check(freshStatus.object["phase"] as? String == "confirmed" && (freshResult.object["result"] as? [String: Any])?["resultingVersion"] as? Int == 7, "fresh native Decision owner freely resumes latest acknowledged stage seven")
+                guard let latestDecision = try admission.decisionSource(careerID: career) else { throw WireFailure.assertion }
+                try check(latestDecision.acknowledged && latestDecision.intent.expectedVersion == 6 && latestDecision.receipt.completed, "durable per-career Decision pointer retains latest exact acknowledgement")
+                let office = try await read("")
+                try check((office["career"] as? [String: Any])?["version"] as? Int == 7, "saved Office is version seven")
+                for suffix in ["/football/club", "/football/squad", "/football/divisions", "/football/fixtures", "/football/calendar", "/economy", "/living-career"] { _ = try await read(suffix) }
+                try check(true, "all seven saved Office projections remain readable after explicit choices")
+                let finalEconomy = try await read("/economy"), finalLiving = try await read("/living-career")
+                let finalContracts = finalEconomy["squad_contracts"] as? [[String: Any]] ?? []
+                try check(!finalContracts.contains { ($0["renewal"] as? [String: Any])?["expired"] as? Bool == true } && (finalLiving["youth"] as? [String: Any])?["pending_review_count"] as? Int == 0, "saved public queues remain clear")
+                let finalWallet = try await next.readNativeAppleWallet(accountID: account.id, expectedEpoch: identity.epoch)
+                try check(finalWallet.balance == 499, "all explicit club decisions and free resumes preserve 499 credits")
+            }
             _ = try await next.perform(.logout)
             try check(store.saved == nil, "confirmed logout clears mock credential")
             await broker.close(); await next.close()
             let evidence: [String: Any] = ["result": "PASS", "checks": checks, "check_count": checks.count,
                 "transport": "Actual native Security signer, session driver/coordinator, Foundation HTTP, shared load/match/weekly admission, native owners and durable journals against isolated Laravel",
-                "limits": ["Memory-only secure store; no actual Keychain", "Synthetic signed Apple provider and credential-state callback", "Fresh controllers in one process; no process-kill/fault proof", "No WebKit/SwiftUI/Office rendering, watched replay, simulator UI or physical device", "No native club decisions or complete connected-career acceptance"]]
+                "limits": ["Memory-only secure store; no actual Keychain", "Synthetic signed Apple provider and credential-state callback", "Fresh controllers in one process; no process-kill/fault proof", "No WebKit/SwiftUI/Office rendering, watched replay, simulator UI or physical device", "Controlled FIX-J02 when explicitly selected; no complete connected-career acceptance"]]
             print(String(decoding: try JSONSerialization.data(withJSONObject: evidence, options: [.prettyPrinted, .sortedKeys]), as: UTF8.self))
         } catch {
             // Never interpolate arbitrary errors, credentials or response bodies.

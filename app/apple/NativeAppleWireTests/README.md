@@ -3,7 +3,7 @@
 This standalone Mac executable exercises the production Security signer helper,
 Apple session driver/coordinator, private Foundation broker, native Load owner
 and real temporary durable journals against the isolated Laravel fixture. It also
-uses the native first-friendly and weekly owners, typed ports and shared command admission. The
+uses the native first-friendly, weekly and explicit Club Decision owners, typed ports and shared command admission. The
 simulator-only app factory is not selected by this executable.
 
 Run from the iOS checkout with Xcode Beta's explicit `DEVELOPER_DIR`:
@@ -38,6 +38,41 @@ one career at version three and balance 499.
 Credentials use an in-memory test store; provider authorization and credential
 state are synthetic. This does **not** verify the actual Keychain, simulator
 factory/UI, WebKit hydration/Office rendering, real Apple Account, watched match,
-process-kill/response-loss recovery, native Club Decisions or complete career
+process-kill/response-loss recovery, complete career
 journey. Fresh controllers in this probe share one process. Those other checks
 remain separate.
+
+
+## Optional controlled FIX-J02 journey
+
+Pass `--journey-fixture FIX-J02-v1 --port 18794` to the same parent with a new
+evidence directory. This selects only the guarded test fixture, not an app feature.
+The default run remains opening1 → match2 → weekly3 with its existing39 checks.
+FIX-J02 uses actual registration500 → paid Load499, synthetic prerequisite save2,
+actual first friendly3 and weekly ledger4. The native Decision owner creates each
+original operation UUID; no UUID is supplied by JavaScript or the test input.
+Three separate explicit calls reject a low renewal5, read the current public
+renewal quote and agree6 with one real signing fee, then retain the pending
+academy trialist7. This is a scripted test's explicit choices, not app automation.
+
+The probe reads the actual owned expired senior's `selection_key` (including0)
+and pending reviewed trialist from public economy/living models. It validates
+exact17-field decision effects, cleared required queues, all seven saved Office
+projections, wallet499 and a fresh Decision owner's free continuation to the
+latest durable acknowledged version7. The fixture's one real registration grant
+and final career version are independently checked by the parent. Decision
+runtime, native sources and fixture source hashes are fenced before/after.
+
+Provider and credential state remain controlled signed fixtures; credential
+storage is memory-only. Fresh owners share one process. This does not establish
+Keychain, native process-loss recovery, UI rendering, watched replay, real Apple
+or full JOURNEY001 acceptance.
+
+
+Verified on 8 December 2026 against immutable backend41e1095: the optional
+FIX-J02 run passed59 actual native checks and the preserved default run passed39.
+Both completed with balance499 and exactly one registration grant. Final saved
+versions were7 and3 respectively. The current native code and relevant backend
+match, weekly and Decision source hashes were unchanged before/after each run.
+These are developer-executed controlled HTTP checks with the limitations above;
+independent QA and any watched UI acceptance are separate.

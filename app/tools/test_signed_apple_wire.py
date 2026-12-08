@@ -48,6 +48,7 @@ def main():
     parser.add_argument('--backend', type=Path, required=True, help='Isolated backend repository root')
     parser.add_argument('--evidence', type=Path, required=True, help='New evidence directory')
     parser.add_argument('--port', type=int, default=18775)
+    parser.add_argument('--journey-fixture', choices=['FIX-J02-v1'])
     args = parser.parse_args()
     if not 1024 <= args.port <= 65535:
         parser.error('Use an unprivileged loopback port')
@@ -60,7 +61,7 @@ def main():
     read_fd = write_fd = None
     previous_term = signal.signal(signal.SIGTERM, interrupt)
     try:
-        folders = ['NativeSession', 'NativeAppleAuth', 'NativeAppleSession', 'NativeAppleFixture', 'NativeJournal', 'NativeLoadFlow', 'NativeLoadPort', 'NativeCareerLoadBridge', 'NativeFirstFriendly', 'NativeCommandAdmission', 'NativeFirstFriendlyBridge', 'NativeJourneyContinuation', 'NativeWeeklyAccounts', 'NativeWeeklyBridge', 'NativeAppleWireTests']
+        folders = ['NativeSession', 'NativeAppleAuth', 'NativeAppleSession', 'NativeAppleFixture', 'NativeJournal', 'NativeLoadFlow', 'NativeLoadPort', 'NativeCareerLoadBridge', 'NativeFirstFriendly', 'NativeCommandAdmission', 'NativeFirstFriendlyBridge', 'NativeJourneyContinuation', 'NativeWeeklyAccounts', 'NativeWeeklyBridge', 'NativeClubDecisions', 'NativeDecisionBridge', 'NativeAppleWireTests']
         selection_fixture = app / 'client/e2e/fixtures/native-match-public.json'
         paths = sorted([p for folder in folders for p in (app / 'apple' / folder).glob('*.swift')] + [app / 'apple/test-native-apple-wire.sh', Path(__file__).resolve(), selection_fixture])
         hashes = {str(p.relative_to(app)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
@@ -68,6 +69,8 @@ def main():
         match_hashes = {p: hashlib.sha256((backend / 'web/backend' / p).read_bytes()).hexdigest() for p in match_paths}
         weekly_paths = ['app/Application/Careers/WeeklyAccountsService.php', 'app/Application/Careers/WeeklyAccountsReceiptService.php', 'app/Application/Careers/EconomyService.php', 'app/Domain/Football/WeeklyAccountsIntent.php', 'app/Http/Controllers/Api/V1/WeeklyAccountsController.php', 'app/Http/Requests/WeeklyAccountsRequest.php']
         weekly_hashes = {p: hashlib.sha256((backend / 'web/backend' / p).read_bytes()).hexdigest() for p in weekly_paths}
+        decision_paths = ['app/Application/Careers/ClubDecisionService.php', 'app/Application/Careers/ClubDecisionReceiptService.php', 'app/Application/Careers/ClubDecisionConflict.php', 'app/Domain/Football/ClubDecisionIntent.php', 'app/Domain/Football/ClubDecisionProjection.php', 'app/Domain/Football/ContractClock.php', 'app/Domain/Football/LivingCareerEngine.php', 'app/Http/Controllers/Api/V1/ClubDecisionController.php', 'app/Http/Requests/ClubDecisionRequest.php']
+        decision_hashes = {p: hashlib.sha256((backend / 'web/backend' / p).read_bytes()).hexdigest() for p in decision_paths}
         with (evidence / 'compile.log').open('w') as log:
             compiler = subprocess.Popen(['sh', str(app / 'apple/test-native-apple-wire.sh'), '--compile-only'], stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
             if compiler.wait(timeout=60) != 0:
@@ -79,7 +82,10 @@ def main():
         environment = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', GAFFER_APPLE_FIXTURE_KEY_FD=str(write_fd))
         config_path = evidence / 'public-config.json'
         backend_evidence = evidence / 'backend.json'
-        fixture = subprocess.Popen([sys.executable, 'web/tools/test_real_session.py', '--serve-apple-native', '--port', str(args.port), '--fixture-config', str(config_path), '--fixture-evidence', str(backend_evidence)], cwd=backend, env=environment, pass_fds=(write_fd,), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, bufsize=0, start_new_session=True)
+        fixture_command = [sys.executable, 'web/tools/test_real_session.py', '--serve-apple-native', '--port', str(args.port), '--fixture-config', str(config_path), '--fixture-evidence', str(backend_evidence)]
+        if args.journey_fixture:
+            fixture_command += ['--journey-fixture', args.journey_fixture]
+        fixture = subprocess.Popen(fixture_command, cwd=backend, env=environment, pass_fds=(write_fd,), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, bufsize=0, start_new_session=True)
         os.close(write_fd)
         write_fd = None
         with os.fdopen(read_fd, 'rb', buffering=0) as private:
@@ -95,9 +101,13 @@ def main():
         with tempfile.TemporaryDirectory(prefix='gaffer-apple-wire-journal-') as journal:
             selection = json.loads(selection_fixture.read_text())['selection']
             environment = dict(os.environ, GAFFER_NATIVE_BASE=configuration['application_base'], GAFFER_NATIVE_COOKIE_NAME=configuration['session_cookie_name'], GAFFER_NATIVE_APPLE_FIXTURE_MODE=configuration['fixture_mode'], GAFFER_NATIVE_APPLE_FIXTURE_SUBJECT=configuration['fixture_subject'], GAFFER_NATIVE_APPLE_FIXTURE_KID=configuration['fixture_kid'], GAFFER_NATIVE_APPLE_FIXTURE_PRIVATE_KEY_DER=key, GAFFER_WIRE_JOURNAL_DIRECTORY=journal, GAFFER_WIRE_MATCH_SELECTION=json.dumps(selection, separators=(',', ':')))
+            if args.journey_fixture:
+                if configuration.get('journey_fixture') != args.journey_fixture or configuration.get('opening_version') != 2:
+                    raise RuntimeError('unexpected journey fixture configuration')
+                environment['GAFFER_WIRE_JOURNEY_FIXTURE'] = args.journey_fixture
             probe = subprocess.Popen([str(app / 'apple/build-native-tests/apple-wire-probe')], env=environment, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, start_new_session=True)
             del key, environment
-            output, _ = probe.communicate(timeout=60)
+            output, _ = probe.communicate(timeout=120 if args.journey_fixture else 60)
             result = json.loads(output)
             (evidence / 'native.json').write_text(json.dumps(result, indent=2) + '\n')
             if probe.returncode != 0 or result.get('result') != 'PASS':
@@ -112,7 +122,7 @@ def main():
             raise RuntimeError('snapshot unavailable')
         backend_report = json.loads(backend_evidence.read_text())
         state = backend_report['backend_effects']
-        if state['balance'] != 499 or state['grants'] != [{'amount': 500, 'balance_after': 500}] or len(state['careers']) != 1 or state['careers'][0]['version'] != 3:
+        if state['balance'] != 499 or state['grants'] != [{'amount': 500, 'balance_after': 500}] or len(state['careers']) != 1 or state['careers'][0]['version'] != (7 if args.journey_fixture else 3):
             raise RuntimeError('unexpected backend effects')
         if hashes != {str(p.relative_to(app)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}:
             raise RuntimeError('native source changed during execution')
@@ -123,7 +133,9 @@ def main():
             raise RuntimeError('match runtime source changed during execution')
         if weekly_hashes != {p: hashlib.sha256((backend / 'web/backend' / p).read_bytes()).hexdigest() for p in weekly_paths}:
             raise RuntimeError('weekly runtime source changed during execution')
-        provenance = {'native_revision': subprocess.check_output(['git', '-C', str(app), 'rev-parse', 'HEAD'], text=True).strip(), 'native_source_sha256': hashes, 'backend_source': backend_source, 'backend_match_source_sha256': match_hashes, 'backend_weekly_source_sha256': weekly_hashes}
+        if decision_hashes != {p: hashlib.sha256((backend / 'web/backend' / p).read_bytes()).hexdigest() for p in decision_paths}:
+            raise RuntimeError('decision runtime source changed during execution')
+        provenance = {'native_revision': subprocess.check_output(['git', '-C', str(app), 'rev-parse', 'HEAD'], text=True).strip(), 'native_source_sha256': hashes, 'backend_source': backend_source, 'backend_match_source_sha256': match_hashes, 'backend_weekly_source_sha256': weekly_hashes, 'backend_decision_source_sha256': decision_hashes, 'journey_fixture': args.journey_fixture}
         (evidence / 'source.json').write_text(json.dumps(provenance, indent=2) + '\n')
         stage = 'fixture-shutdown'
         fixture.stdin.write(b'stop\n')
