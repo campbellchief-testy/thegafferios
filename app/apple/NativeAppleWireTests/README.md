@@ -103,3 +103,44 @@ live Apple acceptance. The parent checks the final database at version 10 and
 pins the additional second-friendly backend admission/report-identity sources.
 The second-cycle mode also requires a clean isolated backend and checks Composer
 resolves its admission class inside that exact checkout.
+
+## Optional third friendly
+
+`--journey-fixture FIX-J02-v1 --third-friendly` includes the existing second cycle
+and then dispatches the fixed native `beginThirdFriendly` action. This keeps the
+wire fixture's explicit academy SIGN at version10; the separate Python HTTP proof
+used RELEASE10. They are different actual explicit choices, not interchangeable
+outcomes. No original UUID or fixture index is supplied by JavaScript/test input;
+the native owner mints the original operation and fixes third index-2.
+
+The new mode requires the clean detached backend0317b7c and verifies physical120
+installed package version/source/dist references, Composer metadata/autoload,
+required frontend dist and actual admission/report sources before/after. Earlier
+39-check default,59-check FIX and87-check second modes retain their behavior and
+historical evidence; they are not rerun merely for this additive source path.
+
+The appended path verifies the controlled XI against actual availability, actual
+human-home/round3/date/opponent, one normal native action/receipt acknowledgement,
+original full frames and fresh honest compact actions, then active pointer+exact
+local acknowledgement/source binding. Actual third accounts advance11→12 and
+tick2→3 with a balanced real ledger. Fresh weekly continuation and both earlier
+match/accounts histories must remain unchanged; saved Office projections and
+wallet499 are read, with one grant independently checked by the parent. New final
+queue checks require actual CFBoolean review/owned/expired flags and strict integer
+review count; missing or numeric flags cannot mean clear.
+
+Executed on 8 December 2026 against paired native609d5fb and clean isolated
+backend0317b7c: all109 native checks and the parent completion guard passed
+(exit0, including fixture shutdown). The third original full report contained
+458 spatial frames and28 actions; fresh continuation returned its matching compact
+summary. The active pointer advanced to revision3, final saved version was12,
+and the wallet remained499 with exactly one500-credit registration grant.
+Both earlier match/accounts histories remained byte-identical.
+
+[Sanitized evidence](third-native-wire-evidence.json) records execution-time source,
+dependency and artifact hashes. This paragraph is a post-run documentation update;
+the executed README hash remains recorded in that evidence. Earlier modes were
+not rerun. Physical HTTP attempt counts are outside this normal wire proof.
+Synthetic signed provider, memory credentials and fresh controllers in one process
+still do not prove actual Keychain, process-loss, watched UI/device, real Apple
+or full journey acceptance.

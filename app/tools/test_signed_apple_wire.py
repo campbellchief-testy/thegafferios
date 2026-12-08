@@ -50,11 +50,13 @@ def main():
     parser.add_argument('--port', type=int, default=18775)
     parser.add_argument('--journey-fixture', choices=['FIX-J02-v1'])
     parser.add_argument('--next-friendly', action='store_true', help='Explicit second cycle; requires FIX-J02')
+    parser.add_argument('--third-friendly', action='store_true', help='Explicit third cycle; requires FIX-J02 and includes the second cycle')
     args = parser.parse_args()
     if not 1024 <= args.port <= 65535:
         parser.error('Use an unprivileged loopback port')
-    if args.next_friendly and not args.journey_fixture:
-        parser.error('--next-friendly requires --journey-fixture FIX-J02-v1')
+    if (args.next_friendly or args.third_friendly) and not args.journey_fixture:
+        parser.error('Optional next/third-friendly requires --journey-fixture FIX-J02-v1')
+    second_cycle = args.next_friendly or args.third_friendly
     app = Path(__file__).resolve().parents[1]
     backend = args.backend.resolve()
     evidence = args.evidence.resolve()
@@ -64,7 +66,7 @@ def main():
     read_fd = write_fd = None
     previous_term = signal.signal(signal.SIGTERM, interrupt)
     try:
-        if args.next_friendly:
+        if second_cycle:
             stage = 'second-backend-source'
             if backend == Path('/Users/lukecampbell/GitHub/thegafferweb') or subprocess.check_output(['git', '-C', str(backend), 'status', '--porcelain', '--untracked-files=no'], text=True):
                 raise RuntimeError('Use a clean isolated backend')
@@ -73,13 +75,28 @@ def main():
             resolved = subprocess.check_output(['php', '-r', loader, str(backend / 'web/backend/vendor/autoload.php')], text=True, stderr=subprocess.DEVNULL)
             if Path(resolved).resolve() != backend / 'web/backend/app/Application/Careers/NextFriendlyAdmission.php':
                 raise RuntimeError('Backend dependency map escapes the pinned source')
+            third_artifacts = {}
+            if args.third_friendly:
+                if next_backend_revision != '0317b7c74a33a9122daab969e173130aba3d3707' or subprocess.run(['git','-C',str(backend),'symbolic-ref','-q','HEAD'],capture_output=True).returncode != 1:
+                    raise RuntimeError('Use the pinned detached third-friendly backend')
+                web = backend / 'web'
+                if not (web / 'frontend/dist/index.html').is_file() or (web / 'backend/vendor').resolve() != web / 'backend/vendor':
+                    raise RuntimeError('Third runtime cache is unavailable')
+                lock = json.loads((web / 'backend/composer.lock').read_text())
+                installed = json.loads((web / 'backend/vendor/composer/installed.json').read_text())['packages']
+                version = lambda package: (package['version'],package.get('source',{}).get('reference'),package.get('dist',{}).get('reference'))
+                wanted = {package['name']:version(package) for package in lock['packages']+lock['packages-dev']}
+                if len(wanted) != 120 or wanted != {package['name']:version(package) for package in installed}:
+                    raise RuntimeError('Third runtime packages do not match the exact lock')
+                artifact_paths = [web / 'backend/composer.lock',web / 'backend/vendor/autoload.php',web / 'backend/vendor/composer/installed.json',web / 'backend/vendor/composer/installed.php',*sorted((web / 'backend/vendor/composer').glob('autoload*.php')),*sorted(path for path in (web / 'frontend/dist').rglob('*') if path.is_file())]
+                third_artifacts = {str(path.relative_to(web)):hashlib.sha256(path.read_bytes()).hexdigest() for path in artifact_paths}
             stage = 'compile'
         folders = ['NativeSession', 'NativeAppleAuth', 'NativeAppleSession', 'NativeAppleFixture', 'NativeJournal', 'NativeLoadFlow', 'NativeLoadPort', 'NativeCareerLoadBridge', 'NativeFirstFriendly', 'NativeCommandAdmission', 'NativeFirstFriendlyBridge', 'NativeJourneyContinuation', 'NativeWeeklyAccounts', 'NativeWeeklyBridge', 'NativeClubDecisions', 'NativeDecisionBridge', 'NativeAppleWireTests']
         selection_fixture = app / 'client/e2e/fixtures/native-match-public.json'
         paths = sorted([p for folder in folders for p in (app / 'apple' / folder).glob('*.swift')] + [app / 'apple/test-native-apple-wire.sh', Path(__file__).resolve(), selection_fixture])
         hashes = {str(p.relative_to(app)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
         match_paths = ['app/Application/Careers/PlayMatchService.php', 'app/Application/Careers/MatchReceiptService.php', 'app/Application/Careers/MatchSummaryService.php', 'app/Application/Careers/SnapshotService.php', 'app/Http/Controllers/Api/V1/MatchController.php', 'app/Http/Controllers/Api/V1/MatchReceiptController.php', 'app/Http/Controllers/Api/V1/MatchSummaryController.php', 'app/Http/Requests/PlayMatchRequest.php', 'app/Http/Requests/KeyedMatchJson.php', 'app/Domain/Football/Match/MatchIntentCanonicalizer.php', 'app/Domain/Football/Match/MatchReportIdentity.php', 'app/Domain/Football/Match/SpatialMatchEngine.php', 'app/Domain/Football/SeasonEngine.php', 'app/Domain/Football/TimelineProjector.php', 'app/Domain/Football/WorldFactory.php', 'app/Domain/Football/MatchEngine.php', 'app/Domain/Football/SeededRandom.php', 'app/Infrastructure/Persistence/SnapshotCodec.php', 'app/Infrastructure/Persistence/SaveMigratorRegistry.php', 'resources/game-data/next-world-v1.json']
-        if args.next_friendly:
+        if second_cycle:
             match_paths += ['app/Application/Careers/NextFriendlyAdmission.php', 'app/Domain/Football/Match/FriendlyReportIdentity.php']
         match_hashes = {p: hashlib.sha256((backend / 'web/backend' / p).read_bytes()).hexdigest() for p in match_paths}
         weekly_paths = ['app/Application/Careers/WeeklyAccountsService.php', 'app/Application/Careers/WeeklyAccountsReceiptService.php', 'app/Application/Careers/EconomyService.php', 'app/Domain/Football/WeeklyAccountsIntent.php', 'app/Http/Controllers/Api/V1/WeeklyAccountsController.php', 'app/Http/Requests/WeeklyAccountsRequest.php']
@@ -120,11 +137,13 @@ def main():
                 if configuration.get('journey_fixture') != args.journey_fixture or configuration.get('opening_version') != 2:
                     raise RuntimeError('unexpected journey fixture configuration')
                 environment['GAFFER_WIRE_JOURNEY_FIXTURE'] = args.journey_fixture
-            if args.next_friendly:
+            if second_cycle:
                 environment['GAFFER_WIRE_NEXT_FRIENDLY'] = '1'
+            if args.third_friendly:
+                environment['GAFFER_WIRE_THIRD_FRIENDLY'] = '1'
             probe = subprocess.Popen([str(app / 'apple/build-native-tests/apple-wire-probe')], env=environment, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, start_new_session=True)
             del key, environment
-            output, _ = probe.communicate(timeout=120 if args.journey_fixture else 60)
+            output, _ = probe.communicate(timeout=180 if args.third_friendly else 120 if args.journey_fixture else 60)
             result = json.loads(output)
             (evidence / 'native.json').write_text(json.dumps(result, indent=2) + '\n')
             if probe.returncode != 0 or result.get('result') != 'PASS':
@@ -139,12 +158,12 @@ def main():
             raise RuntimeError('snapshot unavailable')
         backend_report = json.loads(backend_evidence.read_text())
         state = backend_report['backend_effects']
-        if state['balance'] != 499 or state['grants'] != [{'amount': 500, 'balance_after': 500}] or len(state['careers']) != 1 or state['careers'][0]['version'] != (10 if args.next_friendly else 7 if args.journey_fixture else 3):
+        if state['balance'] != 499 or state['grants'] != [{'amount': 500, 'balance_after': 500}] or len(state['careers']) != 1 or state['careers'][0]['version'] != (12 if args.third_friendly else 10 if second_cycle else 7 if args.journey_fixture else 3):
             raise RuntimeError('unexpected backend effects')
         if hashes != {str(p.relative_to(app)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}:
             raise RuntimeError('native source changed during execution')
         backend_source = backend_report['source']
-        if args.next_friendly and (backend_source['revision'] != next_backend_revision or subprocess.check_output(['git', '-C', str(backend), 'rev-parse', 'HEAD'], text=True).strip() != next_backend_revision or subprocess.check_output(['git', '-C', str(backend), 'status', '--porcelain', '--untracked-files=no'], text=True)):
+        if second_cycle and (backend_source['revision'] != next_backend_revision or subprocess.check_output(['git', '-C', str(backend), 'rev-parse', 'HEAD'], text=True).strip() != next_backend_revision or subprocess.check_output(['git', '-C', str(backend), 'status', '--porcelain', '--untracked-files=no'], text=True)):
             raise RuntimeError('Backend revision or tracked source changed during execution')
         if any(hashlib.sha256((backend / 'web' / p).read_bytes()).hexdigest() != digest for p, digest in backend_source['sha256'].items()):
             raise RuntimeError('backend source changed during execution')
@@ -154,7 +173,9 @@ def main():
             raise RuntimeError('weekly runtime source changed during execution')
         if decision_hashes != {p: hashlib.sha256((backend / 'web/backend' / p).read_bytes()).hexdigest() for p in decision_paths}:
             raise RuntimeError('decision runtime source changed during execution')
-        provenance = {'native_revision': subprocess.check_output(['git', '-C', str(app), 'rev-parse', 'HEAD'], text=True).strip(), 'native_source_sha256': hashes, 'backend_source': backend_source, 'backend_match_source_sha256': match_hashes, 'backend_weekly_source_sha256': weekly_hashes, 'backend_decision_source_sha256': decision_hashes, 'journey_fixture': args.journey_fixture, 'next_friendly': args.next_friendly}
+        if args.third_friendly and third_artifacts != {str(path.relative_to(backend / 'web')):hashlib.sha256(path.read_bytes()).hexdigest() for path in artifact_paths}:
+            raise RuntimeError('Third dependency/build artifacts changed during execution')
+        provenance = {'native_revision': subprocess.check_output(['git', '-C', str(app), 'rev-parse', 'HEAD'], text=True).strip(), 'native_source_sha256': hashes, 'backend_source': backend_source, 'backend_match_source_sha256': match_hashes, 'backend_weekly_source_sha256': weekly_hashes, 'backend_decision_source_sha256': decision_hashes, 'journey_fixture': args.journey_fixture, 'next_friendly': second_cycle, 'third_friendly': args.third_friendly, 'backend_third_dependency_artifact_sha256': third_artifacts if args.third_friendly else {}}
         (evidence / 'source.json').write_text(json.dumps(provenance, indent=2) + '\n')
         stage = 'fixture-shutdown'
         fixture.stdin.write(b'stop\n')

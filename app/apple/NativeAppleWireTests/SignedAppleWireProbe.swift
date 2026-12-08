@@ -1,4 +1,5 @@
 import Foundation
+import CoreFoundation
 
 // This executable tests actual HTTP with memory-only credentials, never the app's Keychain or UI.
 private final class WireStore: SessionSecretStore {
@@ -22,9 +23,14 @@ private enum WireFailure: Error { case assertion, configuration }
     @MainActor static func main() async {
         var stage = "configuration"
         var checks = [String]()
+        var thirdEvidence = [String: Any]()
         func check(_ value: Bool, _ name: String) throws {
             guard value else { throw WireFailure.assertion }
             checks.append(name)
+        }
+        func wireBoolean(_ value: Any?) throws -> Bool {
+            guard let number = value as? NSNumber, CFGetTypeID(number) == CFBooleanGetTypeID() else { throw WireFailure.assertion }
+            return number.boolValue
         }
         func payload(_ reply: BrokerReply) throws -> [String: Any] {
             guard reply.status == 200,
@@ -39,6 +45,8 @@ private enum WireFailure: Error { case assertion, configuration }
                   let directory = env["GAFFER_WIRE_JOURNAL_DIRECTORY"] else { throw WireFailure.configuration }
             let journey = env["GAFFER_WIRE_JOURNEY_FIXTURE"] == "FIX-J02-v1"
             let secondFriendly = env["GAFFER_WIRE_NEXT_FRIENDLY"] == "1"
+            let thirdFriendly = env["GAFFER_WIRE_THIRD_FRIENDLY"] == "1"
+            guard !thirdFriendly || secondFriendly && journey else { throw WireFailure.configuration }
             guard !secondFriendly || journey else { throw WireFailure.configuration }
             let openingVersion = journey ? 2 : 1
             let matchVersion = openingVersion + 1
@@ -316,15 +324,108 @@ private enum WireFailure: Error { case assertion, configuration }
                     let finalSaved = try await read("")
                     let twoCycleWallet = try await next.readNativeAppleWallet(accountID: account.id, expectedEpoch: identity.epoch)
                     try check((finalSaved["career"] as? [String: Any])?["version"] as? Int == 10 && twoCycleWallet.balance == 499, "native two-cycle journey finishes version ten with499 credits")
+                    if thirdFriendly {
+                        stage = "native-third-friendly"
+                        guard let secondRetained = try cycles.retainedMatch(operationID: secondPointer.identity.sourceOperationID),
+                              let secondFinance = try cycles.retainedWeekly(sourceMatchOperationID: secondPointer.identity.sourceOperationID) else { throw WireFailure.assertion }
+                        let thirdSquad = try await read("/football/squad")
+                        let thirdAvailable = Set((thirdSquad["players"] as? [[String: Any]] ?? []).filter { $0["availability"] as? String == "Available" }.compactMap { $0["selection_key"] as? Int })
+                        try check(Set(starting + bench).isSubset(of: thirdAvailable), "controlled third XI remains available in the actual public squad")
+                        let scheduled = try await read("/football/fixtures")
+                        guard let scheduledRows = scheduled["fixtures"] as? [[String: Any]], let thirdFixture = scheduledRows.first(where: { $0["fixture_index"] as? Int == -2 }),
+                              let expectedDate = thirdFixture["date"] as? String else { throw WireFailure.assertion }
+                        func thirdMatchRequest(_ action: CareerMatchAction) throws -> CareerMatchBridgeRequest {
+                            var body: [String: Any] = ["version": 1, "binding": "wire", "action": action.rawValue, "accountID": account.id, "epoch": identity.epoch, "careerID": career]
+                            if action == .beginThird { body.merge(selection) { _, value in value }; body["expected_version"] = 10 }
+                            return try CareerMatchBridgeRequest(body: body, binding: "wire")
+                        }
+                        let thirdOwner = NativeFirstFriendlyController(broker: next, directory: URL(fileURLWithPath: directory))
+                        let thirdPlayed = try await thirdOwner.perform(thirdMatchRequest(.beginThird), access: matchAccess)
+                        try check(thirdPlayed.object["phase"] as? String == "confirmed", "normal explicit native third action verifies receipt and acknowledges without an extra confirmation step")
+                        let thirdResult = try await thirdOwner.perform(thirdMatchRequest(.resume), access: matchAccess)
+                        guard let third = thirdResult.object["result"] as? [String: Any], let thirdReport = third["match"] as? [String: Any],
+                              let thirdFrames = thirdReport["frames"] as? [[String: Any]], let thirdTimeline = thirdReport["timeline"] as? [[String: Any]],
+                              let thirdSource = try admission.journeySource(careerID: career), let thirdPointer = try cycles.active(),
+                              let thirdAcknowledged = try MatchJournal(root: URL(fileURLWithPath: directory), scope: scope).snapshot() else { throw WireFailure.assertion }
+                        try check(third["presentation"] as? String == "full" && third["resultingVersion"] as? Int == 11 && thirdReport["fixture_index"] as? Int == -2 && thirdReport["competition_round"] as? Int == 3 && !thirdFrames.isEmpty, "third continuation retains the actual round three full report and spatial frames")
+                        try check(thirdReport["home_club"] as? String == report["home_club"] as? String && thirdReport["fixture_date"] as? String == expectedDate && thirdReport["away_club"] as? String == thirdFixture["away_club"] as? String, "actual third human-home opponent and date match the owned public schedule")
+                        try check(thirdPointer.revision == secondPointer.revision + 1 && thirdPointer.identity.resultVersion == 11 && thirdPointer.identity.sourceOperationID != secondPointer.identity.sourceOperationID && thirdPointer.identity.sourceOperationID != firstPointer.identity.sourceOperationID, "third acknowledgement publishes exactly one distinct active cycle")
+                        try check(thirdSource.phase == .due && thirdSource.intent.fixtureIndex == -2 && thirdAcknowledged.acknowledged && thirdAcknowledged.intent == thirdSource.intent && thirdAcknowledged.revision == thirdSource.acknowledgementRevision && thirdPointer.identity == NativeCareerCycleIdentity(thirdSource), "third active pointer binds the exact original intent receipt and durable acknowledgement witness")
+                        let thirdFresh = NativeFirstFriendlyController(broker: next, directory: URL(fileURLWithPath: directory))
+                        let thirdCompactReply = try await thirdFresh.perform(thirdMatchRequest(.resume), access: matchAccess)
+                        guard let thirdCompact = thirdCompactReply.object["result"] as? [String: Any], let thirdSummary = thirdCompact["summary"] as? [String: Any] else { throw WireFailure.assertion }
+                        try check(thirdCompact["presentation"] as? String == "compact" && thirdCompact["resultingVersion"] as? Int == 11 && thirdCompact["match"] == nil, "fresh third owner returns honest compact continuation without fabricated replay")
+                        try check(thirdSummary["fixture_index"] as? Int == -2 && thirdSummary["competition_round"] as? Int == 3 && thirdSummary["home_goals"] as? Int == thirdReport["home_goals"] as? Int && thirdSummary["away_goals"] as? Int == thirdReport["away_goals"] as? Int, "third compact identity and actual full score agree")
+                        let thirdProjection = thirdTimeline.map { row in row.filter { ["action_id", "minute", "commentary"].contains($0.key) } }
+                        try check(JSONSerialization.data(withJSONObject: thirdSummary["timeline"] as Any, options: [.sortedKeys]) == JSONSerialization.data(withJSONObject: thirdProjection, options: [.sortedKeys]), "third compact action IDs minutes and commentary match the original full timeline")
+                        let thirdWeeklyOwner = NativeWeeklyController(broker: next, directory: URL(fileURLWithPath: directory))
+                        func thirdWeeklyRequest(_ action: CareerWeeklyAction) throws -> CareerWeeklyBridgeRequest {
+                            var body: [String: Any] = ["version": 1, "binding": "wire", "action": action.rawValue, "accountID": account.id, "epoch": identity.epoch, "careerID": career]
+                            if action == .begin { body["expected_version"] = 11 }
+                            return try CareerWeeklyBridgeRequest(body: body, binding: "wire")
+                        }
+                        let thirdDue = try await thirdWeeklyOwner.perform(thirdWeeklyRequest(.status), access: matchAccess)
+                        try check(thirdDue.object["phase"] as? String == "due", "acknowledged second signing cannot hide third weekly due")
+                        let thirdSettled = try await thirdWeeklyOwner.perform(thirdWeeklyRequest(.begin), access: matchAccess)
+                        try check(thirdSettled.object["phase"] as? String == "confirmed", "explicit native third weekly verifies and acknowledges its exact original source")
+                        let thirdAccountsReply = try await thirdWeeklyOwner.perform(thirdWeeklyRequest(.resume), access: matchAccess)
+                        guard let thirdAccountsResult = thirdAccountsReply.object["result"] as? [String: Any], let thirdAccounts = thirdAccountsResult["accounts"] as? [String: Any],
+                              let thirdEntries = thirdAccounts["entries"] as? [[String: Any]], let thirdOpening = thirdAccounts["opening_balance_minor_units"] as? Int,
+                              let thirdClosing = thirdAccounts["closing_balance_minor_units"] as? Int else { throw WireFailure.assertion }
+                        try check(thirdAccountsResult["resultingVersion"] as? Int == 12 && thirdAccounts["opening_market_tick"] as? Int == 2 && thirdAccounts["closing_market_tick"] as? Int == 3 && thirdOpening == signed["cash_after_minor_units"] as? Int, "third real weekly advances eleven to twelve tick two to three with actual prior signing cash")
+                        var thirdBalance = thirdOpening
+                        for entry in thirdEntries {
+                            guard let amount = entry["amount_minor_units"] as? Int, let rowBalance = entry["balance_minor_units"] as? Int else { throw WireFailure.assertion }
+                            thirdBalance += amount
+                            try check(thirdBalance == rowBalance, "third actual weekly ledger preserves each row balance")
+                        }
+                        let thirdCategories = thirdEntries.compactMap { $0["category"] as? String }
+                        try check(thirdBalance == thirdClosing && ["wages", "gate-and-commercial", "television-income", "operating-costs"].allSatisfy { key in thirdCategories.filter { $0 == key }.count == 1 }, "third actual wages income and costs occur once")
+                        let freshThirdWeekly = NativeWeeklyController(broker: next, directory: URL(fileURLWithPath: directory))
+                        let resumedThirdWeekly = try await freshThirdWeekly.perform(thirdWeeklyRequest(.resume), access: matchAccess)
+                        guard let resumedThirdAccounts = (resumedThirdWeekly.object["result"] as? [String: Any])?["accounts"] as? [String: Any] else { throw WireFailure.assertion }
+                        try check(JSONSerialization.data(withJSONObject: resumedThirdAccounts, options: [.sortedKeys]) == JSONSerialization.data(withJSONObject: thirdAccounts, options: [.sortedKeys]), "fresh third weekly owner freely returns the same immutable accounts")
+                        guard let settledThird = try admission.journeySource(careerID: career), let thirdFinanceSource = try admission.weeklySource(careerID: career) else { throw WireFailure.assertion }
+                        let settledPointer = try cycles.active()
+                        try check(settledThird.phase == .settled && thirdFinanceSource.phase == .acknowledged && settledThird.weekly?.intentDigest == thirdFinanceSource.intent.digest && settledPointer == thirdPointer, "third source remains settled with exact weekly acknowledgement and unchanged active pointer")
+                        let oldFirstMatch = try cycles.retainedMatch(operationID: firstPointer.identity.sourceOperationID)
+                        let oldFirstWeekly = try cycles.retainedWeekly(sourceMatchOperationID: firstPointer.identity.sourceOperationID)
+                        let oldSecondMatch = try cycles.retainedMatch(operationID: secondPointer.identity.sourceOperationID)
+                        let oldSecondWeekly = try cycles.retainedWeekly(sourceMatchOperationID: secondPointer.identity.sourceOperationID)
+                        try check(oldFirstMatch?.receipt.rawJSON == firstRetained.receipt.rawJSON && oldFirstWeekly?.receipt.rawJSON == firstFinance.receipt.rawJSON && oldSecondMatch?.receipt.rawJSON == secondRetained.receipt.rawJSON && oldSecondWeekly?.receipt.rawJSON == secondFinance.receipt.rawJSON, "third cycle preserves both original native match and weekly histories byte for byte")
+                        for suffix in ["/football/club", "/football/squad", "/football/divisions", "/football/fixtures", "/football/calendar", "/economy", "/living-career"] { _ = try await read(suffix) }
+                        let thirdSaved = try await read("")
+                        let thirdWallet = try await next.readNativeAppleWallet(accountID: account.id, expectedEpoch: identity.epoch)
+                        try check((thirdSaved["career"] as? [String: Any])?["version"] as? Int == 12 && thirdWallet.balance == 499, "native three-cycle journey returns saved Office twelve with499 credits")
+                        let thirdEconomy = try await read("/economy"), thirdLiving = try await read("/living-career")
+                        guard let thirdContracts = thirdEconomy["squad_contracts"] as? [[String: Any]], let thirdYouth = thirdLiving["youth"] as? [String: Any], let thirdTrials = thirdYouth["trialists"] as? [[String: Any]] else { throw WireFailure.assertion }
+                        var requiredThirdSenior = false
+                        for contract in thirdContracts {
+                            let age = try MatchJSON.integer(contract["age"])
+                            guard let renewal = contract["renewal"] as? [String: Any] else { throw WireFailure.assertion }
+                            let owned = try wireBoolean(contract["is_owned"]), expired = try wireBoolean(renewal["expired"])
+                            requiredThirdSenior = requiredThirdSenior || owned && age >= 18 && expired
+                        }
+                        var requiredThirdReview = false
+                        for trial in thirdTrials {
+                            let pending = try wireBoolean(trial["review_pending"])
+                            requiredThirdReview = requiredThirdReview || pending
+                        }
+                        let thirdReviewCount = try MatchJSON.integer(thirdYouth["pending_review_count"])
+                        try check(!requiredThirdSenior && !requiredThirdReview && thirdReviewCount == 0, "native third saved Office has no unresolved required senior or academy choices")
+                        thirdEvidence = ["fixture_index": -2, "competition_round": 3, "result_version": 11, "saved_version": 12, "frame_count": thirdFrames.count, "action_count": thirdTimeline.count, "active_pointer_revision": thirdPointer.revision, "original_operation_id": thirdSource.intent.operationID, "original_intent_sha256": thirdSource.intent.digest, "closing_credits": thirdWallet.balance, "second_academy_choice": "signed"]
+
+                    }
                 }
 
             }
             _ = try await next.perform(.logout)
             try check(store.saved == nil, "confirmed logout clears mock credential")
             await broker.close(); await next.close()
-            let evidence: [String: Any] = ["result": "PASS", "checks": checks, "check_count": checks.count,
+            var evidence: [String: Any] = ["result": "PASS", "checks": checks, "check_count": checks.count,
                 "transport": "Actual native Security signer, session driver/coordinator, Foundation HTTP, shared load/match/weekly admission, native owners and durable journals against isolated Laravel",
                 "limits": ["Memory-only secure store; no actual Keychain", "Synthetic signed Apple provider and credential-state callback", "Fresh controllers in one process; no process-kill/fault proof", "No WebKit/SwiftUI/Office rendering, watched replay, simulator UI or physical device", "Controlled FIX-J02 when explicitly selected; no complete connected-career acceptance"]]
+            if thirdFriendly { evidence["third_cycle"] = thirdEvidence }
             print(String(decoding: try JSONSerialization.data(withJSONObject: evidence, options: [.prettyPrinted, .sortedKeys]), as: UTF8.self))
         } catch {
             // Never interpolate arbitrary errors, credentials or response bodies.
