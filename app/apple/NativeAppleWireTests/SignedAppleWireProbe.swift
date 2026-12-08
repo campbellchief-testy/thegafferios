@@ -83,12 +83,53 @@ private enum WireFailure: Error { case assertion, configuration }
             let fixtures = try payload(await next.perform(.read(path: "/careers/\(career)/football/fixtures", accountID: account.id, epoch: identity.epoch)))
             let rows = fixtures["fixtures"] as? [[String: Any]] ?? []
             try check(rows.contains { ($0["fixture_index"] as? Int) == -4 && ($0["playable"] as? Bool) == true }, "actual first-friendly remains available after load")
+            stage = "native-first-friendly"
+            guard let selectionText = env["GAFFER_WIRE_MATCH_SELECTION"],
+                  let selectionData = selectionText.data(using: .utf8),
+                  let selection = try JSONSerialization.jsonObject(with: selectionData) as? [String: Any],
+                  let starting = selection["starting"] as? [Int], let bench = selection["bench"] as? [Int] else { throw WireFailure.configuration }
+            let squad = try payload(await next.perform(.read(path: "/careers/\(career)/football/squad", accountID: account.id, epoch: identity.epoch)))
+            let playerKeys = Set((squad["players"] as? [[String: Any]] ?? []).compactMap { $0["selection_key"] as? Int })
+            try check(Set(starting + bench).isSubset(of: playerKeys), "controlled selection belongs to the actual public managed squad")
+            let matchAccess = try NativeLoadAccess(accountID: account.id, epoch: identity.epoch, viewID: "controlled-match-view", fences: [NativeLoadFence()])
+            func matchRequest(_ action: CareerMatchAction) throws -> CareerMatchBridgeRequest {
+                var body: [String: Any] = ["version": 1, "binding": "wire", "action": action.rawValue, "accountID": account.id, "epoch": identity.epoch, "careerID": career]
+                if action == .begin { body.merge(selection) { _, value in value } }
+                return try CareerMatchBridgeRequest(body: body, binding: "wire")
+            }
+            let matchOwner = NativeFirstFriendlyController(broker: next, directory: URL(fileURLWithPath: directory))
+            let matchBefore = try await matchOwner.perform(matchRequest(.status), access: matchAccess)
+            try check(matchBefore.object["phase"] as? String == "empty", "match status begins empty without submission")
+            let played = try await matchOwner.perform(matchRequest(.begin), access: matchAccess)
+            try check(played.object["phase"] as? String == "confirmed" && played.object["canResume"] as? Bool == true, "original native match response reconciles receipt and compact summary before acknowledgement")
+            let original = try await matchOwner.perform(matchRequest(.resume), access: matchAccess)
+            guard let full = original.object["result"] as? [String: Any],
+                  let report = full["match"] as? [String: Any],
+                  let frames = report["frames"] as? [[String: Any]],
+                  let homeGoals = report["home_goals"] as? Int, let awayGoals = report["away_goals"] as? Int else { throw WireFailure.assertion }
+            try check(full["presentation"] as? String == "full" && full["resultingVersion"] as? Int == 2 && report["fixture_index"] as? Int == -4, "same native owner retains the actual original full report")
+            try check(!frames.isEmpty, "actual native match retains spatial replay frames")
+            let freshMatchOwner = NativeFirstFriendlyController(broker: next, directory: URL(fileURLWithPath: directory))
+            let matchRestored = try await freshMatchOwner.perform(matchRequest(.status), access: matchAccess)
+            try check(matchRestored.object["phase"] as? String == "confirmed", "fresh native owner restores acknowledged original match intent")
+            let recovered = try await freshMatchOwner.perform(matchRequest(.resume), access: matchAccess)
+            guard let compact = recovered.object["result"] as? [String: Any], let summary = compact["summary"] as? [String: Any] else { throw WireFailure.assertion }
+            try check(compact["presentation"] as? String == "compact" && compact["resultingVersion"] as? Int == 2 && compact["match"] == nil, "fresh owner recovers actual compact summary without fabricated replay")
+            try check(summary["home_goals"] as? Int == homeGoals && summary["away_goals"] as? Int == awayGoals, "full and recovered compact scores agree")
+            let saved = try payload(await next.perform(.read(path: "/careers/\(career)", accountID: account.id, epoch: identity.epoch)))
+            try check((saved["career"] as? [String: Any])?["version"] as? Int == 2, "exactly one match advances the saved career to version two")
+            for suffix in ["/football/club", "/football/squad", "/football/divisions", "/football/fixtures", "/football/calendar", "/economy", "/living-career"] {
+                _ = try payload(await next.perform(.read(path: "/careers/\(career)" + suffix, accountID: account.id, epoch: identity.epoch)))
+            }
+            try check(true, "all seven actual post-match club projections remain readable")
+            let currentWallet = try await next.readNativeAppleWallet(accountID: account.id, expectedEpoch: identity.epoch)
+            try check(currentWallet.balance == 499, "match and free report recovery preserve app credit balance 499")
             _ = try await next.perform(.logout)
             try check(store.saved == nil, "confirmed logout clears mock credential")
             await broker.close(); await next.close()
             let evidence: [String: Any] = ["result": "PASS", "checks": checks, "check_count": checks.count,
-                "transport": "Actual native Security signer, session driver/coordinator, Foundation HTTP, load controller and durable journal against isolated Laravel",
-                "limits": ["Memory-only secure store; no actual Keychain", "Synthetic signed Apple provider and credential-state callback", "No WebKit/SwiftUI/Office rendering, simulator UI or physical device", "No match submission or complete connected-career acceptance"]]
+                "transport": "Actual native Security signer, session driver/coordinator, Foundation HTTP, shared load/match admission, native owners and durable journals against isolated Laravel",
+                "limits": ["Memory-only secure store; no actual Keychain", "Synthetic signed Apple provider and credential-state callback", "Fresh controllers in one process; no process-kill/fault proof", "No WebKit/SwiftUI/Office rendering, watched replay, simulator UI or physical device", "No weekly settlement/decisions or complete connected-career acceptance"]]
             print(String(decoding: try JSONSerialization.data(withJSONObject: evidence, options: [.prettyPrinted, .sortedKeys]), as: UTF8.self))
         } catch {
             // Never interpolate arbitrary errors, credentials or response bodies.

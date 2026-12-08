@@ -1,4 +1,4 @@
-"""Run the native signed-provider/load wire probe; no GUI or real Apple account."""
+"""Run signed native registration, load and first-friendly HTTP; no GUI/real Apple."""
 import argparse
 import hashlib
 import json
@@ -60,9 +60,12 @@ def main():
     read_fd = write_fd = None
     previous_term = signal.signal(signal.SIGTERM, interrupt)
     try:
-        folders = ['NativeSession', 'NativeAppleAuth', 'NativeAppleSession', 'NativeAppleFixture', 'NativeJournal', 'NativeLoadFlow', 'NativeLoadPort', 'NativeCareerLoadBridge', 'NativeAppleWireTests']
-        paths = sorted([p for folder in folders for p in (app / 'apple' / folder).glob('*.swift')] + [app / 'apple/test-native-apple-wire.sh', Path(__file__).resolve()])
+        folders = ['NativeSession', 'NativeAppleAuth', 'NativeAppleSession', 'NativeAppleFixture', 'NativeJournal', 'NativeLoadFlow', 'NativeLoadPort', 'NativeCareerLoadBridge', 'NativeFirstFriendly', 'NativeCommandAdmission', 'NativeFirstFriendlyBridge', 'NativeAppleWireTests']
+        selection_fixture = app / 'client/e2e/fixtures/native-match-public.json'
+        paths = sorted([p for folder in folders for p in (app / 'apple' / folder).glob('*.swift')] + [app / 'apple/test-native-apple-wire.sh', Path(__file__).resolve(), selection_fixture])
         hashes = {str(p.relative_to(app)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+        match_paths = ['app/Application/Careers/PlayMatchService.php', 'app/Application/Careers/MatchReceiptService.php', 'app/Application/Careers/MatchSummaryService.php', 'app/Application/Careers/SnapshotService.php', 'app/Http/Controllers/Api/V1/MatchController.php', 'app/Http/Controllers/Api/V1/MatchReceiptController.php', 'app/Http/Controllers/Api/V1/MatchSummaryController.php', 'app/Http/Requests/PlayMatchRequest.php', 'app/Http/Requests/KeyedMatchJson.php', 'app/Domain/Football/Match/MatchIntentCanonicalizer.php', 'app/Domain/Football/Match/MatchReportIdentity.php', 'app/Domain/Football/Match/SpatialMatchEngine.php', 'app/Domain/Football/SeasonEngine.php', 'app/Domain/Football/TimelineProjector.php', 'app/Domain/Football/WorldFactory.php', 'app/Domain/Football/MatchEngine.php', 'app/Domain/Football/SeededRandom.php', 'app/Infrastructure/Persistence/SnapshotCodec.php', 'app/Infrastructure/Persistence/SaveMigratorRegistry.php', 'resources/game-data/next-world-v1.json']
+        match_hashes = {p: hashlib.sha256((backend / 'web/backend' / p).read_bytes()).hexdigest() for p in match_paths}
         with (evidence / 'compile.log').open('w') as log:
             compiler = subprocess.Popen(['sh', str(app / 'apple/test-native-apple-wire.sh'), '--compile-only'], stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
             if compiler.wait(timeout=60) != 0:
@@ -88,7 +91,8 @@ def main():
         configuration = json.loads(config_path.read_text())
         stage = 'native-wire'
         with tempfile.TemporaryDirectory(prefix='gaffer-apple-wire-journal-') as journal:
-            environment = dict(os.environ, GAFFER_NATIVE_BASE=configuration['application_base'], GAFFER_NATIVE_COOKIE_NAME=configuration['session_cookie_name'], GAFFER_NATIVE_APPLE_FIXTURE_MODE=configuration['fixture_mode'], GAFFER_NATIVE_APPLE_FIXTURE_SUBJECT=configuration['fixture_subject'], GAFFER_NATIVE_APPLE_FIXTURE_KID=configuration['fixture_kid'], GAFFER_NATIVE_APPLE_FIXTURE_PRIVATE_KEY_DER=key, GAFFER_WIRE_JOURNAL_DIRECTORY=journal)
+            selection = json.loads(selection_fixture.read_text())['selection']
+            environment = dict(os.environ, GAFFER_NATIVE_BASE=configuration['application_base'], GAFFER_NATIVE_COOKIE_NAME=configuration['session_cookie_name'], GAFFER_NATIVE_APPLE_FIXTURE_MODE=configuration['fixture_mode'], GAFFER_NATIVE_APPLE_FIXTURE_SUBJECT=configuration['fixture_subject'], GAFFER_NATIVE_APPLE_FIXTURE_KID=configuration['fixture_kid'], GAFFER_NATIVE_APPLE_FIXTURE_PRIVATE_KEY_DER=key, GAFFER_WIRE_JOURNAL_DIRECTORY=journal, GAFFER_WIRE_MATCH_SELECTION=json.dumps(selection, separators=(',', ':')))
             probe = subprocess.Popen([str(app / 'apple/build-native-tests/apple-wire-probe')], env=environment, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, start_new_session=True)
             del key, environment
             output, _ = probe.communicate(timeout=60)
@@ -106,14 +110,16 @@ def main():
             raise RuntimeError('snapshot unavailable')
         backend_report = json.loads(backend_evidence.read_text())
         state = backend_report['backend_effects']
-        if state['balance'] != 499 or state['grants'] != [{'amount': 500, 'balance_after': 500}] or len(state['careers']) != 1 or state['careers'][0]['version'] != 1:
+        if state['balance'] != 499 or state['grants'] != [{'amount': 500, 'balance_after': 500}] or len(state['careers']) != 1 or state['careers'][0]['version'] != 2:
             raise RuntimeError('unexpected backend effects')
         if hashes != {str(p.relative_to(app)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}:
             raise RuntimeError('native source changed during execution')
         backend_source = backend_report['source']
         if any(hashlib.sha256((backend / 'web' / p).read_bytes()).hexdigest() != digest for p, digest in backend_source['sha256'].items()):
             raise RuntimeError('backend source changed during execution')
-        provenance = {'native_revision': subprocess.check_output(['git', '-C', str(app), 'rev-parse', 'HEAD'], text=True).strip(), 'native_source_sha256': hashes, 'backend_source': backend_source}
+        if match_hashes != {p: hashlib.sha256((backend / 'web/backend' / p).read_bytes()).hexdigest() for p in match_paths}:
+            raise RuntimeError('match runtime source changed during execution')
+        provenance = {'native_revision': subprocess.check_output(['git', '-C', str(app), 'rev-parse', 'HEAD'], text=True).strip(), 'native_source_sha256': hashes, 'backend_source': backend_source, 'backend_match_source_sha256': match_hashes}
         (evidence / 'source.json').write_text(json.dumps(provenance, indent=2) + '\n')
         stage = 'fixture-shutdown'
         fixture.stdin.write(b'stop\n')

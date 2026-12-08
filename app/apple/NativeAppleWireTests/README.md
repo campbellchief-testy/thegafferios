@@ -2,7 +2,8 @@
 
 This standalone Mac executable exercises the production Security signer helper,
 Apple session driver/coordinator, private Foundation broker, native Load owner
-and real temporary durable journal against the isolated Laravel fixture. The
+and real temporary durable journals against the isolated Laravel fixture. It also
+uses the native first-friendly owner, typed port and shared command admission. The
 simulator-only app factory is not selected by this executable.
 
 Run from the iOS checkout with Xcode Beta's explicit `DEVELOPER_DIR`:
@@ -21,10 +22,18 @@ cleaned up. The evidence records exact source hashes and sanitized results.
 
 The checks cover an active nullable identity, one starting grant of 500 credits,
 one-action Load confirmation at 499, free continuation, fresh controller journal
-restore, fresh broker session restore, available first friendly and logout.
-Final database evidence checks one grant, one career/version and balance 499.
+restore and fresh broker session restore. The committed synthetic public fixture
+supplies the starting selection, which must belong to the actual managed squad.
+The native owner creates its UUID, submits the actual first friendly, validates
+the receipt and summary, and retains the original full report and spatial frames.
+A fresh controller reads the acknowledged journal and returns the actual compact
+summary without constructing a replay. All seven actual post-match projections
+are read, and logout clears the mock credential. Final database evidence checks
+one grant, one career at version two and balance 499.
 
 Credentials use an in-memory test store; provider authorization and credential
 state are synthetic. This does **not** verify the actual Keychain, simulator
 factory/UI, WebKit hydration/Office rendering, real Apple Account, watched match,
-process-kill recovery or complete career journey. Those remain separate checks.
+process-kill/response-loss recovery, weekly accounts/decisions or complete career
+journey. Fresh controllers in this probe share one process. Those other checks
+remain separate.
