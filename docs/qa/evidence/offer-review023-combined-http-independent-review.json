@@ -1,0 +1,62 @@
+{
+  "result": "PASS",
+  "execution_attribution": "Root coordinator actualHTTP003, independent source/artifact audit without execution rerun",
+  "backend_revision": "1a49933aa044f568484566f9dcf01495b24c47b7",
+  "proof_sha256": "a7b7bc702545e797f36cb7475c13365cc3e463df22c1541e45f4189bc78e8d98",
+  "raw_artifact_sha256": {
+    "summary.json": "6f57afef8e31ac4d70ddfeda5433379f306a240d924c7e3253c694106fddb1a5",
+    "source.json": "812fa39a219be88ea84fa9b79a93566290421e10bfcc801bcdd34ad0389c5c1b",
+    "memory-diagnostics.json": "232dfab21a92ed753c0c4693b9ff6827cd1b4b8591ce660b596f79370135cb39",
+    "parent-completion.json": "9ff5409ff71b3af1ad3930339157563105d8dcdc6f2559548f8c775fbf7f195c",
+    "backend.json": "7a0442a4e04753afb61a273bfc38c724ecdf9cea85ba319ccc7ff8a2b5451474"
+  },
+  "source_candidate_manifest_sha256": "718965edb66eb8869ff4241c5438d1b4d60362f9a2f65124af4f88371bbbbae8",
+  "independent_checks": {
+    "parent_exit_code": 0,
+    "HTTP_checks_and_logical_calls": 198,
+    "first_fixture_checks": 49,
+    "extension_checks": 149,
+    "positive_extension_original_writes": 8,
+    "runtime_pins": 171,
+    "fixture_pins": 40,
+    "proof_pins": 7,
+    "installed_lock_references": 120,
+    "review_effect_pairs": 3,
+    "tables_per_effect_pair": 7,
+    "raw_public_batch_count": 3,
+    "whole_state_flag_only": true,
+    "new_canonical_digests": 8,
+    "new_report_action_compact_projections": 3,
+    "new_weekly_ledger_chains": 3,
+    "portable_secret_and_raw_world_exclusion": true
+  },
+  "outcomes": {
+    "review_expected_version": 12,
+    "review_result_version": 13,
+    "original_pending_count_before_after": 3,
+    "original_reviewed_count_after": 3,
+    "fourth_result_version": 14,
+    "fourth_frames": 479,
+    "fourth_actions": 28,
+    "fourth_score": "Sparta Prague 3\u20132 My Club",
+    "weekly_result_version": 15,
+    "market_tick_chain": [
+      3,
+      4
+    ],
+    "current_credit_balance": 499,
+    "registration_grants": 1,
+    "new_unreviewed_offer_after_weekly": "market-4-3",
+    "third_source_renewal_decisions": 0
+  },
+  "history_boundary": "Recorded originals and compact projections independently recomputed. Later repeated historical GET equality and final no-effect assertions are attributed to the pinned source and successful parent result, not independent recomputation of unrecorded response/effect pairs. Three recorded review CSRF/replay/ownership before-after pairs were independently compared exactly.",
+  "memory_boundary": "Successful run uses user-requested512M test entrypoints; no diagnostic memory-fatal events recorded. Prior001/002 failures remain preserved and their fatal cause is not confirmed. No production memory optimization claim.",
+  "limits": [
+    "Logical client calls are not physical socket attempt counts",
+    "Three actual seven-table effect pairs independently compared; later history/no-effect assertions attributed to pinned executed source, not nonexistent recorded pairs",
+    "Review completed original three offers; weekly15 generates new unreviewed market-4-3",
+    "Prior001/002 failures retained; their exact fatal cause is unconfirmed",
+    "Controlled signed provider and actual HTTP, not native/Foundation, UI, Keychain, live Apple, socket loss or MySQL acceptance"
+  ],
+  "findings": []
+}
