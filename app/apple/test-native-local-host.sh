@@ -1,0 +1,71 @@
+#!/bin/bash
+set -euo pipefail
+apple_dir="$(cd "$(dirname "$0")" && pwd)"
+repo_dir="$(cd "$apple_dir/../.." && pwd)"
+export DEVELOPER_DIR="${DEVELOPER_DIR:-/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer}"
+swift="$DEVELOPER_DIR/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+clang="$DEVELOPER_DIR/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
+sdk="$DEVELOPER_DIR/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk"
+output="$(mktemp -d "${TMPDIR:-/tmp}/gaffer-local-host.XXXXXX")"
+trap 'rm -rf "$output"' EXIT
+# Pure guarded policy test only: no app install/relaunch or account/provider/store IO.
+if [[ "${1:-}" == --development-identity ]]; then
+ [[ "$#" == 2 && "$2" =~ ^[A-Fa-f0-9-]{36}$ ]] || exit 2
+ ios_sdk="$DEVELOPER_DIR/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk"
+ "$swift" -D DEBUG -parse-as-library -swift-version 5 -target arm64-apple-ios17.0-simulator -sdk "$ios_sdk" -module-cache-path "$output/module-cache" \
+  "$apple_dir/LocalGameEngine/LocalJSONValue.swift" "$apple_dir/TheGaffer/LocalNativeIdentity.swift" "$apple_dir/LocalHostTests/LocalDevelopmentIdentityTests.swift" -o "$output/development-identity-tests"
+ /usr/bin/codesign --force --sign - "$output/development-identity-tests"
+ SIMCTL_CHILD_GAFFER_LOCAL_SIMULATOR_DEVELOPMENT=1 "$DEVELOPER_DIR/usr/bin/simctl" spawn "$2" "$output/development-identity-tests"
+ exit 0
+fi
+[[ "$#" == 0 ]] || exit 2
+python3 - "$repo_dir" "$output" <<'PY'
+from pathlib import Path
+import importlib.util,json,subprocess,sys,shutil
+sys.dont_write_bytecode=True
+repo,work=map(Path,sys.argv[1:]);script=repo/'app/tools/generate_local_rule_manifest.py'
+spec=importlib.util.spec_from_file_location('rule_builder',script);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+r=(work/'fixture').resolve();a=r/'app/apple';a.mkdir(parents=True)
+(a/'Rule.swift').write_text('enum ActualBuildFixtureRule { static let value = 1 }\n')
+for _,(path,_) in m.RESOURCES.items():
+ dest=r/path;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(repo/path,dest)
+inputs=a/'Inputs.xcfilelist';inputs.write_text('$(SRCROOT)/Rule.swift\n'+'\n'.join('$(SRCROOT)/'+p.split('app/apple/')[1] for p,_ in m.RESOURCES.values())+'\n')
+objects={'project':{'isa':'PBXProject','mainGroup':'group','targets':['target']},'group':{'isa':'PBXGroup','children':['file'],'sourceTree':'<group>'},'file':{'isa':'PBXFileReference','path':'Rule.swift','sourceTree':'SOURCE_ROOT'},'target':{'isa':'PBXNativeTarget','name':'TheGaffer','buildPhases':['sources']},'sources':{'isa':'PBXSourcesBuildPhase','files':['build']},'build':{'isa':'PBXBuildFile','fileRef':'file'}}
+project=a/'Test.xcodeproj/project.pbxproj';project.parent.mkdir();project.write_text(json.dumps({'rootObject':'project','objects':objects}))
+first=m.generate(r,inputs,project);assert m.generate(r,inputs,project)==first
+(a/'Rule.swift').write_text('enum ActualBuildFixtureRule { static let value = 2 }\n');assert m.generate(r,inputs,project)!=first
+second=m.generate(r,inputs,project)
+(a/'Extra.swift').write_text('enum UnlistedRule {}\n');objects['extra']={'isa':'PBXFileReference','path':'Extra.swift','sourceTree':'SOURCE_ROOT'};objects['group']['children'].append('extra');objects['buildextra']={'isa':'PBXBuildFile','fileRef':'extra'};objects['sources']['files'].append('buildextra');project.write_text(json.dumps({'rootObject':'project','objects':objects}))
+try:m.generate(r,inputs,project);raise AssertionError('unlisted compiled rule accepted')
+except ValueError:pass
+out=work/'generated/LocalRules-v1.json';bundle=work/'bundle/LocalRules-v1.json';out.parent.mkdir();bundle.parent.mkdir();out.write_bytes(second);bundle.write_bytes(second)
+result=subprocess.run([sys.executable,str(script),'--repo',str(r),'--inputs',str(inputs),'--project',str(project),'--output',str(out),'--bundle-output',str(bundle)],capture_output=True)
+assert result.returncode!=0 and not out.exists() and not bundle.exists()
+objects['sources']['files'].remove('buildextra');project.write_text(json.dumps({'rootObject':'project','objects':objects}))
+command=[sys.executable,str(script),'--repo',str(r),'--inputs',str(inputs),'--project',str(project),'--output',str(out),'--bundle-output',str(bundle)]
+assert subprocess.run(command,capture_output=True).returncode==0 and out.read_bytes()==bundle.read_bytes()==second
+resource=r/m.RESOURCES['countries'][0];resource.write_bytes(b'wrong')
+assert subprocess.run(command,capture_output=True).returncode!=0 and not out.exists() and not bundle.exists()
+shutil.copyfile(repo/m.RESOURCES['countries'][0],resource)
+(a/'Rule.swift').unlink();assert subprocess.run(command,capture_output=True).returncode!=0
+(a/'Rule.swift').write_text('enum ActualBuildFixtureRule { static let value = 2 }\n')
+assert subprocess.run(command,capture_output=True).returncode==0
+(work/'runtime-manifest.json').write_bytes(out.read_bytes());shutil.rmtree(r)
+print('PASS Host011 build-rule generator 8 controls; synthetic build topology, actual pinned resources')
+PY
+"$clang" -c -target arm64-apple-macosx14.0 -isysroot "$sdk" "$apple_dir/TheGaffer/LocalProtectedOpen.c" -o "$output/protected.o"
+"$swift" -swift-version 5 -parse-as-library -sdk "$sdk" -target arm64-apple-macosx14.0 -import-objc-header "$apple_dir/TheGaffer/LocalProtectedOpen.h" \
+ "$apple_dir"/LocalGameEngine/*.swift "$apple_dir"/LocalGameEngine/{Compatibility,Spatial,FirstFriendly,Projection,LocalStore}/*.swift "$apple_dir"/LocalController/*.swift \
+ "$apple_dir/TheGaffer/LocalNativeIdentity.swift" "$apple_dir/TheGaffer/LocalAppleAuthorization.swift" "$apple_dir/TheGaffer/LocalGameStoragePolicy.swift" "$apple_dir/TheGaffer/LocalRuleManifest.swift" \
+ "$apple_dir/LocalHostTests/LocalHostPolicyTests.swift" "$output/protected.o" -o "$output/policy-tests"
+"$output/policy-tests" "$output/runtime-manifest.json"
+for destination in 'iPhoneSimulator arm64-apple-ios17.0-simulator' 'iPhoneOS arm64-apple-ios17.0'; do
+ read -r platform target <<< "$destination"
+ ios_sdk="$DEVELOPER_DIR/Platforms/$platform.platform/Developer/SDKs/$platform.sdk"
+ flags=(); if [[ "$platform" == iPhoneSimulator ]]; then flags=(-D DEBUG); fi
+ "$clang" -fsyntax-only -target "$target" -isysroot "$ios_sdk" "$apple_dir/TheGaffer/LocalProtectedOpen.c"
+ "$swift" -typecheck -swift-version 5 ${flags[@]+"${flags[@]}"} -sdk "$ios_sdk" -target "$target" -import-objc-header "$apple_dir/TheGaffer/LocalProtectedOpen.h" \
+  "$apple_dir"/LocalGameEngine/*.swift "$apple_dir"/LocalGameEngine/{Compatibility,Spatial,FirstFriendly,Projection,LocalStore}/*.swift "$apple_dir"/LocalController/*.swift \
+  "$apple_dir/TheGaffer/LocalNativeIdentity.swift" "$apple_dir/TheGaffer/LocalAppleAuthorization.swift" "$apple_dir/TheGaffer/LocalGameStoragePolicy.swift" "$apple_dir/TheGaffer/LocalRuleManifest.swift"
+done
+printf '%s\n' 'PASS Host011 iOS DEBUG simulator + Release device source/C ABI typechecks; no protection runtime claim'
