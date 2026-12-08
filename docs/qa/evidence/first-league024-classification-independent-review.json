@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "reviewer": "root independent of backend author",
+  "base": "86f888fc29b94708e809af949799a47f45fdc497",
+  "source_files": {
+    "web/backend/app/Domain/Football/Match/FirstLeagueCandidateConflict.php": "8d5bb092d3652784680d7322d9de3af40e8fc26e648b012e154d46d6d77c76a3",
+    "web/backend/app/Domain/Football/Match/FirstLeagueReportIdentity.php": "58691e7ef5a1bb61984a5cd2156c206e7850c31d1ac5dbada8b5a86f091babba",
+    "web/backend/tests/Unit/Domain/Football/Match/FirstLeagueReportIdentityTest.php": "859ea0719455741fa3ed20b8ad93ee193a4f6f4f83a41af29af294e3ab0cb23c",
+    "web/docs/runbooks/first-league-report-identity.md": "384225aecf16ec1f0841a77f54627ec57451f7feabb4eb198888569c5a1d91e7"
+  },
+  "execution": {
+    "command": "php -d memory_limit=512M vendor/bin/phpunit --do-not-cache-result tests/Unit/Domain/Football/Match/FirstLeagueReportIdentityTest.php tests/Unit/Domain/Football/Match/MatchReportIdentityTest.php",
+    "exit_code": 0,
+    "tests": 47,
+    "assertions": 131,
+    "duration_ms": 24,
+    "tool_completion_chunk": "e489c0"
+  },
+  "review": [
+    "Only two whitelisted readonly eligibility reasons in UnexpectedValueException subtype.",
+    "All raw context/fixtures and derived actual identity precede supported-shape requested mismatch.",
+    "Mixed bad source/wrong request stays exact untyped base exception.",
+    "Retained project and all following private helper bytes unchanged.",
+    "No caller or HTTP status mapping added; runtime historical failures must all map503."
+  ],
+  "limits": [
+    "Unwired supplied-state consistency only.",
+    "No league writer/reader/HTTP/native/UI/MySQL acceptance."
+  ],
+  "findings": []
+}
