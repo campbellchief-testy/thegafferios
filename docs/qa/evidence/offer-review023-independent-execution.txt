@@ -1,0 +1,9 @@
+OfferReview023 independent execution; isolated d59c10f backend candidate; LOG_CHANNEL=null.
+Command: LOG_CHANNEL=null php vendor/bin/phpunit --do-not-cache-result tests/Unit/Domain/Football/OfferReviewIntentTest.php tests/Feature/Api/V1/OfferReviewControllerTest.php
+{"tool":"phpunit","result":"passed","tests":26,"passed":26,"assertions":217,"duration_ms":32131}
+Exit: 0
+Command: PYTHONDONTWRITEBYTECODE=1 python3 web/tools/test_generate_openapi_types.py NullableApiTypesTest.test_offer_review_receipt_and_strict_flag_only_input_compile
+Ran 1 test in 0.875s
+OK
+Exit: 0; four TypeScript invocations (one valid completed/absent, three rejection controls).
+All18 source hashes matched before and after. Reflection resolved OfferReviewService inside selected isolated checkout. Two independent canonical/preimage SHA256 computations passed. Baseline OpenAPI paths and schemas unchanged; only2 paths and5 schemas added.

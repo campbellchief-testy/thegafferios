@@ -1,0 +1,86 @@
+{
+  "result": "PASS",
+  "scope": "Attributable complete-batch keep-open offer review backend; source/controller/schema only",
+  "candidate_base": "d59c10f2a995e21dd91d3c22d8e7ef18c4be3b4e",
+  "candidate_branch": "delivery/offer-review023-backend",
+  "source_manifest_sha256": "958bebeaa631f05d212a91b3c0114d1c84805124b404460fdec364546ab521e6",
+  "source_sha256_before": {
+    "web/backend/app/Domain/Football/OfferReviewIntent.php": "e3d49d8545cfa350a2716bb5a6dde2f7ca139290363fc71bf239ffa2e4515c39",
+    "web/backend/app/Domain/Football/OfferReviewProjection.php": "ddf499fa80fb0ae6549a7f16a2ca4eb06f34f377c3b768ad02cc26095d3d0ef7",
+    "web/backend/app/Application/Careers/OfferReviewService.php": "a0d07bc7eb9f624b883bf3e8a9ff388f64f37805039cf04a454d0c9ee912550a",
+    "web/backend/app/Application/Careers/OfferReviewReceiptService.php": "63d3d9af1f3ced3626a45722f875c101a21b6902c6495ede0656875442c71b9e",
+    "web/backend/app/Application/Careers/OfferReviewConflict.php": "305b316bbbba7eb20f26ce96e350e5c0c396e3873786dd7fc1f9e27bc6f3ad92",
+    "web/backend/app/Http/Requests/OfferReviewRequest.php": "1b35f9f973a773c55c03db3aa6defdb407b5608c2331427057c9428463e405c0",
+    "web/backend/app/Http/Controllers/Api/V1/OfferReviewController.php": "1f2b4be288ac467e220550cd0f0eeaccb225c8daec07dd59cd080db6efc8de10",
+    "web/backend/routes/web.php": "8c867a5d19add2ce3234457b14809b7dca52ad3e94efe3bbc9fbdefcb05c502c",
+    "web/backend/app/Application/Careers/SnapshotService.php": "2ba36f22f369ec5e55b3fde86a73a0d95544dae643446698567bf01cae2b7c8c",
+    "web/backend/app/Application/Careers/EconomyService.php": "f78b9a7eaf3d30ecd9d728e7e240805a6ad7ff765f114a2771df711695e541a9",
+    "web/backend/app/Application/Careers/NextFriendlyAdmission.php": "8a78d62dd04a0be19728ce284de982911a114218257f413130447064401c31c7",
+    "web/contracts/openapi.json": "511263dc6f9054779d4a07028b9f37bdc25bab9981a42902af2f7a2e810aa098",
+    "web/frontend/src/api/generated.ts": "d385fad6306198bc2f2137d2bedfb4f5d339e2949973922a8dc8fdc2100baf15",
+    "web/contracts/offer-review-intent-vectors.json": "7190bedc3cb7e2c70cb6afddf7b6af8ef6b95e35ef3997017d8ad334b8caed1b",
+    "web/backend/tests/Unit/Domain/Football/OfferReviewIntentTest.php": "dcf866bae1add925001660e21eca1b18b548466611706fa1ecdc257103232be7",
+    "web/backend/tests/Feature/Api/V1/OfferReviewControllerTest.php": "31ba18755299f7b2da15771e3e150220dab9dfda60586e25d99b48431ca5fdef",
+    "web/tools/test_generate_openapi_types.py": "afb7c64018a4cec57145880850d90f6b539069d4b4cd3840b10619bd99998413",
+    "web/docs/runbooks/offer-review.md": "85905d9080e7498a4dc98e0567440dac06e52a056767d5ce64b7850dd6276d75"
+  },
+  "source_sha256_after": {
+    "web/backend/app/Domain/Football/OfferReviewIntent.php": "e3d49d8545cfa350a2716bb5a6dde2f7ca139290363fc71bf239ffa2e4515c39",
+    "web/backend/app/Domain/Football/OfferReviewProjection.php": "ddf499fa80fb0ae6549a7f16a2ca4eb06f34f377c3b768ad02cc26095d3d0ef7",
+    "web/backend/app/Application/Careers/OfferReviewService.php": "a0d07bc7eb9f624b883bf3e8a9ff388f64f37805039cf04a454d0c9ee912550a",
+    "web/backend/app/Application/Careers/OfferReviewReceiptService.php": "63d3d9af1f3ced3626a45722f875c101a21b6902c6495ede0656875442c71b9e",
+    "web/backend/app/Application/Careers/OfferReviewConflict.php": "305b316bbbba7eb20f26ce96e350e5c0c396e3873786dd7fc1f9e27bc6f3ad92",
+    "web/backend/app/Http/Requests/OfferReviewRequest.php": "1b35f9f973a773c55c03db3aa6defdb407b5608c2331427057c9428463e405c0",
+    "web/backend/app/Http/Controllers/Api/V1/OfferReviewController.php": "1f2b4be288ac467e220550cd0f0eeaccb225c8daec07dd59cd080db6efc8de10",
+    "web/backend/routes/web.php": "8c867a5d19add2ce3234457b14809b7dca52ad3e94efe3bbc9fbdefcb05c502c",
+    "web/backend/app/Application/Careers/SnapshotService.php": "2ba36f22f369ec5e55b3fde86a73a0d95544dae643446698567bf01cae2b7c8c",
+    "web/backend/app/Application/Careers/EconomyService.php": "f78b9a7eaf3d30ecd9d728e7e240805a6ad7ff765f114a2771df711695e541a9",
+    "web/backend/app/Application/Careers/NextFriendlyAdmission.php": "8a78d62dd04a0be19728ce284de982911a114218257f413130447064401c31c7",
+    "web/contracts/openapi.json": "511263dc6f9054779d4a07028b9f37bdc25bab9981a42902af2f7a2e810aa098",
+    "web/frontend/src/api/generated.ts": "d385fad6306198bc2f2137d2bedfb4f5d339e2949973922a8dc8fdc2100baf15",
+    "web/contracts/offer-review-intent-vectors.json": "7190bedc3cb7e2c70cb6afddf7b6af8ef6b95e35ef3997017d8ad334b8caed1b",
+    "web/backend/tests/Unit/Domain/Football/OfferReviewIntentTest.php": "dcf866bae1add925001660e21eca1b18b548466611706fa1ecdc257103232be7",
+    "web/backend/tests/Feature/Api/V1/OfferReviewControllerTest.php": "31ba18755299f7b2da15771e3e150220dab9dfda60586e25d99b48431ca5fdef",
+    "web/tools/test_generate_openapi_types.py": "afb7c64018a4cec57145880850d90f6b539069d4b4cd3840b10619bd99998413",
+    "web/docs/runbooks/offer-review.md": "85905d9080e7498a4dc98e0567440dac06e52a056767d5ce64b7850dd6276d75"
+  },
+  "independent_checks": {
+    "final_complete_new_selection": {
+      "tests": 26,
+      "assertions": 217,
+      "duration_ms": 32131,
+      "exit_code": 0
+    },
+    "expanded_receipt_compiler": {
+      "tests": 1,
+      "tsc_invocations": 4,
+      "duration_seconds": 0.875,
+      "exit_code": 0
+    },
+    "canonical_preimages": 2,
+    "baseline_schema_and_path_preservation": true,
+    "selected_checkout_class_resolution": true,
+    "diff_check": true
+  },
+  "review": {
+    "complete_batch": "Exact1..10 unreviewed pending keys, preserved case/order; duplicates, subsets, raw boolean/money corruption and over-ten source fail closed.",
+    "flag_only": "Projection strictly compares complete original and resulting state except selected reviewed flags; offers remain pending and no squad/cash/clock changes are authorized.",
+    "attribution": "Exact owned current healthy financial row or completed review plus its immediate indexed financial predecessor; completed review revalidates exact original state difference. No recursive review or generic head waiver.",
+    "next_friendly": "Current reviewed state retained, prior financial authority separately validated; actual review-to-fourth preserves prior three match/summary/weekly receipts and reviewed flags.",
+    "required_choices": "Review preserves required senior/academy choices; explicit decisions use actual post-review version.",
+    "boundaries": "Owner authorization before raw parsing; case namespace, replay/conflict/stale/manual/corrupt/missing original, free reads and actual insertion-attempt rollback covered.",
+    "schema": "New nullable receipt effect has exactly six review fields, not copied seventeen-field Decision shape; completed and absent forms compile."
+  },
+  "developer_only": [
+    "Compatibility49/991",
+    "Legacy generic review2/10",
+    "Scoped Pint and deterministic formatted generation"
+  ],
+  "limits": [
+    "No real HTTP or CSRF transport proof",
+    "No native/client/inbox UI or Keychain acceptance",
+    "No socket-loss or MySQL concurrency acceptance",
+    "No sale/reject/generic native POST unlock"
+  ],
+  "source_findings": []
+}
