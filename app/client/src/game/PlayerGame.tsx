@@ -8,6 +8,7 @@ import type {
 } from "react";
 import "./PlayerGame.css";
 import { createReadOnlyPlayerGame, disconnectedPlayerGame, type PlayerGamePlatform } from "../platform/playerGamePlatform";
+import { weeklyFinanceReport as mapWeeklyFinanceReport, type WeeklyStatus } from "../platform/nativeWeeklyAccounts";
 import type { NativeMatchStatus, CompactMatchSummary, FirstFriendlySelection } from "../platform/nativeFirstFriendly";
 import { coherentCareerRead, scopedGameStorage, type CareerLoadStatus } from "../platform/nativeCareerLoad";
 import { ApiRequestError, writeOutcomeIsUncertain } from "./apiRequestError";
@@ -138,10 +139,8 @@ import {
 import {
   completedSeasonEntries,
   matchCompletedSeason,
-  matchIncludesFinalSeasonFinance,
   matchNeedsEuropeanRoundup,
 } from "./seasonTransition";
-import { resolveWeeklyFinanceConflict } from "./weeklyFinanceRecovery";
 import { cupSeasonLabel, type CupSeasonPerformance } from "./seasonHistory";
 import {
   fixtureCompetitionClass,
@@ -1106,6 +1105,9 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
   );
   const loadCapability = platform.careerLoad;
   const matchCapability = platform.firstFriendly;
+  const weeklyCapability = platform.weeklyAccounts;
+  const [nativeWeekly, setNativeWeekly] = useState<WeeklyStatus | null>(null);
+  const [weeklyRecoveryCareer, setWeeklyRecoveryCareer] = useState<Career | null>(null);
   const [nativeMatch, setNativeMatch] = useState<NativeMatchStatus | null>(null);
   const [savedMatchSummary, setSavedMatchSummary] = useState<CompactMatchSummary | null>(null);
   const matchBusy = useRef(false);
@@ -1741,6 +1743,9 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
   }
 
   async function openCareer(item: Career, restoreOffice = false) {
+    setWeeklyFinanceReport(null);
+    setWeeklyRecoveryCareer(null);
+    setNativeWeekly(null);
     setStatus("Loading club records…");
     setHistoricalSeason(null);
     if (!restoreOffice) {
@@ -1749,6 +1754,16 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     }
     try {
       if (!loadCapability) throw new ApiRequestError(403, "Career loading requires saved-load recovery on a verified native connection.");
+      if (weeklyCapability) {
+        const weekly = await weeklyCapability.status(item.id);
+        if (!mounted.current) return false;
+        setNativeWeekly(weekly);
+        if (["unknown", "confirmed", "unavailable"].includes(weekly.phase)) {
+          setWeeklyRecoveryCareer(item);
+          setStatus("Saved weekly accounts take priority. Use weekly accounts recovery to continue for free.");
+          return false;
+        }
+      }
       const authorized = await loadCapability.resume(item.id);
       const snapshot = await readCareerSnapshot(item.id, authorized.version, loadCapability.assertCurrent);
       if (!mounted.current) return false;
@@ -2259,29 +2274,6 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     }
   }
 
-  async function returnDismissedManagerToOffice() {
-    if (!career) return;
-    try {
-      const latestLiving = await request<LivingCareer>(
-        `/careers/${career.id}/living-career`,
-      );
-      setLiving(latestLiving.data);
-    } catch {
-      // The dismissal report remains authoritative if this refresh is delayed.
-    }
-    sessionStorage.removeItem(`gaffer-live-match-${career.id}`);
-    setReport(null);
-    setPostMatchAccountsProcessed(false);
-    setWeeklyFinanceReport(null);
-    setMatchDayStage("none");
-    setLivingSection("manager");
-    setView("dashboard");
-    window.location.hash = `/career/${career.id}/dashboard`;
-    setStatus(
-      "Your former club duties have ended. The manager office is open.",
-    );
-  }
-
   async function continueAfterFinance(destination: "office" | "season-review") {
     if (
       !career ||
@@ -2294,16 +2286,28 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     let latestLiving = living;
     let latestEconomy = economy;
     try {
-      const [livingResponse, economyResponse] = await Promise.all([
-        request<LivingCareer>(`/careers/${career.id}/living-career`),
-        request<Economy>(`/careers/${career.id}/economy`),
-      ]);
-      latestLiving = livingResponse.data;
-      latestEconomy = economyResponse.data;
+      if (!weeklyCapability) throw new Error("Native weekly recovery is unavailable.");
+      const id = career.id, hash = window.location.hash;
+      const snapshot = await readCareerSnapshot(id, career.version, weeklyCapability.assertCurrent);
+      if (!mounted.current || careerRef.current?.id !== id || window.location.hash !== hash) {
+        processingLivingCommandRef.current = false;
+        if (mounted.current) setProcessingLivingCommand(false);
+        return;
+      }
+      latestLiving = snapshot.living;
+      latestEconomy = snapshot.economy;
+      setCareer(snapshot.career);
+      setFootball(snapshot.football);
       setLiving(latestLiving);
       setEconomy(latestEconomy);
-    } catch {
-      // Use the post-match living-career snapshot already held by the client.
+      setCredits(snapshot.credits);
+    } catch (error) {
+      processingLivingCommandRef.current = false;
+      if (mounted.current) {
+        setProcessingLivingCommand(false);
+        setStatus(error instanceof ApiRequestError ? error.message : "Saved club decisions could not be refreshed. Resume saved weekly accounts for free.");
+      }
+      return;
     }
     processingLivingCommandRef.current = false;
     setProcessingLivingCommand(false);
@@ -2322,189 +2326,80 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     else setMatchDayStage(destination);
   }
 
-  async function processWeeklyFinances(
-    destination: "finance" | "dismissal-office" | "office" = "finance",
-  ) {
-    if (uncertainWriteRef.current) return;
-    if (!career || processingWeeklyFinancesRef.current) return;
-    if (!economy) {
-      if (destination === "dismissal-office") {
-        await returnDismissedManagerToOffice();
-      }
-      return;
-    }
+  async function resumeNativeWeekly(item: Career, hash: string) {
+    if (!weeklyCapability) throw new Error("Weekly recovery is unavailable.");
+    const result = await weeklyCapability.resume(item.id);
+    if (!mounted.current || window.location.hash !== hash || (careerRef.current && careerRef.current.id !== item.id)) return;
+    const snapshot = await readCareerSnapshot(item.id, result.resultingVersion, weeklyCapability.assertCurrent);
+    if (!mounted.current || window.location.hash !== hash || (careerRef.current && careerRef.current.id !== item.id)) return;
+    setCareer(snapshot.career);
+    setFootball(snapshot.football);
+    setEconomy(snapshot.economy);
+    setLiving(snapshot.living);
+    setCredits(snapshot.credits);
+    setWeeklyFinanceReport(mapWeeklyFinanceReport(result.accounts));
+    setPostMatchAccountsProcessed(true);
+    setWeeklyRecoveryCareer(null);
+    setSavedMatchSummary(null);
+    setMatchInProgress(false);
+    setMatchDayStage("finance");
+    setView("report");
+    window.location.hash = `/career/${item.id}/report`;
+    setStatus("Weekly accounts processed and autosaved.");
+  }
+  async function recoverNativeWeekly(action: "status" | "check" | "continue" | "resume") {
+    const item = weeklyRecoveryCareer ?? career;
+    if (!item || !weeklyCapability || processingWeeklyFinancesRef.current) return;
+    const hash = window.location.hash;
+    const live = () => mounted.current && window.location.hash === hash && (!careerRef.current || careerRef.current.id === item.id);
     processingWeeklyFinancesRef.current = true;
     setProcessingWeeklyFinances(true);
-    if (report?.season_finance && matchIncludesFinalSeasonFinance(report)) {
-      try {
-        setWeeklyFinanceReport({
-          openingBalance: report.season_finance.opening_balance,
-          closingBalance: report.season_finance.closing_balance,
-          entries: report.season_finance.entries,
-          transferBudget: report.season_finance.transfer_budget_minor_units,
-          wageBudget: report.season_finance.wage_budget_minor_units,
-          actualWages: report.season_finance.weekly_payroll_minor_units,
-          wageVariance: report.season_finance.wage_variance_minor_units,
-          chairmanWarning: report.season_finance.chairman_warning,
-          computerTransfers: report.season_finance.computer_transfers ?? [],
-        });
-        setEconomy((current) =>
-          current
-            ? {
-                ...current,
-                finance: {
-                  ...current.finance,
-                  cash_minor_units: report.season_finance!.closing_balance,
-                  transfer_budget_minor_units:
-                    report.season_finance!.transfer_budget_minor_units,
-                  available_transfer_funds_minor_units:
-                    report.season_finance!
-                      .available_transfer_funds_minor_units ??
-                    report.season_finance!.transfer_budget_minor_units,
-                  wage_budget_minor_units:
-                    report.season_finance!.wage_budget_minor_units,
-                  available_wage_budget_minor_units:
-                    report.season_finance!.wage_variance_minor_units,
-                  market_tick: report.season_finance!.market_tick,
-                  ledger: [
-                    ...current.finance.ledger.filter(
-                      (entry) =>
-                        entry.tick !== report.season_finance!.market_tick,
-                    ),
-                    ...report.season_finance!.entries,
-                  ].slice(-260),
-                },
-              }
-            : current,
-        );
-        try {
-          const latestEconomy = await request<Economy>(
-            `/careers/${career.id}/economy`,
-          );
-          setEconomy(latestEconomy.data);
-        } catch {
-          // The embedded final accounts remain usable if this refresh is delayed.
-        }
-        sessionStorage.removeItem(`gaffer-live-match-${career.id}`);
-        if (destination === "dismissal-office") {
-          await returnDismissedManagerToOffice();
-        } else if (destination === "office") {
-          setPostMatchAccountsProcessed(true);
-          await continueAfterFinance(
-            report && matchCompletedSeason(report) ? "season-review" : "office",
-          );
-        } else {
-          setMatchDayStage("finance");
-          setStatus(
-            matchCompletedSeason(report)
-              ? "Final weekly accounts processed · review the market before the season report."
-              : "Final weekly accounts processed and the new season opened.",
-          );
-        }
-      } finally {
-        processingWeeklyFinancesRef.current = false;
-        setProcessingWeeklyFinances(false);
-      }
-      return;
-    }
-    setStatus("Processing the week's club accounts…");
-    const openingMarketTick = economy.finance.market_tick;
-    const operationId = crypto.randomUUID();
-    let savedCareer = career;
     try {
-      const openingBalance = economy.finance.cash_minor_units;
-      const submitWeeklyFinances = (expectedVersion: number) =>
-        request<Economy>(`/careers/${career.id}/economy/commands`, {
-          method: "POST",
-          body: JSON.stringify({
-            operation: "market-tick",
-            operation_id: operationId,
-            expected_version: expectedVersion,
-          }),
-        });
-      let response: { data: Economy };
-      let alreadyProcessed = false;
-      try {
-        response = await submitWeeklyFinances(career.version);
-      } catch (error) {
-        if (!(error instanceof ApiRequestError) || error.status !== 409) {
-          throw error;
-        }
-        const [latestEconomy, library] = await Promise.all([
-          request<Economy>(`/careers/${career.id}/economy`),
-          request<{ careers: Career[] }>("/careers"),
-        ]);
-        const latestCareer = library.data.careers.find(
-          (candidate) => candidate.id === career.id,
-        );
-        if (!latestCareer) throw error;
-        savedCareer = latestCareer;
-        setCareer(latestCareer);
-        // A duplicate request may have committed before its response was lost.
-        // Never run another weekly tick when the refreshed accounts already moved.
-        if (
-          resolveWeeklyFinanceConflict(
-            openingMarketTick,
-            latestEconomy.data.finance.market_tick,
-          ) === "use-latest"
-        ) {
-          response = latestEconomy;
-          alreadyProcessed = true;
-        } else {
-          response = await submitWeeklyFinances(latestCareer.version);
-        }
-      }
-      const processedTick = response.data.finance.market_tick;
-      setWeeklyFinanceReport({
-        openingBalance,
-        closingBalance: response.data.finance.cash_minor_units,
-        entries: response.data.finance.ledger.filter(
-          (entry) => entry.tick === processedTick,
-        ),
-        transferBudget: response.data.finance.transfer_budget_minor_units,
-        wageBudget: response.data.finance.wage_budget_minor_units,
-        actualWages:
-          response.data.finance.budget_review?.weekly_payroll_minor_units ??
-          response.data.finance.wage_budget_minor_units -
-            response.data.finance.available_wage_budget_minor_units,
-        wageVariance: response.data.finance.available_wage_budget_minor_units,
-        chairmanWarning:
-          response.data.finance.available_wage_budget_minor_units < 0
-            ? (response.data.finance.budget_review?.warning ??
-              "The chairman has ordered the wage bill to be brought back within budget.")
-            : null,
-        computerTransfers: response.data.finance.computer_transfers ?? [],
-      });
-      setEconomy(response.data);
-      setCareer(
-        alreadyProcessed
-          ? savedCareer
-          : { ...savedCareer, version: savedCareer.version + 1 },
-      );
-      if (destination === "dismissal-office") {
-        await returnDismissedManagerToOffice();
-      } else if (destination === "office") {
-        setPostMatchAccountsProcessed(true);
-        setStatus("Weekly accounts processed and autosaved.");
-        await continueAfterFinance(
-          report && matchCompletedSeason(report) ? "season-review" : "office",
-        );
+      if (action === "resume") await resumeNativeWeekly(item, hash);
+      else if (action === "continue") {
+        const state = await weeklyCapability.confirm(item.id);
+        if (!live()) return;
+        setNativeWeekly(state);
+        if (state.canResume) await resumeNativeWeekly(item, hash);
       } else {
-        sessionStorage.removeItem(`gaffer-live-match-${career.id}`);
-        setMatchDayStage("finance");
-        setStatus("Weekly accounts processed and autosaved.");
+        setNativeWeekly(null);
+        const state = await weeklyCapability[action](item.id);
+        if (!live()) return;
+        setNativeWeekly(state);
+        setStatus(state.canContinue ? "Saved weekly accounts verified. Continue when ready." : "Weekly accounts status refreshed.");
       }
     } catch (error) {
-      requireSavedStateRefresh(error);
-      setStatus(
-        error instanceof ApiRequestError
-          ? error.message
-          : "The weekly accounts could not be processed. Try again.",
-      );
-    } finally {
-      processingWeeklyFinancesRef.current = false;
-      setProcessingWeeklyFinances(false);
-    }
+      if (!live()) return;
+      setStatus(error instanceof ApiRequestError ? error.message : "Saved weekly reads are unavailable. Resume saved weekly accounts for free.");
+      try { const state = await weeklyCapability.status(item.id); if (live()) setNativeWeekly(state); } catch { if (live()) setNativeWeekly(null); }
+    } finally { processingWeeklyFinancesRef.current = false; if (mounted.current) setProcessingWeeklyFinances(false); }
+  }
+  async function processWeeklyFinances(_destination: "finance" | "dismissal-office" | "office" = "finance") {
+    if (!career || !weeklyCapability || processingWeeklyFinancesRef.current || uncertainWriteRef.current) return;
+    const item = career, hash = window.location.hash;
+    const live = () => mounted.current && careerRef.current?.id === item.id && window.location.hash === hash;
+    processingWeeklyFinancesRef.current = true;
+    setProcessingWeeklyFinances(true);
+    setStatus("Processing the week's club accounts…");
+    try {
+      const state = await weeklyCapability.status(item.id);
+      if (!live()) return;
+      setNativeWeekly(state);
+      if (state.phase !== "due") {
+        setStatus("Use saved weekly accounts recovery. No new weekly accounts were submitted.");
+        return;
+      }
+      setNativeWeekly(null);
+      const begun = await weeklyCapability.begin(item.id, item.version);
+      if (!live()) return;
+      setNativeWeekly(begun);
+      if (begun.phase === "confirmed" && begun.canResume) await resumeNativeWeekly(item, hash);
+      else setStatus("The weekly outcome is unresolved. Check saved weekly accounts before continuing.");
+    } catch (error) {
+      if (!live()) return;
+      setStatus(error instanceof ApiRequestError ? error.message : "Weekly accounts could not be verified. Check saved weekly accounts before continuing.");
+      try { const state = await weeklyCapability.status(item.id); if (live()) setNativeWeekly(state); } catch { if (live()) setNativeWeekly(null); }
+    } finally { processingWeeklyFinancesRef.current = false; if (mounted.current) setProcessingWeeklyFinances(false); }
   }
 
   async function livingCommand(
@@ -2918,12 +2813,12 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     let active = true;
     setNativeMatch(null);
     setSavedMatchSummary(null);
-    if (matchCapability && career?.id) {
+    if (matchCapability && career?.id && (!weeklyCapability || nativeWeekly?.phase === "empty")) {
       const id = career.id;
       void matchCapability.status(id).then((state) => { if (active && mounted.current && careerRef.current?.id === id) setNativeMatch(state); }).catch(() => { /* Missing capability remains blocked; no submission or acknowledgement. */ });
     }
     return () => { active = false; };
-  }, [matchCapability, career?.id]);
+  }, [matchCapability, weeklyCapability, nativeWeekly?.phase, career?.id]);
 
   function matchViewCurrent(id: number, hash: string) {
     return mounted.current && careerRef.current?.id === id && window.location.hash === hash;
@@ -2941,7 +2836,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     setStatus(instantResult ? "Full time · match result saved." : "Match in progress · club navigation locked");
   }
   async function resumeNativeMatch(id: number, hash: string) {
-    if (!matchCapability) throw new Error("Native match recovery is unavailable.");
+    if (!matchCapability || (weeklyCapability && nativeWeekly?.phase !== "empty")) throw new Error("Use weekly accounts recovery for the latest saved stage.");
     const result = await matchCapability.resume(id);
     if (!matchViewCurrent(id, hash)) return;
     const snapshot = await readCareerSnapshot(id, result.resultingVersion, matchCapability.assertCurrent);
@@ -3213,6 +3108,17 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     .filter(Boolean)
     .join(" ");
 
+  const weeklyRecoveryPanel = weeklyCapability && (career || weeklyRecoveryCareer) && nativeWeekly?.phase !== "empty" && !weeklyFinanceReport && (
+    <section className="window" aria-label="Saved weekly accounts recovery">
+      <p>Continue the saved weekly accounts before returning to an older match result.</p>
+      <button disabled={processingWeeklyFinances} onClick={() => void recoverNativeWeekly("status")}>Refresh weekly accounts status</button>
+      {nativeWeekly?.phase === "due" && career && <button disabled={processingWeeklyFinances} onClick={() => void processWeeklyFinances()}>Process weekly accounts</button>}
+      {nativeWeekly?.canCheckReceipt && <button disabled={processingWeeklyFinances} onClick={() => void recoverNativeWeekly("check")}>Check saved weekly accounts</button>}
+      {nativeWeekly?.canContinue && <button disabled={processingWeeklyFinances} onClick={() => void recoverNativeWeekly("continue")}>Continue saved weekly accounts</button>}
+      {nativeWeekly?.canResume && <button disabled={processingWeeklyFinances} onClick={() => void recoverNativeWeekly("resume")}>Resume saved weekly accounts</button>}
+    </section>
+  );
+
   if (status === "SIGN_IN" || registrationState)
     return (
       <AuthScreen
@@ -3267,6 +3173,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
         <StatusLine status={status} />
         <section className="window">
           <WindowTitle number="01" title="Saved careers" />
+          {weeklyRecoveryPanel}
           {loadCapability && <p role="status">{loadBusy ? "Checking saved load…" : !nativeLoad ? "Saved-load recovery unavailable. Refresh the save room to retry." : nativeLoad.phase === "empty" ? "Choose Load career to start an ordinary load." : nativeLoad.reason ?? "An existing saved load must be resolved before another load."}</p>}
           {loadCapability && <button className="secondary" disabled={loadBusy} onClick={() => void loadLibrary()}>Refresh save room</button>}
           {careers.length === 0 && !status && (
@@ -3620,7 +3527,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
   function finishMatchReview() {
     setReport(null);
     setPostMatchAccountsProcessed(false);
-    setWeeklyFinanceReport(null);
+    if (!weeklyCapability) setWeeklyFinanceReport(null); // Retain the acknowledged ledger after leaving its presentation.
     setMatchInProgress(false);
     setMatchDayStage("none");
     setView("dashboard");
@@ -3681,7 +3588,13 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     onContinue: () => void;
     disabled?: boolean;
   } | null =
-    matchDayStage === "none"
+    weeklyCapability && nativeWeekly && nativeWeekly.phase !== "empty" && !weeklyFinanceReport
+      ? {
+          label: nativeWeekly.canResume ? "RESUME SAVED WEEKLY ACCOUNTS →" : nativeWeekly.canContinue ? "CONTINUE SAVED WEEKLY ACCOUNTS →" : nativeWeekly.canCheckReceipt ? "CHECK SAVED WEEKLY ACCOUNTS →" : nativeWeekly.phase === "due" ? "PROCESS WEEKLY ACCOUNTS →" : "REFRESH WEEKLY ACCOUNTS STATUS →",
+          onContinue: () => { if (nativeWeekly.phase === "due") void processWeeklyFinances(); else void recoverNativeWeekly(nativeWeekly.canResume ? "resume" : nativeWeekly.canContinue ? "continue" : nativeWeekly.canCheckReceipt ? "check" : "status"); },
+          disabled: processingWeeklyFinances,
+        }
+      : matchDayStage === "none"
       ? {
           label: processingPreseasonWeek
             ? `SAVING · ${processingPreseasonWeek.toUpperCase()}…`
@@ -3829,7 +3742,8 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
         onLogout={() => void logout()}
       />
       <StatusLine status={status} />
-      {matchCapability && !report && !savedMatchSummary && nativeMatch?.phase !== "empty" && <section className="window" aria-label="Saved match recovery">
+      {weeklyRecoveryPanel}
+      {matchCapability && (!weeklyCapability || nativeWeekly?.phase === "empty") && !report && !savedMatchSummary && nativeMatch?.phase !== "empty" && <section className="window" aria-label="Saved match recovery">
         <p>Only free saved-match recovery is available until the existing outcome is resolved.</p>
         <button disabled={processingMatchSubmission} onClick={() => void recoverNativeMatch("status")}>Refresh saved match status</button>
         {nativeMatch?.canCheckReceipt && <button disabled={processingMatchSubmission} onClick={() => void recoverNativeMatch("check")}>Check saved match</button>}
@@ -3842,6 +3756,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
         <h2>{savedMatchSummary.home_club} {savedMatchSummary.home_goals}–{savedMatchSummary.away_goals} {savedMatchSummary.away_club}</h2>
         <p>{savedMatchSummary.competition} · {savedMatchSummary.fixture_date}</p>
         {savedMatchSummary.penalties && <p>Penalties {savedMatchSummary.penalties.home}–{savedMatchSummary.penalties.away}</p>}
+        {weeklyCapability && <button disabled={processingWeeklyFinances} onClick={() => void processWeeklyFinances()}>Continue · weekly accounts</button>}
         <ol>{savedMatchSummary.timeline.map((action) => <li key={action.action_id}>{action.minute}′ {action.commentary}</li>)}</ol>
       </section>}
 

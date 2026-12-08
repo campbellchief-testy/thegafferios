@@ -46,6 +46,17 @@ Object.assign(window, {
     async request(message: Record<string, unknown>) {
       calls.push(message);
       switch (message.action) {
+        case "careerWeeklyStatus":
+          return {
+            accountID: message.accountID,
+            epoch: message.epoch,
+            careerID: message.careerID,
+            phase: "empty",
+            reason: null,
+            canCheckReceipt: false,
+            canContinue: false,
+            canResume: false,
+          };
         case "status":
           return {
             account: {

@@ -1,3 +1,4 @@
+import type { NativeWeeklyAccounts } from "./nativeWeeklyAccounts";
 import type { NativeFirstFriendly } from "./nativeFirstFriendly";
 import type { NativeCareerLoad } from "./nativeCareerLoad";
 import { ApiRequestError } from "../game/apiRequestError";
@@ -11,6 +12,7 @@ export type PlayerGamePlatform = Readonly<{
   request: PlayerRequest;
   careerLoad?: NativeCareerLoad;
   firstFriendly?: NativeFirstFriendly;
+  weeklyAccounts?: NativeWeeklyAccounts;
 }>;
 export type InjectedPlayerRequest = (
   path: string,

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import App from "./App";
+import { createNativeWeeklyAccounts } from "./platform/nativeWeeklyAccounts";
 import { createNativeFirstFriendly } from "./platform/nativeFirstFriendly";
 import { createNativeCareerLoad } from "./platform/nativeCareerLoad";
 import {
@@ -44,6 +45,11 @@ export default function NativeApp() {
           setPlatform({
             ...session.platform,
             careerLoad: createNativeCareerLoad(bridge, session.current, state),
+            weeklyAccounts: createNativeWeeklyAccounts(
+              bridge,
+              session.current,
+              state,
+            ),
             firstFriendly: createNativeFirstFriendly(
               bridge,
               session.current,
