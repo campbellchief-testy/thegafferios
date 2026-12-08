@@ -1,0 +1,475 @@
+import { expect, test, type Page } from "@playwright/test";
+import { existsSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+const fixtureURL = new URL(
+  "./fixtures/local-controller-public.json",
+  import.meta.url,
+);
+const provenanceURL = new URL(
+  "./fixtures/local-controller-public.provenance.json",
+  import.meta.url,
+);
+type Stage = {
+  id: string;
+  reply: { kind: string; value: Record<string, any> };
+};
+let stages: Stage[];
+let semanticRequests: Record<string, Record<string, any>>;
+const control = (page: Page) =>
+  page.evaluate(
+    () =>
+      (
+        window as unknown as {
+          __localCapture: {
+            calls: Record<string, unknown>[];
+            stages: string[];
+            unexpectedFetches: string[];
+            error?: string;
+          };
+        }
+      ).__localCapture,
+  );
+const sha = (bytes: Buffer) => createHash("sha256").update(bytes).digest("hex");
+test.beforeAll(() => {
+  if (!existsSync(fixtureURL) || !existsSync(provenanceURL))
+    throw new Error(
+      "Audited actual native fixture/provenance required; absent capture is an open gate, not passing browser coverage.",
+    );
+  const bytes = readFileSync(fixtureURL),
+    provenance = JSON.parse(readFileSync(provenanceURL, "utf8"));
+  expect(sha(bytes)).toBe(provenance.fixture_sha256);
+  const fixture = JSON.parse(bytes.toString());
+  stages = fixture.cases;
+  semanticRequests = fixture.semantic_requests;
+});
+async function openSaved(page: Page, extra = "") {
+  const library = stages.find(
+    (item) =>
+      item.reply.kind === "library" &&
+      item.reply.value.currentCareerID &&
+      item.reply.value.accountRevision ===
+        stages.find((item) => item.id === "created-career")?.reply.value
+          .accountRevision,
+  );
+  test.skip(
+    !library,
+    "Actual same-context current Library after create was not captured. No fabricated Library.",
+  );
+  await page.goto(
+    `/e2e/local-game.html?libraryStage=${encodeURIComponent(library!.id)}${extra}`,
+  );
+  await expect(
+    page.getByRole("button", { name: "Resume current career for free" }),
+  ).toBeVisible();
+  expect((await control(page)).error).toBeUndefined();
+}
+test("actual empty Library exposes source setup and no fabricated saves or health", async ({
+  page,
+}) => {
+  await page.goto("/e2e/local-game.html?libraryStage=empty-library-and-setup");
+  await expect(
+    page.getByRole("heading", { name: "New career", exact: true }),
+  ).toBeVisible();
+  expect((await control(page)).calls).toEqual([{ action: "localLibrary" }]);
+  await expect(page.getByText(/verified|recovered|0\s*\/\s*5/i)).toHaveCount(0);
+});
+test("actual current Library labels projected clock and free Resume does not Load", async ({
+  page,
+}) => {
+  await openSaved(page);
+  await expect(
+    page.getByText("NEXT-DATE CAREER WEEK", { exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Resume current career for free" })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Manager's office", exact: true }),
+  ).toBeVisible();
+  expect((await control(page)).calls.map((call) => call.action)).toEqual([
+    "localLibrary",
+    "resumeLocalCareer",
+  ]);
+});
+test("opening inbox uses one explicit real Keep Open, then actual native advice", async ({
+  page,
+}) => {
+  await openSaved(page);
+  await page
+    .getByRole("button", { name: "Resume current career for free" })
+    .click();
+  const callsBeforeInbox = (await control(page)).calls;
+  await page.locator("#next-required-step-button-top").click();
+  expect((await control(page)).calls).toEqual(callsBeforeInbox);
+  await page
+    .getByRole("button", {
+      name: "Keep offers open & return to office",
+      exact: true,
+    })
+    .click();
+  await expect
+    .poll(
+      async () =>
+        (await control(page)).calls.filter(
+          (call) => call.action === "keepLocalOffersOpen",
+        ).length,
+    )
+    .toBe(1);
+  await page
+    .getByRole("button", { name: /^3.*team|team selection/i })
+    .first()
+    .click();
+  await page
+    .getByRole("button", { name: /assistant.*team|auto.*select/i })
+    .click();
+  await expect
+    .poll(
+      async () =>
+        (await control(page)).calls.filter(
+          (call) => call.action === "localTeamAdvice",
+        ).length,
+    )
+    .toBe(1);
+  expect((await control(page)).unexpectedFetches).toEqual([]);
+});
+test("deferred saved Resume cannot install after Save Room navigation", async ({
+  page,
+}) => {
+  await openSaved(page, "&defer=resumeLocalCareer");
+  await page
+    .getByRole("button", { name: "Resume current career for free" })
+    .click();
+  await page.evaluate(() => {
+    location.hash = "/manual";
+  });
+  await page.evaluate(() =>
+    (
+      window as unknown as { __localCapture: { release: () => void } }
+    ).__localCapture.release(),
+  );
+  await expect(
+    page.getByRole("heading", { name: "Manager's office", exact: true }),
+  ).toHaveCount(0);
+});
+test("timers and global keys do not submit local gameplay instructions", async ({
+  page,
+}) => {
+  await openSaved(page);
+  await page.clock.install();
+  const before = (await control(page)).calls;
+  await page.clock.fastForward(20_000);
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Space");
+  expect((await control(page)).calls).toEqual(before);
+  expect((await control(page)).unexpectedFetches).toEqual([]);
+});
+// Actual create resolver, paid Load mapping, compact recovery and missing fault/choice
+// variants remain explicit open gates until their genuine native capture is supplied.
+
+async function playActualFirstFriendly(page: Page) {
+  await openSaved(page);
+  await page
+    .getByRole("button", { name: "Resume current career for free" })
+    .click();
+  const callsBeforeInbox = (await control(page)).calls;
+  await page.locator("#next-required-step-button-top").click();
+  expect((await control(page)).calls).toEqual(callsBeforeInbox);
+  await page
+    .getByRole("button", {
+      name: "Keep offers open & return to office",
+      exact: true,
+    })
+    .click();
+  await page.getByRole("button", { name: /^3.*team/i }).click();
+  await page
+    .getByRole("button", { name: "ASSISTANT TEAM ADVICE", exact: true })
+    .click();
+  await page.getByRole("button", { name: "PLAY MATCH", exact: true }).click();
+  expect(
+    (await control(page)).calls.filter(
+      (call) => call.action === "playLocalFirstFriendly",
+    ),
+  ).toHaveLength(0);
+  await page
+    .getByRole("button", { name: "NEXT >> LINE UPS >>", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "START MATCH ▶", exact: true }),
+  ).toBeVisible();
+  expect(
+    (await control(page)).calls.filter(
+      (call) => call.action === "playLocalFirstFriendly",
+    ),
+  ).toHaveLength(1);
+  await page
+    .getByRole("button", { name: "START MATCH ▶", exact: true })
+    .click();
+  await expect(
+    page.getByRole("region", { name: "Full match player" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "MAX SPEED", exact: true }).click();
+  await expect(
+    page.getByRole("region", { name: "Full time summary" }),
+  ).toBeVisible({ timeout: 90_000 });
+}
+test("actual full renderer then explicit weekly and exactly one acknowledgement", async ({
+  page,
+}) => {
+  test.setTimeout(150_000);
+  await playActualFirstFriendly(page);
+  await page.clock.install();
+  await page.clock.fastForward(20_000);
+  expect(
+    (await control(page)).calls.filter(
+      (call) =>
+        call.action === "processLocalWeekly" ||
+        call.action === "acknowledgeLocalWeekly",
+    ),
+  ).toEqual([]);
+  await page.locator("#next-required-step-button-top").click();
+  await expect(
+    page.getByText("THE GAFFER · WEEKLY ACCOUNTS", { exact: true }),
+  ).toBeVisible();
+  expect(
+    (await control(page)).calls.filter(
+      (call) => call.action === "processLocalWeekly",
+    ),
+  ).toHaveLength(1);
+  expect(
+    (await control(page)).calls.filter(
+      (call) => call.action === "acknowledgeLocalWeekly",
+    ),
+  ).toHaveLength(0);
+  await page.locator("#next-required-step-button-top").click();
+  await expect
+    .poll(
+      async () =>
+        (await control(page)).calls.filter(
+          (call) => call.action === "acknowledgeLocalWeekly",
+        ).length,
+    )
+    .toBe(1);
+  const accounts = stages.find(
+    (stage) => stage.id === "weekly-accounts-presentation",
+  )!.reply.value.weekly;
+  if (accounts.computer_transfers.length) {
+    await expect(
+      page.getByRole("heading", {
+        name: "Moves around the leagues",
+        exact: true,
+      }),
+    ).toBeVisible();
+    await page.locator("#next-required-step-button-top").click();
+  }
+  expect(
+    (await control(page)).calls.filter(
+      (call) => call.action === "acknowledgeLocalWeekly",
+    ),
+  ).toHaveLength(1);
+  let previous = stages.find(
+    (stage) => stage.id === "weekly-ack-required-choices",
+  )!.reply.value;
+  for (const item of stages.filter((stage) =>
+    stage.id.startsWith("generated-required-choice-"),
+  )) {
+    const request = semanticRequests[item.id];
+    expect(
+      request,
+      "Each choice must have a transparent source-pinned native mapping",
+    ).toBeDefined();
+    if (request.action === "releaseLocalTrialist") {
+      const trialist = previous.living.youth.trialists.find(
+        (player: Record<string, unknown>) =>
+          player.trialist_key === request.trialistKey,
+      );
+      await page
+        .getByRole("button", {
+          name: `View ${trialist.name} trialist details`,
+          exact: true,
+        })
+        .click();
+      await page
+        .getByRole("dialog")
+        .getByRole("button", { name: "RELEASE", exact: true })
+        .click();
+    } else if (request.action === "releaseLocalExpiredPlayer") {
+      const player = previous.economy.squad_contracts.find(
+        (player: Record<string, unknown>) =>
+          player.selection_key === request.selectionKey,
+      );
+      await page
+        .getByRole("row")
+        .filter({ hasText: player.name })
+        .getByRole("button", { name: "RELEASE", exact: true })
+        .click();
+      await page
+        .getByRole("dialog")
+        .getByRole("button", { name: "CONFIRM RELEASE", exact: true })
+        .click();
+    } else if (request.action === "keepLocalOffersOpen") {
+      await page.locator("#next-required-step-button-top").click();
+      await page
+        .getByRole("button", {
+          name: "Keep offers open & return to office",
+          exact: true,
+        })
+        .click();
+    } else throw new Error("Unobserved choice mapping; no invented decision");
+    await expect
+      .poll(async () => (await control(page)).stages.includes(item.id))
+      .toBe(true);
+    previous = item.reply.value;
+  }
+  expect(previous.continuation).toBe("office");
+  await expect(
+    page.getByRole("heading", { name: "Manager's office", exact: true }),
+  ).toBeVisible();
+  expect(
+    (await control(page)).calls.filter(
+      (call) => call.action === "acknowledgeLocalWeekly",
+    ),
+  ).toHaveLength(1);
+  expect((await control(page)).unexpectedFetches).toEqual([]);
+});
+
+test("unsupported financial and transfer controls stay disabled before invocation", async ({
+  page,
+}) => {
+  await openSaved(page);
+  await page
+    .getByRole("button", { name: "Resume current career for free" })
+    .click();
+  const created = stages.find((stage) => stage.id === "created-career")!.reply
+    .value;
+  const callsBefore = (await control(page)).calls;
+  await page.evaluate((id: string) => {
+    location.hash = `/career/${id}/finance`;
+  }, created.career.id);
+  await expect(
+    page.getByRole("button", { name: "INCREASE WAGE BUDGET", exact: true }),
+  ).toBeDisabled();
+  await page.evaluate((id: string) => {
+    location.hash = `/career/${id}/market`;
+  }, created.career.id);
+  const listButtons = page.getByRole("button", { name: "LIST", exact: true });
+  if (await listButtons.count())
+    await expect(listButtons.first()).toBeDisabled();
+  expect((await control(page)).calls).toEqual(callsBefore);
+});
+
+test("actual uncertain paid Load offers explicit free499 Resume without resubmission", async ({
+  page,
+}) => {
+  await page.goto(
+    "/e2e/local-game.html?libraryStage=paid-load-origin-current-library&resumeStage=post-load-free-reconciliation",
+  );
+  await page
+    .getByRole("button", { name: "Load career · 1 local credit", exact: true })
+    .click();
+  await expect(
+    page.getByText(
+      "The local save outcome is unknown. Refresh for free before another instruction.",
+      { exact: true },
+    ),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", {
+      name: "Load career · 1 local credit",
+      exact: true,
+    }),
+  ).toBeDisabled();
+  expect((await control(page)).calls.map((call) => call.action)).toEqual([
+    "localLibrary",
+    "loadLocalCareer",
+  ]);
+  await page
+    .getByRole("button", {
+      name: "Resume current career for free",
+      exact: true,
+    })
+    .click();
+  await expect(page.locator(".credit-box strong")).toHaveText("499");
+  expect((await control(page)).calls.map((call) => call.action)).toEqual([
+    "localLibrary",
+    "loadLocalCareer",
+    "resumeLocalCareer",
+  ]);
+});
+test("actual pending original save finishes only after explicit Finish", async ({
+  page,
+}) => {
+  await page.goto(
+    "/e2e/local-game.html?libraryStage=original-save-pending-library",
+  );
+  await expect(
+    page.getByRole("button", {
+      name: "Finish saved local action",
+      exact: true,
+    }),
+  ).toBeVisible();
+  expect((await control(page)).calls).toEqual([{ action: "localLibrary" }]);
+  await page
+    .getByRole("button", { name: "Finish saved local action", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Manager's office", exact: true }),
+  ).toBeVisible();
+  await expect(page.locator(".credit-box strong")).toHaveText("499");
+  expect((await control(page)).calls.map((call) => call.action)).toEqual([
+    "localLibrary",
+    "finishLocalPendingAction",
+  ]);
+});
+test("actual new-document restart preserves draft scope without reloading", async ({
+  page,
+}) => {
+  const restart = stages.find(
+    (stage) => stage.id === "office-restart-current-library",
+  )!.reply.value;
+  const first = stages.find((stage) => stage.id === "healthy-current-library")!
+    .reply.value;
+  expect(restart.draftScope).toBe(first.draftScope);
+  expect(restart.viewEpoch).not.toBe(first.viewEpoch);
+  await page.goto(
+    "/e2e/local-game.html?libraryStage=office-restart-current-library&resumeStage=office-free-restart",
+  );
+  await page
+    .getByRole("button", {
+      name: "Resume current career for free",
+      exact: true,
+    })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Manager's office", exact: true }),
+  ).toBeVisible();
+  expect((await control(page)).calls.map((call) => call.action)).toEqual([
+    "localLibrary",
+    "resumeLocalCareer",
+  ]);
+});
+test("deferred Resume is discarded across a same-hash navigation ABA", async ({
+  page,
+}) => {
+  await openSaved(page, "&defer=resumeLocalCareer");
+  await page
+    .getByRole("button", { name: "Resume current career for free" })
+    .click();
+  await page.evaluate(() => {
+    location.hash = "/manual";
+  });
+  await page.evaluate(() => {
+    location.hash = "";
+  });
+  await page.evaluate(() =>
+    (
+      window as unknown as { __localCapture: { release: () => void } }
+    ).__localCapture.release(),
+  );
+  await expect(
+    page.getByRole("heading", { name: "Manager's office", exact: true }),
+  ).toHaveCount(0);
+  expect((await control(page)).calls.map((call) => call.action)).toEqual([
+    "localLibrary",
+    "resumeLocalCareer",
+  ]);
+});

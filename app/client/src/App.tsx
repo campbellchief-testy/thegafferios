@@ -43,6 +43,8 @@ export default function App({
         <UserManual />
       </main>
     );
+  } else if (platform.connection === "local") {
+    content = <PlayerGame platform={platform} />;
   } else if (platform.connection === "read-only") {
     content = (
       <>

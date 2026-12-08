@@ -1,4 +1,18 @@
-import type { OfferReviewStatus, OfferReview } from "../platform/nativeOfferReview";
+import type { PlayerGamePlatform } from "../platform/playerGamePlatform";
+import {
+  LocalGameError,
+  localOrigin,
+  localDraftStorage,
+  validateLocalSelection,
+  type LocalGamePlatform,
+  type LocalLibrary,
+  type LocalSnapshot,
+  type LocalSetup,
+  type LocalCareer,
+  type LocalCompact,
+  type LocalWeekly,
+  type LocalSelection,
+} from "../platform/localGamePlatform";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type {
   CSSProperties,
@@ -8,18 +22,8 @@ import type {
   ReactNode,
 } from "react";
 import "./PlayerGame.css";
-import { createReadOnlyPlayerGame, disconnectedPlayerGame, type PlayerGamePlatform } from "../platform/playerGamePlatform";
-import type { DecisionStatus, ClubDecision, ClubDecisionInput } from "../platform/nativeClubDecisions";
-import { weeklyFinanceReport as mapWeeklyFinanceReport, type WeeklyStatus } from "../platform/nativeWeeklyAccounts";
-import type { NativeMatchStatus, CompactMatchSummary, FirstFriendlySelection } from "../platform/nativeFirstFriendly";
-import { coherentCareerRead, scopedGameStorage, type CareerLoadStatus } from "../platform/nativeCareerLoad";
-import { ApiRequestError, writeOutcomeIsUncertain } from "./apiRequestError";
 import { shortlistBudgetAfter, type ShortlistCosts } from "./transferShortlist";
-import {
-  buildRecoveryPlans,
-  recoveryPlanDraft,
-  type RecoveryPlan,
-} from "./recoveryBriefing";
+import { buildRecoveryPlans, type RecoveryPlan } from "./recoveryBriefing";
 import MatchViewer from "./MatchViewer";
 import type {
   LiveManagementCommand,
@@ -28,11 +32,6 @@ import type {
 import { matchStatisticRows, type MatchStatistics } from "./matchStatistics";
 import MatchReportBoundary from "./MatchReportBoundary";
 import type { MatchAction } from "./matchPlayback";
-import {
-  isMatchReportForClub,
-  isPlayableMatchReport,
-  matchRecoveryState,
-} from "./matchReportRecovery";
 import { formationSlots } from "./formationLayout";
 import {
   positionSuitability,
@@ -42,21 +41,14 @@ import {
   starterPlacementIssue,
   assignPlayerToBenchSlot,
   assignPlayerToSlot,
-  autoSelectBench,
-  autoSelectLineup,
   autoSelectionReasons,
   benchAfterStarterAssignment,
   lineupIssues,
   clearPlayerFromLineupSlot,
   orderSelectionPlayers,
   playersInFormationOrder,
-  reconcileSavedLineup,
 } from "./lineupSelection";
-import {
-  continueLabel,
-  nextCareerStep,
-  type ContinueStep,
-} from "./careerContinue";
+import { continueLabel, type ContinueStep } from "./careerContinue";
 import {
   currentTablePosition,
   defaultDivisionIndex,
@@ -87,7 +79,6 @@ import {
 } from "./matchPreview";
 import {
   buildAssistantSquadReport,
-  isAssistantSquadReport,
   type AssistantSquadReport as AssistantSquadReportData,
 } from "./assistantReport";
 import {
@@ -127,11 +118,7 @@ import {
 import { assistantConfidenceAdvice, confidenceLevel } from "./playerConfidence";
 import { manualSections } from "./manualContent";
 import { savedPlaybackMode } from "./playbackPreference";
-import {
-  careerHeaderClock,
-  careerPeriodLabel,
-  lastSavedLabel,
-} from "./careerPresentation";
+import { careerPeriodLabel } from "./careerPresentation";
 import { buildSeasonLaunchStory } from "./seasonLaunch";
 import {
   publicationClass,
@@ -159,7 +146,6 @@ import {
   type DivisionRecord,
 } from "./divisionStatistics";
 import { boardSupportLabel } from "./boardConfidence";
-import { managerChangedClub } from "./careerClubChange";
 import { clubsGroupedByCountry } from "./clubDirectory";
 import {
   matchesScoutingFilters,
@@ -180,8 +166,6 @@ import {
 } from "./teamTactics";
 import {
   locksCareerNavigationDuringPostMatch,
-  postMatchAutoContinueSeconds,
-  postMatchCountdownRemaining,
   type MatchDayStage,
 } from "./guidedPostMatchFlow";
 
@@ -240,23 +224,8 @@ type ManagerSeason = {
   squad_statistics_recorded?: boolean;
 };
 
-type Career = {
-  id: number;
-  name: string;
-  club_name: string;
-  season: number;
-  game_week: number;
-  version: number;
-  last_saved_at: string | null;
-  recovery_status: string;
-  manual_saves: { name: string; saved_at: string | null }[];
-};
-type Credits = { balance: number; unlimited: boolean };
-type CareerSetupClub = { name: string; reputation: string };
-type CareerSetup = {
-  countries: { code: string; name: string; playable: boolean }[];
-  leagues: { name: string; country: string; clubs: CareerSetupClub[] }[];
-};
+type Career = LocalCareer;
+export type Credits = { balance: number; unlimited: boolean };
 type Player = {
   selection_key: number;
   name: string;
@@ -349,7 +318,7 @@ type CompetitionDetail = {
     }[];
   }[];
 };
-type Football = {
+export type Football = {
   club: {
     name: string;
     division: string;
@@ -414,7 +383,7 @@ type Football = {
     competition_details: CompetitionDetail[];
   };
 };
-type MatchReport = {
+export type MatchReport = {
   fixture_index?: number;
   fixture_date?: string;
   home_club: string;
@@ -622,7 +591,7 @@ type ScoutReport = {
   trend: "Up" | "Stable" | "Down" | null;
   summary: string;
 };
-type Economy = {
+export type Economy = {
   shortlist?: ({
     key: string;
     name: string;
@@ -826,7 +795,7 @@ type BoardAssessment = {
   review_season?: number;
   review_week?: number;
 };
-type LivingCareer = {
+export type LivingCareer = {
   development?: {
     candidates: { player_key: number; name: string; position: string }[];
     role_options: string[];
@@ -1024,22 +993,6 @@ type MarketSection =
   | "offers";
 type LivingSection = "board" | "youth" | "manager" | "transfers" | "stadium";
 
-type CommerceProduct = {
-  key: string;
-  name: string;
-  kind: "credits" | "unlimited" | "chairman";
-  price_minor: number;
-  currency: "GBP";
-  quantity?: number;
-  cash_minor?: number;
-};
-type CommerceCatalogue = {
-  enabled: boolean;
-  provider: "stripe";
-  products: CommerceProduct[];
-  terms: { price_display: string; refunds: string };
-};
-
 const views: { key: View; label: string; hotkey: string | null }[] = [
   { key: "dashboard", label: "Office", hotkey: "1" },
   { key: "squad", label: "Squad", hotkey: "2" },
@@ -1096,95 +1049,48 @@ function ordinal(value: number) {
             : "th";
   return `${value}${suffix}`;
 }
-function reputationLabel(reputation?: string) {
-  return reputation === "World" ? "Worldwide" : (reputation ?? "Unknown");
-}
 
-export default function PlayerGame({ platform }: { platform: PlayerGamePlatform }) {
-  const request = useMemo(
-    () => platform.connection === "read-only" ? createReadOnlyPlayerGame((path, init) => platform.request(path, init)).request : disconnectedPlayerGame.request,
-    [platform.connection, platform.request],
-  );
-  const loadCapability = platform.careerLoad;
-  const matchCapability = platform.firstFriendly;
-  const weeklyCapability = platform.weeklyAccounts;
-  const decisionCapability = platform.clubDecisions;
-  const reviewCapability = platform.offerReview;
-  const [activeRecoveryFamily, setActiveRecoveryFamily] = useState<"review" | "decision" | "weekly" | "match" | null>(null);
-  const activeRecoveryFamilyRef = useRef<"review" | "decision" | "weekly" | "match" | null>(null);
-  function selectRecoveryFamily(family: "review" | "decision" | "weekly" | "match" | null) {
-    activeRecoveryFamilyRef.current = family;
-    setActiveRecoveryFamily(family);
-  }
-  const [nativeReview, setNativeReview] = useState<OfferReviewStatus | null>(null);
-  const [reviewRecoveryCareer, setReviewRecoveryCareer] = useState<Career | null>(null);
-  const [reviewResult, setReviewResult] = useState<OfferReview | null>(null);
-  const [reviewBusy, setReviewBusy] = useState(false);
-  const reviewBusyRef = useRef(false);
-  const [nativeDecision, setNativeDecision] = useState<DecisionStatus | null>(null);
-  const [decisionRecoveryCareer, setDecisionRecoveryCareer] = useState<Career | null>(null);
-  const [decisionResult, setDecisionResult] = useState<ClubDecision | null>(null);
-  const [decisionBusy, setDecisionBusy] = useState(false);
-  const decisionBusyRef = useRef(false);
-  const decisionOwnsStage = activeRecoveryFamily === "decision" && nativeDecision && ["unknown", "confirmed", "unavailable"].includes(nativeDecision.phase);
-  const [nativeWeekly, setNativeWeekly] = useState<WeeklyStatus | null>(null);
-  const [weeklyRecoveryCareer, setWeeklyRecoveryCareer] = useState<Career | null>(null);
-  const [nativeMatch, setNativeMatch] = useState<NativeMatchStatus | null>(null);
-  const [savedMatchSummary, setSavedMatchSummary] = useState<CompactMatchSummary | null>(null);
-  const matchBusy = useRef(false);
+export default function PlayerGame({
+  platform,
+}: {
+  platform: PlayerGamePlatform;
+}) {
+  const local = platform.connection === "local" ? platform.local : undefined;
+  const [library, setLibrary] = useState<LocalLibrary | null>(null);
+  const libraryRef = useRef<LocalLibrary | null>(null);
+  const [snapshot, setSnapshot] = useState<LocalSnapshot | null>(null);
+  const snapshotRef = useRef<LocalSnapshot | null>(null);
+  const [localFailure, setLocalFailure] = useState<LocalGameError | null>(null);
+  const [localBusy, setLocalBusy] = useState(false);
+  const localBusyRef = useRef(false);
+  const localRefreshRequired = useRef(false);
   const careerViewGeneration = useRef(0);
-  const localStorage = useMemo(() => scopedGameStorage(window.localStorage, loadCapability?.storageScope), [loadCapability]);
-  const sessionStorage = useMemo(() => scopedGameStorage(window.sessionStorage, loadCapability?.storageScope), [loadCapability]);
-  const [nativeLoad, setNativeLoad] = useState<CareerLoadStatus | null>(null);
-  const [loadBusy, setLoadBusy] = useState(false);
-  const loadBusyRef = useRef(false);
   const mounted = useRef(true);
-  useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
-  async function loadAction(item: Career, action: "begin" | "check" | "continue" | "resume") {
-    if (!loadCapability || loadBusyRef.current) return;
-    loadBusyRef.current = true;
-    setLoadBusy(true);
-    try {
-      if (action === "begin") {
-        const state = await loadCapability.begin(item.id);
-        if (!mounted.current) return;
-        setNativeLoad(state);
-        // Only this still-live deliberate begin reply carries the normal-success authority.
-        if (state.phase === "confirmed" && state.canResume) await openCareer(item, true);
-        else setStatus("Load submitted. Check saved load to verify the outcome.");
-      } else if (action === "check") {
-        setNativeLoad(null);
-        const state = await loadCapability.check(item.id);
-        if (!mounted.current) return;
-        setNativeLoad(state);
-        setStatus(state.canContinue ? "Saved load verified. Continue to career when ready." : "The load is unresolved. Check saved load again before continuing.");
-      } else {
-        if (action === "continue") {
-          setNativeLoad(null);
-          const state = await loadCapability.confirm(item.id);
-          if (!mounted.current) return;
-          setNativeLoad(state);
-          if (!state.canResume) throw new Error("Saved load acknowledgement is unavailable.");
-        }
-        await openCareer(item, true);
-      }
-    } catch (error) {
-      if (!mounted.current) return;
-      setNativeLoad(null);
-      setStatus(error instanceof ApiRequestError ? error.message : "Saved load could not be verified. Refresh the save room to recover its status.");
-      // Recover lost acknowledgement replies without acknowledging, resending or charging.
-      try { const state = await loadCapability.status(); if (mounted.current) setNativeLoad(state); } catch { /* unavailable stays blocked */ }
-    } finally { loadBusyRef.current = false; if (mounted.current) setLoadBusy(false); }
-  }
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+  const scope = snapshot?.draftScope ?? library?.draftScope;
+  const localStorage = useMemo(
+    () => localDraftStorage(window.localStorage, scope),
+    [scope],
+  );
+  const sessionStorage = useMemo(
+    () => localDraftStorage(window.sessionStorage, scope),
+    [scope],
+  );
+  const [savedMatchSummary, setSavedMatchSummary] =
+    useState<LocalCompact | null>(null);
+  const decisionBusy = localBusy;
+  const reviewBusy = localBusy;
+  const weeklyCapability = Boolean(local);
   const [careers, setCareers] = useState<Career[]>([]);
   const [credits, setCredits] = useState<Credits | null>(null);
   const [career, setCareer] = useState<Career | null>(null);
   const careerRef = useRef<Career | null>(null);
   careerRef.current = career;
-  const [deleteConfirmationId, setDeleteConfirmationId] = useState<
-    number | null
-  >(null);
-  const [deletingCareerId, setDeletingCareerId] = useState<number | null>(null);
   const [football, setFootball] = useState<Football | null>(null);
   const footballRef = useRef<Football | null>(null);
   footballRef.current = football;
@@ -1199,16 +1105,15 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
   const statisticsLockedMessage = `Division statistics become available after 4 league matches (${Math.min(completedLeagueGames, 4)} of 4 played).`;
   const [view, setView] = useState<View>("dashboard");
   const [status, setStatus] = useState("Loading save room…");
-  const [authMode, setAuthMode] = useState<"login" | "register">("login");
-  const [registrationState, setRegistrationState] = useState("");
   const [careerName, setCareerName] = useState("");
-  const [careerSetup, setCareerSetup] = useState<CareerSetup | null>(null);
+  const [careerSetup, setCareerSetup] = useState<LocalSetup | null>(null);
   const [careerStartMode, setCareerStartMode] = useState<
     "quick" | "choose" | null
   >(null);
   const [careerCountry, setCareerCountry] = useState("Europe");
   const [careerLeague, setCareerLeague] = useState("Euro Super League");
   const [careerClub, setCareerClub] = useState("");
+  const [customClubName, setCustomClubName] = useState("");
   const [playerFilter, setPlayerFilter] = useState("All");
   const [selectedPlayer, setSelectedPlayer] = useState<number | null>(null);
   const [starting, setStarting] = useState<number[]>([]);
@@ -1223,6 +1128,12 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
   const [playbackMode, setPlaybackMode] = useState(() =>
     savedPlaybackMode(localStorage.getItem("gaffer-playback-mode")),
   );
+  useEffect(() => {
+    if (scope)
+      setPlaybackMode(
+        savedPlaybackMode(localStorage.getItem("gaffer-playback-mode")),
+      );
+  }, [scope, localStorage]);
   const [report, setReport] = useState<MatchReport | null>(null);
   const [archivedNeutralReport, setArchivedNeutralReport] =
     useState<MatchReport | null>(null);
@@ -1255,11 +1166,6 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     }
     previousMatchDayStage.current = matchDayStage;
   }, [matchDayStage]);
-  const [postMatchContinueCountdown, setPostMatchContinueCountdown] = useState<
-    number | null
-  >(null);
-  const postMatchContinueAction = useRef<(() => void) | null>(null);
-  postMatchContinueAction.current = null;
   const [weeklyFinanceReport, setWeeklyFinanceReport] =
     useState<WeeklyFinanceReport | null>(null);
   const [postMatchAccountsProcessed, setPostMatchAccountsProcessed] =
@@ -1268,30 +1174,23 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     useState<AppointmentAnnouncement | null>(null);
   const [processingWeeklyFinances, setProcessingWeeklyFinances] =
     useState(false);
-  const processingWeeklyFinancesRef = useRef(false);
   const [processingMatchSubmission, setProcessingMatchSubmission] =
     useState(false);
-  const processingMatchSubmissionRef = useRef(false);
-  const [trialistReviewDestination, setTrialistReviewDestination] = useState<
-    "office" | "season-review"
-  >("office");
+  const [trialistReviewDestination] = useState<"office" | "season-review">(
+    "office",
+  );
   const [seasonReviewMovementsVisible, setSeasonReviewMovementsVisible] =
     useState(false);
   const [processingLivingCommand, setProcessingLivingCommand] = useState(false);
-  const processingLivingCommandRef = useRef(false);
-  const [processingPreseasonWeek, setProcessingPreseasonWeek] = useState<
-    string | null
-  >(null);
   const [economy, setEconomy] = useState<Economy | null>(null);
   const [pendingEconomyCommand, setPendingEconomyCommand] = useState<Record<
     string,
     unknown
   > | null>(null);
   const processingEconomyCommand = pendingEconomyCommand !== null;
-  const processingEconomyCommandRef = useRef(false);
   const [living, setLiving] = useState<LivingCareer | null>(null);
-  const [catalogue, setCatalogue] = useState<CommerceCatalogue | null>(null);
-  const [marketSection, setMarketSection] = useState<MarketSection>("listed");
+  const [marketSection, setMarketSection] =
+    useState<MarketSection>("contracts");
   const [livingSection, setLivingSection] = useState<LivingSection>("board");
   const [careerAttention, setCareerAttention] = useState<"approach" | null>(
     null,
@@ -1312,74 +1211,6 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     report !== null,
     report?.season_completed === true,
   );
-  const postMatchAutoContinueStart = postMatchAutoContinueSeconds(
-    matchDayStage,
-    report !== null,
-    report?.season_completed === true,
-    matchInProgress ||
-      (Boolean(weeklyCapability) && !postMatchAccountsProcessed) ||
-      processingWeeklyFinances ||
-      processingLivingCommand ||
-      (matchDayStage === "newspaper" && compactPostMatch) ||
-      (matchDayStage === "trialists" &&
-        ((living?.youth.trialists.filter((p) => p.review_pending === true).length ?? 0) > 0 ||
-          (economy?.squad_contracts.some((player) => player.is_owned && player.age >= 18 && player.renewal.expired) ??
-            false))),
-  );
-  useEffect(() => {
-    if (!career || !report || replayReturnStage !== null) return;
-    if (
-      ![
-        "none",
-        "lineups",
-        "newspaper",
-        "league-table",
-        "european-results",
-        "season-review",
-        "assistant",
-      ].includes(matchDayStage)
-    ) {
-      return;
-    }
-    try {
-      sessionStorage.setItem(
-        `gaffer-live-match-${career.id}`,
-        JSON.stringify({
-          ...report,
-          recovery_stage: matchDayStage,
-          recovery_match_in_progress: matchInProgress,
-          recovery_accounts_processed: postMatchAccountsProcessed,
-        }),
-      );
-    } catch {
-      // The in-memory flow remains available when browser storage is full.
-    }
-  }, [
-    career,
-    postMatchAccountsProcessed,
-    matchDayStage,
-    matchInProgress,
-    replayReturnStage,
-    report,
-  ]);
-  useEffect(() => {
-    setPostMatchContinueCountdown(postMatchAutoContinueStart);
-    if (postMatchAutoContinueStart === null) return;
-
-    const startedAt = performance.now();
-    const timer = window.setInterval(() => {
-      const remaining = postMatchCountdownRemaining(
-        performance.now() - startedAt,
-      );
-      setPostMatchContinueCountdown(remaining);
-      if (remaining === null) {
-        window.clearInterval(timer);
-        postMatchContinueAction.current?.();
-      }
-    }, 100);
-
-    return () => window.clearInterval(timer);
-  }, [matchDayStage, postMatchAutoContinueStart]);
   const isViewingCurrentMatch =
     matchInProgress ||
     [
@@ -1391,16 +1222,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
       "assistant",
     ].includes(matchDayStage);
   const currentCareerClock = career
-    ? careerHeaderClock(
-        { season: career.season, week: career.game_week },
-        football?.calendar?.calendar
-          ? {
-              season: football.calendar.calendar.season,
-              week: football.calendar.calendar.week,
-            }
-          : null,
-        living ? { season: living.season, week: living.week } : null,
-      )
+    ? { season: career.season, week: career.game_week }
     : { season: 1, week: 1 };
   const displayedGameWeek = isViewingCurrentMatch
     ? (report?.match_week ?? currentCareerClock.week)
@@ -1423,38 +1245,34 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
   );
 
   async function loadLibrary() {
+    if (!local || localBusyRef.current) {
+      if (!local)
+        setStatus("The local Swift game is unavailable in this build.");
+      return;
+    }
+    const generation = careerViewGeneration.current,
+      hash = window.location.hash;
+    const source = snapshotRef.current ?? libraryRef.current;
     try {
-      const [library, wallet, shop, setup, savedLoad] = await Promise.all([
-        request<{ careers: Career[] }>("/careers"),
-        request<Credits>("/me/credits"),
-        request<CommerceCatalogue>("/commerce/catalogue"),
-        request<CareerSetup>("/career-setup"),
-        loadCapability ? loadCapability.status() : Promise.resolve(null),
-      ]);
-      if (!mounted.current) return;
-      setNativeLoad(savedLoad);
-      setCareers(library.data.careers);
-      setCredits(wallet.data);
-      setCatalogue(shop.data);
-      setCareerSetup(setup.data);
-      setStatus("");
-      const routeCareer = Number(
-        window.location.hash.match(/career\/(\d+)/)?.[1],
+      const value = await local.localLibrary(
+        source ? localOrigin(source) : undefined,
       );
-      const linkedCareer = library.data.careers.find(
-        (item) => item.id === routeCareer,
-      );
-      if (!loadCapability && linkedCareer && career?.id !== linkedCareer.id)
-        await openCareer(linkedCareer);
+      if (
+        !mounted.current ||
+        generation !== careerViewGeneration.current ||
+        hash !== window.location.hash
+      )
+        return;
+      applyLocalLibrary(value);
     } catch (error) {
-      setStatus(
-        error instanceof ApiRequestError && error.status === 401
-          ? "SIGN_IN"
-          : "The save room is temporarily unavailable. Press R to retry.",
-      );
+      if (
+        mounted.current &&
+        generation === careerViewGeneration.current &&
+        hash === window.location.hash
+      )
+        showLocalFailure(error);
     }
   }
-
   useEffect(() => {
     // Initial session hydration deliberately runs once; retries are explicit.
     // oxlint-disable-next-line react/set-state-in-effect
@@ -1465,6 +1283,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     const navigate = () => {
       const route = window.location.hash.replace(/^#\/?/, "").split("/");
       const routeView = route.at(-1) as View;
+      if (route[0] === "career" && route[1] !== careerRef.current?.id) return;
       if (matchInProgress) {
         setView("report");
         return;
@@ -1481,8 +1300,12 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
       }
     };
     navigate();
-    window.addEventListener("hashchange", navigate);
-    return () => window.removeEventListener("hashchange", navigate);
+    const changed = () => {
+      careerViewGeneration.current += 1;
+      navigate();
+    };
+    window.addEventListener("hashchange", changed);
+    return () => window.removeEventListener("hashchange", changed);
   }, [
     matchInProgress,
     postMatchNavigationLocked,
@@ -1517,7 +1340,10 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
         (destination.key !== "statistics" || statisticsUnlocked)
       )
         navigate(destination.key);
-      if (event.key.toLowerCase() === "r" && status) void loadLibrary();
+      if (event.key.toLowerCase() === "r" && status) {
+        if (careerRef.current) void restoreSavedOffice();
+        else void loadLibrary();
+      }
     };
     window.addEventListener("keydown", handle);
     return () => window.removeEventListener("keydown", handle);
@@ -1572,1327 +1398,540 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     window.location.hash = career ? `/career/${career.id}/${next}` : `/${next}`;
   }
 
-  function checkout(_product: CommerceProduct) {
-    setStatus("Apple purchases are not available in this build.");
-  }
-
-  async function authenticate(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    try {
-      const response = await request<{ registration_state?: string }>(
-        `/auth/${authMode === "login" ? "login" : "register"}`,
-        {
-          method: "POST",
-          body: JSON.stringify({
-            email: form.get("email"),
-            password: form.get("password"),
-            password_confirmation: form.get("password_confirmation"),
-          }),
-        },
-      );
-      if (authMode === "register") {
-        setRegistrationState(
-          response.data.registration_state ?? "pending_email",
-        );
-        return;
-      }
-      setStatus("Loading save room…");
-      await loadLibrary();
-    } catch {
-      setStatus(
-        authMode === "login"
-          ? "Email or password was not accepted."
-          : "Registration could not be completed.",
-      );
-    }
-  }
-
   async function logout() {
-    setStatus("Signing out…");
+    const source = snapshotRef.current ?? libraryRef.current;
+    if (!local || !source || localBusyRef.current) return;
+    careerViewGeneration.current += 1;
+    clearLocalCareer();
+    setLibrary(null);
+    libraryRef.current = null;
+    setCredits(null);
+    setCareerSetup(null);
     try {
-      await request<{ authenticated: false }>("/auth/logout", {
-        method: "POST",
-      });
-      for (const key of Object.keys(window.sessionStorage)) {
-        const prefix = loadCapability ? `${loadCapability.storageScope}:gaffer-` : "gaffer-";
-        if (key.startsWith(prefix)) window.sessionStorage.removeItem(key);
-      }
-      setCareers([]);
-      setCareer(null);
-      setFootball(null);
-      setEconomy(null);
-      setLiving(null);
-      setReport(null);
-      setSavedAssistantReport(null);
-      setMatchInProgress(false);
-      setMatchDayStage("none");
-      setView("dashboard");
-      window.location.hash = "";
-      setStatus("SIGN_IN");
-    } catch {
-      setStatus("Logout failed. Please try again.");
+      await local.nativeSignOut(localOrigin(source));
+    } catch (error) {
+      if (mounted.current) showLocalFailure(error);
     }
   }
-
   async function createCareer(event: FormEvent) {
     event.preventDefault();
-    if (!careerClub) {
-      setStatus("Choose Quick Start or select a league and club first.");
+    const source = libraryRef.current,
+      option = source?.setup.clubOptions.find((v) => v.optionID === careerClub);
+    if (
+      !local ||
+      !source?.capabilities.createCareer ||
+      !option?.playable ||
+      !careerCountry
+    )
       return;
-    }
-    try {
-      await request("/careers", {
-        method: "POST",
-        body: JSON.stringify({
-          name: careerName,
-          country: careerCountry,
-          club_name: careerClub,
-        }),
-      });
+    careerViewGeneration.current += 1;
+    const result = await runLocalSnapshot((api, origin) =>
+      api.createLocalCareer(origin, {
+        expectedAccountRevision: source.accountRevision,
+        careerName,
+        clubOptionID: option.optionID,
+        countryOptionID: careerCountry,
+        ...(option.kind === "customName" ? { customClubName } : {}),
+      }),
+    );
+    if (result) {
       setCareerName("");
+      setCustomClubName("");
       setCareerStartMode(null);
-      setCareerCountry("Europe");
-      setCareerLeague("Euro Super League");
-      setCareerClub("");
-      await loadLibrary();
-    } catch {
-      setStatus(
-        "The career could not be created. Check the name and try again.",
-      );
     }
   }
-
   function chooseQuickStart() {
-    const clubs =
-      careerSetup?.leagues.find(
-        ({ country, name }) =>
-          country === "England" && name === "Premier League",
-      )?.clubs ?? [];
-    if (clubs.length === 0) return;
+    const country = careerSetup?.countryOptions.find(
+      (v) => v.label === "England" && v.playable,
+    );
+    const options =
+      careerSetup?.clubOptions.filter(
+        (v) =>
+          v.playable &&
+          v.countryOptionID === country?.optionID &&
+          v.division === "Premier League" &&
+          v.kind === "club",
+      ) ?? [];
+    if (!country || !options.length) {
+      setStatus("Quick Start is unavailable in the actual native setup.");
+      return;
+    }
     const random = new Uint32Array(1);
     crypto.getRandomValues(random);
+    const option = options[random[0] % options.length];
     setCareerStartMode("quick");
-    setCareerCountry("England");
-    setCareerLeague("Premier League");
-    setCareerClub(clubs[random[0] % clubs.length].name);
+    setCareerCountry(country.optionID);
+    setCareerLeague(option.division);
+    setCareerClub(option.optionID);
   }
-  const countryLeagues =
-    careerSetup?.leagues.filter(({ country }) => country === careerCountry) ??
-    [];
-  const selectedCareerClub = countryLeagues
-    .flatMap(({ name: league, clubs }) =>
-      clubs.map((club) => ({ ...club, league })),
+  const countryLeagues = [
+    ...new Set(
+      careerSetup?.clubOptions
+        .filter(
+          (v) =>
+            v.playable &&
+            (v.countryOptionID === careerCountry ||
+              (v.kind === "customName" && v.countryOptionID === null)),
+        )
+        .map((v) => v.division) ?? [],
+    ),
+  ];
+  const selectedCareerClub = careerSetup?.clubOptions.find(
+    (v) => v.optionID === careerClub,
+  );
+  function clearLocalCareer() {
+    snapshotRef.current = null;
+    setSnapshot(null);
+    careerRef.current = null;
+    footballRef.current = null;
+    setCareers([]);
+    setStarting([]);
+    setBench([]);
+    setIndividualTactics({});
+    setSelectedPlayer(null);
+    setCareer(null);
+    setFootball(null);
+    setEconomy(null);
+    setLiving(null);
+    setReport(null);
+    setSavedMatchSummary(null);
+    setWeeklyFinanceReport(null);
+    setSavedAssistantReport(null);
+    setMatchInProgress(false);
+    setMatchDayStage("none");
+    setView("dashboard");
+  }
+  function showLocalFailure(error: unknown) {
+    const failure =
+      error instanceof LocalGameError
+        ? error
+        : new LocalGameError("projectionUnavailable", "readUnavailable");
+    setLocalFailure(failure);
+    setStatus(failure.message);
+    if (
+      failure.disposition !== "rejectedBeforeAcceptance" ||
+      failure.code === "staleRevision" ||
+      failure.code === "pendingAction"
     )
-    .find(({ name }) => name === careerClub);
-
-  async function manualSave(item: Career) {
-    if (uncertainWriteRef.current && item.id === career?.id) return;
-    const slotName = window.prompt("Name this manual save:");
-    if (!slotName) return;
-    try {
-      await request(`/careers/${item.id}/manual-saves`, {
-        method: "POST",
-        body: JSON.stringify({
-          slot_name: slotName,
-          expected_version: item.version,
-          idempotency_key: crypto.randomUUID(),
-        }),
-      });
-      setStatus("Manual save complete.");
-      await loadLibrary();
-    } catch (error) {
-      if (error instanceof ApiRequestError) {
-        if (error.status === 409) await loadLibrary();
-        setStatus(error.message);
-      } else {
-        setStatus("Manual save failed.");
+      localRefreshRequired.current = true;
+    if (failure.disposition === "contextInvalid") {
+      clearLocalCareer();
+      libraryRef.current = null;
+      setLibrary(null);
+      setCredits(null);
+      setCareerSetup(null);
+    }
+  }
+  function applyLocalLibrary(value: LocalLibrary) {
+    clearLocalCareer();
+    libraryRef.current = value;
+    setLibrary(value);
+    setCareers(
+      value.careers.map((item) => ({
+        id: item.id,
+        name: item.name,
+        club_name: item.clubName,
+        season: item.season,
+        game_week: item.displayedWeek,
+        last_saved_at: null,
+        save_mode: "current-only",
+      })),
+    );
+    setCredits(value.credits);
+    setCareerSetup(value.setup);
+    setLocalFailure(null);
+    localRefreshRequired.current = false;
+    if (
+      !value.setup.countryOptions.some(
+        (v) => v.optionID === careerCountry && v.playable,
+      )
+    )
+      setCareerCountry(
+        value.setup.countryOptions.find((v) => v.playable)?.optionID ?? "",
+      );
+    setStatus(
+      value.pendingAction
+        ? "An interrupted local instruction needs explicit recovery."
+        : "Local careers ready.",
+    );
+  }
+  function mapLocalWeekly(value: LocalWeekly): WeeklyFinanceReport {
+    return {
+      openingBalance: value.opening_balance,
+      closingBalance: value.closing_balance,
+      entries: value.entries,
+      transferBudget: value.transfer_budget_minor_units,
+      wageBudget: value.wage_budget_minor_units,
+      actualWages: value.weekly_payroll_minor_units,
+      wageVariance: value.wage_variance_minor_units,
+      chairmanWarning: value.chairman_warning,
+      computerTransfers: value.computer_transfers,
+    };
+  }
+  function applyLocalSnapshot(value: LocalSnapshot) {
+    snapshotRef.current = value;
+    setSnapshot(value);
+    careerRef.current = value.career;
+    footballRef.current = value.football;
+    setCareer(value.career);
+    setFootball(value.football);
+    setEconomy(value.economy);
+    setLiving(value.living);
+    setCredits(value.credits);
+    setLocalFailure(null);
+    localRefreshRequired.current = false;
+    setHistoricalSeason(null);
+    setSavedAssistantReport(null);
+    setSavedMatchSummary(null);
+    setMatchInProgress(false);
+    setReport(null);
+    setMatchDayStage("none");
+    setView("dashboard");
+    let savedSelection: LocalSelection | null = value.selection;
+    if (!savedSelection) {
+      try {
+        const stored = localDraftStorage(
+          window.localStorage,
+          value.draftScope,
+        ).getItem(`gaffer-lineup-${value.career.id}`);
+        if (stored) {
+          const draft = validateLocalSelection(JSON.parse(stored));
+          const available = new Set(
+            value.football.squad.players
+              .filter((player) => player.availability === "Available")
+              .map((player) => player.selection_key),
+          );
+          if (
+            [...draft.starting, ...draft.bench].every((key) =>
+              available.has(key),
+            )
+          )
+            savedSelection = draft;
+        }
+      } catch {
+        /* An invalid UI draft never changes the native saved team. */
       }
     }
-  }
-
-  async function deleteCareer(item: Career) {
-    if (deleteConfirmationId !== item.id) {
-      setDeleteConfirmationId(item.id);
-      setStatus(`Confirm permanent deletion of “${item.name}”.`);
+    if (savedSelection) applyLocalSelection(savedSelection);
+    else {
+      setStarting([]);
+      setBench([]);
+      setIndividualTactics({});
+      setMentality("balanced");
+      setFormation(value.football.club.default_formation ?? "4-4-2-standard");
+      setTeamTactics(value.football.club.default_tactics ?? defaultTeamTactics);
+    }
+    setWeeklyFinanceReport(value.weekly ? mapLocalWeekly(value.weekly) : null);
+    setPostMatchAccountsProcessed(
+      value.continuation !== "matchPresentation" &&
+        value.continuation !== "weeklyDue",
+    );
+    if (value.pendingAction) {
+      window.location.hash = `/career/${value.career.id}/dashboard`;
+      setStatus(
+        "An interrupted local instruction needs explicit recovery. Nothing will run automatically.",
+      );
       return;
     }
-
-    setDeletingCareerId(item.id);
+    if (
+      value.continuation === "matchPresentation" &&
+      value.presentation?.kind === "full"
+    )
+      applyNativeFullMatch(value.presentation.report, value.career);
+    else if (
+      (value.continuation === "matchPresentation" ||
+        value.continuation === "weeklyDue") &&
+      value.presentation?.kind === "compact"
+    ) {
+      setSavedMatchSummary(value.presentation.summary);
+      setView("report");
+      window.location.hash = `/career/${value.career.id}/report`;
+    } else if (
+      value.continuation === "weeklyDue" &&
+      value.presentation?.kind === "full"
+    ) {
+      setReport(value.presentation.report);
+      setMatchDayStage("newspaper");
+      setView("report");
+      window.location.hash = `/career/${value.career.id}/report`;
+    } else if (value.continuation === "weeklyPresentation") {
+      if (value.presentation?.kind === "full")
+        setReport(value.presentation.report);
+      setMatchDayStage("finance");
+      setView("report");
+      window.location.hash = `/career/${value.career.id}/report`;
+    } else if (value.continuation === "requiredChoices") {
+      setMatchDayStage("none");
+      setView("decisions");
+      window.location.hash = `/career/${value.career.id}/decisions`;
+    } else window.location.hash = `/career/${value.career.id}/dashboard`;
+    setStatus("Local career ready.");
+  }
+  function applyLocalSelection(value: LocalSelection) {
+    setStarting(value.starting);
+    setBench(value.bench);
+    setFormation(value.formation);
+    setMentality(value.mentality);
+    setTeamTactics(value.tactics);
+    setIndividualTactics(value.individual_tactics);
+  }
+  async function runLocalSnapshot(
+    work: (
+      api: LocalGamePlatform,
+      origin: ReturnType<typeof localOrigin>,
+    ) => Promise<LocalSnapshot>,
+  ) {
+    const source = snapshotRef.current ?? libraryRef.current;
+    if (
+      !local ||
+      !source ||
+      localBusyRef.current ||
+      localRefreshRequired.current
+    )
+      return null;
+    const generation = careerViewGeneration.current,
+      hash = window.location.hash;
+    const live = () =>
+      mounted.current &&
+      generation === careerViewGeneration.current &&
+      hash === window.location.hash;
+    localBusyRef.current = true;
+    setLocalBusy(true);
     try {
-      await request<{ deleted_career_id: number }>(`/careers/${item.id}`, {
-        method: "DELETE",
-      });
-      localStorage.removeItem(`gaffer-lineup-${item.id}`);
-      sessionStorage.removeItem(`gaffer-live-match-${item.id}`);
-      setCareers((current) =>
-        current.filter((savedCareer) => savedCareer.id !== item.id),
-      );
-      setDeleteConfirmationId(null);
-      setStatus(`“${item.name}” was permanently deleted.`);
+      const result = await work(local, localOrigin(source));
+      if (!live()) {
+        localRefreshRequired.current = true;
+        return null;
+      }
+      applyLocalSnapshot(result);
+      return result;
     } catch (error) {
-      setStatus(
-        error instanceof ApiRequestError
-          ? error.message
-          : "The saved career could not be deleted.",
-      );
+      if (live()) showLocalFailure(error);
+      return null;
     } finally {
-      setDeletingCareerId(null);
+      localBusyRef.current = false;
+      if (mounted.current) setLocalBusy(false);
     }
   }
-
+  async function openCareer(item: Career) {
+    const source = libraryRef.current;
+    if (!source?.capabilities.loadCareer || !local || localBusyRef.current)
+      return;
+    careerViewGeneration.current += 1;
+    await runLocalSnapshot((api, origin) =>
+      api.loadLocalCareer(origin, source.accountRevision, item.id),
+    );
+  }
+  async function manualSave(item: Career) {
+    const source = snapshotRef.current ?? libraryRef.current;
+    if (
+      !source ||
+      !source.capabilities.currentSave ||
+      (snapshotRef.current?.career.id ??
+        libraryRef.current?.currentCareerID) !== item.id
+    )
+      return;
+    await runLocalSnapshot((api, origin) =>
+      api.saveLocalCareer(origin, item.id, source.accountRevision),
+    );
+  }
   async function returnToSaveRoom() {
     careerViewGeneration.current += 1;
     window.location.hash = "";
-    setStatus("Refreshing save room…");
+    clearLocalCareer();
     await loadLibrary();
-    setFootball(null);
-    setCareer(null);
-  }
-
-  async function readCareerSnapshot(itemID: number, version: number, assertCurrent: () => Promise<void>) {
-    const hydration = await coherentCareerRead(request, { id: itemID, version }, async () => Promise.all([
-      request<{ club: Football["club"] }>(`/careers/${itemID}/football/club`),
-      request<Football["squad"]>(`/careers/${itemID}/football/squad`),
-      request<{ divisions: Football["divisions"] }>(`/careers/${itemID}/football/divisions`),
-      request<{ fixtures: Football["fixtures"] }>(`/careers/${itemID}/football/fixtures`),
-      request<Football["calendar"]>(`/careers/${itemID}/football/calendar`),
-      request<Economy>(`/careers/${itemID}/economy`),
-      request<LivingCareer>(`/careers/${itemID}/living-career`),
-    ]));
-    const wallet = await request<Credits>("/me/credits");
-    await assertCurrent();
-    const [club, squad, divisions, fixtures, calendar, economyResponse, livingResponse] = hydration.result;
-    return { career: hydration.career as Career, football: { club: club.data.club, squad: squad.data, divisions: divisions.data.divisions, fixtures: fixtures.data.fixtures, calendar: calendar.data }, economy: economyResponse.data, living: livingResponse.data, credits: wallet.data };
-  }
-
-  async function refreshNativeStages(id: number, isLive: () => boolean) {
-    const generation = careerViewGeneration.current;
-    const hash = window.location.hash;
-    const current = () => mounted.current && generation === careerViewGeneration.current && window.location.hash === hash && isLive();
-    if (!current()) throw new ApiRequestError(409, "The game view changed. Reopen the saved career.");
-    // Native status actors share one nonblocking journal admission.
-    const review = await (reviewCapability?.status(id) ?? null);
-    if (!current()) throw new ApiRequestError(409, "The game view changed. Reopen the saved career.");
-    const decision = await (decisionCapability?.status(id) ?? null);
-    if (!current()) throw new ApiRequestError(409, "The game view changed. Reopen the saved career.");
-    const weekly = await (weeklyCapability?.status(id) ?? null);
-    if (!current()) throw new ApiRequestError(409, "The game view changed. Reopen the saved career.");
-    const match = await (matchCapability?.status(id) ?? null);
-    if (!current()) throw new ApiRequestError(409, "The game view changed. Reopen the saved career.");
-    const pending = review && (review.phase === "unknown" || review.phase === "unavailable" && review.reason !== "offer_review_batch_unavailable") ? "review" : decision && ["unknown", "unavailable"].includes(decision.phase) ? "decision"
-      : weekly && ["unknown", "unavailable"].includes(weekly.phase) ? "weekly"
-      : match && ["unknown", "unavailable"].includes(match.phase) ? "match" : null;
-    const family = pending ?? (review?.phase === "confirmed" ? "review" : match?.phase === "confirmed" && weekly?.phase === "due" && !report && !savedMatchSummary ? "match" : weekly?.phase === "due" ? "weekly" : decision?.phase === "confirmed" ? "decision" : weekly?.phase === "confirmed" ? "weekly" : match?.phase === "confirmed" ? "match" : null);
-    if (!current()) throw new ApiRequestError(409, "The game view changed. Reopen the saved career.");
-    {
-      setNativeReview(review);
-      setNativeDecision(decision);
-      setNativeWeekly(weekly);
-      setNativeMatch(match);
-      selectRecoveryFamily(family);
-    }
-    return { review, decision, weekly, match, family };
-  }
-
-  async function openCareer(item: Career, restoreOffice = false) {
-    setReport(null);
-    setSavedMatchSummary(null);
-    setMatchInProgress(false);
-    setMatchDayStage("none");
-    const generation = ++careerViewGeneration.current;
-    const hash = window.location.hash;
-    const live = () => mounted.current && careerViewGeneration.current === generation && window.location.hash === hash;
-    setReviewResult(null);
-    setNativeReview(null);
-    setReviewRecoveryCareer(null);
-    setDecisionResult(null);
-    setNativeDecision(null);
-    setNativeMatch(null);
-    selectRecoveryFamily(null);
-    setDecisionRecoveryCareer(null);
-    setWeeklyFinanceReport(null);
-    setWeeklyRecoveryCareer(null);
-    setNativeWeekly(null);
-    setStatus("Loading club records…");
-    setHistoricalSeason(null);
-    if (!restoreOffice) {
-      setPostMatchAccountsProcessed(false);
-      setWeeklyFinanceReport(null);
-    }
-    try {
-      if (!loadCapability) throw new ApiRequestError(403, "Career loading requires saved-load recovery on a verified native connection.");
-      const stages = await refreshNativeStages(item.id, live);
-      if (!live()) return false;
-      if (stages.family === "review") {
-        setReviewRecoveryCareer(item);
-        setStatus("Use the latest saved offer review recovery to continue for free.");
-        return false;
-      }
-      if (stages.family === "decision") {
-        setDecisionRecoveryCareer(item);
-        setStatus("Use the latest saved Club Decision recovery to continue for free.");
-        return false;
-      }
-      if (stages.family === "weekly" && stages.weekly?.phase !== "due") {
-        setWeeklyRecoveryCareer(item);
-        setStatus("Use the latest saved weekly accounts recovery to continue for free.");
-        return false;
-      }
-      const authorized = await loadCapability.resume(item.id);
-      const snapshot = await readCareerSnapshot(item.id, authorized.version, loadCapability.assertCurrent);
-      if (!live()) return false;
-      item = snapshot.career;
-      setCredits(snapshot.credits);
-      const livingResponse = { data: snapshot.living };
-      const economyResponse = { data: snapshot.economy };
-      const loaded = snapshot.football;
-      setCareer(item);
-      setFootball(loaded);
-      setEconomy(economyResponse.data);
-      setLiving(livingResponse.data);
-      if (restoreOffice) {
-        sessionStorage.removeItem(`gaffer-live-match-${item.id}`);
-        setReport(null);
-        setMatchInProgress(false);
-        setMatchDayStage("none");
-        setPostMatchAccountsProcessed(false);
-        setWeeklyFinanceReport(null);
-      }
-      try {
-        const archived = JSON.parse(
-          sessionStorage.getItem(`gaffer-neutral-replay-${item.id}`) ?? "null",
-        );
-        setArchivedNeutralReport(
-          archived?.neutral_final === true && isPlayableMatchReport(archived)
-            ? (archived as MatchReport)
-            : null,
-        );
-      } catch {
-        sessionStorage.removeItem(`gaffer-neutral-replay-${item.id}`);
-        setArchivedNeutralReport(null);
-      }
-      try {
-        const savedAssistant = JSON.parse(
-          sessionStorage.getItem(`gaffer-assistant-report-${item.id}`) ??
-            "null",
-        ) as SavedAssistantReport | null;
-        setSavedAssistantReport(
-          isAssistantSquadReport(savedAssistant) &&
-            (!savedAssistant.match ||
-              [
-                savedAssistant.match.home_club,
-                savedAssistant.match.away_club,
-              ].includes(loaded.club.name))
-            ? savedAssistant
-            : null,
-        );
-      } catch {
-        sessionStorage.removeItem(`gaffer-assistant-report-${item.id}`);
-        setSavedAssistantReport(null);
-      }
-      const appointment =
-        livingResponse.data.job_search.appointment_announcement ?? null;
-      if (appointment) {
-        setAppointmentAnnouncement(appointment);
-        setMatchDayStage("appointment");
-      } else {
-        setAppointmentAnnouncement(null);
-      }
-      setSelectedPlayer(loaded.squad.players[0]?.selection_key ?? null);
-      const available = loaded.squad.players.filter(
-        (player) => player.availability === "Available",
-      );
-      const clubFormation = loaded.club.default_formation ?? "4-4-2-standard";
-      const initial = autoSelectLineup(available, clubFormation);
-      const saved = localStorage.getItem(`gaffer-lineup-${item.id}`);
-      const draft = saved
-        ? (JSON.parse(saved) as {
-            starting: number[];
-            bench: number[];
-            formation: string;
-            mentality: string;
-            tactics?: TeamTactics;
-            individual_tactics?: IndividualTactics;
-          })
-        : null;
-      const loadedFormation =
-        draft?.formation === "4-4-2"
-          ? "4-4-2-standard"
-          : (draft?.formation ?? clubFormation);
-      const loadedSelection = draft
-        ? reconcileSavedLineup(
-            loaded.squad.players,
-            loadedFormation,
-            draft.starting,
-            draft.bench,
-          )
-        : { starting: initial, bench: autoSelectBench(available, initial) };
-      setStarting(loadedSelection.starting);
-      setBench(loadedSelection.bench);
-      setFormation(loadedFormation);
-      setMentality(draft?.mentality ?? "balanced");
-      setTeamTactics({
-        ...defaultTeamTactics,
-        ...(loaded.club.default_tactics ?? {}),
-        ...(draft?.tactics ?? {}),
-      });
-      setIndividualTactics(draft?.individual_tactics ?? {});
-      setStatus("");
-      const storedMatch = restoreOffice || matchCapability
-        ? null
-        : sessionStorage.getItem(`gaffer-live-match-${item.id}`);
-      if (storedMatch) {
-        try {
-          const restoredReport: unknown = JSON.parse(storedMatch);
-          if (!isMatchReportForClub(restoredReport, loaded.club.name)) {
-            throw new Error("Stored match report is incomplete");
-          }
-          const recovery = matchRecoveryState(restoredReport);
-          setReport(restoredReport as MatchReport);
-          setMatchDayStage(recovery.stage);
-          setMatchInProgress(recovery.matchInProgress);
-          setPostMatchAccountsProcessed(recovery.accountsProcessed);
-          setView(recovery.matchInProgress ? "report" : "dashboard");
-          window.location.hash = `/career/${item.id}/${recovery.matchInProgress ? "report" : "dashboard"}`;
-          setStatus(
-            recovery.matchInProgress
-              ? "Match in progress · club navigation locked"
-              : `Saved result restored · ${String((restoredReport as MatchReport).home_club)} ${String((restoredReport as MatchReport).home_goals)}–${String((restoredReport as MatchReport).away_goals)} ${String((restoredReport as MatchReport).away_club)}`,
-          );
-          uncertainWriteRef.current = false;
-          setUncertainWrite(null);
-          return true;
-        } catch {
-          sessionStorage.removeItem(`gaffer-live-match-${item.id}`);
-        }
-      }
-      const linkedView = window.location.hash.match(
-        new RegExp(`career/${item.id}/([^/]+)$`),
-      )?.[1] as View | undefined;
-      const loadedStatisticsUnlocked =
-        completedLeagueGamesForClub(
-          loaded.club.division,
-          loaded.club.name,
-          loaded.fixtures,
-        ) >= 4;
-      const destination =
-        livingResponse.data.manager.status === "unemployed"
-          ? "dashboard"
-          : !restoreOffice &&
-              linkedView &&
-              views.some(({ key }) => key === linkedView) &&
-              (linkedView !== "statistics" || loadedStatisticsUnlocked)
-            ? linkedView
-            : "dashboard";
-      if (livingResponse.data.manager.status === "unemployed") {
-        setLivingSection("manager");
-      }
-      setView(destination);
-      window.location.hash = `/career/${item.id}/${destination}`;
-      uncertainWriteRef.current = false;
-      setUncertainWrite(null);
-      return true;
-    } catch (error) {
-      if (!live()) return false;
-      if (error instanceof ApiRequestError && error.status === 402) {
-        setView("store");
-        window.location.hash = "/store";
-        setStatus(
-          "You need a load game credit to open a career. Choose a package below.",
-        );
-        return;
-      }
-      if (!live()) return false;
-      setCareer(null);
-      setFootball(null);
-      setStatus(error instanceof ApiRequestError ? error.message : "Career reads are unavailable. Resume saved career again for free.");
-      return false;
-    }
-  }
-
-  const [recoveringCareer, setRecoveringCareer] = useState(false);
-  const [uncertainWrite, setUncertainWrite] = useState<string | null>(null);
-  const uncertainWriteRef = useRef(false);
-  function requireSavedStateRefresh(error: unknown) {
-    if (!writeOutcomeIsUncertain(error)) return;
-    uncertainWriteRef.current = true;
-    const reference =
-      error instanceof ApiRequestError
-        ? `Server response ${error.status}${error.requestId ? ` · Reference ${error.requestId}` : ""}. `
-        : "The server response could not be confirmed. ";
-    setUncertainWrite(
-      `${reference}Refresh the saved career before trying another instruction. The previous instruction may already have been saved.`,
-    );
   }
   async function restoreSavedOffice() {
-    if (!career || recoveringCareer) return;
-    setRecoveringCareer(true);
+    const source = snapshotRef.current ?? libraryRef.current;
+    if (!local || !source || localBusyRef.current) return;
+    const generation = careerViewGeneration.current,
+      hash = window.location.hash;
+    localBusyRef.current = true;
+    setLocalBusy(true);
     try {
-      const library = await request<{ careers: Career[] }>("/careers");
-      const saved = library.data.careers.find((item) => item.id === career.id);
-      if (!saved) throw new Error("The saved career could not be found.");
-      if (await openCareer(saved, true)) {
-        uncertainWriteRef.current = false;
-        setUncertainWrite(null);
-        setStatus(
-          "Saved career restored · check fixtures and contracts before continuing.",
-        );
-      }
-    } catch {
-      setStatus(
-        "The saved career could not be refreshed. Try returning to the office again.",
-      );
+      const result = await local.resumeLocalCareer(localOrigin(source));
+      if (
+        !mounted.current ||
+        generation !== careerViewGeneration.current ||
+        hash !== window.location.hash
+      )
+        return;
+      if ("career" in result) applyLocalSnapshot(result);
+      else applyLocalLibrary(result);
+    } catch (error) {
+      if (
+        mounted.current &&
+        generation === careerViewGeneration.current &&
+        hash === window.location.hash
+      )
+        showLocalFailure(error);
     } finally {
-      setRecoveringCareer(false);
+      localBusyRef.current = false;
+      if (mounted.current) setLocalBusy(false);
     }
   }
-
-  async function resumeNativeDecision(item: Career, hash: string) {
-    if (!decisionCapability || activeRecoveryFamilyRef.current === "review") throw new Error("Use saved offer review recovery for the latest stage.");
-    const generation = careerViewGeneration.current;
-    const live = () => generation === careerViewGeneration.current && mounted.current && window.location.hash === hash && (!careerRef.current || careerRef.current.id === item.id);
-    const result = await decisionCapability.resume(item.id);
-    if (!live()) return null;
-    await refreshNativeStages(item.id, live);
-    if (!live()) return null;
-    const snapshot = await readCareerSnapshot(item.id, result.resultingVersion, decisionCapability.assertCurrent);
-    if (!live()) return null;
-    const pendingContracts = snapshot.economy.squad_contracts.filter((p) => p.is_owned && p.contract.games_remaining === 0).length;
-    const requiredContracts = snapshot.economy.squad_contracts.filter((p) => p.is_owned && p.age >= 18 && p.renewal.expired).length;
-    const pendingAcademy = snapshot.living.youth.trialists.filter((p) => p.review_pending === true).length;
-    if (result.decision.expired_contract_count !== pendingContracts || pendingAcademy !== result.decision.pending_academy_review_count) throw new ApiRequestError(409, "Saved decision queues changed. Resume saved decision again for free.");
-    setCareer(snapshot.career);
-    setFootball(snapshot.football);
-    setEconomy(snapshot.economy);
-    setLiving(snapshot.living);
-    setCredits(snapshot.credits);
-    setDecisionResult(result.decision);
-    setDecisionRecoveryCareer(null);
-    setSavedMatchSummary(null);
-    setMatchInProgress(false);
-    setPostMatchAccountsProcessed(true);
-    const pending = requiredContracts + pendingAcademy > 0;
-    setMatchDayStage(pending ? "trialists" : "none");
-    setTrialistReviewDestination("office");
-    setView(pending ? "report" : "dashboard");
-    if (!pending) setReport(null);
-    window.location.hash = `/career/${item.id}/${pending ? "report" : "dashboard"}`;
-    setStatus(result.decision.contract_outcome?.message ?? (pending ? "Academy decision saved. Choose the remaining Club Decisions." : "Club Decisions complete · saved manager office."));
-    return snapshot;
+  async function finishLocalPending() {
+    const source = snapshotRef.current ?? libraryRef.current;
+    if (!source?.pendingAction?.canFinish) return;
+    await runLocalSnapshot((api, origin) =>
+      api.finishLocalPendingAction(origin, source.accountRevision),
+    );
   }
-  async function submitNativeDecision(input: ClubDecisionInput) {
-    if (!career || !decisionCapability || reviewBusyRef.current || activeRecoveryFamilyRef.current === "review" && !reviewResult || decisionBusyRef.current || processingEconomyCommandRef.current || processingLivingCommandRef.current || uncertainWriteRef.current) return null;
-    const item = career, hash = window.location.hash;
-    const generation = careerViewGeneration.current;
-    const live = () => generation === careerViewGeneration.current && mounted.current && careerRef.current?.id === item.id && window.location.hash === hash;
-    decisionBusyRef.current = true;
-    setDecisionBusy(true);
-    try {
-      setDecisionResult(null);
-      setNativeDecision(null);
-      selectRecoveryFamily("decision");
-      const state = await decisionCapability.begin(item.id, item.version, input);
-      if (!live()) return null;
-      setNativeDecision(state);
-      if (state.phase === "confirmed" && state.canResume) return await resumeNativeDecision(item, hash);
-      setStatus("The decision outcome is unresolved. Close any open offer and use Check saved decision.");
-      return null;
-    } catch (error) {
-      if (!live()) return null;
-      setStatus(error instanceof ApiRequestError ? error.message : "The decision could not be verified. Use saved decision recovery.");
-      try { await refreshNativeStages(item.id, live); } catch { /* No fallback mutation. */ }
-      return null;
-    } finally { decisionBusyRef.current = false; if (mounted.current) setDecisionBusy(false); }
+  function unavailableLocalAction() {
+    setStatus("This instruction is unavailable in the current local game.");
   }
-  async function recoverNativeDecision(action: "status" | "check" | "continue" | "resume") {
-    const item = decisionRecoveryCareer ?? career;
-    if (!item || !decisionCapability || decisionBusyRef.current) return;
-    const hash = window.location.hash;
-    const generation = careerViewGeneration.current;
-    const live = () => generation === careerViewGeneration.current && mounted.current && window.location.hash === hash && (!careerRef.current || careerRef.current.id === item.id);
-    decisionBusyRef.current = true;
-    setDecisionBusy(true);
-    try {
-      if (action === "status") { await refreshNativeStages(item.id, live); return; }
-      if (action === "resume") await resumeNativeDecision(item, hash);
-      else if (action === "continue") {
-        const state = await decisionCapability.confirm(item.id);
-        if (!live()) return;
-        setNativeDecision(state);
-        if (state.canResume) await resumeNativeDecision(item, hash);
-      } else {
-        setNativeDecision(null);
-        const state = await decisionCapability[action](item.id);
-        if (live()) setNativeDecision(state);
-      }
-    } catch (error) {
-      if (!live()) return;
-      setStatus(error instanceof ApiRequestError ? error.message : "Saved decision reads are unavailable. Resume saved decision for free.");
-      try { await refreshNativeStages(item.id, live); } catch { /* Keep recovery unavailable; never resend. */ }
-    } finally { decisionBusyRef.current = false; if (mounted.current) setDecisionBusy(false); }
-  }
-
+  const uncertainWrite = localRefreshRequired.current
+    ? "Refresh the native saved state for free before another instruction."
+    : null;
+  const recoveringCareer = localBusy;
   async function economyCommand(
     command: Record<string, unknown>,
     onError?: (message: string) => void,
   ): Promise<Economy | null> {
-    const expired = economy?.squad_contracts.some((p) => p.is_owned && p.selection_key === command.player_key && p.renewal.expired && p.age >= 18);
-    if (decisionCapability && expired && (command.operation === "renew" || command.operation === "release-player")) {
-      const input = command.operation === "renew" ? { decisionAction: "renew", player_key: command.player_key, weekly_wage_minor_units: command.weekly_wage_minor_units, signing_fee_minor_units: command.signing_fee_minor_units, years: command.years } : { decisionAction: "release-expired-player", player_key: command.player_key };
-      const snapshot = await submitNativeDecision(input as ClubDecisionInput);
-      return snapshot?.economy ?? null;
-    }
-    if (uncertainWriteRef.current) {
-      onError?.(
-        "Refresh the saved career before submitting another instruction.",
-      );
-      return null;
-    }
-    if (!career) {
-      onError?.("No active career is available for this squad change.");
-      return null;
-    }
-    if (
-      processingEconomyCommandRef.current ||
-      processingLivingCommandRef.current
-    ) {
-      const message =
-        "Another club decision is being saved. Wait for it to finish before submitting the next one.";
-      setStatus(message);
-      onError?.(message);
-      return null;
-    }
-    processingEconomyCommandRef.current = true;
+    const source = snapshotRef.current;
+    if (!source || source.pendingAction) return null;
     setPendingEconomyCommand(command);
-    const operation = String(command.operation);
-    const editingShortlist =
-      operation === "shortlist-player" ||
-      operation === "remove-shortlist-player";
-    if (editingShortlist) {
-      setStatus("Saving your shortlist…");
-    } else if (
-      operation === "negotiate-free-agent" ||
-      operation.startsWith("reopen-")
-    ) {
-      setStatus("Opening contract talks…");
-    } else if (
-      operation === "cancel-transfer-contract" ||
-      operation === "cancel-free-agent-contract"
-    ) {
-      setStatus("Cancelling contract talks…");
-    } else if (
-      [
-        "renew",
-        "offer-transfer-contract",
-        "offer-free-agent-contract",
-      ].includes(operation)
-    ) {
-      setStatus("Submitting contract offer…");
-    }
-    const showResponse = [
-      "bid",
-      "negotiate-free-agent",
-      "offer-transfer-contract",
-      "offer-free-agent-contract",
-      "renew",
-    ].includes(operation);
-    const showOfferNotice = (title: string, message: string) =>
-      setOfferNotice({ title, message, id: crypto.randomUUID() });
-    const previousTransferBudget =
-      economy?.finance.transfer_budget_minor_units ?? null;
     try {
-      const response = await request<Economy>(
-        `/careers/${career.id}/economy/commands`,
-        {
-          method: "POST",
-          body: JSON.stringify({
-            ...command,
-            operation_id: crypto.randomUUID(),
-            expected_version: career.version,
-          }),
-        },
-      );
-      setEconomy(response.data);
-      setCareer({ ...career, version: career.version + 1 });
-      const latestBid = response.data.finance.pending_bids.findLast(
-        (bid) => bid.player_key === Number(command.player_key),
-      );
-      const latestFreeAgent =
-        response.data.finance.free_agent_negotiations.findLast(
-          (deal) => deal.free_agent_key === command.free_agent_key,
-        );
-      const contractDecision =
-        operation === "offer-transfer-contract"
-          ? latestBid
-          : operation === "offer-free-agent-contract"
-            ? latestFreeAgent
-            : undefined;
-      if (operation === "bid" && latestBid?.status === "rejected") {
-        showOfferNotice(
-          "Selling club response",
-          bidRejectionMessage(latestBid.rejection_reason),
-        );
-      } else if (contractDecision?.status === "contract_rejected") {
-        showOfferNotice(
-          contractDecision.player_name,
-          contractOfferResponse(contractDecision.rejection_reason),
-        );
-      } else if (contractDecision?.status === "completed") {
-        showOfferNotice(
-          contractDecision.player_name,
-          "I've agreed to the contract.",
-        );
-      } else if (
-        operation === "renew" &&
-        response.data.finance.last_contract_outcome
-      ) {
-        const outcome = response.data.finance.last_contract_outcome;
-        showOfferNotice(outcome.player_name, outcome.message);
-      }
+      let result: LocalSnapshot | null = null;
       if (
-        operation === "renew" &&
-        response.data.finance.last_contract_outcome?.status === "agreed"
-      ) {
-        await refreshMatchSquad(career.id);
+        command.operation === "renew" &&
+        source.capabilities.renewExpiredPlayer
+      )
+        result = await runLocalSnapshot((api, origin) =>
+          api.renewLocalExpiredPlayer(
+            origin,
+            source.career.id,
+            source.accountRevision,
+            command.player_key as number,
+            command.weekly_wage_minor_units as number,
+            command.years as number,
+            command.signing_fee_minor_units as number,
+          ),
+        );
+      else if (
+        command.operation === "release-expired-player" &&
+        source.capabilities.releaseExpiredPlayer
+      )
+        result = await runLocalSnapshot((api, origin) =>
+          api.releaseLocalExpiredPlayer(
+            origin,
+            source.career.id,
+            source.accountRevision,
+            command.player_key as number,
+          ),
+        );
+      else {
+        unavailableLocalAction();
+        onError?.("This instruction is unavailable in the current local game.");
       }
-      const signedTransfer =
-        operation === "offer-transfer-contract" &&
-        latestBid?.status === "completed";
-      const signedFreeAgent =
-        operation === "offer-free-agent-contract" &&
-        latestFreeAgent?.status === "completed";
-      const movedSquad = ["move-to-reserves", "move-to-main-squad"].includes(
-        operation,
-      );
-      const releasedPlayer = operation === "release-player";
-      const releasedUnder18 =
-        releasedPlayer &&
-        football?.squad.players.some(
-          (player) =>
-            player.selection_key === Number(command.player_key) &&
-            player.age < 18,
-        );
-      const changedSquad = movedSquad || releasedPlayer;
-      if (releasedUnder18) {
-        setLiving((current) =>
-          current
-            ? {
-                ...current,
-                youth: {
-                  ...current.youth,
-                  under_18_count: Math.max(0, current.youth.under_18_count - 1),
-                },
-              }
-            : current,
-        );
-      }
-      let squadRefreshed = true;
-      if (
-        operation === "accept-offer" ||
-        signedTransfer ||
-        signedFreeAgent ||
-        changedSquad
-      ) {
-        try {
-          const squad = await request<Football["squad"]>(
-            `/careers/${career.id}/football/squad`,
-          );
-          setFootball((current) =>
-            current ? { ...current, squad: squad.data } : current,
-          );
-          const availableKeys = new Set(
-            squad.data.players
-              .filter((player) => player.availability === "Available")
-              .map((player) => player.selection_key),
-          );
-          const nextStarting = starting.filter((playerKey) =>
-            availableKeys.has(playerKey),
-          );
-          const nextBench = bench.filter((playerKey) =>
-            availableKeys.has(playerKey),
-          );
-          setStarting(nextStarting);
-          setBench(nextBench);
-          setSelectedPlayer((current) =>
-            current !== null && availableKeys.has(current)
-              ? current
-              : (squad.data.players[0]?.selection_key ?? null),
-          );
-          localStorage.setItem(
-            `gaffer-lineup-${career.id}`,
-            JSON.stringify({
-              starting: nextStarting,
-              bench: nextBench,
-              formation,
-              mentality,
-              tactics: teamTactics,
-              individual_tactics: individualTactics,
-            }),
-          );
-        } catch {
-          squadRefreshed = false;
-        }
-      }
-      if (movedSquad) {
-        setStatus(
-          squadRefreshed
-            ? operation === "move-to-reserves"
-              ? "Player moved to the reserve squad and removed from team selection."
-              : "Player moved to the main squad and is now available for team selection."
-            : "Squad updated. Reload to refresh the squad list.",
-        );
-      } else if (releasedPlayer) {
-        setStatus(
-          squadRefreshed
-            ? "Player released. The contract settlement was paid and the player is now a free agent."
-            : "Player released. Reload to refresh the squad list.",
-        );
-      } else if (signedTransfer || signedFreeAgent) {
-        setView("squad");
-        window.location.hash = `/career/${career.id}/squad`;
-        setStatus(
-          squadRefreshed
-            ? "Contract agreed. The new signing is now in your squad."
-            : "Contract agreed. Reload to refresh the squad list.",
-        );
-      } else if (
-        operation === "negotiate-free-agent" ||
-        (operation === "bid" && latestBid?.status === "contract_pending")
-      ) {
-        setMarketSection("negotiations");
-        if (operation === "bid") {
-          setView("market");
-          window.location.hash = `/career/${career.id}/market`;
-        }
-        setStatus("Terms are agreed. Complete the player's contract talks.");
-      } else if (operation === "accept-offer") {
-        setStatus(
-          squadRefreshed
-            ? "Transfer completed. The player has left your squad."
-            : "Transfer completed. Reload to refresh the squad list.",
-        );
-      } else if (
-        operation === "reallocate-wage-budget" ||
-        operation === "allocate-budget"
-      ) {
-        const amountMoved = Math.max(
-          0,
-          (previousTransferBudget ??
-            response.data.finance.transfer_budget_minor_units) -
-            response.data.finance.transfer_budget_minor_units,
-        );
-        setStatus(
-          operation === "allocate-budget" &&
-            command.allocation_direction === "wage-to-transfer"
-            ? `Budgets adjusted. The transfer budget is now ${budgetMoney(response.data.finance.transfer_budget_minor_units)}.`
-            : `Wage budget adjusted. ${budgetMoney(amountMoved)} moved from transfers; ${budgetMoney(response.data.finance.transfer_budget_minor_units)} remains.`,
-        );
-      } else if (editingShortlist) {
-        setStatus(
-          operation === "shortlist-player"
-            ? "Player added to your shortlist."
-            : "Player removed from your shortlist.",
-        );
-      } else {
-        setStatus("Club records updated and autosaved.");
-      }
-      return response.data;
-    } catch (error) {
-      requireSavedStateRefresh(error);
-      if (
-        error instanceof ApiRequestError &&
-        error.status === 409 &&
-        ["accept-offer", "reject-offer"].includes(String(command.operation))
-      ) {
-        try {
-          const [latestEconomy, library] = await Promise.all([
-            request<Economy>(`/careers/${career.id}/economy`),
-            request<{ careers: Career[] }>("/careers"),
-          ]);
-          setEconomy(latestEconomy.data);
-          const latestCareer = library.data.careers.find(
-            (candidate) => candidate.id === career.id,
-          );
-          if (latestCareer) setCareer(latestCareer);
-          const message = "OFFER ALREADY RESOLVED";
-          setStatus(message);
-          onError?.(message);
-          return null;
-        } catch {
-          // Fall through to the original API error when refreshing also fails.
-        }
-      }
-      const message =
-        error instanceof ApiRequestError
-          ? error.message
-          : "The club could not complete that economy instruction.";
-      setStatus(message);
-      onError?.(message);
-      if (showResponse)
-        showOfferNotice(
-          operation === "bid" ? "Transfer response" : "Contract response",
-          message,
-        );
-      return null;
+      return result?.economy ?? null;
     } finally {
-      processingEconomyCommandRef.current = false;
       setPendingEconomyCommand(null);
     }
   }
-
-  async function continueAfterFinance(destination: "office" | "season-review") {
+  async function continueAfterFinance(
+    _destination: "office" | "season-review",
+  ) {
+    const source = snapshotRef.current;
+    if (!source || source.pendingAction) return;
+    if (source.continuation === "weeklyPresentation") {
+      await continueFromFinance();
+      return;
+    }
+    if (source.continuation === "requiredChoices") {
+      setReport(null);
+      setSavedMatchSummary(null);
+      setMatchDayStage("none");
+      setView("decisions");
+      window.location.hash = `/career/${source.career.id}/decisions`;
+    } else if (source.continuation === "office") finishMatchReview();
+  }
+  async function processWeeklyFinances(
+    _destination: "finance" | "dismissal-office" | "office" = "finance",
+  ) {
+    const source = snapshotRef.current;
+    if (!source?.capabilities.processWeekly || source.pendingAction) return;
+    setProcessingWeeklyFinances(true);
+    try {
+      await runLocalSnapshot((api, origin) =>
+        api.processLocalWeekly(
+          origin,
+          source.career.id,
+          source.accountRevision,
+        ),
+      );
+    } finally {
+      if (mounted.current) setProcessingWeeklyFinances(false);
+    }
+  }
+  async function recoverNativeReview(action: "begin") {
+    const source = snapshotRef.current;
     if (
-      !career ||
-      processingLivingCommandRef.current ||
-      uncertainWriteRef.current
+      action !== "begin" ||
+      !source?.capabilities.keepOffersOpen ||
+      source.pendingAction
     )
       return;
-    processingLivingCommandRef.current = true;
-    setProcessingLivingCommand(true);
-    const generation = careerViewGeneration.current;
-    let latestLiving = living;
-    let latestEconomy = economy;
-    try {
-      if (!weeklyCapability) throw new Error("Native weekly recovery is unavailable.");
-      const id = career.id, hash = window.location.hash;
-      const snapshot = await readCareerSnapshot(id, career.version, weeklyCapability.assertCurrent);
-      if (generation !== careerViewGeneration.current || !mounted.current || careerRef.current?.id !== id || window.location.hash !== hash) {
-        processingLivingCommandRef.current = false;
-        if (mounted.current) setProcessingLivingCommand(false);
-        return;
-      }
-      latestLiving = snapshot.living;
-      latestEconomy = snapshot.economy;
-      setCareer(snapshot.career);
-      setFootball(snapshot.football);
-      setLiving(latestLiving);
-      setEconomy(latestEconomy);
-      setCredits(snapshot.credits);
-    } catch (error) {
-      processingLivingCommandRef.current = false;
-      if (mounted.current) {
-        setProcessingLivingCommand(false);
-        setStatus(error instanceof ApiRequestError ? error.message : "Saved club decisions could not be refreshed. Resume saved weekly accounts for free.");
-      }
-      return;
-    }
-    processingLivingCommandRef.current = false;
-    setProcessingLivingCommand(false);
-    if (
-      (latestLiving?.youth.trialists.filter((p) => p.review_pending === true).length ?? 0) > 0 ||
-      latestEconomy?.squad_contracts.some((player) => player.is_owned && player.age >= 18 && player.renewal.expired)
-    ) {
-      setTrialistReviewDestination(destination);
-      setMatchDayStage("trialists");
-      setStatus(
-        "Contract renewals and academy reviews are ready in Club Decisions.",
-      );
-      return;
-    }
-    if (destination === "office") finishMatchReview();
-    else setMatchDayStage(destination);
+    await runLocalSnapshot((api, origin) =>
+      api.keepLocalOffersOpen(origin, source.career.id, source.accountRevision),
+    );
   }
-
-  async function resumeNativeReview(item: Career, hash: string, generation: number) {
-    const live = () => mounted.current && generation === careerViewGeneration.current && window.location.hash === hash && (!careerRef.current || careerRef.current.id === item.id);
-    if (!reviewCapability) throw new Error("Native offer review recovery is unavailable.");
-    const result = await reviewCapability.resume(item.id);
-    if (!live()) return;
-    await refreshNativeStages(item.id, live);
-    if (!live()) return;
-    const snapshot = await readCareerSnapshot(item.id, result.resultingVersion, reviewCapability.assertCurrent);
-    if (!live()) return;
-    const offers = snapshot.economy.incoming_offers;
-    const pending = offers.filter((offer) => offer.status === "pending");
-    let previousIndex = -1;
-    if (pending.length !== result.review.pending_offer_count || offers.some((offer) => "reviewed" in offer && typeof offer.reviewed !== "boolean") || pending.some((offer) => offer.reviewed !== true)) throw new ApiRequestError(409, "Saved inbox changed. Resume saved offer review again for free.");
-    for (const row of result.review.reviewed_offers) {
-      const index = offers.findIndex((offer) => offer.offer_key === row.offer_key);
-      const offer = offers[index];
-      if (index <= previousIndex || !offer || offer.selection_key !== row.selection_key || offer.club_name !== row.club_name || offer.amount_minor_units !== row.amount_minor_units || offer.status !== "pending" || offer.reviewed !== true) throw new ApiRequestError(409, "Saved inbox attribution changed. Resume saved offer review again for free.");
-      previousIndex = index;
-    }
-    setCareer(snapshot.career); setFootball(snapshot.football); setEconomy(snapshot.economy); setLiving(snapshot.living); setCredits(snapshot.credits);
-    setReviewResult(result.review); setReviewRecoveryCareer(null); setDecisionResult(null); setWeeklyFinanceReport(null); setReport(null); setSavedMatchSummary(null); setMatchInProgress(false); setMatchDayStage("none"); setPostMatchAccountsProcessed(true); setView("dashboard");
-    window.location.hash = `/career/${item.id}/dashboard`;
-    setStatus("Offers kept open · review saved. No offers accepted or rejected.");
-  }
-  async function recoverNativeReview(action: "status" | "check" | "continue" | "resume" | "begin") {
-    const item = action === "begin" ? career : reviewRecoveryCareer ?? career;
-    if (!item || !reviewCapability || reviewBusyRef.current || decisionBusyRef.current || matchBusy.current || processingEconomyCommandRef.current || processingLivingCommandRef.current || processingWeeklyFinancesRef.current) return;
-    const hash = window.location.hash, generation = careerViewGeneration.current;
-    const live = () => mounted.current && generation === careerViewGeneration.current && window.location.hash === hash && (!careerRef.current || careerRef.current.id === item.id);
-    if (action === "begin" && (!economy || nativeReview?.phase !== "due" || !reviewInboxValid(economy))) return;
-    reviewBusyRef.current = true; setReviewBusy(true); setReviewRecoveryCareer(item); setReviewResult(null);
-    try {
-      if (action === "status") { await refreshNativeStages(item.id, live); return; }
-      selectRecoveryFamily("review");
-      if (action === "resume") await resumeNativeReview(item, hash, generation);
-      else {
-        const state = action === "begin" ? await reviewCapability.begin(item.id, item.version) : action === "continue" ? await reviewCapability.confirm(item.id) : await reviewCapability.check(item.id);
-        if (!live()) return;
-        setNativeReview(state);
-        if ((action === "begin" || action === "continue") && state.phase === "confirmed" && state.canResume) await resumeNativeReview(item, hash, generation);
-        else setStatus("Check the saved offer review before continuing. No review will be resubmitted.");
-      }
-    } catch (error) {
-      if (!live()) return;
-      setStatus(error instanceof ApiRequestError ? error.message : "The offer review could not be verified. Use saved review recovery.");
-      try { await refreshNativeStages(item.id, live); } catch { /* No retry or fallback mutation. */ }
-    } finally { reviewBusyRef.current = false; if (mounted.current) setReviewBusy(false); }
-  }
-  function reviewInboxValid(value: Economy) {
-    if (!Array.isArray(value.incoming_offers) || value.incoming_offers.some((offer) => !offer || typeof offer !== "object" || "reviewed" in offer && typeof offer.reviewed !== "boolean")) return false;
-    const allPending = value.incoming_offers.filter((offer) => offer.status === "pending");
-    const pending = allPending.filter((offer) => offer.reviewed !== true);
-    return pending.length >= 1 && pending.length <= 10 && new Set(allPending.map((offer) => offer.offer_key)).size === allPending.length && allPending.every((offer) => typeof offer.offer_key === "string" && /^[A-Za-z0-9._-]{1,50}$/.test(offer.offer_key) && Number.isSafeInteger(offer.selection_key) && offer.selection_key >= 0 && Number.isSafeInteger(offer.amount_minor_units) && offer.amount_minor_units >= 1 && typeof offer.club_name === "string" && new TextEncoder().encode(offer.club_name).length >= 1 && new TextEncoder().encode(offer.club_name).length <= 4096);
-  }
-
-  async function resumeNativeWeekly(item: Career, hash: string) {
-    const generation = careerViewGeneration.current;
-    const live = () => generation === careerViewGeneration.current && mounted.current && window.location.hash === hash && (!careerRef.current || careerRef.current.id === item.id);
-    if (!weeklyCapability || activeRecoveryFamilyRef.current === "review" || activeRecoveryFamilyRef.current === "decision" || activeRecoveryFamilyRef.current === "match") throw new Error("Use saved decision recovery for the latest stage.");
-    const result = await weeklyCapability.resume(item.id);
-    if (!live()) return;
-    await refreshNativeStages(item.id, live);
-    if (!live()) return;
-    const snapshot = await readCareerSnapshot(item.id, result.resultingVersion, weeklyCapability.assertCurrent);
-    if (!live()) return;
-    setCareer(snapshot.career);
-    setFootball(snapshot.football);
-    setEconomy(snapshot.economy);
-    setLiving(snapshot.living);
-    setCredits(snapshot.credits);
-    setWeeklyFinanceReport(mapWeeklyFinanceReport(result.accounts));
-    setPostMatchAccountsProcessed(true);
-    setWeeklyRecoveryCareer(null);
-    setSavedMatchSummary(null);
-    setMatchInProgress(false);
-    setMatchDayStage("finance");
-    setView("report");
-    window.location.hash = `/career/${item.id}/report`;
-    setStatus("Weekly accounts processed and autosaved.");
-  }
-  async function recoverNativeWeekly(action: "status" | "check" | "continue" | "resume") {
-    const item = weeklyRecoveryCareer ?? career;
-    if (!item || !weeklyCapability || processingWeeklyFinancesRef.current) return;
-    const hash = window.location.hash;
-    const generation = careerViewGeneration.current;
-    const live = () => generation === careerViewGeneration.current && mounted.current && window.location.hash === hash && (!careerRef.current || careerRef.current.id === item.id);
-    processingWeeklyFinancesRef.current = true;
-    setProcessingWeeklyFinances(true);
-    try {
-      if (action === "status") { await refreshNativeStages(item.id, live); return; }
-      if (action === "resume") await resumeNativeWeekly(item, hash);
-      else if (action === "continue") {
-        const state = await weeklyCapability.confirm(item.id);
-        if (!live()) return;
-        setNativeWeekly(state);
-        if (state.canResume) await resumeNativeWeekly(item, hash);
-      } else {
-        setNativeWeekly(null);
-        const state = await weeklyCapability[action](item.id);
-        if (!live()) return;
-        setNativeWeekly(state);
-        setStatus(state.canContinue ? "Saved weekly accounts verified. Continue when ready." : "Weekly accounts status refreshed.");
-      }
-    } catch (error) {
-      if (!live()) return;
-      setStatus(error instanceof ApiRequestError ? error.message : "Saved weekly reads are unavailable. Resume saved weekly accounts for free.");
-      try { await refreshNativeStages(item.id, live); } catch { /* Keep recovery unavailable; never resend. */ }
-    } finally { processingWeeklyFinancesRef.current = false; if (mounted.current) setProcessingWeeklyFinances(false); }
-  }
-  async function processWeeklyFinances(_destination: "finance" | "dismissal-office" | "office" = "finance") {
-    if (!career || !weeklyCapability || reviewBusyRef.current || activeRecoveryFamilyRef.current === "review" && !reviewResult || processingWeeklyFinancesRef.current || uncertainWriteRef.current) return;
-    const item = career, hash = window.location.hash;
-    const generation = careerViewGeneration.current;
-    const live = () => generation === careerViewGeneration.current && mounted.current && careerRef.current?.id === item.id && window.location.hash === hash;
-    processingWeeklyFinancesRef.current = true;
-    setProcessingWeeklyFinances(true);
-    setStatus("Processing the week's club accounts…");
-    try {
-      const stages = await refreshNativeStages(item.id, live);
-      const state = stages.weekly;
-      if (!state) throw new Error("Weekly status is unavailable.");
-      if (!live()) return;
-      setNativeWeekly(state);
-      if (state.phase !== "due") {
-        setStatus("Use saved weekly accounts recovery. No new weekly accounts were submitted.");
-        return;
-      }
-      setNativeWeekly(null);
-      selectRecoveryFamily("weekly");
-      const begun = await weeklyCapability.begin(item.id, item.version);
-      if (!live()) return;
-      setNativeWeekly(begun);
-      if (begun.phase === "confirmed" && begun.canResume) await resumeNativeWeekly(item, hash);
-      else setStatus("The weekly outcome is unresolved. Check saved weekly accounts before continuing.");
-    } catch (error) {
-      if (!live()) return;
-      setStatus(error instanceof ApiRequestError ? error.message : "Weekly accounts could not be verified. Check saved weekly accounts before continuing.");
-      try { await refreshNativeStages(item.id, live); } catch { /* No fallback mutation. */ }
-    } finally { processingWeeklyFinancesRef.current = false; if (mounted.current) setProcessingWeeklyFinances(false); }
-  }
-
   async function livingCommand(
     command: Record<string, unknown>,
     onCompleted?: (updatedLiving: LivingCareer) => void,
   ) {
-    if (decisionCapability && ["sign-trialist", "retain-trialist", "release-trialist"].includes(String(command.operation))) {
-      const snapshot = await submitNativeDecision({ decisionAction: command.operation, trialist_key: command.trialist_key } as ClubDecisionInput);
-      if (snapshot) onCompleted?.(snapshot.living);
-      return;
-    }
-    if (
-      !career ||
-      processingLivingCommandRef.current ||
-      processingEconomyCommandRef.current ||
-      uncertainWriteRef.current
-    )
-      return;
-    processingLivingCommandRef.current = true;
+    const source = snapshotRef.current;
+    if (!source || source.pendingAction) return;
+    let result: LocalSnapshot | null = null;
     setProcessingLivingCommand(true);
-    const trainingWeek =
-      command.operation === "advance-preseason-week"
-        ? continueLabel("preseason-week", living?.close_season_week)
-        : null;
-    setProcessingPreseasonWeek(trainingWeek);
-    setStatus(
-      trainingWeek
-        ? `Saving ${trainingWeek.toLowerCase()}…`
-        : "Advancing the living football world…",
-    );
     try {
-      const response = await request<LivingCareer>(
-        `/careers/${career.id}/living-career/commands`,
-        {
-          method: "POST",
-          body: JSON.stringify({
-            ...command,
-            operation_id: crypto.randomUUID(),
-            expected_version: career.version,
-          }),
-        },
-      );
-      setLiving(response.data);
       if (
-        command.operation === "apply-job" &&
-        !response.data.job_search.offer
-      ) {
-        setOfferNotice({
-          title: "Job application",
-          message:
-            response.data.job_search.last_outcome ??
-            `${String(command.club_name)} are not interested.`,
-          id: crypto.randomUUID(),
-        });
-      }
-      if (command.operation === "sign-trialist") {
-        try {
-          const [squad, updatedEconomy] = await Promise.all([
-            request<Football["squad"]>(`/careers/${career.id}/football/squad`),
-            request<Economy>(`/careers/${career.id}/economy`),
-          ]);
-          setEconomy(updatedEconomy.data);
-          setFootball((current) =>
-            current ? { ...current, squad: squad.data } : current,
-          );
-        } catch {
-          // The signed player is persisted; the squad will refresh on navigation.
-        }
-      }
-      const updatedCareer = {
-        ...career,
-        club_name: response.data.manager.club_name ?? career.club_name,
-        version: career.version + 1,
-        season: response.data.season,
-        game_week: response.data.week,
-      };
-      const appointedClub = response.data.manager.club_name;
-      const changedClub = managerChangedClub(
-        football?.club.name,
-        response.data.manager,
-      );
-      if (changedClub) {
-        sessionStorage.removeItem(`gaffer-live-match-${career.id}`);
-        localStorage.removeItem(`gaffer-lineup-${career.id}`);
-      }
-      setCareer(updatedCareer);
-      if (changedClub && appointedClub) {
-        await openCareer(updatedCareer);
-      }
-      if (command.operation === "advance-unemployed-week") {
-        await openCareer(updatedCareer);
-        setLivingSection("manager");
-      }
-      if (command.operation === "advance-preseason-week") {
-        if (!(await openCareer(updatedCareer, true))) {
-          setStatus(
-            "Training week saved. Refresh your saved career before continuing.",
-          );
-          requireSavedStateRefresh(new Error("Preseason refresh failed"));
-          return;
-        }
-        if (response.data.stage === "pre-season") {
-          if (response.data.expired_contracts.length > 0) {
-            setMarketSection("contracts");
-            setView("market");
-            window.location.hash = `/career/${career.id}/market`;
-            setStatus(
-              "Expired contracts require a decision before the new season briefing.",
-            );
-          } else {
-            setMatchDayStage("none");
-            setView("team");
-            window.location.hash = `/career/${career.id}/team`;
-            setStatus(
-              "Pre-season programme complete · prepare for friendly fixture 1.",
-            );
-          }
-        }
-      }
-      if (
-        command.operation !== "advance-preseason-week" ||
-        response.data.stage !== "pre-season"
-      ) {
-        setStatus(
-          trainingWeek
-            ? `${trainingWeek} complete and autosaved.`
-            : "Career world updated and autosaved.",
+        command.operation === "sign-trialist" &&
+        source.capabilities.signTrialist
+      )
+        result = await runLocalSnapshot((api, origin) =>
+          api.signLocalTrialist(
+            origin,
+            source.career.id,
+            source.accountRevision,
+            command.trialist_key as string,
+          ),
         );
-      }
-      onCompleted?.(response.data);
-    } catch (error) {
-      requireSavedStateRefresh(error);
-      if (
-        command.operation === "respond-job-offer" &&
-        error instanceof ApiRequestError &&
-        error.status === 409
-      ) {
-        await restoreSavedOffice();
-        return;
-      }
-
-      if (
-        command.operation === "respond-approach" &&
-        error instanceof ApiRequestError &&
-        error.status === 409
-      ) {
-        try {
-          const [latestLiving, library] = await Promise.all([
-            request<LivingCareer>(`/careers/${career.id}/living-career`),
-            request<{ careers: Career[] }>("/careers"),
-          ]);
-          const latestCareer = library.data.careers.find(
-            (candidate) => candidate.id === career.id,
-          );
-          if (
-            latestCareer &&
-            managerChangedClub(football?.club.name, latestLiving.data.manager)
-          ) {
-            sessionStorage.removeItem(`gaffer-live-match-${career.id}`);
-            localStorage.removeItem(`gaffer-lineup-${career.id}`);
-            await openCareer(latestCareer);
-            setCareerAttention(null);
-            setStatus("Appointment confirmed and new club records loaded.");
-            return;
-          }
-          const approachId = String(command.approach_id ?? "");
-          const approachClub = String(command.approach_club_name ?? "");
-          const declineStillPending =
-            command.accept === false &&
-            latestLiving.data.job_search.approaches.some(
-              (approach) =>
-                (approach.approach_id === approachId ||
-                  approach.club_name === approachClub) &&
-                approach.status === "pending",
-            );
-          if (declineStillPending && latestCareer) {
-            try {
-              const retried = await request<LivingCareer>(
-                `/careers/${career.id}/living-career/commands`,
-                {
-                  method: "POST",
-                  body: JSON.stringify({
-                    ...command,
-                    operation_id: crypto.randomUUID(),
-                    expected_version: latestCareer.version,
-                  }),
-                },
-              );
-              setLiving(retried.data);
-              setCareer({ ...latestCareer, version: latestCareer.version + 1 });
-              setCareerAttention(null);
-              setStatus("Approach declined.");
-              return;
-            } catch {
-              latestLiving.data = {
-                ...latestLiving.data,
-                job_search: {
-                  ...latestLiving.data.job_search,
-                  approaches: latestLiving.data.job_search.approaches.filter(
-                    (approach) =>
-                      approach.approach_id !== approachId &&
-                      approach.club_name !== approachClub,
-                  ),
-                },
-              };
-            }
-          }
-          setLiving(latestLiving.data);
-          if (latestCareer) setCareer(latestCareer);
-          setCareerAttention(null);
-          setStatus(
-            command.accept === false
-              ? "Approach declined."
-              : "That approach has already closed. The career has moved on to the next step.",
-          );
-          return;
-        } catch {
-          // Fall through to the standard retry message if recovery also fails.
-        }
-      }
-      setStatus(
-        error instanceof ApiRequestError
-          ? error.message
-          : "The board could not complete that career instruction.",
-      );
+      else if (
+        command.operation === "retain-trialist" &&
+        source.capabilities.retainTrialist
+      )
+        result = await runLocalSnapshot((api, origin) =>
+          api.retainLocalTrialist(
+            origin,
+            source.career.id,
+            source.accountRevision,
+            command.trialist_key as string,
+          ),
+        );
+      else if (
+        command.operation === "release-trialist" &&
+        source.capabilities.releaseTrialist
+      )
+        result = await runLocalSnapshot((api, origin) =>
+          api.releaseLocalTrialist(
+            origin,
+            source.career.id,
+            source.accountRevision,
+            command.trialist_key as string,
+          ),
+        );
+      else unavailableLocalAction();
+      if (result) onCompleted?.(result.living);
     } finally {
-      processingLivingCommandRef.current = false;
-      setProcessingLivingCommand(false);
-      setProcessingPreseasonWeek(null);
+      if (mounted.current) setProcessingLivingCommand(false);
     }
   }
-
   async function updateLiveMatchManagement(
-    command: LiveManagementCommand,
+    _command: LiveManagementCommand,
   ): Promise<LiveManagementUpdate> {
-    const currentCareer = careerRef.current;
-    if (!currentCareer) {
-      throw new Error("Load the career before changing the live team.");
-    }
-    const response = await request<LiveManagementUpdate>(
-      `/careers/${currentCareer.id}/matches/live-management`,
-      {
-        method: "POST",
-        body: JSON.stringify({
-          ...command,
-          operation_id: crypto.randomUUID(),
-          expected_version: currentCareer.version,
-        }),
-      },
-    );
-    const updatedCareer = {
-      ...currentCareer,
-      version: response.data.version,
-    };
-    careerRef.current = updatedCareer;
-    setCareer(updatedCareer);
-
-    return response.data;
+    throw new LocalGameError("unsupportedAction", "rejectedBeforeAcceptance");
   }
-
   function enterManagerOfficeAfterAppointment() {
     if (!appointmentAnnouncement || !career) return;
     void livingCommand(
@@ -2933,51 +1972,66 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     );
   }
 
-  function applyRecoveryPlan(plan: RecoveryPlan) {
-    if (!career || !football || living?.manager.status !== "employed")
-      return false;
-    const issues = lineupIssues(
-      football.squad.players,
-      plan.starting,
-      plan.bench,
-      plan.formation,
+  function applyRecoveryPlan(_plan: RecoveryPlan) {
+    setStatus(
+      "Use native Assistant Team Advice for the club's default formation, or select your own legal team.",
     );
-    if (issues.length) {
-      setStatus(issues.join(" "));
-      return false;
+    return false;
+  }
+  async function autoSelectTeam() {
+    const source = snapshotRef.current;
+    if (
+      !local ||
+      !source?.capabilities.teamAdvice ||
+      localBusyRef.current ||
+      source.pendingAction ||
+      formation !== source.football.club.default_formation
+    ) {
+      setStatus(
+        "Native team advice is available only for the club's current default formation.",
+      );
+      return;
     }
-    const draft = recoveryPlanDraft(plan);
-    localStorage.setItem(`gaffer-lineup-${career.id}`, JSON.stringify(draft));
-    setStarting(draft.starting);
-    setBench(draft.bench);
-    setFormation(draft.formation);
-    setTeamTactics(draft.tactics);
-    setMentality(draft.mentality);
-    setIndividualTactics({});
-    setStatus(
-      `${plan.title} applied and saved as your team draft. Review it in Team before the next match.`,
-    );
-    return true;
+    const generation = careerViewGeneration.current,
+      hash = window.location.hash;
+    localBusyRef.current = true;
+    setLocalBusy(true);
+    try {
+      const result = await local.localTeamAdvice(
+        localOrigin(source),
+        source.career.id,
+        source.accountRevision,
+        formation,
+      );
+      if (
+        !mounted.current ||
+        generation !== careerViewGeneration.current ||
+        hash !== window.location.hash ||
+        snapshotRef.current !== source
+      )
+        return;
+      if (
+        result.careerID !== source.career.id ||
+        result.accountRevision !== source.accountRevision ||
+        result.careerBlobRevision !== source.careerBlobRevision
+      )
+        throw new LocalGameError("staleRevision", "rejectedBeforeAcceptance");
+      applyLocalSelection(result.selection);
+      setStatus(
+        "Native assistant team advice selected. Review your XI and bench.",
+      );
+    } catch (error) {
+      if (
+        mounted.current &&
+        generation === careerViewGeneration.current &&
+        hash === window.location.hash
+      )
+        showLocalFailure(error);
+    } finally {
+      localBusyRef.current = false;
+      if (mounted.current) setLocalBusy(false);
+    }
   }
-
-  function autoSelectTeam() {
-    if (!football) return;
-    const eligiblePlayers = football.squad.players.filter(
-      (player) => player.availability === "Available",
-    );
-    const selection = autoSelectLineup(eligiblePlayers, formation);
-    setStarting(selection);
-    setBench(autoSelectBench(eligiblePlayers, selection));
-    const selectedCount = selection.filter(
-      (playerKey) => playerKey >= 0,
-    ).length;
-    setStatus(
-      selectedCount === 11
-        ? "Best available team and balanced five-player bench selected."
-        : `There are only ${selectedCount} available players for the starting team.`,
-    );
-  }
-
   function saveDraft() {
     if (!career) return;
     localStorage.setItem(
@@ -2989,6 +2043,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
         mentality,
         tactics: teamTactics,
         individual_tactics: individualTactics,
+        planned_substitutions: [],
       }),
     );
     setStatus("Team draft saved on this device.");
@@ -3047,190 +2102,74 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     setStatus(`${player.name} assigned to substitute slot ${slotIndex + 1}.`);
   }
 
-  function matchViewCurrent(id: number, hash: string, generation: number) {
-    return generation === careerViewGeneration.current && mounted.current && careerRef.current?.id === id && window.location.hash === hash;
-  }
-  function applyNativeFullMatch(match: MatchReport, career: Career) {
-    if (!isPlayableMatchReport(match)) throw new Error("The match report is incomplete.");
+  function applyNativeFullMatch(match: MatchReport, currentCareer: Career) {
     setReport(match);
     setPostMatchAccountsProcessed(false);
-    const instantResult = match.playback_mode === "instant";
-    setMatchDayStage(instantResult ? "newspaper" : "lineups");
-    setMatchInProgress(!instantResult);
-    try { sessionStorage.setItem(`gaffer-live-match-${career.id}`, JSON.stringify(match)); } catch { /* In-memory original report remains available. */ }
+    const instant = match.playback_mode === "instant";
+    setMatchDayStage(instant ? "newspaper" : "lineups");
+    setMatchInProgress(!instant);
     setView("report");
-    window.location.hash = `/career/${career.id}/report`;
-    setStatus(instantResult ? "Full time · match result saved." : "Match in progress · club navigation locked");
+    window.location.hash = `/career/${currentCareer.id}/report`;
   }
-  async function resumeNativeMatch(id: number, hash: string) {
-    const generation = careerViewGeneration.current;
-    if (!matchCapability || activeRecoveryFamilyRef.current === "review" && !reviewResult || activeRecoveryFamilyRef.current === "decision" || (activeRecoveryFamilyRef.current === "weekly" && nativeWeekly?.phase !== "due")) throw new Error("Use weekly accounts recovery for the latest saved stage.");
-    const result = await matchCapability.resume(id);
-    if (!matchViewCurrent(id, hash, generation)) return;
-    const stages = await refreshNativeStages(id, () => matchViewCurrent(id, hash, generation));
-    if (!matchViewCurrent(id, hash, generation)) return;
-    const snapshot = await readCareerSnapshot(id, result.resultingVersion, matchCapability.assertCurrent);
-    if (!matchViewCurrent(id, hash, generation)) return;
-    if (stages.weekly?.phase === "due") selectRecoveryFamily("weekly");
-    setPostMatchAccountsProcessed(false);
-    setCareer(snapshot.career);
-    setFootball(snapshot.football);
-    setEconomy(snapshot.economy);
-    setLiving(snapshot.living);
-    setCredits(snapshot.credits);
-    if (result.presentation === "full") {
-      setSavedMatchSummary(null);
-      applyNativeFullMatch(result.match as MatchReport, snapshot.career);
-    } else {
-      setReport(null);
-      setMatchInProgress(false);
-      setMatchDayStage("none");
-      setSavedMatchSummary(result.summary);
-      setStatus("Saved match summary · the original highlight replay is unavailable.");
-    }
-  }
-  async function recoverNativeMatch(action: "status" | "check" | "continue" | "resume") {
-    const generation = careerViewGeneration.current;
-    if (!matchCapability || !career || matchBusy.current) return;
-    const id = career.id, hash = window.location.hash;
-    matchBusy.current = true;
-    setProcessingMatchSubmission(true);
-    try {
-      if (action === "status") { await refreshNativeStages(id, () => matchViewCurrent(id, hash, generation)); return; }
-      if (action === "resume") await resumeNativeMatch(id, hash);
-      else if (action === "continue") {
-        const state = await matchCapability.confirm(id);
-        if (!matchViewCurrent(id, hash, generation)) return;
-        setNativeMatch(state);
-        if (state.canResume) await resumeNativeMatch(id, hash);
-      } else {
-        setNativeMatch(null);
-        const state = await matchCapability[action](id);
-        if (!matchViewCurrent(id, hash, generation)) return;
-        setNativeMatch(state);
-        setStatus(state.canContinue ? "Saved match verified. View saved result when ready." : "Saved match status refreshed.");
-      }
-    } catch (error) {
-      if (!matchViewCurrent(id, hash, generation)) return;
-      setStatus(error instanceof ApiRequestError ? error.message : "Saved match reads are unavailable. Retry Resume saved match for free.");
-      try { await refreshNativeStages(id, () => matchViewCurrent(id, hash, generation)); } catch { /* Keep recovery unavailable; never resend. */ }
-    } finally { matchBusy.current = false; if (mounted.current) setProcessingMatchSubmission(false); }
-  }
-
   async function playNextMatch(kickOff = false, simulateNeutral = false) {
-    const actionGeneration = careerViewGeneration.current;
-    const actionHash = window.location.hash;
-    const actionCareerID = career?.id;
-    if (uncertainWriteRef.current) return;
+    const source = snapshotRef.current;
     if (
-      processingLivingCommandRef.current ||
-      processingEconomyCommandRef.current
-    )
-      return;
-    if (!career || !football) return;
-    if (summerTraining) {
-      setStatus(
-        "Complete summer preseason training before playing a friendly.",
-      );
-      return;
-    }
-    let matchSquad = football.squad;
-    try {
-      const latestSquad = await request<Football["squad"]>(
-        `/careers/${career.id}/football/squad`,
-      );
-      if (!actionCareerID || !matchViewCurrent(actionCareerID, actionHash, actionGeneration)) return;
-      matchSquad = latestSquad.data;
-      setFootball((current) =>
-        current ? { ...current, squad: latestSquad.data } : current,
-      );
-    } catch {
-      // Laravel validates the submitted squad again if this refresh is delayed.
-    }
-    if (!actionCareerID || !matchViewCurrent(actionCareerID, actionHash, actionGeneration)) return;
-    const next = nextClubFixture(football.fixtures, football.club.name);
-    if (!next) {
-      setStatus("There is no unplayed club fixture.");
+      !source ||
+      !football ||
+      !source.capabilities.playFirstFriendly ||
+      source.pendingAction ||
+      localRefreshRequired.current ||
+      simulateNeutral
+    ) {
+      unavailableLocalAction();
       return;
     }
-    if (reviewBusyRef.current || activeRecoveryFamilyRef.current === "review" && !reviewResult) {
-      setStatus("Resolve the saved offer review before preparing another match.");
-      return;
-    }
-    if (matchCapability && next.fixture_index === -1 && (!economy || economy.incoming_offers.some((offer) => offer.status === "pending" && offer.reviewed !== true))) {
-      setStatus("Transfer inbox review is unavailable in this build. Review all pending offers before preparing the fourth friendly.");
-      return;
-    }
-    const neutralFinal =
-      next.watchable_final === true &&
-      ![next.home_club, next.away_club].includes(football.club.name);
-    const neutralSelection = autoSelectLineup(matchSquad.players, formation);
-    const submittedStarting = neutralFinal
-      ? neutralSelection.every((playerKey) => playerKey >= 0)
-        ? neutralSelection
-        : matchSquad.players.slice(0, 11).map((player) => player.selection_key)
-      : starting;
-    const submittedBench = neutralFinal
-      ? autoSelectBench(matchSquad.players, submittedStarting)
-      : bench;
-    const issues = lineupIssues(matchSquad.players, starting, bench, formation);
-    if (!neutralFinal && issues.length > 0) {
+    const issues = lineupIssues(
+      football.squad.players,
+      starting,
+      bench,
+      formation,
+    );
+    if (issues.length) {
       setStatus(issues.join(" "));
       navigate("team");
       return;
     }
     if (!kickOff) {
-      const seasonLaunchKey = `gaffer-season-launch-${career.id}-${career.season}`;
-      if (
-        next.competition === "Pre-season friendly" &&
-        next.round === 1 &&
-        localStorage.getItem(seasonLaunchKey) !== "seen"
-      ) {
-        setMatchDayStage("season-launch");
-        navigate("team");
-        return;
-      }
       setMatchDayStage("preview");
       navigate("team");
       return;
     }
-    if (processingMatchSubmissionRef.current) return;
-    processingMatchSubmissionRef.current = true;
-    setProcessingMatchSubmission(true);
-    setStatus("Confirming the teams and preparing the match…");
+    const selection: LocalSelection = {
+      starting,
+      bench,
+      formation,
+      mentality,
+      tactics: teamTactics,
+      individual_tactics: individualTactics,
+      planned_substitutions: [],
+    };
     try {
-      if (!matchCapability || !(next.fixture_index === -4 && next.round === 1 || next.fixture_index === -3 && next.round === 2 || next.fixture_index === -2 && next.round === 3 || next.fixture_index === -1 && next.round === 4) || simulateNeutral || nativeMatch?.phase !== "empty" || matchBusy.current) throw new ApiRequestError(403, "Only the first four friendlies are available through native match recovery. Resolve any saved match before starting another.");
-      matchBusy.current = true;
-      setNativeMatch(null);
-      setReport(null);
-      setSavedMatchSummary(null);
-      selectRecoveryFamily("match");
-      setDecisionResult(null);
-      setReviewResult(null);
-      setWeeklyFinanceReport(null);
-      const begin = next.fixture_index === -1 ? matchCapability.beginFourth : next.fixture_index === -2 ? matchCapability.beginThird : next.fixture_index === -3 ? matchCapability.beginNext : matchCapability.begin;
-      const state = await begin(career.id, {
-        expected_version: career.version, starting: submittedStarting, bench: submittedBench, formation,
-        mentality, tactics: teamTactics, individual_tactics: individualTactics,
-        playback_mode: playbackMode as FirstFriendlySelection["playback_mode"],
-      });
-      if (!matchViewCurrent(career.id, actionHash, actionGeneration)) return;
-      setNativeMatch(state);
-      if (state.phase === "confirmed" && state.canResume) await resumeNativeMatch(career.id, actionHash);
-      else setStatus("The match outcome is unresolved. Check saved match before continuing.");
+      validateLocalSelection(selection);
     } catch (error) {
-      if (!matchViewCurrent(career.id, actionHash, actionGeneration)) return;
-      setStatus(error instanceof ApiRequestError ? error.message : "The match could not be verified. Check saved match before continuing.");
-      if (matchCapability) {
-        try { await refreshNativeStages(career.id, () => matchViewCurrent(career.id, actionHash, actionGeneration)); } catch { /* No fallback mutation. */ }
-      }
+      showLocalFailure(error);
+      return;
+    }
+    setProcessingMatchSubmission(true);
+    try {
+      await runLocalSnapshot((api, origin) =>
+        api.playLocalFirstFriendly(
+          origin,
+          source.career.id,
+          source.accountRevision,
+          selection,
+          playbackMode,
+        ),
+      );
     } finally {
-      matchBusy.current = false;
-      processingMatchSubmissionRef.current = false;
       if (mounted.current) setProcessingMatchSubmission(false);
     }
   }
-
   const nextFixture = useMemo(
     () =>
       football
@@ -3241,51 +2180,17 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
   const summerTraining = ["close-season", "preseason-weeks"].includes(
     living?.stage ?? "",
   );
-  const continueStep = useMemo<ContinueStep>(
-    () =>
-      matchCapability && nativeMatch?.phase === "empty" && (!loadCapability || nativeLoad !== null && nativeLoad.careerID === career?.id && ["confirmed", "consumed"].includes(nativeLoad.phase))
-        && (!weeklyCapability || nativeWeekly?.phase === "empty" || nativeWeekly?.phase === "confirmed" && weeklyFinanceReport !== null)
-        && (!decisionCapability || nativeDecision?.phase === "empty" || nativeDecision?.phase === "confirmed" && decisionResult !== null)
-        && !summerTraining && living?.manager.status !== "unemployed"
-        && economy?.squad_contracts.every((p) => !p.is_owned || p.age < 18 || !p.renewal.expired)
-        && living?.youth.trialists.every((p) => p.review_pending !== true)
-        && (nextFixture?.fixture_index !== -1 || !economy?.incoming_offers.some((offer) => offer.status === "pending" && offer.reviewed !== true))
-        && (nextFixture?.fixture_index === -4 && nextFixture.round === 1 || nextFixture?.fixture_index === -3 && nextFixture.round === 2 || nextFixture?.fixture_index === -2 && nextFixture.round === 3 || nextFixture?.fixture_index === -1 && nextFixture.round === 4)
+  const continueStep: ContinueStep = snapshot?.capabilities.keepOffersOpen
+    ? "transfer-offers"
+    : snapshot?.continuation === "requiredChoices"
+      ? "routine-decisions"
+      : snapshot?.capabilities.playFirstFriendly
         ? "next-match"
-        : nextCareerStep({
-        pendingOffers:
-          economy?.incoming_offers.filter(
-            (offer) => offer.status === "pending" && (nextFixture?.fixture_index === -1 ? offer.reviewed !== true : !offer.reviewed),
-          ).length ?? 0,
-        pendingContracts:
-          economy?.finance.pending_bids.filter(
-            (bid) => bid.status === "contract_pending",
-          ).length ?? 0,
-        pendingRenewals:
-          economy?.squad_contracts.filter((player) => player.is_owned && player.age >= 18 && player.renewal.expired)
-            .length ?? 0,
-        pendingTrialistReviews: living?.youth.trialists.filter((p) => p.review_pending === true).length ?? 0,
-        hasJobOffer: Boolean(living?.job_search.offer),
-        pendingApproaches:
-          living?.job_search.approaches.filter(
-            (approach) => approach.status === "pending",
-          ).length ?? 0,
-        hasFixture: nextFixture !== undefined,
-        unemployed: living?.manager.status === "unemployed",
-        closeSeason: summerTraining,
-      }),
-    [economy, living, nextFixture, summerTraining, matchCapability, nativeMatch?.phase, loadCapability, nativeLoad, career?.id, weeklyCapability, nativeWeekly?.phase, decisionCapability, nativeDecision?.phase, decisionResult, weeklyFinanceReport],
-  );
-
+        : "career";
   function continueCareer() {
     if (matchInProgress) return;
     if (continueStep === "transfer-offers") {
       setMarketSection("offers");
-      navigate("market");
-      return;
-    }
-    if (continueStep === "contract-talks") {
-      setMarketSection("negotiations");
       navigate("market");
       return;
     }
@@ -3294,35 +2199,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
       setStatus("Review renewals and academy decisions together.");
       return;
     }
-    if (continueStep === "job-offer") return;
-    if (continueStep === "job-approach") {
-      setLivingSection("manager");
-      setCareerAttention("approach");
-      navigate("career");
-      setStatus("Job approach opened. Review the offer and respond.");
-      return;
-    }
-    if (continueStep === "unemployed-week") {
-      setLivingSection("manager");
-      setView("dashboard");
-      if (career) window.location.hash = `/career/${career.id}/dashboard`;
-      void livingCommand({ operation: "advance-unemployed-week" });
-      return;
-    }
-    if (continueStep === "preseason-week") {
-      void livingCommand({ operation: "advance-preseason-week" });
-      return;
-    }
     if (continueStep === "next-match") {
-      const neutralFinal =
-        nextFixture?.watchable_final === true &&
-        ![nextFixture.home_club, nextFixture.away_club].includes(
-          football?.club.name ?? "",
-        );
-      if (neutralFinal) {
-        void playNextMatch();
-        return;
-      }
       if (view === "team") {
         void playNextMatch();
       } else {
@@ -3333,19 +2210,6 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     navigate("career");
   }
 
-  async function refreshMatchSquad(careerId: number) {
-    if (matchCapability) return; // Native results already hydrate the coherent seven-projection snapshot.
-    try {
-      const { data: squad } = await request<Football["squad"]>(
-        `/careers/${careerId}/football/squad`,
-      );
-      if (mounted.current && careerRef.current?.id === careerId && footballRef.current?.club.name === squad.club_name) {
-        setFootball((current) => (current ? { ...current, squad } : current));
-      }
-    } catch {
-      // The saved result is still available if the squad refresh fails.
-    }
-  }
   const continueActionLabel =
     continueStep === "next-match" && view === "team"
       ? "Play next match"
@@ -3367,75 +2231,37 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     .filter(Boolean)
     .join(" ");
 
-  const reviewRecoveryPanel = reviewCapability && activeRecoveryFamily === "review" && !reviewResult && (career || reviewRecoveryCareer) && <section className="window" aria-label="Saved offer review recovery">
-    <p>Resolve the latest saved inbox review before older financial or match outcomes.</p>
-    <button disabled={reviewBusy} onClick={() => void recoverNativeReview("status")}>Refresh offer review status</button>
-    {nativeReview?.canCheckReceipt && <button disabled={reviewBusy} onClick={() => void recoverNativeReview("check")}>Check saved offer review</button>}
-    {nativeReview?.canContinue && <button disabled={reviewBusy} onClick={() => void recoverNativeReview("continue")}>Continue saved offer review</button>}
-    {nativeReview?.canResume && <button disabled={reviewBusy} onClick={() => void recoverNativeReview("resume")}>Resume saved offer review</button>}
-  </section>;
-
-  const decisionRecoveryPanel = decisionCapability && (career || decisionRecoveryCareer) && !decisionResult && (decisionOwnsStage || decisionBusy || nativeDecision === null) && <section className="window" aria-label="Saved decision recovery">
-    <p>Use the latest saved Club Decision before an older weekly or match result.</p>
-    <button disabled={decisionBusy} onClick={() => void recoverNativeDecision("status")}>Refresh decision status</button>
-    {nativeDecision?.canCheckReceipt && <button disabled={decisionBusy} onClick={() => void recoverNativeDecision("check")}>Check saved decision</button>}
-    {nativeDecision?.canContinue && <button disabled={decisionBusy} onClick={() => void recoverNativeDecision("continue")}>Continue saved decision</button>}
-    {nativeDecision?.canResume && <button disabled={decisionBusy} onClick={() => void recoverNativeDecision("resume")}>Resume saved decision</button>}
-  </section>;
-
-  const weeklyRecoveryPanel = activeRecoveryFamily === "weekly" && weeklyCapability && (career || weeklyRecoveryCareer) && nativeWeekly?.phase !== "empty" && !weeklyFinanceReport && !(nativeWeekly?.phase === "due" && report) && (
-    <section className="window" aria-label="Saved weekly accounts recovery">
-      <p>Continue the saved weekly accounts before returning to an older match result.</p>
-      <button disabled={processingWeeklyFinances} onClick={() => void recoverNativeWeekly("status")}>Refresh weekly accounts status</button>
-      {nativeWeekly?.phase === "due" && career && <button disabled={processingWeeklyFinances} onClick={() => void processWeeklyFinances()}>Process weekly accounts</button>}
-      {nativeWeekly?.canCheckReceipt && <button disabled={processingWeeklyFinances} onClick={() => void recoverNativeWeekly("check")}>Check saved weekly accounts</button>}
-      {nativeWeekly?.canContinue && <button disabled={processingWeeklyFinances} onClick={() => void recoverNativeWeekly("continue")}>Continue saved weekly accounts</button>}
-      {nativeWeekly?.canResume && <button disabled={processingWeeklyFinances} onClick={() => void recoverNativeWeekly("resume")}>Resume saved weekly accounts</button>}
+  const localPending = snapshot?.pendingAction ?? library?.pendingAction;
+  const localRecoveryPanel = (localPending || localRefreshRequired.current) && (
+    <section className="window" aria-label="Saved local action recovery">
+      <p>
+        {localPending
+          ? "An interrupted local instruction is saved. It will not run automatically."
+          : "Refresh the native saved state for free before another instruction."}
+      </p>
+      <button
+        disabled={localBusy}
+        onClick={() =>
+          void (careerRef.current || library?.currentCareerID
+            ? restoreSavedOffice()
+            : loadLibrary())
+        }
+      >
+        Refresh local saved state for free
+      </button>
+      {localPending?.canFinish && (
+        <button disabled={localBusy} onClick={() => void finishLocalPending()}>
+          Finish saved local action
+        </button>
+      )}
+      {localPending && !localPending.canFinish && (
+        <p>
+          The original saved instruction is unavailable; its inputs have been
+          preserved.
+        </p>
+      )}
     </section>
   );
-
-  if (status === "SIGN_IN" || registrationState)
-    return (
-      <AuthScreen
-        mode={authMode}
-        setMode={setAuthMode}
-        onSubmit={authenticate}
-        status={
-          registrationState
-            ? `Registration: ${registrationState.replaceAll("_", " ")}. Check your email, then await administrator approval.`
-            : "Access is restricted to approved managers."
-        }
-      />
-    );
-
-  if ((!football || !career) && view === "store" && catalogue)
-    return (
-      <main className={appClass}>
-        <TopBar
-          title="THE GAFFER"
-          subtitle="Load game credit store"
-          credits={credits}
-          onLogout={() => void logout()}
-        />
-        <StatusLine status={status} />
-        <CommerceStore
-          catalogue={catalogue}
-          career={null}
-          checkout={checkout}
-        />
-        <button
-          className="text-button save-room-return"
-          onClick={() => {
-            setView("dashboard");
-            window.location.hash = "";
-            setStatus("");
-          }}
-        >
-          ← RETURN TO SAVE ROOM
-        </button>
-      </main>
-    );
-
   if (!football || !career)
     return (
       <main className={appClass}>
@@ -3448,11 +2274,27 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
         <StatusLine status={status} />
         <section className="window">
           <WindowTitle number="01" title="Saved careers" />
-          {decisionRecoveryPanel}
-          {weeklyRecoveryPanel}
-      {reviewRecoveryPanel}
-          {loadCapability && <p role="status">{loadBusy ? "Checking saved load…" : !nativeLoad ? "Saved-load recovery unavailable. Refresh the save room to retry." : nativeLoad.phase === "empty" ? "Choose Load career to start an ordinary load." : nativeLoad.reason ?? "An existing saved load must be resolved before another load."}</p>}
-          {loadCapability && <button className="secondary" disabled={loadBusy} onClick={() => void loadLibrary()}>Refresh save room</button>}
+          {localRecoveryPanel}
+          {!local && (
+            <p>
+              The native local game is unavailable. No server connection is
+              used.
+            </p>
+          )}
+          {localFailure?.code === "nativeIdentityRequired" && local && (
+            <button
+              onClick={() => void local.nativeSignIn().catch(showLocalFailure)}
+            >
+              Sign in with Apple
+            </button>
+          )}
+          <button
+            className="secondary"
+            disabled={!local || localBusy}
+            onClick={() => void loadLibrary()}
+          >
+            Refresh local save room for free
+          </button>
           {careers.length === 0 && !status && (
             <div className="empty-state">
               <strong>NO CAREERS FOUND</strong>
@@ -3467,66 +2309,55 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
                 <dl className="career-save-meta">
                   <div>
                     <dt>LAST SAVED</dt>
-                    <dd>{lastSavedLabel(item.last_saved_at)}</dd>
+                    <dd>Unknown</dd>
                   </div>
                   <div>
-                    <dt>CAREER POINT</dt>
+                    <dt>
+                      {library?.currentCareerID === item.id
+                        ? "NEXT-DATE CAREER WEEK"
+                        : "SAVED CALENDAR WEEK"}
+                    </dt>
                     <dd>
                       SEASON {item.season} / WEEK {item.game_week}
                     </dd>
                   </div>
                 </dl>
-                <span>
-                  {item.recovery_status === "healthy"
-                    ? "✓ AUTOSAVE VERIFIED"
-                    : "⚠ RECOVERED SAVE"}
-                </span>
-                <span>{item.manual_saves.length}/5 MANUAL SLOTS</span>
+                <p>
+                  Current-save storage · named slots and deletion are
+                  unavailable.
+                </p>
                 <div className="career-actions">
-                  {deleteConfirmationId === item.id ? (
-                    <>
-                      <button
-                        className="danger"
-                        disabled={deletingCareerId === item.id}
-                        onClick={() => void deleteCareer(item)}
-                      >
-                        {deletingCareerId === item.id
-                          ? "DELETING…"
-                          : "CONFIRM DELETE"}
-                      </button>
-                      <button
-                        className="secondary"
-                        disabled={deletingCareerId === item.id}
-                        onClick={() => {
-                          setDeleteConfirmationId(null);
-                          setStatus("");
-                        }}
-                      >
-                        CANCEL
-                      </button>
-                    </>
-                  ) : (
-                    <>
-                      {loadCapability ? <>
-                        {nativeLoad?.phase === "empty" ? <button disabled={loadBusy || !credits} onClick={() => void loadAction(item, "begin")}>Load career · {credits?.unlimited ? "unlimited" : "1 credit"}</button> : null}
-                        {nativeLoad?.careerID === item.id && nativeLoad.canCheckReceipt ? <button disabled={loadBusy} onClick={() => void loadAction(item, "check")}>Check saved load</button> : null}
-                        {nativeLoad?.careerID === item.id && nativeLoad.canContinue ? <button disabled={loadBusy} onClick={() => void loadAction(item, "continue")}>Continue to career</button> : null}
-                        {nativeLoad?.careerID === item.id && nativeLoad.canResume ? <button disabled={loadBusy} onClick={() => void loadAction(item, "resume")}>Resume saved career</button> : null}
-                      </> : <button disabled>LOAD UNAVAILABLE</button>}
-                      <button
-                        className="secondary"
-                        onClick={() => void manualSave(item)}
-                      >
-                        SAVE COPY
-                      </button>
-                      <button
-                        className="danger"
-                        onClick={() => void deleteCareer(item)}
-                      >
-                        DELETE
-                      </button>
-                    </>
+                  <button
+                    disabled={
+                      !library?.capabilities.loadCareer ||
+                      localBusy ||
+                      localRefreshRequired.current
+                    }
+                    onClick={() => void openCareer(item)}
+                  >
+                    Load career · 1 local credit
+                  </button>
+                  {library?.currentCareerID === item.id && (
+                    <button
+                      disabled={
+                        !library.capabilities.resumeCurrent || localBusy
+                      }
+                      onClick={() => void restoreSavedOffice()}
+                    >
+                      Resume current career for free
+                    </button>
                   )}
+                  <button
+                    disabled={
+                      library?.currentCareerID !== item.id ||
+                      !library?.capabilities.currentSave ||
+                      localBusy ||
+                      localRefreshRequired.current
+                    }
+                    onClick={() => void manualSave(item)}
+                  >
+                    SAVE CURRENT
+                  </button>
                 </div>
               </article>
             ))}
@@ -3562,8 +2393,11 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
                 aria-pressed={careerStartMode === "choose"}
                 onClick={() => {
                   setCareerStartMode("choose");
-                  setCareerCountry("Europe");
-                  setCareerLeague("Euro Super League");
+                  setCareerCountry(
+                    careerSetup?.countryOptions.find((v) => v.playable)
+                      ?.optionID ?? "",
+                  );
+                  setCareerLeague("");
                   setCareerClub("");
                 }}
               >
@@ -3574,11 +2408,8 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
             {careerStartMode === "quick" && (
               <div className="quick-start-result" role="status">
                 <small>YOUR APPOINTMENT</small>
-                <strong>{careerClub}</strong>
-                <span>
-                  Premier League ·{" "}
-                  {reputationLabel(selectedCareerClub?.reputation)}
-                </span>
+                <strong>{selectedCareerClub?.label}</strong>
+                <span>{selectedCareerClub?.division}</span>
                 <button type="button" onClick={chooseQuickStart}>
                   PICK AGAIN
                 </button>
@@ -3591,23 +2422,19 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
                   <select
                     value={careerCountry}
                     onChange={(event) => {
-                      const country = event.target.value;
-                      const firstLeague = careerSetup?.leagues.find(
-                        (league) => league.country === country,
-                      );
-                      setCareerCountry(country);
-                      setCareerLeague(firstLeague?.name ?? "");
+                      setCareerCountry(event.target.value);
+                      setCareerLeague("");
                       setCareerClub("");
                     }}
                   >
-                    {careerSetup?.countries.map((country) => (
+                    <option value="">Choose country…</option>
+                    {careerSetup?.countryOptions.map((country) => (
                       <option
+                        key={country.optionID}
+                        value={country.optionID}
                         disabled={!country.playable}
-                        key={country.code}
-                        value={country.name}
                       >
-                        {country.name}
-                        {country.playable ? "" : " · coming later"}
+                        {country.label}
                       </option>
                     ))}
                   </select>
@@ -3621,8 +2448,11 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
                       setCareerClub("");
                     }}
                   >
+                    <option value="">Choose league…</option>
                     {countryLeagues.map((league) => (
-                      <option key={league.name}>{league.name}</option>
+                      <option key={league} value={league}>
+                        {league}
+                      </option>
                     ))}
                   </select>
                 </label>
@@ -3634,32 +2464,61 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
                     onChange={(event) => setCareerClub(event.target.value)}
                   >
                     <option value="">Select your club…</option>
-                    {countryLeagues
-                      .find(({ name }) => name === careerLeague)
-                      ?.clubs.map((club) => (
-                        <option key={club.name} value={club.name}>
-                          {club.name} · {reputationLabel(club.reputation)}
+                    {careerSetup?.clubOptions
+                      .filter(
+                        (club) =>
+                          club.division === careerLeague &&
+                          (club.countryOptionID === careerCountry ||
+                            (club.kind === "customName" &&
+                              club.countryOptionID === null)),
+                      )
+                      .map((club) => (
+                        <option
+                          key={club.optionID}
+                          value={club.optionID}
+                          disabled={!club.playable}
+                        >
+                          {club.label}
                         </option>
                       ))}
                   </select>
                 </label>
+                {selectedCareerClub?.kind === "customName" && (
+                  <label>
+                    CUSTOM CLUB NAME
+                    <input
+                      required
+                      maxLength={128}
+                      value={customClubName}
+                      onChange={(event) =>
+                        setCustomClubName(event.target.value)
+                      }
+                    />
+                  </label>
+                )}
                 {selectedCareerClub && (
-                  <p className="career-club-reputation" role="status">
-                    {selectedCareerClub.name} · {careerCountry} ·{" "}
-                    {selectedCareerClub.league} ·{" "}
-                    <strong>
-                      {reputationLabel(selectedCareerClub.reputation)}{" "}
-                      reputation
-                    </strong>
+                  <p>
+                    {selectedCareerClub.label} · {selectedCareerClub.division}
                   </p>
                 )}
               </div>
             )}
-            <button disabled={!careerClub}>START CAREER</button>
+            <button
+              disabled={
+                !selectedCareerClub?.playable ||
+                !library?.capabilities.createCareer ||
+                localBusy ||
+                localRefreshRequired.current ||
+                (selectedCareerClub.kind === "customName" &&
+                  !customClubName.trim())
+              }
+            >
+              START CAREER
+            </button>
           </form>
         </section>
         <footer className="key-legend">
-          <span>APPROVED MANAGERS ONLY</span>
+          <span>LOCAL CAREERS · NATIVE STORAGE</span>
           <span>ENTER SELECT</span>
           <span>R RETRY</span>
         </footer>
@@ -3681,11 +2540,13 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
   const seasonReviewDestination =
     report && matchCompletedSeason(report) ? "season-review" : "office";
   const pendingRenewalDecisions =
-    economy?.squad_contracts.filter((player) => player.is_owned && player.age >= 18 && player.renewal.expired)
-      .length ?? 0;
+    economy?.squad_contracts.filter(
+      (player) => player.is_owned && player.age >= 18 && player.renewal.expired,
+    ).length ?? 0;
   const pendingTrialistReviews =
-    living?.youth.trialists.filter((trialist) => trialist.review_pending === true)
-      .length ?? 0;
+    living?.youth.trialists.filter(
+      (trialist) => trialist.review_pending === true,
+    ).length ?? 0;
 
   const managedClubPlayed =
     report !== null &&
@@ -3709,15 +2570,36 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     void processWeeklyFinances();
   }
 
-  function continueFromFinance() {
-    if (!weeklyFinanceReport) return;
-    if (weeklyFinanceReport.computerTransfers.length > 0) {
-      setMatchDayStage("transfers");
+  async function continueFromFinance() {
+    const source = snapshotRef.current;
+    if (
+      !source?.capabilities.acknowledgeWeekly ||
+      source.pendingAction ||
+      localBusyRef.current
+    )
       return;
+    const ledger = source.weekly ? mapLocalWeekly(source.weekly) : null;
+    const result = await runLocalSnapshot((api, origin) =>
+      api.acknowledgeLocalWeekly(
+        origin,
+        source.career.id,
+        source.accountRevision,
+      ),
+    );
+    if (
+      result &&
+      ledger &&
+      ledger.computerTransfers.length > 0 &&
+      snapshotRef.current === result
+    ) {
+      setWeeklyFinanceReport(ledger);
+      if (result.presentation?.kind === "full")
+        setReport(result.presentation.report);
+      setMatchDayStage("transfers");
+      setView("report");
+      window.location.hash = `/career/${result.career.id}/report`;
     }
-    void continueAfterFinance(seasonReviewDestination);
   }
-
   const completedAssistantReport =
     (matchDayStage === "assistant" ||
       (matchDayStage === "newspaper" && compactPostMatch)) &&
@@ -3802,6 +2684,13 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
   }
 
   function finishMatchReview() {
+    if (
+      snapshotRef.current?.continuation !== "office" ||
+      snapshotRef.current.pendingAction
+    ) {
+      unavailableLocalAction();
+      return;
+    }
     setReport(null);
     setPostMatchAccountsProcessed(false);
     if (!weeklyCapability) setWeeklyFinanceReport(null); // Retain the acknowledged ledger after leaving its presentation.
@@ -3835,11 +2724,15 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
   }
 
   const nextPostMatchDestinationLabel =
-    pendingTrialistReviews > 0
-      ? "TRIALIST REVIEW"
-      : seasonReviewDestination === "season-review"
-        ? "SEASON REVIEW"
-        : "MANAGER OFFICE";
+    snapshot?.continuation === "requiredChoices"
+      ? snapshot.capabilities.keepOffersOpen
+        ? "TRANSFER INBOX"
+        : "CLUB DECISIONS"
+      : pendingTrialistReviews + pendingRenewalDecisions > 0
+        ? "CLUB DECISIONS"
+        : seasonReviewDestination === "season-review"
+          ? "SEASON REVIEW"
+          : "MANAGER OFFICE";
   const performanceDestinationLabel = report
     ? report.competition === football.club.division
       ? "LEAGUE TABLE"
@@ -3854,140 +2747,164 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
   const matchReviewAction = {
     label: processingWeeklyFinances
       ? "BALANCING THE BOOKS…"
-      : playerManagerDismissed || compactPostMatch || postMatchAccountsProcessed
-        ? "CONTINUE · MANAGER OFFICE →"
-        : `CONTINUE · ${performanceDestinationLabel} →`,
+      : snapshot?.capabilities.processWeekly
+        ? "CONTINUE · WEEKLY ACCOUNTS →"
+        : playerManagerDismissed ||
+            compactPostMatch ||
+            postMatchAccountsProcessed
+          ? "CONTINUE · MANAGER OFFICE →"
+          : `CONTINUE · ${performanceDestinationLabel} →`,
     onContinue: continueFromMatchReview,
-    disabled: processingWeeklyFinances || processingLivingCommand,
+    disabled:
+      localBusy ||
+      localRefreshRequired.current ||
+      processingWeeklyFinances ||
+      processingLivingCommand,
   };
   const nextRequiredAction: {
     label: string;
     onContinue: () => void;
     disabled?: boolean;
-  } | null =
-    reviewCapability && activeRecoveryFamily === "review" && nativeReview && !reviewResult
-      ? { label: nativeReview.canResume ? "RESUME SAVED OFFER REVIEW →" : nativeReview.canContinue ? "CONTINUE SAVED OFFER REVIEW →" : nativeReview.canCheckReceipt ? "CHECK SAVED OFFER REVIEW →" : "REFRESH OFFER REVIEW STATUS →", onContinue: () => void recoverNativeReview(nativeReview.canResume ? "resume" : nativeReview.canContinue ? "continue" : nativeReview.canCheckReceipt ? "check" : "status"), disabled: reviewBusy }
-      : decisionCapability && decisionOwnsStage && !decisionResult
+  } | null = localPending
+    ? {
+        label: localPending.canFinish
+          ? "FINISH SAVED LOCAL ACTION →"
+          : "SAVED LOCAL ACTION UNAVAILABLE",
+        onContinue: () => void finishLocalPending(),
+        disabled: localBusy || !localPending.canFinish,
+      }
+    : localRefreshRequired.current
       ? {
-          label: nativeDecision.canResume ? "RESUME SAVED DECISION →" : nativeDecision.canContinue ? "CONTINUE SAVED DECISION →" : nativeDecision.canCheckReceipt ? "CHECK SAVED DECISION →" : "REFRESH DECISION STATUS →",
-          onContinue: () => void recoverNativeDecision(nativeDecision.canResume ? "resume" : nativeDecision.canContinue ? "continue" : nativeDecision.canCheckReceipt ? "check" : "status"), disabled: decisionBusy,
+          label: "REFRESH LOCAL SAVED STATE →",
+          onContinue: () => void restoreSavedOffice(),
+          disabled: localBusy,
         }
-      : activeRecoveryFamily === "weekly" && weeklyCapability && nativeWeekly && nativeWeekly.phase !== "empty" && !weeklyFinanceReport && !(nativeWeekly.phase === "due" && report)
-      ? {
-          label: nativeWeekly.canResume ? "RESUME SAVED WEEKLY ACCOUNTS →" : nativeWeekly.canContinue ? "CONTINUE SAVED WEEKLY ACCOUNTS →" : nativeWeekly.canCheckReceipt ? "CHECK SAVED WEEKLY ACCOUNTS →" : nativeWeekly.phase === "due" ? "PROCESS WEEKLY ACCOUNTS →" : "REFRESH WEEKLY ACCOUNTS STATUS →",
-          onContinue: () => { if (nativeWeekly.phase === "due") void processWeeklyFinances(); else void recoverNativeWeekly(nativeWeekly.canResume ? "resume" : nativeWeekly.canContinue ? "continue" : nativeWeekly.canCheckReceipt ? "check" : "status"); },
-          disabled: processingWeeklyFinances,
-        }
-      : activeRecoveryFamily === "match" && matchCapability && nativeMatch && nativeMatch.phase !== "empty" && !report && !savedMatchSummary
-      ? {
-          label: nativeMatch.canResume ? "RESUME SAVED MATCH →" : nativeMatch.canContinue ? "VIEW SAVED RESULT →" : nativeMatch.canCheckReceipt ? "CHECK SAVED MATCH →" : "REFRESH SAVED MATCH STATUS →",
-          onContinue: () => void recoverNativeMatch(nativeMatch.canResume ? "resume" : nativeMatch.canContinue ? "continue" : nativeMatch.canCheckReceipt ? "check" : "status"),
-          disabled: processingMatchSubmission,
-        }
-      : matchDayStage === "none" && matchCapability && continueStep === "transfer-offers"
-      ? reviewCapability && nativeReview?.phase === "due" && economy && reviewInboxValid(economy)
-        ? { label: "REVIEW TRANSFER INBOX →", onContinue: () => { setMarketSection("offers"); navigate("market"); }, disabled: reviewBusy }
-        : { label: "TRANSFER INBOX REVIEW UNAVAILABLE", onContinue: () => setStatus("Transfer inbox review is unavailable in this build."), disabled: true }
-      : matchDayStage === "none"
-      ? {
-          label: processingPreseasonWeek
-            ? `SAVING · ${processingPreseasonWeek.toUpperCase()}…`
-            : `CONTINUE · ${continueActionLabel.toUpperCase()} →`,
-          onContinue: continueCareer,
-          disabled:
-            processingLivingCommand ||
-            processingEconomyCommand ||
-            (view === "team" &&
-              continueStep === "next-match" &&
-              !(
-                nextFixture?.watchable_final &&
-                ![nextFixture.home_club, nextFixture.away_club].includes(
-                  football.club.name,
-                )
-              ) &&
-              lineupIssues(football.squad.players, starting, bench, formation)
-                .length > 0),
-        }
-      : matchDayStage === "newspaper" && report
-        ? managedClubPlayed && !compactPostMatch
+      : matchDayStage === "none" && snapshot?.capabilities.processWeekly
+        ? {
+            label: "CONTINUE · WEEKLY ACCOUNTS →",
+            onContinue: () => void processWeeklyFinances(),
+            disabled: localBusy,
+          }
+        : matchDayStage === "none" && continueStep === "transfer-offers"
           ? {
-              label: "CONTINUE · ASSISTANT'S SQUAD REPORT →",
-              onContinue: () => setMatchDayStage("assistant"),
+              label: "REVIEW TRANSFER INBOX →",
+              onContinue: () => {
+                setMarketSection("offers");
+                navigate("market");
+              },
+              disabled: localBusy || !snapshot?.capabilities.keepOffersOpen,
             }
-          : {
-              ...matchReviewAction,
-              onContinue: managedClubPlayed
-                ? continueFromAssistantReport
-                : continueFromMatchReview,
-            }
-        : ["league-table", "european-results"].includes(matchDayStage) && report
-          ? {
-              label: processingWeeklyFinances
-                ? "BALANCING THE BOOKS…"
-                : "CONTINUE · WEEKLY FINANCES →",
-              onContinue: () => void processWeeklyFinances(),
-              disabled: processingWeeklyFinances,
-            }
-          : matchDayStage === "finance" && weeklyFinanceReport
+          : matchDayStage === "none"
             ? {
-                label:
-                  weeklyFinanceReport.computerTransfers.length > 0
-                    ? "CONTINUE · TRANSFER ROUND-UP →"
-                    : `CONTINUE · ${nextPostMatchDestinationLabel} →`,
-                onContinue: continueFromFinance,
+                label: `CONTINUE · ${continueActionLabel.toUpperCase()} →`,
+                onContinue: continueCareer,
+                disabled:
+                  localBusy ||
+                  continueStep === "career" ||
+                  processingLivingCommand ||
+                  processingEconomyCommand ||
+                  (view === "team" &&
+                    continueStep === "next-match" &&
+                    !(
+                      nextFixture?.watchable_final &&
+                      ![nextFixture.home_club, nextFixture.away_club].includes(
+                        football.club.name,
+                      )
+                    ) &&
+                    lineupIssues(
+                      football.squad.players,
+                      starting,
+                      bench,
+                      formation,
+                    ).length > 0),
               }
-            : matchDayStage === "transfers" && weeklyFinanceReport
-              ? {
-                  label: `CONTINUE · ${nextPostMatchDestinationLabel} →`,
-                  onContinue: () =>
-                    void continueAfterFinance(seasonReviewDestination),
-                }
-              : matchDayStage === "trialists" && living
+            : matchDayStage === "newspaper" && report
+              ? managedClubPlayed && !compactPostMatch
                 ? {
-                    label:
-                      pendingTrialistReviews + pendingRenewalDecisions > 0
-                        ? "REVIEW CLUB DECISIONS TO CONTINUE"
-                        : trialistReviewDestination === "season-review"
-                          ? "CONTINUE · SEASON REVIEW →"
-                          : "CONTINUE · MANAGER OFFICE →",
-                    onContinue: () => {
-                      if (trialistReviewDestination === "office")
-                        finishMatchReview();
-                      else setMatchDayStage(trialistReviewDestination);
-                    },
-                    disabled:
-                      pendingTrialistReviews + pendingRenewalDecisions > 0 ||
-                      processingLivingCommand ||
-                      processingEconomyCommand,
+                    label: "CONTINUE · ASSISTANT'S SQUAD REPORT →",
+                    onContinue: () => setMatchDayStage("assistant"),
                   }
-                : matchDayStage === "assistant"
+                : {
+                    ...matchReviewAction,
+                    onContinue: managedClubPlayed
+                      ? continueFromAssistantReport
+                      : continueFromMatchReview,
+                  }
+              : ["league-table", "european-results"].includes(matchDayStage) &&
+                  report
+                ? {
+                    label: processingWeeklyFinances
+                      ? "BALANCING THE BOOKS…"
+                      : "CONTINUE · WEEKLY FINANCES →",
+                    onContinue: () => void processWeeklyFinances(),
+                    disabled: processingWeeklyFinances,
+                  }
+                : matchDayStage === "finance" && weeklyFinanceReport
                   ? {
-                      ...matchReviewAction,
-                      onContinue: continueFromAssistantReport,
+                      label:
+                        weeklyFinanceReport.computerTransfers.length > 0
+                          ? "CONTINUE · TRANSFER ROUND-UP →"
+                          : `CONTINUE · ${nextPostMatchDestinationLabel} →`,
+                      onContinue: continueFromFinance,
+                      disabled:
+                        localBusy ||
+                        localRefreshRequired.current ||
+                        !snapshot?.capabilities.acknowledgeWeekly,
                     }
-                  : matchDayStage === "season-review" && report?.season_review
+                  : matchDayStage === "transfers" && weeklyFinanceReport
                     ? {
-                        label:
-                          !seasonReviewMovementsVisible &&
-                          seasonReviewMovements.length > 0
-                            ? "CONTINUE · PROMOTIONS & RELEGATIONS →"
-                            : `CONTINUE · SEASON ${report.season_review.next_season} →`,
-                        onContinue: () => {
-                          if (
-                            !seasonReviewMovementsVisible &&
-                            seasonReviewMovements.length > 0
-                          ) {
-                            setSeasonReviewMovementsVisible(true);
-                            return;
-                          }
-                          setSeasonReviewMovementsVisible(false);
-                          setMatchDayStage("season-launch");
-                          setStatus(
-                            `Season ${report.season_review!.next_season} begins with a refreshed transfer budget.`,
-                          );
-                        },
+                        label: `CONTINUE · ${nextPostMatchDestinationLabel} →`,
+                        onContinue: () =>
+                          void continueAfterFinance(seasonReviewDestination),
                       }
-                    : null;
+                    : matchDayStage === "trialists" && living
+                      ? {
+                          label:
+                            pendingTrialistReviews + pendingRenewalDecisions > 0
+                              ? "REVIEW CLUB DECISIONS TO CONTINUE"
+                              : trialistReviewDestination === "season-review"
+                                ? "CONTINUE · SEASON REVIEW →"
+                                : "CONTINUE · MANAGER OFFICE →",
+                          onContinue: () => {
+                            if (trialistReviewDestination === "office")
+                              finishMatchReview();
+                            else setMatchDayStage(trialistReviewDestination);
+                          },
+                          disabled:
+                            pendingTrialistReviews + pendingRenewalDecisions >
+                              0 ||
+                            processingLivingCommand ||
+                            processingEconomyCommand,
+                        }
+                      : matchDayStage === "assistant"
+                        ? {
+                            ...matchReviewAction,
+                            onContinue: continueFromAssistantReport,
+                          }
+                        : matchDayStage === "season-review" &&
+                            report?.season_review
+                          ? {
+                              label:
+                                !seasonReviewMovementsVisible &&
+                                seasonReviewMovements.length > 0
+                                  ? "CONTINUE · PROMOTIONS & RELEGATIONS →"
+                                  : `CONTINUE · SEASON ${report.season_review.next_season} →`,
+                              onContinue: () => {
+                                if (
+                                  !seasonReviewMovementsVisible &&
+                                  seasonReviewMovements.length > 0
+                                ) {
+                                  setSeasonReviewMovementsVisible(true);
+                                  return;
+                                }
+                                setSeasonReviewMovementsVisible(false);
+                                setMatchDayStage("season-launch");
+                                setStatus(
+                                  `Season ${report.season_review!.next_season} begins with a refreshed transfer budget.`,
+                                );
+                              },
+                            }
+                          : null;
   function continueRequiredStep() {
     if (!nextRequiredAction || nextRequiredAction.disabled) return;
     if (archivedNeutralReport) {
@@ -3997,16 +2914,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     nextRequiredAction.onContinue();
   }
 
-  postMatchContinueAction.current =
-    (nextRequiredAction ? continueRequiredStep : null) ??
-    (matchDayStage === "season-launch" && report?.season_completed
-      ? continueFromSeasonLaunch
-      : null);
-
-  const nextRequiredActionLabel =
-    postMatchAutoContinueStart === null || postMatchContinueCountdown === null
-      ? nextRequiredAction?.label
-      : `${nextRequiredAction?.label} · AUTO ${postMatchContinueCountdown}`;
+  const nextRequiredActionLabel = nextRequiredAction?.label;
 
   if (historicalSeason) {
     return (
@@ -4036,26 +2944,48 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
         onLogout={() => void logout()}
       />
       <StatusLine status={status} />
-      {decisionRecoveryPanel}
-      {weeklyRecoveryPanel}
-      {reviewRecoveryPanel}
-      {decisionResult && <section className="window" aria-label="Saved Club Decision outcome"><h2>Club Decision saved</h2><p>{decisionResult.contract_outcome?.message ?? `Academy outcome: ${decisionResult.academy_outcome}`}</p><p>{decisionResult.expired_contract_count} expired contracts · {decisionResult.pending_academy_review_count} academy reviews remaining.</p></section>}
-      {activeRecoveryFamily === "match" && matchCapability && !report && !savedMatchSummary && nativeMatch?.phase !== "empty" && <section className="window" aria-label="Saved match recovery">
-        <p>Only free saved-match recovery is available until the existing outcome is resolved.</p>
-        <button disabled={processingMatchSubmission} onClick={() => void recoverNativeMatch("status")}>Refresh saved match status</button>
-        {nativeMatch?.canCheckReceipt && <button disabled={processingMatchSubmission} onClick={() => void recoverNativeMatch("check")}>Check saved match</button>}
-        {nativeMatch?.canContinue && <button disabled={processingMatchSubmission} onClick={() => void recoverNativeMatch("continue")}>View saved result</button>}
-        {nativeMatch?.canResume && <button disabled={processingMatchSubmission} onClick={() => void recoverNativeMatch("resume")}>Resume saved match</button>}
-      </section>}
-      {savedMatchSummary && <section className="window" aria-label="Saved match summary">
-        <WindowTitle number="01" title="Saved match summary" />
-        <p>The original highlight replay is unavailable. This is the saved score and commentary.</p>
-        <h2>{savedMatchSummary.home_club} {savedMatchSummary.home_goals}–{savedMatchSummary.away_goals} {savedMatchSummary.away_club}</h2>
-        <p>{savedMatchSummary.competition} · {savedMatchSummary.fixture_date}</p>
-        {savedMatchSummary.penalties && <p>Penalties {savedMatchSummary.penalties.home}–{savedMatchSummary.penalties.away}</p>}
-        {weeklyCapability && <button disabled={processingWeeklyFinances} onClick={() => void processWeeklyFinances()}>Continue · weekly accounts</button>}
-        <ol>{savedMatchSummary.timeline.map((action) => <li key={action.action_id}>{action.minute}′ {action.commentary}</li>)}</ol>
-      </section>}
+      {localRecoveryPanel}
+      {savedMatchSummary && (
+        <section className="window" aria-label="Saved match summary">
+          <WindowTitle number="01" title="Saved match summary" />
+          <p>
+            The original highlight replay is unavailable. This is the saved
+            score and commentary.
+          </p>
+          <h2>
+            {savedMatchSummary.home_club} {savedMatchSummary.home_goals}–
+            {savedMatchSummary.away_goals} {savedMatchSummary.away_club}
+          </h2>
+          <p>
+            {savedMatchSummary.competition} · {savedMatchSummary.fixture_date}
+          </p>
+          {savedMatchSummary.penalties && (
+            <p>
+              Penalties {savedMatchSummary.penalties.home}–
+              {savedMatchSummary.penalties.away}
+            </p>
+          )}
+          {weeklyCapability && (
+            <button
+              disabled={
+                processingWeeklyFinances ||
+                !snapshot?.capabilities.processWeekly ||
+                localRefreshRequired.current
+              }
+              onClick={() => void processWeeklyFinances()}
+            >
+              Continue · weekly accounts
+            </button>
+          )}
+          <ol>
+            {savedMatchSummary.timeline.map((action) => (
+              <li key={action.action_id}>
+                {action.minute}′ {action.commentary}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       {!matchInProgress &&
         archivedNeutralReport &&
@@ -4244,7 +3174,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
                 continueToPreview={continueFromSeasonLaunch}
                 continueLabel={
                   report?.season_completed
-                    ? `CONTINUE → MANAGER OFFICE${postMatchContinueCountdown === null ? "" : ` · AUTO ${postMatchContinueCountdown}`}`
+                    ? "CONTINUE → MANAGER OFFICE"
                     : undefined
                 }
               />
@@ -4272,7 +3202,12 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
                   : undefined
               }
               back={() => setMatchDayStage("none")}
-              processing={processingMatchSubmission}
+              processing={
+                processingMatchSubmission ||
+                localBusy ||
+                !snapshot?.capabilities.playFirstFriendly ||
+                localRefreshRequired.current
+              }
             />
           )}
           {matchDayStage === "lineups" && report && (
@@ -4487,7 +3422,12 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
               formation={formation}
               economyCommand={economyCommand}
               livingCommand={livingCommand}
-              processing={decisionBusy || processingLivingCommand || processingEconomyCommand}
+              localCapabilities={snapshot?.capabilities}
+              processing={
+                decisionBusy ||
+                processingLivingCommand ||
+                processingEconomyCommand
+              }
             />
           )}
           {matchDayStage === "assistant" && completedAssistantReport && (
@@ -4522,6 +3462,12 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
                       club_name: club,
                     })
                   }
+                  playDisabled={
+                    localBusy ||
+                    localRefreshRequired.current ||
+                    !snapshot?.capabilities.playFirstFriendly
+                  }
+                  jobsDisabled
                   onPlay={() => void playNextMatch()}
                 />
               )}
@@ -4554,6 +3500,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
                   trialistLimit={living?.youth.trialist_limit ?? 10}
                   youthPlayerLimit={living?.youth.under_18_limit ?? 10}
                   trialistCommand={livingCommand}
+                  localCapabilities={snapshot?.capabilities}
                   processingTrialist={processingLivingCommand}
                   withdrawalLocked={
                     economy !== null &&
@@ -4571,6 +3518,12 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
                   assignSubstitute={assignSubstitute}
                   toggleSubstitute={toggleSubstitute}
                   autoSelect={autoSelectTeam}
+                  adviceDisabled={
+                    localBusy ||
+                    !snapshot?.capabilities.teamAdvice ||
+                    formation !== football.club.default_formation ||
+                    localRefreshRequired.current
+                  }
                   formation={formation}
                   setFormation={setFormation}
                   tactics={teamTactics}
@@ -4592,6 +3545,9 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
                   saveDraft={saveDraft}
                   play={() => void playNextMatch()}
                   playDisabled={
+                    localBusy ||
+                    !snapshot?.capabilities.playFirstFriendly ||
+                    localRefreshRequired.current ||
                     summerTraining ||
                     processingLivingCommand ||
                     processingEconomyCommand
@@ -4689,7 +3645,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
                     }))}
                     formation={formation}
                     tactics={teamTactics}
-                    replayOnly={replayReturnStage !== null}
+                    replayOnly={true}
                     onLiveManagementChange={updateLiveMatchManagement}
                     onFinished={() => {
                       setMatchInProgress(false);
@@ -4706,7 +3662,6 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
                       }
                       setMatchDayStage("newspaper");
                       setStatus("Full time · match result saved.");
-                      void refreshMatchSquad(career.id);
                     }}
                   />
                 </MatchReportBoundary>
@@ -4721,8 +3676,11 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
                   formation={formation}
                   economyCommand={economyCommand}
                   livingCommand={livingCommand}
+                  localCapabilities={snapshot?.capabilities}
                   processing={
-                    decisionBusy || processingLivingCommand || processingEconomyCommand
+                    decisionBusy ||
+                    processingLivingCommand ||
+                    processingEconomyCommand
                   }
                 />
               )}
@@ -4731,10 +3689,20 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
                   economy={economy}
                   command={economyCommand}
                   processing={
-                    reviewBusy || decisionBusy || processingLivingCommand || processingEconomyCommand
+                    reviewBusy ||
+                    decisionBusy ||
+                    processingLivingCommand ||
+                    processingEconomyCommand
                   }
                   pendingCommand={pendingEconomyCommand}
-                  reviewOffers={reviewCapability && nativeReview?.phase === "due" && reviewInboxValid(economy) ? () => void recoverNativeReview("begin") : undefined}
+                  localCapabilities={snapshot?.capabilities}
+                  reviewOffers={
+                    snapshot?.capabilities.keepOffersOpen &&
+                    !snapshot.pendingAction &&
+                    !localRefreshRequired.current
+                      ? () => void recoverNativeReview("begin")
+                      : undefined
+                  }
                   reviewBusy={reviewBusy}
                   section={marketSection}
                   setSection={setMarketSection}
@@ -4743,7 +3711,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
                 />
               )}
               {view === "finance" && economy && (
-                <Finance economy={economy} command={economyCommand} />
+                <Finance economy={economy} command={economyCommand} readOnly />
               )}
               {view === "career" && living && (
                 <LivingCareerScreen
@@ -4751,6 +3719,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
                   applyRecoveryPlan={applyRecoveryPlan}
                   living={living}
                   command={livingCommand}
+                  localCapabilities={snapshot?.capabilities}
                   section={livingSection}
                   setSection={setLivingSection}
                   attention={careerAttention}
@@ -4765,12 +3734,11 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
               )}
             </>
           )}
-          {view === "store" && catalogue && (
-            <CommerceStore
-              catalogue={catalogue}
-              career={career}
-              checkout={checkout}
-            />
+          {view === "store" && (
+            <section className="window">
+              <h2>Load game credits</h2>
+              <p>Apple purchases are unavailable in this build.</p>
+            </section>
           )}
         </section>
       </div>
@@ -4836,132 +3804,6 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
         <span>SPACE ASSIGN</span>
         <span>R RETRY</span>
       </footer>
-    </main>
-  );
-}
-
-function CommerceStore({
-  catalogue,
-  career,
-  checkout,
-}: {
-  catalogue: CommerceCatalogue;
-  career: Career | null;
-  checkout: (product: CommerceProduct) => void;
-}) {
-  const money = (minor: number) =>
-    new Intl.NumberFormat("en-GB", {
-      style: "currency",
-      currency: "GBP",
-    }).format(minor / 100);
-
-  return (
-    <div className="commerce-store">
-      <section className="window">
-        <WindowTitle number="10" title="Store" />
-        <p>
-          Load game credits let you open a saved career. Chairman purchases are
-          repeatable and can be used once in a selected career.
-          {career && (
-            <>
-              {" "}
-              Current career: <strong>{career.name}</strong> (
-              {clubName(career.club_name)}).
-            </>
-          )}
-        </p>
-        <p className="store-notice" role="status">
-          Apple purchases are not available in this build. Prices below are web reference prices.
-        </p>
-        <div className="product-grid">
-          {catalogue.products.map((product) => (
-            <article className="product-card" key={product.key}>
-              <h3>{product.name}</h3>
-              {product.cash_minor && (
-                <p>{money(product.cash_minor)} cash injection</p>
-              )}
-              {product.quantity && <p>{product.quantity} career loads</p>}
-              <strong>{money(product.price_minor)}</strong>
-              <button disabled onClick={() => checkout(product)}>
-                APPLE PURCHASES UNAVAILABLE
-              </button>
-            </article>
-          ))}
-        </div>
-        <small>
-          Apple prices and purchase terms will be shown before checkout is enabled.
-        </small>
-      </section>
-    </div>
-  );
-}
-
-function AuthScreen({
-  mode,
-  setMode,
-  onSubmit,
-  status,
-}: {
-  mode: "login" | "register";
-  setMode: (mode: "login" | "register") => void;
-  onSubmit: (event: FormEvent<HTMLFormElement>) => void;
-  status: string;
-}) {
-  return (
-    <main className="retro-app auth-screen">
-      <TopBar
-        title="THE GAFFER"
-        subtitle="Restricted manager access"
-        credits={null}
-      />
-      <section className="window auth-window">
-        <WindowTitle
-          number="00"
-          title={mode === "login" ? "Manager login" : "Registration"}
-        />
-        <p role="status">{status}</p>
-        <form onSubmit={onSubmit}>
-          <label>
-            EMAIL ADDRESS
-            <input name="email" type="email" autoComplete="email" required />
-          </label>
-          <label>
-            PASSWORD
-            <input
-              name="password"
-              type="password"
-              autoComplete={
-                mode === "login" ? "current-password" : "new-password"
-              }
-              minLength={12}
-              required
-            />
-          </label>
-          {mode === "register" && (
-            <label>
-              CONFIRM PASSWORD
-              <input
-                name="password_confirmation"
-                type="password"
-                autoComplete="new-password"
-                minLength={12}
-                required
-              />
-            </label>
-          )}
-          <button>
-            {mode === "login" ? "ENTER OFFICE" : "REQUEST ACCESS"}
-          </button>
-        </form>
-        <button
-          className="text-button"
-          onClick={() => setMode(mode === "login" ? "register" : "login")}
-        >
-          {mode === "login"
-            ? "Need access? Register"
-            : "Already approved? Log in"}
-        </button>
-      </section>
     </main>
   );
 }
@@ -5124,6 +3966,8 @@ function Dashboard({
   viewClub,
   applyForJob,
   onPlay,
+  playDisabled = false,
+  jobsDisabled = false,
 }: {
   openJobInbox: () => void;
   football: Football;
@@ -5136,6 +3980,8 @@ function Dashboard({
   viewClub: (club: string) => void;
   applyForJob: (club: string) => void;
   onPlay: () => void;
+  playDisabled?: boolean;
+  jobsDisabled?: boolean;
 }) {
   const employed = living?.manager.status === "employed";
   const board = living?.board ?? null;
@@ -5261,12 +4107,13 @@ function Dashboard({
                 ? `${nextFixture.date} · ${nextFixture.competition}`
                 : "Season programme complete"}
             </p>
-            <button disabled={!nextFixture} onClick={onPlay}>
+            <button disabled={playDisabled || !nextFixture} onClick={onPlay}>
               GO TO MATCH
             </button>
           </article>
         ) : (
           <AvailableJobs
+            disabled={jobsDisabled}
             living={living}
             viewClub={viewClub}
             applyForJob={applyForJob}
@@ -5479,10 +4326,12 @@ function Dashboard({
 }
 
 function AvailableJobs({
+  disabled = false,
   living,
   viewClub,
   applyForJob,
 }: {
+  disabled?: boolean;
   living: LivingCareer | null;
   viewClub: (club: string) => void;
   applyForJob: (club: string) => void;
@@ -5513,7 +4362,7 @@ function AvailableJobs({
                   VIEW CLUB
                 </button>
                 <button
-                  disabled={activeOffer !== null}
+                  disabled={disabled || activeOffer !== null}
                   onClick={() => applyForJob(club)}
                 >
                   {activeOffer?.club_name === club
@@ -5551,7 +4400,9 @@ function Squad({
   trialistCommand,
   processingTrialist,
   withdrawalLocked,
+  localCapabilities,
 }: {
+  localCapabilities?: LocalSnapshot["capabilities"];
   players: Player[];
   contracts: EconomyPlayer[];
   mainSquadCount: number;
@@ -5673,7 +4524,9 @@ function Squad({
             </p>
           </div>
           <button
-            disabled={trialists.length >= trialistLimit}
+            disabled={
+              Boolean(localCapabilities) || trialists.length >= trialistLimit
+            }
             onClick={() => setAddingTrialist(true)}
           >
             {trialists.length >= trialistLimit
@@ -5761,6 +4614,7 @@ function Squad({
           <h3>PLAYERS ON TRIAL</h3>
           <TrialistRoster
             command={trialistCommand}
+            localCapabilities={localCapabilities}
             processing={processingTrialist}
             showReviewActions
             trialists={trialists}
@@ -5783,13 +4637,18 @@ function Squad({
             close={() => setOpenPlayerKey(null)}
             command={command}
             contractPlayer={openPlayerContract}
+            readOnly={Boolean(localCapabilities)}
             player={openPlayer}
             withdrawalLocked={withdrawalLocked}
             actions={
               <>
                 <button
                   className="secondary"
-                  disabled={movingPlayer || movingReservePlayerToFullMainSquad}
+                  disabled={
+                    Boolean(localCapabilities) ||
+                    movingPlayer ||
+                    movingReservePlayerToFullMainSquad
+                  }
                   onClick={async () => {
                     setMoveError(null);
                     setMovingPlayer(true);
@@ -5958,7 +4817,9 @@ function TrialistRoster({
   command,
   showReviewActions = false,
   youthAtCapacity = false,
+  localCapabilities,
 }: {
+  localCapabilities?: LocalSnapshot["capabilities"];
   trialists: YouthTrialist[];
   processing: boolean;
   command: (command: Record<string, unknown>) => Promise<void>;
@@ -5972,7 +4833,19 @@ function TrialistRoster({
   async function decide(
     operation: "sign-trialist" | "retain-trialist" | "release-trialist",
   ) {
-    if (!selected) return;
+    if (
+      !selected ||
+      processing ||
+      (localCapabilities &&
+        !localCapabilities[
+          operation === "sign-trialist"
+            ? "signTrialist"
+            : operation === "retain-trialist"
+              ? "retainTrialist"
+              : "releaseTrialist"
+        ])
+    )
+      return;
     await command({ operation, trialist_key: selected.trialist_key });
     setSelectedKey(null);
   }
@@ -6039,7 +4912,13 @@ function TrialistRoster({
             {showReviewActions && selected.review_pending && (
               <div className="trialist-review-actions">
                 <button
-                  disabled={processing || youthAtCapacity}
+                  disabled={
+                    processing ||
+                    youthAtCapacity ||
+                    Boolean(
+                      localCapabilities && !localCapabilities.signTrialist,
+                    )
+                  }
                   onClick={() => void decide("sign-trialist")}
                   title={
                     youthAtCapacity
@@ -6052,7 +4931,12 @@ function TrialistRoster({
                 {selected.trial_matches_remaining > 0 && (
                   <button
                     className="secondary"
-                    disabled={processing}
+                    disabled={
+                      processing ||
+                      Boolean(
+                        localCapabilities && !localCapabilities.retainTrialist,
+                      )
+                    }
                     onClick={() => void decide("retain-trialist")}
                   >
                     CONTINUE TRIAL
@@ -6060,7 +4944,12 @@ function TrialistRoster({
                 )}
                 <button
                   className="secondary"
-                  disabled={processing}
+                  disabled={
+                    processing ||
+                    Boolean(
+                      localCapabilities && !localCapabilities.releaseTrialist,
+                    )
+                  }
                   onClick={() => void decide("release-trialist")}
                 >
                   RELEASE
@@ -6407,6 +5296,7 @@ function SeasonSummary({
   );
 }
 function PlayerDossier({
+  readOnly = false,
   player,
   contractPlayer,
   command,
@@ -6414,6 +5304,7 @@ function PlayerDossier({
   actions,
   withdrawalLocked = false,
 }: {
+  readOnly?: boolean;
   player: Player;
   contractPlayer?: EconomyPlayer;
   command: (
@@ -6433,6 +5324,7 @@ function PlayerDossier({
         contractPlayer ? (
           <PlayerContractDetails
             command={command}
+            readOnly={readOnly}
             player={contractPlayer}
             withdrawalLocked={withdrawalLocked}
           />
@@ -6540,10 +5432,12 @@ function PlayerDossier({
 }
 
 function PlayerContractDetails({
+  readOnly = false,
   player,
   command,
   withdrawalLocked = false,
 }: {
+  readOnly?: boolean;
   player: EconomyPlayer;
   command: (
     command: Record<string, unknown>,
@@ -6559,7 +5453,7 @@ function PlayerContractDetails({
     if (submitting || player.age < 18) return;
 
     setFeedback(null);
-    if (listed && withdrawalLocked) {
+    if (readOnly || (listed && withdrawalLocked)) {
       setFeedback(
         "The chairman will not allow withdrawals until the club is back within its overdraft limit.",
       );
@@ -6628,7 +5522,7 @@ function PlayerContractDetails({
       {player.is_owned &&
         (player.age >= 18 ? (
           <button
-            disabled={submitting || (listed && withdrawalLocked)}
+            disabled={readOnly || submitting || (listed && withdrawalLocked)}
             onClick={() => void toggleTransferListing()}
           >
             {submitting
@@ -7926,7 +6820,9 @@ function RoutineDecisions({
   economyCommand,
   livingCommand,
   processing,
+  localCapabilities,
 }: {
+  localCapabilities?: LocalSnapshot["capabilities"];
   economy: Economy;
   living: LivingCareer;
   formation: string;
@@ -7953,6 +6849,7 @@ function RoutineDecisions({
       <fieldset disabled={processing} className="routine-decision-group">
         {renewals.length > 0 ? (
           <Market
+            localCapabilities={localCapabilities}
             decisionsOnly
             economy={{ ...economy, squad_contracts: renewals }}
             command={economyCommand}
@@ -7968,6 +6865,7 @@ function RoutineDecisions({
       </fieldset>
       <fieldset disabled={processing} className="routine-decision-group">
         <TrialistReview
+          localCapabilities={localCapabilities}
           trialists={trialists}
           processing={processing}
           command={livingCommand}
@@ -7985,7 +6883,9 @@ function TrialistReview({
   youthAtCapacity,
   processing,
   command,
+  localCapabilities,
 }: {
+  localCapabilities?: LocalSnapshot["capabilities"];
   trialists: YouthTrialist[];
   youthAtCapacity: boolean;
   processing: boolean;
@@ -8006,6 +6906,7 @@ function TrialistReview({
       ) : (
         <TrialistRoster
           command={command}
+          localCapabilities={localCapabilities}
           processing={processing}
           showReviewActions
           trialists={trialists}
@@ -8176,6 +7077,7 @@ function TeamSelection({
   assignSubstitute,
   toggleSubstitute,
   autoSelect,
+  adviceDisabled = false,
   formation,
   setFormation,
   tactics,
@@ -8196,6 +7098,7 @@ function TeamSelection({
   assignSubstitute: (player: Player, slotIndex: number) => void;
   toggleSubstitute: (player: Player) => void;
   autoSelect: () => void;
+  adviceDisabled?: boolean;
   formation: string;
   setFormation: (value: string) => void;
   tactics: TeamTactics;
@@ -8493,6 +7396,7 @@ function TeamSelection({
         <div className="selection-pitch-column">
           <div className="team-selection-actions" aria-label="Team actions">
             <button
+              disabled={adviceDisabled}
               onClick={() => {
                 autoSelect();
                 setPendingSlot(null);
@@ -11027,6 +9931,7 @@ function TransferShortlist({
 }
 
 function Market({
+  localCapabilities,
   reviewOffers,
   reviewBusy = false,
   decisionsOnly = false,
@@ -11038,6 +9943,7 @@ function Market({
   setSection,
   formation,
 }: {
+  localCapabilities?: import("../platform/localGamePlatform").LocalCareerCapabilities;
   reviewOffers?: () => void;
   reviewBusy?: boolean;
   decisionsOnly?: boolean;
@@ -11161,7 +10067,8 @@ function Market({
     offerKey: string,
     operation: "accept-offer" | "reject-offer",
   ) {
-    if (respondingOfferKeysRef.current.has(offerKey)) return;
+    if (localCapabilities || respondingOfferKeysRef.current.has(offerKey))
+      return;
     respondingOfferKeysRef.current.add(offerKey);
     setRespondingOfferKeys((current) => new Set(current).add(offerKey));
     const updated = await command(
@@ -11187,7 +10094,14 @@ function Market({
     }
   }
   async function submitRenewal() {
-    if (!renewalPlayer || renewalSubmitting) return;
+    if (
+      !renewalPlayer ||
+      renewalSubmitting ||
+      (localCapabilities &&
+        (!localCapabilities.renewExpiredPlayer ||
+          !renewalPlayer.renewal.expired))
+    )
+      return;
     setRenewalSubmitting(true);
     const updated = await command({
       operation: "renew",
@@ -11214,10 +10128,19 @@ function Market({
   }
 
   async function confirmPlayerRelease() {
-    if (!releasePlayer || releaseSubmitting) return;
+    if (
+      !releasePlayer ||
+      releaseSubmitting ||
+      (localCapabilities &&
+        (!localCapabilities.releaseExpiredPlayer ||
+          !releasePlayer.renewal.expired))
+    )
+      return;
     setReleaseSubmitting(true);
     const updated = await command({
-      operation: "release-player",
+      operation: localCapabilities
+        ? "release-expired-player"
+        : "release-player",
       player_key: releasePlayer.selection_key,
     });
     setReleaseSubmitting(false);
@@ -11461,6 +10384,10 @@ function Market({
             <button
               key={item}
               aria-pressed={section === item}
+              disabled={
+                Boolean(localCapabilities) &&
+                !["contracts", "offers"].includes(item)
+              }
               onClick={() => setSection(item)}
             >
               {item === "free" ? "FREE AGENTS" : item.toUpperCase()}
@@ -11630,6 +10557,11 @@ function Market({
               disabled={
                 processing ||
                 renewalSubmitting ||
+                Boolean(
+                  localCapabilities &&
+                  (!localCapabilities.renewExpiredPlayer ||
+                    !renewalPlayer.renewal.expired),
+                ) ||
                 renewalOutcome?.status === "agreed" ||
                 renewalOutcome?.status === "failed" ||
                 renewalOutcome?.status === "released" ||
@@ -11649,7 +10581,13 @@ function Market({
               renewalOutcome?.status !== "agreed" && (
                 <button
                   className="danger-button"
-                  disabled={renewalSubmitting}
+                  disabled={
+                    renewalSubmitting ||
+                    Boolean(
+                      localCapabilities &&
+                      !localCapabilities.releaseExpiredPlayer,
+                    )
+                  }
                   onClick={() => {
                     setReleasePlayer(renewalPlayer);
                     setRenewalPlayer(null);
@@ -11735,7 +10673,13 @@ function Market({
             <button
               className="danger-button"
               disabled={
+                processing ||
                 releaseSubmitting ||
+                Boolean(
+                  localCapabilities &&
+                  (!localCapabilities.releaseExpiredPlayer ||
+                    !releasePlayer.renewal.expired),
+                ) ||
                 releasePlayer.release_cost_minor_units >
                   economy.finance.available_transfer_funds_minor_units
               }
@@ -13188,6 +12132,14 @@ function Market({
                       {player.age >= 18 && (
                         <>
                           <button
+                            disabled={
+                              processing ||
+                              Boolean(
+                                localCapabilities &&
+                                (!localCapabilities.renewExpiredPlayer ||
+                                  !player.renewal.expired),
+                              )
+                            }
                             onClick={() => {
                               setAmount(
                                 player.renewal.minimum_weekly_wage_minor_units,
@@ -13202,7 +12154,10 @@ function Market({
                               : "OFFER CONTRACT"}
                           </button>
                           <button
-                            disabled={player.listed && listingWithdrawalLocked}
+                            disabled={
+                              Boolean(localCapabilities) ||
+                              (player.listed && listingWithdrawalLocked)
+                            }
                             onClick={() =>
                               void command({
                                 operation: player.listed
@@ -13222,6 +12177,14 @@ function Market({
                       )}
                       <button
                         className="danger-button"
+                        disabled={
+                          processing ||
+                          Boolean(
+                            localCapabilities &&
+                            (!localCapabilities.releaseExpiredPlayer ||
+                              !player.renewal.expired),
+                          )
+                        }
                         onClick={() => setReleasePlayer(player)}
                       >
                         RELEASE
@@ -13243,12 +12206,29 @@ function Market({
             Review your bids together. Keeping an offer open does not approve a
             sale. Return to Offers whenever you want to decide.
           </p>
-          <button disabled={!reviewOffers || reviewBusy} onClick={reviewOffers}>{reviewBusy ? "Saving offer review…" : reviewOffers ? "Keep offers open & return to office" : "OFFER REVIEW UNAVAILABLE"}</button>
-          <p>{reviewOffers ? "Keep every offer pending and save that you reviewed this inbox. No sale or rejection is made." : "Transfer inbox review is unavailable for this saved stage. No offer has been accepted or rejected."}</p>
+          <button disabled={!reviewOffers || reviewBusy} onClick={reviewOffers}>
+            {reviewBusy
+              ? "Saving offer review…"
+              : reviewOffers
+                ? "Keep offers open & return to office"
+                : "OFFER REVIEW UNAVAILABLE"}
+          </button>
+          <p>
+            {reviewOffers
+              ? "Keep every offer pending and save that you reviewed this inbox. No sale or rejection is made."
+              : "Transfer inbox review is unavailable for this saved stage. No offer has been accepted or rejected."}
+          </p>
           <div className="market-grid">
             {economy.incoming_offers.map((offer) => (
               <article key={offer.offer_key}>
-                <small>{offer.status.toUpperCase()}{offer.reviewed === true ? " · REVIEWED" : offer.status === "pending" ? " · NOT REVIEWED" : ""}</small>
+                <small>
+                  {offer.status.toUpperCase()}
+                  {offer.reviewed === true
+                    ? " · REVIEWED"
+                    : offer.status === "pending"
+                      ? " · NOT REVIEWED"
+                      : ""}
+                </small>
                 <h3>{offer.club_name}</h3>
                 <h4>{offer.player_name}</h4>
                 {offer.interest_reason && (
@@ -13338,6 +12318,7 @@ function Market({
                     )}
                     <button
                       disabled={
+                        Boolean(localCapabilities) ||
                         respondingOfferKeys.has(offer.offer_key) ||
                         resolvedOfferKeys.has(offer.offer_key)
                       }
@@ -13349,6 +12330,7 @@ function Market({
                     </button>
                     <button
                       disabled={
+                        Boolean(localCapabilities) ||
                         respondingOfferKeys.has(offer.offer_key) ||
                         resolvedOfferKeys.has(offer.offer_key)
                       }
@@ -13370,9 +12352,11 @@ function Market({
 }
 
 function Finance({
+  readOnly = false,
   economy,
   command,
 }: {
+  readOnly?: boolean;
   economy: Economy;
   command: (
     command: Record<string, unknown>,
@@ -13408,6 +12392,7 @@ function Finance({
 
   async function submitAllocation(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (readOnly) return;
     setAllocationError("");
     const updated = await command(
       {
@@ -13530,7 +12515,7 @@ function Finance({
             {allocationError}
           </p>
         )}
-        <button disabled={!allocationValid} type="submit">
+        <button disabled={readOnly || !allocationValid} type="submit">
           {allocationDirection === "transfer-to-wage"
             ? "INCREASE WAGE BUDGET"
             : "INCREASE TRANSFER BUDGET"}
@@ -13659,6 +12644,7 @@ function DevelopmentPlanner({
           className="filter-bar"
           onSubmit={(event) => {
             event.preventDefault();
+            if (processing) return;
             void command({
               operation: "set-development-plan",
               player_key: playerKey,
@@ -13780,7 +12766,9 @@ function LivingCareerScreen({
   clearAttention,
   openSeasonSquad,
   viewClub,
+  localCapabilities,
 }: {
+  localCapabilities?: LocalSnapshot["capabilities"];
   players: Player[];
   applyRecoveryPlan: (plan: RecoveryPlan) => boolean;
   living: LivingCareer;
@@ -13901,7 +12889,7 @@ function LivingCareerScreen({
               key={`${living.manager.club_name}-${living.season}`}
               development={living.development}
               command={command}
-              processing={processing}
+              processing={processing || Boolean(localCapabilities)}
             />
           )}
           <div className="youth-trialist-header">
@@ -13913,6 +12901,7 @@ function LivingCareerScreen({
             <button
               disabled={
                 processing ||
+                Boolean(localCapabilities) ||
                 living.youth.trialists.length >= living.youth.trialist_limit
               }
               onClick={() => setAddingTrialist(true)}
@@ -13924,6 +12913,7 @@ function LivingCareerScreen({
           </div>
           <TrialistRoster
             command={command}
+            localCapabilities={localCapabilities}
             processing={processing}
             showReviewActions
             trialists={living.youth.trialists}
@@ -13935,7 +12925,7 @@ function LivingCareerScreen({
             <AddTrialistDialog
               close={() => setAddingTrialist(false)}
               command={command}
-              processing={processing}
+              processing={processing || Boolean(localCapabilities)}
             />
           )}
         </>
@@ -13978,7 +12968,7 @@ function LivingCareerScreen({
                   players={players}
                   objective={living.board.objective}
                   apply={applyRecoveryPlan}
-                  processing={processing}
+                  processing={processing || Boolean(localCapabilities)}
                 />
               </>
             )}
@@ -14019,7 +13009,7 @@ function LivingCareerScreen({
                 <input
                   type="checkbox"
                   checked={living.job_search.considering_moves !== false}
-                  disabled={processing}
+                  disabled={processing || Boolean(localCapabilities)}
                   onChange={(event) =>
                     void command({
                       operation: "set-job-interest",
@@ -14068,6 +13058,7 @@ function LivingCareerScreen({
                   VIEW CLUB
                 </button>
                 <button
+                  disabled={Boolean(localCapabilities)}
                   onClick={() =>
                     void command({
                       operation: "respond-approach",
@@ -14081,6 +13072,7 @@ function LivingCareerScreen({
                 </button>
                 <button
                   className="secondary"
+                  disabled={Boolean(localCapabilities)}
                   onClick={() =>
                     void command({
                       operation: "respond-approach",
@@ -14098,6 +13090,7 @@ function LivingCareerScreen({
             <AvailableJobs
               living={living}
               viewClub={viewClub}
+              disabled={Boolean(localCapabilities)}
               applyForJob={(club) =>
                 void command({ operation: "apply-job", club_name: club })
               }
@@ -14198,7 +13191,9 @@ function LivingCareerScreen({
               />
             </label>
             <button
-              disabled={living.stadium.project !== null}
+              disabled={
+                Boolean(localCapabilities) || living.stadium.project !== null
+              }
               onClick={() =>
                 void command({ operation: "request-stadium", capacity })
               }

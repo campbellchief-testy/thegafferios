@@ -30,7 +30,7 @@
     {
       "path": "PlayerGame.tsx",
       "sha256": "c650687fed7d1d5e9c4933efabb0028c1a61dfd09a2ba6788ab4f02ed49d86d1",
-      "runtime_sha256": "a252e5f9bce665fea1645be18a4692bc035fd1723f3166f6277d538235a7806e",
+      "runtime_sha256": "88cbe7f7cf692179f96ce87bcc771f6f2b5ea4e2241ea8eddcf41ccc9a4d83d3",
       "status": "adapted",
       "adaptations": [
         "Replace module-local fetch/CSRF/document.cookie with an injected request boundary and enforce read-only routing inside the actual component even for a raw provider.",
@@ -47,7 +47,9 @@
         "Native stage status reads are serialized because all three actors share nonblocking journal admission; original view/identity fences are checked between awaits before any next action or atomic UI stage commit. No retry or submission added.",
         "THIRD-FRIENDLY-020D: extend actual Continue/kickoff correlated-pair checks with only(-2,3), choosing explicit beginThird; existing first/second dispatches, real renderer, serialized stage status reads and all recovery/view/financial guards remain unchanged.",
         "FOURTH-FRIENDLY-022: add only correlated(-1,4) kickoff/Continue and explicit beginFourth. Fourth preview/direct kickoff and Continue remain blocked by pending incoming offers unless reviewed is exactly boolean true (including absent or malformed flags). Earlier optional-offer behavior, serial statuses and all original continuation/epoch/view/financial fences remain unchanged.",
-        "OFFER-REVIEW-023: explicit typed Keep offers open action/recovery only; no offer flags locally changed. Serialized review+Decision+weekly+match status with pending-any-family/current-source authority; actual strict six-field receipt-attributed review followed by version-bracketed seven projections/fresh wallet and original view/epoch/generation fences. Existing real Offers cards, fourth inbox guard and renderer preserved; latest source weekly outranks historical review, no automatic review/POST/key/accept/reject/sale."
+        "OFFER-REVIEW-023: explicit typed Keep offers open action/recovery only; no offer flags locally changed. Serialized review+Decision+weekly+match status with pending-any-family/current-source authority; actual strict six-field receipt-attributed review followed by version-bracketed seven projections/fresh wallet and original view/epoch/generation fences. Existing real Offers cards, fourth inbox guard and renderer preserved; latest source weekly outranks historical review, no automatic review/POST/key/accept/reject/sale.",
+        "LOCAL-CONTROLLER010: production local platform uses owned opaque UUID career handles and native-supplied setup/complete public models through exact local typed actions. Remove remote request/session/receipt hydration, generic writers, checkout and postmatch countdown; official native Apple identity only. Native account/blob revisions and originating native/view epochs fence replies and durable draftScope namespaces UI drafts. Current-save-only metadata displays unknown timestamps, no named slots/deletion. Existing source Office, XI/preview, full Retro report, distinct compact summary, actual weekly ledger/one explicit acknowledgement/AI roundup and required choice screens are retained; unsupported controls are capability-disabled. App shell adds only a local platform render branch. Native assembled captures/runtime and independent QA remain acceptance gates.",
+        "LOCAL-CONTROLLER010 actual-capture follow-up: native keepOffersOpen eligibility opens the real inbox from opening Office as well as required-choice continuation, without a write on navigation. Actual public club finances remains the existing Record model. Shared local adapter rejects requested-career reply mismatch before revisions/UI adoption; no create/resume/finish target is invented."
       ]
     },
     {

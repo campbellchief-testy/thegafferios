@@ -1,3 +1,4 @@
+import type { LocalGamePlatform } from "./localGamePlatform";
 import type { NativeOfferReview } from "./nativeOfferReview";
 import type { NativeClubDecisions } from "./nativeClubDecisions";
 import type { NativeWeeklyAccounts } from "./nativeWeeklyAccounts";
@@ -9,7 +10,7 @@ export type PlayerRequest = <T>(
   path: string,
   init?: RequestInit,
 ) => Promise<{ data: T }>;
-export type PlayerGamePlatform = Readonly<{
+export type LegacyPlayerGamePlatform = Readonly<{
   connection: "unconfigured" | "read-only";
   request: PlayerRequest;
   careerLoad?: NativeCareerLoad;
@@ -18,12 +19,15 @@ export type PlayerGamePlatform = Readonly<{
   clubDecisions?: NativeClubDecisions;
   offerReview?: NativeOfferReview;
 }>;
+export type PlayerGamePlatform =
+  | LegacyPlayerGamePlatform
+  | Readonly<{ connection: "local"; local: LocalGamePlatform }>;
 export type InjectedPlayerRequest = (
   path: string,
   init?: RequestInit,
 ) => Promise<unknown>;
 
-export const disconnectedPlayerGame: PlayerGamePlatform = Object.freeze({
+export const disconnectedPlayerGame: LegacyPlayerGamePlatform = Object.freeze({
   connection: "unconfigured",
   request: async () => {
     throw new ApiRequestError(
@@ -47,7 +51,7 @@ const readRoutes = [
 // Only explicit adapters can make reads; no native credential mechanism or mutation is enabled by this port.
 export function createReadOnlyPlayerGame(
   request: InjectedPlayerRequest,
-): PlayerGamePlatform {
+): LegacyPlayerGamePlatform {
   return Object.freeze({
     connection: "read-only",
     async request<T>(path: string, init?: RequestInit): Promise<{ data: T }> {
