@@ -29,11 +29,16 @@ final class NativeWeeklyContinuation {
     private let file: AtomicJournalFile
     private let scope: JournalScope
     private let careerID: Int
-    init(directory: URL,scope: JournalScope,careerID: Int) throws {
+    private let retainedSourceMatchOperationID: String?
+    init(directory: URL,scope: JournalScope,careerID: Int,retainedSourceMatchOperationID: String? = nil) throws {
         guard JournalScope.validID(careerID) else { throw JournalFailure.invalidIntent }
+        if let retainedSourceMatchOperationID { guard WeeklyIntent.validUUID(retainedSourceMatchOperationID) else { throw JournalFailure.invalidIntent } }
         self.scope = scope; self.careerID = careerID
+        self.retainedSourceMatchOperationID = retainedSourceMatchOperationID
         // 16MiB receipt + submission/metadata, base64 twice, fits below32MiB. No generic file limit changes.
-        file = try AtomicJournalFile(root:directory,key:"weekly-result-v1-" + scope.storageKey + "-career-\(careerID)",maximumBytes:32 * 1024 * 1024)
+        let key = retainedSourceMatchOperationID.map { "weekly-cycle-v1-" + scope.storageKey + "-\(careerID)-" + journalSHA256(Data($0.utf8)) }
+            ?? "weekly-result-v1-" + scope.storageKey + "-career-\(careerID)"
+        file = try AtomicJournalFile(root:directory,key:key,maximumBytes:32 * 1024 * 1024)
     }
     private func read() throws -> NativeWeeklySource? {
         guard let data = try file.read() else { return nil }
@@ -49,7 +54,8 @@ final class NativeWeeklyContinuation {
                   try MatchJSON.integer(object["revision"],min:1,max:MatchJSON.max - 1) == record.revision,
                   try MatchJSON.integer(object["expectedAcknowledgementRevision"],min:2,max:MatchJSON.max - 1) == record.expectedAcknowledgementRevision else { throw JournalFailure.corrupt }
             let intent = try WeeklyIntent(scope:scope,careerID:careerID,sourceMatchOperationID:record.sourceMatchOperationID,inputJSON:record.submission)
-            guard intent.digest == record.digest,intent.submissionJSON == record.submission else { throw JournalFailure.corrupt }
+            guard intent.digest == record.digest,intent.submissionJSON == record.submission,
+                  retainedSourceMatchOperationID == nil || retainedSourceMatchOperationID == intent.sourceMatchOperationID else { throw JournalFailure.corrupt }
             let receipt = try WeeklyReceipt(data:record.receipt,matching:intent)
             guard receipt.completed else { throw JournalFailure.corrupt }
             if record.phase == .acknowledged {
@@ -69,9 +75,29 @@ final class NativeWeeklyContinuation {
         try file.replace(encoder.encode(Envelope(payload:payload,checksum:journalSHA256(payload))))
     }
     func snapshot() throws -> NativeWeeklySource? { try file.locked { try read() } }
+    func copyValidatedLegacy(from legacy:NativeWeeklyContinuation) throws -> NativeWeeklySource? {
+        guard retainedSourceMatchOperationID != nil,legacy.retainedSourceMatchOperationID == nil,legacy.scope == scope,legacy.careerID == careerID else { throw JournalFailure.mismatchedIntent }
+        let copied:(Data,NativeWeeklySource)? = try legacy.file.locked {
+            guard let source = try legacy.read(),let bytes = try legacy.file.read() else { return nil };return (bytes,source)
+        }
+        guard let(bytes,source) = copied else { return nil }
+        guard source.intent.sourceMatchOperationID == retainedSourceMatchOperationID else { throw JournalFailure.mismatchedIntent }
+        return try file.locked {
+            if let old = try read() {
+                guard old.intent == source.intent,old.receipt == source.receipt else { throw JournalFailure.corrupt }
+                if old.phase == .acknowledged {
+                    guard source.phase != .acknowledged || old.acknowledgementRevision == source.acknowledgementRevision else { throw JournalFailure.corrupt };return old
+                }
+                if old == source { return old }
+                guard source.expectedAcknowledgementRevision >= old.expectedAcknowledgementRevision else { throw JournalFailure.corrupt }
+            }
+            try file.replace(bytes)
+            guard let result = try read() else { throw JournalFailure.persistenceFailed };return result
+        }
+    }
     func stage(intent:WeeklyIntent,observation:WeeklyObservation) throws {
         try file.locked {
-            guard intent.scope == scope,intent.careerID == careerID,observation.receipt.completed,
+            guard intent.scope == scope,intent.careerID == careerID,(retainedSourceMatchOperationID == nil || retainedSourceMatchOperationID == intent.sourceMatchOperationID),observation.receipt.completed,
                   observation.revision >= 1,observation.revision < MatchJSON.max - 1 else { throw JournalFailure.mismatchedIntent }
             let receipt = try WeeklyReceipt(data:observation.receipt.rawJSON,matching:intent)
             let old = try read()
