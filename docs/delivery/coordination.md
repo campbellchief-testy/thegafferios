@@ -16,7 +16,7 @@
 
 Each commit uses a concrete subject and descriptive body stating the changed behavior, requirement/task IDs, validation and material limitations. Before every commit confirm the repository/worktree and intended diff. Verify commit creation and clean intended file state; distinguish a local commit from a remote push. The user's standing instruction requires commits; it does not itself require publishing or deployment.
 
-## Current integrated status — checkpoint024
+## Current integrated status — checkpoint025
 
 **Controlled two-cycle simulator GUI and normal completed-outcome restart PASS** on actual installed source7db183c, immutable backend13be5b8. [Coordinator observations/screenshots](../qa/native-gui024-journey.md), [independent audit](../qa/native-gui024-independent-review.md) and sanitized evidence distinguish initial9faa fresh-load UI500/weekly-unverified (server correctly499/head2) from corrected7db free recovery. Serialization fix ce0189b→9d50fd4 and [independent review](../qa/native-status-serialization-review.md) precede the observed native retest; no repeated paid Load.
 
@@ -26,11 +26,19 @@ Normal terminate/relaunch used actual native Keychain AccountRestore → Resume 
 
 The earlier locked-screen gate is superseded only for this controlled happy path. Synthetic provider is not liveApple/signing; pending native network/process faults, reinstall/discovery, physical devices, accessibility/performance, MySQL concurrency and wider football/game families remain open. No full milestone or complete JOURNEY001 variant matrix is accepted. Backlog progress metadata is updated without changing61 task IDs or183 acceptance criteria.
 
+## Pending-match process boundary — verified bounded proof
+
+Actual [pending021 proof](../qa/pending-match021-http-proof.md) and [independent audit](../qa/pending-match021-actual-independent-review.md) are committed (source4b2254d, proofa68a1d6→5b6fe63, QAba07612→65754ae). Two independent fixtures, six native executables, three actual SIGKILLs and100 relay calls preserve the original native command identity. Before-forward: one physical match attempt/zero upstream forwards, head2/wallet499, still unknown across restarts. After-commit: one attempt/one forward/valid200 withheld268008bytes, head3, latest explicit acknowledgement then honest free compact recovery. Stale/pre-Check Resume/Confirm,503/malformed/view/account/outsider guards and clean teardown passed; one500 grant and499 remain. No automatic retry or new key.
+
+Actual execution is attributed to the iOS/coordinator actor; independent QA audited source, artifacts/counters/process exits and sanitized extraction without rerunning. Memory credentials plus fresh authentication in separate executables do not prove installed-app pending-outcome/Keychain-fault recovery.001 stopped on a missing ignored frontend artifact before any fixture command;002 passed before-forward and after-commit negatives then found a harness outsider-bootstrap omission. One reviewed test-only call corrected it before full003PASS. No production defect or lost-response full-frame reconstruction is claimed.
+
 ## Active next delivery and preserved ownership
 
-- Backend020A additive unwired helper c9bab16 independently passed55/102 and goldens, QA integratedcfc28f4.020B exact runtime contract passed; source validation now passed new7/185 and affected96/918 plus legacy2/151/compiler; final exact candidate QA/commit remains a separate gate. Only isolated thirdfriendly020 changes; current GUI backend13be5b8 stays immutable.
-- Pending021 exact six test-only proof files0259d52→1b426dd and sourceQA8dc99db→4f5d2bd are committed. Corrected standalone compile and independent7 relay tests pass; actual HTTP/SIGKILL process proof is still queued after the backend validation window. Existing root wire files/GUI fixtures untouched. Actual chosen backend checkout must be verified clean13be with physical matching-lock/autoload/dependencies, not trusted by directory name.
-- Root owns current GUI evidence and preserved fixtures18817/18801. Commit every completed code/fix/QA slice; no push, deployment or final release. Select new native/client football widening only after exact backend contract/runtime evidence, keeping previous cycle history and all-family pending authority.
+Backend020A unwired helperc9bab16 and020B runtime0317b7c are committed in their isolated web branch. Independent runtime QA893bba5→78408f5 passed new7/185 and4compiler6tsc; existing96/918 andlegacy2/151 remain developer-attributed. Third admission requires the exact current financial head from prior SECOND source, explicit exhausted-academy choice, original owned immutable receipts and old history. Actual third HTTP/native/UI/MySQL gates remain separate.
+
+Backend THIRD-HTTP contract preparation is active in isolated gaffer-thirdproof020 from78408f5, targeting pinned0317b7c. New proof-tool scope preserves root's two-cycle/signedwire/GUI files and requires explicit release10→third11/weekly12, actualCSRF/ownership/history/nonce/no-debit proof. Native020C is READ-ONLY contract preparation: strict prior-3/round2 humanaway→target-2/round3 humanhome/dateleague−14, count2indexed history, currentfinancial/localack/witness/pending/view fences. Native/client implementation waits actual thirdHTTPQAcommit; no range-only guard widening.
+
+Current GUI backend13be5b8, saved Office18817 and older18801 remain untouched. Commit every completed code/fix/QA slice; no push/deploy/release.61 task IDs/183 criteria and199 frozen references are unchanged. Continue remaining scoped device/provider/installed-pending/reinstall/accessibility/performance/football-family gates without treating these bounded proofs as whole-game acceptance.
 
 ## Approved dependency audit — owned release gate
 

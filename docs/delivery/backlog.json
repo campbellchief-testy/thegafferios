@@ -292,7 +292,15 @@
           "../qa/full-game-port-review.md",
           "../qa/session-004-checkset.md"
         ],
-        "whole_task_accepted": false
+        "whole_task_accepted": false,
+        "checkpoint025": {
+          "verified_scope": "Actual Foundation pending-match proof003:6executables3SIGKILL100relaycalls,onephysicalattempt each/0-or-1forward,samekey/no retry,latestexplicitack/freecompact499. Independent source/evidence audit, not installed-app pending/Keychainfault/device/fullvariant acceptance.",
+          "evidence": [
+            "../qa/pending-match021-http-proof.md",
+            "../qa/pending-match021-actual-independent-review.md"
+          ],
+          "whole_task_accepted": false
+        }
       }
     },
     {
@@ -533,6 +541,14 @@
           "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
           "evidence": [
             "../qa/native-gui024-journey.md"
+          ],
+          "whole_task_accepted": false
+        },
+        "checkpoint025": {
+          "verified_scope": "Actual Foundation pending-match proof003:6executables3SIGKILL100relaycalls,onephysicalattempt each/0-or-1forward,samekey/no retry,latestexplicitack/freecompact499. Independent source/evidence audit, not installed-app pending/Keychainfault/device/fullvariant acceptance.",
+          "evidence": [
+            "../qa/pending-match021-http-proof.md",
+            "../qa/pending-match021-actual-independent-review.md"
           ],
           "whole_task_accepted": false
         }
@@ -836,6 +852,14 @@
           "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
           "evidence": [
             "../qa/native-gui024-journey.md"
+          ],
+          "whole_task_accepted": false
+        },
+        "checkpoint025": {
+          "verified_scope": "Actual Foundation pending-match proof003:6executables3SIGKILL100relaycalls,onephysicalattempt each/0-or-1forward,samekey/no retry,latestexplicitack/freecompact499. Independent source/evidence audit, not installed-app pending/Keychainfault/device/fullvariant acceptance.",
+          "evidence": [
+            "../qa/pending-match021-http-proof.md",
+            "../qa/pending-match021-actual-independent-review.md"
           ],
           "whole_task_accepted": false
         }
@@ -1248,6 +1272,14 @@
           "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
           "evidence": [
             "../qa/native-gui024-journey.md"
+          ],
+          "whole_task_accepted": false
+        },
+        "checkpoint025": {
+          "verified_scope": "Actual Foundation pending-match proof003:6executables3SIGKILL100relaycalls,onephysicalattempt each/0-or-1forward,samekey/no retry,latestexplicitack/freecompact499. Independent source/evidence audit, not installed-app pending/Keychainfault/device/fullvariant acceptance.",
+          "evidence": [
+            "../qa/pending-match021-http-proof.md",
+            "../qa/pending-match021-actual-independent-review.md"
           ],
           "whole_task_accepted": false
         }

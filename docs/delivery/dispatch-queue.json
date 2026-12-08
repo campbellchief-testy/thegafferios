@@ -1,6 +1,6 @@
 {
   "standing_authorization": "Commit every delivery slice and keep coordinating/developing across M0-M9; final launch remains separately authorized.",
-  "integration_baseline": "5b40a923f8d96d99e5e712fd3cc3e2a65170fba4",
+  "integration_baseline": "65754ae16d6f9419e90804fde8bf769ea4c77db1",
   "packets": [
     {
       "id": "FOUNDATION-001",
@@ -852,8 +852,9 @@
     "native_wire": "87 actual root checks and final audit committed804f7f5; synthetic/memory store; no UI/pending response loss",
     "paired_build": "Current corrected7db183c build/install726cd027..21assets verified; native GUI now actuallyobserved. Earlier9faaUIRED preserved, correctedfreeGREEN passed.",
     "backend020A": "Active additive UNWIRED third helper after contract QA; current production project still rejects-2",
-    "pending_match021": "Source0259d52/sourceQA committed; actualHTTP/processproof queued after backendwindow",
+    "pending_match021": "COMMITTED actual003 proof5b6fe63/independentQA65754ae:6process3SIGKILL100calls0/1forwards/samekey/no retry/latestexplicitackfreecompact,499. Foundation/freshauth not installedappKeychainfault.",
     "native_GUI": "Controlled actual7db183c two-cycle GUI+normalcompletedKeychainrestart PASS, sourceevidence/auditpackaging; head10/499/0queues,7rowhashes/28journals/16retainedfiles unchanged; no fullvariant/release acceptance",
-    "backend020B": "Developer validation7/185+96/918+legacy2/151/compiler passed, finalcandidateQA/commit next"
+    "backend020B": "Runtime0317b7c/independentQA78408f5 committed, thirdactualHTTPcontractactive; no actualthirdnative/UI pass",
+    "third_native": "020C read-only contractactive, implementation waits thirdHTTPQAcommit"
   }
 }

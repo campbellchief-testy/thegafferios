@@ -118,6 +118,8 @@ Acceptance criteria:
 **Status:** In progress · **QA case:** TEST-007<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §§1,3,11; [The_Gaffer_iOS_Visual_and_Highlight_Spec.md](../The_Gaffer_iOS_Visual_and_Highlight_Spec.md) §§5,11; [native-macos-ios-packaging-migration-plan.md](../../native-macos-ios-packaging-migration-plan.md) N1.1,N1.2,N1.5
 
+**Checkpoint025 bounded evidence:** [Actual pending-match process proof](../qa/pending-match021-http-proof.md) and [independent audit](../qa/pending-match021-actual-independent-review.md) pass6executables/3SIGKILL/same-intent receipt-gated recovery with499/no retry. Foundation/fresh authentication evidence does not close installed-app pending, Keychain-fault, device or full variant criteria.
+
 Acceptance criteria:
 
 1. **AC1:** Platform boundaries own credentials, ordinary preferences/cache, lifecycle, links and diagnostics; schema-versioned presentation state cannot become a source of scores, money or career authority.
@@ -219,6 +221,8 @@ Acceptance criteria:
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §§3,5,11; [The_Gaffer_iOS_Visual_and_Highlight_Spec.md](../The_Gaffer_iOS_Visual_and_Highlight_Spec.md) §11; [The_Gaffer_iOS_Delivery_Plan.md](../The_Gaffer_iOS_Delivery_Plan.md) §5
 
 **Checkpoint024 bounded evidence:** [Actual native two-cycle GUI and completed-outcome restart](../qa/native-gui024-journey.md) passed on controlled source7db183c; existing paid load recovered free, final Office0/0/499/head10. Synthetic Apple; full task/device/pending-fault/provider/wider-family gates remain open.
+
+**Checkpoint025 bounded evidence:** [Actual pending-match process proof](../qa/pending-match021-http-proof.md) and [independent audit](../qa/pending-match021-actual-independent-review.md) pass6executables/3SIGKILL/same-intent receipt-gated recovery with499/no retry. Foundation/fresh authentication evidence does not close installed-app pending, Keychain-fault, device or full variant criteria.
 
 Acceptance criteria:
 
@@ -347,6 +351,8 @@ Acceptance criteria:
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §7; [native-macos-ios-packaging-migration-plan.md](../../native-macos-ios-packaging-migration-plan.md) N6.1; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) The match viewer
 
 **Checkpoint024 bounded evidence:** [Actual native two-cycle GUI and completed-outcome restart](../qa/native-gui024-journey.md) passed on controlled source7db183c; existing paid load recovered free, final Office0/0/499/head10. Synthetic Apple; full task/device/pending-fault/provider/wider-family gates remain open.
+
+**Checkpoint025 bounded evidence:** [Actual pending-match process proof](../qa/pending-match021-http-proof.md) and [independent audit](../qa/pending-match021-actual-independent-review.md) pass6executables/3SIGKILL/same-intent receipt-gated recovery with499/no retry. Foundation/fresh authentication evidence does not close installed-app pending, Keychain-fault, device or full variant criteria.
 
 Acceptance criteria:
 
@@ -517,6 +523,8 @@ Acceptance criteria:
 **Sources:** [The_Gaffer_iOS_Delivery_Plan.md](../The_Gaffer_iOS_Delivery_Plan.md) P3/P4/P7; §§3–5; [The_Gaffer_Agentic_Development_Team.md](../The_Gaffer_Agentic_Development_Team.md) §§5–6
 
 **Checkpoint024 bounded evidence:** [Actual native two-cycle GUI and completed-outcome restart](../qa/native-gui024-journey.md) passed on controlled source7db183c; existing paid load recovered free, final Office0/0/499/head10. Synthetic Apple; full task/device/pending-fault/provider/wider-family gates remain open.
+
+**Checkpoint025 bounded evidence:** [Actual pending-match process proof](../qa/pending-match021-http-proof.md) and [independent audit](../qa/pending-match021-actual-independent-review.md) pass6executables/3SIGKILL/same-intent receipt-gated recovery with499/no retry. Foundation/fresh authentication evidence does not close installed-app pending, Keychain-fault, device or full variant criteria.
 
 Acceptance criteria:
 
