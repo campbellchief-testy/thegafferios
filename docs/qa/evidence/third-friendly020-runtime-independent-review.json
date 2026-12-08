@@ -1,0 +1,98 @@
+{
+  "status": "PASS: bounded isolated third-friendly backend runtime",
+  "checkout": "/Users/lukecampbell/.codex/worktrees/gaffer-thirdfriendly020/thegafferweb",
+  "base": "c9bab1609e2a9ad2b9d0b2a2509973d60bf772db",
+  "files_before_and_after": [
+    {
+      "path": "web/backend/app/Application/Careers/NextFriendlyAdmission.php",
+      "sha256": "86513fd4ae4073dfaa6de0f7933c93878f9bdf26f24d9b2185bd53062f604d22"
+    },
+    {
+      "path": "web/backend/app/Application/Careers/PlayMatchService.php",
+      "sha256": "04830411a9a55cb2edf1d9b0702ce08fcebd451b00f445f74ab9e432ecf83c7e"
+    },
+    {
+      "path": "web/backend/app/Application/Careers/MatchReceiptService.php",
+      "sha256": "5ee823678d944b780adc9e269ccfe32b82b006d8aa6bc4b1df9cf1f8a0c9da13"
+    },
+    {
+      "path": "web/backend/app/Application/Careers/WeeklyAccountsReceiptService.php",
+      "sha256": "9c2a6d85e3f675aa57eecf59f840ac1f7ee66d4944b24cb6a6d8913ed5422649"
+    },
+    {
+      "path": "web/contracts/openapi.json",
+      "sha256": "dfa5c06d5f6e7d87555e1f2b6bfe13042b3cdc13131c5f08cb9fc070dce2ee43"
+    },
+    {
+      "path": "web/frontend/src/api/generated.ts",
+      "sha256": "18162059ec403b99ba1c8af08cf11dbe18f4ee7616ec4e4c0a7411d769ba63f3"
+    },
+    {
+      "path": "web/backend/tests/Feature/Api/V1/ThirdFriendlyControllerTest.php",
+      "sha256": "fd068d9e4e30e8eba3923d4cd47815d3ee2815ecf88637dae50b7f9b271b92db"
+    },
+    {
+      "path": "web/tools/test_generate_openapi_types.py",
+      "sha256": "de321959b7b0955dac74ed2f5825fd47447d99eadf79285c8dc4ef7bf7eee885"
+    },
+    {
+      "path": "web/contracts/third-friendly-intent-vectors.json",
+      "sha256": "7d6bf5a064fe5aaae1e0c4ad682f78b9fd671eb0b5787f1dba32527ba09ccee8"
+    },
+    {
+      "path": "web/docs/runbooks/third-friendly-runtime.md",
+      "sha256": "3ce1f6d4c403c818551576cb532979728b2ef85bd2160051e01e716786967da8"
+    }
+  ],
+  "independent_checks": [
+    {
+      "command": "LOG_CHANNEL=null php vendor/bin/phpunit --do-not-cache-result tests/Feature/Api/V1/ThirdFriendlyControllerTest.php",
+      "cwd": "/Users/lukecampbell/.codex/worktrees/gaffer-thirdfriendly020/thegafferweb/web/backend",
+      "exit_code": 0,
+      "tests": 7,
+      "assertions": 185,
+      "duration_ms": 26139
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 web/tools/test_generate_openapi_types.py NullableApiTypesTest.test_keyed_second_friendly_inputs_preserve_canonical_shape_and_exclude_later_families NullableApiTypesTest.test_keyed_tactics_reject_arrays_while_legacy_tactics_keep_existing_shape NullableApiTypesTest.test_actual_match_receipt_vectors_and_nonterminal_response_compile NullableApiTypesTest.test_current_friendly_and_optional_tactical_payloads_compile",
+      "cwd": "/Users/lukecampbell/.codex/worktrees/gaffer-thirdfriendly020/thegafferweb",
+      "exit_code": 0,
+      "tests": 4,
+      "tsc_invocations": 6,
+      "seconds": 1.198
+    },
+    {
+      "name": "canonical Python preimage",
+      "sha256": "45ee555989f6ad2c4aa9e70c445ee5f02cd0784847f17e527bf448cd1559598a",
+      "result": "exact"
+    },
+    {
+      "name": "paths and schema",
+      "result": "No path additions/changes in shape; only KeyedPlayMatchInput schema changes; generated enum -4|-3|-2"
+    },
+    {
+      "name": "candidate posthash and diffcheck",
+      "result": "all10 match prehash and freeze; clean whitespace"
+    }
+  ],
+  "source_review": [
+    "Nonce resolution remains before eligibility/version; target-2 derives immediate priorSECOND-3 rather than earliest first",
+    "Exact healthy current financial row validates before derived owned indexed original match+weekly; legitimate Decision fee delta permitted",
+    "All retained prefix effects compared to immediate-prior immutable state as consistency, not authentication of unknown earlier UUID",
+    "Claimed missing/corrupt503, legitimate older-first/manual409, raw required queues and interval preserve fail-closed behavior",
+    "Explicit third projection dispatch in match and weekly readers; dynamic summary audited unchanged; original history uses original nonce rows",
+    "Actual controller cases cover3 cycles, explicit exhausted academy release10\u2192third11/weekly12, owner-before-parse, real insertion rollback and no debit/regrant"
+  ],
+  "developer_attribution_only": {
+    "affected_prior": "96 tests918 assertions PASS",
+    "legacy_unkeyed": "2 tests151 assertions PASS",
+    "formatting_regeneration": "Developer Pint/deterministic formatted generation PASS"
+  },
+  "open": [
+    "ActualCSRF/HTTP/socket loss",
+    "Native/client/UI third-friendly",
+    "MySQL concurrency",
+    "Wider game/fulljourney"
+  ],
+  "findings": []
+}
