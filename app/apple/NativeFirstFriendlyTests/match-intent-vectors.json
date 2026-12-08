@@ -1,0 +1,1905 @@
+{
+  "schema_version": 1,
+  "family": "career-match",
+  "purpose": "Synthetic accepted request-shape and canonical identity vectors, not playable lineup/outcome fixtures",
+  "algorithm": "sha256-ascii-prefix-plus-arrays-json-v1",
+  "vectors": [
+    {
+      "name": "base",
+      "input": {
+        "account_id": 1,
+        "career_id": 7,
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789ab",
+        "expected_version": 3,
+        "fixture_index": -4,
+        "playback_mode": "full",
+        "formation": "4-4-2-standard",
+        "starting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "canonical": [
+        "career-match",
+        1,
+        1,
+        7,
+        "01234567-89ab-4cde-8fab-0123456789ab",
+        3,
+        -4,
+        "full",
+        "4-4-2-standard",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          "stay-back",
+          "keep-ball",
+          "short-passes",
+          "avoid-injury",
+          "half-pitch",
+          "play-safe",
+          "zonal"
+        ],
+        [],
+        []
+      ],
+      "preimage_ascii": "career-match:v1\n[\"career-match\",1,1,7,\"01234567-89ab-4cde-8fab-0123456789ab\",3,-4,\"full\",\"4-4-2-standard\",[0,1,2,3,4,5,6,7,8,9,10],[11,12,13,14,15],[\"stay-back\",\"keep-ball\",\"short-passes\",\"avoid-injury\",\"half-pitch\",\"play-safe\",\"zonal\"],[],[]]\n",
+      "intent_sha256": "1a84b4ae6d9d23ed2bfee870b6232a0d23bd59783f0d580f524b628845f79533"
+    },
+    {
+      "name": "explicit-defaults",
+      "input": {
+        "account_id": 1,
+        "career_id": 7,
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789ab",
+        "expected_version": 3,
+        "fixture_index": -4,
+        "playback_mode": "full",
+        "formation": "4-4-2-standard",
+        "starting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "tactics": {
+          "positioning": "stay-back",
+          "possession": "keep-ball",
+          "passing": "short-passes",
+          "aggression": "avoid-injury",
+          "defence": "half-pitch",
+          "offside": "play-safe",
+          "marking": "zonal"
+        }
+      },
+      "canonical": [
+        "career-match",
+        1,
+        1,
+        7,
+        "01234567-89ab-4cde-8fab-0123456789ab",
+        3,
+        -4,
+        "full",
+        "4-4-2-standard",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          "stay-back",
+          "keep-ball",
+          "short-passes",
+          "avoid-injury",
+          "half-pitch",
+          "play-safe",
+          "zonal"
+        ],
+        [],
+        []
+      ],
+      "preimage_ascii": "career-match:v1\n[\"career-match\",1,1,7,\"01234567-89ab-4cde-8fab-0123456789ab\",3,-4,\"full\",\"4-4-2-standard\",[0,1,2,3,4,5,6,7,8,9,10],[11,12,13,14,15],[\"stay-back\",\"keep-ball\",\"short-passes\",\"avoid-injury\",\"half-pitch\",\"play-safe\",\"zonal\"],[],[]]\n",
+      "intent_sha256": "1a84b4ae6d9d23ed2bfee870b6232a0d23bd59783f0d580f524b628845f79533",
+      "relation": "same digest as base"
+    },
+    {
+      "name": "ignored-mentality",
+      "input": {
+        "account_id": 1,
+        "career_id": 7,
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789ab",
+        "expected_version": 3,
+        "fixture_index": -4,
+        "playback_mode": "full",
+        "formation": "4-4-2-standard",
+        "starting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "mentality": "all-out"
+      },
+      "canonical": [
+        "career-match",
+        1,
+        1,
+        7,
+        "01234567-89ab-4cde-8fab-0123456789ab",
+        3,
+        -4,
+        "full",
+        "4-4-2-standard",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          "stay-back",
+          "keep-ball",
+          "short-passes",
+          "avoid-injury",
+          "half-pitch",
+          "play-safe",
+          "zonal"
+        ],
+        [],
+        []
+      ],
+      "preimage_ascii": "career-match:v1\n[\"career-match\",1,1,7,\"01234567-89ab-4cde-8fab-0123456789ab\",3,-4,\"full\",\"4-4-2-standard\",[0,1,2,3,4,5,6,7,8,9,10],[11,12,13,14,15],[\"stay-back\",\"keep-ball\",\"short-passes\",\"avoid-injury\",\"half-pitch\",\"play-safe\",\"zonal\"],[],[]]\n",
+      "intent_sha256": "1a84b4ae6d9d23ed2bfee870b6232a0d23bd59783f0d580f524b628845f79533",
+      "relation": "same digest as base"
+    },
+    {
+      "name": "account",
+      "input": {
+        "account_id": 2,
+        "career_id": 7,
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789ab",
+        "expected_version": 3,
+        "fixture_index": -4,
+        "playback_mode": "full",
+        "formation": "4-4-2-standard",
+        "starting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "canonical": [
+        "career-match",
+        1,
+        2,
+        7,
+        "01234567-89ab-4cde-8fab-0123456789ab",
+        3,
+        -4,
+        "full",
+        "4-4-2-standard",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          "stay-back",
+          "keep-ball",
+          "short-passes",
+          "avoid-injury",
+          "half-pitch",
+          "play-safe",
+          "zonal"
+        ],
+        [],
+        []
+      ],
+      "preimage_ascii": "career-match:v1\n[\"career-match\",1,2,7,\"01234567-89ab-4cde-8fab-0123456789ab\",3,-4,\"full\",\"4-4-2-standard\",[0,1,2,3,4,5,6,7,8,9,10],[11,12,13,14,15],[\"stay-back\",\"keep-ball\",\"short-passes\",\"avoid-injury\",\"half-pitch\",\"play-safe\",\"zonal\"],[],[]]\n",
+      "intent_sha256": "9bbf5b5bf5353eb00b069dcf2aa389f32d45ea57f94de944e9c0286d5071b890",
+      "relation": "different digest from base"
+    },
+    {
+      "name": "career",
+      "input": {
+        "account_id": 1,
+        "career_id": 8,
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789ab",
+        "expected_version": 3,
+        "fixture_index": -4,
+        "playback_mode": "full",
+        "formation": "4-4-2-standard",
+        "starting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "canonical": [
+        "career-match",
+        1,
+        1,
+        8,
+        "01234567-89ab-4cde-8fab-0123456789ab",
+        3,
+        -4,
+        "full",
+        "4-4-2-standard",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          "stay-back",
+          "keep-ball",
+          "short-passes",
+          "avoid-injury",
+          "half-pitch",
+          "play-safe",
+          "zonal"
+        ],
+        [],
+        []
+      ],
+      "preimage_ascii": "career-match:v1\n[\"career-match\",1,1,8,\"01234567-89ab-4cde-8fab-0123456789ab\",3,-4,\"full\",\"4-4-2-standard\",[0,1,2,3,4,5,6,7,8,9,10],[11,12,13,14,15],[\"stay-back\",\"keep-ball\",\"short-passes\",\"avoid-injury\",\"half-pitch\",\"play-safe\",\"zonal\"],[],[]]\n",
+      "intent_sha256": "8f4eeaad5321b9874ff644ae48ca70af04a352627898e10c3d8372f2eda6b9d6",
+      "relation": "different digest from base"
+    },
+    {
+      "name": "uuid-case",
+      "input": {
+        "account_id": 1,
+        "career_id": 7,
+        "operation_id": "01234567-89AB-4CDE-8FAB-0123456789AB",
+        "expected_version": 3,
+        "fixture_index": -4,
+        "playback_mode": "full",
+        "formation": "4-4-2-standard",
+        "starting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "canonical": [
+        "career-match",
+        1,
+        1,
+        7,
+        "01234567-89AB-4CDE-8FAB-0123456789AB",
+        3,
+        -4,
+        "full",
+        "4-4-2-standard",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          "stay-back",
+          "keep-ball",
+          "short-passes",
+          "avoid-injury",
+          "half-pitch",
+          "play-safe",
+          "zonal"
+        ],
+        [],
+        []
+      ],
+      "preimage_ascii": "career-match:v1\n[\"career-match\",1,1,7,\"01234567-89AB-4CDE-8FAB-0123456789AB\",3,-4,\"full\",\"4-4-2-standard\",[0,1,2,3,4,5,6,7,8,9,10],[11,12,13,14,15],[\"stay-back\",\"keep-ball\",\"short-passes\",\"avoid-injury\",\"half-pitch\",\"play-safe\",\"zonal\"],[],[]]\n",
+      "intent_sha256": "76d2efa3d77eb897b6526ee2ac2c7081255459228cb6e53c0a33b780817995a3",
+      "relation": "different digest from base"
+    },
+    {
+      "name": "expected-version",
+      "input": {
+        "account_id": 1,
+        "career_id": 7,
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789ab",
+        "expected_version": 4,
+        "fixture_index": -4,
+        "playback_mode": "full",
+        "formation": "4-4-2-standard",
+        "starting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "canonical": [
+        "career-match",
+        1,
+        1,
+        7,
+        "01234567-89ab-4cde-8fab-0123456789ab",
+        4,
+        -4,
+        "full",
+        "4-4-2-standard",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          "stay-back",
+          "keep-ball",
+          "short-passes",
+          "avoid-injury",
+          "half-pitch",
+          "play-safe",
+          "zonal"
+        ],
+        [],
+        []
+      ],
+      "preimage_ascii": "career-match:v1\n[\"career-match\",1,1,7,\"01234567-89ab-4cde-8fab-0123456789ab\",4,-4,\"full\",\"4-4-2-standard\",[0,1,2,3,4,5,6,7,8,9,10],[11,12,13,14,15],[\"stay-back\",\"keep-ball\",\"short-passes\",\"avoid-injury\",\"half-pitch\",\"play-safe\",\"zonal\"],[],[]]\n",
+      "intent_sha256": "3e76f1682c2a806458aa5c50d50c1041c831bd68ea956d6665d6925a3c2d3c7a",
+      "relation": "different digest from base"
+    },
+    {
+      "name": "fixture",
+      "input": {
+        "account_id": 1,
+        "career_id": 7,
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789ab",
+        "expected_version": 3,
+        "fixture_index": -3,
+        "playback_mode": "full",
+        "formation": "4-4-2-standard",
+        "starting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "canonical": [
+        "career-match",
+        1,
+        1,
+        7,
+        "01234567-89ab-4cde-8fab-0123456789ab",
+        3,
+        -3,
+        "full",
+        "4-4-2-standard",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          "stay-back",
+          "keep-ball",
+          "short-passes",
+          "avoid-injury",
+          "half-pitch",
+          "play-safe",
+          "zonal"
+        ],
+        [],
+        []
+      ],
+      "preimage_ascii": "career-match:v1\n[\"career-match\",1,1,7,\"01234567-89ab-4cde-8fab-0123456789ab\",3,-3,\"full\",\"4-4-2-standard\",[0,1,2,3,4,5,6,7,8,9,10],[11,12,13,14,15],[\"stay-back\",\"keep-ball\",\"short-passes\",\"avoid-injury\",\"half-pitch\",\"play-safe\",\"zonal\"],[],[]]\n",
+      "intent_sha256": "8fae02a0bbe0003fef96db607266823af4cb13495f39694916a59fe8f10c692b",
+      "relation": "different digest from base"
+    },
+    {
+      "name": "playback",
+      "input": {
+        "account_id": 1,
+        "career_id": 7,
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789ab",
+        "expected_version": 3,
+        "fixture_index": -4,
+        "playback_mode": "instant",
+        "formation": "4-4-2-standard",
+        "starting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "canonical": [
+        "career-match",
+        1,
+        1,
+        7,
+        "01234567-89ab-4cde-8fab-0123456789ab",
+        3,
+        -4,
+        "instant",
+        "4-4-2-standard",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          "stay-back",
+          "keep-ball",
+          "short-passes",
+          "avoid-injury",
+          "half-pitch",
+          "play-safe",
+          "zonal"
+        ],
+        [],
+        []
+      ],
+      "preimage_ascii": "career-match:v1\n[\"career-match\",1,1,7,\"01234567-89ab-4cde-8fab-0123456789ab\",3,-4,\"instant\",\"4-4-2-standard\",[0,1,2,3,4,5,6,7,8,9,10],[11,12,13,14,15],[\"stay-back\",\"keep-ball\",\"short-passes\",\"avoid-injury\",\"half-pitch\",\"play-safe\",\"zonal\"],[],[]]\n",
+      "intent_sha256": "4d17e6e04d542d8be1915d48ea2ebdb6a462da379c6eceb49ab37f121f129704",
+      "relation": "different digest from base"
+    },
+    {
+      "name": "formation",
+      "input": {
+        "account_id": 1,
+        "career_id": 7,
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789ab",
+        "expected_version": 3,
+        "fixture_index": -4,
+        "playback_mode": "full",
+        "formation": "4-4-2-cf",
+        "starting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "canonical": [
+        "career-match",
+        1,
+        1,
+        7,
+        "01234567-89ab-4cde-8fab-0123456789ab",
+        3,
+        -4,
+        "full",
+        "4-4-2-cf",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          "stay-back",
+          "keep-ball",
+          "short-passes",
+          "avoid-injury",
+          "half-pitch",
+          "play-safe",
+          "zonal"
+        ],
+        [],
+        []
+      ],
+      "preimage_ascii": "career-match:v1\n[\"career-match\",1,1,7,\"01234567-89ab-4cde-8fab-0123456789ab\",3,-4,\"full\",\"4-4-2-cf\",[0,1,2,3,4,5,6,7,8,9,10],[11,12,13,14,15],[\"stay-back\",\"keep-ball\",\"short-passes\",\"avoid-injury\",\"half-pitch\",\"play-safe\",\"zonal\"],[],[]]\n",
+      "intent_sha256": "c1cf4f7b6296ad7060ce1eb6b4d80db75860253c1735ecd720690755e49556aa",
+      "relation": "different digest from base"
+    },
+    {
+      "name": "xi-order",
+      "input": {
+        "account_id": 1,
+        "career_id": 7,
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789ab",
+        "expected_version": 3,
+        "fixture_index": -4,
+        "playback_mode": "full",
+        "formation": "4-4-2-standard",
+        "starting": [
+          1,
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "canonical": [
+        "career-match",
+        1,
+        1,
+        7,
+        "01234567-89ab-4cde-8fab-0123456789ab",
+        3,
+        -4,
+        "full",
+        "4-4-2-standard",
+        [
+          1,
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          "stay-back",
+          "keep-ball",
+          "short-passes",
+          "avoid-injury",
+          "half-pitch",
+          "play-safe",
+          "zonal"
+        ],
+        [],
+        []
+      ],
+      "preimage_ascii": "career-match:v1\n[\"career-match\",1,1,7,\"01234567-89ab-4cde-8fab-0123456789ab\",3,-4,\"full\",\"4-4-2-standard\",[1,0,2,3,4,5,6,7,8,9,10],[11,12,13,14,15],[\"stay-back\",\"keep-ball\",\"short-passes\",\"avoid-injury\",\"half-pitch\",\"play-safe\",\"zonal\"],[],[]]\n",
+      "intent_sha256": "eef552a072e60d2e36dca4e9086f18cb4f8193a635afee308de9f82feb3d8ba2",
+      "relation": "different digest from base"
+    },
+    {
+      "name": "bench-order",
+      "input": {
+        "account_id": 1,
+        "career_id": 7,
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789ab",
+        "expected_version": 3,
+        "fixture_index": -4,
+        "playback_mode": "full",
+        "formation": "4-4-2-standard",
+        "starting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          12,
+          11,
+          13,
+          14,
+          15
+        ]
+      },
+      "canonical": [
+        "career-match",
+        1,
+        1,
+        7,
+        "01234567-89ab-4cde-8fab-0123456789ab",
+        3,
+        -4,
+        "full",
+        "4-4-2-standard",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        [
+          12,
+          11,
+          13,
+          14,
+          15
+        ],
+        [
+          "stay-back",
+          "keep-ball",
+          "short-passes",
+          "avoid-injury",
+          "half-pitch",
+          "play-safe",
+          "zonal"
+        ],
+        [],
+        []
+      ],
+      "preimage_ascii": "career-match:v1\n[\"career-match\",1,1,7,\"01234567-89ab-4cde-8fab-0123456789ab\",3,-4,\"full\",\"4-4-2-standard\",[0,1,2,3,4,5,6,7,8,9,10],[12,11,13,14,15],[\"stay-back\",\"keep-ball\",\"short-passes\",\"avoid-injury\",\"half-pitch\",\"play-safe\",\"zonal\"],[],[]]\n",
+      "intent_sha256": "08946125f3d116309f25056717b06e937d62aab086ade6473081b25207082dbb",
+      "relation": "different digest from base"
+    },
+    {
+      "name": "personal-map-a",
+      "input": {
+        "account_id": 1,
+        "career_id": 7,
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789ab",
+        "expected_version": 3,
+        "fixture_index": -4,
+        "playback_mode": "full",
+        "formation": "4-4-2-standard",
+        "starting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "individual_tactics": {
+          "10": {
+            "passing": "long-passes"
+          },
+          "2": {
+            "possession": "pass-quickly"
+          }
+        }
+      },
+      "canonical": [
+        "career-match",
+        1,
+        1,
+        7,
+        "01234567-89ab-4cde-8fab-0123456789ab",
+        3,
+        -4,
+        "full",
+        "4-4-2-standard",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          "stay-back",
+          "keep-ball",
+          "short-passes",
+          "avoid-injury",
+          "half-pitch",
+          "play-safe",
+          "zonal"
+        ],
+        [
+          [
+            2,
+            [
+              null,
+              "pass-quickly",
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          [
+            10,
+            [
+              null,
+              null,
+              "long-passes",
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        ],
+        []
+      ],
+      "preimage_ascii": "career-match:v1\n[\"career-match\",1,1,7,\"01234567-89ab-4cde-8fab-0123456789ab\",3,-4,\"full\",\"4-4-2-standard\",[0,1,2,3,4,5,6,7,8,9,10],[11,12,13,14,15],[\"stay-back\",\"keep-ball\",\"short-passes\",\"avoid-injury\",\"half-pitch\",\"play-safe\",\"zonal\"],[[2,[null,\"pass-quickly\",null,null,null,null,null]],[10,[null,null,\"long-passes\",null,null,null,null]]],[]]\n",
+      "intent_sha256": "34a3b2a87f74ea3c98324a94dd1e88927e66cdacac48e868841eba527820abe8"
+    },
+    {
+      "name": "personal-map-reordered",
+      "input": {
+        "account_id": 1,
+        "career_id": 7,
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789ab",
+        "expected_version": 3,
+        "fixture_index": -4,
+        "playback_mode": "full",
+        "formation": "4-4-2-standard",
+        "starting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "individual_tactics": {
+          "2": {
+            "possession": "pass-quickly"
+          },
+          "10": {
+            "passing": "long-passes"
+          }
+        }
+      },
+      "canonical": [
+        "career-match",
+        1,
+        1,
+        7,
+        "01234567-89ab-4cde-8fab-0123456789ab",
+        3,
+        -4,
+        "full",
+        "4-4-2-standard",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          "stay-back",
+          "keep-ball",
+          "short-passes",
+          "avoid-injury",
+          "half-pitch",
+          "play-safe",
+          "zonal"
+        ],
+        [
+          [
+            2,
+            [
+              null,
+              "pass-quickly",
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          [
+            10,
+            [
+              null,
+              null,
+              "long-passes",
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        ],
+        []
+      ],
+      "preimage_ascii": "career-match:v1\n[\"career-match\",1,1,7,\"01234567-89ab-4cde-8fab-0123456789ab\",3,-4,\"full\",\"4-4-2-standard\",[0,1,2,3,4,5,6,7,8,9,10],[11,12,13,14,15],[\"stay-back\",\"keep-ball\",\"short-passes\",\"avoid-injury\",\"half-pitch\",\"play-safe\",\"zonal\"],[[2,[null,\"pass-quickly\",null,null,null,null,null]],[10,[null,null,\"long-passes\",null,null,null,null]]],[]]\n",
+      "intent_sha256": "34a3b2a87f74ea3c98324a94dd1e88927e66cdacac48e868841eba527820abe8",
+      "relation": "same digest as personal-map-a"
+    },
+    {
+      "name": "explicit-inherited-row",
+      "input": {
+        "account_id": 1,
+        "career_id": 7,
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789ab",
+        "expected_version": 3,
+        "fixture_index": -4,
+        "playback_mode": "full",
+        "formation": "4-4-2-standard",
+        "starting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "individual_tactics": {
+          "2": {}
+        }
+      },
+      "canonical": [
+        "career-match",
+        1,
+        1,
+        7,
+        "01234567-89ab-4cde-8fab-0123456789ab",
+        3,
+        -4,
+        "full",
+        "4-4-2-standard",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          "stay-back",
+          "keep-ball",
+          "short-passes",
+          "avoid-injury",
+          "half-pitch",
+          "play-safe",
+          "zonal"
+        ],
+        [
+          [
+            2,
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        ],
+        []
+      ],
+      "preimage_ascii": "career-match:v1\n[\"career-match\",1,1,7,\"01234567-89ab-4cde-8fab-0123456789ab\",3,-4,\"full\",\"4-4-2-standard\",[0,1,2,3,4,5,6,7,8,9,10],[11,12,13,14,15],[\"stay-back\",\"keep-ball\",\"short-passes\",\"avoid-injury\",\"half-pitch\",\"play-safe\",\"zonal\"],[[2,[null,null,null,null,null,null,null]]],[]]\n",
+      "intent_sha256": "5897c1b7fac10adcabcb4bae7dce6043031f062a0ec2d994d2b299996f452946",
+      "relation": "different digest from base"
+    },
+    {
+      "name": "explicit-default-override",
+      "input": {
+        "account_id": 1,
+        "career_id": 7,
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789ab",
+        "expected_version": 3,
+        "fixture_index": -4,
+        "playback_mode": "full",
+        "formation": "4-4-2-standard",
+        "starting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "individual_tactics": {
+          "2": {
+            "positioning": "stay-back"
+          }
+        }
+      },
+      "canonical": [
+        "career-match",
+        1,
+        1,
+        7,
+        "01234567-89ab-4cde-8fab-0123456789ab",
+        3,
+        -4,
+        "full",
+        "4-4-2-standard",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          "stay-back",
+          "keep-ball",
+          "short-passes",
+          "avoid-injury",
+          "half-pitch",
+          "play-safe",
+          "zonal"
+        ],
+        [
+          [
+            2,
+            [
+              "stay-back",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        ],
+        []
+      ],
+      "preimage_ascii": "career-match:v1\n[\"career-match\",1,1,7,\"01234567-89ab-4cde-8fab-0123456789ab\",3,-4,\"full\",\"4-4-2-standard\",[0,1,2,3,4,5,6,7,8,9,10],[11,12,13,14,15],[\"stay-back\",\"keep-ball\",\"short-passes\",\"avoid-injury\",\"half-pitch\",\"play-safe\",\"zonal\"],[[2,[\"stay-back\",null,null,null,null,null,null]]],[]]\n",
+      "intent_sha256": "bd3b67a93916bdef987e937876e66c15448cf877b27f45df396bb544bd6780f6",
+      "relation": "different digest from explicit-inherited-row"
+    },
+    {
+      "name": "plans-ordered",
+      "input": {
+        "account_id": 1,
+        "career_id": 7,
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789ab",
+        "expected_version": 3,
+        "fixture_index": -4,
+        "playback_mode": "full",
+        "formation": "4-4-2-standard",
+        "starting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "planned_substitutions": [
+          {
+            "outgoing_player_key": 2,
+            "incoming_player_key": 11,
+            "earliest_minute": 60
+          },
+          {
+            "outgoing_player_key": 3,
+            "incoming_player_key": 12,
+            "earliest_minute": 70,
+            "new_formation": "4-3-3",
+            "new_slot_index": 7
+          }
+        ]
+      },
+      "canonical": [
+        "career-match",
+        1,
+        1,
+        7,
+        "01234567-89ab-4cde-8fab-0123456789ab",
+        3,
+        -4,
+        "full",
+        "4-4-2-standard",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          "stay-back",
+          "keep-ball",
+          "short-passes",
+          "avoid-injury",
+          "half-pitch",
+          "play-safe",
+          "zonal"
+        ],
+        [],
+        [
+          [
+            2,
+            11,
+            60,
+            null,
+            null
+          ],
+          [
+            3,
+            12,
+            70,
+            "4-3-3",
+            7
+          ]
+        ]
+      ],
+      "preimage_ascii": "career-match:v1\n[\"career-match\",1,1,7,\"01234567-89ab-4cde-8fab-0123456789ab\",3,-4,\"full\",\"4-4-2-standard\",[0,1,2,3,4,5,6,7,8,9,10],[11,12,13,14,15],[\"stay-back\",\"keep-ball\",\"short-passes\",\"avoid-injury\",\"half-pitch\",\"play-safe\",\"zonal\"],[],[[2,11,60,null,null],[3,12,70,\"4-3-3\",7]]]\n",
+      "intent_sha256": "5b287ad017e26fc2c56f18623397ca2a34d3dd6202a16d69b792a48ab4eb8ac9"
+    },
+    {
+      "name": "plans-reversed",
+      "input": {
+        "account_id": 1,
+        "career_id": 7,
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789ab",
+        "expected_version": 3,
+        "fixture_index": -4,
+        "playback_mode": "full",
+        "formation": "4-4-2-standard",
+        "starting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "planned_substitutions": [
+          {
+            "outgoing_player_key": 3,
+            "incoming_player_key": 12,
+            "earliest_minute": 70,
+            "new_formation": "4-3-3",
+            "new_slot_index": 7
+          },
+          {
+            "outgoing_player_key": 2,
+            "incoming_player_key": 11,
+            "earliest_minute": 60
+          }
+        ]
+      },
+      "canonical": [
+        "career-match",
+        1,
+        1,
+        7,
+        "01234567-89ab-4cde-8fab-0123456789ab",
+        3,
+        -4,
+        "full",
+        "4-4-2-standard",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          "stay-back",
+          "keep-ball",
+          "short-passes",
+          "avoid-injury",
+          "half-pitch",
+          "play-safe",
+          "zonal"
+        ],
+        [],
+        [
+          [
+            3,
+            12,
+            70,
+            "4-3-3",
+            7
+          ],
+          [
+            2,
+            11,
+            60,
+            null,
+            null
+          ]
+        ]
+      ],
+      "preimage_ascii": "career-match:v1\n[\"career-match\",1,1,7,\"01234567-89ab-4cde-8fab-0123456789ab\",3,-4,\"full\",\"4-4-2-standard\",[0,1,2,3,4,5,6,7,8,9,10],[11,12,13,14,15],[\"stay-back\",\"keep-ball\",\"short-passes\",\"avoid-injury\",\"half-pitch\",\"play-safe\",\"zonal\"],[],[[3,12,70,\"4-3-3\",7],[2,11,60,null,null]]]\n",
+      "intent_sha256": "f52ebc5bc0c559e6094a5e6147aed937e6ef0c9ff35023df9f8d6c2cc006cd1f",
+      "relation": "different digest from plans-ordered"
+    }
+  ],
+  "invalid_cases": [
+    {
+      "name": "boolean-fixture",
+      "input": {
+        "account_id": 1,
+        "career_id": 7,
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789ab",
+        "expected_version": 3,
+        "fixture_index": true,
+        "playback_mode": "full",
+        "formation": "4-4-2-standard",
+        "starting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "expected": "reject strict keyed helper without changing legacy request behavior"
+    },
+    {
+      "name": "string-version",
+      "input": {
+        "account_id": 1,
+        "career_id": 7,
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789ab",
+        "expected_version": "3",
+        "fixture_index": -4,
+        "playback_mode": "full",
+        "formation": "4-4-2-standard",
+        "starting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "expected": "reject strict keyed helper without changing legacy request behavior"
+    },
+    {
+      "name": "zero-version",
+      "input": {
+        "account_id": 1,
+        "career_id": 7,
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789ab",
+        "expected_version": 0,
+        "fixture_index": -4,
+        "playback_mode": "full",
+        "formation": "4-4-2-standard",
+        "starting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "expected": "reject strict keyed helper without changing legacy request behavior"
+    },
+    {
+      "name": "fractional-player",
+      "input": {
+        "account_id": 1,
+        "career_id": 7,
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789ab",
+        "expected_version": 3,
+        "fixture_index": -4,
+        "playback_mode": "full",
+        "formation": "4-4-2-standard",
+        "starting": [
+          0.5,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "expected": "reject strict keyed helper without changing legacy request behavior"
+    },
+    {
+      "name": "leading-zero-personal-key",
+      "input": {
+        "account_id": 1,
+        "career_id": 7,
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789ab",
+        "expected_version": 3,
+        "fixture_index": -4,
+        "playback_mode": "full",
+        "formation": "4-4-2-standard",
+        "starting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "individual_tactics": {
+          "02": {}
+        }
+      },
+      "expected": "reject strict keyed helper without changing legacy request behavior"
+    },
+    {
+      "name": "wire-null-override",
+      "input": {
+        "account_id": 1,
+        "career_id": 7,
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789ab",
+        "expected_version": 3,
+        "fixture_index": -4,
+        "playback_mode": "full",
+        "formation": "4-4-2-standard",
+        "starting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "individual_tactics": {
+          "2": {
+            "positioning": null
+          }
+        }
+      },
+      "expected": "reject strict keyed helper without changing legacy request behavior"
+    },
+    {
+      "name": "unknown-tactic-key",
+      "input": {
+        "account_id": 1,
+        "career_id": 7,
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789ab",
+        "expected_version": 3,
+        "fixture_index": -4,
+        "playback_mode": "full",
+        "formation": "4-4-2-standard",
+        "starting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "tactics": {
+          "invented": "yes"
+        }
+      },
+      "expected": "reject strict keyed helper without changing legacy request behavior"
+    },
+    {
+      "name": "invalid-tactic-value",
+      "input": {
+        "account_id": 1,
+        "career_id": 7,
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789ab",
+        "expected_version": 3,
+        "fixture_index": -4,
+        "playback_mode": "full",
+        "formation": "4-4-2-standard",
+        "starting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "tactics": {
+          "passing": "teleport"
+        }
+      },
+      "expected": "reject strict keyed helper without changing legacy request behavior"
+    },
+    {
+      "name": "malformed-uuid",
+      "input": {
+        "account_id": 1,
+        "career_id": 7,
+        "operation_id": "not-a-uuid",
+        "expected_version": 3,
+        "fixture_index": -4,
+        "playback_mode": "full",
+        "formation": "4-4-2-standard",
+        "starting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "expected": "reject strict keyed helper without changing legacy request behavior"
+    },
+    {
+      "name": "unsafe-account",
+      "input": {
+        "account_id": 9007199254740992,
+        "career_id": 7,
+        "operation_id": "01234567-89ab-4cde-8fab-0123456789ab",
+        "expected_version": 3,
+        "fixture_index": -4,
+        "playback_mode": "full",
+        "formation": "4-4-2-standard",
+        "starting": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bench": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "expected": "reject strict keyed helper without changing legacy request behavior"
+    }
+  ]
+}
