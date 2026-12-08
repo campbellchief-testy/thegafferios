@@ -5,7 +5,11 @@ public final class NativeCareerLoadPort: LoadSessionPort {
     private let broker: NativeSessionBroker
     private let journal: LoadJournal
     private let authorizeDispatch: (() throws -> Void)?
-    public init(broker: NativeSessionBroker, journal: LoadJournal, authorizeDispatch: (() throws -> Void)? = nil) { self.broker = broker; self.journal = journal; self.authorizeDispatch = authorizeDispatch }
+    public typealias FinalDispatch = (LoadIntent, Int, () throws -> Void) throws -> Void
+    private let finalDispatch: FinalDispatch?
+    public init(broker: NativeSessionBroker, journal: LoadJournal, authorizeDispatch: (() throws -> Void)? = nil, finalDispatch: FinalDispatch? = nil) {
+        self.broker = broker; self.journal = journal; self.authorizeDispatch = authorizeDispatch; self.finalDispatch = finalDispatch
+    }
 
     public func verifiedContext() async throws -> LoadSessionContext? {
         let status = await broker.status()
@@ -34,8 +38,12 @@ public final class NativeCareerLoadPort: LoadSessionPort {
                 guard let current = try await verifiedContext(), current == permit.context else { throw LoadPortFailure.beforeDispatch }
                 guard let record = try await journal.snapshot(), record.phase == .dispatched,
                       record.intent == intent, record.revision == permit.journalRevision else { throw LoadPortFailure.beforeDispatch }
-                try authorizeDispatch?()
-                try permit.consume(intent: intent, current: current, revision: record.revision)
+                let consume = {
+                    try self.authorizeDispatch?()
+                    try permit.consume(intent: intent, current: current, revision: record.revision)
+                }
+                if let finalDispatch { try finalDispatch(intent, record.revision, consume) }
+                else { try consume() }
             }
             try await require(permit.context, intent: intent)
             switch result {

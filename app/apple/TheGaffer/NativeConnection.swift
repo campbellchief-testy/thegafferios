@@ -15,6 +15,7 @@ final class NativeConnection: ObservableObject {
     private var readiness = NativeAppleReadiness()
     private var loadReadinessFence = NativeLoadFence(valid: false)
     private var careerLoads: NativeCareerLoadController?
+    private var careerMatches: NativeFirstFriendlyController?
     private var presentation = UUID()
     private var flow: AppleAuthCoordinator?
     private var authorizer: NativeAppleAuthorizing?
@@ -125,7 +126,28 @@ final class NativeConnection: ObservableObject {
             throw (error as? CareerLoadBridgeFailure) ?? .unavailable
         }
     }
-    func invalidateLoadConfirmation() async { await careerLoads?.invalidateConfirmation() }
+    func performFirstFriendly(_ request: CareerMatchBridgeRequest, access: NativeLoadAccess) async throws -> CareerMatchBridgeReply {
+        guard let broker else { throw CareerMatchFailure.unavailable }
+        if careerMatches == nil {
+            // Both families use the SAME directory and canonical origin/account admission lock.
+            let root = try FileManager.default.url(for:.applicationSupportDirectory,in:.userDomainMask,appropriateFor:nil,create:true)
+                .appendingPathComponent("TheGaffer/NativeCareerLoad",isDirectory:true)
+            careerMatches = NativeFirstFriendlyController(broker:broker,directory:root)
+        }
+        guard let careerMatches else { throw CareerMatchFailure.unavailable }
+        do {
+            let reply = try await careerMatches.perform(request,access:access)
+            if clearAfterPending { await clearLocalAfterRevocation() }
+            try access.requireValid(); return reply
+        } catch {
+            if clearAfterPending { await clearLocalAfterRevocation() }
+            throw (error as? CareerMatchFailure) ?? .unavailable
+        }
+    }
+    func invalidateMatchConfirmation() async { await careerMatches?.invalidateConfirmation() }
+    func invalidateLoadConfirmation() async {
+        await careerLoads?.invalidateConfirmation(); await careerMatches?.invalidateConfirmation()
+    }
     func updateWalletRead(_ reply: BrokerReply, accountID: Int, epoch: Int) async {
         guard await permitsGameRead(accountID: accountID, epoch: epoch), reply.epoch == epoch else { return }
         guard reply.status == 200,

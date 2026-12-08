@@ -41,7 +41,7 @@ public enum SessionAction {
 public enum NativeLoadFailure: Error { case beforeDispatch, unknown }
 public enum NativeLoadResult { case responseReceived, explicitRejection }
 public enum NativeAppleFailure: String, Error { case beforeDispatch, knownRejected, uncertain }
-private enum RequestPurpose { case read, authenticationPreparation, authentication, careerLoad }
+private enum RequestPurpose { case read, authenticationPreparation, authentication, careerLoad, careerMatch }
 
 public actor NativeSessionBroker {
     public let configuration: SessionConfiguration
@@ -86,7 +86,7 @@ public actor NativeSessionBroker {
         let url = try path.map { try configuration.apiURL(path: $0, method: method) } ?? configuration.applicationBase
         return try await send(url: url, bootstrap: path == nil, method: method, body: body, purpose: purpose)
     }
-    private func send(url: URL, bootstrap: Bool = false, method: String = "GET", body: [String: String]? = nil,
+    private func send(url: URL, bootstrap: Bool = false, method: String = "GET", body: [String: String]? = nil, nativeBody: Data? = nil,
                       purpose: RequestPurpose, authorize: (() async throws -> Void)? = nil) async throws -> SessionHTTPResponse {
         guard (purpose == .read && method == "GET") || (purpose != .read && method == "POST") else { throw SessionFailure.forbiddenRequest }
         var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: configuration.timeout)
@@ -97,11 +97,12 @@ public actor NativeSessionBroker {
             _ = try jar.session(configuration: configuration)
             request.setValue(try jar.csrfToken(), forHTTPHeaderField: "X-XSRF-TOKEN")
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-            request.httpBody = try JSONSerialization.data(withJSONObject: body ?? [:], options: [.sortedKeys])
+            guard nativeBody == nil || (purpose == .careerMatch && body == nil) else { throw SessionFailure.forbiddenRequest }
+            request.httpBody = try nativeBody ?? JSONSerialization.data(withJSONObject: body ?? [:], options: [.sortedKeys])
             guard request.httpBody!.count <= 16 * 1024 else { throw SessionFailure.forbiddenRequest }
         }
         try Task.checkCancellation()
-        if purpose == .careerLoad {
+        if purpose == .careerLoad || purpose == .careerMatch {
             guard let authorize else { throw NativeLoadFailure.beforeDispatch }
             try await authorize()
             domainDispatched = true
@@ -351,6 +352,41 @@ public actor NativeSessionBroker {
         if (200...299).contains(reply.status), let account {
             try saveSession(accountID: account.id)
         }
+        return reply
+    }
+
+    private func validateNativeMatch(_ target: NativeMatchTarget) throws {
+        guard account?.id == target.accountID, epoch == target.epoch, !uncertainAuthentication else { throw SessionFailure.staleReply }
+    }
+    // Exactly first-friendly submission; no route/method/body proxy is exposed to JavaScript.
+    public func performNativeFirstFriendly(_ target: NativeMatchTarget, submission: Data,
+                                           authorize: @escaping () async throws -> Void) async throws -> BrokerReply {
+        guard !pending else { throw NativeMatchFailure.beforeDispatch }
+        pending = true; domainDispatched = false
+        defer { pending = false; domainDispatched = false }
+        do {
+            try validateNativeMatch(target); try target.validateSubmission(submission)
+            let result = try await send(url: configuration.nativeMatchURL(target), method: "POST", nativeBody: submission, purpose: .careerMatch) {
+                try await authorize()
+                try self.validateNativeMatch(target)
+            }
+            let reply = try apiReply(result)
+            if reply.status == 401 { try discardLocalSession(); throw SessionFailure.notSignedIn }
+            try validateNativeMatch(target)
+            // Even a normalized command rejection does not release the persisted match intent.
+            guard reply.status == 200 else { throw SessionFailure.unknownOutcome }
+            if let account { try saveSession(accountID: account.id) }
+            return reply
+        } catch { throw domainDispatched ? NativeMatchFailure.unknown : NativeMatchFailure.beforeDispatch }
+    }
+    public func readNativeFirstFriendly(_ target: NativeMatchTarget, kind: NativeMatchRead) async throws -> BrokerReply {
+        guard !pending else { throw SessionFailure.busy }
+        pending = true; defer { pending = false }
+        try validateNativeMatch(target)
+        let result = try await send(url: configuration.nativeMatchURL(target, read: kind), purpose: .read)
+        let reply = try apiReply(result)
+        if reply.status == 401 { try discardLocalSession(); throw SessionFailure.notSignedIn }
+        try validateNativeMatch(target)
         return reply
     }
 

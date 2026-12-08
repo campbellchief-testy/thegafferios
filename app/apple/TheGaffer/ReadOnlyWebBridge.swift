@@ -39,6 +39,13 @@ final class ReadOnlyWebBridge: NSObject, WKScriptMessageHandlerWithReply, WKNavi
                 try messageFence.requireValid()
                 trustedFrame = true
                 guard let broker = connection.broker else { throw SessionFailure.unconfigured }
+                if CareerMatchBridgeRequest.recognizes(message.body) {
+                    let request = try CareerMatchBridgeRequest(body:message.body,binding:binding)
+                    let access = try await connection.loadAccess(accountID:request.accountID,epoch:request.epoch,viewID:viewID,documentFence:messageFence)
+                    let result = try await connection.performFirstFriendly(request,access:access)
+                    try access.requireValid(); replyHandler(result.object,nil)
+                    return
+                }
                 if CareerLoadBridgeRequest.recognizes(message.body) {
                     let request = try CareerLoadBridgeRequest(body: message.body, binding: binding)
                     let access = try await connection.loadAccess(accountID: request.accountID, epoch: request.epoch, viewID: viewID, documentFence: messageFence)
@@ -78,8 +85,9 @@ final class ReadOnlyWebBridge: NSObject, WKScriptMessageHandlerWithReply, WKNavi
                 }
             } catch {
                 if trustedFrame, (message.body as? [String: Any])?["action"] as? String == CareerLoadAction.check.rawValue { await connection.invalidateLoadConfirmation() }
+                if trustedFrame, (message.body as? [String:Any])?["action"] as? String == CareerMatchAction.check.rawValue { await connection.invalidateMatchConfirmation() }
                 await connection.refresh()
-                replyHandler(nil, (error as? SessionFailure)?.rawValue ?? (error as? CareerLoadBridgeFailure)?.rawValue ?? "native_bridge_failed")
+                replyHandler(nil, (error as? SessionFailure)?.rawValue ?? (error as? CareerLoadBridgeFailure)?.rawValue ?? (error as? CareerMatchFailure)?.rawValue ?? "native_bridge_failed")
             }
         }
     }

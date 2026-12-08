@@ -6,11 +6,14 @@ public actor NativeCareerLoadController {
         let journal: LoadJournal
         let flow: LoadFlow
         let authority: NativeLoadDispatchAuthority
+        let admission: NativeCommandAdmission
         init(broker: NativeSessionBroker, directory: URL, scope: JournalScope) throws {
-            let journal = try LoadJournal(directory: directory, scope: scope)
+            let admission = try NativeCommandAdmission(directory: directory, scope: scope)
+            let journal = try LoadJournal(directory: directory, scope: scope, admission: admission)
             let authority = NativeLoadDispatchAuthority()
-            self.journal = journal; self.authority = authority
-            let port = NativeCareerLoadPort(broker: broker, journal: journal, authorizeDispatch: { try authority.validate() })
+            self.journal = journal; self.authority = authority; self.admission = admission
+            let port = NativeCareerLoadPort(broker: broker, journal: journal, authorizeDispatch: { try authority.validate() },
+                                           finalDispatch: { try admission.authorizeLoadDispatch(intent: $0, revision: $1, consume: $2) })
             flow = LoadFlow(journal: journal, port: port)
         }
     }
@@ -167,6 +170,7 @@ public actor NativeCareerLoadController {
                 candidate = nil; acknowledgingFence = stored.fence
                 try await broker.acknowledgeNativeLoad(accountID: request.accountID, expectedEpoch: request.epoch) {
                     _ = try await selected.flow.acknowledge(stored.acknowledgement) {
+                        try selected.admission.validateNewLoad()
                         guard !Task.isCancelled else { throw CareerLoadBridgeFailure.contextChanged }
                         try access.requireValid(); try stored.fence.requireValid()
                     }
@@ -201,6 +205,7 @@ public actor NativeCareerLoadController {
               observed.intent == action.record.intent, observed.revision == action.record.revision, observed.phase == .unknown else { throw CareerLoadBridgeFailure.staleConfirmation }
         try await broker.acknowledgeNativeLoad(accountID: request.accountID, expectedEpoch: request.epoch) {
             _ = try await session.flow.acknowledge(acknowledgement) {
+                try session.admission.validateNewLoad()
                 try action.consume(observed: observed, context: action.context, access: access)
             }
         }
