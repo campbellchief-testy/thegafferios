@@ -1,0 +1,92 @@
+{
+  "status": "PASS: corrected fourth proof-source gate; actual002 pending",
+  "candidate": {
+    "checkout": "/Users/lukecampbell/.codex/worktrees/gaffer-fourthproof022/thegafferios",
+    "base": "86e96a8fbc44c62c5ca432bce12621229745e3d5",
+    "backend_revision": "d59c10f2a995e21dd91d3c22d8e7ef18c4be3b4e",
+    "files": {
+      "app/tools/test_fourth_friendly_http.py": "84cf64d51affc56256f4ca16870acb94ac845c9ddb620215ac5df2b5c383e481",
+      "app/tools/test_fourth_friendly_http_oracles.py": "5cc78a7edd789dca27795892549cda90e611c998f943c9f7c06478f309a3bf5b",
+      "app/apple/NativeAppleWireTests/FOURTH_FRIENDLY_HTTP.md": "390a6128305e3804a4a13cce055810deced217af081b5c511d6f24a75521b000"
+    },
+    "checks": {
+      "pure_oracle_tests": 6,
+      "result": "PASS",
+      "actual_HTTP_001": "PASS normal shapes; nested-type oracle gap found by QA",
+      "actual_HTTP_002": "PENDING"
+    },
+    "protected_prior_source": {
+      "third_http": "app/tools/test_third_friendly_http.py",
+      "third_pure": "app/tools/test_third_friendly_http_oracles.py",
+      "second_http": "app/tools/test_next_friendly_http.py"
+    },
+    "intended_execution": {
+      "backend": "/Users/lukecampbell/.codex/worktrees/gaffer-fourthhttp022-runtime/thegafferweb",
+      "evidence": "work/fourth-friendly022/http-run-002",
+      "port": 18852,
+      "concurrent_heavy_tests": false,
+      "existing_GUI_services": "untouched"
+    },
+    "correction": "Recursive strict JSON container value types; no backend/application/protected-proof changes"
+  },
+  "old_observed_pure_oracle_probe": {
+    "source_sha256": "585dfce65464d6b4d69f174b872824f6679da67d2d3fc72d3dd39e3b79e03f2b",
+    "scope": "Synthetic pure history-comparison probe only; no server/actualproductfailure",
+    "results": [
+      {
+        "actual": {
+          "schema_version": true
+        },
+        "expected": {
+          "schema_version": 1
+        },
+        "result": "accepted alias"
+      },
+      {
+        "actual": [
+          {
+            "result_version": 1.0
+          }
+        ],
+        "expected": [
+          {
+            "result_version": 1
+          }
+        ],
+        "result": "accepted alias"
+      }
+    ]
+  },
+  "independent_corrected_checks": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 app/tools/test_fourth_friendly_http_oracles.py",
+    "tests": 6,
+    "seconds": 0.008,
+    "exit": 0,
+    "originaltwo_alias_controls": "Both now rejected",
+    "source": "All3 hashes/base86e96a8/AST/protectedpreviousproofbytes exact"
+  },
+  "correction_review": "strict recursively checks actual expected node types, exact stringkeys/listlength and scalar values. No nested bool/int/float alias may count as unchanged history.",
+  "historical_run001": "Coordinator actual exit0 normal-shape178checkedHTTPcalls retained. QA separately recomputed genuine second/third/fourth canonical/action/report/weekly/release digests and positive-call counts; not accepted as final historical-type oracle proof after finding. No product failure claimed.",
+  "raw001_observations": {
+    "fourth": "SpartaPrague3\u20132MyClub,479frames28actions,result13/final14/499; no thirdfixturemetrics borrowed",
+    "logical_calls": 178,
+    "statuses": {
+      "200": 153,
+      "201": 2,
+      "419": 9,
+      "409": 9,
+      "404": 5
+    },
+    "third_source_extra_senior_renewals": 0
+  },
+  "oracle_attribution": "Negative/no-write seven-row-hash comparisons are assertions in pinned executed source. Raw report has finalhashes/booleans, not every before/afterpair; independent audit must not pretend to recompute absentpairs.",
+  "allowed_next": "ONE fresh root/coordinator002 HTTP run in NEW evidence dir, sameimmu d59/noexistingGUIservices target",
+  "limits": [
+    "No backend/application/protectedtool mutation",
+    "No actual002 or independentHTTPrerun yet",
+    "No native/Keychain/UI/liveApple/socket/process/device/MySQL/fullgame acceptance"
+  ],
+  "findings_resolved": [
+    "Postexecution pure strict nested JSON type alias; proof helper only"
+  ]
+}
