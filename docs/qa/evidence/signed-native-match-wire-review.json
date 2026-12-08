@@ -1,0 +1,42 @@
+{
+  "result": "PASS bounded source-pinned coordinator24 wire proof",
+  "candidate": {
+    "checkout": "/Users/lukecampbell/GitHub/thegafferios",
+    "base": "f8ccd24",
+    "files": {
+      "app/apple/NativeAppleWireTests/README.md": "2c1462e8d05fa664b023021c7cf5823c0f5690d880ddbbc2721552c2d6e0eb26",
+      "app/apple/NativeAppleWireTests/SignedAppleWireProbe.swift": "6c1ee6b1fd8a7ccee5a3c85e9685fdb46b9498cab9f0b80d64e8f7c6b7b48522",
+      "app/apple/test-native-apple-wire.sh": "2a73a98d6b8b2df5002e9245a62889b4b0d2b79b3d4da9332978bda2e4d772b5",
+      "app/tools/test_signed_apple_wire.py": "8746f253b50a0ffc6ae4524b2cd47e06a630aa3bd886fcc9407b831b931dd449"
+    },
+    "subject": "Verify connected native first-friendly submission and compact recovery over HTTP",
+    "body": "Extend the signed native wire proof through the actual first-friendly owner, typed private match port and shared load/match admission. Use a committed controlled selection verified against the actual public squad, retain original spatial frames, and verify fresh-owner compact recovery against the same saved match. Read all seven post-match projections and preserve499 app credits after one500 grant/one load.\n\nCoordinator24 actual HTTP/native checks pass against isolated Laravel, ending at career version2. Pin source/fixture hashes and successful fixture shutdown. Memory-only secret store/synthetic provider state/fresh controllers in one process: no Keychain, process-kill, WebKit/watched replay, weekly or whole-journey acceptance.\n\nPin twenty relevant match runtime and snapshot-source files before and after execution, in addition to33 native and30 signed-fixture backend fingerprints; do not infer a clean whole backend tree from its revision.",
+    "evidence": "work/signed-native-match-wire-pinned"
+  },
+  "independent_compile_only": {
+    "exit_code": 0,
+    "actual_native_source_count": 33,
+    "swift_sources_unchanged_after_python_only_instrumentation": true
+  },
+  "coordinator_native_checks": 24,
+  "verified_current_hash_counts": {
+    "native": 33,
+    "fixture_backend": 30,
+    "match_runtime": 20
+  },
+  "instrumentation": "Python runner captures20 match/Snapshot hashes before work and asserts equality afterward; final evidence carries these exact hashes",
+  "coordinator_evidence_sha256": {
+    "native.json": "28d7dc797addd76b87d9362a89d0702d374e8cb3e2976f0286bfef8b716c36dc",
+    "backend.json": "e0188e1f0982df2ca3515bfb094563e757755c40ebfa4b0fa88c942774de5de0",
+    "source.json": "09ad428fb261f3454c7073907e9a98514bc8a8936216fb2d3c5cdfd3ae49fba1",
+    "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "independent_network_execution": false,
+  "no_acceptance": [
+    "Keychain",
+    "live Apple authorization",
+    "WebKit/SwiftUI/current-target gameplay",
+    "process-kill/fault recovery",
+    "weekly/decisions/full career journey"
+  ]
+}

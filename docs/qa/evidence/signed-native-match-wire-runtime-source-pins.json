@@ -1,0 +1,27 @@
+{
+  "classification": "Actual coordinator before/after equality instrumented by reviewed final runner; independently verified current hashes",
+  "backend_revision_label": "590b882362779339d5977386b94f7959aa9ae347",
+  "backend_match_source_sha256": {
+    "app/Application/Careers/PlayMatchService.php": "7977528d36cb65e645d80fbdaafda52e98f64e22a503746ff0eafb6783d1f59d",
+    "app/Application/Careers/MatchReceiptService.php": "0f6a887e12f69735f278bbdb57c1ddd11190193279620a9b73442080670853a5",
+    "app/Application/Careers/MatchSummaryService.php": "76a81ec356289ff9078b0f0fd00c2c08eaa4b81347c8b8964a03867de35df351",
+    "app/Application/Careers/SnapshotService.php": "d5a4b1b4059c45c7b08367f0e3cb633cb3e3186b768b80d4f5e2bbce1ddf178b",
+    "app/Http/Controllers/Api/V1/MatchController.php": "f3e8b3c3f3765a235899072b979a856e262e64115e6968b642340c8e154418c8",
+    "app/Http/Controllers/Api/V1/MatchReceiptController.php": "d793364f8f46de0203aa974bed4613283368e0f196d14d1d895735e36832626c",
+    "app/Http/Controllers/Api/V1/MatchSummaryController.php": "b682bf0c2522c50d0427a62fd273e4723a279276c340de05e2402c473df21b74",
+    "app/Http/Requests/PlayMatchRequest.php": "150780e030e467ffbef8e1073dc0ace8d0163ad56105f7868c8c0b1b7b7911fd",
+    "app/Http/Requests/KeyedMatchJson.php": "efdab2df1e1fdb8ece8a2081d9cff28c0785b213bdec057af9fd6fbea3d0f055",
+    "app/Domain/Football/Match/MatchIntentCanonicalizer.php": "c0c850d5fb3a67d0848e81dfd42846e00400d645b1f6bb85f298642029acb9de",
+    "app/Domain/Football/Match/MatchReportIdentity.php": "2b0866e5ac2ae71a7aae81a5808877a98de47c142e1a7c99c8820cbefb70a27f",
+    "app/Domain/Football/Match/SpatialMatchEngine.php": "7ded134f560079805c599234ab4c0f173c5a25aa8a0bb9a429c0eda4ea0f6c0c",
+    "app/Domain/Football/SeasonEngine.php": "e52cffff0ed3fcd1c3fc215048c725f6978a81409918fda67bac5beccdadfbd8",
+    "app/Domain/Football/TimelineProjector.php": "78f77172d1b72d97fcfbd7f312f2cd2595c593acdc0f22ea63980c4bf6424611",
+    "app/Domain/Football/WorldFactory.php": "b474f87023d7a14995d13d18eb153b2f12222349d68d7aaa2e960bbc110f80d6",
+    "app/Domain/Football/MatchEngine.php": "95b82ddc362a0282f28f8bbac3ed5284261bd71b73677b53279c360eb137cf4c",
+    "app/Domain/Football/SeededRandom.php": "077744ccf94c7574e382305506dde2de770b3e01eb5cb3c72c591d59302cb6b8",
+    "app/Infrastructure/Persistence/SnapshotCodec.php": "7a2caa705e848f9a62ea4e74d66dd456af69d81dff34660d64ca89ae25d53d99",
+    "app/Infrastructure/Persistence/SaveMigratorRegistry.php": "f319fa02448c5201e7e002f8b7c15d191bdb0cda14ad7fbfdf03280b18eb0700",
+    "resources/game-data/next-world-v1.json": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d"
+  },
+  "whole_tree_claim": false
+}
