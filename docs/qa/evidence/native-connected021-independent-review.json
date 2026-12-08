@@ -1,0 +1,80 @@
+{
+  "result": "PASS bounded coordinator native simulator journey and normal completed-outcome restart evidence",
+  "attribution": {
+    "gui": "Coordinator actual CUA execution; independent QA did not reenact GUI or independently observe original visual trace",
+    "independent_qa": "Read-only source/evidence/hash, command-file checksum, receipt arithmetic/binding and installed binary/asset verification"
+  },
+  "reviewed_files": {
+    "docs/qa/native-connected021-simulator-journey.md": "98ade914842a5b3a7079953ef83ae718ef938aecbb3db23ac6a9581f77018e5b",
+    "docs/qa/evidence/native-connected021-simulator-journey.json": "08c4e16cd2a248b44c802e7861054970ea9e129e8c4eedad512290e5f9fbcbcc"
+  },
+  "installed_identity": {
+    "source_revision": "733c2626795c6ee2d883e531736e30e296098d12",
+    "executable_sha256": "83af4c0dbcbacf11bfb951fc020e1ada2e385dc33969202d590e113317ba8d62",
+    "bundled_assets_checked": 7,
+    "all_exact": true,
+    "note": "Build capture installed:false predates separate installation installed:true; current installed bytes independently match."
+  },
+  "independent_checks": {
+    "specific_app_command_files": 6,
+    "file_sha256_and_payload_checksums_exact": true,
+    "published_public_receipts_match_decoded_bytes": true,
+    "keychain_files_or_secrets_read": false,
+    "versions": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "expected_versions": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "distinct_operations": 5,
+    "scope": {
+      "account_id": 8,
+      "career_id": 1
+    },
+    "source_links": "Weekly and all three Decisions bind exact match UUID; all Decisions bind exact weekly UUID. Stored digest equals public receipt intent digest.",
+    "match_effect": "Recomputed action-list hash29IDs and report-identity hash; actual retained effect3\u20131. Midmatch3\u20130 is not final UI evidence.",
+    "weekly_cash_chain": {
+      "opening": 500000000,
+      "rows": 4,
+      "closing": 471355837
+    },
+    "rejected_renewal": {
+      "result_version": 5,
+      "attempts": 1,
+      "cash_delta": 0,
+      "ledger_entries": 0
+    },
+    "agreed_renewal": {
+      "result_version": 6,
+      "attempts": 2,
+      "weekly_wage_minor_units": 10900000,
+      "years": 3,
+      "signing_fee_minor_units": 58723431,
+      "cash_after": 412632406,
+      "ledger_entries": 1
+    },
+    "academy_retention": {
+      "result_version": 7,
+      "cash_delta": 0,
+      "expired_count": 0,
+      "review_count": 0
+    },
+    "latest_index": "Exact final retain operation UUID/digest +acknowledgementRevision9/resultVersion7 binds acknowledged per-operation record",
+    "server_restore_audit": "Original sanitized before/extracted records match published evidence; all tracked fields and7table hashes identical; one500grant, wallet499, career1version7"
+  },
+  "boundaries": [
+    "Normal actual installed simulator termination/relaunch and saved Apple-session restore, not pending-outcome interruption or reinstall",
+    "Synthetic signed Apple provider state; actual app Keychain restore path observed by coordinator, secrets not inspected by QA",
+    "No live Apple authorization, physical device, MySQL concurrency, full-game or release acceptance",
+    "Visual renderer, controls and decisions observed in coordinator CUA trace only; no exported screenshot artifact",
+    "No app mutation, GUI/engine rerun or Keychain read by independent QA"
+  ]
+}
