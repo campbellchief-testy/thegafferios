@@ -1,0 +1,1998 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "execution_attribution": "iOS delivery actor executed coordinator-approved committed parent on the local Mac; independent audit pending at capture.",
+  "native_revision": "4b2254d687791d4b990dda8a4d1ac8b9ce661215",
+  "backend_revision": "13be5b88c68508971955ac5f4587f9fe91d30168",
+  "binary_sha256": "1c7b6a1839aa7b6273a0b3fbbbb3a5152a173447f5a60a5528a2f0b8e954458c",
+  "source_sha256": {
+    "native": {
+      "apple/NativeAppleAuth/AppleAuthCoordinator.swift": "f91b2f291020b15e74c946aab95b22ac3045ecd38cd90e7219b0bcb53381792a",
+      "apple/NativeAppleAuth/AppleAuthModels.swift": "4f515bb43ea98a73c23b9d6d15ee01104f21cff5b739523a1b8d5a04f41afe43",
+      "apple/NativeAppleAuth/AppleAuthWire.swift": "85ffc96bcd3a65574f001b838ef49ad6d6d06e94dc96afa2f8f90ed7683e2d7d",
+      "apple/NativeAppleFixture/FixtureRSASigner.swift": "331e8abd0f4716fd04013aa094518383a7404abec74496843ed2d6ce69a7a0b7",
+      "apple/NativeAppleSession/AppleReadiness.swift": "950bd1a91685ac3038c42464e32ece9b0d567c7dca703d3cd601c76715a4ccf1",
+      "apple/NativeAppleSession/AppleSessionDriver.swift": "2fd53c258acc0b5ca4c3c346df377dbabca8265f4d7c123abb3efd8e93ee8d1c",
+      "apple/NativeCareerLoadBridge/LoadBridgeTypes.swift": "63d3a500d901384e56ca6b959120a4de12eccda07fdcdece7f6e63d0ed06692e",
+      "apple/NativeCareerLoadBridge/NativeCareerLoadController.swift": "7b73cdda0a9abb1f89c85babba23ffe7309f13c9d41f040aceb4f4f239e0ecc0",
+      "apple/NativeClubDecisions/DecisionIntent.swift": "76bddfd6c98084d722f2a904eaeb49a32201ca6b900cec3f3448bd32c76ef18e",
+      "apple/NativeClubDecisions/DecisionJournal.swift": "bb2f1e336c0f1c6bc1aa55d5d6d7cee72dc10c002cf581e2c449d5be58e0f424",
+      "apple/NativeClubDecisions/DecisionReceipt.swift": "5417b8c927e14c40eb9c9e1c435c52e0f77c29c1749e58ba2ebb10160ea7b5e6",
+      "apple/NativeCommandAdmission/NativeCommandAdmission.swift": "b7d5eb916cfb6641ec2632c633150bc8d14161bed22493a45fc5a25595180f44",
+      "apple/NativeDecisionBridge/DecisionBridgeTypes.swift": "f839595086885d26c38c2fe36d5a2c6d5316278fe36caf1b85cb215f96a659f2",
+      "apple/NativeDecisionBridge/NativeDecisionController.swift": "6a03a385031ca3b447de47357c963c4cc4cc9459e2a7b89265accf0f1aebf226",
+      "apple/NativeDecisionBridge/NativeDecisionPort.swift": "9f1630640700394c7a364abde5544937950b12f823b7a480e996aeeba4f5b005",
+      "apple/NativeFirstFriendly/MatchIntent.swift": "828659706945101a0de928f196da6cae04a8dd8ea537988e72aa6cc54c5fc62f",
+      "apple/NativeFirstFriendly/MatchJournal.swift": "28a14979e4d81520b5ae1a56d04b61b3c12db51d620374075ee7d83b3ae668ef",
+      "apple/NativeFirstFriendly/MatchReceipt.swift": "f736612e0da4750c3ff576436efa86a7dd9a90b77c76c528cfb99351c116c48e",
+      "apple/NativeFirstFriendlyBridge/MatchBridgeTypes.swift": "2c1ae8ee5bb804b64b75ccbc664bddef36ebaf3fa6c274082fa4a19d7d453367",
+      "apple/NativeFirstFriendlyBridge/MatchPresentation.swift": "8550208058f485f5e6855e2ae04096347840b386e51b1a5b100ae6590d9a8708",
+      "apple/NativeFirstFriendlyBridge/NativeFirstFriendlyController.swift": "6b3a4b72a5955d4811c3978c69674d60dd910be82cf174eb099d1129322c7f48",
+      "apple/NativeFirstFriendlyBridge/NativeFirstFriendlyPort.swift": "d54f0e92579cf9ba6e2414a784328365eb21c0fcae3ed228d20ea160dc4d5044",
+      "apple/NativeFirstFriendlyBridge/NativeNextFriendlyPreflight.swift": "2601a2ed2760b032806b4fc80a366e93d737ee77458e0e3429950d9a3dba4877",
+      "apple/NativeJournal/AtomicJournalFile.swift": "8d035c90a9f8068f17a73ba00204983581ac58f0626a64309cecc5b339daebb0",
+      "apple/NativeJournal/LoadIntent.swift": "028e75ec8f118bdbb90befcae6fdd62acb5a05ebac3b068dfa11a5100c360c68",
+      "apple/NativeJournal/LoadJournal.swift": "c28be95803cdfd943548fefa46177a77db94a3ed2948cd14739b3799aef14a6d",
+      "apple/NativeJournal/LoadReceipt.swift": "41c3ed00c6821807b3995d057351652ac103414947c645445a73a599ac731aa1",
+      "apple/NativeJourneyContinuation/NativeCareerCycle.swift": "191fbfefc0d522ce8ee15d9cb4ec5c266b6090d265a693a3723998ec53c5d864",
+      "apple/NativeJourneyContinuation/NativeDecisionContinuation.swift": "1fe0bfdb418a9d89390a0ade64040f0c1334fa71f4209f9f8b04c4aea8872a5d",
+      "apple/NativeJourneyContinuation/NativeJourneyContinuation.swift": "b15c719e91796cb5815ca24a9146345f2c80b8aac20b0f565b0558f250042622",
+      "apple/NativeJourneyContinuation/NativeWeeklyContinuation.swift": "1542c76d6adb69605e70f1c8f4f78ccb40c96a0c785462ab0275e7ef40c59f26",
+      "apple/NativeLoadFlow/LoadFlow.swift": "9407337a388ee9c32aff51e310d11f5a1b9f5a1544f886bd64497e1fc07b108c",
+      "apple/NativeLoadPort/NativeCareerLoadPort.swift": "75dd07885cbab590017fb8c51aa815241dcbce03dc40fcbabe03caa582b5c1f6",
+      "apple/NativePendingMatchWireTests/PendingMatchWireProbe.swift": "0682c11addcea2dbea6dce7a719635e7ca18aa2e681fd46b753b0a37208a66a6",
+      "apple/NativeSession/NativeDecisionTarget.swift": "f8bd11cbacbb3220e88cb17a4ae737220a2ec32de1b5616c7c81f8db9a8dacfd",
+      "apple/NativeSession/NativeMatchTarget.swift": "9a83c981aae7b99539b65a6113bc72ed6676d20d7edb07131dba56cae342f460",
+      "apple/NativeSession/NativeWeeklyTarget.swift": "8bd43dd48291f426f2f4810a0b266139dbf05669f787a60ae63d8f9415bd4337",
+      "apple/NativeSession/PrivateCookies.swift": "49766c1161ac787034673721a46763041a5716c47f0ab3724623a2a5ce0cadca",
+      "apple/NativeSession/ReadBridgeRequest.swift": "2c7417f5b6c7cc4bc3931777843f6a8e76bd2245a0435e1a538284b70b9deb94",
+      "apple/NativeSession/SessionBroker.swift": "f34308239582953acd3ee9c5b4833ee6930565ffc569c8e019856530663aa559",
+      "apple/NativeSession/SessionHTTP.swift": "e5e6edbdd4e00769e4f5d3ea8a88f2b5dd05d4cf2a4050fcb385f0013e3cfdde",
+      "apple/NativeSession/SessionPolicy.swift": "be4b7d029046be9296f91378341e04bb4d22127768ba2e87cb4b710a5071aa72",
+      "apple/NativeSession/SessionSecretStore.swift": "32199d195fc9957e9e838f5cecde8a4750bb0f16f03595b5c2f191646de7b647",
+      "apple/NativeWeeklyAccounts/WeeklyIntent.swift": "04213c99677648b2f9af945d2645c4f78e66a6f7883b65ac2470b4baf908430e",
+      "apple/NativeWeeklyAccounts/WeeklyJournal.swift": "7de07b562a7b157366433ba5b78fbe948b4c6be8abbe637dc7288bfeb3f55385",
+      "apple/NativeWeeklyAccounts/WeeklyReceipt.swift": "782c134cf1e4282d7e0f8bdbbe9fa095bab62ae0042de2cf543e22975746f9f4",
+      "apple/NativeWeeklyBridge/NativeWeeklyController.swift": "15e91d55d68669166c0e3daaccd8d051654689a0c88b19a5e37a98709362fbba",
+      "apple/NativeWeeklyBridge/NativeWeeklyPort.swift": "959178cd1985cc452267f1e750824d7c9885bd1ebb1224f75ae8fed32df08e81",
+      "apple/NativeWeeklyBridge/WeeklyBridgeTypes.swift": "550c481d004ec62b68ff19b904b905291c02a082bd7fd8a0c979bb5afd796894",
+      "apple/test-native-pending-match-wire.sh": "535b89a12455c153ab875808fcf0505ae31f4275b9405a175b193b1278275012",
+      "client/e2e/fixtures/native-match-public.json": "45958e07c2f43e202e9f85c3479b782917a20240b8a5e5200c6bc9311b702eff",
+      "tools/native_pending_match_relay.py": "8c7bd09569c9bcb5be48d342aa545a01c6a5a852c329c90b6ace6ebacef49681",
+      "tools/test_native_pending_match_relay.py": "9df307e71a536b312898cfea2fff5da547b90854a6517a4be06cccd739db1527",
+      "tools/test_native_pending_match_wire.py": "07b2f399d0d9f4394dddf5d67d57d7dcc4fa6b4299e2ddfe050c190937c13965",
+      "tools/test_signed_apple_wire.py": "e8538562768311d9671b3ce19a03132c595d77e648b8131c64aca2bd0cba2023"
+    },
+    "backend": {
+      "web/backend/app/Application/Administration/AuditRecorder.php": "778495e80c80e1e944da3c58708b9149e4f785572aaf28937e2ceeadba1c359e",
+      "web/backend/app/Application/Administration/GameDataEditor.php": "1df831c09c78b68ecef2337bc56af9f48b47bfd71607d5154201a92203da7370",
+      "web/backend/app/Application/Administration/InvitationService.php": "5c9b0573539f01a97f77496b83c53dee3191987ec92c060fb9844aca6e9b4812",
+      "web/backend/app/Application/Administration/RegistrationDecisionService.php": "9c64dba768153a1744a4cea7a3d23dcd7b9a1b7e2f0795164c8e108aa84b060e",
+      "web/backend/app/Application/Administration/UserAccessService.php": "ae12b38cb164787ca44eaa47a62b8d68a2b7444fd7511f43bd8c842ce08408ef",
+      "web/backend/app/Application/Administration/UserAccountService.php": "84215281b329725df991342451dc2b0da01ee0c51554172ed96c15357a87a8ba",
+      "web/backend/app/Application/Careers/CareerService.php": "08ef418bc9f23ebc267c3c7243610b22754a8e6f866343c45994b8dbc982a5bb",
+      "web/backend/app/Application/Careers/ClubDecisionConflict.php": "4e78c7542700b2c809f188c39bbf264a1a915628a15433938e98e8baac69dedd",
+      "web/backend/app/Application/Careers/ClubDecisionReceiptService.php": "b879c569592b2aa770079f31f0107d000a4bc926fe8d472608a556016797a7ff",
+      "web/backend/app/Application/Careers/ClubDecisionService.php": "243d3808fad9623103f1e6f7372cb44b0c531743f3af1f1d8a868ec5caa34b1a",
+      "web/backend/app/Application/Careers/CompleteSeasonService.php": "ea7a5000f3f26bc807a9dc70c0657e49d1aaf1fa39abc4f1a02b3f9f06380d2f",
+      "web/backend/app/Application/Careers/EconomyService.php": "4f9c3ba76c71d268f1ef83112a935c348c3bb6bcaa611b9e48a186ca5fc64414",
+      "web/backend/app/Application/Careers/LiveMatchManagementService.php": "45ee5abd6560d340b27761cdcd75cef79b4a7da73a6479efa1ae725c18e48832",
+      "web/backend/app/Application/Careers/LivingCareerService.php": "1b3085615b2fd9b254b0f6c973fc1a4bb43948fdf1b6a47fb9679f088649580a",
+      "web/backend/app/Application/Careers/MatchOperationConflict.php": "2ce4204ab17a9121ad23009820460cf10e96a82d95c28c8496d118a62268f5f2",
+      "web/backend/app/Application/Careers/MatchReceiptService.php": "058d19eb2a435b4428f19aa8bb20e201fe4bd6ecb0b2d48c74269b72b0fe182f",
+      "web/backend/app/Application/Careers/MatchSummaryService.php": "8e99408a3eb3d476fd519c40f0ad644c3a155a6ecb6e097b1185855f75e13b8c",
+      "web/backend/app/Application/Careers/NextFriendlyAdmission.php": "2525bd183dd28095b75895d77b8cce9863b04c531c539011bc3161a0427a21bb",
+      "web/backend/app/Application/Careers/PlayMatchService.php": "87c0e824e4158f806e34a37a586a41b1d91e9768a575a4d6a30612f893957c40",
+      "web/backend/app/Application/Careers/SnapshotService.php": "d5a4b1b4059c45c7b08367f0e3cb633cb3e3186b768b80d4f5e2bbce1ddf178b",
+      "web/backend/app/Application/Careers/WeeklyAccountsConflict.php": "fc13514969a0293818bed4a6b654c66ee4ce0891e0a7d54c4d82b1c2b6919556",
+      "web/backend/app/Application/Careers/WeeklyAccountsReceiptService.php": "f38c44541f4b111fcaca106aee6d43a0bb2a298ec07eef2d27683f6f67ac2112",
+      "web/backend/app/Application/Careers/WeeklyAccountsService.php": "ccaafe624a296d0ac29bc71bc7840d31bf5b90178a4a462468c4e945b26d7848",
+      "web/backend/app/Application/Commerce/CheckoutGateway.php": "c262734cd7a157510989e4e97349e4df5dc711381c3bb048a2ced216ed456d9b",
+      "web/backend/app/Application/Commerce/CommerceService.php": "b87c59c27fa94cf45f751482702cb234bc1975bd725a24bc848f419c798d668f",
+      "web/backend/app/Application/Credits/CreditService.php": "2a527af5ca03b58d259d18fdd406046b262350842e8235f6d04dc30b12c1d6a9",
+      "web/backend/app/Application/Identity/AppleClientSecret.php": "9376ee50fdb0904f39711eff5d355189a93e88712d0809a6eda6b2fe0f4553d7",
+      "web/backend/app/Application/Identity/AppleJson.php": "ccbad6ed8d460a105bcadf8de750729630a0f25ac62e619b26790d3e5557dfb0",
+      "web/backend/app/Application/Identity/AppleProvider.php": "03140018284e44344033eb0695adc06dda244f482a7b9d6241ffaab8a2ae0a57",
+      "web/backend/app/Application/Identity/AppleSignInRejected.php": "1642f2a362d0b6e8c0ab5b46b0dcaf3bfdc60f49376c8d9df5570591c3f647d7",
+      "web/backend/app/Application/Identity/AppleSignInService.php": "481cfb800c00bdbe06986948f2ce6db19e53563d9e61fbfd34b8b389c6def180",
+      "web/backend/app/Application/Identity/AppleSignInUnavailable.php": "89ffa625e20e0411d5015107fd8ce8247609f75ca0c7a86690e5282949bc925c",
+      "web/backend/app/Application/Identity/AppleTokenVerifier.php": "fe19f87c0e1178025c223d1d69ab2d35d400290d296e966733b78c757dcee5fc",
+      "web/backend/app/Application/Identity/EmailVerificationService.php": "ef6824bc4ae5fe923a42e149711f5ba37e1ca6f7de2bea2471756986edd77637",
+      "web/backend/app/Application/Identity/PasswordResetService.php": "838d8591eb5ecf92ab75b46a47928ffaa258af78758cdba48a52801b4d23d666",
+      "web/backend/app/Application/Identity/SessionRevoker.php": "83ce466d0e792f22ae0353a029b56667eaa777a026db84b9c50edc360eea506a",
+      "web/backend/app/Console/Commands/CompileGameData.php": "355337720be33df0af55a8ea56de043639369650ca8a1e86176464a4183ee37d",
+      "web/backend/app/Console/Commands/CreateInitialAdministrator.php": "349982672389ac9bef111ece8e0b3f65d3ebb13acd6dee767a66f12737a592e3",
+      "web/backend/app/Console/Commands/ReconcileCreditWallets.php": "53449890d01a353eaeedc199fdaf4df93ba2c736f42311cceb2f4467b6462929",
+      "web/backend/app/Domain/Football/ChairmanContribution.php": "e54fea1d11662586fe4571b473838063de9999f22976deac94f0a98e83fdcbed",
+      "web/backend/app/Domain/Football/ChairmanProfile.php": "136318d586b5bc3d34bad7b1812c5a7e5f251eb195699ccf0bd3ee9b1eff8fbc",
+      "web/backend/app/Domain/Football/ClubColourResolver.php": "4ea745dd31c919d62cc036eae1d0212761e701f7cb5f59078ca490d98d64a1da",
+      "web/backend/app/Domain/Football/ClubCountry.php": "74b7b027d59369055ee970f4b9762c418a7146cfea73cb40e2d9ad41607a8828",
+      "web/backend/app/Domain/Football/ClubDecisionIntent.php": "252afda444b1025c35ff32c0d92d9eeaf6f431bc1e2f465cd9f882efd4a42275",
+      "web/backend/app/Domain/Football/ClubDecisionProjection.php": "7b6441cfa30aff32c812c7be1c74d0d462d8dbcc9facfe8705700e63ddd8aef9",
+      "web/backend/app/Domain/Football/ClubFinancialPackage.php": "477bf4e2ab625e0a9e2ec90ef8a7de6b3e8959095bfc8a0bf179eb9a590c8819",
+      "web/backend/app/Domain/Football/ClubOverdraft.php": "b785a2a11e4d7a213db52b909aad63a95a5d64ff016f64a7d1e52653c8a436d9",
+      "web/backend/app/Domain/Football/ClubRecords.php": "6fd1c23d14bd038f4d06287cd6323ac3942ce7d5a541ffdf3fbd9d9903ff534f",
+      "web/backend/app/Domain/Football/ClubReputation.php": "6ffbd40e0f402f6a4220dcf8404b2d22fa7cc773621e192b4c4c8dc8e9d2057c",
+      "web/backend/app/Domain/Football/CommandResult.php": "19b1b52b81a15a81a8b5b1e81e6b1b25422228ce5d03ac5a3ebed5b02226e557",
+      "web/backend/app/Domain/Football/ComputerTransferMarket.php": "f6b4621c502e71ed3eadde8f46f18deaaf2279b6d0be1816677974af4b7c896e",
+      "web/backend/app/Domain/Football/ContractClock.php": "8d416e7e82957a89454689c5222ecfc1ee494f2b0c535a67c197cebf29fa6551",
+      "web/backend/app/Domain/Football/CountryCatalog.php": "beae980ec160ce749da61fa4e09d79807c09189c013f4857996d8357250b9af5",
+      "web/backend/app/Domain/Football/CupScheduler.php": "abaaa63d45d634bd2dfe97e1942fb5378e5efb1b52f39f7150a508ef4d156b68",
+      "web/backend/app/Domain/Football/DomainEvent.php": "631d3ff4c800d270f2b391fae232b70e5160ffbf6921ac700613907dfb150423",
+      "web/backend/app/Domain/Football/EuropeanCompetitionScheduler.php": "e2205f20ebe99ad556fa6434516eba667ab6dbcd5f3360661c374df66bac740d",
+      "web/backend/app/Domain/Football/FormationRoles.php": "69376ffefde50c8fb9d6fce60429b9cc85c6f98e36c9d7d160a544392d68a037",
+      "web/backend/app/Domain/Football/HumanSquad.php": "fce0c6d55f8d90e9feffea06896d0096e7f1ba937299af15ba540397ab816668",
+      "web/backend/app/Domain/Football/IncomingTransferInterest.php": "09abc0fe6b49ae8aa165bc5ffc2b5f49eb887fd4d2af5e705e211b8bfabe6ed3",
+      "web/backend/app/Domain/Football/InternationalDuty.php": "2a333bab3c7d0b17b4d310a75a374787d1271982126a4afc706a3a2e806fa127",
+      "web/backend/app/Domain/Football/Journeyman.php": "7604097ed09819bfa892647823de43a0714b3d62ddd88233bfe8f42a8307401c",
+      "web/backend/app/Domain/Football/LeagueTableRanking.php": "a83ce50c651d7d993a8b294409535a964a5c33c8ba1696b70a5dfee44a04df6f",
+      "web/backend/app/Domain/Football/LineupValidator.php": "4a657d646319b7fb91b4e33f38afba3d08414ccba27a39ce399ce922a0943574",
+      "web/backend/app/Domain/Football/LivingCareerEngine.php": "133975d561ae83bc030224a6fd812192bb133783a0c682e4d0152f9efbb3642f",
+      "web/backend/app/Domain/Football/ManagerProfile.php": "91ee24ed370564613ff6af132ef3ed0ceec9e3b16672b932b2be0cc477e2d8c3",
+      "web/backend/app/Domain/Football/Match/ActionSelector.php": "e2be68d6f52321c4f2047866080dbe386f10b2e4613d257a339e6455fec59ed6",
+      "web/backend/app/Domain/Football/Match/AttemptOutcome.php": "96ce1933e4b01f8c07a4a28370610b77942e0b514635daa101b5e97c3167b552",
+      "web/backend/app/Domain/Football/Match/AttemptResolver.php": "a7c0a99e15b1e73a47d1259abf7c103a82ab55eede36317f19a18379d51490cc",
+      "web/backend/app/Domain/Football/Match/BallState.php": "356239600c258fe190445172ef17dd2b069de1dc24f278bbc1439ec503ed28f7",
+      "web/backend/app/Domain/Football/Match/ContestResolver.php": "e4392fd440ff7a42d87c7520c7dd6944370bdb9efd809013313d4c5cee631c44",
+      "web/backend/app/Domain/Football/Match/DisciplineResolver.php": "d6206baef3cd4392bf0594dc329950cc74593d324f07d688cc60068a2a00e4a2",
+      "web/backend/app/Domain/Football/Match/FormationShape.php": "0d95d91c15db6a02ac89110178b4616e0b0a1ddc330f1daf984de0d62a347c2b",
+      "web/backend/app/Domain/Football/Match/FriendlyReportIdentity.php": "88e078e4ed23c3b85a98942f6983a6fa80d9d3f82b39d25734b4bc4fe3e20ad4",
+      "web/backend/app/Domain/Football/Match/GoalChancePositioner.php": "aa01d2d63cb2551efd2fc646c6d2ab5887998cdbfd815e17dc160053c150448e",
+      "web/backend/app/Domain/Football/Match/GoalPatternResolver.php": "9adf6f9cfe8178f323b8c7cb9ec1624f8a11ae428a43c2c81819b8939c4fabd7",
+      "web/backend/app/Domain/Football/Match/GoalSequencePlanner.php": "0459d934f3f57ad5548129edf0ee3cec2f58bfbfc6c2d6ef935a4eaa08e44f54",
+      "web/backend/app/Domain/Football/Match/GoalType.php": "6ae325932200583edbc295bb7a7300a9c7f09ae122c2cc39a3c78a4cc63f231f",
+      "web/backend/app/Domain/Football/Match/Legacy/LegacyAbilityCalculator.php": "b29607ec6173d974e025c80a5d0d88dea48f27f19f54dd4ddd2d93f2e04ece70",
+      "web/backend/app/Domain/Football/Match/Legacy/LegacyLookupTables.php": "54dd768284885801e3ba58a4ec1bc31badd95589dd6c0d8560bdabe86b042ba3",
+      "web/backend/app/Domain/Football/Match/LegacyReconstructedMatch.php": "5b365e359a2230b73dfb0c3f2ce9c79c1a5cc6e6eb6e4146f2ede2ccc347e19b",
+      "web/backend/app/Domain/Football/Match/LivePlayer.php": "55e9eae1dad942800895657a766d860f7fb11305e8c77bfb910483a92976921e",
+      "web/backend/app/Domain/Football/Match/ManMarkingAssignments.php": "a0a18283bcf927681f8b34747e73b7c67c11b9e6b926c1ab2cf2550cb0a457af",
+      "web/backend/app/Domain/Football/Match/MatchClock.php": "762b697244835557dd7a870a50886842902338ab1fc34fd1f7d7b5bbe9173e9b",
+      "web/backend/app/Domain/Football/Match/MatchEvent.php": "c2bac924ddaee3626d10c0a6b1bfa6880e6e24022fd6bb340c69cc929566f8ee",
+      "web/backend/app/Domain/Football/Match/MatchIntentCanonicalizer.php": "c0c850d5fb3a67d0848e81dfd42846e00400d645b1f6bb85f298642029acb9de",
+      "web/backend/app/Domain/Football/Match/MatchReportIdentity.php": "2b0866e5ac2ae71a7aae81a5808877a98de47c142e1a7c99c8820cbefb70a27f",
+      "web/backend/app/Domain/Football/Match/MatchResult.php": "7ff773551288f0ab9ec55ddf448da395be4ae855579478edd911c734d96d28c1",
+      "web/backend/app/Domain/Football/Match/MatchSimulator.php": "b87b9d7a376d9bcd08dc714f4dd16e255a1e1fa2cb409ae80405dbea5692e930",
+      "web/backend/app/Domain/Football/Match/MatchState.php": "516b093a76b4b3b0388c9bd97e4a6084a80d46f52081c56ca1e874d1ecce1423",
+      "web/backend/app/Domain/Football/Match/MovementResolver.php": "e49bd3bcd174154027e4a8602216c266de92ef3f48d971229d90771653ada0fa",
+      "web/backend/app/Domain/Football/Match/OpenPlayAction.php": "075c004e09345e84776a26debe6ccca37eaf76d1edcafefe0e5cf147b5fa61f7",
+      "web/backend/app/Domain/Football/Match/Pitch.php": "94b1cea26c7aa755d480dab1d6cc5cff8b88b69c4bfeb66bc6a07da7cf080e05",
+      "web/backend/app/Domain/Football/Match/PlayerActionState.php": "10a7b33be8b0d7dbaabcd7cdd1aff366e32d6dd8b4e11c749ef8443b69940a49",
+      "web/backend/app/Domain/Football/Match/PostMatchDevelopment.php": "40d8fa0fda3eceeb7e86bd909295c0bacc42d420be659cc9b4bc03c546782359",
+      "web/backend/app/Domain/Football/Match/RestartResolver.php": "bfd60f1ab9fdc743dcc4f0b9a87778272eda5e71bb8e1747867154375aa08acf",
+      "web/backend/app/Domain/Football/Match/RestartType.php": "48bdf4448fe486754d23a2fba49ca3e4e931ac7502f474d0669280bc9dd0a9bd",
+      "web/backend/app/Domain/Football/Match/SpatialMatchEngine.php": "7ded134f560079805c599234ab4c0f173c5a25aa8a0bb9a429c0eda4ea0f6c0c",
+      "web/backend/app/Domain/Football/Match/SpatialPlayerState.php": "806da36779499b88d85660d5b00b4760da2577ea7f6acf792ca280f255d0eaa4",
+      "web/backend/app/Domain/Football/Match/SpatialPossessionResolver.php": "a593acbf6c38f4e6a43b4d7b4ef0ff64787134058f0f018b9d0d5fbe6422b273",
+      "web/backend/app/Domain/Football/Match/StadiumPresentation.php": "f65c7cdcce99bcfcc71395ebdae0f0ff0508528f7567e1884143ef4a8073a2a0",
+      "web/backend/app/Domain/Football/Match/TacticalPositioning.php": "44948b0f338d08a1c401b2edb54bbe2063aa04ef402903a3f1e8af0f0c6d8fee",
+      "web/backend/app/Domain/Football/MatchEconomics.php": "1fd43d2888b22693d5e32701bb0ced5b7a5f9d24df9cdd2ebffac11091ba52fe",
+      "web/backend/app/Domain/Football/MatchEngine.php": "95b82ddc362a0282f28f8bbac3ed5284261bd71b73677b53279c360eb137cf4c",
+      "web/backend/app/Domain/Football/NewSeasonTransferAllocation.php": "afe776ff0be304e09577657f9a324aa71d81de9cfc4af8a590ed1845c1956560",
+      "web/backend/app/Domain/Football/PlayerAttributes.php": "5fd45fdeec1aed3dd98be13692923ffc1fb15e8b711d58c540646ffe63f3235c",
+      "web/backend/app/Domain/Football/PlayerCountryGenerator.php": "cd631d390adee1f1dbcf6a81affb224228f106f28aa114f41424307db312a72b",
+      "web/backend/app/Domain/Football/PlayerDevelopmentPlans.php": "c4cbe584a725c228f9ad366501219358703426c56abbf29d5676739f26d7b5a7",
+      "web/backend/app/Domain/Football/PlayerFitness.php": "77b924a2d710058c84a6d25e18da1d33a455e4662851ebb404e8dff4f05cf076",
+      "web/backend/app/Domain/Football/PlayerInfluence.php": "c1b85c23936755579184606e8e91f1a2841a23f74a1b8d9a87475de52cfcb35c",
+      "web/backend/app/Domain/Football/PlayerMatchRating.php": "7e1404e8d7baaeea4e98d250f06b16aca6cb5c988988946327e2c6395dc24e91",
+      "web/backend/app/Domain/Football/PlayerProficiency.php": "09cd170236d95eb42c53671cc6c6b82192096fcd585c7f725572c9240cbd590d",
+      "web/backend/app/Domain/Football/PlayerScoutReport.php": "995d99d2c7a7ce5365fce97d05214265e473374b078ec29531d3f86ee21c0496",
+      "web/backend/app/Domain/Football/PlayerSkill.php": "0f2ada1362b30e894a849360e5cf9e56ef87a3d4e9a5e0c1e148e30a42eb5c2c",
+      "web/backend/app/Domain/Football/PlayerSkillProfile.php": "35a84d84a660905a67e084049eb19b82ff409f961436137f78a2f204e70ade08",
+      "web/backend/app/Domain/Football/PlayerValuation.php": "5729ca756b3e7095aa41e59d35802617306472bda2b7788c34e4a305f5ca060a",
+      "web/backend/app/Domain/Football/PlayerWage.php": "61ad1f8ee5773fc08d3d9d8dc7fb05e3fd33e4a5009d848fb9a0f1ca94203a23",
+      "web/backend/app/Domain/Football/Position.php": "8d48907bd7c379c37fa915f37fece98855698b9382bf506dedeeec2073601444",
+      "web/backend/app/Domain/Football/PositionSuitability.php": "416e9a4f3c072a77daf9297f2dec5e3e7c7c4cf49fc5bd110754748b0de56321",
+      "web/backend/app/Domain/Football/PreferredFoot.php": "76f6ca946f5cc1fb1446ef012cd5cf045fb2a635fd13468529d987ba8f73141f",
+      "web/backend/app/Domain/Football/SeasonEngine.php": "e52cffff0ed3fcd1c3fc215048c725f6978a81409918fda67bac5beccdadfbd8",
+      "web/backend/app/Domain/Football/SeasonMovement.php": "8c78dd6ba3c85d3791113ddcc738e6a0ad14ec978416243f690440eb8120fc3e",
+      "web/backend/app/Domain/Football/SeasonNarrative.php": "60c228bdb87b52ced56e447e3da05a34ec367667dda8fd9304447b295ba1a96f",
+      "web/backend/app/Domain/Football/SeasonSimulator.php": "3488caab74c9c50073ec890c807007a3b9b965cdc24e29442e445a83d0443c84",
+      "web/backend/app/Domain/Football/SeededRandom.php": "077744ccf94c7574e382305506dde2de770b3e01eb5cb3c72c591d59302cb6b8",
+      "web/backend/app/Domain/Football/SquadConfidence.php": "0b509e4fc7dfeef461b63d6680d6b9884b6c061f531620ced29ee385627b1137",
+      "web/backend/app/Domain/Football/TeamStrengthCalculator.php": "1e4d23b941eb54901d0748a574183cce46e80f75037807b8f1dfeaba2c424355",
+      "web/backend/app/Domain/Football/TeamTactics.php": "03bb693c3eb02e665928a9c590f64293bdb8cf9693edc22fe1d99de81c0ab7a3",
+      "web/backend/app/Domain/Football/TimelineProjector.php": "78f77172d1b72d97fcfbd7f312f2cd2595c593acdc0f22ea63980c4bf6424611",
+      "web/backend/app/Domain/Football/TransferAskingPrice.php": "8fffbed109951475645aa115ab36c96c8518ca967e328583695b0757affa707a",
+      "web/backend/app/Domain/Football/TransferDestination.php": "1066c2a4468936e7821b33dce83cfda3534ad24cbb30ee41d4de2d0e1fbaddf9",
+      "web/backend/app/Domain/Football/TwoLegTie.php": "f156d27092ce9b8b3dc7f2b28aed7eb7ba85beafa23c69a4f11a7b34c9c6ae65",
+      "web/backend/app/Domain/Football/Value/ClubId.php": "0fe740d92bedafe73c5daaa88b88122c981e5b652b0e080593b277ddb3f034bb",
+      "web/backend/app/Domain/Football/Value/GameWeek.php": "0c48427f64acae8c45fdc32b9493cc8634079cd0aed12e6958e299791f181c65",
+      "web/backend/app/Domain/Football/Value/Money.php": "11503e980fcc7eb1cf7bb4867b9342539e88bcef16cf3e89daf576d0976fe734",
+      "web/backend/app/Domain/Football/Value/PlayerId.php": "6771a6ea1852344e1f71b5e122fe6f6a3695251baedee45f01a7e426f02569ca",
+      "web/backend/app/Domain/Football/Value/Season.php": "9329c80fcbd0f303032bfdec2d4a91d127e500790c4dad9307a6f1cd1b32783a",
+      "web/backend/app/Domain/Football/WeeklyAccountsIntent.php": "a8b93891262e5f6ce8203ce67b5be2ffff7ebfe28beb1a6e926b5f6bd638bbac",
+      "web/backend/app/Domain/Football/WorldFactory.php": "b474f87023d7a14995d13d18eb153b2f12222349d68d7aaa2e960bbc110f80d6",
+      "web/backend/app/Domain/Football/WunderKid.php": "a0c9ee8b77a70aab58644a650d66ddb4c0f29d12f7c98f527f6a6c7101e95485",
+      "web/backend/app/Domain/Football/YouthTrialistProfile.php": "eef38591982a3547bcabe72a5cb670f7e6249be86633a3d95645b3d5ea1a3b2e",
+      "web/backend/app/Domain/Identity/AccountState.php": "021efaa8edc4889c3c35788e318d1f32ceff43aa3b9598861528ead97694cbef",
+      "web/backend/app/Domain/Identity/EmailAddress.php": "1e468c915407bb8b9cf653572b99da3845f4c339fea3b11fe2dca206036274c4",
+      "web/backend/app/Domain/Identity/InvitationApprovalMode.php": "7b2628f8a8b8caf9e2088916b017f21c1a5d371fc936aa0f1f2dbd96eeb209ed",
+      "web/backend/app/Domain/Identity/UserRole.php": "3cfbcf1203b9db6325516cdbf8c3692b522ef4efdd05ddd845237bdeb57a4d83",
+      "web/backend/app/Domain/Match/PhaseZeroMatchProof.php": "c07d4ac71863fb2a0e874a4ed459098855e97e9d9a2d309a28c7b6ed3d3acbf4",
+      "web/backend/app/Domain/Shared/Random/XorShift32.php": "9ba7fbee2912788e713421a1660f60f16677cb1f8ef01d194a3724893387e141",
+      "web/backend/app/Http/Controllers/Api/V1/Admin/ApproveRegistrationController.php": "cb5ab7b09f14f8ef03f7a9edca4fe0003c468bdc20f40367511b39ad3092df6f",
+      "web/backend/app/Http/Controllers/Api/V1/Admin/CommerceController.php": "f2cad56b39aabec9da3843070a96987bc8ab9672561cefae47bd79817813bfb9",
+      "web/backend/app/Http/Controllers/Api/V1/Admin/EngagementController.php": "d0c8b1f1821b6295dd0fe9753a2e63a2bbbc5e3de815b0e36ef017ba9d886110",
+      "web/backend/app/Http/Controllers/Api/V1/Admin/GameDataClubController.php": "61f086f2784a18fa30b336e83a0493f7626145c4ceedb047fe7f87d7a7f3c440",
+      "web/backend/app/Http/Controllers/Api/V1/Admin/GameDataDivisionSwapController.php": "e964f405a192ff4f67ca1e84590fe4bb00093c3c0210ece42edf64a7d4bda987",
+      "web/backend/app/Http/Controllers/Api/V1/Admin/GameDataPlayerController.php": "375a5daa6d6694791369d71e7aa08e30141f99b81296b364771425fc743baf8d",
+      "web/backend/app/Http/Controllers/Api/V1/Admin/InviteUserController.php": "751cba3f28a778c22e21ee79e6bbe46401ad7ebef358bc9ef4d503a5d4f45fd3",
+      "web/backend/app/Http/Controllers/Api/V1/Admin/OverviewController.php": "08b8dbd82f447233a8070e9401ae93c334f209ad252ad927fdcc96dfd3f7eb79",
+      "web/backend/app/Http/Controllers/Api/V1/Admin/PendingRegistrationController.php": "a70768c3afcad64da806e568fb166da86aca61efd7198b4220a767bf359abf6b",
+      "web/backend/app/Http/Controllers/Api/V1/Admin/ReactivateUserController.php": "31850db07d56a1ddfd9012b1a96c3cec9807e0b5b74596c4201373e09ad545dc",
+      "web/backend/app/Http/Controllers/Api/V1/Admin/RejectRegistrationController.php": "0a1457b4a7ef70b78c88f6239acffb0028ef9b6603e781bd4d38f1e957d583ac",
+      "web/backend/app/Http/Controllers/Api/V1/Admin/ResendInvitationController.php": "31aab016912b69b8c45ce6c91c3bd40d809e0468879b3f5c7ce2a531ecf5d9d1",
+      "web/backend/app/Http/Controllers/Api/V1/Admin/RevokeInvitationController.php": "a3038ecd1e2b7d1fbd89f6ff42a9a0177449b34f84091452510ebd152cb2f814",
+      "web/backend/app/Http/Controllers/Api/V1/Admin/SendUserPasswordResetController.php": "41cf2f18901d674770f8ba2ab9a96d661c420c6a3d1d5f5899bcb7b4aa94d41e",
+      "web/backend/app/Http/Controllers/Api/V1/Admin/StoreUserController.php": "4583c44bbec69bac1e35cc45f2226fa5bf08b9528e310c93048dd196b11f102f",
+      "web/backend/app/Http/Controllers/Api/V1/Admin/SuspendUserController.php": "9765dd171ccd7fb55a1c2cda800a4daf1e687e35a41a142c99d5d3c66fcb7748",
+      "web/backend/app/Http/Controllers/Api/V1/Admin/UpdateUserController.php": "fd60299279f40a526b84b9088d77bada203ec1e3a48426cddbbf2585683cb255",
+      "web/backend/app/Http/Controllers/Api/V1/Admin/UserCreditController.php": "f4c5c56fdd9449c4dadad580ec1951c4ac9abd293ddffd57b92bedc08a74926b",
+      "web/backend/app/Http/Controllers/Api/V1/Admin/UserIndexController.php": "6778aefdf73e46c993e467c56ce3de8fde665d4bc271fa82e92ea06b73ca5de7",
+      "web/backend/app/Http/Controllers/Api/V1/Auth/AcceptInvitationController.php": "afba483e7b4dc437d9b89c1dee1ed049e52f4e0d2911630f0d14ac6a1ad34e34",
+      "web/backend/app/Http/Controllers/Api/V1/Auth/AppleChallengeController.php": "8b82a2f4007dd420a40b0c560ca25b5be8038b1c19aa6394be0d40049b9f031e",
+      "web/backend/app/Http/Controllers/Api/V1/Auth/AppleExchangeController.php": "86f67fc359bc128ad8c1ef215b1c1aa76437ea5d57171c84bab3205fa3263b88",
+      "web/backend/app/Http/Controllers/Api/V1/Auth/CurrentUserController.php": "6cdf4949d70c2ae349c2a52a79fca422f6128a8b8e617bed9cafd467e3b18fb8",
+      "web/backend/app/Http/Controllers/Api/V1/Auth/LoginController.php": "2a8ce6da8fc096350f77bb3d9eaa194a3523bf60d1bdb95edc18df920ba5be4a",
+      "web/backend/app/Http/Controllers/Api/V1/Auth/LogoutController.php": "461f8d7c9fcddb3d4957ec7c5df170a987397389194920cb7c017d83150afa90",
+      "web/backend/app/Http/Controllers/Api/V1/Auth/RegisterController.php": "1bce9935e06469c9e64792178efa1ecc8f2037be7eff5aaf689094e658628c7e",
+      "web/backend/app/Http/Controllers/Api/V1/Auth/RequestPasswordResetController.php": "ee5e5ae6c6cc203b7ea7cda52baad290ba1650171218a14e01d4cd404597fdcf",
+      "web/backend/app/Http/Controllers/Api/V1/Auth/ResendVerificationController.php": "82328ea0456d2a7811879ecfc03182b63c48f14c7771be99a6a60b9abc62c17a",
+      "web/backend/app/Http/Controllers/Api/V1/Auth/ResetPasswordController.php": "f2c217690a6df3acd2d9aaf3b46dc927c5854b6ce12a2e7788c2b466516d1290",
+      "web/backend/app/Http/Controllers/Api/V1/Auth/VerifyEmailController.php": "ff24585324970efea722335f7d0cc412e94d02cd4a724a88a5663c9be3f01f96",
+      "web/backend/app/Http/Controllers/Api/V1/CareerController.php": "63daa122634586c2fd8282dbca24e68e3b9aac22cbf2d3ffb341c0a01fc5c05d",
+      "web/backend/app/Http/Controllers/Api/V1/CareerLoadController.php": "3af3165e0159ccbc1ea1c7b0d97d803269e39d6d3f3bb4ec611a5acb51414364",
+      "web/backend/app/Http/Controllers/Api/V1/CareerSetupController.php": "072bfeec35a56b588f99263afb696a1fe3f28b9d2acaaab0aac82166825c3631",
+      "web/backend/app/Http/Controllers/Api/V1/ClubDecisionController.php": "571d14aa457bb9998e49b56867308207c562d8fd601fc54c05758abe85b70722",
+      "web/backend/app/Http/Controllers/Api/V1/Commerce/CatalogueController.php": "c8068041d9724ece7105012f66253718477cdad25a2756673feb43236b104270",
+      "web/backend/app/Http/Controllers/Api/V1/Commerce/ChairmanEntitlementController.php": "82a480b7da0c150e33948365b331145dd385ade5863be2967d6856d8427366d1",
+      "web/backend/app/Http/Controllers/Api/V1/Commerce/OrderController.php": "f628c2869b779a34ea478c6c714cdd60847c932575508cf89d26d8a5c5696004",
+      "web/backend/app/Http/Controllers/Api/V1/Commerce/StripeWebhookController.php": "e1f44ef6faa9936c044c661d1a6a6a2c6520af817565331376e098a609e6583c",
+      "web/backend/app/Http/Controllers/Api/V1/CreditController.php": "6fa1838884a1552a8f47c2c48aa09afdd14a33947f11279f75f0c1b5c208aa32",
+      "web/backend/app/Http/Controllers/Api/V1/EchoCommandController.php": "d049930772e205629a52ac6d2948f174534205e341bb15f6bac15ade22986328",
+      "web/backend/app/Http/Controllers/Api/V1/EconomyController.php": "8a8fa45e589c35d31a80392735cad77d3e10ef2138278bf03d1a552ee4bd1c95",
+      "web/backend/app/Http/Controllers/Api/V1/FootballWorldController.php": "ab06ea03dffb1e7a76987ad69c16ce300be7e14e9a4060054bba0f93813da092",
+      "web/backend/app/Http/Controllers/Api/V1/HealthController.php": "e21a378f6097703e6b8c789194183a16675270cb3a5c7f74d3696b8ec040b3b9",
+      "web/backend/app/Http/Controllers/Api/V1/LiveMatchManagementController.php": "eab759f6e085d1c11cf574feb1b8248db2c4d21371d19acf4c946b24af8dce31",
+      "web/backend/app/Http/Controllers/Api/V1/LivingCareerController.php": "8783b6e1c4a154b9f0c3faa195cd4ba4b24e39f544fe944b1c278df2549894c7",
+      "web/backend/app/Http/Controllers/Api/V1/ManualSaveController.php": "de509de75691862bf2c90261032f2db1ef1cffb3607b8d4a0c65671362103cce",
+      "web/backend/app/Http/Controllers/Api/V1/MatchController.php": "9854b69bf7eacc133457beab56ac8050aa8d9608b192b38c73a95c8ef7d86503",
+      "web/backend/app/Http/Controllers/Api/V1/MatchReceiptController.php": "d793364f8f46de0203aa974bed4613283368e0f196d14d1d895735e36832626c",
+      "web/backend/app/Http/Controllers/Api/V1/MatchSummaryController.php": "b682bf0c2522c50d0427a62fd273e4723a279276c340de05e2402c473df21b74",
+      "web/backend/app/Http/Controllers/Api/V1/ReadinessController.php": "85c5f62cb575f597041cac2bd9749d08b02abafd707d191dc34c34d282f72105",
+      "web/backend/app/Http/Controllers/Api/V1/SeasonCompletionController.php": "81e8ac028a27fb6959e1e6ad4bf9163891cd7c82a50bd39b5ca2ff203b01ff65",
+      "web/backend/app/Http/Controllers/Api/V1/WeeklyAccountsController.php": "c82e81c52742f46c0ba6e10952f1ae0a92c52b02b2bd77a7e13d48b3c6e88f16",
+      "web/backend/app/Http/Controllers/Controller.php": "25d1c1ef8e6cc8a376553faacfba2b07d9dfaee9bdbb84f14f77517580e9deb1",
+      "web/backend/app/Http/Controllers/Web/ApplicationShellController.php": "066bb904ee9b2b76b4eb88b064b9c101f98c4cbde3f33bd4ea0d0263066df243",
+      "web/backend/app/Http/Middleware/AssignRequestId.php": "42329223d8b3d3ba0a5178b01388716ae8fef32f4ee23c6c491ad085de4d56d4",
+      "web/backend/app/Http/Middleware/EnforceAdministratorSessionTimeout.php": "e28175ad4273853e49db60ce6bf4eaada0308a47cff1d6364496ea126aa59e74",
+      "web/backend/app/Http/Middleware/EnsureActiveAccount.php": "c91ee32c9215703d7b79c26476f377c4fe14cd5e6caceca05d883f807e24158b",
+      "web/backend/app/Http/Middleware/EnsureAdministrator.php": "9ab5c47908bc19bc28e8480f7dd7d31d36674995f6aed4311fc468e6cd8c8630",
+      "web/backend/app/Http/Requests/AdjustCreditRequest.php": "44363d43e1fb060351edf0fe0270b82791df064298c3f29bd9011b3769881a25",
+      "web/backend/app/Http/Requests/Api/V1/Admin/InvitationMutationRequest.php": "d4d455c076ee2a611fc513ac350479521db44822442b05d9fb0523b1cf2921d2",
+      "web/backend/app/Http/Requests/Api/V1/Admin/InviteUserRequest.php": "f8dc1752c3c42ff1cb9174e13cd735ba1267be359f57818e07d65765b26fdee5",
+      "web/backend/app/Http/Requests/Api/V1/Admin/RegistrationDecisionRequest.php": "31e8f4da408f262543e60edeeff193f403a95df76c346ad075014b7fbdf5b134",
+      "web/backend/app/Http/Requests/Api/V1/Admin/StoreUserRequest.php": "ab61aa1a12bd480c7452a2e5d1311b91f14e14fdd935084c436da94ddd87f983",
+      "web/backend/app/Http/Requests/Api/V1/Admin/SwapGameDataClubsRequest.php": "c815f971a231778c15bf52463b9c04b9d3ac3a5aa5e1cdf4a32098c6c068e315",
+      "web/backend/app/Http/Requests/Api/V1/Admin/UpdateGameDataClubRequest.php": "cd50a4f92311c01796abc8a3972404ed0853c7d33881d4777eb5db40a7324d4c",
+      "web/backend/app/Http/Requests/Api/V1/Admin/UpdateGameDataPlayerRequest.php": "02cdb15b0c5055a4f76fb6de43a7d4e067f2c5130ae224ca6760c4e8c2847478",
+      "web/backend/app/Http/Requests/Api/V1/Admin/UpdateUserRequest.php": "3c8dd32defcc442f55b879e0cb8cad41e2bd7a430883d46b2bd1af9acc3aa7dc",
+      "web/backend/app/Http/Requests/Api/V1/Admin/UserStateMutationRequest.php": "212748e184279673952ce3a5501c257ddf528e766f1b56d3da65cf204665ee48",
+      "web/backend/app/Http/Requests/Api/V1/Auth/AcceptInvitationRequest.php": "455df341244b49baf60159f264828ed4806a55be065a5facb0c9d04464d571bb",
+      "web/backend/app/Http/Requests/Api/V1/Auth/AppleAuthRequest.php": "7783fb8a65552012f70611bd724c7770e4db61be3f2e2bf420ca8de8d417afde",
+      "web/backend/app/Http/Requests/Api/V1/Auth/AppleChallengeRequest.php": "efa9bdd0bb8cb798798b59ad8a0cd7e939b9476852c08d7acbc50b13d1ca3da6",
+      "web/backend/app/Http/Requests/Api/V1/Auth/AppleExchangeRequest.php": "97a063a5b0fb2bdbd8e2ec2cc888fc9ad96c8cb8a994fd8fc04eef3afaa534f4",
+      "web/backend/app/Http/Requests/Api/V1/Auth/LoginRequest.php": "708a019b7e0460f139e1d9cb39d5a8d5c36f32b273d818ed80003a68f8b5054f",
+      "web/backend/app/Http/Requests/Api/V1/Auth/RegisterRequest.php": "9f22b831e585916c762c3e651769bf41d3289ca35f1f439f9a273677c634d669",
+      "web/backend/app/Http/Requests/Api/V1/Auth/RequestPasswordResetRequest.php": "07f6fae173434b5b741175ec7045bd8c74ebc52cf61283eb3dc98cba177c0b76",
+      "web/backend/app/Http/Requests/Api/V1/Auth/ResendVerificationRequest.php": "69677693e40a6d136f3ec5a60d0bab819a61b13180e65fc7071292863df7d2d7",
+      "web/backend/app/Http/Requests/Api/V1/Auth/ResetPasswordRequest.php": "330850a328e13f6594df57895dc1df90ee34c0bbfcadcdbe85f677b52b8b2a36",
+      "web/backend/app/Http/Requests/Api/V1/Auth/VerifyEmailRequest.php": "38051a85692834d942ea3b926e293a4880e05f5bf92de326ba87e2ada4267a2d",
+      "web/backend/app/Http/Requests/Api/V1/EchoCommandRequest.php": "ce7811e48d6433f99190618eace31fdfb81862e4650a469078abc461f47305eb",
+      "web/backend/app/Http/Requests/ClubDecisionRequest.php": "930ea25ae46ae5c771272ab5e690dba891435225c253acaa64df02b5f6303cea",
+      "web/backend/app/Http/Requests/CompleteSeasonRequest.php": "96c7becd136036a190c6ca52f7089e4ee995936217f9914efd6ccdf8ef3b3c6b",
+      "web/backend/app/Http/Requests/EconomyCommandRequest.php": "4c398a90cef4edcf08cfb4712fa4e2160ffc97f723284597610487bdb3d1e9c6",
+      "web/backend/app/Http/Requests/KeyedMatchJson.php": "efdab2df1e1fdb8ece8a2081d9cff28c0785b213bdec057af9fd6fbea3d0f055",
+      "web/backend/app/Http/Requests/LiveMatchManagementRequest.php": "d4b023239c5d0760fbc03b34e454c873d05b380806d59d82cff9105edd99f4d7",
+      "web/backend/app/Http/Requests/LivingCareerCommandRequest.php": "1fc051985c4bdd9a565d488e7649ee47360b1c354cf49f8e3bf16c5542470843",
+      "web/backend/app/Http/Requests/LoadCareerRequest.php": "4d74032492fba4e134a738940346afe9953175c1699a7299a43576b6d482d662",
+      "web/backend/app/Http/Requests/PlayMatchRequest.php": "ef33766a95f33de3598ef85da0f6f392fdae17e23384cfe83592f3326598aab0",
+      "web/backend/app/Http/Requests/RedeemChairmanEntitlementRequest.php": "bff7747d91d870673b63a18dee32ead2b0bc49609e1892ef09f625d5ba527c90",
+      "web/backend/app/Http/Requests/StoreCareerRequest.php": "1fbf002c2f7061c9b80f8dc0dedf2da38a0964bc4905b5d9d51a8106703e85a0",
+      "web/backend/app/Http/Requests/StoreCommerceOrderRequest.php": "6119e4c4f68f167b491fecce7a74a5748075d4b143379cb5a3f46059abfc41e4",
+      "web/backend/app/Http/Requests/StoreManualSaveRequest.php": "7ac1a5e4545d9ba5c7d228d185d6f40ed486a79f5c703f98bcf9763ccfad4a7b",
+      "web/backend/app/Http/Requests/WeeklyAccountsRequest.php": "d1e817cd1f066ce5f2921f479d77aedc4d161335fee3c98c9f588765aee85fec",
+      "web/backend/app/Http/Responses/ApiResponse.php": "a7d2a66daf969f679efc070600a872c1ea315182537305e305287939349d9b24",
+      "web/backend/app/Infrastructure/GameData/GameDataCompiler.php": "f8e4ac4a88f8ef46cea27db29ecfb238aef5d43188a7d21f8f32017807342313",
+      "web/backend/app/Infrastructure/GameData/GameDataRepository.php": "6a35165d99b1dfbfddaa18d172696fa97585f13d78ac1377f93d8bb30773d44f",
+      "web/backend/app/Infrastructure/Health/ReadinessProbe.php": "4c3ed43a2d30ad5dccb54333656c0f0996056722d2e8692ac70fdd858879a41f",
+      "web/backend/app/Infrastructure/Payments/StripeCheckoutGateway.php": "94dbd0da93e0d90024ebc85120e24ffc7c91549bef36f851e36089fa4353da57",
+      "web/backend/app/Infrastructure/Persistence/SaveMigratorRegistry.php": "f319fa02448c5201e7e002f8b7c15d191bdb0cda14ad7fbfdf03280b18eb0700",
+      "web/backend/app/Infrastructure/Persistence/SnapshotCodec.php": "7a2caa705e848f9a62ea4e74d66dd456af69d81dff34660d64ca89ae25d53d99",
+      "web/backend/app/Models/AdministrationAuditRecord.php": "8061591b91eaa304826b84a706ca91681f36e893e98f1d23853ce7d362cec39b",
+      "web/backend/app/Models/AppleAuthChallenge.php": "24d2f038c4a932196f08e88bcaf860bdfed60784a577ba6b0031810772608565",
+      "web/backend/app/Models/AppleIdentity.php": "588e8ca4fddb68b8c41ed640a9b025edb10725d9042d0ede5c794e31510afcd6",
+      "web/backend/app/Models/Career.php": "8bf03c25a07bfaea41415e36ed5bae218592ed008362947e1668b92e90419fa7",
+      "web/backend/app/Models/CareerHead.php": "0e8d3fd41ae12fd45b4635df3aabf817629319cd6afb2e65c9a53726e876c16a",
+      "web/backend/app/Models/CareerManualSlot.php": "4baab9fe256450f2ce34b3a84f7c6f97911da57c406129f4de154fc5a8d2c41c",
+      "web/backend/app/Models/CareerSnapshot.php": "ffcbd98252ddb0b2c56494220a13682abeb78345f89a744bf97c33d375260daa",
+      "web/backend/app/Models/ChairmanEntitlement.php": "f9448ba0d5580fac01a79e7604ef47ad50fc736947b951133e70b2bc81c54f47",
+      "web/backend/app/Models/CommerceEvent.php": "1ad1a0b447ab0e6b3829d34145e23f76d08adc527bbb69634aaa00f1cde606d8",
+      "web/backend/app/Models/CommerceOrder.php": "528ecc6ff5cc5e74398c5114b7aad98bfa21958026550ae1a229eeecb336e96f",
+      "web/backend/app/Models/CreditLedgerEntry.php": "000094cbcbca6ec1cc3f4d3a4865acf16a64951aaa81e625ca1cf6eac020a6e8",
+      "web/backend/app/Models/CreditWallet.php": "be60bce1107892f6d59764e5dad8ead81177e148afef872d4bfb9d2b9ae4767a",
+      "web/backend/app/Models/GameDataOverride.php": "1aadd2a4cfaeaaa18e1412cd7d9b769de1b477ad66ce6f7c95631a726d874633",
+      "web/backend/app/Models/User.php": "46b45eb6f9ea9a3a152fe9d12b6668535ffe234161c8328c5de5216ecbf5fc72",
+      "web/backend/app/Notifications/RegistrationDecisionNotification.php": "6e482ce18ead5862684757ef930e7ca2df81a686bbb2a8eb1942573a2f5cdde0",
+      "web/backend/app/Notifications/ResetPasswordAddress.php": "4d6381f9d6ec90094b7eaa5b11440c5ad453844563cbebfff11d412b192c146f",
+      "web/backend/app/Notifications/UserInvitationNotification.php": "9b98a199deb8cc87e2a46e60c1727c92f1d0e6fb3ad7dde694fb991a3255a9a4",
+      "web/backend/app/Notifications/VerifyEmailAddress.php": "977bb047969b28a69de4d541aa9cde76a1ae23e6bb846e89964de811e2a0de1b",
+      "web/backend/app/Policies/AdministrationPolicy.php": "74403884b1895c18fac79c0e6800b3cb27fb8d604bc0d4e49e6f51de57544025",
+      "web/backend/app/Policies/CareerPolicy.php": "fdac9a92aba7a567f733baa9ac0326f69b069f459271ce7eed095421778ff941",
+      "web/backend/app/Providers/AppServiceProvider.php": "23cbd6c6f08083c7bd7f35858c3af1edadee4fddd2aa45fbb3a10fcd2af061e3",
+      "web/backend/app/Providers/EnvironmentValidationServiceProvider.php": "c19a24a14223eea11572d6e6284d0112a7d7d3745f151b1f96a269f4154209a7",
+      "web/backend/app/Support/EnvironmentValidator.php": "ef080ce14c6b38020f1b5851e69c8ed81cec7255f4a66b1c5d1d469e52c984bb",
+      "web/backend/bootstrap/app.php": "de886cc1e8e09d9d3d81ca43c292eb32a8fda2472690edd2bbd5a2c4db9f21ba",
+      "web/backend/bootstrap/cache/.gitignore": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+      "web/backend/bootstrap/providers.php": "1bb91ca3f462d86eca5b2f459a91eb3e29ff9eec645015594df5fa5e3f9e21e5",
+      "web/backend/composer.lock": "e40d4cf75187c14a223b83d0ae9daaa23c883104b9bb4419b92cda969cd86589",
+      "web/backend/resources/game-data/next-world-v1.json": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d",
+      "web/backend/routes/api.php": "7f8518eb1bf586310cbba26e5a1729ef6b54fdaa4e04b58975d40bae08b2d3c2",
+      "web/backend/routes/console.php": "9adccc33e7dd400683e434774077c7fdb2f299c5712cedf16a43fdf56f2850fa",
+      "web/backend/routes/web.php": "ecd3a4e4e1c765e2878997bff5d3ae3634dce5946686458916c06a31a3893ed9",
+      "web/backend/tests/Support/NativeAppleFixture.php": "3962f5346ed118b40c14d82310c157a95d197aa78eec61af0fff7fbd683a0419",
+      "web/backend/tests/Support/NativeJourneyFixture.php": "b209b8e45850e122b2bfc7a7635ccba1c3dea72f9735a955e0f4c679773accfa",
+      "web/backend/tests/Support/SignedAppleProvider.php": "e5f30de22468058105a931c95762c7fad1fe69ea2594e9ddb145d567667183d4",
+      "web/tools/apple_sign_in_proof.py": "df668d61263bd755288b6db01f15a6192be58ad6a9ce8c1db74224ae28b7af59",
+      "web/tools/financial_loss_proof.py": "7efea96f4b61e3017c3a6964a8ce0398089ef4d38b2c8dbc7441238287ad9d70",
+      "web/tools/financial_receipt_oracle.py": "68e35a2d474f4b55e24ff23e921045f63f600ee2b24b5ed3230576c8a1fbc599",
+      "web/tools/generate_openapi_types.py": "e79aafd2c6fc81826e33b593eb58e50789cd75e084339a408650e6e41e3ada47",
+      "web/tools/generate_phase0_fixtures.py": "32436e875a64813e70ee5145b4e515626ce8ef8a0a34d5642e916cc6475a250a",
+      "web/tools/match_receipt_proof.py": "2c9080c08ccb2a6cc9dd5209e902b59cca5bdbadfd2a0bfa9b79fc10cbd93b34",
+      "web/tools/native_apple_fixture.py": "4677e6eb46e39165af44fa0a0d7b3ddcff47120099e19d3b95e706a61440a54a",
+      "web/tools/native_journey_fixture.py": "05a6b6e6d4b6a51394b8587fe3a94bde512c71679faf589a9bf9838afe4c042a",
+      "web/tools/native_load_fixture.py": "d44c77756f8ff024e81f2961d911cb3c38617bb3749c5b3825729e615850c458",
+      "web/tools/native_load_relay.py": "b04c4fceefe545f7fa5eb93030413560ca3f244e5d9a2d6363b2fabc78b4cc5b",
+      "web/tools/session_fault_relay.py": "5c55a0bc8ec0918fde1fd1bafb6b801997047b1f5a7cfb86f3b2a32619d6d2eb",
+      "web/tools/session_probe.php": "fbd163b8a39bba373d433276325f252bbd87097c1b3117e8028a2de6ddd2ba8d",
+      "web/tools/test_financial_receipt_oracle.py": "824fdc0f88efe842b23c748a352ca52b40b2ca0f2f03fcdba580470ca240d07c",
+      "web/tools/test_generate_openapi_types.py": "6a55ffeefb4c77996e02b834ee037bd1fa34f13327d44e6edb8319388d733aae",
+      "web/tools/test_match_receipt_proof.py": "27f37ae0b9d69eed8d1431e7d32abf8b683582bd685cf2e97bb3795586f35ddf",
+      "web/tools/test_native_apple_fixture.py": "8573488db21ea7af643c9a02e36dadcf952144b4d5ebdee4caf69ad2d3391914",
+      "web/tools/test_native_load_relay.py": "5c31f17962cb3c57f52ca616e419a929698777029bb23cc4b8dff664724dd17a",
+      "web/tools/test_real_session.py": "937c79315de3c2f7779262c2a87faf05f64f6a1ca787756bbada04543debc0cc"
+    }
+  },
+  "dependency_verification": {
+    "physical_backend_app_autoload_verified": true,
+    "matching_installed_lock_versions_source_and_dist_references": true,
+    "installed_package_count": 120,
+    "before_sha256": {
+      "composer.lock": "e40d4cf75187c14a223b83d0ae9daaa23c883104b9bb4419b92cda969cd86589",
+      "vendor/composer/autoload_classmap.php": "1f8726fcefc068098c398f16ac50fd9113052668d3a08c196f0c25ffdb04ffba",
+      "vendor/composer/autoload_files.php": "d66aa1fed32bd793ebbc1a89357db91c192ba19595fe58d0e50fea0a6dac1622",
+      "vendor/composer/autoload_namespaces.php": "ede505407590638a435137f4e060136f1008de79fc169b3de9793423b0cea38c",
+      "vendor/composer/autoload_psr4.php": "e7cee044a440916a8bc8606acdf41debc9848e2962b39d5caddcfb6fba277d6e",
+      "vendor/composer/autoload_real.php": "b8ef647e3d64a1b9771333f47ae36781ebd82cd8bd56723206536d6efaffab1b",
+      "vendor/composer/autoload_static.php": "c418d4be726d4edc9dc546352e47aa480a779888a01e7188a389036f55980e53",
+      "vendor/composer/installed.json": "0a2ec25f1a4634e0de2016f6e41c2fa92d555bff31349b0ab959344350ca0b14",
+      "vendor/composer/installed.php": "9f52be09b1dde2426204f2d81cc00aea30f0dde69b834c131e4ab67d9146e82a",
+      "vendor/autoload.php": "a820b0d81dc923ed8bc8e500313823dfc58de7b299a301a5109a59eab3249092"
+    },
+    "after_sha256": {
+      "composer.lock": "e40d4cf75187c14a223b83d0ae9daaa23c883104b9bb4419b92cda969cd86589",
+      "vendor/composer/autoload_classmap.php": "1f8726fcefc068098c398f16ac50fd9113052668d3a08c196f0c25ffdb04ffba",
+      "vendor/composer/autoload_files.php": "d66aa1fed32bd793ebbc1a89357db91c192ba19595fe58d0e50fea0a6dac1622",
+      "vendor/composer/autoload_namespaces.php": "ede505407590638a435137f4e060136f1008de79fc169b3de9793423b0cea38c",
+      "vendor/composer/autoload_psr4.php": "e7cee044a440916a8bc8606acdf41debc9848e2962b39d5caddcfb6fba277d6e",
+      "vendor/composer/autoload_real.php": "b8ef647e3d64a1b9771333f47ae36781ebd82cd8bd56723206536d6efaffab1b",
+      "vendor/composer/autoload_static.php": "c418d4be726d4edc9dc546352e47aa480a779888a01e7188a389036f55980e53",
+      "vendor/composer/installed.json": "0a2ec25f1a4634e0de2016f6e41c2fa92d555bff31349b0ab959344350ca0b14",
+      "vendor/composer/installed.php": "9f52be09b1dde2426204f2d81cc00aea30f0dde69b834c131e4ab67d9146e82a",
+      "vendor/autoload.php": "a820b0d81dc923ed8bc8e500313823dfc58de7b299a301a5109a59eab3249092"
+    },
+    "unchanged_after": true,
+    "generated_frontend_dist_sha256": {
+      "assets/index-I1pilGAr.js": "0d4e9e195c5930a34d0c2e965f9fdbfe816d668c9f95957b1a419a2414b672ea",
+      "assets/index-_SCZoyh7.css": "60ec7d532dd1769c709b30362d04832e9290a56b83b6607c4781f62699b8637e",
+      "favicon.svg": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66",
+      "icons.svg": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a",
+      "index.html": "d20de659f365c5ca3536859575bea63d42af2a76fd38a09b6f8fb17b3be11458"
+    },
+    "generated_dist_unchanged": true
+  },
+  "scenarios": [
+    {
+      "name": "before-forward",
+      "result": "PASS",
+      "public_identity": {
+        "account_id": 8,
+        "career_id": 1
+      },
+      "operation_id": "d8bbe1f2-ee3f-4da3-8c64-bc1544f73abf",
+      "intent_sha256": "d0519a6195371af492b0a9d097cb6611abe3fd07cb846dd8cb5caf9e3b85ce17",
+      "submission_sha256": "c40a4b672dc97e991f6cf644ee4c1d2e2274380e11f2c506a86ac02cac854bc0",
+      "counts": {
+        "match_attempts": 1,
+        "match_forwards": 0,
+        "match_drops": 1,
+        "load_attempts": 1,
+        "load_forwards": 1,
+        "unexpected_resends": 0,
+        "withheld_bytes": 0
+      },
+      "relay_calls": [
+        {
+          "sequence": 1,
+          "label": "bootstrap",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 2,
+          "label": "apple-challenge",
+          "forwarded": true,
+          "status": 201,
+          "drop": null
+        },
+        {
+          "sequence": 3,
+          "label": "apple-exchange",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 4,
+          "label": "identity",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 5,
+          "label": "credits",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 6,
+          "label": "library",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 7,
+          "label": "career",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 8,
+          "label": "load",
+          "forwarded": true,
+          "status": 200,
+          "drop": null,
+          "body_sha256": "5f9f2ebc98525b6d61b15663196037d13ccc4fa412307f487e8c52dcfe49467d"
+        },
+        {
+          "sequence": 9,
+          "label": "load-receipt",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 10,
+          "label": "career",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 11,
+          "label": "credits",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 12,
+          "label": "projection",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 13,
+          "label": "projection",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 14,
+          "label": "career",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 15,
+          "label": "match",
+          "forwarded": false,
+          "status": null,
+          "drop": "before-forward",
+          "body_sha256": "c40a4b672dc97e991f6cf644ee4c1d2e2274380e11f2c506a86ac02cac854bc0"
+        },
+        {
+          "sequence": 16,
+          "label": "bootstrap",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 17,
+          "label": "apple-challenge",
+          "forwarded": true,
+          "status": 201,
+          "drop": null
+        },
+        {
+          "sequence": 18,
+          "label": "apple-exchange",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 19,
+          "label": "identity",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 20,
+          "label": "credits",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 21,
+          "label": "library",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 22,
+          "label": "match-receipt",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 23,
+          "label": "match-receipt",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 24,
+          "label": "career",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 25,
+          "label": "credits",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 26,
+          "label": "bootstrap",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 27,
+          "label": "apple-challenge",
+          "forwarded": true,
+          "status": 201,
+          "drop": null
+        },
+        {
+          "sequence": 28,
+          "label": "apple-exchange",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 29,
+          "label": "identity",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 30,
+          "label": "credits",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 31,
+          "label": "library",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 32,
+          "label": "match-receipt",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 33,
+          "label": "match-receipt",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 34,
+          "label": "career",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 35,
+          "label": "credits",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        }
+      ],
+      "processes": [
+        {
+          "ordinal": 1,
+          "phase": "start",
+          "exit": -9,
+          "markers": [
+            "identity_ready",
+            "load_confirmed",
+            "operation_minted",
+            "dispatch_unknown"
+          ]
+        },
+        {
+          "ordinal": 2,
+          "phase": "negative",
+          "exit": 0,
+          "markers": [
+            "identity_ready",
+            "startup_unknown",
+            "phase_complete"
+          ]
+        },
+        {
+          "ordinal": 3,
+          "phase": "negative",
+          "exit": 0,
+          "markers": [
+            "identity_ready",
+            "startup_unknown",
+            "phase_complete"
+          ]
+        }
+      ],
+      "milestones": [
+        {
+          "phase": "start",
+          "account_id": 8,
+          "balance": 500,
+          "career_id": 1,
+          "event": "identity_ready",
+          "version": 2
+        },
+        {
+          "phase": "start",
+          "account_id": 8,
+          "balance": 499,
+          "career_id": 1,
+          "event": "load_confirmed",
+          "version": 2
+        },
+        {
+          "phase": "start",
+          "account_id": 8,
+          "career_id": 1,
+          "event": "operation_minted",
+          "expected_version": 2,
+          "operation_id": "d8bbe1f2-ee3f-4da3-8c64-bc1544f73abf"
+        },
+        {
+          "phase": "start",
+          "acknowledged": false,
+          "event": "dispatch_unknown",
+          "expected_version": 2,
+          "intent_sha256": "d0519a6195371af492b0a9d097cb6611abe3fd07cb846dd8cb5caf9e3b85ce17",
+          "journal_sha256": "66f39b039b4451a45db2b0b89c9f4be916144fcc4dd6f2e2746af6653b2360dc",
+          "operation_id": "d8bbe1f2-ee3f-4da3-8c64-bc1544f73abf",
+          "revision": 1,
+          "submission_sha256": "c40a4b672dc97e991f6cf644ee4c1d2e2274380e11f2c506a86ac02cac854bc0"
+        },
+        {
+          "phase": "negative",
+          "account_id": 8,
+          "balance": 499,
+          "career_id": 1,
+          "event": "identity_ready",
+          "version": 2
+        },
+        {
+          "phase": "negative",
+          "acknowledged": false,
+          "event": "startup_unknown",
+          "expected_version": 2,
+          "intent_sha256": "d0519a6195371af492b0a9d097cb6611abe3fd07cb846dd8cb5caf9e3b85ce17",
+          "journal_sha256": "66f39b039b4451a45db2b0b89c9f4be916144fcc4dd6f2e2746af6653b2360dc",
+          "operation_id": "d8bbe1f2-ee3f-4da3-8c64-bc1544f73abf",
+          "revision": 1,
+          "submission_sha256": "c40a4b672dc97e991f6cf644ee4c1d2e2274380e11f2c506a86ac02cac854bc0"
+        },
+        {
+          "phase": "negative",
+          "balance": 499,
+          "checks": [
+            "fresh signed authentication verifies exact current wallet",
+            "fresh executable exposes unknown, never automatically acknowledges",
+            "startup and signed reauthentication leave domain journal unchanged",
+            "actual exact public receipt is valid not_observed",
+            "not_observed Check cannot authorize acknowledgement",
+            "unknown command cannot free-resume",
+            "unknown command cannot mint another match intent",
+            "pending match excludes new load admission",
+            "pending match excludes weekly admission",
+            "pending match excludes Decision admission",
+            "negative receipt never resets or rekeys original pending operation"
+          ],
+          "event": "phase_complete",
+          "pending": {
+            "acknowledged": false,
+            "expected_version": 2,
+            "intent_sha256": "d0519a6195371af492b0a9d097cb6611abe3fd07cb846dd8cb5caf9e3b85ce17",
+            "journal_sha256": "08a8b9c59d74c5ed31bfe57716fa404a0d46acb37cf7363536c5e5f6c6e4c717",
+            "operation_id": "d8bbe1f2-ee3f-4da3-8c64-bc1544f73abf",
+            "revision": 2,
+            "submission_sha256": "c40a4b672dc97e991f6cf644ee4c1d2e2274380e11f2c506a86ac02cac854bc0"
+          },
+          "result": "PASS"
+        },
+        {
+          "phase": "negative",
+          "account_id": 8,
+          "balance": 499,
+          "career_id": 1,
+          "event": "identity_ready",
+          "version": 2
+        },
+        {
+          "phase": "negative",
+          "acknowledged": false,
+          "event": "startup_unknown",
+          "expected_version": 2,
+          "intent_sha256": "d0519a6195371af492b0a9d097cb6611abe3fd07cb846dd8cb5caf9e3b85ce17",
+          "journal_sha256": "08a8b9c59d74c5ed31bfe57716fa404a0d46acb37cf7363536c5e5f6c6e4c717",
+          "operation_id": "d8bbe1f2-ee3f-4da3-8c64-bc1544f73abf",
+          "revision": 2,
+          "submission_sha256": "c40a4b672dc97e991f6cf644ee4c1d2e2274380e11f2c506a86ac02cac854bc0"
+        },
+        {
+          "phase": "negative",
+          "balance": 499,
+          "checks": [
+            "fresh signed authentication verifies exact current wallet",
+            "fresh executable exposes unknown, never automatically acknowledges",
+            "startup and signed reauthentication leave domain journal unchanged",
+            "actual exact public receipt is valid not_observed",
+            "not_observed Check cannot authorize acknowledgement",
+            "unknown command cannot free-resume",
+            "unknown command cannot mint another match intent",
+            "pending match excludes new load admission",
+            "pending match excludes weekly admission",
+            "pending match excludes Decision admission",
+            "negative receipt never resets or rekeys original pending operation"
+          ],
+          "event": "phase_complete",
+          "pending": {
+            "acknowledged": false,
+            "expected_version": 2,
+            "intent_sha256": "d0519a6195371af492b0a9d097cb6611abe3fd07cb846dd8cb5caf9e3b85ce17",
+            "journal_sha256": "52a62782c9ef702ec7be6b25d2740e9249fc5f2607dd678e722b77fe4d3980ac",
+            "operation_id": "d8bbe1f2-ee3f-4da3-8c64-bc1544f73abf",
+            "revision": 3,
+            "submission_sha256": "c40a4b672dc97e991f6cf644ee4c1d2e2274380e11f2c506a86ac02cac854bc0"
+          },
+          "result": "PASS"
+        }
+      ],
+      "private_effect_oracles": [
+        {
+          "label": "before-auth",
+          "effect": {
+            "account_id": null,
+            "account_state": null,
+            "email_null": true,
+            "password_null": true,
+            "identity_count": 0,
+            "balance": null,
+            "careers": [],
+            "grants": [],
+            "rows_sha256": {
+              "users": "8a9113259e9c0ef9c40a3ba08bf8520269fe0048d87dc5d5c75c8ec3533b962b",
+              "apple_identities": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+              "credit_wallets": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+              "credit_ledger": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+              "careers": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+              "career_snapshots": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+              "career_heads": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+            }
+          }
+        },
+        {
+          "label": "after-one-load",
+          "effect": {
+            "account_id": 8,
+            "account_state": "active",
+            "email_null": true,
+            "password_null": true,
+            "identity_count": 1,
+            "balance": 499,
+            "careers": [
+              {
+                "id": 1,
+                "version": 2
+              }
+            ],
+            "grants": [
+              {
+                "amount": 500,
+                "balance_after": 500
+              }
+            ],
+            "rows_sha256": {
+              "users": "a2ded9298bf1eb3696fb0531ba57a8d3b67244eac0b538ce76c5edc65655898d",
+              "apple_identities": "89209c1531cbe2fdb0b3bd863893c429e23090a7ca6b3a2256da24348aa9722f",
+              "credit_wallets": "93968a47d95127abdc614c9e719e1bd0172bc2dbe2efb4ccff6ce4b32d2e4b7f",
+              "credit_ledger": "3d8b5362fced382dd7a2e5afd04e13166e8a7ace561594a0e98a58d584e509cf",
+              "careers": "c76563f8974ae7e7ec65c5886b194abdd2a9918939ec856b6b7ae6c7b5c28382",
+              "career_snapshots": "5815626ec00efb49f9586a9ccd37a141516a885ef6b663b825f1e3f6b05f049b",
+              "career_heads": "2c33076cb2a223105ae7f98a9e1a6e8f745bf5f14f2461dfb5b55ab9bafa8dc4"
+            }
+          }
+        },
+        {
+          "label": "dispatch_unknown",
+          "effect": {
+            "account_id": 8,
+            "account_state": "active",
+            "email_null": true,
+            "password_null": true,
+            "identity_count": 1,
+            "balance": 499,
+            "careers": [
+              {
+                "id": 1,
+                "version": 2
+              }
+            ],
+            "grants": [
+              {
+                "amount": 500,
+                "balance_after": 500
+              }
+            ],
+            "rows_sha256": {
+              "users": "a2ded9298bf1eb3696fb0531ba57a8d3b67244eac0b538ce76c5edc65655898d",
+              "apple_identities": "89209c1531cbe2fdb0b3bd863893c429e23090a7ca6b3a2256da24348aa9722f",
+              "credit_wallets": "93968a47d95127abdc614c9e719e1bd0172bc2dbe2efb4ccff6ce4b32d2e4b7f",
+              "credit_ledger": "3d8b5362fced382dd7a2e5afd04e13166e8a7ace561594a0e98a58d584e509cf",
+              "careers": "c76563f8974ae7e7ec65c5886b194abdd2a9918939ec856b6b7ae6c7b5c28382",
+              "career_snapshots": "5815626ec00efb49f9586a9ccd37a141516a885ef6b663b825f1e3f6b05f049b",
+              "career_heads": "2c33076cb2a223105ae7f98a9e1a6e8f745bf5f14f2461dfb5b55ab9bafa8dc4"
+            }
+          }
+        },
+        {
+          "label": "after-start-0",
+          "effect": {
+            "account_id": 8,
+            "account_state": "active",
+            "email_null": true,
+            "password_null": true,
+            "identity_count": 1,
+            "balance": 499,
+            "careers": [
+              {
+                "id": 1,
+                "version": 2
+              }
+            ],
+            "grants": [
+              {
+                "amount": 500,
+                "balance_after": 500
+              }
+            ],
+            "rows_sha256": {
+              "users": "a2ded9298bf1eb3696fb0531ba57a8d3b67244eac0b538ce76c5edc65655898d",
+              "apple_identities": "89209c1531cbe2fdb0b3bd863893c429e23090a7ca6b3a2256da24348aa9722f",
+              "credit_wallets": "93968a47d95127abdc614c9e719e1bd0172bc2dbe2efb4ccff6ce4b32d2e4b7f",
+              "credit_ledger": "3d8b5362fced382dd7a2e5afd04e13166e8a7ace561594a0e98a58d584e509cf",
+              "careers": "c76563f8974ae7e7ec65c5886b194abdd2a9918939ec856b6b7ae6c7b5c28382",
+              "career_snapshots": "5815626ec00efb49f9586a9ccd37a141516a885ef6b663b825f1e3f6b05f049b",
+              "career_heads": "2c33076cb2a223105ae7f98a9e1a6e8f745bf5f14f2461dfb5b55ab9bafa8dc4"
+            }
+          }
+        },
+        {
+          "label": "after-negative-1",
+          "effect": {
+            "account_id": 8,
+            "account_state": "active",
+            "email_null": true,
+            "password_null": true,
+            "identity_count": 1,
+            "balance": 499,
+            "careers": [
+              {
+                "id": 1,
+                "version": 2
+              }
+            ],
+            "grants": [
+              {
+                "amount": 500,
+                "balance_after": 500
+              }
+            ],
+            "rows_sha256": {
+              "users": "a2ded9298bf1eb3696fb0531ba57a8d3b67244eac0b538ce76c5edc65655898d",
+              "apple_identities": "89209c1531cbe2fdb0b3bd863893c429e23090a7ca6b3a2256da24348aa9722f",
+              "credit_wallets": "93968a47d95127abdc614c9e719e1bd0172bc2dbe2efb4ccff6ce4b32d2e4b7f",
+              "credit_ledger": "3d8b5362fced382dd7a2e5afd04e13166e8a7ace561594a0e98a58d584e509cf",
+              "careers": "c76563f8974ae7e7ec65c5886b194abdd2a9918939ec856b6b7ae6c7b5c28382",
+              "career_snapshots": "5815626ec00efb49f9586a9ccd37a141516a885ef6b663b825f1e3f6b05f049b",
+              "career_heads": "2c33076cb2a223105ae7f98a9e1a6e8f745bf5f14f2461dfb5b55ab9bafa8dc4"
+            }
+          }
+        },
+        {
+          "label": "after-negative-2",
+          "effect": {
+            "account_id": 8,
+            "account_state": "active",
+            "email_null": true,
+            "password_null": true,
+            "identity_count": 1,
+            "balance": 499,
+            "careers": [
+              {
+                "id": 1,
+                "version": 2
+              }
+            ],
+            "grants": [
+              {
+                "amount": 500,
+                "balance_after": 500
+              }
+            ],
+            "rows_sha256": {
+              "users": "a2ded9298bf1eb3696fb0531ba57a8d3b67244eac0b538ce76c5edc65655898d",
+              "apple_identities": "89209c1531cbe2fdb0b3bd863893c429e23090a7ca6b3a2256da24348aa9722f",
+              "credit_wallets": "93968a47d95127abdc614c9e719e1bd0172bc2dbe2efb4ccff6ce4b32d2e4b7f",
+              "credit_ledger": "3d8b5362fced382dd7a2e5afd04e13166e8a7ace561594a0e98a58d584e509cf",
+              "careers": "c76563f8974ae7e7ec65c5886b194abdd2a9918939ec856b6b7ae6c7b5c28382",
+              "career_snapshots": "5815626ec00efb49f9586a9ccd37a141516a885ef6b663b825f1e3f6b05f049b",
+              "career_heads": "2c33076cb2a223105ae7f98a9e1a6e8f745bf5f14f2461dfb5b55ab9bafa8dc4"
+            }
+          }
+        }
+      ],
+      "final_head": [
+        {
+          "id": 1,
+          "version": 2
+        }
+      ],
+      "final_balance": 499,
+      "grants": [
+        {
+          "amount": 500,
+          "balance_after": 500
+        }
+      ],
+      "final_acknowledged": false
+    },
+    {
+      "name": "after-commit",
+      "result": "PASS",
+      "public_identity": {
+        "account_id": 8,
+        "career_id": 1
+      },
+      "operation_id": "6c55abcc-6258-46ea-b808-1db3ebc7d2a5",
+      "intent_sha256": "c406a3b0a26c2cf00779db4fa58ce3027c90aa46330f1d3725626ceff868b7b3",
+      "submission_sha256": "174012c30812a3728e4c671fbd3e787e26a05f80ca6c95d9812e84ddb17f9b8f",
+      "counts": {
+        "match_attempts": 1,
+        "match_forwards": 1,
+        "match_drops": 1,
+        "load_attempts": 1,
+        "load_forwards": 1,
+        "unexpected_resends": 0,
+        "withheld_bytes": 268008
+      },
+      "relay_calls": [
+        {
+          "sequence": 1,
+          "label": "bootstrap",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 2,
+          "label": "apple-challenge",
+          "forwarded": true,
+          "status": 201,
+          "drop": null
+        },
+        {
+          "sequence": 3,
+          "label": "apple-exchange",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 4,
+          "label": "identity",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 5,
+          "label": "credits",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 6,
+          "label": "library",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 7,
+          "label": "career",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 8,
+          "label": "load",
+          "forwarded": true,
+          "status": 200,
+          "drop": null,
+          "body_sha256": "74c9cdaa6a874da221889e4a20ec9b6c30844f7bd00b8a8f55f24579a2fda823"
+        },
+        {
+          "sequence": 9,
+          "label": "load-receipt",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 10,
+          "label": "career",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 11,
+          "label": "credits",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 12,
+          "label": "projection",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 13,
+          "label": "projection",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 14,
+          "label": "career",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 15,
+          "label": "match",
+          "forwarded": true,
+          "status": 200,
+          "drop": "after-commit",
+          "body_sha256": "174012c30812a3728e4c671fbd3e787e26a05f80ca6c95d9812e84ddb17f9b8f"
+        },
+        {
+          "sequence": 16,
+          "label": "bootstrap",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 17,
+          "label": "apple-challenge",
+          "forwarded": true,
+          "status": 201,
+          "drop": null
+        },
+        {
+          "sequence": 18,
+          "label": "apple-exchange",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 19,
+          "label": "identity",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 20,
+          "label": "credits",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 21,
+          "label": "library",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 22,
+          "label": "match-receipt",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 23,
+          "label": "match-summary",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 24,
+          "label": "match-receipt",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 25,
+          "label": "bootstrap",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 26,
+          "label": "apple-challenge",
+          "forwarded": true,
+          "status": 201,
+          "drop": null
+        },
+        {
+          "sequence": 27,
+          "label": "apple-exchange",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 28,
+          "label": "identity",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 29,
+          "label": "credits",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 30,
+          "label": "library",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 31,
+          "label": "match-receipt",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 32,
+          "label": "match-summary",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 33,
+          "label": "match-receipt",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 34,
+          "label": "match-receipt",
+          "forwarded": false,
+          "status": 503,
+          "drop": null,
+          "injected": "503"
+        },
+        {
+          "sequence": 35,
+          "label": "match-receipt",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 36,
+          "label": "match-summary",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 37,
+          "label": "match-receipt",
+          "forwarded": false,
+          "status": 200,
+          "drop": null,
+          "injected": "malformed"
+        },
+        {
+          "sequence": 38,
+          "label": "match-receipt",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 39,
+          "label": "match-summary",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 40,
+          "label": "match-receipt",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 41,
+          "label": "match-summary",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 42,
+          "label": "logout",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 43,
+          "label": "bootstrap",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 44,
+          "label": "outsider-login",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 45,
+          "label": "identity",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 46,
+          "label": "career",
+          "forwarded": true,
+          "status": 404,
+          "drop": null
+        },
+        {
+          "sequence": 47,
+          "label": "match-receipt",
+          "forwarded": true,
+          "status": 404,
+          "drop": null
+        },
+        {
+          "sequence": 48,
+          "label": "logout",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 49,
+          "label": "bootstrap",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 50,
+          "label": "apple-challenge",
+          "forwarded": true,
+          "status": 201,
+          "drop": null
+        },
+        {
+          "sequence": 51,
+          "label": "apple-exchange",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 52,
+          "label": "identity",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 53,
+          "label": "credits",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 54,
+          "label": "match-receipt",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 55,
+          "label": "match-summary",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 56,
+          "label": "career",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 57,
+          "label": "match-receipt",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 58,
+          "label": "match-summary",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 59,
+          "label": "career",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 60,
+          "label": "career",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 61,
+          "label": "match-receipt",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 62,
+          "label": "match-summary",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 63,
+          "label": "career",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 64,
+          "label": "career",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        },
+        {
+          "sequence": 65,
+          "label": "credits",
+          "forwarded": true,
+          "status": 200,
+          "drop": null
+        }
+      ],
+      "processes": [
+        {
+          "ordinal": 1,
+          "phase": "start",
+          "exit": -9,
+          "markers": [
+            "identity_ready",
+            "load_confirmed",
+            "operation_minted",
+            "dispatch_unknown"
+          ]
+        },
+        {
+          "ordinal": 2,
+          "phase": "observe",
+          "exit": -9,
+          "markers": [
+            "identity_ready",
+            "startup_unknown",
+            "receipt_observed"
+          ]
+        },
+        {
+          "ordinal": 3,
+          "phase": "recover",
+          "exit": 0,
+          "markers": [
+            "identity_ready",
+            "startup_unknown",
+            "arm_receipt_fault",
+            "arm_receipt_fault",
+            "outsider_verified",
+            "before_explicit_ack",
+            "phase_complete"
+          ]
+        }
+      ],
+      "milestones": [
+        {
+          "phase": "start",
+          "account_id": 8,
+          "balance": 500,
+          "career_id": 1,
+          "event": "identity_ready",
+          "version": 2
+        },
+        {
+          "phase": "start",
+          "account_id": 8,
+          "balance": 499,
+          "career_id": 1,
+          "event": "load_confirmed",
+          "version": 2
+        },
+        {
+          "phase": "start",
+          "account_id": 8,
+          "career_id": 1,
+          "event": "operation_minted",
+          "expected_version": 2,
+          "operation_id": "6c55abcc-6258-46ea-b808-1db3ebc7d2a5"
+        },
+        {
+          "phase": "start",
+          "acknowledged": false,
+          "event": "dispatch_unknown",
+          "expected_version": 2,
+          "intent_sha256": "c406a3b0a26c2cf00779db4fa58ce3027c90aa46330f1d3725626ceff868b7b3",
+          "journal_sha256": "47f39722a712d24a3df77b41904acd09bb89fa43c62a24167baaa0a5a0b91389",
+          "operation_id": "6c55abcc-6258-46ea-b808-1db3ebc7d2a5",
+          "revision": 1,
+          "submission_sha256": "174012c30812a3728e4c671fbd3e787e26a05f80ca6c95d9812e84ddb17f9b8f"
+        },
+        {
+          "phase": "observe",
+          "account_id": 8,
+          "balance": 499,
+          "career_id": 1,
+          "event": "identity_ready",
+          "version": 3
+        },
+        {
+          "phase": "observe",
+          "acknowledged": false,
+          "event": "startup_unknown",
+          "expected_version": 2,
+          "intent_sha256": "c406a3b0a26c2cf00779db4fa58ce3027c90aa46330f1d3725626ceff868b7b3",
+          "journal_sha256": "47f39722a712d24a3df77b41904acd09bb89fa43c62a24167baaa0a5a0b91389",
+          "operation_id": "6c55abcc-6258-46ea-b808-1db3ebc7d2a5",
+          "revision": 1,
+          "submission_sha256": "174012c30812a3728e4c671fbd3e787e26a05f80ca6c95d9812e84ddb17f9b8f"
+        },
+        {
+          "phase": "observe",
+          "acknowledged": false,
+          "event": "receipt_observed",
+          "expected_version": 2,
+          "intent_sha256": "c406a3b0a26c2cf00779db4fa58ce3027c90aa46330f1d3725626ceff868b7b3",
+          "journal_sha256": "42300341d42f6925024ba1de60a22b565fa70b5fd88c21dc2c505b8504565bda",
+          "operation_id": "6c55abcc-6258-46ea-b808-1db3ebc7d2a5",
+          "report_identity_sha256": "386b9dd17e32c13b249f07214228b4f4acb3c95ec3195af8cd1274735acdf79c",
+          "revision": 2,
+          "submission_sha256": "174012c30812a3728e4c671fbd3e787e26a05f80ca6c95d9812e84ddb17f9b8f"
+        },
+        {
+          "phase": "recover",
+          "account_id": 8,
+          "balance": 499,
+          "career_id": 1,
+          "event": "identity_ready",
+          "version": 3
+        },
+        {
+          "phase": "recover",
+          "acknowledged": false,
+          "event": "startup_unknown",
+          "expected_version": 2,
+          "intent_sha256": "c406a3b0a26c2cf00779db4fa58ce3027c90aa46330f1d3725626ceff868b7b3",
+          "journal_sha256": "42300341d42f6925024ba1de60a22b565fa70b5fd88c21dc2c505b8504565bda",
+          "operation_id": "6c55abcc-6258-46ea-b808-1db3ebc7d2a5",
+          "revision": 2,
+          "submission_sha256": "174012c30812a3728e4c671fbd3e787e26a05f80ca6c95d9812e84ddb17f9b8f"
+        },
+        {
+          "phase": "recover",
+          "event": "arm_receipt_fault",
+          "mode": "503"
+        },
+        {
+          "phase": "recover",
+          "event": "arm_receipt_fault",
+          "mode": "malformed"
+        },
+        {
+          "phase": "recover",
+          "account_id": 1,
+          "event": "outsider_verified",
+          "owner_account_id": 8
+        },
+        {
+          "phase": "recover",
+          "acknowledged": false,
+          "event": "before_explicit_ack",
+          "expected_version": 2,
+          "intent_sha256": "c406a3b0a26c2cf00779db4fa58ce3027c90aa46330f1d3725626ceff868b7b3",
+          "journal_sha256": "1924b8b8d1e2cca03f4062e09d8b6678ea0b82a3fe76b33fb3b8a009c26fca80",
+          "operation_id": "6c55abcc-6258-46ea-b808-1db3ebc7d2a5",
+          "revision": 9,
+          "submission_sha256": "174012c30812a3728e4c671fbd3e787e26a05f80ca6c95d9812e84ddb17f9b8f"
+        },
+        {
+          "phase": "recover",
+          "action_ids_sha256": "cbda0bf981e31832851fba04a09e34bd367f3ae2a30e194fe09193b89501083e",
+          "balance": 499,
+          "checks": [
+            "fresh signed authentication verifies exact current wallet",
+            "fresh executable exposes unknown, never automatically acknowledges",
+            "startup and signed reauthentication leave domain journal unchanged",
+            "positive server result cannot resume before new explicit Check",
+            "restarted candidate cannot confirm before new explicit Check",
+            "restart negatives keep exact original journal unacknowledged without a new UUID",
+            "positive exact public receipt alone does not acknowledge",
+            "failed latest receipt invalidates candidate 503",
+            "older candidate cannot acknowledge after 503",
+            "failed latest observation retains pending intent",
+            "failed latest receipt invalidates candidate malformed",
+            "older candidate cannot acknowledge after malformed",
+            "failed latest observation retains pending intent",
+            "revoked view cannot confirm old receipt",
+            "different verified account sees no original pending record",
+            "actual other account career and exact receipt are opaque404",
+            "old account context cannot consume its candidate",
+            "account switch does not erase or alter original journal",
+            "same signed owner returns with no regrant",
+            "old epoch token remains unusable after returning",
+            "returning owner still has original unresolved operation",
+            "distinct explicit latest confirmation durably acknowledges",
+            "lost response recovers actual compact, never manufactured full frames",
+            "fresh owner free recovery returns same historical summary",
+            "exactly one committed match leaves owned head3",
+            "free recovery retains current wallet499",
+            "only witnessed match stage exists; no weekly submission"
+          ],
+          "event": "phase_complete",
+          "pending": {
+            "acknowledged": true,
+            "expected_version": 2,
+            "intent_sha256": "c406a3b0a26c2cf00779db4fa58ce3027c90aa46330f1d3725626ceff868b7b3",
+            "journal_sha256": "a2bd66aa400b7ad29c4f1b90d4d6c643766c9ea06dc439ee7d125380e1616ce8",
+            "operation_id": "6c55abcc-6258-46ea-b808-1db3ebc7d2a5",
+            "revision": 10,
+            "submission_sha256": "174012c30812a3728e4c671fbd3e787e26a05f80ca6c95d9812e84ddb17f9b8f"
+          },
+          "report_identity_sha256": "386b9dd17e32c13b249f07214228b4f4acb3c95ec3195af8cd1274735acdf79c",
+          "result": "PASS",
+          "summary_sha256": "f9b193c41b0e7c65abcc28e0338ae704a0f78410a915b3d303b25a80a20cc547"
+        }
+      ],
+      "private_effect_oracles": [
+        {
+          "label": "before-auth",
+          "effect": {
+            "account_id": null,
+            "account_state": null,
+            "email_null": true,
+            "password_null": true,
+            "identity_count": 0,
+            "balance": null,
+            "careers": [],
+            "grants": [],
+            "rows_sha256": {
+              "users": "561e233b7445dc2c95813258051544fc6c933ae80c7518db7b6dfc643faa0ed3",
+              "apple_identities": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+              "credit_wallets": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+              "credit_ledger": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+              "careers": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+              "career_snapshots": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+              "career_heads": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+            }
+          }
+        },
+        {
+          "label": "after-one-load",
+          "effect": {
+            "account_id": 8,
+            "account_state": "active",
+            "email_null": true,
+            "password_null": true,
+            "identity_count": 1,
+            "balance": 499,
+            "careers": [
+              {
+                "id": 1,
+                "version": 2
+              }
+            ],
+            "grants": [
+              {
+                "amount": 500,
+                "balance_after": 500
+              }
+            ],
+            "rows_sha256": {
+              "users": "a4aca202cef5b242cb17e0d9b7f6ec6754389072e14db3b7a0318f2e278916da",
+              "apple_identities": "0871dd1b22eaea05f4eeda33ccaa0173d0159982acdc721006c72630a863aecf",
+              "credit_wallets": "9f4b7f2341c6d27ecbf83412f62222b6da06a016b7d7093071f25546bac95d92",
+              "credit_ledger": "d447e6d0e3c57b239e7f406c18294f22b365dff0983f1826afa2fc22ae91fe49",
+              "careers": "fd3761628e1358d7a23605a18df08cad5f79e907d168f9d0e6e7393d7c48351b",
+              "career_snapshots": "3222bcc37ea90be8c85a8a841ba0d10cf4773fbb4cfcd27b3db2f4410a13210f",
+              "career_heads": "a5ba91f0da971c904deef6fca5d2576e820e98b6d9cdb51a13874bf5d6515af3"
+            }
+          }
+        },
+        {
+          "label": "dispatch_unknown",
+          "effect": {
+            "account_id": 8,
+            "account_state": "active",
+            "email_null": true,
+            "password_null": true,
+            "identity_count": 1,
+            "balance": 499,
+            "careers": [
+              {
+                "id": 1,
+                "version": 3
+              }
+            ],
+            "grants": [
+              {
+                "amount": 500,
+                "balance_after": 500
+              }
+            ],
+            "rows_sha256": {
+              "users": "a4aca202cef5b242cb17e0d9b7f6ec6754389072e14db3b7a0318f2e278916da",
+              "apple_identities": "0871dd1b22eaea05f4eeda33ccaa0173d0159982acdc721006c72630a863aecf",
+              "credit_wallets": "9f4b7f2341c6d27ecbf83412f62222b6da06a016b7d7093071f25546bac95d92",
+              "credit_ledger": "d447e6d0e3c57b239e7f406c18294f22b365dff0983f1826afa2fc22ae91fe49",
+              "careers": "a9b0790eddc50bfe5886d879663ad4d928c34948113bcd979c249864700231ad",
+              "career_snapshots": "5f7d1ef5bff570b833d116d16c788e5c5a7d3accde85e6f05cdac81bcf275168",
+              "career_heads": "2423c514b4052608bfe3ca31fc5abb9f9fea95a5b4b42a66621e057cca3bc711"
+            }
+          }
+        },
+        {
+          "label": "after-start-0",
+          "effect": {
+            "account_id": 8,
+            "account_state": "active",
+            "email_null": true,
+            "password_null": true,
+            "identity_count": 1,
+            "balance": 499,
+            "careers": [
+              {
+                "id": 1,
+                "version": 3
+              }
+            ],
+            "grants": [
+              {
+                "amount": 500,
+                "balance_after": 500
+              }
+            ],
+            "rows_sha256": {
+              "users": "a4aca202cef5b242cb17e0d9b7f6ec6754389072e14db3b7a0318f2e278916da",
+              "apple_identities": "0871dd1b22eaea05f4eeda33ccaa0173d0159982acdc721006c72630a863aecf",
+              "credit_wallets": "9f4b7f2341c6d27ecbf83412f62222b6da06a016b7d7093071f25546bac95d92",
+              "credit_ledger": "d447e6d0e3c57b239e7f406c18294f22b365dff0983f1826afa2fc22ae91fe49",
+              "careers": "a9b0790eddc50bfe5886d879663ad4d928c34948113bcd979c249864700231ad",
+              "career_snapshots": "5f7d1ef5bff570b833d116d16c788e5c5a7d3accde85e6f05cdac81bcf275168",
+              "career_heads": "2423c514b4052608bfe3ca31fc5abb9f9fea95a5b4b42a66621e057cca3bc711"
+            }
+          }
+        },
+        {
+          "label": "receipt_observed",
+          "effect": {
+            "account_id": 8,
+            "account_state": "active",
+            "email_null": true,
+            "password_null": true,
+            "identity_count": 1,
+            "balance": 499,
+            "careers": [
+              {
+                "id": 1,
+                "version": 3
+              }
+            ],
+            "grants": [
+              {
+                "amount": 500,
+                "balance_after": 500
+              }
+            ],
+            "rows_sha256": {
+              "users": "a4aca202cef5b242cb17e0d9b7f6ec6754389072e14db3b7a0318f2e278916da",
+              "apple_identities": "0871dd1b22eaea05f4eeda33ccaa0173d0159982acdc721006c72630a863aecf",
+              "credit_wallets": "9f4b7f2341c6d27ecbf83412f62222b6da06a016b7d7093071f25546bac95d92",
+              "credit_ledger": "d447e6d0e3c57b239e7f406c18294f22b365dff0983f1826afa2fc22ae91fe49",
+              "careers": "a9b0790eddc50bfe5886d879663ad4d928c34948113bcd979c249864700231ad",
+              "career_snapshots": "5f7d1ef5bff570b833d116d16c788e5c5a7d3accde85e6f05cdac81bcf275168",
+              "career_heads": "2423c514b4052608bfe3ca31fc5abb9f9fea95a5b4b42a66621e057cca3bc711"
+            }
+          }
+        },
+        {
+          "label": "after-observe-1",
+          "effect": {
+            "account_id": 8,
+            "account_state": "active",
+            "email_null": true,
+            "password_null": true,
+            "identity_count": 1,
+            "balance": 499,
+            "careers": [
+              {
+                "id": 1,
+                "version": 3
+              }
+            ],
+            "grants": [
+              {
+                "amount": 500,
+                "balance_after": 500
+              }
+            ],
+            "rows_sha256": {
+              "users": "a4aca202cef5b242cb17e0d9b7f6ec6754389072e14db3b7a0318f2e278916da",
+              "apple_identities": "0871dd1b22eaea05f4eeda33ccaa0173d0159982acdc721006c72630a863aecf",
+              "credit_wallets": "9f4b7f2341c6d27ecbf83412f62222b6da06a016b7d7093071f25546bac95d92",
+              "credit_ledger": "d447e6d0e3c57b239e7f406c18294f22b365dff0983f1826afa2fc22ae91fe49",
+              "careers": "a9b0790eddc50bfe5886d879663ad4d928c34948113bcd979c249864700231ad",
+              "career_snapshots": "5f7d1ef5bff570b833d116d16c788e5c5a7d3accde85e6f05cdac81bcf275168",
+              "career_heads": "2423c514b4052608bfe3ca31fc5abb9f9fea95a5b4b42a66621e057cca3bc711"
+            }
+          }
+        },
+        {
+          "label": "after-recover-2",
+          "effect": {
+            "account_id": 8,
+            "account_state": "active",
+            "email_null": true,
+            "password_null": true,
+            "identity_count": 1,
+            "balance": 499,
+            "careers": [
+              {
+                "id": 1,
+                "version": 3
+              }
+            ],
+            "grants": [
+              {
+                "amount": 500,
+                "balance_after": 500
+              }
+            ],
+            "rows_sha256": {
+              "users": "4e451720ab8e010823a6afa20d387f55581a516fc74ad48701403110bac1c07d",
+              "apple_identities": "0871dd1b22eaea05f4eeda33ccaa0173d0159982acdc721006c72630a863aecf",
+              "credit_wallets": "9f4b7f2341c6d27ecbf83412f62222b6da06a016b7d7093071f25546bac95d92",
+              "credit_ledger": "d447e6d0e3c57b239e7f406c18294f22b365dff0983f1826afa2fc22ae91fe49",
+              "careers": "a9b0790eddc50bfe5886d879663ad4d928c34948113bcd979c249864700231ad",
+              "career_snapshots": "5f7d1ef5bff570b833d116d16c788e5c5a7d3accde85e6f05cdac81bcf275168",
+              "career_heads": "2423c514b4052608bfe3ca31fc5abb9f9fea95a5b4b42a66621e057cca3bc711"
+            }
+          }
+        }
+      ],
+      "final_head": [
+        {
+          "id": 1,
+          "version": 3
+        }
+      ],
+      "final_balance": 499,
+      "grants": [
+        {
+          "amount": 500,
+          "balance_after": 500
+        }
+      ],
+      "final_acknowledged": true
+    }
+  ],
+  "earlier_attempts": [
+    {
+      "attempt": "001",
+      "result": "prerequisite failure before fixture",
+      "reason": "Chosen isolated backend lacked required ignored frontend dist/index.html; copied5 verified generated artifacts from identical committed source into separate proof checkout. No production change or match attempt."
+    },
+    {
+      "attempt": "002",
+      "result": "partial, not final PASS",
+      "before_forward": "Completed bounded PASS",
+      "after_commit": "Reached third-process view/account isolation after exact committed response loss, then fixture-only legacy login lacked fresh bootstrap after native logout cleared CSRF.",
+      "correction_commit": "4b2254d687791d4b990dda8a4d1ac8b9ce661215",
+      "classification": "One-line test-harness CSRF sequencing correction; no production bug or policy relaxation."
+    }
+  ],
+  "limits": [
+    "Headless actual Foundation/Security/private broker and real Laravel HTTP with signed synthetic Apple provider; no live Apple authorization.",
+    "Memory credentials and explicit fresh same-subject authentication in new executable processes; not Keychain or installed-app restart.",
+    "No WebKit trusted-frame/UI/reinstall/physical-device/power-loss acceptance.",
+    "Before-forward record remains unresolved until controlled teardown; no product reset/new command.",
+    "Private DB head/grant/balance/table hashes are independent effects oracles, never recovery authority; no per-snapshot row-count claim.",
+    "Lost original response recovers honest compact summary, without reconstructed frames or watched replay."
+  ],
+  "totals": {
+    "scenarios": 2,
+    "native_processes": 6,
+    "SIGKILL_exits": 3,
+    "relay_calls": 100,
+    "match_physical_attempts": 2,
+    "match_upstream_forwards": 1,
+    "unexpected_resends": 0
+  },
+  "artifact_sha256": {
+    "pending-match021-http-001/before-forward/failed.json": "1f023c30f73a45ad97e8345db86982eee8448231bbde48d8ab3e18d1b24dc46d",
+    "pending-match021-http-001/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pending-match021-http-002/after-commit/backend.json": "5826c32dc3ecc49e777e71ee1db8827a2f8afda7a5bd71b52b76baaae41e6075",
+    "pending-match021-http-002/after-commit/failed.json": "c82659d0728e6679e654823de7571966abaa3701b4b9d7703edf490723e2e21b",
+    "pending-match021-http-002/after-commit/public-config.json": "2bda1dde9441b95795935a0fd459959c2cc9f7db64764ca78af43e97e434b371",
+    "pending-match021-http-002/before-forward/backend.json": "6907a05e7981395ef21d506113148562752becae167f753b0570f55e9bfb7986",
+    "pending-match021-http-002/before-forward/public-config.json": "12c4fac3d1e1604297d0e3ec8442eb6a96929107ba4570c5a83a62b3b57ea3dc",
+    "pending-match021-http-002/before-forward/result.json": "108ebaf2b0e48522f6703c91ddb6ba30052af5548de51b231375c096925c50c8",
+    "pending-match021-http-002/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pending-match021-http-003/after-commit/backend.json": "2fd764199d249585ca3c94ce4eab61f87c9eb6c4bdb98d7c7f094475b4d27648",
+    "pending-match021-http-003/after-commit/public-config.json": "2bda1dde9441b95795935a0fd459959c2cc9f7db64764ca78af43e97e434b371",
+    "pending-match021-http-003/after-commit/result.json": "049c769cdccb4e9696723125104a69e4d4cbc99d1051831b4d7aeba1c5d6048a",
+    "pending-match021-http-003/before-forward/backend.json": "23c1409adf59d7648945a93f4a8f765865c1728ce60fffa18c34f0b24dc5f8d7",
+    "pending-match021-http-003/before-forward/public-config.json": "12c4fac3d1e1604297d0e3ec8442eb6a96929107ba4570c5a83a62b3b57ea3dc",
+    "pending-match021-http-003/before-forward/result.json": "6903c8386eccf66d39a4bb339f27b2552e990773d0232e45045cd2e7fa13256c",
+    "pending-match021-http-003/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pending-match021-http-003/result.json": "6dae2aa8a1dd1cc8964eec6db3866626e257ae6bfd1d7f1b090e435904a0841c",
+    "pending-match021-http-003/source.json": "5671654825e083ef01e9b449b575d9e3c4073fbef7ad7b4f1c1156793ed17ab9"
+  }
+}
