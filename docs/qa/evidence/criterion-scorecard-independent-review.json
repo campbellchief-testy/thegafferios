@@ -1,0 +1,115 @@
+{
+  "status": "PASS: revised classification scorecard; no formal criterion or task acceptance granted",
+  "scorecard_final_sha256": {
+    "docs/delivery/criterion-scorecard.json": "447a3cdc380c2a7d7b2af687505b77fac8fe701c487ab71a2ad09fff1275d61c",
+    "docs/delivery/criterion-scorecard.md": "ef24c2787aeedbc5708133680c48421fa7ae72cfbf301c4a387f7746486436aa"
+  },
+  "evidence_cutoff_ios_commit": "6f17603b622795fa49a9436fa78bd992aad8ca92",
+  "canonical_backlog_sha256": "ab9a8b56833108a41e2d9e437ac4ef61aa03b086ced772b6beaffe2e65e46543",
+  "criterion_fingerprint_sha256": "16ec915c1eb97365f04344a141327eb9207af573fdc0d4c007022429ff7ad447",
+  "independent_structural_checks": [
+    "183 unique unchanged criterion IDs/textSHA/task/milestone/requirement locators match exact frozenbacklog",
+    "61 tasks/3criteria each, MD andJSON183 statuses identical",
+    "Allcriterion evidence links portable and resolve at evidencecutoff; newindependentreviewlink resolves in pairedcommit",
+    "No halfcredit; correct equalcriterion denominator183; no effort/test-count/taskstarted conversion",
+    "Metadata-only final refresh reviewed; no criteria/classification changed after agreed3downgrades"
+  ],
+  "reviewed_totals": {
+    "criteria": 183,
+    "tasks": 61,
+    "implementation": {
+      "Complete": 44,
+      "Partial": 127,
+      "Open": 12
+    },
+    "verification": {
+      "Complete": 9,
+      "Partial": 100,
+      "Open": 74
+    },
+    "verified_criteria_percentage": 4.92,
+    "implementation_criteria_percentage": 24.04,
+    "whole_task_statuses": {
+      "In progress": 27,
+      "Planned": 34
+    },
+    "formally_accepted_tasks": 0,
+    "release_readiness": "Not approved; live Apple, physical/support matrix, commerce, broader football, long-career and operational/release gates remain."
+  },
+  "all_initial12_verification_complete_adjudications": [
+    {
+      "criterion_id": "TASK-001-AC1",
+      "final_verification": "Complete",
+      "rationale": "Coverage appendix/planningQA explicitly maps331 source headings and dispositions; superseding product amendments retained. No runtime credit."
+    },
+    {
+      "criterion_id": "TASK-001-AC2",
+      "final_verification": "Complete",
+      "rationale": "Planning review and criterion amendment reviews are recorded; this scorecard independently binds the exact frozen183 texts/locators/fingerprint. Status changes do not create criterion acceptance."
+    },
+    {
+      "criterion_id": "TASK-001-AC3",
+      "final_verification": "Complete",
+      "rationale": "All61 task statuses remain Planned/In progress, noAccepted; code/device/boundedQA/formalacceptance/release stay distinct."
+    },
+    {
+      "criterion_id": "TASK-002-AC2",
+      "final_verification": "Partial",
+      "rationale": "Ownership/target policy and scoped guards exist, but links do not prove conformance for every historical mutation or prevent every concurrency conflict."
+    },
+    {
+      "criterion_id": "TASK-004-AC3",
+      "final_verification": "Complete",
+      "rationale": "Initial inspection/gap/compatibility scope is documented and changes isolated; no live checkout mutation/deployment is implied."
+    },
+    {
+      "criterion_id": "TASK-005-AC1",
+      "final_verification": "Complete",
+      "rationale": "Versioned nonproduction report/transaction/fault fixtures carry source/seed/engine/report/action and expectedversion/credit/ledger identities with sanitization. Full catalogue remains separateAC2/AC3."
+    },
+    {
+      "criterion_id": "TASK-014-AC2",
+      "final_verification": "Partial",
+      "rationale": "Controlled500/499/freeGET/unlimited/zero-credit evidence does not complete every autosave/manual-save/training no-debit conjunction; no liveprovider assumption."
+    },
+    {
+      "criterion_id": "TASK-015-AC3",
+      "final_verification": "Complete",
+      "rationale": "Exact captured five16-club/80-playable world/resource identities and source movement policy verified; linked correcteddomainregressions cover sizes/membership. Native creation and fullseason remain other criteria."
+    },
+    {
+      "criterion_id": "TASK-030-AC2",
+      "final_verification": "Complete",
+      "rationale": "Bounded firstjourney real weekly settlement/once-only effects plus actual minimum explicit renewal/rejectednew offer/academy nativehandlers reach savedOffice; complete installedvariant matrix is not credited here."
+    },
+    {
+      "criterion_id": "TASK-034-AC2",
+      "final_verification": "Complete",
+      "rationale": "Exact current movement fixtures independently cover ordinary3-up/down, playoff/nonleague and Euro-adjusted sizes/uniquemembership. No native/fullcareer inference."
+    },
+    {
+      "criterion_id": "TASK-041-AC2",
+      "final_verification": "Complete",
+      "rationale": "Explicit expired renewal/release routing and real rejected/agreed/released business effects plus nonbulk combinedchoice handling have direct code/controller/contract evidence. Exhaustive installedvariants remain open elsewhere."
+    },
+    {
+      "criterion_id": "TASK-047-AC3",
+      "final_verification": "Partial",
+      "rationale": "Generic actualserver/socket branches and schema variants do not establish every installed explicit sign/release/retain/pendingreopen/timer combination. Conservatively retain gap."
+    }
+  ],
+  "implementation_complete_review": {
+    "rows": 44,
+    "disposition": "Retain code/integrationcoverage classification, not behavioral verification. All44criterion wordings challenged against active importedgraph and delivered adapters/serverreuse; no furthercount-changing source absence identified.",
+    "source_import_limit": "Imported source by itself is not a native feature pass. Local renderer/composition/selection/tactical/read-only mechanisms are active in deliveredgraph; missing commandfamilies/platform/operational integrations stayPartial/Open. Matching geometry/timing/audio/accessibility and broad scenarios remain verificationPartial/Open."
+  },
+  "new_evidence_boundary": "Latest third watched-screen/restart proof is excluded from frozen cutoff. No silent denominator/text change or automatic broader closure.",
+  "audit_scope": "Read-only document/code/evidence review and structural Python checks, no app/engine/controller/GUI/compiler rerun",
+  "formal_acceptance": "Not granted for all183; no taskAccepted; release notapproved",
+  "findings_resolved": [
+    "TASK002AC2 VComplete\u2192Partial",
+    "TASK014AC2 VComplete\u2192Partial",
+    "TASK047AC3 VComplete\u2192Partial"
+  ],
+  "remaining_count_changing_findings": []
+}
