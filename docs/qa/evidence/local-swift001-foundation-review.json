@@ -1,0 +1,78 @@
+{
+  "packet": "LOCAL-SWIFT001-A Swift foundation independent review",
+  "reviewer": "root",
+  "source_base": "d343e8f0ec523aa219c1d54a36419a65e84b9fec",
+  "candidate_manifest_sha256": "51ed94559354c27db5a5bd41d15289cd933098bffd0dc6f2c6a5513557d02ab8",
+  "source_files": [
+    {
+      "path": "app/apple/LocalGameEngine/SeededRandom.swift",
+      "bytes": 1230,
+      "sha256": "4476ae9698dd4a1c963397676b1f49a6b81ea852cc06677cbda9ad199b2bd9fc"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalJSONValue.swift",
+      "bytes": 6926,
+      "sha256": "5ac12564a0d738479f8236f4b7f4f92adfe1afd2ac4026cd2840c6ebc7b1368b"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/GameDataBundle.swift",
+      "bytes": 1534,
+      "sha256": "93d2f47bf8b682c4f948bd4804d5e080b2c18fde5e9403cecc77a5a236c8c3b3"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldState.swift",
+      "bytes": 1002,
+      "sha256": "723934b1358293e1eeaadbc50836bc1e066e20ae86e50dd84dc72413ea5b3207"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Resources/next-world-v1.json",
+      "bytes": 1287434,
+      "sha256": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Resources/resource-manifest.json",
+      "bytes": 350,
+      "sha256": "31253d9c96963ecc331ca894fff3938b4b81506ba094c29a95f697f158b3019b"
+    },
+    {
+      "path": "app/apple/LocalGameEngineTests/CoreTests.swift",
+      "bytes": 7022,
+      "sha256": "dd8991d940ce17654cd49ce4a899131d906b091a3d4c67a012f384b412de3ee6"
+    },
+    {
+      "path": "app/apple/test-native-local-game-engine.sh",
+      "bytes": 847,
+      "sha256": "24ecefea3570e6eb06a1e78b4e6cadd116800dd285fc0c1af5667379007d6273"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/README.md",
+      "bytes": 2413,
+      "sha256": "166294e92ba0ecf983998e7f2ff7a2343d10675642cf536c3b68129b70c66c0a"
+    }
+  ],
+  "fixture_sha256": "34d01176c85c190c8a1b417c9387a09096f6c3d69222dcadf2ee209e5b44baab",
+  "actual_execution": {
+    "runner": "app/apple/test-native-local-game-engine.sh",
+    "toolchain": "explicit Xcode Beta Swift compiler; macOS arm64 target",
+    "exit_code": 0,
+    "checks": 2195,
+    "result": "PASS",
+    "sandbox_note": "Initial sandbox module-cache denial; exact command rerun with approved scoped escalation succeeded."
+  },
+  "review": [
+    "Exact16bitLCG/namedSHA/inclusive/error/draw-order cases",
+    "Full signedInt64 preservation corrected before freeze and roundtrip tested",
+    "Pinned resource/source order and PHP integer catalogue canonical checksum",
+    "Corruption/duplicate keys/depth/bounds and non-file resource rejection",
+    "Standalone scope and general floating canonical formatting limitation explicit"
+  ],
+  "result": "PASS",
+  "limits": [
+    "not WorldFactory/generated career",
+    "not match simulation or AI/report production",
+    "not weekly effects",
+    "not local save/wallet transaction",
+    "no app target inclusion or phone runtime claim",
+    "general PHP floating canonical formatting parity open"
+  ]
+}

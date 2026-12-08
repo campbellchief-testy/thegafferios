@@ -1,0 +1,35 @@
+{
+  "packet": "LOCAL-SWIFT001-A PHP parity source independent review",
+  "reviewer": "root",
+  "candidate_manifest_sha256": "b9425b0583f71025d14cece5c41c36f5cfcd575a95d9cbc1f8ba872e0381b6c4",
+  "source_base": "d343e8f0ec523aa219c1d54a36419a65e84b9fec",
+  "source_files": [
+    {
+      "path": "app/tools/capture_local_swift_oracles.php",
+      "sha256": "249b18ec97304ea5d97c561dcf7be904723cb0cb7454d250e1e7a36c0f80e289",
+      "bytes": 10148
+    },
+    {
+      "path": "fixtures/local-swift001/rng-and-world-v1.json",
+      "sha256": "34d01176c85c190c8a1b417c9387a09096f6c3d69222dcadf2ee209e5b44baab",
+      "bytes": 292753
+    },
+    {
+      "path": "fixtures/local-swift001/README.md",
+      "sha256": "c115162bb6a203859537d20747c2828bf33fd771eabcbbe6b2912d3a5cbc3892",
+      "bytes": 4808
+    }
+  ],
+  "checks": {
+    "frozen_source_hashes": "PASS",
+    "actual_php512_verify": "PASS",
+    "fresh_temporary_capture_byte_identical": "PASS",
+    "mismatched_verify_rejects_without_writing": "PASS",
+    "independent_arithmetic_and_named_sha_replay": 594
+  },
+  "result": "PASS",
+  "limits": [
+    "Development oracle fixture only",
+    "Swift execution, generated world, simulator and offline gameplay not accepted"
+  ]
+}
