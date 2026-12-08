@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "packet": "LOCAL-MATCH003 oracle and Swift support",
+  "verdict": "PASS for bounded development parity and match support",
+  "reviewer": "delivery_manager, independent of both source owners",
+  "oracle_source_commit": "3d5d5a9c851d4ba6b3f8137e484702492e41d5a5",
+  "support_source_commit": "517011ec88c1eb188e9e9ab8555a5aa174d15819",
+  "fixture_sha256": "df2bd09e710a30eb44897cc2508e394c98ed44190f440ccd712df1c2310c0928",
+  "oracle_scope": [
+    {
+      "path": "app/tools/capture_local_match_oracles.php",
+      "sha256": "ac136befa7d5e40c3901a93e08982b97e4af45900707b406501ebecd11d7ea88",
+      "bytes": 23434
+    },
+    {
+      "path": "fixtures/local-match003/match-kernel-v1.json",
+      "sha256": "df2bd09e710a30eb44897cc2508e394c98ed44190f440ccd712df1c2310c0928",
+      "bytes": 5700893
+    },
+    {
+      "path": "fixtures/local-match003/README.md",
+      "sha256": "b97b688c7885c505a2a321ea394c4adb9e72817b3f4f00b83a2f97b356f449c4",
+      "bytes": 6305
+    }
+  ],
+  "support_scope": [
+    {
+      "path": "app/apple/LocalGameEngine/LocalMatchRules.swift",
+      "sha256": "dcc2ed46872515c46f8f8845394ad8dbfc77e70d70e5c95abb920701dae7b246",
+      "bytes": 6968
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalTeamTactics.swift",
+      "sha256": "6d2751cef672ef8554cf81e967a6126d94ee2e41ec31da74ff08c4e57c3f9ebb",
+      "bytes": 5783
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalMatchSkills.swift",
+      "sha256": "35d8d347bf318e2c5b86ec208f01fe38683e05e940daccff8231e54bccf70f4c",
+      "bytes": 5857
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalTeamStrength.swift",
+      "sha256": "64e2200215367e0129a6ad9fc2070fc11f1335788b72632cc7aefe431f49df92",
+      "bytes": 5013
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalLineupValidator.swift",
+      "sha256": "c7e3ddbdf9c4200c19488a003bf6d3657bf65c299ea407c7986cf289542559ff",
+      "bytes": 6290
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalAttemptResolver.swift",
+      "sha256": "cce354adecd1c4675d6caf75c1d0fe2270ec9a4ff86dab8f9cbc90fb4b87521f",
+      "bytes": 1647
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalGoalPatterns.swift",
+      "sha256": "1e0d03d7a71c9faa85e136b422efb16ff924f91b8184b1d882592e882cb53522",
+      "bytes": 3488
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalPHPNumber.swift",
+      "sha256": "77e1cdd6381679851ae85dfb6676cc93ab754abff2b466fdb6371f5a987f9af7",
+      "bytes": 2976
+    },
+    {
+      "path": "app/apple/LocalGameEngineTests/MatchSupportTests.swift",
+      "sha256": "234b44d0c6f3492f9ad0eb2c4f90a3144ef793c8e8b5e0ea9be574b5a707d6bb",
+      "bytes": 9299
+    },
+    {
+      "path": "app/apple/test-native-local-match-support.sh",
+      "sha256": "ff756290c0e5f0b22e4b07e35cbd032c7f6984d7e4c165dfa6ee6475ff15cc11",
+      "bytes": 869
+    },
+    {
+      "path": "app/apple/LocalGameEngine/MatchSupport-README.md",
+      "sha256": "dd624d916bdaad890e3ceedc3ed6680438eb98dd62cb1155de56150cf660ccb7",
+      "bytes": 2788
+    }
+  ],
+  "support_dependencies": [
+    {
+      "path": "app/apple/LocalGameEngine/GameDataBundle.swift",
+      "sha256": "93d2f47bf8b682c4f948bd4804d5e080b2c18fde5e9403cecc77a5a236c8c3b3",
+      "bytes": 1534
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalJSONValue.swift",
+      "sha256": "6f642abb1a5713064163c798821cb39da1a4ac303eac793b5a37847148eef7e5",
+      "bytes": 7327
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldClubRules.swift",
+      "sha256": "a6d0ddc1b39ba204fd29aa2eaa464396aa8520de3585813e85e8e30ca71dad1a",
+      "bytes": 6051
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldCompetitions.swift",
+      "sha256": "1515ce8d6d15205f136c883a4dcc646858f43023b7d56c583bbe7e3b5a13060d",
+      "bytes": 7829
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldFactory.swift",
+      "sha256": "d010f9377a98d6602de5de6f1a7ad197315fd02105f5f392f7e5b6b02b566da1",
+      "bytes": 12747
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldPlayers.swift",
+      "sha256": "36b053272d4549bb70744cd85ea21a67da49a8fcbbed9f065a4e83357d568831",
+      "bytes": 8615
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldState.swift",
+      "sha256": "723934b1358293e1eeaadbc50836bc1e066e20ae86e50dd84dc72413ea5b3207",
+      "bytes": 1002
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Resources/next-world-v1.json",
+      "sha256": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d",
+      "bytes": 1287434
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Resources/resource-manifest.json",
+      "sha256": "31253d9c96963ecc331ca894fff3938b4b81506ba094c29a95f697f158b3019b",
+      "bytes": 350
+    },
+    {
+      "path": "app/apple/LocalGameEngine/SeededRandom.swift",
+      "sha256": "4476ae9698dd4a1c963397676b1f49a6b81ea852cc06677cbda9ad199b2bd9fc",
+      "bytes": 1230
+    }
+  ],
+  "oracle_static_audit": {
+    "source_scope_hashes": "PASS",
+    "source_pins": 68,
+    "all_full_output_hashes": "PASS",
+    "case_count": 5,
+    "helper_count": 515,
+    "numeric_count": 16,
+    "world_selection_nonmutation": "PASS"
+  },
+  "actual_php_replay": {
+    "result": "PASS",
+    "checks": [
+      {
+        "name": "verify",
+        "exit": 0,
+        "elapsed_seconds": 6.475,
+        "stdout": "{\"result\":\"verified\",\"fixture_sha256\":\"df2bd09e710a30eb44897cc2508e394c98ed44190f440ccd712df1c2310c0928\",\"bytes\":5700893,\"cases\":5,\"helper_cases\":515,\"numeric_cases\":16,\"float_paths\":[0,0,0,0,0],\"peak_memory_bytes\":127336448}",
+        "stderr": ""
+      },
+      {
+        "name": "fresh-repeat",
+        "exit": 0,
+        "elapsed_seconds": 6.561,
+        "stdout": "{\"result\":\"captured\",\"fixture_sha256\":\"df2bd09e710a30eb44897cc2508e394c98ed44190f440ccd712df1c2310c0928\",\"bytes\":5700893,\"cases\":5,\"helper_cases\":515,\"numeric_cases\":16,\"float_paths\":[0,0,0,0,0],\"peak_memory_bytes\":127336448}",
+        "stderr": ""
+      },
+      {
+        "name": "mismatch-nonwriting",
+        "exit": 1,
+        "elapsed_seconds": 7.188,
+        "stdout": "",
+        "stderr": "RuntimeException: Match fixture differs from actual PHP capture."
+      },
+      {
+        "name": "memory-guard",
+        "exit": 1,
+        "elapsed_seconds": 0.04,
+        "stdout": "",
+        "stderr": "RuntimeException: Requires64-bit PHP with memory_limit=512M."
+      }
+    ],
+    "repeat_byte_identical": true,
+    "mismatch_nonwriting": true,
+    "fixture_sha256": "df2bd09e710a30eb44897cc2508e394c98ed44190f440ccd712df1c2310c0928",
+    "no_game_network_or_server": true
+  },
+  "actual_swift_isolated_run": {
+    "exit_code": 0,
+    "stdout": "PASS 645 actual PHP match support checks; compatibility/spatial kernels remain next\n",
+    "stderr": "",
+    "elapsed_seconds": 33.57,
+    "isolated_copy": true,
+    "scope_files": 11,
+    "dependencies": 10
+  },
+  "posthashes": "All eleven source and ten dependency fingerprints unchanged in owner and isolated copy",
+  "history": [
+    "Developer support typecheck corrected Swift throwing-short-circuit syntax without changing required draw order.",
+    "Developer first helper run corrected the test mapping from natural-position unit to assigned-position unit; production suitability result and fixture unchanged.",
+    "Prior QA chat could not reactivate because the agent thread limit was reached; coordinator independently reviewed and executed these checks."
+  ],
+  "limits": [
+    "Five PHP compatibility/spatial outputs are development expectations; Swift complete kernels have not yet passed.",
+    "Actual report and helper float-valued paths were zero. Sixteen primitive PHP numeric probes were tested; general formatting parity is not established.",
+    "International-window and emergency AI squad branches are outside this support execution.",
+    "No host integration, weekly progression, local wallet/save/restart, offline playable or device acceptance."
+  ]
+}
