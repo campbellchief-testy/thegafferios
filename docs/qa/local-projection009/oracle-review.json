@@ -1,0 +1,105 @@
+{
+  "packet": "LOCAL-PROJECTION009 PHP oracle independent QA",
+  "reviewer": "root independent of author",
+  "manifest_sha256": "31134705d43a51c906a54b95fa5ddc98d93e41dc501efa7d7a990c3c75f3f7e3",
+  "source_files": [
+    {
+      "path": "app/tools/capture_local_projection_oracles.php",
+      "sha256": "8fa3582202e93de4edee42e3db709c70d3465dd8a88aa05c222a713c1172d176",
+      "bytes": 20409
+    },
+    {
+      "path": "fixtures/local-projection009/ui-projections-v1.json",
+      "sha256": "49d37a641d8571d4c88e6f05396bc28efbb571ab94ebb44521c429b5ada21280",
+      "bytes": 85499188
+    },
+    {
+      "path": "fixtures/local-projection009/README.md",
+      "sha256": "aff416f732a696fd9ab6bfe9a6f14d66f1c523540804c3b6354267c34f7d8445",
+      "bytes": 4372
+    }
+  ],
+  "actual_replay": {
+    "reviewer": "root independent of capture author",
+    "manifest_sha256": "31134705d43a51c906a54b95fa5ddc98d93e41dc501efa7d7a990c3c75f3f7e3",
+    "source_files": [
+      {
+        "path": "app/tools/capture_local_projection_oracles.php",
+        "sha256": "8fa3582202e93de4edee42e3db709c70d3465dd8a88aa05c222a713c1172d176",
+        "bytes": 20409
+      },
+      {
+        "path": "fixtures/local-projection009/ui-projections-v1.json",
+        "sha256": "49d37a641d8571d4c88e6f05396bc28efbb571ab94ebb44521c429b5ada21280",
+        "bytes": 85499188
+      },
+      {
+        "path": "fixtures/local-projection009/README.md",
+        "sha256": "aff416f732a696fd9ab6bfe9a6f14d66f1c523540804c3b6354267c34f7d8445",
+        "bytes": 4372
+      }
+    ],
+    "checks": {
+      "frozen_three_source_hashes_before_after": "PASS",
+      "actual_php512_verify": "PASS",
+      "fresh_capture_byte_identical": "PASS",
+      "mismatch_nonwriting": "PASS",
+      "wrong_memory_nonwriting": "PASS"
+    },
+    "executions": [
+      {
+        "exit_code": 0,
+        "stdout": "{\"result\":\"verified\",\"sha256\":\"49d37a641d8571d4c88e6f05396bc28efbb571ab94ebb44521c429b5ada21280\",\"bytes\":85499188,\"cases\":9,\"source_pins\":70,\"float_counts\":{\"pre-custom\":0,\"pre-existing\":0,\"post-friendly\":0,\"post-weekly\":0,\"expired-post-weekly\":0,\"post-renewal-agreed\":0,\"post-final-release\":0,\"post-youth-signing\":0,\"post-keep-open\":0},\"peak_memory_bytes\":271302656}",
+        "stderr": "",
+        "elapsed_seconds": 11.123
+      },
+      {
+        "exit_code": 0,
+        "stdout": "{\"result\":\"captured\",\"sha256\":\"49d37a641d8571d4c88e6f05396bc28efbb571ab94ebb44521c429b5ada21280\",\"bytes\":85499188,\"cases\":9,\"source_pins\":70,\"float_counts\":{\"pre-custom\":0,\"pre-existing\":0,\"post-friendly\":0,\"post-weekly\":0,\"expired-post-weekly\":0,\"post-renewal-agreed\":0,\"post-final-release\":0,\"post-youth-signing\":0,\"post-keep-open\":0},\"peak_memory_bytes\":271302656}",
+        "stderr": "",
+        "elapsed_seconds": 11.356
+      },
+      {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "RuntimeException: Actual public projection fixture mismatch.",
+        "elapsed_seconds": 11.828
+      },
+      {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "RuntimeException: Requires64-bit PHP512M.",
+        "elapsed_seconds": 0.057
+      }
+    ],
+    "limitations": [
+      "Development parity fixture only",
+      "Native Swift projection/device/offlineUI acceptance not established"
+    ]
+  },
+  "static_review": {
+    "result": "PASS",
+    "reviewer": "root independent",
+    "source_pins_verified": 70,
+    "complete_contexts": 9,
+    "input_loaded_stored_canonical_hashes": 9,
+    "public_family_canonical_hashes": 27,
+    "read_purity_methods": 63,
+    "original_php_float_counts": 0,
+    "fixture_sha256": "49d37a641d8571d4c88e6f05396bc28efbb571ab94ebb44521c429b5ada21280",
+    "limit": "Source/capture verification only; native projection parity and iOS integration separate."
+  },
+  "source_review": [
+    "Actual controller five DATA envelopes and Economy/Living views invoked, no public formula replacement",
+    "Canonical real SnapshotService memory-only reads; source/head/payload/input purity across seven methods",
+    "Controlled narrow Gate/real JSON adapter scaffold is not production identity proof",
+    "Original PHP response data and float metadata captured before JSON type loss",
+    "Streamed85.5MB development corpus; explicit512M guard; zero observed float values",
+    "README retains native UI/performance/Swift parity gates; no production limit or authority change"
+  ],
+  "result": "PASS bounded oracle source and actual capture",
+  "limitations": [
+    "Swift public projection parity not covered here",
+    "No native app/Keychain/device/offline UI or performance acceptance"
+  ]
+}
