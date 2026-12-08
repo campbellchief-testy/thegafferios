@@ -1,0 +1,78 @@
+{
+  "status": "PASS: exact isolated fourth-friendly backend runtime only",
+  "checkout": "/Users/lukecampbell/.codex/worktrees/gaffer-fourthfriendly022/thegafferweb",
+  "base": "0d4455de7db12cc4b9edbe2768cefeed3797de71",
+  "branch": "delivery/fourth-friendly022-contract",
+  "ten_files_before_and_after": {
+    "web/backend/app/Application/Careers/NextFriendlyAdmission.php": "43120c52dbc5e072ba585c60078e20a1b93c08c7f4362ce55fbff1b84235f483",
+    "web/backend/app/Application/Careers/PlayMatchService.php": "02775957afa4d93c4a678f9c3f6c4127cfcbf40bcfb883c5a9e06aa20789a43f",
+    "web/backend/app/Application/Careers/MatchReceiptService.php": "181b0a351442fa7a3d5a1cb739f1e83e0135dd89bd8fda34291ec9ac831242bb",
+    "web/backend/app/Application/Careers/WeeklyAccountsReceiptService.php": "bc5c5311e3276d7f20d0fcfba4b110ba12f19e2b6d5b63c6fe038fafda4016fe",
+    "web/contracts/openapi.json": "179aacfcf6488e7e548766af7ba462ad92116f1e8990596b93c1d4cead44e9b3",
+    "web/frontend/src/api/generated.ts": "d366f8674e106759b85572d73f04bc57329ec9dafb4ef2fcdbe4145faaf0c740",
+    "web/backend/tests/Feature/Api/V1/FourthFriendlyControllerTest.php": "09ef6f49c3785f2c0debbc6e154816f6073281a39a8e3ffbb956fb071d2fcc03",
+    "web/contracts/fourth-friendly-intent-vectors.json": "0a58a4934656d939e5022db9d3a08dd8265d956648696aa8c178b852a3786c2d",
+    "web/tools/test_generate_openapi_types.py": "7953caedd5a17836dd67205a888031e695aaee317a64ee50570aeedab8ec0c4a",
+    "web/docs/runbooks/fourth-friendly-runtime.md": "cfc013d9368e31adc802ba406b4517e7a84986343a9b4fccb94c5ba5cb23c73f"
+  },
+  "independent_execution": [
+    {
+      "command": "LOG_CHANNEL=null php vendor/bin/phpunit --do-not-cache-result tests/Feature/Api/V1/FourthFriendlyControllerTest.php",
+      "tests": 7,
+      "assertions": 248,
+      "milliseconds": 39074,
+      "exit": 0,
+      "scope": "COMPLETE final seven-case file after owner expectation correction and strengthened actual canonical/commentary assertions"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 web/tools/test_generate_openapi_types.py NullableApiTypesTest.test_keyed_second_friendly_inputs_preserve_canonical_shape_and_exclude_later_families NullableApiTypesTest.test_completed_weekly_receipt_accepts_finance_effect_and_rejects_match_effect NullableApiTypesTest.test_compact_match_summary_contract_accepts_actual_effect_and_rejects_fake_full_report NullableApiTypesTest.test_keyed_tactics_reject_arrays_while_legacy_tactics_keep_existing_shape",
+      "tests": 4,
+      "tsc_invocations": 9,
+      "seconds": 1.943,
+      "exit": 0
+    }
+  ],
+  "independent_source_and_schema_review": [
+    "Fresh target-1 derives immediate THIRD-2 from exact healthy owned financial head; no earliest-source/history scan/newunhashed input",
+    "All3 retained prefix identities use oldproject forfirst/second and explicitprojectThird forslot2; originalreceipt/summary/weeklyhistoricalreads tied to retainedrows",
+    "ExplicitprojectFourth onlyvalidated-1 inmatch/accounts readers; oldpureentries and dynamicSummary unchanged",
+    "Rawrequiredqueues/clocks/fee-awarelatestDecision,version/header/namespace/currentrowguards preserve503claimedmissing/corrupt versus409validolder/manual/unsettled",
+    "Nonce-firstduplicate/conflict preserved; rollback injects post-engine insertion failure, owner check precedesmalformedbodyparsing",
+    "Actual4cycle andFIXJ02 realthird senior expiry/quote/agreement cover Decision-head fourth closure withoutautoclear or extraappdebit",
+    "AllOpenAPIpaths identical; onlyKeyedPlayMatchInputschema/description adds-1; compiler excludesleague0/-5, oldlegacyshapeunchanged",
+    "Bothfourthcanonicalpreimages independently recomputed; allpriorcanonical/reportgoldenfiles byte-identical tobase; posthash/diffcheck clean"
+  ],
+  "developer_history_attribution": {
+    "initial_new7": {
+      "command": "LOG_CHANNEL=null vendor/bin/phpunit --do-not-cache-result tests/Feature/Api/V1/FourthFriendlyControllerTest.php",
+      "exit_code": 1,
+      "tests": 7,
+      "passed": 6,
+      "assertions": 234,
+      "reason": "Test expected409 for unsupported-5, actual existing input validation422. Assertion corrected; no runtime fix."
+    },
+    "corrected_affected_case": {
+      "filter": "test_older_first_second_and_unsettled_third_cannot_authorize_fourth",
+      "exit_code": 0,
+      "tests": 1,
+      "assertions": 31
+    },
+    "strengthened_affected_case": {
+      "filter": "test_actual_four_cycles_preserve_all_three_prior_histories_and_advance_real_clocks_once",
+      "exit_code": 0,
+      "tests": 1,
+      "assertions": 78
+    },
+    "affected176_1421": "Developer PASS, not independently repeated",
+    "legacy2_151": "Developer PASS, not independently repeated",
+    "formatting_regeneration": "Developer scopedPint/deterministic generation PASS"
+  },
+  "failure_classification": "Initial -5 expected409 but actual existinginput422 was a test expectation correction; no runtime fix/productdefect or initialwhole7PASSclaimed. Independent final whole7 nowgreen.",
+  "limits": [
+    "SQLite/framework actualengine/controller/persistence; normalfeatureCSRFbypassed",
+    "No realHTTP/socketloss/MySQLconcurrency proof",
+    "No native/client/watchedUI/Keychain/liveApple/device/fourthgame acceptance",
+    "Current0317 UIservices/originalweb untouched; no deployment or schema familybeyondfourfriendlies"
+  ],
+  "findings": []
+}

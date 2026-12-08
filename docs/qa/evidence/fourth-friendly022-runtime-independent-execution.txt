@@ -1,0 +1,8 @@
+Independent final exact10 snapshot
+LOG_CHANNEL=null php vendor/bin/phpunit --do-not-cache-result tests/Feature/Api/V1/FourthFriendlyControllerTest.php
+{"tool":"phpunit","result":"passed","tests":7,"passed":7,"assertions":248,"duration_ms":39074}
+
+PYTHONDONTWRITEBYTECODE=1 python3 web/tools/test_generate_openapi_types.py NullableApiTypesTest.test_keyed_second_friendly_inputs_preserve_canonical_shape_and_exclude_later_families NullableApiTypesTest.test_completed_weekly_receipt_accepts_finance_effect_and_rejects_match_effect NullableApiTypesTest.test_compact_match_summary_contract_accepts_actual_effect_and_rejects_fake_full_report NullableApiTypesTest.test_keyed_tactics_reject_arrays_while_legacy_tactics_keep_existing_shape
+Ran4tests in1.943s;OK (9TypeScript invocations)
+
+All10candidatehashes matchbefore/after;2canonicalpreimages and oldgoldenfiles exact; pathsunchanged/onlykeyed-1schema addition;gitdiffcheck clean
