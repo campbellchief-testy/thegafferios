@@ -1,0 +1,1101 @@
+{
+  "packet": "Bridge011-B independent functional QA",
+  "result": "PASS final marker-corrected seven-file checkpoint",
+  "candidate_manifest_sha256": "04d78f48671f5de698d9808c4056cb57075cd83fe4211465ecb3edfb72cd4fca",
+  "branch": "delivery/local-host011-bridge",
+  "baseline_at_execution": "ea1f2f689fa9ffa8af8dfdc921212b2da74626c6",
+  "client_dependency": "2d0031ad5d610703806c48fa69c7ff779db4c28d",
+  "identity_note": "frozen manifest identity; source actor commit/main pairing and Architect verdict are separately coordinated",
+  "source": [
+    {
+      "path": "app/apple/LocalHost-README.md",
+      "sha256": "f92f604c13735da777459a51d1468745b85412b030613ba1125a7de145225cb4"
+    },
+    {
+      "path": "app/apple/LocalHostTests/LocalBridgeTests.swift",
+      "sha256": "4443da0ce2cfdf8285c1213f3ae0ee203eee2812a4bf8edc2119bab65dc8987b"
+    },
+    {
+      "path": "app/apple/TheGaffer/LocalBridgeRequest.swift",
+      "sha256": "54ea19ee693a62e148b5c0d3fae08ec7be3c47759a806ecdb35a04718ca563c2"
+    },
+    {
+      "path": "app/apple/TheGaffer/LocalGameWebBridge.swift",
+      "sha256": "81ce4584c1cf08f3ce6986894638b2f96f0f7039a3e936b58519393bce62c86f"
+    },
+    {
+      "path": "app/apple/TheGaffer/LocalNativeConnection.swift",
+      "sha256": "23e416dd830a8b8ad45bc8a455a3887a6719119da83da1a1273dd8ac0852cad8"
+    },
+    {
+      "path": "app/apple/TheGaffer/LocalNativeIdentity.swift",
+      "sha256": "ecf6e9fff05032aa34783f7979ff88c51d238b9e3743b5e7e9a48b6a9111c7cb"
+    },
+    {
+      "path": "app/apple/test-native-local-host.sh",
+      "sha256": "1d7483619ccf117065576655548e714b5ff67c06f33737451f6f95415d35643a"
+    }
+  ],
+  "unchanged_dependency_entries": [
+    {
+      "path": "app/apple/LocalController/LocalActionPlan.swift",
+      "sha256": "2901007a05d8721ef99c8aa96b92a8eea4959d8891d0f847341212de670e9c60"
+    },
+    {
+      "path": "app/apple/LocalController/LocalContinuationRules.swift",
+      "sha256": "4cb075481a45a5693a02884e6ca0408a7b9ddbba87d8223d4a1d56ceebbe17d2"
+    },
+    {
+      "path": "app/apple/LocalController/LocalGameController.swift",
+      "sha256": "78cdf595fb780fa1bc9f811f34da308f380cc1197a1028089d38962a1aed77e4"
+    },
+    {
+      "path": "app/apple/LocalController/LocalSnapshotAssembler.swift",
+      "sha256": "219c601be33b8551d9fede5d5ff5aaf08e4011cb21d0fd45023f38efa8fd8f72"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Compatibility/LocalClubColours.swift",
+      "sha256": "20ed558f2d3bf0893d0e6572876cf5e35fcb6705ec7d8f0e5c18b9b965d2f360"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityActions.swift",
+      "sha256": "5e27685a939d111cd8928fe3186ec60f3ea67c865abf44ec599e0293e8f569e4"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityMatch.swift",
+      "sha256": "0692511c101d869cd4805f75ecd20acc916df0d97f1713dea4b80447af763a3c"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityPresentation.swift",
+      "sha256": "f0ffb18cb7be92abb18fcbebd347c9292e2c7e46bd7d270c4b151cb560163da7"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityShootout.swift",
+      "sha256": "a00e5cd17a90575e07e27a7ae3b78aba5380d8dce1ac5fb894fc22463264f445"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/FirstFriendly/LocalFirstFriendly.swift",
+      "sha256": "0945c8315e3a4d0c9a0f0f5341f78d796487b91446cd15d9913a59f26869f458"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/FirstFriendly/LocalMatchReportProjection.swift",
+      "sha256": "5bffc7278947834d977193ef92a04b60488a914319df23ab149bc7c02c6be520"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/FirstFriendly/LocalStadiumPresentation.swift",
+      "sha256": "143e77b86a1c3fbf205ca8095d5d2acc984c5b35e77ca171f66173cfa8bd8e6b"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/FirstFriendly/LocalTimelineProjector.swift",
+      "sha256": "847bcc6c7b42065069e40ef4b790252c09567fedf5bae67a91760b6c9dbba897"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/GameDataBundle.swift",
+      "sha256": "93d2f47bf8b682c4f948bd4804d5e080b2c18fde5e9403cecc77a5a236c8c3b3"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalAcademyDecisions.swift",
+      "sha256": "aef888ca8112be4a01d39ac58ed002f87991ba3ae239531833e76eace5691c16"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalAttemptResolver.swift",
+      "sha256": "cce354adecd1c4675d6caf75c1d0fe2270ec9a4ff86dab8f9cbc90fb4b87521f"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalClubFinance.swift",
+      "sha256": "cb1dcbca6f431e05204003bf946b9f1c59d4ed5abe5d4c36cb19a3065614a66f"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalComputerTransferMarket.swift",
+      "sha256": "13b0bba3053e35ac7b006997e5ba2130331e3c4d8e1916ee4277fbdf2ddebeef"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalContractClock.swift",
+      "sha256": "6636febb861a1c18d3961adf0b57dae6a6024878ed84e67ba0c7a8759ff09447"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalContractDecisions.swift",
+      "sha256": "c95c8aeef3c6c731e7bceae635812b40983c4c742e5233b57e70714f061290de"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalCountryCatalogue.swift",
+      "sha256": "181190ff7d64d26d2dc53c1b4638060829da6f0eba9c5d2d2d59c446680baa0f"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalGoalPatterns.swift",
+      "sha256": "1e0d03d7a71c9faa85e136b422efb16ff924f91b8184b1d882592e882cb53522"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalIncomingTransferInterest.swift",
+      "sha256": "0112400016464f6869c5a4d15a1ea4e0eff316348afe076e9d6a736ba76559d7"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalJSONValue.swift",
+      "sha256": "6f642abb1a5713064163c798821cb39da1a4ac303eac793b5a37847148eef7e5"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalLineupValidator.swift",
+      "sha256": "c7e3ddbdf9c4200c19488a003bf6d3657bf65c299ea407c7986cf289542559ff"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalLivingCareer.swift",
+      "sha256": "98ea922bd90395b60aa6ba0c448115340aa9c76eb4c7cd11dad9e95b4e906815"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalLivingYouth.swift",
+      "sha256": "50f575ad4d9dab4addc135657800e88c4200c30c7538c1fc4d8c6a7751ec720a"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalManagerProfiles.swift",
+      "sha256": "4f08630daa6d6892356428be6b1ddf31573b388f120867847f690d3c6bfe56f3"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalMatchRules.swift",
+      "sha256": "dcc2ed46872515c46f8f8845394ad8dbfc77e70d70e5c95abb920701dae7b246"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalMatchSkills.swift",
+      "sha256": "35d8d347bf318e2c5b86ec208f01fe38683e05e940daccff8231e54bccf70f4c"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalOfferReview.swift",
+      "sha256": "6fb799365b0c060b043910c2a7eee1049b7ee379d42b881ecdbef80dcf95650c"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalPHPNumber.swift",
+      "sha256": "77e1cdd6381679851ae85dfb6676cc93ab754abff2b466fdb6371f5a987f9af7"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalPlayerCountries.swift",
+      "sha256": "65ea72ad9b1232325e50d26ea9cb4a024051c48b9b6c9854baf215438fd74f9e"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalPlayerFitness.swift",
+      "sha256": "0374ffd78805939fa2e1b7927cc69ac10c2ab5f76b79c8e71016a4b4e73df000"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalPostMatchDevelopment.swift",
+      "sha256": "8931b2828f50b8a5bd7b64432a2ca726e4a7c54e381e37e3270a446bbf675b2b"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalSeasonNarrative.swift",
+      "sha256": "f895898703c05f73f22dd6130cb3d74483da9ef25ac9635ce5d219ce83c00cf2"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalSeasonSelection.swift",
+      "sha256": "16d154d9f66669c2f861f391927eadcda0fc4b64605abe3481bee64cb96528a5"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalStore/LocalAccountClaim.swift",
+      "sha256": "ac886d2139102d364e7ffd6e9fb9479b615b7c7f9c93efa48ce558d4cea5c8da"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalStore/LocalCareerRecord.swift",
+      "sha256": "f5d758f768debb57f2116394c9b210ada350f1f5cc9649f9a994cc53ae2ac9b8"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalStore/LocalGameFiles.swift",
+      "sha256": "785c28cf710b93a76d217727cd1bee2fc3c47a176b4fdb078502ca2a96e2b71b"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalStore/LocalGameStore.swift",
+      "sha256": "937e1e057fbf45e8d0bf9f0df66683e545728f7efc6d330de929aea2b3881974"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalTeamStrength.swift",
+      "sha256": "64e2200215367e0129a6ad9fc2070fc11f1335788b72632cc7aefe431f49df92"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalTeamTactics.swift",
+      "sha256": "6d2751cef672ef8554cf81e967a6126d94ee2e41ec31da74ff08c4e57c3f9ebb"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalTransferPricing.swift",
+      "sha256": "ec094d718b74ad1a98a5775725fe80e6d5024ba0624419a92c8016e6a16aea71"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWeeklyEconomy.swift",
+      "sha256": "6a68848caff91a0e265d7b8ccefe213c30cce9a579a03c666f1a30c786f5d1d0"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldClubRules.swift",
+      "sha256": "a6d0ddc1b39ba204fd29aa2eaa464396aa8520de3585813e85e8e30ca71dad1a"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldCompetitions.swift",
+      "sha256": "1515ce8d6d15205f136c883a4dcc646858f43023b7d56c583bbe7e3b5a13060d"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldFactory.swift",
+      "sha256": "d010f9377a98d6602de5de6f1a7ad197315fd02105f5f392f7e5b6b02b566da1"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldPlayers.swift",
+      "sha256": "36b053272d4549bb70744cd85ea21a67da49a8fcbbed9f065a4e83357d568831"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldState.swift",
+      "sha256": "723934b1358293e1eeaadbc50836bc1e066e20ae86e50dd84dc72413ea5b3207"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Projection/LocalCalendarViews.swift",
+      "sha256": "712f57922d518aa0ae5e6263dc362e92756bf934ac92e4e812e75e5cc4e3dd82"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Projection/LocalClubRecordViews.swift",
+      "sha256": "0e4f832aa742cac8ee6c412be4d194fd569cf43b577efb24f4175beac0c28c21"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Projection/LocalEconomyViews.swift",
+      "sha256": "edd24abf5228d36dd1b67c3c58525a8e6756fd2c1b38a3e88f0eb3930833406e"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Projection/LocalFootballViews.swift",
+      "sha256": "88ef3bce6516227c1125f334f316e19443c5677efc7846c0a906141ebe7768dd"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Projection/LocalLivingViews.swift",
+      "sha256": "a31150d137b7f9d83aaf52450f6295591e91a22aebf6818841b244ae8e564add"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Projection/LocalMarketViewRules.swift",
+      "sha256": "8ad575bf9c079a8b6018c041e0e5322263e28895ddf15836ac137e3a4dfff68f"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Projection/LocalPlayerViews.swift",
+      "sha256": "22af646f288691fb55afbce9b26221ecd080f6aeab792dd0416816e1f5fc2f1a"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Projection/LocalPublicViews.swift",
+      "sha256": "b1a52942da5615c6ea58171057109c9efc9cfd9882e223c9ad65ec5ccbbe0ba7"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/SeededRandom.swift",
+      "sha256": "4476ae9698dd4a1c963397676b1f49a6b81ea852cc06677cbda9ad199b2bd9fc"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialFrames.swift",
+      "sha256": "f60a488b6158af3f84fdc3b9c39802c7c566479b3bea8856afab55d8f5cc3cfc"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialGoals.swift",
+      "sha256": "86db3257a1d6e2e7ae0f25e8018e740b5fd49793726e7f07c0cabc85208dcd3e"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialMatch.swift",
+      "sha256": "46af674cde59ee0b72da023b460f13a061b67fc296dcbddf8cb223c7119c904e"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialPositioning.swift",
+      "sha256": "1639bc1c00e0241e1052aab0d67128fdfac6d8236b9a6d1ba67a9e77ad70c1bb"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialPossession.swift",
+      "sha256": "ec16bd01b3a4de28e2fecccb8c6029469c817c5303a4817cb4aa1f3ffe05aa42"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialState.swift",
+      "sha256": "ced37a8fe961205342d4795350d1bdc7ad65a6106b289e5b97ba10c4601e423f"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialTimeline.swift",
+      "sha256": "388708fef567f4fde19e4865d3ed27e9916a241d228a9ebad0699e11163d9aa1"
+    },
+    {
+      "path": "app/apple/TheGaffer/LocalAppleAuthorization.swift",
+      "sha256": "fb7238a7dfae87dd9a8c7ad3e471b2fe16182afa97ec34072c8c12d64321fde7"
+    },
+    {
+      "path": "app/apple/TheGaffer/LocalGameStoragePolicy.swift",
+      "sha256": "e265379f096aa39209e6258ba4ff6da9bbf9f41c7792901776141e6d03e535e3"
+    },
+    {
+      "path": "app/apple/TheGaffer/LocalProtectedOpen.c",
+      "sha256": "9e31ec9d0ffd6c70935b7fcdb8031bf130e9f5c05842d4aae803495ffff59297"
+    },
+    {
+      "path": "app/apple/TheGaffer/LocalProtectedOpen.h",
+      "sha256": "26a4ad405b072f317412f4ae6101cfcf70f15ffae8b6db629dafbc1f93226c22"
+    },
+    {
+      "path": "app/apple/TheGaffer/LocalRuleManifest.swift",
+      "sha256": "09eea6563d2e6a66425f86949190a6b16e12fe1163123d3ed729b174cc71a7b7"
+    }
+  ],
+  "resources": [
+    {
+      "path": "app/apple/LocalGameEngine/Resources/next-world-v1.json",
+      "sha256": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Resources/countries-v1.json",
+      "sha256": "4ef4425fdc1ffe09860135f4ffc0eb0a3cb9e51c684ae8a65be1d585cf644ad2"
+    }
+  ],
+  "test_inputs": [
+    {
+      "path": "docs/contracts/local-controller010/joint-bridge-contract.json",
+      "sha256": "fbc995d448d574463e97e55520e51955c27b78acac93816efdc14ca1d8c039ce",
+      "bytes": 39051
+    },
+    {
+      "path": "app/client/e2e/fixtures/local-controller-public.json",
+      "sha256": "f1c29931334f1873153fad52e02072ca0ea12e35e88861ece929622977e5b879",
+      "bytes": 99082391
+    }
+  ],
+  "all82_frozen_inputs": [
+    {
+      "path": "app/apple/LocalHost-README.md",
+      "sha256": "f92f604c13735da777459a51d1468745b85412b030613ba1125a7de145225cb4",
+      "bytes": 8082
+    },
+    {
+      "path": "app/apple/LocalHostTests/LocalBridgeTests.swift",
+      "sha256": "4443da0ce2cfdf8285c1213f3ae0ee203eee2812a4bf8edc2119bab65dc8987b",
+      "bytes": 29924
+    },
+    {
+      "path": "app/apple/TheGaffer/LocalBridgeRequest.swift",
+      "sha256": "54ea19ee693a62e148b5c0d3fae08ec7be3c47759a806ecdb35a04718ca563c2",
+      "bytes": 10942
+    },
+    {
+      "path": "app/apple/TheGaffer/LocalGameWebBridge.swift",
+      "sha256": "81ce4584c1cf08f3ce6986894638b2f96f0f7039a3e936b58519393bce62c86f",
+      "bytes": 15370
+    },
+    {
+      "path": "app/apple/TheGaffer/LocalNativeConnection.swift",
+      "sha256": "23e416dd830a8b8ad45bc8a455a3887a6719119da83da1a1273dd8ac0852cad8",
+      "bytes": 17179
+    },
+    {
+      "path": "app/apple/TheGaffer/LocalNativeIdentity.swift",
+      "sha256": "ecf6e9fff05032aa34783f7979ff88c51d238b9e3743b5e7e9a48b6a9111c7cb",
+      "bytes": 9959
+    },
+    {
+      "path": "app/apple/test-native-local-host.sh",
+      "sha256": "1d7483619ccf117065576655548e714b5ff67c06f33737451f6f95415d35643a",
+      "bytes": 9618
+    },
+    {
+      "path": "app/apple/LocalController/LocalActionPlan.swift",
+      "sha256": "2901007a05d8721ef99c8aa96b92a8eea4959d8891d0f847341212de670e9c60",
+      "bytes": 9590
+    },
+    {
+      "path": "app/apple/LocalController/LocalContinuationRules.swift",
+      "sha256": "4cb075481a45a5693a02884e6ca0408a7b9ddbba87d8223d4a1d56ceebbe17d2",
+      "bytes": 11120
+    },
+    {
+      "path": "app/apple/LocalController/LocalGameController.swift",
+      "sha256": "78cdf595fb780fa1bc9f811f34da308f380cc1197a1028089d38962a1aed77e4",
+      "bytes": 24934
+    },
+    {
+      "path": "app/apple/LocalController/LocalSnapshotAssembler.swift",
+      "sha256": "219c601be33b8551d9fede5d5ff5aaf08e4011cb21d0fd45023f38efa8fd8f72",
+      "bytes": 9668
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Compatibility/LocalClubColours.swift",
+      "sha256": "20ed558f2d3bf0893d0e6572876cf5e35fcb6705ec7d8f0e5c18b9b965d2f360",
+      "bytes": 49797
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityActions.swift",
+      "sha256": "5e27685a939d111cd8928fe3186ec60f3ea67c865abf44ec599e0293e8f569e4",
+      "bytes": 11370
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityMatch.swift",
+      "sha256": "0692511c101d869cd4805f75ecd20acc916df0d97f1713dea4b80447af763a3c",
+      "bytes": 15455
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityPresentation.swift",
+      "sha256": "f0ffb18cb7be92abb18fcbebd347c9292e2c7e46bd7d270c4b151cb560163da7",
+      "bytes": 7790
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityShootout.swift",
+      "sha256": "a00e5cd17a90575e07e27a7ae3b78aba5380d8dce1ac5fb894fc22463264f445",
+      "bytes": 7144
+    },
+    {
+      "path": "app/apple/LocalGameEngine/FirstFriendly/LocalFirstFriendly.swift",
+      "sha256": "0945c8315e3a4d0c9a0f0f5341f78d796487b91446cd15d9913a59f26869f458",
+      "bytes": 14710
+    },
+    {
+      "path": "app/apple/LocalGameEngine/FirstFriendly/LocalMatchReportProjection.swift",
+      "sha256": "5bffc7278947834d977193ef92a04b60488a914319df23ab149bc7c02c6be520",
+      "bytes": 6021
+    },
+    {
+      "path": "app/apple/LocalGameEngine/FirstFriendly/LocalStadiumPresentation.swift",
+      "sha256": "143e77b86a1c3fbf205ca8095d5d2acc984c5b35e77ca171f66173cfa8bd8e6b",
+      "bytes": 937
+    },
+    {
+      "path": "app/apple/LocalGameEngine/FirstFriendly/LocalTimelineProjector.swift",
+      "sha256": "847bcc6c7b42065069e40ef4b790252c09567fedf5bae67a91760b6c9dbba897",
+      "bytes": 4099
+    },
+    {
+      "path": "app/apple/LocalGameEngine/GameDataBundle.swift",
+      "sha256": "93d2f47bf8b682c4f948bd4804d5e080b2c18fde5e9403cecc77a5a236c8c3b3",
+      "bytes": 1534
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalAcademyDecisions.swift",
+      "sha256": "aef888ca8112be4a01d39ac58ed002f87991ba3ae239531833e76eace5691c16",
+      "bytes": 5673
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalAttemptResolver.swift",
+      "sha256": "cce354adecd1c4675d6caf75c1d0fe2270ec9a4ff86dab8f9cbc90fb4b87521f",
+      "bytes": 1647
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalClubFinance.swift",
+      "sha256": "cb1dcbca6f431e05204003bf946b9f1c59d4ed5abe5d4c36cb19a3065614a66f",
+      "bytes": 8257
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalComputerTransferMarket.swift",
+      "sha256": "13b0bba3053e35ac7b006997e5ba2130331e3c4d8e1916ee4277fbdf2ddebeef",
+      "bytes": 3752
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalContractClock.swift",
+      "sha256": "6636febb861a1c18d3961adf0b57dae6a6024878ed84e67ba0c7a8759ff09447",
+      "bytes": 3773
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalContractDecisions.swift",
+      "sha256": "c95c8aeef3c6c731e7bceae635812b40983c4c742e5233b57e70714f061290de",
+      "bytes": 12291
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalCountryCatalogue.swift",
+      "sha256": "181190ff7d64d26d2dc53c1b4638060829da6f0eba9c5d2d2d59c446680baa0f",
+      "bytes": 1934
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalGoalPatterns.swift",
+      "sha256": "1e0d03d7a71c9faa85e136b422efb16ff924f91b8184b1d882592e882cb53522",
+      "bytes": 3488
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalIncomingTransferInterest.swift",
+      "sha256": "0112400016464f6869c5a4d15a1ea4e0eff316348afe076e9d6a736ba76559d7",
+      "bytes": 7382
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalJSONValue.swift",
+      "sha256": "6f642abb1a5713064163c798821cb39da1a4ac303eac793b5a37847148eef7e5",
+      "bytes": 7327
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalLineupValidator.swift",
+      "sha256": "c7e3ddbdf9c4200c19488a003bf6d3657bf65c299ea407c7986cf289542559ff",
+      "bytes": 6290
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalLivingCareer.swift",
+      "sha256": "98ea922bd90395b60aa6ba0c448115340aa9c76eb4c7cd11dad9e95b4e906815",
+      "bytes": 29208
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalLivingYouth.swift",
+      "sha256": "50f575ad4d9dab4addc135657800e88c4200c30c7538c1fc4d8c6a7751ec720a",
+      "bytes": 18407
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalManagerProfiles.swift",
+      "sha256": "4f08630daa6d6892356428be6b1ddf31573b388f120867847f690d3c6bfe56f3",
+      "bytes": 13499
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalMatchRules.swift",
+      "sha256": "dcc2ed46872515c46f8f8845394ad8dbfc77e70d70e5c95abb920701dae7b246",
+      "bytes": 6968
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalMatchSkills.swift",
+      "sha256": "35d8d347bf318e2c5b86ec208f01fe38683e05e940daccff8231e54bccf70f4c",
+      "bytes": 5857
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalOfferReview.swift",
+      "sha256": "6fb799365b0c060b043910c2a7eee1049b7ee379d42b881ecdbef80dcf95650c",
+      "bytes": 2741
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalPHPNumber.swift",
+      "sha256": "77e1cdd6381679851ae85dfb6676cc93ab754abff2b466fdb6371f5a987f9af7",
+      "bytes": 2976
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalPlayerCountries.swift",
+      "sha256": "65ea72ad9b1232325e50d26ea9cb4a024051c48b9b6c9854baf215438fd74f9e",
+      "bytes": 1546
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalPlayerFitness.swift",
+      "sha256": "0374ffd78805939fa2e1b7927cc69ac10c2ab5f76b79c8e71016a4b4e73df000",
+      "bytes": 2321
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalPostMatchDevelopment.swift",
+      "sha256": "8931b2828f50b8a5bd7b64432a2ca726e4a7c54e381e37e3270a446bbf675b2b",
+      "bytes": 3314
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalSeasonNarrative.swift",
+      "sha256": "f895898703c05f73f22dd6130cb3d74483da9ef25ac9635ce5d219ce83c00cf2",
+      "bytes": 12338
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalSeasonSelection.swift",
+      "sha256": "16d154d9f66669c2f861f391927eadcda0fc4b64605abe3481bee64cb96528a5",
+      "bytes": 7869
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalStore/LocalAccountClaim.swift",
+      "sha256": "ac886d2139102d364e7ffd6e9fb9479b615b7c7f9c93efa48ce558d4cea5c8da",
+      "bytes": 4687
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalStore/LocalCareerRecord.swift",
+      "sha256": "f5d758f768debb57f2116394c9b210ada350f1f5cc9649f9a994cc53ae2ac9b8",
+      "bytes": 4711
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalStore/LocalGameFiles.swift",
+      "sha256": "785c28cf710b93a76d217727cd1bee2fc3c47a176b4fdb078502ca2a96e2b71b",
+      "bytes": 9486
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalStore/LocalGameStore.swift",
+      "sha256": "937e1e057fbf45e8d0bf9f0df66683e545728f7efc6d330de929aea2b3881974",
+      "bytes": 35272
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalTeamStrength.swift",
+      "sha256": "64e2200215367e0129a6ad9fc2070fc11f1335788b72632cc7aefe431f49df92",
+      "bytes": 5013
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalTeamTactics.swift",
+      "sha256": "6d2751cef672ef8554cf81e967a6126d94ee2e41ec31da74ff08c4e57c3f9ebb",
+      "bytes": 5783
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalTransferPricing.swift",
+      "sha256": "ec094d718b74ad1a98a5775725fe80e6d5024ba0624419a92c8016e6a16aea71",
+      "bytes": 2791
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWeeklyEconomy.swift",
+      "sha256": "6a68848caff91a0e265d7b8ccefe213c30cce9a579a03c666f1a30c786f5d1d0",
+      "bytes": 23897
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldClubRules.swift",
+      "sha256": "a6d0ddc1b39ba204fd29aa2eaa464396aa8520de3585813e85e8e30ca71dad1a",
+      "bytes": 6051
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldCompetitions.swift",
+      "sha256": "1515ce8d6d15205f136c883a4dcc646858f43023b7d56c583bbe7e3b5a13060d",
+      "bytes": 7829
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldFactory.swift",
+      "sha256": "d010f9377a98d6602de5de6f1a7ad197315fd02105f5f392f7e5b6b02b566da1",
+      "bytes": 12747
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldPlayers.swift",
+      "sha256": "36b053272d4549bb70744cd85ea21a67da49a8fcbbed9f065a4e83357d568831",
+      "bytes": 8615
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldState.swift",
+      "sha256": "723934b1358293e1eeaadbc50836bc1e066e20ae86e50dd84dc72413ea5b3207",
+      "bytes": 1002
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Projection/LocalCalendarViews.swift",
+      "sha256": "712f57922d518aa0ae5e6263dc362e92756bf934ac92e4e812e75e5cc4e3dd82",
+      "bytes": 12790
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Projection/LocalClubRecordViews.swift",
+      "sha256": "0e4f832aa742cac8ee6c412be4d194fd569cf43b577efb24f4175beac0c28c21",
+      "bytes": 1543
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Projection/LocalEconomyViews.swift",
+      "sha256": "edd24abf5228d36dd1b67c3c58525a8e6756fd2c1b38a3e88f0eb3930833406e",
+      "bytes": 8795
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Projection/LocalFootballViews.swift",
+      "sha256": "88ef3bce6516227c1125f334f316e19443c5677efc7846c0a906141ebe7768dd",
+      "bytes": 4559
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Projection/LocalLivingViews.swift",
+      "sha256": "a31150d137b7f9d83aaf52450f6295591e91a22aebf6818841b244ae8e564add",
+      "bytes": 8360
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Projection/LocalMarketViewRules.swift",
+      "sha256": "8ad575bf9c079a8b6018c041e0e5322263e28895ddf15836ac137e3a4dfff68f",
+      "bytes": 8805
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Projection/LocalPlayerViews.swift",
+      "sha256": "22af646f288691fb55afbce9b26221ecd080f6aeab792dd0416816e1f5fc2f1a",
+      "bytes": 4710
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Projection/LocalPublicViews.swift",
+      "sha256": "b1a52942da5615c6ea58171057109c9efc9cfd9882e223c9ad65ec5ccbbe0ba7",
+      "bytes": 2239
+    },
+    {
+      "path": "app/apple/LocalGameEngine/SeededRandom.swift",
+      "sha256": "4476ae9698dd4a1c963397676b1f49a6b81ea852cc06677cbda9ad199b2bd9fc",
+      "bytes": 1230
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialFrames.swift",
+      "sha256": "f60a488b6158af3f84fdc3b9c39802c7c566479b3bea8856afab55d8f5cc3cfc",
+      "bytes": 5331
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialGoals.swift",
+      "sha256": "86db3257a1d6e2e7ae0f25e8018e740b5fd49793726e7f07c0cabc85208dcd3e",
+      "bytes": 8483
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialMatch.swift",
+      "sha256": "46af674cde59ee0b72da023b460f13a061b67fc296dcbddf8cb223c7119c904e",
+      "bytes": 15998
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialPositioning.swift",
+      "sha256": "1639bc1c00e0241e1052aab0d67128fdfac6d8236b9a6d1ba67a9e77ad70c1bb",
+      "bytes": 6469
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialPossession.swift",
+      "sha256": "ec16bd01b3a4de28e2fecccb8c6029469c817c5303a4817cb4aa1f3ffe05aa42",
+      "bytes": 5436
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialState.swift",
+      "sha256": "ced37a8fe961205342d4795350d1bdc7ad65a6106b289e5b97ba10c4601e423f",
+      "bytes": 4330
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialTimeline.swift",
+      "sha256": "388708fef567f4fde19e4865d3ed27e9916a241d228a9ebad0699e11163d9aa1",
+      "bytes": 9209
+    },
+    {
+      "path": "app/apple/TheGaffer/LocalAppleAuthorization.swift",
+      "sha256": "fb7238a7dfae87dd9a8c7ad3e471b2fe16182afa97ec34072c8c12d64321fde7",
+      "bytes": 6774
+    },
+    {
+      "path": "app/apple/TheGaffer/LocalGameStoragePolicy.swift",
+      "sha256": "e265379f096aa39209e6258ba4ff6da9bbf9f41c7792901776141e6d03e535e3",
+      "bytes": 3589
+    },
+    {
+      "path": "app/apple/TheGaffer/LocalProtectedOpen.c",
+      "sha256": "9e31ec9d0ffd6c70935b7fcdb8031bf130e9f5c05842d4aae803495ffff59297",
+      "bytes": 399
+    },
+    {
+      "path": "app/apple/TheGaffer/LocalProtectedOpen.h",
+      "sha256": "26a4ad405b072f317412f4ae6101cfcf70f15ffae8b6db629dafbc1f93226c22",
+      "bytes": 290
+    },
+    {
+      "path": "app/apple/TheGaffer/LocalRuleManifest.swift",
+      "sha256": "09eea6563d2e6a66425f86949190a6b16e12fe1163123d3ed729b174cc71a7b7",
+      "bytes": 1915
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Resources/next-world-v1.json",
+      "sha256": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d",
+      "bytes": 1287434
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Resources/countries-v1.json",
+      "sha256": "4ef4425fdc1ffe09860135f4ffc0eb0a3cb9e51c684ae8a65be1d585cf644ad2",
+      "bytes": 13634
+    },
+    {
+      "path": "docs/contracts/local-controller010/joint-bridge-contract.json",
+      "sha256": "fbc995d448d574463e97e55520e51955c27b78acac93816efdc14ca1d8c039ce",
+      "bytes": 39051
+    },
+    {
+      "path": "app/client/e2e/fixtures/local-controller-public.json",
+      "sha256": "f1c29931334f1873153fad52e02072ca0ea12e35e88861ece929622977e5b879",
+      "bytes": 99082391
+    }
+  ],
+  "actual_compiled_sets": {
+    "Mac_74": [
+      "app/apple/LocalGameEngine/LocalContractDecisions.swift",
+      "app/apple/LocalGameEngine/LocalLivingCareer.swift",
+      "app/apple/LocalGameEngine/LocalWeeklyEconomy.swift",
+      "app/apple/LocalGameEngine/LocalJSONValue.swift",
+      "app/apple/LocalGameEngine/LocalMatchRules.swift",
+      "app/apple/LocalGameEngine/LocalSeasonNarrative.swift",
+      "app/apple/LocalGameEngine/LocalAttemptResolver.swift",
+      "app/apple/LocalGameEngine/LocalWorldCompetitions.swift",
+      "app/apple/LocalGameEngine/LocalTeamTactics.swift",
+      "app/apple/LocalGameEngine/LocalLineupValidator.swift",
+      "app/apple/LocalGameEngine/GameDataBundle.swift",
+      "app/apple/LocalGameEngine/LocalIncomingTransferInterest.swift",
+      "app/apple/LocalGameEngine/SeededRandom.swift",
+      "app/apple/LocalGameEngine/LocalAcademyDecisions.swift",
+      "app/apple/LocalGameEngine/LocalClubFinance.swift",
+      "app/apple/LocalGameEngine/LocalPostMatchDevelopment.swift",
+      "app/apple/LocalGameEngine/LocalOfferReview.swift",
+      "app/apple/LocalGameEngine/LocalPlayerFitness.swift",
+      "app/apple/LocalGameEngine/LocalTransferPricing.swift",
+      "app/apple/LocalGameEngine/LocalGoalPatterns.swift",
+      "app/apple/LocalGameEngine/LocalTeamStrength.swift",
+      "app/apple/LocalGameEngine/LocalWorldState.swift",
+      "app/apple/LocalGameEngine/LocalPlayerCountries.swift",
+      "app/apple/LocalGameEngine/LocalWorldPlayers.swift",
+      "app/apple/LocalGameEngine/LocalComputerTransferMarket.swift",
+      "app/apple/LocalGameEngine/LocalWorldFactory.swift",
+      "app/apple/LocalGameEngine/LocalSeasonSelection.swift",
+      "app/apple/LocalGameEngine/LocalCountryCatalogue.swift",
+      "app/apple/LocalGameEngine/LocalContractClock.swift",
+      "app/apple/LocalGameEngine/LocalLivingYouth.swift",
+      "app/apple/LocalGameEngine/LocalMatchSkills.swift",
+      "app/apple/LocalGameEngine/LocalWorldClubRules.swift",
+      "app/apple/LocalGameEngine/LocalManagerProfiles.swift",
+      "app/apple/LocalGameEngine/LocalPHPNumber.swift",
+      "app/apple/LocalGameEngine/Compatibility/LocalClubColours.swift",
+      "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityActions.swift",
+      "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityPresentation.swift",
+      "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityMatch.swift",
+      "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityShootout.swift",
+      "app/apple/LocalGameEngine/Spatial/LocalSpatialTimeline.swift",
+      "app/apple/LocalGameEngine/Spatial/LocalSpatialPositioning.swift",
+      "app/apple/LocalGameEngine/Spatial/LocalSpatialFrames.swift",
+      "app/apple/LocalGameEngine/Spatial/LocalSpatialMatch.swift",
+      "app/apple/LocalGameEngine/Spatial/LocalSpatialState.swift",
+      "app/apple/LocalGameEngine/Spatial/LocalSpatialGoals.swift",
+      "app/apple/LocalGameEngine/Spatial/LocalSpatialPossession.swift",
+      "app/apple/LocalGameEngine/FirstFriendly/LocalFirstFriendly.swift",
+      "app/apple/LocalGameEngine/FirstFriendly/LocalTimelineProjector.swift",
+      "app/apple/LocalGameEngine/FirstFriendly/LocalStadiumPresentation.swift",
+      "app/apple/LocalGameEngine/FirstFriendly/LocalMatchReportProjection.swift",
+      "app/apple/LocalGameEngine/Projection/LocalClubRecordViews.swift",
+      "app/apple/LocalGameEngine/Projection/LocalFootballViews.swift",
+      "app/apple/LocalGameEngine/Projection/LocalPlayerViews.swift",
+      "app/apple/LocalGameEngine/Projection/LocalMarketViewRules.swift",
+      "app/apple/LocalGameEngine/Projection/LocalLivingViews.swift",
+      "app/apple/LocalGameEngine/Projection/LocalEconomyViews.swift",
+      "app/apple/LocalGameEngine/Projection/LocalPublicViews.swift",
+      "app/apple/LocalGameEngine/Projection/LocalCalendarViews.swift",
+      "app/apple/LocalGameEngine/LocalStore/LocalAccountClaim.swift",
+      "app/apple/LocalGameEngine/LocalStore/LocalGameStore.swift",
+      "app/apple/LocalGameEngine/LocalStore/LocalCareerRecord.swift",
+      "app/apple/LocalGameEngine/LocalStore/LocalGameFiles.swift",
+      "app/apple/LocalController/LocalSnapshotAssembler.swift",
+      "app/apple/LocalController/LocalGameController.swift",
+      "app/apple/LocalController/LocalActionPlan.swift",
+      "app/apple/LocalController/LocalContinuationRules.swift",
+      "app/apple/TheGaffer/LocalNativeIdentity.swift",
+      "app/apple/TheGaffer/LocalAppleAuthorization.swift",
+      "app/apple/TheGaffer/LocalGameStoragePolicy.swift",
+      "app/apple/TheGaffer/LocalRuleManifest.swift",
+      "app/apple/TheGaffer/LocalBridgeRequest.swift",
+      "app/apple/TheGaffer/LocalGameWebBridge.swift",
+      "app/apple/TheGaffer/LocalNativeConnection.swift",
+      "app/apple/LocalHostTests/LocalBridgeTests.swift"
+    ],
+    "iOS_73": [
+      "app/apple/LocalGameEngine/LocalContractDecisions.swift",
+      "app/apple/LocalGameEngine/LocalLivingCareer.swift",
+      "app/apple/LocalGameEngine/LocalWeeklyEconomy.swift",
+      "app/apple/LocalGameEngine/LocalJSONValue.swift",
+      "app/apple/LocalGameEngine/LocalMatchRules.swift",
+      "app/apple/LocalGameEngine/LocalSeasonNarrative.swift",
+      "app/apple/LocalGameEngine/LocalAttemptResolver.swift",
+      "app/apple/LocalGameEngine/LocalWorldCompetitions.swift",
+      "app/apple/LocalGameEngine/LocalTeamTactics.swift",
+      "app/apple/LocalGameEngine/LocalLineupValidator.swift",
+      "app/apple/LocalGameEngine/GameDataBundle.swift",
+      "app/apple/LocalGameEngine/LocalIncomingTransferInterest.swift",
+      "app/apple/LocalGameEngine/SeededRandom.swift",
+      "app/apple/LocalGameEngine/LocalAcademyDecisions.swift",
+      "app/apple/LocalGameEngine/LocalClubFinance.swift",
+      "app/apple/LocalGameEngine/LocalPostMatchDevelopment.swift",
+      "app/apple/LocalGameEngine/LocalOfferReview.swift",
+      "app/apple/LocalGameEngine/LocalPlayerFitness.swift",
+      "app/apple/LocalGameEngine/LocalTransferPricing.swift",
+      "app/apple/LocalGameEngine/LocalGoalPatterns.swift",
+      "app/apple/LocalGameEngine/LocalTeamStrength.swift",
+      "app/apple/LocalGameEngine/LocalWorldState.swift",
+      "app/apple/LocalGameEngine/LocalPlayerCountries.swift",
+      "app/apple/LocalGameEngine/LocalWorldPlayers.swift",
+      "app/apple/LocalGameEngine/LocalComputerTransferMarket.swift",
+      "app/apple/LocalGameEngine/LocalWorldFactory.swift",
+      "app/apple/LocalGameEngine/LocalSeasonSelection.swift",
+      "app/apple/LocalGameEngine/LocalCountryCatalogue.swift",
+      "app/apple/LocalGameEngine/LocalContractClock.swift",
+      "app/apple/LocalGameEngine/LocalLivingYouth.swift",
+      "app/apple/LocalGameEngine/LocalMatchSkills.swift",
+      "app/apple/LocalGameEngine/LocalWorldClubRules.swift",
+      "app/apple/LocalGameEngine/LocalManagerProfiles.swift",
+      "app/apple/LocalGameEngine/LocalPHPNumber.swift",
+      "app/apple/LocalGameEngine/Compatibility/LocalClubColours.swift",
+      "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityActions.swift",
+      "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityPresentation.swift",
+      "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityMatch.swift",
+      "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityShootout.swift",
+      "app/apple/LocalGameEngine/Spatial/LocalSpatialTimeline.swift",
+      "app/apple/LocalGameEngine/Spatial/LocalSpatialPositioning.swift",
+      "app/apple/LocalGameEngine/Spatial/LocalSpatialFrames.swift",
+      "app/apple/LocalGameEngine/Spatial/LocalSpatialMatch.swift",
+      "app/apple/LocalGameEngine/Spatial/LocalSpatialState.swift",
+      "app/apple/LocalGameEngine/Spatial/LocalSpatialGoals.swift",
+      "app/apple/LocalGameEngine/Spatial/LocalSpatialPossession.swift",
+      "app/apple/LocalGameEngine/FirstFriendly/LocalFirstFriendly.swift",
+      "app/apple/LocalGameEngine/FirstFriendly/LocalTimelineProjector.swift",
+      "app/apple/LocalGameEngine/FirstFriendly/LocalStadiumPresentation.swift",
+      "app/apple/LocalGameEngine/FirstFriendly/LocalMatchReportProjection.swift",
+      "app/apple/LocalGameEngine/Projection/LocalClubRecordViews.swift",
+      "app/apple/LocalGameEngine/Projection/LocalFootballViews.swift",
+      "app/apple/LocalGameEngine/Projection/LocalPlayerViews.swift",
+      "app/apple/LocalGameEngine/Projection/LocalMarketViewRules.swift",
+      "app/apple/LocalGameEngine/Projection/LocalLivingViews.swift",
+      "app/apple/LocalGameEngine/Projection/LocalEconomyViews.swift",
+      "app/apple/LocalGameEngine/Projection/LocalPublicViews.swift",
+      "app/apple/LocalGameEngine/Projection/LocalCalendarViews.swift",
+      "app/apple/LocalGameEngine/LocalStore/LocalAccountClaim.swift",
+      "app/apple/LocalGameEngine/LocalStore/LocalGameStore.swift",
+      "app/apple/LocalGameEngine/LocalStore/LocalCareerRecord.swift",
+      "app/apple/LocalGameEngine/LocalStore/LocalGameFiles.swift",
+      "app/apple/LocalController/LocalSnapshotAssembler.swift",
+      "app/apple/LocalController/LocalGameController.swift",
+      "app/apple/LocalController/LocalActionPlan.swift",
+      "app/apple/LocalController/LocalContinuationRules.swift",
+      "app/apple/TheGaffer/LocalNativeIdentity.swift",
+      "app/apple/TheGaffer/LocalAppleAuthorization.swift",
+      "app/apple/TheGaffer/LocalGameStoragePolicy.swift",
+      "app/apple/TheGaffer/LocalRuleManifest.swift",
+      "app/apple/TheGaffer/LocalBridgeRequest.swift",
+      "app/apple/TheGaffer/LocalGameWebBridge.swift",
+      "app/apple/TheGaffer/LocalNativeConnection.swift"
+    ],
+    "Mac_C_1": [
+      "app/apple/TheGaffer/LocalProtectedOpen.c"
+    ],
+    "imported_header": [
+      "app/apple/TheGaffer/LocalProtectedOpen.h"
+    ]
+  },
+  "posthash": {
+    "result": "PASS",
+    "candidate_manifest_sha256": "04d78f48671f5de698d9808c4056cb57075cd83fe4211465ecb3edfb72cd4fca",
+    "source7_dependency71_resource2_testInputs2": true,
+    "unique_pinned_inputs": 82,
+    "actor_and_copy_unchanged": true,
+    "compiled": {
+      "MacSwift": 74,
+      "MacC": 1,
+      "iOSSwift": 73,
+      "importedHeader": 1
+    },
+    "accepted_client16_unchanged": true,
+    "Store55_unchanged_no_rerun": true
+  },
+  "final_execution": {
+    "session": 68724,
+    "result": {
+      "session_scope": "independent Bridge011-B",
+      "command": "bash app/apple/test-native-local-host.sh --bridge",
+      "candidate_manifest_sha256": "04d78f48671f5de698d9808c4056cb57075cd83fe4211465ecb3edfb72cd4fca",
+      "exit_code": 0,
+      "elapsed_seconds_including_compile": 65.63
+    },
+    "controls": 778,
+    "Mac": {
+      "Swift": 74,
+      "C_object": 1
+    },
+    "iOS17_DEBUGsim_Release_device": {
+      "Swift": 73,
+      "fixed_imported_header": 1
+    },
+    "no_new_iOS_C_syntax_command": true
+  },
+  "previous_independent_runs": [
+    {
+      "session": 32545,
+      "candidate_manifest_sha256": "a9e685cbd679ef17e233d88c0908b0ac1e42e1125c3de88bebe14ff752b0cec5",
+      "controls": 362,
+      "execution": {
+        "session_scope": "independent Bridge011-B",
+        "command": "bash app/apple/test-native-local-host.sh --bridge",
+        "candidate_manifest_sha256": "a9e685cbd679ef17e233d88c0908b0ac1e42e1125c3de88bebe14ff752b0cec5",
+        "exit_code": 0,
+        "elapsed_seconds_including_compile": 62.796
+      },
+      "promotion": "held for two source mappings; no pre-fix runtime red"
+    },
+    {
+      "session": 7425,
+      "candidate_manifest_sha256": "c9b584a2875049f672de9c51aa896dbed7cdcb5074faad4b4f35adeb02fc1e5d",
+      "controls": 712,
+      "execution": {
+        "session_scope": "independent Bridge011-B",
+        "command": "bash app/apple/test-native-local-host.sh --bridge",
+        "candidate_manifest_sha256": "c9b584a2875049f672de9c51aa896dbed7cdcb5074faad4b4f35adeb02fc1e5d",
+        "exit_code": 0,
+        "elapsed_seconds_including_compile": 65.577
+      },
+      "promotion": "held for marker write/final-read uncertainty phase; no pre-fix runtime red"
+    }
+  ],
+  "resolved_source_findings": {
+    "conversion_category": "fixed action/result mapping retains original errors/free versus confirmed mutation",
+    "R3_marker_pair": "initial read unavailable uses valid claimUnavailable/readUnavailable",
+    "marker_phase": "shared actual SecItem attempt/readback helper and signout write+finalread boundary preserve outcomeUnknown; stale context retained"
+  },
+  "new_marker_controls": {
+    "checks": 66,
+    "coordinator": "actual LocalNativeConnection methods with native-only protocol marker substituted; default production Keychain constructor preserved",
+    "cases": [
+      "initial read unavailable",
+      "identityUnavailable after persisted write",
+      "identityUnavailable on final read",
+      "ignored write",
+      "throw after write",
+      "normal exact readback",
+      "stale before/after write",
+      "shared status/identityUnavailable/corrupt/mismatch verification"
+    ],
+    "barrier_assertions": "unverified signout remains repair-required, canSignIn false, phase unavailable, noWKview, foreground cannot bypass"
+  },
+  "actual_test_value_provenance": {
+    "fixture_sha256": "f1c29931334f1873153fad52e02072ca0ea12e35e88861ece929622977e5b879",
+    "families": {
+      "library": {
+        "id": "empty-library-and-setup",
+        "canonical_case_sha256": "033b2e58eb1511d62cb81492a390454b91280ba70c53a1f5cb610879a4e308f9"
+      },
+      "snapshot": {
+        "id": "created-career",
+        "canonical_case_sha256": "78b58513d40d5e322ae022707655c85d37c7a077d7fa269166835255a5c56980"
+      },
+      "advice": {
+        "id": "native-team-advice",
+        "canonical_case_sha256": "bd939719668628df280c3123bc95c4f3680384cd2cd23e9c540cb1a0509a0ef6"
+      }
+    },
+    "extraction": "temporary three unchanged first producer-family cases; no invented successful wrapper or epoch restamping",
+    "R3_sha256": "fbc995d448d574463e97e55520e51955c27b78acac93816efdc14ca1d8c039ce"
+  },
+  "unchanged_prior_evidence": {
+    "Store180": {
+      "session": 82579,
+      "entire55source_graph_unchanged": true,
+      "repeated": false
+    },
+    "iOS_C_syntax": {
+      "session": 24869,
+      "C_and_header_unchanged": true,
+      "new_bridge_runner_repeats_iOS_C_syntax": false
+    },
+    "client16": "all final actor hashes match reviewed client candidate",
+    "foundation_identity_file": "explicit amendment; no whole-foundation/pureSim rerun or byte-identical graph claim",
+    "other_foundation_C_protection_resources": "unchanged"
+  },
+  "harness_environment": {
+    "module_caches": "owned CLANG_MODULE_CACHE_PATH/SWIFT_MODULECACHE_PATH; unchanged runner already uses temporary per-platform module-cache arguments",
+    "python_bytecode": "disabled",
+    "toolchain": "Xcode-beta, explicit Mac14/iOS17 targets, Swift5 language mode",
+    "source_normalization": false
+  },
+  "warnings": "test fake WKURLSchemeTask MainActor conformance under futureSwift6; not shippingSwift6 acceptance",
+  "raw_workspace_log_hashes": {
+    "bridge.log": "e0bc73560f8049d088160d21175eed0409204257bd26719e56ceda123c4cc9d3",
+    "final-bridge.log": "19f3460a2c7e191ad33a08593e1c17475e3ba25150a07d4a2e9b6bd731624089",
+    "marker-final-bridge.log": "5e6685a9486f8cdb2d52087f1bcba1ac76f25e418cdaaa7df8bdfdec3da22f08"
+  },
+  "portable_display_only_normalization": {
+    "machine_paths": "isolated copy paths aliased",
+    "trailing_horizontal_whitespace_lines_stripped": 0,
+    "raw_logs_unchanged": true,
+    "test_source_value_command_outcome_changes": false
+  },
+  "developer_results": [
+    {
+      "session": 73526,
+      "result": "compile rejected self capture before marker initialization; corrected local authority initialization order"
+    },
+    {
+      "session": 26617,
+      "result": "Mac graph compiled; unlocalized expected resource negative failed"
+    },
+    {
+      "session": 76935,
+      "result": "same resource negative located at line63/check308: test used dangling symlink rather than actual outside fixture"
+    },
+    {
+      "session": 3753,
+      "result": "PASS311 plus complete SDK checks; pre-review correction candidate"
+    },
+    {
+      "session": 63142,
+      "result": "PASS362 exit0; final production graph Mac14 compile, iOS17 DEBUGsim/Release-device SDK typechecks"
+    },
+    {
+      "session": 83108,
+      "result": "PASS350 exit0 plus complete SDK graphs",
+      "command": "bash app/apple/test-native-local-host.sh --bridge-mapping",
+      "scope": "Focused final F1 mapping matrix, exact frozen R3 and three unchanged actual producer family values; no broad362 repeat."
+    },
+    {
+      "session": 51393,
+      "result": "PASS37 plus SDK exit0",
+      "scope": "shared post-write verifier and signout phase helper controls before coordinator seam"
+    },
+    {
+      "session": 99609,
+      "result": "PASS66 plus SDK exit0",
+      "command": "bash app/apple/test-native-local-host.sh --bridge-marker",
+      "scope": "Final same native phase controls plus actual coordinator fault barrier/new-signin/foreground suppression; fake marker implementation only, no provider/Keychain/account-root IO."
+    }
+  ],
+  "serial_execution": "explicit sole grant; one final --bridge run; immediate release after exit/posthash; no QA process remained",
+  "limits": [
+    "No app root/project selection or full app/bundle manifest build",
+    "No live WK/mainframe/private-scheme/navigation/CSP/network-attempt/lifecycle app runtime",
+    "No real Apple/provider/Keychain/account-store IO in injected marker controls",
+    "No JavaScript-to-native create flow or installed offline game/Retro/save/load/restart",
+    "No phone Complete protection/signing/purchase/reinstall/crossdevice/performance/accessibility acceptance",
+    "No Store/foundation/pureSim/browser/oldremote repetition; no push/deploy/release"
+  ]
+}
