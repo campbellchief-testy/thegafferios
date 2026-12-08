@@ -9,8 +9,9 @@ const mode = new URLSearchParams(window.location.search).get("mode") ?? "full";
 const calls: Record<string, unknown>[] = [];
 Object.assign(window, { __nativeMatchCalls: calls });
 let epoch = 3;
-let committed = mode === "restored";
-let phase = committed ? "confirmed" : "empty";
+let committed = ["restored", "restored-unknown"].includes(mode);
+let phase =
+  mode === "restored-unknown" ? "unknown" : committed ? "confirmed" : "empty";
 const { report: match, summary, accountID } = fixtureData;
 window.localStorage.setItem(
   `native-${accountID}-3:gaffer-lineup-1`,

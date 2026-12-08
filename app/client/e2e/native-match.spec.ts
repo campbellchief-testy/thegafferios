@@ -204,3 +204,23 @@ for (const mode of ["epoch", "view"]) {
     await expect(page.locator(".lineup-start-match")).toHaveCount(0);
   });
 }
+
+test("restored unknown match with empty weekly stage reaches explicit Check and View without dispatch", async ({
+  page,
+}) => {
+  await office(page, "restored-unknown");
+  await expect(
+    page.getByRole("button", { name: "Check saved match", exact: true }),
+  ).toBeVisible();
+  expect(await actions(page)).not.toContain("beginFirstFriendly");
+  expect(await actions(page)).not.toContain("beginWeeklyAccounts");
+  await page
+    .getByRole("button", { name: "Check saved match", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "View saved result", exact: true }),
+  ).toBeVisible();
+  expect(await actions(page)).not.toContain("confirmMatchReceipt");
+  expect(await actions(page)).not.toContain("beginFirstFriendly");
+  expect(await actions(page)).not.toContain("beginWeeklyAccounts");
+});
