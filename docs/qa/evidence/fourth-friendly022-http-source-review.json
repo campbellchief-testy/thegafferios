@@ -1,0 +1,58 @@
+{
+  "status": "PASS: source and pure oracle gate; actualHTTP pending",
+  "source_candidate": {
+    "checkout": "/Users/lukecampbell/.codex/worktrees/gaffer-fourthproof022/thegafferios",
+    "base": "911faca4891c73e9573e54097293aaf226d0ad5b",
+    "backend_revision": "d59c10f2a995e21dd91d3c22d8e7ef18c4be3b4e",
+    "files": {
+      "app/tools/test_fourth_friendly_http.py": "585dfce65464d6b4d69f174b872824f6679da67d2d3fc72d3dd39e3b79e03f2b",
+      "app/tools/test_fourth_friendly_http_oracles.py": "1812fc3bfd7a18259fd0e3ece82ff9884cfb2424f6de39ff5f2d5eeb009d457a",
+      "app/apple/NativeAppleWireTests/FOURTH_FRIENDLY_HTTP.md": "8beeab4c7bfc7b84f2a7eba2617c9403e7086e60960a91e4197536f8b44919c2"
+    },
+    "checks": {
+      "pure_oracle_tests": 5,
+      "result": "PASS",
+      "actual_HTTP": "PENDING"
+    },
+    "protected_prior_source": {
+      "third_http": "app/tools/test_third_friendly_http.py",
+      "third_pure": "app/tools/test_third_friendly_http_oracles.py",
+      "second_http": "app/tools/test_next_friendly_http.py"
+    },
+    "intended_execution": {
+      "backend": "/Users/lukecampbell/.codex/worktrees/gaffer-fourthhttp022-runtime/thegafferweb",
+      "evidence": "work/fourth-friendly022/http-run-001",
+      "port": 18852,
+      "concurrent_heavy_tests": false,
+      "existing_GUI_services": "untouched"
+    }
+  },
+  "contract_sha256": "56dbe122beb829208fe349c552af86b43dc2ec5cd187ef41f6159a73b135d35c",
+  "independent_checks": {
+    "pure_test_command": "PYTHONDONTWRITEBYTECODE=1 python3 app/tools/test_fourth_friendly_http_oracles.py",
+    "tests": 5,
+    "seconds": 0.013,
+    "exit": 0,
+    "source_AST": "PASS",
+    "source_before_after": "All3 exact",
+    "protected_tools": "Existingnext/third tool bytes identical tobase911faca",
+    "backend": "Selected d59 exactclean detached; literal Composer loader resolves NextFriendlyAdmission inside chosen physicalcheckout",
+    "installed_lock_versions_source_dist_refs": 120
+  },
+  "substantive_review": [
+    "Originalcanonical tuple recorded before each explicitmutation; public receipt11/effect17/compact10 exactfields, strictidentity/kinds/dates/orderedactions and independent action/report/canonicaldigests",
+    "Wronground/league negatives recompute both intent and reporthashes, so they testsemantic targetguards rather than accidental hash failure",
+    "All3 earlier original match/summary/weekly and actualDecisions compared unchanged; free/read/replay/CSRF/owner negatives preserve independentseven-table effectoracle",
+    "Actualseniorquotes drive explicitthird-source renewal(s); next expectedversions derive returnedreceipts, never waivedrequiredchoices; unexpectedacademy failsclosed",
+    "Actualfourth away/opponent3/date/round4 and friendlyclock/market/ledger checked; competitivefixtures/divisions/stage remainunchanged and no league command added",
+    "Client.request counts explicitly distinguish original/negative/replay and do not claim physical socketattempts; no retry/rekey afteruncertainty",
+    "Guardedsessionfixture owns tempDB/server/keys; prior tools unchanged; credentialmaterial never committed, rawsavedworlds workspaceonly"
+  ],
+  "scope_limits": [
+    "Nonempty framepresence/capture only in this oracle, not full spatial geometry or nativepackedframe decoder proof",
+    "No actualHTTP/CSRF/engine execution during this review",
+    "No native/Foundation/Keychain/UI/liveApple/device/socketloss/process/MySQL/fullgame acceptance"
+  ],
+  "allowed_next": "One root/coordinator actual serialized HTTP run against immutable d59 in NEW evidence directory, followed by independent evidence audit",
+  "findings": []
+}
