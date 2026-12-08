@@ -19,6 +19,7 @@ private struct NativeGameRoot: View {
                 Spacer()
                 Button("Account") { connection.showPanel = true }
             }.padding(8)
+            if let label = connection.fixtureLabel { Text(label).font(.caption.bold()).foregroundStyle(.orange).padding(4).accessibilityIdentifier("native-fixture-badge") }
             GameWebView(connection: connection).id(connection.revision)
         }
         .sheet(isPresented: $connection.showPanel) { NativeConnectionPanel(connection: connection) }

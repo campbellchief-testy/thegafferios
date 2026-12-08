@@ -17,7 +17,17 @@ final class NativeConnection: ObservableObject {
     private var careerLoads: NativeCareerLoadController?
     private var presentation = UUID()
     private var flow: AppleAuthCoordinator?
-    private var authorizer: AppleSystemAuthorization?
+    private var authorizer: NativeAppleAuthorizing?
+    #if DEBUG && targetEnvironment(simulator)
+    private var simulatorFixture: SignedAppleSimulatorFixture?
+    #endif
+    var fixtureLabel: String? {
+        #if DEBUG && targetEnvironment(simulator)
+        return simulatorFixture == nil ? nil : SignedAppleSimulatorFixture.label
+        #else
+        return nil
+        #endif
+    }
     private var task: Task<Void, Never>?
     private var needsRevalidation = false
     private var clearAfterPending = false
@@ -40,15 +50,21 @@ final class NativeConnection: ObservableObject {
         do {
             guard let url = URL(string: base), client == nil || client == Bundle.main.bundleIdentifier else { throw SessionFailure.invalidConfiguration }
             let configuration = try SessionConfiguration(applicationBase: url, sessionCookieName: cookie, allowDebugLoopbackHTTP: loopback, appleClientID: client)
+            #if DEBUG && targetEnvironment(simulator)
+            simulatorFixture = try SignedAppleSimulatorFixture.configured(environment: env, configuration: configuration, bundleID: Bundle.main.bundleIdentifier)
+            #endif
             broker = NativeSessionBroker(configuration: configuration, http: SessionHTTPClient(configuration: configuration), store: KeychainSessionStore())
             appleClientID = client
             message = client == nil ? "Sign-in is unavailable. The offline preview remains available." : "Sign in with Apple to connect your saved careers."
+            if fixtureLabel != nil { message = "The local signed-provider fixture is ready. Apple authorization is simulated." }
         } catch {
             broker = nil; appleClientID = nil
             message = "Sign-in is unavailable. The offline preview remains available."
         }
-        revocationObserver = NotificationCenter.default.addObserver(forName: ASAuthorizationAppleIDProvider.credentialRevokedNotification, object: nil, queue: .main) { [weak self] _ in
-            Task { @MainActor in await self?.providerRevoked() }
+        if fixtureLabel == nil {
+            revocationObserver = NotificationCenter.default.addObserver(forName: ASAuthorizationAppleIDProvider.credentialRevokedNotification, object: nil, queue: .main) { [weak self] _ in
+                Task { @MainActor in await self?.providerRevoked() }
+            }
         }
     }
     deinit { if let revocationObserver { NotificationCenter.default.removeObserver(revocationObserver) } }
@@ -74,7 +90,7 @@ final class NativeConnection: ObservableObject {
         guard let broker, await permitsGameRead(accountID: accountID, epoch: epoch) else { throw SessionFailure.notSignedIn }
         let ticket = presentation
         do {
-            let verified = try await NativeAppleSessionRestore.restore(broker: broker, credentialState: AppleSystemAuthorization.credentialState) { [weak self] in self?.presentation == ticket }
+            let verified = try await NativeAppleSessionRestore.restore(broker: broker, credentialState: currentCredentialState) { [weak self] in self?.presentation == ticket }
             guard presentation == ticket, verified.account.id == accountID, verified.epoch == epoch + 1 else { throw SessionFailure.staleReply }
             wallet = verified.wallet
             acceptReady(account: verified.account, wallet: verified.wallet, epoch: verified.epoch, server: verified.server)
@@ -137,16 +153,22 @@ final class NativeConnection: ObservableObject {
     func signInWithApple(anchor: ASPresentationAnchor) {
         guard let broker, let appleClientID, !busy else { return }
         let ticket = presentation
-        let system = AppleSystemAuthorization(anchor: anchor)
-        guard system.anchorIsAvailable else { return }
+        let window = AppleSystemAuthorization(anchor: anchor)
+        guard window.anchorIsAvailable else { return }
+        let system: NativeAppleAuthorizing
+        #if DEBUG && targetEnvironment(simulator)
+        if let simulatorFixture { system = simulatorFixture } else { system = window }
+        #else
+        system = window
+        #endif
         authorizer = system; busy = true; hideGame(); message = "Preparing Apple sign-in…"
-        task = Task { @MainActor [weak self, system] in
+        task = Task { @MainActor [weak self, system, window] in
             guard let self else { return }
             defer { self.finishTask() }
             do {
                 let captured = await broker.status()
-                let driver = try NativeAppleSessionDriver(broker: broker, authorizer: system, status: captured, clientID: appleClientID, scene: ticket) { [weak self, weak system] in
-                    self?.presentation == ticket && self?.showPanel == true && system?.anchorIsAvailable == true
+                let driver = try NativeAppleSessionDriver(broker: broker, authorizer: system, status: captured, clientID: appleClientID, scene: ticket) { [weak self, weak window] in
+                    self?.presentation == ticket && self?.showPanel == true && window?.anchorIsAvailable == true
                 }
                 let flow = AppleAuthCoordinator(driver: driver)
                 self.flow = flow
@@ -167,6 +189,12 @@ final class NativeConnection: ObservableObject {
             await refresh()
         }
     }
+    private func currentCredentialState(_ userID: String) async throws -> NativeAppleCredentialState {
+        #if DEBUG && targetEnvironment(simulator)
+        if let simulatorFixture { return try await simulatorFixture.credentialState(userID: userID) }
+        #endif
+        return try await AppleSystemAuthorization.credentialState(userID: userID)
+    }
     func restoreApple() {
         guard let broker, appleClientID != nil, !busy else { return }
         let ticket = presentation; busy = true; hideGame(); message = "Checking the saved Apple session…"
@@ -174,7 +202,7 @@ final class NativeConnection: ObservableObject {
             guard let self else { return }
             defer { self.finishTask() }
             do {
-                let restored = try await NativeAppleSessionRestore.restore(broker: broker, credentialState: AppleSystemAuthorization.credentialState) { [weak self] in self?.presentation == ticket }
+                let restored = try await NativeAppleSessionRestore.restore(broker: broker, credentialState: currentCredentialState) { [weak self] in self?.presentation == ticket }
                 guard presentation == ticket else { throw AppleAuthFailure.contextChanged }
                 wallet = restored.wallet; acceptReady(account: restored.account, wallet: restored.wallet, epoch: restored.epoch, server: restored.server)
                 message = "Your saved careers are ready."
@@ -224,6 +252,7 @@ struct NativeConnectionPanel: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Your account").font(.headline)
             Text(connection.message).font(.callout)
+            if let label = connection.fixtureLabel { Text(label).font(.caption.bold()).foregroundStyle(.orange).accessibilityIdentifier("native-fixture-badge") }
             if let account = connection.status?.account {
                 Text("Connected: \(account.email ?? "Player")")
                 if let wallet = connection.wallet { Text(wallet.unlimited ? "Unlimited load credits" : "Load credits: \(wallet.balance)") }
