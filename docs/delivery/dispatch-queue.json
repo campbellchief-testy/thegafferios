@@ -850,8 +850,10 @@
   "current_delivery_status": {
     "C2_C3": "Committed/independently reviewed paired source9faa741",
     "native_wire": "87 actual root checks and final audit committed804f7f5; synthetic/memory store; no UI/pending response loss",
-    "paired_build": "9faa741 build/install/source/log/executable21asset match audited root4e77e6d/QA5b40a92; screen blocked Mac lock, no actions",
+    "paired_build": "Current corrected7db183c build/install726cd027..21assets verified; native GUI now actuallyobserved. Earlier9faaUIRED preserved, correctedfreeGREEN passed.",
     "backend020A": "Active additive UNWIRED third helper after contract QA; current production project still rejects-2",
-    "pending_match021": "Active test-only contract preparation in new attached checkout9faa741, QA before implementation"
+    "pending_match021": "Source0259d52/sourceQA committed; actualHTTP/processproof queued after backendwindow",
+    "native_GUI": "Controlled actual7db183c two-cycle GUI+normalcompletedKeychainrestart PASS, sourceevidence/auditpackaging; head10/499/0queues,7rowhashes/28journals/16retainedfiles unchanged; no fullvariant/release acceptance",
+    "backend020B": "Developer validation7/185+96/918+legacy2/151/compiler passed, finalcandidateQA/commit next"
   }
 }

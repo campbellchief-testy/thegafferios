@@ -218,6 +218,8 @@ Acceptance criteria:
 **Status:** In progress · **QA case:** TEST-013<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §§3,5,11; [The_Gaffer_iOS_Visual_and_Highlight_Spec.md](../The_Gaffer_iOS_Visual_and_Highlight_Spec.md) §11; [The_Gaffer_iOS_Delivery_Plan.md](../The_Gaffer_iOS_Delivery_Plan.md) §5
 
+**Checkpoint024 bounded evidence:** [Actual native two-cycle GUI and completed-outcome restart](../qa/native-gui024-journey.md) passed on controlled source7db183c; existing paid load recovered free, final Office0/0/499/head10. Synthetic Apple; full task/device/pending-fault/provider/wider-family gates remain open.
+
 Acceptance criteria:
 
 1. **AC1:** Repeated taps and retries cannot duplicate match settlement, transfer/contract/finance/training changes, debit or entitlement; controls show operation-specific pending/completed feedback.
@@ -232,10 +234,12 @@ Acceptance criteria:
 
 **Requirement:** REQ-COM-001 · **Milestone:** M2 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-010, TASK-013  
-**Status:** Planned · **QA case:** TEST-014<br>
+**Status:** In progress · **QA case:** TEST-014<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §11; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Starting and Saving; [The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md](../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md) §16.1 (current precedence applies)
 
 **Current override:** [DEC-013 Apple-only sign-in/500 grant](apple-sign-in-contract.md); older task fingerprints identify historical criteria, not acceptance of this amendment.
+
+**Checkpoint024 bounded evidence:** [Actual native two-cycle GUI and completed-outcome restart](../qa/native-gui024-journey.md) passed on controlled source7db183c; existing paid load recovered free, final Office0/0/499/head10. Synthetic Apple; full task/device/pending-fault/provider/wider-family gates remain open.
 
 Acceptance criteria:
 
@@ -342,6 +346,8 @@ Acceptance criteria:
 **Status:** In progress · **QA case:** TEST-021<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §7; [native-macos-ios-packaging-migration-plan.md](../../native-macos-ios-packaging-migration-plan.md) N6.1; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) The match viewer
 
+**Checkpoint024 bounded evidence:** [Actual native two-cycle GUI and completed-outcome restart](../qa/native-gui024-journey.md) passed on controlled source7db183c; existing paid load recovered free, final Office0/0/499/head10. Synthetic Apple; full task/device/pending-fault/provider/wider-family gates remain open.
+
 Acceptance criteria:
 
 1. **AC1:** Same seed/version/pre-match command yields the same result and final seed for Full Text and Instant; outcome is committed before replay and cannot be supplied by client.
@@ -444,6 +450,8 @@ Acceptance criteria:
 **Status:** In progress · **QA case:** TEST-027<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §5; [The_Gaffer_iOS_Visual_and_Highlight_Spec.md](../The_Gaffer_iOS_Visual_and_Highlight_Spec.md) §§9–10; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Match preview; The match viewer
 
+**Checkpoint024 bounded evidence:** [Actual native two-cycle GUI and completed-outcome restart](../qa/native-gui024-journey.md) passed on controlled source7db183c; existing paid load recovered free, final Office0/0/499/head10. Synthetic Apple; full task/device/pending-fault/provider/wider-family gates remain open.
+
 Acceptance criteria:
 
 1. **AC1:** Preview newspaper shows teams/form/expectation/fractional odds as assessment; Full Text displays confirmed XI/roles/qualitative ratings and competition/stage before explicit Start Match; Instant skips replay only by choice.
@@ -488,8 +496,10 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-009 · **Milestone:** M3 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-013, TASK-021, TASK-027, TASK-028  
-**Status:** Planned · **QA case:** TEST-030<br>
+**Status:** In progress · **QA case:** TEST-030<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §5; [The_Gaffer_iOS_Visual_and_Highlight_Spec.md](../The_Gaffer_iOS_Visual_and_Highlight_Spec.md) §§4,10; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Full time
+
+**Checkpoint024 bounded evidence:** [Actual native two-cycle GUI and completed-outcome restart](../qa/native-gui024-journey.md) passed on controlled source7db183c; existing paid load recovered free, final Office0/0/499/head10. Synthetic Apple; full task/device/pending-fault/provider/wider-family gates remain open.
 
 Acceptance criteria:
 
@@ -503,8 +513,10 @@ Acceptance criteria:
 
 **Requirement:** REQ-PLAN-004 · **Milestone:** M3 · **Primary owner:** QA engineer  
 **Dependencies:** TASK-011, TASK-014, TASK-015, TASK-016, TASK-017, TASK-018, TASK-020, TASK-021, TASK-022, TASK-023, TASK-024, TASK-025, TASK-026, TASK-027, TASK-028, TASK-029, TASK-030  
-**Status:** Planned · **QA case:** TEST-031<br>
+**Status:** In progress · **QA case:** TEST-031<br>
 **Sources:** [The_Gaffer_iOS_Delivery_Plan.md](../The_Gaffer_iOS_Delivery_Plan.md) P3/P4/P7; §§3–5; [The_Gaffer_Agentic_Development_Team.md](../The_Gaffer_Agentic_Development_Team.md) §§5–6
+
+**Checkpoint024 bounded evidence:** [Actual native two-cycle GUI and completed-outcome restart](../qa/native-gui024-journey.md) passed on controlled source7db183c; existing paid load recovered free, final Office0/0/499/head10. Synthetic Apple; full task/device/pending-fault/provider/wider-family gates remain open.
 
 Acceptance criteria:
 
@@ -533,8 +545,10 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-011 · **Milestone:** M4 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-015, TASK-030  
-**Status:** Planned · **QA case:** TEST-033<br>
+**Status:** In progress · **QA case:** TEST-033<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §4; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) League football; Pre-season; [The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md](../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md) §§3,16.10
+
+**Checkpoint024 bounded evidence:** [Actual native two-cycle GUI and completed-outcome restart](../qa/native-gui024-journey.md) passed on controlled source7db183c; existing paid load recovered free, final Office0/0/499/head10. Synthetic Apple; full task/device/pending-fault/provider/wider-family gates remain open.
 
 Acceptance criteria:
 
@@ -655,8 +669,10 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-019 · **Milestone:** M5 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-030, TASK-038  
-**Status:** Planned · **QA case:** TEST-041<br>
+**Status:** In progress · **QA case:** TEST-041<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §8; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Existing contracts
+
+**Checkpoint024 bounded evidence:** [Actual native two-cycle GUI and completed-outcome restart](../qa/native-gui024-journey.md) passed on controlled source7db183c; existing paid load recovered free, final Office0/0/499/head10. Synthetic Apple; full task/device/pending-fault/provider/wider-family gates remain open.
 
 Acceptance criteria:
 
@@ -670,8 +686,10 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-020 · **Milestone:** M6 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-013, TASK-040, TASK-041  
-**Status:** Planned · **QA case:** TEST-042<br>
+**Status:** In progress · **QA case:** TEST-042<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §9; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Club finances; Finding players
+
+**Checkpoint024 bounded evidence:** [Actual native two-cycle GUI and completed-outcome restart](../qa/native-gui024-journey.md) passed on controlled source7db183c; existing paid load recovered free, final Office0/0/499/head10. Synthetic Apple; full task/device/pending-fault/provider/wider-family gates remain open.
 
 Acceptance criteria:
 
@@ -745,8 +763,10 @@ Acceptance criteria:
 
 **Requirement:** REQ-GAME-025 · **Milestone:** M7 · **Primary owner:** iOS developer  
 **Dependencies:** TASK-020, TASK-041, TASK-046  
-**Status:** Planned · **QA case:** TEST-047<br>
+**Status:** In progress · **QA case:** TEST-047<br>
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §§5,9–10; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) Continue; Manager career
+
+**Checkpoint024 bounded evidence:** [Actual native two-cycle GUI and completed-outcome restart](../qa/native-gui024-journey.md) passed on controlled source7db183c; existing paid load recovered free, final Office0/0/499/head10. Synthetic Apple; full task/device/pending-fault/provider/wider-family gates remain open.
 
 Acceptance criteria:
 

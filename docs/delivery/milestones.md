@@ -32,15 +32,13 @@
 | M5–M8 | Actual full-client source provides the reusable implementation baseline | Market/finance/living career/Apple commerce/help behavior and independent criterion-level validation remain unaccepted |
 | M9 | Independent scoped checks/evidence continue; code and QA slices are committed | Full regression/long careers/security/privacy/beta/device gates and QA recommendation; owner launch authorization separate |
 
-### Next path to the first playable journey
+### Current first-playable gate — checkpoint024
 
-1. Complete the DEBUG-only standard-inspector prerequisite; measure actual manual input, computed font and focus/keyboard viewport bounds. Correct only a confirmed cause and repeat exact native flow plus small browser regression. Preserve deliberate user zoom.
-2. Implement APPLE-AUTH-014: verified native Apple identity, automatic activation/500once server-ledger wallet, then connect owned library and free saved-career reads through the current native target. Prove actual Keychain/session lifecycle, trusted WK boundary and account/epoch stale-response behavior; keep legacy automatic load POST and other commands blocked.
-3. Expose one deliberate ordinary-load/noncharging-resume path through the proven journal/port/receipt flow, with current wallet separately refreshed, no automatic resend and no second debit on hash hydration/process restoration. Freeze this as its own exact packet before command enablement.
-4. Complete the match-attribution writer/receipt contract and bounded implementation; CORE010 only defines canonical identity. Then integrate real selection and authoritative match/report, preserving current replay-only live controls.
-5. Deliver JOURNEY-001 including watched retro highlights, genuine weekly account settlement, actual required renewal/academy action and saved Office continuation. Independent QA closes only the exact agreed target/variant evidence.
+The [controlled native GUI evidence](../qa/native-gui024-journey.md) now proves two watched friendlies, actual weekly accounts, explicit rejected/new agreed renewal and academy retention/signing, saved Office0/0/499, and actual normal completed-outcome Keychain restore with unchanged backend/journals. Source7db183c/backend13be5b8 are pinned; a real initial paid-load presentation defect was corrected and the existing load recovered free. This supersedes the obsolete inspector/auth/load-only next-step narrative, without closing M1–M3 or all JOURNEY001 variants.
 
-The [dispatch queue](dispatch-queue.json) and [status register](registers.md) carry commit/evidence identities. Simulator recovery and an older Preview binary subset do not prove current integrated app security or the first playable journey. Root serializes heavy checks and one device on the8GB host while independent ready work continues.
+Next: independently audit and commit the exact GUI evidence; execute pending021 actual native unknown-response/process proof from committed source; finish backend020B independent runtime review/commit and separate third-friendly HTTP/native/client scopes. Live Apple/provider/signing, agreed device matrix/VoiceOver/performance/audio, reinstall/pending installed-app faults and wider match/result families remain explicit acceptance gates. Continue independent ready source work rather than waiting on an unrelated external gate.
+
+The [dispatch queue](dispatch-queue.json), [coordination](coordination.md) and [backlog](backlog.json) retain exact bounded status.61task/183criteria are unchanged; no full milestone accepted from this controlled simulator subset.
 
 ## Dependency and parallel-work rules
 

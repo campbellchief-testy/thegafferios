@@ -527,7 +527,15 @@
           "../qa/transport-review.md",
           "../qa/full-game-port-review.md"
         ],
-        "whole_task_accepted": false
+        "whole_task_accepted": false,
+        "checkpoint024": {
+          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+          "evidence": [
+            "../qa/native-gui024-journey.md"
+          ],
+          "whole_task_accepted": false
+        }
       }
     },
     {
@@ -565,9 +573,19 @@
       ],
       "fixture": "",
       "method": "ledger assertions + save/recovery integration",
-      "status": "Planned",
+      "status": "In progress",
       "qa_case": "TEST-014",
-      "evidence": []
+      "evidence": [],
+      "progress": {
+        "checkpoint024": {
+          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+          "evidence": [
+            "../qa/native-gui024-journey.md"
+          ],
+          "whole_task_accepted": false
+        }
+      }
     },
     {
       "id": "TASK-015",
@@ -812,7 +830,15 @@
           "../qa/expanded-fixture-review.md",
           "../contracts/native-gaps.md"
         ],
-        "whole_task_accepted": false
+        "whole_task_accepted": false,
+        "checkpoint024": {
+          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+          "evidence": [
+            "../qa/native-gui024-journey.md"
+          ],
+          "whole_task_accepted": false
+        }
       }
     },
     {
@@ -1044,7 +1070,15 @@
         "evidence": [
           "../qa/full-game-port-review.md"
         ],
-        "whole_task_accepted": false
+        "whole_task_accepted": false,
+        "checkpoint024": {
+          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+          "evidence": [
+            "../qa/native-gui024-journey.md"
+          ],
+          "whole_task_accepted": false
+        }
       }
     },
     {
@@ -1149,9 +1183,19 @@
       ],
       "fixture": "",
       "method": "routine/final/season branch + duplicate-Continue integration",
-      "status": "Planned",
+      "status": "In progress",
       "qa_case": "TEST-030",
-      "evidence": []
+      "evidence": [],
+      "progress": {
+        "checkpoint024": {
+          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+          "evidence": [
+            "../qa/native-gui024-journey.md"
+          ],
+          "whole_task_accepted": false
+        }
+      }
     },
     {
       "id": "TASK-031",
@@ -1195,9 +1239,19 @@
       ],
       "fixture": "",
       "method": "independent end-to-end/device verification",
-      "status": "Planned",
+      "status": "In progress",
       "qa_case": "TEST-031",
-      "evidence": []
+      "evidence": [],
+      "progress": {
+        "checkpoint024": {
+          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+          "evidence": [
+            "../qa/native-gui024-journey.md"
+          ],
+          "whole_task_accepted": false
+        }
+      }
     },
     {
       "id": "TASK-032",
@@ -1262,9 +1316,19 @@
       ],
       "fixture": "",
       "method": "calendar/table fixtures + integration",
-      "status": "Planned",
+      "status": "In progress",
       "qa_case": "TEST-033",
-      "evidence": []
+      "evidence": [],
+      "progress": {
+        "checkpoint024": {
+          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+          "evidence": [
+            "../qa/native-gui024-journey.md"
+          ],
+          "whole_task_accepted": false
+        }
+      }
     },
     {
       "id": "TASK-034",
@@ -1534,9 +1598,19 @@
       ],
       "fixture": "",
       "method": "contract-expiry/release money boundaries + decisions UI",
-      "status": "Planned",
+      "status": "In progress",
       "qa_case": "TEST-041",
-      "evidence": []
+      "evidence": [],
+      "progress": {
+        "checkpoint024": {
+          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+          "evidence": [
+            "../qa/native-gui024-journey.md"
+          ],
+          "whole_task_accepted": false
+        }
+      }
     },
     {
       "id": "TASK-042",
@@ -1566,9 +1640,19 @@
       ],
       "fixture": "",
       "method": "integer-money/ledger fixtures + screen reconciliation",
-      "status": "Planned",
+      "status": "In progress",
       "qa_case": "TEST-042",
-      "evidence": []
+      "evidence": [],
+      "progress": {
+        "checkpoint024": {
+          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+          "evidence": [
+            "../qa/native-gui024-journey.md"
+          ],
+          "whole_task_accepted": false
+        }
+      }
     },
     {
       "id": "TASK-043",
@@ -1722,9 +1806,19 @@
       ],
       "fixture": "",
       "method": "appointment/decision-queue interaction + saved-state tests",
-      "status": "Planned",
+      "status": "In progress",
       "qa_case": "TEST-047",
-      "evidence": []
+      "evidence": [],
+      "progress": {
+        "checkpoint024": {
+          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+          "evidence": [
+            "../qa/native-gui024-journey.md"
+          ],
+          "whole_task_accepted": false
+        }
+      }
     },
     {
       "id": "TASK-048",
