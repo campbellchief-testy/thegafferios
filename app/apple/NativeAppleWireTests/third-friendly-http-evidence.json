@@ -1,0 +1,2318 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "attribution": {
+    "executor": "Backend developer controlled local HTTP execution",
+    "independent_reviewer": "Root delivery coordinator independently checked frozen source, pure controls and actual evidence",
+    "date": "2026-12-08",
+    "backend_revision": "0317b7c74a33a9122daab969e173130aba3d3707",
+    "execution_source_manifest_sha256": "0fe53b89a48a12bff3a7983613a72c3285f58d8c465a7bdbce414b6e490517c9",
+    "executed_wrapper_sha256": "1f37cdb265a9b0cc936fdb09b72f2dc35a749b1d0ab7e0b65fe71cb4f37b2bcb",
+    "executed_pure_test_sha256": "173cc0591e8f1ada5a184a0e79e5117ab5ee7162dcc247d733a665a3d20d3149",
+    "execution_time_runbook_sha256": "c3728c27cd6a507e712d9a60eb751663a903b387999e33eaefe8df4a451f291a",
+    "runbook_post_run_update": "Documentation-only actual-results refresh, separately hashed in final commit manifest; no rerun implied."
+  },
+  "summary": {
+    "result": "PASS",
+    "first_cycle_http_checks": 49,
+    "third_extension_http_checks": 84,
+    "final_version": 12,
+    "balance": 499,
+    "registration_grants": 1,
+    "evidence_scope": "Actual HTTP/CSRF/engine, controlled signed provider; no native/UI/socket loss"
+  },
+  "call_counts": {
+    "total_client_request_invocations": 133,
+    "by_kind": {
+      "existing-first-fixture": 49,
+      "explicit-stage-negative": 3,
+      "read": 61,
+      "csrf-negative": 5,
+      "original-mutation": 5,
+      "other-owner-bootstrap": 1,
+      "other-owner-login": 1,
+      "other-owner": 1,
+      "other-owner-negative": 5,
+      "explicit-known-completed-replay": 1,
+      "explicit-known-source-negative": 1
+    },
+    "by_status": {
+      "200": 114,
+      "419": 7,
+      "201": 2,
+      "409": 5,
+      "404": 5
+    },
+    "original_positive_extension_mutations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/careers/1/matches",
+        "status": 200,
+        "kind": "original-mutation",
+        "operation_id": "00000000-abcd-4000-8000-000000200002"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/careers/1/matches/00000000-abcd-4000-8000-000000200002/weekly-accounts",
+        "status": 200,
+        "kind": "original-mutation",
+        "operation_id": "00000000-abcd-4000-8000-000000200003"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/careers/1/matches/00000000-abcd-4000-8000-000000200002/club-decisions",
+        "status": 200,
+        "kind": "original-mutation",
+        "operation_id": "00000000-abcd-4000-8000-000000200004"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/careers/1/matches",
+        "status": 200,
+        "kind": "original-mutation",
+        "operation_id": "00000000-abcd-4000-8000-000000200005"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/careers/1/matches/00000000-abcd-4000-8000-000000200005/weekly-accounts",
+        "status": 200,
+        "kind": "original-mutation",
+        "operation_id": "00000000-abcd-4000-8000-000000200006"
+      }
+    ],
+    "counter_scope": "Client.request invocations, separately labelled negatives/replay; no network relay/fault/native attempt claim"
+  },
+  "checks": {
+    "first_cycle": [
+      {
+        "name": "journey bootstrap",
+        "status": 200
+      },
+      {
+        "name": "journey actual challenge CSRF",
+        "status": 419
+      },
+      {
+        "name": "journey challenge",
+        "status": 201
+      },
+      {
+        "name": "journey real signed provider registration",
+        "status": 200
+      },
+      {
+        "name": "journey active account",
+        "status": 200
+      },
+      {
+        "name": "journey real registration500",
+        "status": 200
+      },
+      {
+        "name": "journey controlled career initial version2",
+        "status": 200
+      },
+      {
+        "name": "journey initial real contracts",
+        "status": 200
+      },
+      {
+        "name": "journey initial real academy",
+        "status": 200
+      },
+      {
+        "name": "journey initial public club",
+        "status": 200
+      },
+      {
+        "name": "journey initial public squad",
+        "status": 200
+      },
+      {
+        "name": "journey initial public calendar",
+        "status": 200
+      },
+      {
+        "name": "journey initial public fixtures",
+        "status": 200
+      },
+      {
+        "name": "journey initial public divisions",
+        "status": 200
+      },
+      {
+        "name": "journey actual paid load499",
+        "status": 200
+      },
+      {
+        "name": "journey actual firstfriendly",
+        "status": 200
+      },
+      {
+        "name": "journey exact original match receipt",
+        "status": 200
+      },
+      {
+        "name": "journey expired contract pending",
+        "status": 200
+      },
+      {
+        "name": "journey academy review pending",
+        "status": 200
+      },
+      {
+        "name": "journey post-match public club",
+        "status": 200
+      },
+      {
+        "name": "journey post-match public squad",
+        "status": 200
+      },
+      {
+        "name": "journey post-match public calendar",
+        "status": 200
+      },
+      {
+        "name": "journey post-match public fixtures",
+        "status": 200
+      },
+      {
+        "name": "journey post-match public divisions",
+        "status": 200
+      },
+      {
+        "name": "journey actual saved match version3",
+        "status": 200
+      },
+      {
+        "name": "journey original compact summary",
+        "status": 200
+      },
+      {
+        "name": "journey weekly actual CSRF",
+        "status": 419
+      },
+      {
+        "name": "journey real weekly accounts",
+        "status": 200
+      },
+      {
+        "name": "journey explicit renew",
+        "status": 200
+      },
+      {
+        "name": "journey real increased renewal terms",
+        "status": 200
+      },
+      {
+        "name": "journey explicit renew",
+        "status": 200
+      },
+      {
+        "name": "journey explicit retain-trialist",
+        "status": 200
+      },
+      {
+        "name": "journey immutable weekly receipt after decisions",
+        "status": 200
+      },
+      {
+        "name": "journey immutable decision receipt after later choices",
+        "status": 200
+      },
+      {
+        "name": "journey immutable decision receipt after later choices",
+        "status": 200
+      },
+      {
+        "name": "journey immutable decision receipt after later choices",
+        "status": 200
+      },
+      {
+        "name": "journey free saved Office version7",
+        "status": 200
+      },
+      {
+        "name": "journey no expired contract queue",
+        "status": 200
+      },
+      {
+        "name": "journey no academy review queue",
+        "status": 200
+      },
+      {
+        "name": "journey final public club",
+        "status": 200
+      },
+      {
+        "name": "journey final public squad",
+        "status": 200
+      },
+      {
+        "name": "journey final public calendar",
+        "status": 200
+      },
+      {
+        "name": "journey final public fixtures",
+        "status": 200
+      },
+      {
+        "name": "journey final public divisions",
+        "status": 200
+      },
+      {
+        "name": "journey app credits remain499",
+        "status": 200
+      },
+      {
+        "name": "journey logout",
+        "status": 200
+      },
+      {
+        "name": "journey returning challenge",
+        "status": 201
+      },
+      {
+        "name": "journey returning same account",
+        "status": 200
+      },
+      {
+        "name": "journey returning no reseed",
+        "status": 200
+      }
+    ],
+    "extension": [
+      {
+        "name": "third blocked at7",
+        "status": 409
+      },
+      {
+        "name": "owned save version7",
+        "status": 200
+      },
+      {
+        "name": "real missing CSRF",
+        "status": 419
+      },
+      {
+        "name": "original match-3",
+        "status": 200
+      },
+      {
+        "name": "owned original receipt",
+        "status": 200
+      },
+      {
+        "name": "owned original compact",
+        "status": 200
+      },
+      {
+        "name": "owned save version8",
+        "status": 200
+      },
+      {
+        "name": "third blocked at8",
+        "status": 409
+      },
+      {
+        "name": "real missing CSRF",
+        "status": 419
+      },
+      {
+        "name": "original source weekly",
+        "status": 200
+      },
+      {
+        "name": "owned save version9",
+        "status": 200
+      },
+      {
+        "name": "third blocked at9",
+        "status": 409
+      },
+      {
+        "name": "actual second review",
+        "status": 200
+      },
+      {
+        "name": "real missing CSRF",
+        "status": 419
+      },
+      {
+        "name": "explicit exhausted trialist release",
+        "status": 200
+      },
+      {
+        "name": "owned save version10",
+        "status": 200
+      },
+      {
+        "name": "stage10 public club",
+        "status": 200
+      },
+      {
+        "name": "stage10 public squad",
+        "status": 200
+      },
+      {
+        "name": "stage10 public divisions",
+        "status": 200
+      },
+      {
+        "name": "stage10 public fixtures",
+        "status": 200
+      },
+      {
+        "name": "stage10 public calendar",
+        "status": 200
+      },
+      {
+        "name": "stage10 public economy",
+        "status": 200
+      },
+      {
+        "name": "stage10 public living",
+        "status": 200
+      },
+      {
+        "name": "stage10 wallet",
+        "status": 200
+      },
+      {
+        "name": "owned save version10",
+        "status": 200
+      },
+      {
+        "name": "real missing CSRF",
+        "status": 419
+      },
+      {
+        "name": "original match-2",
+        "status": 200
+      },
+      {
+        "name": "owned original receipt",
+        "status": 200
+      },
+      {
+        "name": "owned original compact",
+        "status": 200
+      },
+      {
+        "name": "owned save version11",
+        "status": 200
+      },
+      {
+        "name": "owned save version11",
+        "status": 200
+      },
+      {
+        "name": "stage11 public club",
+        "status": 200
+      },
+      {
+        "name": "stage11 public squad",
+        "status": 200
+      },
+      {
+        "name": "stage11 public divisions",
+        "status": 200
+      },
+      {
+        "name": "stage11 public fixtures",
+        "status": 200
+      },
+      {
+        "name": "stage11 public calendar",
+        "status": 200
+      },
+      {
+        "name": "stage11 public economy",
+        "status": 200
+      },
+      {
+        "name": "stage11 public living",
+        "status": 200
+      },
+      {
+        "name": "stage11 wallet",
+        "status": 200
+      },
+      {
+        "name": "real missing CSRF",
+        "status": 419
+      },
+      {
+        "name": "original source weekly",
+        "status": 200
+      },
+      {
+        "name": "owned save version12",
+        "status": 200
+      },
+      {
+        "name": "owned save version12",
+        "status": 200
+      },
+      {
+        "name": "stage12 public club",
+        "status": 200
+      },
+      {
+        "name": "stage12 public squad",
+        "status": 200
+      },
+      {
+        "name": "stage12 public divisions",
+        "status": 200
+      },
+      {
+        "name": "stage12 public fixtures",
+        "status": 200
+      },
+      {
+        "name": "stage12 public calendar",
+        "status": 200
+      },
+      {
+        "name": "stage12 public economy",
+        "status": 200
+      },
+      {
+        "name": "stage12 public living",
+        "status": 200
+      },
+      {
+        "name": "stage12 wallet",
+        "status": 200
+      },
+      {
+        "name": "other owner CSRF bootstrap",
+        "status": 200
+      },
+      {
+        "name": "other owner actual login",
+        "status": 200
+      },
+      {
+        "name": "other identity",
+        "status": 200
+      },
+      {
+        "name": "other owner opaque receipt",
+        "status": 404
+      },
+      {
+        "name": "other owner opaque receipt",
+        "status": 404
+      },
+      {
+        "name": "other owner opaque receipt",
+        "status": 404
+      },
+      {
+        "name": "other owner opaque POST",
+        "status": 404
+      },
+      {
+        "name": "unknown career opaque POST",
+        "status": 404
+      },
+      {
+        "name": "historical match unchanged",
+        "status": 200
+      },
+      {
+        "name": "historical summary unchanged",
+        "status": 200
+      },
+      {
+        "name": "historical weekly unchanged",
+        "status": 200
+      },
+      {
+        "name": "historical match unchanged",
+        "status": 200
+      },
+      {
+        "name": "historical summary unchanged",
+        "status": 200
+      },
+      {
+        "name": "historical weekly unchanged",
+        "status": 200
+      },
+      {
+        "name": "historical match unchanged",
+        "status": 200
+      },
+      {
+        "name": "historical summary unchanged",
+        "status": 200
+      },
+      {
+        "name": "historical weekly unchanged",
+        "status": 200
+      },
+      {
+        "name": "first decision unchanged",
+        "status": 200
+      },
+      {
+        "name": "first decision unchanged",
+        "status": 200
+      },
+      {
+        "name": "first decision unchanged",
+        "status": 200
+      },
+      {
+        "name": "second release unchanged",
+        "status": 200
+      },
+      {
+        "name": "known completed original replay",
+        "status": 409
+      },
+      {
+        "name": "fresh weekly UUID cannot repeat source",
+        "status": 409
+      },
+      {
+        "name": "owned save version12",
+        "status": 200
+      },
+      {
+        "name": "saved Office projection",
+        "status": 200
+      },
+      {
+        "name": "saved Office projection",
+        "status": 200
+      },
+      {
+        "name": "saved Office projection",
+        "status": 200
+      },
+      {
+        "name": "saved Office projection",
+        "status": 200
+      },
+      {
+        "name": "saved Office projection",
+        "status": 200
+      },
+      {
+        "name": "saved Office projection",
+        "status": 200
+      },
+      {
+        "name": "saved Office projection",
+        "status": 200
+      },
+      {
+        "name": "three actual public results",
+        "status": 200
+      },
+      {
+        "name": "current credits499",
+        "status": 200
+      }
+    ]
+  },
+  "recorded_original_intents": [
+    {
+      "canonical": [
+        "career-match",
+        1,
+        8,
+        1,
+        "00000000-abcd-4000-8000-000000200077",
+        7,
+        -2,
+        "full",
+        "4-4-2-standard",
+        [
+          1,
+          12,
+          3,
+          4,
+          5,
+          6,
+          8,
+          7,
+          9,
+          10,
+          11
+        ],
+        [
+          0,
+          2,
+          13,
+          14,
+          15
+        ],
+        [
+          "stay-back",
+          "keep-ball",
+          "short-passes",
+          "avoid-injury",
+          "half-pitch",
+          "play-safe",
+          "zonal"
+        ],
+        [],
+        []
+      ],
+      "body_sha256": "dcea522cf57d4a98ecd5d04c1ecae0ca6036d3377cbef588489524ca6e233210"
+    },
+    {
+      "canonical": [
+        "career-match",
+        1,
+        8,
+        1,
+        "00000000-abcd-4000-8000-000000200002",
+        7,
+        -3,
+        "full",
+        "4-4-2-standard",
+        [
+          1,
+          12,
+          3,
+          4,
+          5,
+          6,
+          8,
+          7,
+          9,
+          10,
+          11
+        ],
+        [
+          0,
+          2,
+          13,
+          14,
+          15
+        ],
+        [
+          "stay-back",
+          "keep-ball",
+          "short-passes",
+          "avoid-injury",
+          "half-pitch",
+          "play-safe",
+          "zonal"
+        ],
+        [],
+        []
+      ],
+      "body_sha256": "213507d38288d885e8d324013fb23e6237cf4bb9f3bd8ac5e0bcaaa8eac30e10"
+    },
+    {
+      "canonical": [
+        "career-match",
+        1,
+        8,
+        1,
+        "00000000-abcd-4000-8000-000000200078",
+        8,
+        -2,
+        "full",
+        "4-4-2-standard",
+        [
+          1,
+          12,
+          3,
+          4,
+          5,
+          6,
+          8,
+          7,
+          9,
+          10,
+          11
+        ],
+        [
+          0,
+          2,
+          13,
+          14,
+          15
+        ],
+        [
+          "stay-back",
+          "keep-ball",
+          "short-passes",
+          "avoid-injury",
+          "half-pitch",
+          "play-safe",
+          "zonal"
+        ],
+        [],
+        []
+      ],
+      "body_sha256": "fba3932ec37ccac76a0b161eb0c1292b0d45b2afa36cdde60ed38c8a47f93fdc"
+    },
+    {
+      "canonical": [
+        "career-weekly-accounts",
+        1,
+        8,
+        1,
+        "00000000-abcd-4000-8000-000000200003",
+        8,
+        "00000000-abcd-4000-8000-000000200002"
+      ]
+    },
+    {
+      "canonical": [
+        "career-match",
+        1,
+        8,
+        1,
+        "00000000-abcd-4000-8000-000000200079",
+        9,
+        -2,
+        "full",
+        "4-4-2-standard",
+        [
+          1,
+          12,
+          3,
+          4,
+          5,
+          6,
+          8,
+          7,
+          9,
+          10,
+          11
+        ],
+        [
+          0,
+          2,
+          13,
+          14,
+          15
+        ],
+        [
+          "stay-back",
+          "keep-ball",
+          "short-passes",
+          "avoid-injury",
+          "half-pitch",
+          "play-safe",
+          "zonal"
+        ],
+        [],
+        []
+      ],
+      "body_sha256": "cb231f4a436d89762d7045d5ac1d488dc6b822542ac4abf0b1126c9459741002"
+    },
+    {
+      "canonical": [
+        "career-club-decision",
+        1,
+        8,
+        1,
+        "00000000-abcd-4000-8000-000000200004",
+        9,
+        "00000000-abcd-4000-8000-000000200002",
+        "00000000-abcd-4000-8000-000000200003",
+        "release-trialist",
+        "open-trial-1-0",
+        []
+      ]
+    },
+    {
+      "canonical": [
+        "career-match",
+        1,
+        8,
+        1,
+        "00000000-abcd-4000-8000-000000200005",
+        10,
+        -2,
+        "full",
+        "4-4-2-standard",
+        [
+          1,
+          12,
+          3,
+          4,
+          5,
+          6,
+          8,
+          7,
+          9,
+          10,
+          11
+        ],
+        [
+          0,
+          2,
+          13,
+          14,
+          15
+        ],
+        [
+          "stay-back",
+          "keep-ball",
+          "short-passes",
+          "avoid-injury",
+          "half-pitch",
+          "play-safe",
+          "zonal"
+        ],
+        [],
+        []
+      ],
+      "body_sha256": "beff70301de68b68a484369a7b77d1535838d4cefa93f0ecd807e63db4d572cc"
+    },
+    {
+      "canonical": [
+        "career-weekly-accounts",
+        1,
+        8,
+        1,
+        "00000000-abcd-4000-8000-000000200006",
+        11,
+        "00000000-abcd-4000-8000-000000200005"
+      ]
+    }
+  ],
+  "first_cycle_final_version": 7,
+  "public_stages": {
+    "10": {
+      "career": {
+        "id": 1,
+        "name": "Controlled FIX-J02",
+        "club_name": "My Club",
+        "season": 1,
+        "game_week": 3,
+        "version": 10,
+        "last_saved_at": "2026-12-08T13:16:00+00:00",
+        "recovery_status": "healthy",
+        "manual_saves": []
+      },
+      "public_saved_response_sha256": "ef359661f7a7a639d4625df789eaea5c6b01b4b85a87234a5a3a03651666577d",
+      "public_model_sha256": {
+        "club": "d5eb1d114f64be2d7c7a94ac4db0d6a87e1b00a43d96f74a96d7a62ab26e8577",
+        "squad": "01eb4412f64d3f6b6949cb247633e510308402059847154b8d122e6f34d7f718",
+        "divisions": "b6da2c122e66ebea762c3a7390842db06a169344b72b4ccf36a0268f192b389d",
+        "fixtures": "9f3fa7ce5721cfc39d0a4de32135715106bbba591f8796eae79a00b144ff711c",
+        "calendar": "9f3cb1f1080fd281679852709a9351dfeed3a23c1f8d53eaf6bfe08e76034471",
+        "economy": "ef94e93d953ecc5f16c46fbf9b04debe04b3f578b5c8fb54895e2a24d68bf27e",
+        "living": "2e4bfa267472c5589bc9530d8c7a74f8a6015d6cfd8dcc45ff88e2046460f5f3"
+      },
+      "balance": 499,
+      "unlimited": false,
+      "expired_contracts": 0,
+      "pending_academy_reviews": 0
+    },
+    "11": {
+      "career": {
+        "id": 1,
+        "name": "Controlled FIX-J02",
+        "club_name": "My Club",
+        "season": 1,
+        "game_week": 4,
+        "version": 11,
+        "last_saved_at": "2026-12-08T13:16:03+00:00",
+        "recovery_status": "healthy",
+        "manual_saves": []
+      },
+      "public_saved_response_sha256": "4afa9a1532760e9f2406937edb6fc9d7c583fb4380870f940b2580723094ff2f",
+      "public_model_sha256": {
+        "club": "d5eb1d114f64be2d7c7a94ac4db0d6a87e1b00a43d96f74a96d7a62ab26e8577",
+        "squad": "a394fafbb7791f9527a1f874012cc71b433efe2d0cd04a2f91c69963598262b0",
+        "divisions": "b6da2c122e66ebea762c3a7390842db06a169344b72b4ccf36a0268f192b389d",
+        "fixtures": "8f6578b59cc73079141459fed35acd0ff6198061936de99983c825c0a0d8c945",
+        "calendar": "91284cd2c5beb8093bb280a3bdec6fa9fb39dff7981bef101063902dc980f692",
+        "economy": "721b8a33d178a8310f1b16a225f3d722ca8a2ad20b0f08155735b071d634aa24",
+        "living": "bea22c572235aaeb4ac0d43d4b706bdc0e51da77ea7d80b928bfa8791304ab80"
+      },
+      "balance": 499,
+      "unlimited": false,
+      "expired_contracts": 0,
+      "pending_academy_reviews": 0
+    },
+    "12": {
+      "career": {
+        "id": 1,
+        "name": "Controlled FIX-J02",
+        "club_name": "My Club",
+        "season": 1,
+        "game_week": 4,
+        "version": 12,
+        "last_saved_at": "2026-12-08T13:16:04+00:00",
+        "recovery_status": "healthy",
+        "manual_saves": []
+      },
+      "public_saved_response_sha256": "2056b6815c422b3203984c9ba216d8a309bd293632828e4f74c0498d36c8365d",
+      "public_model_sha256": {
+        "club": "d5eb1d114f64be2d7c7a94ac4db0d6a87e1b00a43d96f74a96d7a62ab26e8577",
+        "squad": "a394fafbb7791f9527a1f874012cc71b433efe2d0cd04a2f91c69963598262b0",
+        "divisions": "b6da2c122e66ebea762c3a7390842db06a169344b72b4ccf36a0268f192b389d",
+        "fixtures": "8f6578b59cc73079141459fed35acd0ff6198061936de99983c825c0a0d8c945",
+        "calendar": "91284cd2c5beb8093bb280a3bdec6fa9fb39dff7981bef101063902dc980f692",
+        "economy": "78a577259cada8d8fb3ea6c2d4e7425ff8190a3701329a554fa31cbb30aa97cc",
+        "living": "bea22c572235aaeb4ac0d43d4b706bdc0e51da77ea7d80b928bfa8791304ab80"
+      },
+      "balance": 499,
+      "unlimited": false,
+      "expired_contracts": 0,
+      "pending_academy_reviews": 0
+    }
+  },
+  "first_match_receipt": {
+    "schema_version": 1,
+    "family": "career-match",
+    "account_id": 8,
+    "career_id": 1,
+    "operation_id": "00000000-0000-4000-8000-000000018002",
+    "intent_sha256": "fccea609e4f682d67b9482f7bc047610c28fe4fa90e4b795d4d3afb99b4b3713",
+    "expected_version": 2,
+    "result_version": 3,
+    "status": "completed",
+    "effect": {
+      "fixture_index": -4,
+      "fixture_date": "2026-07-11",
+      "competition": "Pre-season friendly",
+      "competition_round": 1,
+      "home_club_key": 0,
+      "away_club_key": 162,
+      "home_club": "My Club",
+      "away_club": "Hibernians",
+      "home_goals": 2,
+      "away_goals": 2,
+      "penalties": null,
+      "engine_version": "spatial_v1",
+      "final_seed": 28395,
+      "report_version": 2,
+      "action_count": 31,
+      "action_ids_sha256": "cbda0bf981e31832851fba04a09e34bd367f3ae2a30e194fe09193b89501083e",
+      "report_identity_sha256": "3590b5959523a2f45d62f488ca586dce3d9366f7da0d0f13a198910901e91c9b"
+    },
+    "completed_at": "2026-12-08T13:15:52.073009Z"
+  },
+  "first_match_summary": {
+    "schema_version": 1,
+    "representation": "compact",
+    "account_id": 8,
+    "career_id": 1,
+    "operation_id": "00000000-0000-4000-8000-000000018002",
+    "intent_sha256": "fccea609e4f682d67b9482f7bc047610c28fe4fa90e4b795d4d3afb99b4b3713",
+    "expected_version": 2,
+    "result_version": 3,
+    "effect": {
+      "fixture_index": -4,
+      "fixture_date": "2026-07-11",
+      "competition": "Pre-season friendly",
+      "competition_round": 1,
+      "home_club_key": 0,
+      "away_club_key": 162,
+      "home_club": "My Club",
+      "away_club": "Hibernians",
+      "home_goals": 2,
+      "away_goals": 2,
+      "penalties": null,
+      "engine_version": "spatial_v1",
+      "final_seed": 28395,
+      "report_version": 2,
+      "action_count": 31,
+      "action_ids_sha256": "cbda0bf981e31832851fba04a09e34bd367f3ae2a30e194fe09193b89501083e",
+      "report_identity_sha256": "3590b5959523a2f45d62f488ca586dce3d9366f7da0d0f13a198910901e91c9b"
+    },
+    "timeline": [
+      {
+        "action_id": "A001",
+        "minute": 3,
+        "commentary": "Rui Deco's effort is deflected after passing interplay."
+      },
+      {
+        "action_id": "A002",
+        "minute": 6,
+        "commentary": "Michael Scerri sends the effort just wide after right-wing overlap."
+      },
+      {
+        "action_id": "A003",
+        "minute": 9,
+        "commentary": "Ibrahim Drogba scores for My Club after central combination and shot!"
+      },
+      {
+        "action_id": "A004",
+        "minute": 12,
+        "commentary": "Free kick to Hibernians."
+      },
+      {
+        "action_id": "A005",
+        "minute": 12,
+        "commentary": "Michael Scerri stands over the free kick for Hibernians."
+      },
+      {
+        "action_id": "A006",
+        "minute": 18,
+        "commentary": "My Club build through defensive third."
+      },
+      {
+        "action_id": "A007",
+        "minute": 21,
+        "commentary": "Free kick to Hibernians."
+      },
+      {
+        "action_id": "A008",
+        "minute": 21,
+        "commentary": "Joseph Pareta stands over the free kick for Hibernians."
+      },
+      {
+        "action_id": "A009",
+        "minute": 24,
+        "commentary": "Hibernians build through middle third."
+      },
+      {
+        "action_id": "A010",
+        "minute": 27,
+        "commentary": "Moussa Essien scores for My Club after long ball into the area!"
+      },
+      {
+        "action_id": "A011",
+        "minute": 33,
+        "commentary": "Free kick to My Club."
+      },
+      {
+        "action_id": "A012",
+        "minute": 33,
+        "commentary": "Luis Boswinga stands over the free kick for My Club."
+      },
+      {
+        "action_id": "A013",
+        "minute": 36,
+        "commentary": "David Sinclair goes into the book."
+      },
+      {
+        "action_id": "A014",
+        "minute": 39,
+        "commentary": "My Club build through defensive third."
+      },
+      {
+        "action_id": "A015",
+        "minute": 42,
+        "commentary": "Luis Boswinga sends the effort just wide after central combination and shot."
+      },
+      {
+        "action_id": "A016",
+        "minute": 45,
+        "commentary": "The referee brings this passage to a close."
+      },
+      {
+        "action_id": "A017",
+        "minute": 48,
+        "commentary": "My Club build through penalty area."
+      },
+      {
+        "action_id": "A018",
+        "minute": 51,
+        "commentary": "My Club build through defensive third."
+      },
+      {
+        "action_id": "A019",
+        "minute": 54,
+        "commentary": "Rui Deco's effort is blocked after cross from the left."
+      },
+      {
+        "action_id": "A020",
+        "minute": 57,
+        "commentary": "James Lawrence scores for Hibernians after direct free kick from the left!"
+      },
+      {
+        "action_id": "A021",
+        "minute": 61,
+        "commentary": "Hibernians change their approach."
+      },
+      {
+        "action_id": "A022",
+        "minute": 63,
+        "commentary": "Hibernians build through middle third."
+      },
+      {
+        "action_id": "A023",
+        "minute": 65,
+        "commentary": "Hibernians make a substitution."
+      },
+      {
+        "action_id": "A024",
+        "minute": 66,
+        "commentary": "Corner to My Club."
+      },
+      {
+        "action_id": "A025",
+        "minute": 69,
+        "commentary": "My Club are caught offside."
+      },
+      {
+        "action_id": "A026",
+        "minute": 72,
+        "commentary": "My Club build through defensive third."
+      },
+      {
+        "action_id": "A027",
+        "minute": 78,
+        "commentary": "My Club are caught offside."
+      },
+      {
+        "action_id": "A028",
+        "minute": 81,
+        "commentary": "Michael Mifsud scores for Hibernians after run and shot!"
+      },
+      {
+        "action_id": "A029",
+        "minute": 84,
+        "commentary": "Mario Carabott needs treatment."
+      },
+      {
+        "action_id": "A030",
+        "minute": 87,
+        "commentary": "My Club build through defensive third."
+      },
+      {
+        "action_id": "A031",
+        "minute": 90,
+        "commentary": "The referee brings this passage to a close."
+      }
+    ]
+  },
+  "first_weekly_receipt": {
+    "schema_version": 1,
+    "family": "career-weekly-accounts",
+    "account_id": 8,
+    "career_id": 1,
+    "operation_id": "00000000-0000-4000-8000-000000018003",
+    "intent_sha256": "374d14c9a7847cdff92263f5773fda6508665c50f7b3b45d6a7cc7a7e4628054",
+    "expected_version": 3,
+    "result_version": 4,
+    "status": "completed",
+    "effect": {
+      "source_match_operation_id": "00000000-0000-4000-8000-000000018002",
+      "opening_market_tick": 0,
+      "closing_market_tick": 1,
+      "opening_balance_minor_units": 500000000,
+      "closing_balance_minor_units": 471355837,
+      "entries": [
+        {
+          "amount_minor_units": -125679163,
+          "balance_minor_units": 374320837,
+          "category": "wages",
+          "description": "Weekly player wages",
+          "tick": 1
+        },
+        {
+          "amount_minor_units": 25035000,
+          "balance_minor_units": 399355837,
+          "category": "gate-and-commercial",
+          "description": "Matchday and commercial income",
+          "tick": 1
+        },
+        {
+          "amount_minor_units": 90000000,
+          "balance_minor_units": 489355837,
+          "category": "television-income",
+          "description": "Premier League television distribution",
+          "tick": 1
+        },
+        {
+          "amount_minor_units": -18000000,
+          "balance_minor_units": 471355837,
+          "category": "operating-costs",
+          "description": "Weekly operating costs",
+          "tick": 1
+        }
+      ],
+      "transfer_budget_minor_units": 500000000,
+      "wage_budget_minor_units": 1000000000,
+      "weekly_payroll_minor_units": 125679163,
+      "wage_variance_minor_units": 874320837,
+      "chairman_warning": null,
+      "computer_transfers": [
+        {
+          "from_club": "Sunderland",
+          "player_name": "Richard Russell",
+          "position": "Defensive midfield",
+          "to_club": "Celtic"
+        },
+        {
+          "from_club": "Hibernian",
+          "player_name": "Alan Millen",
+          "position": "Striker",
+          "to_club": "Spartak Moscow"
+        },
+        {
+          "from_club": "Eendracht Aalst",
+          "player_name": "Dennis V D Hoorn",
+          "position": "Left back",
+          "to_club": "Lazio"
+        }
+      ]
+    },
+    "completed_at": "2026-12-08T13:15:53.365653Z"
+  },
+  "first_decision_receipts": [
+    {
+      "schema_version": 1,
+      "family": "career-club-decision",
+      "account_id": 8,
+      "career_id": 1,
+      "operation_id": "00000000-0000-4000-8000-000000018004",
+      "intent_sha256": "ee8e051a83a4d27fd1cf0ddaf2d442bb96f96a69a264d484b75998bf34283493",
+      "expected_version": 4,
+      "result_version": 5,
+      "status": "completed",
+      "effect": {
+        "source_match_operation_id": "00000000-0000-4000-8000-000000018002",
+        "weekly_operation_id": "00000000-0000-4000-8000-000000018003",
+        "action": "renew",
+        "cash_before_minor_units": 471355837,
+        "cash_after_minor_units": 471355837,
+        "ledger_entries": [],
+        "expired_contract_count": 1,
+        "pending_academy_review_count": 1,
+        "player_key": 0,
+        "player_present": true,
+        "contract": {
+          "weekly_wage_minor_units": 6145833,
+          "expires_tick": 1,
+          "renewal_status": "rejected",
+          "renewal_attempts": 1,
+          "youth_contract": false
+        },
+        "contract_outcome": {
+          "status": "rejected",
+          "attempts": 1,
+          "attempts_remaining": 2,
+          "minimum_weekly_wage_minor_units": 9034374,
+          "minimum_signing_fee_minor_units": 58723431,
+          "agreed_weekly_wage_minor_units": null,
+          "agreed_contract_years": null,
+          "agreed_contract_games": null,
+          "message": "The player rejected the offer and has increased their demands.",
+          "player_name": "David Cech"
+        },
+        "trialist_key": null,
+        "trialist_present": null,
+        "trialist": null,
+        "new_player_key": null,
+        "academy_outcome": null
+      },
+      "completed_at": "2026-12-08T13:15:53.698269Z"
+    },
+    {
+      "schema_version": 1,
+      "family": "career-club-decision",
+      "account_id": 8,
+      "career_id": 1,
+      "operation_id": "00000000-0000-4000-8000-000000018005",
+      "intent_sha256": "7340a23291af93a23be5207a54f6f2370a3d0a401baa7ee771983f0356c70278",
+      "expected_version": 5,
+      "result_version": 6,
+      "status": "completed",
+      "effect": {
+        "source_match_operation_id": "00000000-0000-4000-8000-000000018002",
+        "weekly_operation_id": "00000000-0000-4000-8000-000000018003",
+        "action": "renew",
+        "cash_before_minor_units": 471355837,
+        "cash_after_minor_units": 412632406,
+        "ledger_entries": [
+          {
+            "amount_minor_units": -58723431,
+            "balance_minor_units": 412632406,
+            "category": "signing-on-fee",
+            "description": "Renewal signing-on fee for David Cech",
+            "tick": 1
+          }
+        ],
+        "expired_contract_count": 0,
+        "pending_academy_review_count": 1,
+        "player_key": 0,
+        "player_present": true,
+        "contract": {
+          "weekly_wage_minor_units": 9034374,
+          "expires_tick": 157,
+          "renewal_status": "agreed",
+          "renewal_attempts": 0,
+          "youth_contract": false
+        },
+        "contract_outcome": {
+          "status": "agreed",
+          "attempts": 2,
+          "attempts_remaining": 0,
+          "minimum_weekly_wage_minor_units": 9034374,
+          "minimum_signing_fee_minor_units": 58723431,
+          "agreed_weekly_wage_minor_units": 9034374,
+          "agreed_contract_years": 3,
+          "agreed_contract_games": 156,
+          "message": "The player has agreed a new contract.",
+          "player_name": "David Cech"
+        },
+        "trialist_key": null,
+        "trialist_present": null,
+        "trialist": null,
+        "new_player_key": null,
+        "academy_outcome": null
+      },
+      "completed_at": "2026-12-08T13:15:54.327773Z"
+    },
+    {
+      "schema_version": 1,
+      "family": "career-club-decision",
+      "account_id": 8,
+      "career_id": 1,
+      "operation_id": "00000000-0000-4000-8000-000000018006",
+      "intent_sha256": "44715991c3bebc24b4ef5081acd805986037075ceb2e55250fca0e2478b9bbcc",
+      "expected_version": 6,
+      "result_version": 7,
+      "status": "completed",
+      "effect": {
+        "source_match_operation_id": "00000000-0000-4000-8000-000000018002",
+        "weekly_operation_id": "00000000-0000-4000-8000-000000018003",
+        "action": "retain-trialist",
+        "cash_before_minor_units": 412632406,
+        "cash_after_minor_units": 412632406,
+        "ledger_entries": [],
+        "expired_contract_count": 0,
+        "pending_academy_review_count": 0,
+        "player_key": null,
+        "player_present": null,
+        "contract": null,
+        "contract_outcome": null,
+        "trialist_key": "open-trial-1-0",
+        "trialist_present": true,
+        "trialist": {
+          "trial_matches_remaining": 1,
+          "trial_matches_completed": 1,
+          "review_pending": false
+        },
+        "new_player_key": null,
+        "academy_outcome": "retained"
+      },
+      "completed_at": "2026-12-08T13:15:54.729186Z"
+    }
+  ],
+  "later_history": [
+    {
+      "receipt": {
+        "schema_version": 1,
+        "family": "career-match",
+        "account_id": 8,
+        "career_id": 1,
+        "operation_id": "00000000-abcd-4000-8000-000000200002",
+        "intent_sha256": "e89701dd3b18f39c2daf68c956d8be0ea0383c231cf39c7ff49f82f176ded8c2",
+        "expected_version": 7,
+        "result_version": 8,
+        "status": "completed",
+        "effect": {
+          "fixture_index": -3,
+          "fixture_date": "2026-07-18",
+          "competition": "Pre-season friendly",
+          "competition_round": 2,
+          "home_club_key": 75,
+          "away_club_key": 0,
+          "home_club": "Anderlecht",
+          "away_club": "My Club",
+          "home_goals": 0,
+          "away_goals": 2,
+          "penalties": null,
+          "engine_version": "spatial_v1",
+          "final_seed": 7732,
+          "report_version": 2,
+          "action_count": 31,
+          "action_ids_sha256": "cbda0bf981e31832851fba04a09e34bd367f3ae2a30e194fe09193b89501083e",
+          "report_identity_sha256": "750c7d54f26e230f047d297020f84b0097b932079eb343cc69b4cff03c407ed6"
+        },
+        "completed_at": "2026-12-08T13:15:58.358542Z"
+      },
+      "summary": {
+        "schema_version": 1,
+        "representation": "compact",
+        "account_id": 8,
+        "career_id": 1,
+        "operation_id": "00000000-abcd-4000-8000-000000200002",
+        "intent_sha256": "e89701dd3b18f39c2daf68c956d8be0ea0383c231cf39c7ff49f82f176ded8c2",
+        "expected_version": 7,
+        "result_version": 8,
+        "effect": {
+          "fixture_index": -3,
+          "fixture_date": "2026-07-18",
+          "competition": "Pre-season friendly",
+          "competition_round": 2,
+          "home_club_key": 75,
+          "away_club_key": 0,
+          "home_club": "Anderlecht",
+          "away_club": "My Club",
+          "home_goals": 0,
+          "away_goals": 2,
+          "penalties": null,
+          "engine_version": "spatial_v1",
+          "final_seed": 7732,
+          "report_version": 2,
+          "action_count": 31,
+          "action_ids_sha256": "cbda0bf981e31832851fba04a09e34bd367f3ae2a30e194fe09193b89501083e",
+          "report_identity_sha256": "750c7d54f26e230f047d297020f84b0097b932079eb343cc69b4cff03c407ed6"
+        },
+        "timeline": [
+          {
+            "action_id": "A001",
+            "minute": 3,
+            "commentary": "Anderlecht build through middle third."
+          },
+          {
+            "action_id": "A002",
+            "minute": 6,
+            "commentary": "Anderlecht build through attacking third."
+          },
+          {
+            "action_id": "A003",
+            "minute": 9,
+            "commentary": "Anderlecht build through attacking third."
+          },
+          {
+            "action_id": "A004",
+            "minute": 12,
+            "commentary": "Rui Deco scores for My Club after cross from the right!"
+          },
+          {
+            "action_id": "A005",
+            "minute": 18,
+            "commentary": "Anderlecht build through defensive third."
+          },
+          {
+            "action_id": "A006",
+            "minute": 21,
+            "commentary": "Luc Weber sends the effort just wide after passing interplay."
+          },
+          {
+            "action_id": "A007",
+            "minute": 24,
+            "commentary": "My Club build through attacking third."
+          },
+          {
+            "action_id": "A008",
+            "minute": 27,
+            "commentary": "David Sinclair scores for My Club after passing interplay!"
+          },
+          {
+            "action_id": "A009",
+            "minute": 33,
+            "commentary": "My Club build through defensive third."
+          },
+          {
+            "action_id": "A010",
+            "minute": 36,
+            "commentary": "Free kick to My Club."
+          },
+          {
+            "action_id": "A011",
+            "minute": 36,
+            "commentary": "Andreas Ballack stands over the free kick for My Club."
+          },
+          {
+            "action_id": "A012",
+            "minute": 39,
+            "commentary": "Anderlecht build through middle third."
+          },
+          {
+            "action_id": "A013",
+            "minute": 42,
+            "commentary": "Anderlecht build through attacking third."
+          },
+          {
+            "action_id": "A014",
+            "minute": 45,
+            "commentary": "The referee brings this passage to a close."
+          },
+          {
+            "action_id": "A015",
+            "minute": 48,
+            "commentary": "Jan Haagdoren forces a fine save after run and shot."
+          },
+          {
+            "action_id": "A016",
+            "minute": 51,
+            "commentary": "Anderlecht build through middle third."
+          },
+          {
+            "action_id": "A017",
+            "minute": 54,
+            "commentary": "Richard Cole goes into the book."
+          },
+          {
+            "action_id": "A018",
+            "minute": 57,
+            "commentary": "Anderlecht build through penalty area."
+          },
+          {
+            "action_id": "A019",
+            "minute": 61,
+            "commentary": "Anderlecht change their approach."
+          },
+          {
+            "action_id": "A020",
+            "minute": 63,
+            "commentary": "Anderlecht build through defensive third."
+          },
+          {
+            "action_id": "A021",
+            "minute": 65,
+            "commentary": "Anderlecht make a substitution."
+          },
+          {
+            "action_id": "A022",
+            "minute": 66,
+            "commentary": "Philippe Maes goes into the book."
+          },
+          {
+            "action_id": "A023",
+            "minute": 69,
+            "commentary": "Free kick to Anderlecht."
+          },
+          {
+            "action_id": "A024",
+            "minute": 69,
+            "commentary": "Jan Degryse stands over the free kick for Anderlecht."
+          },
+          {
+            "action_id": "A025",
+            "minute": 72,
+            "commentary": "Free kick to Anderlecht."
+          },
+          {
+            "action_id": "A026",
+            "minute": 72,
+            "commentary": "Jan Degryse stands over the free kick for Anderlecht."
+          },
+          {
+            "action_id": "A027",
+            "minute": 78,
+            "commentary": "Anderlecht build through middle third."
+          },
+          {
+            "action_id": "A028",
+            "minute": 81,
+            "commentary": "My Club build through attacking third."
+          },
+          {
+            "action_id": "A029",
+            "minute": 84,
+            "commentary": "My Club build through penalty area."
+          },
+          {
+            "action_id": "A030",
+            "minute": 87,
+            "commentary": "Anderlecht build through defensive third."
+          },
+          {
+            "action_id": "A031",
+            "minute": 90,
+            "commentary": "The referee brings this passage to a close."
+          }
+        ]
+      },
+      "weekly": {
+        "schema_version": 1,
+        "family": "career-weekly-accounts",
+        "account_id": 8,
+        "career_id": 1,
+        "operation_id": "00000000-abcd-4000-8000-000000200003",
+        "intent_sha256": "05f964d98a4da426368683ed4a1fb223c177faa6907cc0f2b2c3d835eef3e94b",
+        "expected_version": 8,
+        "result_version": 9,
+        "status": "completed",
+        "effect": {
+          "source_match_operation_id": "00000000-abcd-4000-8000-000000200002",
+          "opening_market_tick": 1,
+          "closing_market_tick": 2,
+          "opening_balance_minor_units": 412632406,
+          "closing_balance_minor_units": 381099702,
+          "entries": [
+            {
+              "amount_minor_units": -128567704,
+              "balance_minor_units": 284064702,
+              "category": "wages",
+              "description": "Weekly player wages",
+              "tick": 2
+            },
+            {
+              "amount_minor_units": 25035000,
+              "balance_minor_units": 309099702,
+              "category": "gate-and-commercial",
+              "description": "Matchday and commercial income",
+              "tick": 2
+            },
+            {
+              "amount_minor_units": 90000000,
+              "balance_minor_units": 399099702,
+              "category": "television-income",
+              "description": "Premier League television distribution",
+              "tick": 2
+            },
+            {
+              "amount_minor_units": -18000000,
+              "balance_minor_units": 381099702,
+              "category": "operating-costs",
+              "description": "Weekly operating costs",
+              "tick": 2
+            }
+          ],
+          "transfer_budget_minor_units": 441276569,
+          "wage_budget_minor_units": 1000000000,
+          "weekly_payroll_minor_units": 128567704,
+          "wage_variance_minor_units": 871432296,
+          "chairman_warning": null,
+          "computer_transfers": [
+            {
+              "from_club": "Wimbledon",
+              "player_name": "Paul Earle",
+              "position": "Left midfield",
+              "to_club": "Manchester Utd"
+            }
+          ]
+        },
+        "completed_at": "2026-12-08T13:15:59.450968Z"
+      },
+      "public_expected": {
+        "home_club_key": 75,
+        "away_club_key": 0,
+        "home_club": "Anderlecht",
+        "away_club": "My Club",
+        "fixture_date": "2026-07-18"
+      },
+      "original_full_response_canonical_json_sha256": "311657805ea50282d770d6bad457db7576e7a9599137212605eeb1a51db08987",
+      "original_command_sha256": "0eb8c7dc8cf151645c038c7e2f0a5e16b310daaa05f6719f39849b271cfeb70e"
+    },
+    {
+      "receipt": {
+        "schema_version": 1,
+        "family": "career-match",
+        "account_id": 8,
+        "career_id": 1,
+        "operation_id": "00000000-abcd-4000-8000-000000200005",
+        "intent_sha256": "2fe2f84b6c979973f252475ea32d75fd03147a23b96af99b15578bfe808c1533",
+        "expected_version": 10,
+        "result_version": 11,
+        "status": "completed",
+        "effect": {
+          "fixture_index": -2,
+          "fixture_date": "2026-07-25",
+          "competition": "Pre-season friendly",
+          "competition_round": 3,
+          "home_club_key": 0,
+          "away_club_key": 52,
+          "home_club": "My Club",
+          "away_club": "Q.P.R",
+          "home_goals": 2,
+          "away_goals": 1,
+          "penalties": null,
+          "engine_version": "spatial_v1",
+          "final_seed": 20437,
+          "report_version": 2,
+          "action_count": 30,
+          "action_ids_sha256": "c76f66f17fada1ae8d4c6cd1c23be3454ee2311919f0ce4a97447dc6ef8f06f1",
+          "report_identity_sha256": "732359724b32c611e9d39ad58788d71361f6cc6098b9c8475ba0befd5bab4d2e"
+        },
+        "completed_at": "2026-12-08T13:16:02.941274Z"
+      },
+      "summary": {
+        "schema_version": 1,
+        "representation": "compact",
+        "account_id": 8,
+        "career_id": 1,
+        "operation_id": "00000000-abcd-4000-8000-000000200005",
+        "intent_sha256": "2fe2f84b6c979973f252475ea32d75fd03147a23b96af99b15578bfe808c1533",
+        "expected_version": 10,
+        "result_version": 11,
+        "effect": {
+          "fixture_index": -2,
+          "fixture_date": "2026-07-25",
+          "competition": "Pre-season friendly",
+          "competition_round": 3,
+          "home_club_key": 0,
+          "away_club_key": 52,
+          "home_club": "My Club",
+          "away_club": "Q.P.R",
+          "home_goals": 2,
+          "away_goals": 1,
+          "penalties": null,
+          "engine_version": "spatial_v1",
+          "final_seed": 20437,
+          "report_version": 2,
+          "action_count": 30,
+          "action_ids_sha256": "c76f66f17fada1ae8d4c6cd1c23be3454ee2311919f0ce4a97447dc6ef8f06f1",
+          "report_identity_sha256": "732359724b32c611e9d39ad58788d71361f6cc6098b9c8475ba0befd5bab4d2e"
+        },
+        "timeline": [
+          {
+            "action_id": "A001",
+            "minute": 3,
+            "commentary": "Richard Penrice's effort is blocked after cross from the left."
+          },
+          {
+            "action_id": "A002",
+            "minute": 6,
+            "commentary": "Corner to Q.P.R."
+          },
+          {
+            "action_id": "A003",
+            "minute": 9,
+            "commentary": "Richard Cole scores for My Club after passing interplay!"
+          },
+          {
+            "action_id": "A004",
+            "minute": 12,
+            "commentary": "Q.P.R build through middle third."
+          },
+          {
+            "action_id": "A005",
+            "minute": 18,
+            "commentary": "My Club build through attacking third."
+          },
+          {
+            "action_id": "A006",
+            "minute": 21,
+            "commentary": "Ibrahim Drogba scores for My Club after passing interplay!"
+          },
+          {
+            "action_id": "A007",
+            "minute": 24,
+            "commentary": "Lars Mikkel sends the effort over the bar from the penalty spot."
+          },
+          {
+            "action_id": "A008",
+            "minute": 27,
+            "commentary": "Ibrahim Drogba's effort is blocked after direct free kick from the centre."
+          },
+          {
+            "action_id": "A009",
+            "minute": 33,
+            "commentary": "Corner to My Club."
+          },
+          {
+            "action_id": "A010",
+            "minute": 36,
+            "commentary": "My Club build through defensive third."
+          },
+          {
+            "action_id": "A011",
+            "minute": 39,
+            "commentary": "Richard Penrice scores for Q.P.R after central combination and shot!"
+          },
+          {
+            "action_id": "A012",
+            "minute": 42,
+            "commentary": "Q.P.R build through attacking third."
+          },
+          {
+            "action_id": "A013",
+            "minute": 45,
+            "commentary": "The referee brings this passage to a close."
+          },
+          {
+            "action_id": "A014",
+            "minute": 48,
+            "commentary": "Free kick to My Club."
+          },
+          {
+            "action_id": "A015",
+            "minute": 48,
+            "commentary": "Ibrahim Drogba stands over the free kick for My Club."
+          },
+          {
+            "action_id": "A016",
+            "minute": 51,
+            "commentary": "Q.P.R build through middle third."
+          },
+          {
+            "action_id": "A017",
+            "minute": 54,
+            "commentary": "Richard Hayter's effort is blocked after passing interplay."
+          },
+          {
+            "action_id": "A018",
+            "minute": 57,
+            "commentary": "My Club build through middle third."
+          },
+          {
+            "action_id": "A019",
+            "minute": 61,
+            "commentary": "Q.P.R change their approach."
+          },
+          {
+            "action_id": "A020",
+            "minute": 63,
+            "commentary": "Ibrahim Drogba forces a fine save after run and shot."
+          },
+          {
+            "action_id": "A021",
+            "minute": 65,
+            "commentary": "Q.P.R make a substitution."
+          },
+          {
+            "action_id": "A022",
+            "minute": 66,
+            "commentary": "Ibrahim Drogba's effort is blocked after central combination and run."
+          },
+          {
+            "action_id": "A023",
+            "minute": 69,
+            "commentary": "My Club are caught offside."
+          },
+          {
+            "action_id": "A024",
+            "minute": 72,
+            "commentary": "Richard Hayter sends the effort just wide after central combination and shot."
+          },
+          {
+            "action_id": "A025",
+            "minute": 78,
+            "commentary": "Q.P.R build through attacking third."
+          },
+          {
+            "action_id": "A026",
+            "minute": 81,
+            "commentary": "Free kick to Q.P.R."
+          },
+          {
+            "action_id": "A027",
+            "minute": 81,
+            "commentary": "David Brevett stands over the free kick for Q.P.R."
+          },
+          {
+            "action_id": "A028",
+            "minute": 84,
+            "commentary": "Q.P.R build through penalty area."
+          },
+          {
+            "action_id": "A029",
+            "minute": 87,
+            "commentary": "Marco Dykstra forces a fine save after cross from the left."
+          },
+          {
+            "action_id": "A030",
+            "minute": 90,
+            "commentary": "The referee brings this passage to a close."
+          }
+        ]
+      },
+      "weekly": {
+        "schema_version": 1,
+        "family": "career-weekly-accounts",
+        "account_id": 8,
+        "career_id": 1,
+        "operation_id": "00000000-abcd-4000-8000-000000200006",
+        "intent_sha256": "1b7c655506b87264cbc4d2c32a90638ba5fa9c52fbca4c261ff9fc1b9491edc4",
+        "expected_version": 11,
+        "result_version": 12,
+        "status": "completed",
+        "effect": {
+          "source_match_operation_id": "00000000-abcd-4000-8000-000000200005",
+          "opening_market_tick": 2,
+          "closing_market_tick": 3,
+          "opening_balance_minor_units": 381099702,
+          "closing_balance_minor_units": 349566998,
+          "entries": [
+            {
+              "amount_minor_units": -128567704,
+              "balance_minor_units": 252531998,
+              "category": "wages",
+              "description": "Weekly player wages",
+              "tick": 3
+            },
+            {
+              "amount_minor_units": 25035000,
+              "balance_minor_units": 277566998,
+              "category": "gate-and-commercial",
+              "description": "Matchday and commercial income",
+              "tick": 3
+            },
+            {
+              "amount_minor_units": 90000000,
+              "balance_minor_units": 367566998,
+              "category": "television-income",
+              "description": "Premier League television distribution",
+              "tick": 3
+            },
+            {
+              "amount_minor_units": -18000000,
+              "balance_minor_units": 349566998,
+              "category": "operating-costs",
+              "description": "Weekly operating costs",
+              "tick": 3
+            }
+          ],
+          "transfer_budget_minor_units": 441276569,
+          "wage_budget_minor_units": 1000000000,
+          "weekly_payroll_minor_units": 128567704,
+          "wage_variance_minor_units": 871432296,
+          "chairman_warning": null,
+          "computer_transfers": [
+            {
+              "from_club": "Omonia Nicosia",
+              "player_name": "Nicos Charitou",
+              "position": "Goalkeeper",
+              "to_club": "Middlesbro"
+            },
+            {
+              "from_club": "Chesterfield",
+              "player_name": "David Beasley",
+              "position": "Goalkeeper",
+              "to_club": "Reading"
+            },
+            {
+              "from_club": "Guimaraes",
+              "player_name": "Luis Carlos",
+              "position": "Goalkeeper",
+              "to_club": "Celtic"
+            }
+          ]
+        },
+        "completed_at": "2026-12-08T13:16:04.307299Z"
+      },
+      "public_expected": {
+        "home_club_key": 0,
+        "away_club_key": 52,
+        "home_club": "My Club",
+        "away_club": "Q.P.R",
+        "fixture_date": "2026-07-25"
+      },
+      "original_full_response_canonical_json_sha256": "2475788ac1b239ab7738c72e4b7fe2a879126270d1eeb172d990c1b97ba6af1a",
+      "original_command_sha256": "f55d895727b16aa4f7f6b06a185159928efaa7ce7cd9bbdc889d30033c746d92"
+    }
+  ],
+  "second_release_receipt": {
+    "schema_version": 1,
+    "family": "career-club-decision",
+    "account_id": 8,
+    "career_id": 1,
+    "operation_id": "00000000-abcd-4000-8000-000000200004",
+    "intent_sha256": "77b646b5bf4ea1bf7f9d6370b740264bcb040e909a5532f0f53e7bc8b3f7f917",
+    "expected_version": 9,
+    "result_version": 10,
+    "status": "completed",
+    "effect": {
+      "source_match_operation_id": "00000000-abcd-4000-8000-000000200002",
+      "weekly_operation_id": "00000000-abcd-4000-8000-000000200003",
+      "action": "release-trialist",
+      "cash_before_minor_units": 381099702,
+      "cash_after_minor_units": 381099702,
+      "ledger_entries": [],
+      "expired_contract_count": 0,
+      "pending_academy_review_count": 0,
+      "player_key": null,
+      "player_present": null,
+      "contract": null,
+      "contract_outcome": null,
+      "trialist_key": "open-trial-1-0",
+      "trialist_present": false,
+      "trialist": null,
+      "new_player_key": null,
+      "academy_outcome": "released"
+    },
+    "completed_at": "2026-12-08T13:16:00.761832Z"
+  },
+  "second_metrics": {
+    "frame_count": 482,
+    "action_count": 31,
+    "report_identity_sha256": "750c7d54f26e230f047d297020f84b0097b932079eb343cc69b4cff03c407ed6"
+  },
+  "third_metrics": {
+    "frame_count": 495,
+    "action_count": 30,
+    "report_identity_sha256": "732359724b32c611e9d39ad58788d71361f6cc6098b9c8475ba0befd5bab4d2e"
+  },
+  "read_and_replay_domain_hash_comparisons_passed": true,
+  "final_effects": {
+    "account_id": 8,
+    "account_state": "active",
+    "email_null": true,
+    "password_null": true,
+    "identity_count": 1,
+    "balance": 499,
+    "careers": [
+      {
+        "id": 1,
+        "version": 12
+      }
+    ],
+    "grants": [
+      {
+        "amount": 500,
+        "balance_after": 500
+      }
+    ],
+    "rows_sha256": {
+      "users": "7d73f929fb136cbadd0f5fb68c1383599af4f2220b40a84fc30d2bdce907b04d",
+      "apple_identities": "7e82c7a6f2941994df990701c91fde1aad0c97edab341335d72ffdaccca24099",
+      "credit_wallets": "47fb464cd4e3bad22f882e7d866b452005ac4d83babf59d7f7ded2e462506b4b",
+      "credit_ledger": "d0284f82f3b75ead2d40b5b9f28bc8b36cf51dd9f3fc1c72548b851a0a293e02",
+      "careers": "334d7e443b056583c589a781dda92c8b520c245581c9d6cfe97f48405786966e",
+      "career_snapshots": "33fbbbaa1665effcb035c8103a37378faf38a5fee8b0e2966d0ee297ee7d3cac",
+      "career_heads": "fae116a223783ab527aff3c9dc71feda32f9cc3738d134d1bf2042eff2327bf0"
+    }
+  },
+  "source_provenance": {
+    "backend_revision": "0317b7c74a33a9122daab969e173130aba3d3707",
+    "installed_packages_verified": 120,
+    "runtime_sha256": {
+      "backend/app/Application/Careers/CareerService.php": "08ef418bc9f23ebc267c3c7243610b22754a8e6f866343c45994b8dbc982a5bb",
+      "backend/app/Application/Careers/ClubDecisionConflict.php": "4e78c7542700b2c809f188c39bbf264a1a915628a15433938e98e8baac69dedd",
+      "backend/app/Application/Careers/ClubDecisionReceiptService.php": "b879c569592b2aa770079f31f0107d000a4bc926fe8d472608a556016797a7ff",
+      "backend/app/Application/Careers/ClubDecisionService.php": "243d3808fad9623103f1e6f7372cb44b0c531743f3af1f1d8a868ec5caa34b1a",
+      "backend/app/Application/Careers/CompleteSeasonService.php": "ea7a5000f3f26bc807a9dc70c0657e49d1aaf1fa39abc4f1a02b3f9f06380d2f",
+      "backend/app/Application/Careers/EconomyService.php": "4f9c3ba76c71d268f1ef83112a935c348c3bb6bcaa611b9e48a186ca5fc64414",
+      "backend/app/Application/Careers/LiveMatchManagementService.php": "45ee5abd6560d340b27761cdcd75cef79b4a7da73a6479efa1ae725c18e48832",
+      "backend/app/Application/Careers/LivingCareerService.php": "1b3085615b2fd9b254b0f6c973fc1a4bb43948fdf1b6a47fb9679f088649580a",
+      "backend/app/Application/Careers/MatchOperationConflict.php": "2ce4204ab17a9121ad23009820460cf10e96a82d95c28c8496d118a62268f5f2",
+      "backend/app/Application/Careers/MatchReceiptService.php": "5ee823678d944b780adc9e269ccfe32b82b006d8aa6bc4b1df9cf1f8a0c9da13",
+      "backend/app/Application/Careers/MatchSummaryService.php": "8e99408a3eb3d476fd519c40f0ad644c3a155a6ecb6e097b1185855f75e13b8c",
+      "backend/app/Application/Careers/NextFriendlyAdmission.php": "86513fd4ae4073dfaa6de0f7933c93878f9bdf26f24d9b2185bd53062f604d22",
+      "backend/app/Application/Careers/PlayMatchService.php": "04830411a9a55cb2edf1d9b0702ce08fcebd451b00f445f74ab9e432ecf83c7e",
+      "backend/app/Application/Careers/SnapshotService.php": "d5a4b1b4059c45c7b08367f0e3cb633cb3e3186b768b80d4f5e2bbce1ddf178b",
+      "backend/app/Application/Careers/WeeklyAccountsConflict.php": "fc13514969a0293818bed4a6b654c66ee4ce0891e0a7d54c4d82b1c2b6919556",
+      "backend/app/Application/Careers/WeeklyAccountsReceiptService.php": "9c2a6d85e3f675aa57eecf59f840ac1f7ee66d4944b24cb6a6d8913ed5422649",
+      "backend/app/Application/Careers/WeeklyAccountsService.php": "ccaafe624a296d0ac29bc71bc7840d31bf5b90178a4a462468c4e945b26d7848",
+      "backend/app/Domain/Football/ChairmanContribution.php": "e54fea1d11662586fe4571b473838063de9999f22976deac94f0a98e83fdcbed",
+      "backend/app/Domain/Football/ChairmanProfile.php": "136318d586b5bc3d34bad7b1812c5a7e5f251eb195699ccf0bd3ee9b1eff8fbc",
+      "backend/app/Domain/Football/ClubColourResolver.php": "4ea745dd31c919d62cc036eae1d0212761e701f7cb5f59078ca490d98d64a1da",
+      "backend/app/Domain/Football/ClubCountry.php": "74b7b027d59369055ee970f4b9762c418a7146cfea73cb40e2d9ad41607a8828",
+      "backend/app/Domain/Football/ClubDecisionIntent.php": "252afda444b1025c35ff32c0d92d9eeaf6f431bc1e2f465cd9f882efd4a42275",
+      "backend/app/Domain/Football/ClubDecisionProjection.php": "7b6441cfa30aff32c812c7be1c74d0d462d8dbcc9facfe8705700e63ddd8aef9",
+      "backend/app/Domain/Football/ClubFinancialPackage.php": "477bf4e2ab625e0a9e2ec90ef8a7de6b3e8959095bfc8a0bf179eb9a590c8819",
+      "backend/app/Domain/Football/ClubOverdraft.php": "b785a2a11e4d7a213db52b909aad63a95a5d64ff016f64a7d1e52653c8a436d9",
+      "backend/app/Domain/Football/ClubRecords.php": "6fd1c23d14bd038f4d06287cd6323ac3942ce7d5a541ffdf3fbd9d9903ff534f",
+      "backend/app/Domain/Football/ClubReputation.php": "6ffbd40e0f402f6a4220dcf8404b2d22fa7cc773621e192b4c4c8dc8e9d2057c",
+      "backend/app/Domain/Football/CommandResult.php": "19b1b52b81a15a81a8b5b1e81e6b1b25422228ce5d03ac5a3ebed5b02226e557",
+      "backend/app/Domain/Football/ComputerTransferMarket.php": "f6b4621c502e71ed3eadde8f46f18deaaf2279b6d0be1816677974af4b7c896e",
+      "backend/app/Domain/Football/ContractClock.php": "8d416e7e82957a89454689c5222ecfc1ee494f2b0c535a67c197cebf29fa6551",
+      "backend/app/Domain/Football/CountryCatalog.php": "beae980ec160ce749da61fa4e09d79807c09189c013f4857996d8357250b9af5",
+      "backend/app/Domain/Football/CupScheduler.php": "abaaa63d45d634bd2dfe97e1942fb5378e5efb1b52f39f7150a508ef4d156b68",
+      "backend/app/Domain/Football/DomainEvent.php": "631d3ff4c800d270f2b391fae232b70e5160ffbf6921ac700613907dfb150423",
+      "backend/app/Domain/Football/EuropeanCompetitionScheduler.php": "e2205f20ebe99ad556fa6434516eba667ab6dbcd5f3360661c374df66bac740d",
+      "backend/app/Domain/Football/FormationRoles.php": "69376ffefde50c8fb9d6fce60429b9cc85c6f98e36c9d7d160a544392d68a037",
+      "backend/app/Domain/Football/HumanSquad.php": "fce0c6d55f8d90e9feffea06896d0096e7f1ba937299af15ba540397ab816668",
+      "backend/app/Domain/Football/IncomingTransferInterest.php": "09abc0fe6b49ae8aa165bc5ffc2b5f49eb887fd4d2af5e705e211b8bfabe6ed3",
+      "backend/app/Domain/Football/InternationalDuty.php": "2a333bab3c7d0b17b4d310a75a374787d1271982126a4afc706a3a2e806fa127",
+      "backend/app/Domain/Football/Journeyman.php": "7604097ed09819bfa892647823de43a0714b3d62ddd88233bfe8f42a8307401c",
+      "backend/app/Domain/Football/LeagueTableRanking.php": "a83ce50c651d7d993a8b294409535a964a5c33c8ba1696b70a5dfee44a04df6f",
+      "backend/app/Domain/Football/LineupValidator.php": "4a657d646319b7fb91b4e33f38afba3d08414ccba27a39ce399ce922a0943574",
+      "backend/app/Domain/Football/LivingCareerEngine.php": "133975d561ae83bc030224a6fd812192bb133783a0c682e4d0152f9efbb3642f",
+      "backend/app/Domain/Football/ManagerProfile.php": "91ee24ed370564613ff6af132ef3ed0ceec9e3b16672b932b2be0cc477e2d8c3",
+      "backend/app/Domain/Football/Match/ActionSelector.php": "e2be68d6f52321c4f2047866080dbe386f10b2e4613d257a339e6455fec59ed6",
+      "backend/app/Domain/Football/Match/AttemptOutcome.php": "96ce1933e4b01f8c07a4a28370610b77942e0b514635daa101b5e97c3167b552",
+      "backend/app/Domain/Football/Match/AttemptResolver.php": "a7c0a99e15b1e73a47d1259abf7c103a82ab55eede36317f19a18379d51490cc",
+      "backend/app/Domain/Football/Match/BallState.php": "356239600c258fe190445172ef17dd2b069de1dc24f278bbc1439ec503ed28f7",
+      "backend/app/Domain/Football/Match/ContestResolver.php": "e4392fd440ff7a42d87c7520c7dd6944370bdb9efd809013313d4c5cee631c44",
+      "backend/app/Domain/Football/Match/DisciplineResolver.php": "d6206baef3cd4392bf0594dc329950cc74593d324f07d688cc60068a2a00e4a2",
+      "backend/app/Domain/Football/Match/FormationShape.php": "0d95d91c15db6a02ac89110178b4616e0b0a1ddc330f1daf984de0d62a347c2b",
+      "backend/app/Domain/Football/Match/FriendlyReportIdentity.php": "a5042dba14b9e062f8e31dce8a4cd850612c9b96ad715ddd1217d9dd05747331",
+      "backend/app/Domain/Football/Match/GoalChancePositioner.php": "aa01d2d63cb2551efd2fc646c6d2ab5887998cdbfd815e17dc160053c150448e",
+      "backend/app/Domain/Football/Match/GoalPatternResolver.php": "9adf6f9cfe8178f323b8c7cb9ec1624f8a11ae428a43c2c81819b8939c4fabd7",
+      "backend/app/Domain/Football/Match/GoalSequencePlanner.php": "0459d934f3f57ad5548129edf0ee3cec2f58bfbfc6c2d6ef935a4eaa08e44f54",
+      "backend/app/Domain/Football/Match/GoalType.php": "6ae325932200583edbc295bb7a7300a9c7f09ae122c2cc39a3c78a4cc63f231f",
+      "backend/app/Domain/Football/Match/Legacy/LegacyAbilityCalculator.php": "b29607ec6173d974e025c80a5d0d88dea48f27f19f54dd4ddd2d93f2e04ece70",
+      "backend/app/Domain/Football/Match/Legacy/LegacyLookupTables.php": "54dd768284885801e3ba58a4ec1bc31badd95589dd6c0d8560bdabe86b042ba3",
+      "backend/app/Domain/Football/Match/LegacyReconstructedMatch.php": "5b365e359a2230b73dfb0c3f2ce9c79c1a5cc6e6eb6e4146f2ede2ccc347e19b",
+      "backend/app/Domain/Football/Match/LivePlayer.php": "55e9eae1dad942800895657a766d860f7fb11305e8c77bfb910483a92976921e",
+      "backend/app/Domain/Football/Match/ManMarkingAssignments.php": "a0a18283bcf927681f8b34747e73b7c67c11b9e6b926c1ab2cf2550cb0a457af",
+      "backend/app/Domain/Football/Match/MatchClock.php": "762b697244835557dd7a870a50886842902338ab1fc34fd1f7d7b5bbe9173e9b",
+      "backend/app/Domain/Football/Match/MatchEvent.php": "c2bac924ddaee3626d10c0a6b1bfa6880e6e24022fd6bb340c69cc929566f8ee",
+      "backend/app/Domain/Football/Match/MatchIntentCanonicalizer.php": "c0c850d5fb3a67d0848e81dfd42846e00400d645b1f6bb85f298642029acb9de",
+      "backend/app/Domain/Football/Match/MatchReportIdentity.php": "2b0866e5ac2ae71a7aae81a5808877a98de47c142e1a7c99c8820cbefb70a27f",
+      "backend/app/Domain/Football/Match/MatchResult.php": "7ff773551288f0ab9ec55ddf448da395be4ae855579478edd911c734d96d28c1",
+      "backend/app/Domain/Football/Match/MatchSimulator.php": "b87b9d7a376d9bcd08dc714f4dd16e255a1e1fa2cb409ae80405dbea5692e930",
+      "backend/app/Domain/Football/Match/MatchState.php": "516b093a76b4b3b0388c9bd97e4a6084a80d46f52081c56ca1e874d1ecce1423",
+      "backend/app/Domain/Football/Match/MovementResolver.php": "e49bd3bcd174154027e4a8602216c266de92ef3f48d971229d90771653ada0fa",
+      "backend/app/Domain/Football/Match/OpenPlayAction.php": "075c004e09345e84776a26debe6ccca37eaf76d1edcafefe0e5cf147b5fa61f7",
+      "backend/app/Domain/Football/Match/Pitch.php": "94b1cea26c7aa755d480dab1d6cc5cff8b88b69c4bfeb66bc6a07da7cf080e05",
+      "backend/app/Domain/Football/Match/PlayerActionState.php": "10a7b33be8b0d7dbaabcd7cdd1aff366e32d6dd8b4e11c749ef8443b69940a49",
+      "backend/app/Domain/Football/Match/PostMatchDevelopment.php": "40d8fa0fda3eceeb7e86bd909295c0bacc42d420be659cc9b4bc03c546782359",
+      "backend/app/Domain/Football/Match/RestartResolver.php": "bfd60f1ab9fdc743dcc4f0b9a87778272eda5e71bb8e1747867154375aa08acf",
+      "backend/app/Domain/Football/Match/RestartType.php": "48bdf4448fe486754d23a2fba49ca3e4e931ac7502f474d0669280bc9dd0a9bd",
+      "backend/app/Domain/Football/Match/SpatialMatchEngine.php": "7ded134f560079805c599234ab4c0f173c5a25aa8a0bb9a429c0eda4ea0f6c0c",
+      "backend/app/Domain/Football/Match/SpatialPlayerState.php": "806da36779499b88d85660d5b00b4760da2577ea7f6acf792ca280f255d0eaa4",
+      "backend/app/Domain/Football/Match/SpatialPossessionResolver.php": "a593acbf6c38f4e6a43b4d7b4ef0ff64787134058f0f018b9d0d5fbe6422b273",
+      "backend/app/Domain/Football/Match/StadiumPresentation.php": "f65c7cdcce99bcfcc71395ebdae0f0ff0508528f7567e1884143ef4a8073a2a0",
+      "backend/app/Domain/Football/Match/TacticalPositioning.php": "44948b0f338d08a1c401b2edb54bbe2063aa04ef402903a3f1e8af0f0c6d8fee",
+      "backend/app/Domain/Football/MatchEconomics.php": "1fd43d2888b22693d5e32701bb0ced5b7a5f9d24df9cdd2ebffac11091ba52fe",
+      "backend/app/Domain/Football/MatchEngine.php": "95b82ddc362a0282f28f8bbac3ed5284261bd71b73677b53279c360eb137cf4c",
+      "backend/app/Domain/Football/NewSeasonTransferAllocation.php": "afe776ff0be304e09577657f9a324aa71d81de9cfc4af8a590ed1845c1956560",
+      "backend/app/Domain/Football/PlayerAttributes.php": "5fd45fdeec1aed3dd98be13692923ffc1fb15e8b711d58c540646ffe63f3235c",
+      "backend/app/Domain/Football/PlayerCountryGenerator.php": "cd631d390adee1f1dbcf6a81affb224228f106f28aa114f41424307db312a72b",
+      "backend/app/Domain/Football/PlayerDevelopmentPlans.php": "c4cbe584a725c228f9ad366501219358703426c56abbf29d5676739f26d7b5a7",
+      "backend/app/Domain/Football/PlayerFitness.php": "77b924a2d710058c84a6d25e18da1d33a455e4662851ebb404e8dff4f05cf076",
+      "backend/app/Domain/Football/PlayerInfluence.php": "c1b85c23936755579184606e8e91f1a2841a23f74a1b8d9a87475de52cfcb35c",
+      "backend/app/Domain/Football/PlayerMatchRating.php": "7e1404e8d7baaeea4e98d250f06b16aca6cb5c988988946327e2c6395dc24e91",
+      "backend/app/Domain/Football/PlayerProficiency.php": "09cd170236d95eb42c53671cc6c6b82192096fcd585c7f725572c9240cbd590d",
+      "backend/app/Domain/Football/PlayerScoutReport.php": "995d99d2c7a7ce5365fce97d05214265e473374b078ec29531d3f86ee21c0496",
+      "backend/app/Domain/Football/PlayerSkill.php": "0f2ada1362b30e894a849360e5cf9e56ef87a3d4e9a5e0c1e148e30a42eb5c2c",
+      "backend/app/Domain/Football/PlayerSkillProfile.php": "35a84d84a660905a67e084049eb19b82ff409f961436137f78a2f204e70ade08",
+      "backend/app/Domain/Football/PlayerValuation.php": "5729ca756b3e7095aa41e59d35802617306472bda2b7788c34e4a305f5ca060a",
+      "backend/app/Domain/Football/PlayerWage.php": "61ad1f8ee5773fc08d3d9d8dc7fb05e3fd33e4a5009d848fb9a0f1ca94203a23",
+      "backend/app/Domain/Football/Position.php": "8d48907bd7c379c37fa915f37fece98855698b9382bf506dedeeec2073601444",
+      "backend/app/Domain/Football/PositionSuitability.php": "416e9a4f3c072a77daf9297f2dec5e3e7c7c4cf49fc5bd110754748b0de56321",
+      "backend/app/Domain/Football/PreferredFoot.php": "76f6ca946f5cc1fb1446ef012cd5cf045fb2a635fd13468529d987ba8f73141f",
+      "backend/app/Domain/Football/SeasonEngine.php": "e52cffff0ed3fcd1c3fc215048c725f6978a81409918fda67bac5beccdadfbd8",
+      "backend/app/Domain/Football/SeasonMovement.php": "8c78dd6ba3c85d3791113ddcc738e6a0ad14ec978416243f690440eb8120fc3e",
+      "backend/app/Domain/Football/SeasonNarrative.php": "60c228bdb87b52ced56e447e3da05a34ec367667dda8fd9304447b295ba1a96f",
+      "backend/app/Domain/Football/SeasonSimulator.php": "3488caab74c9c50073ec890c807007a3b9b965cdc24e29442e445a83d0443c84",
+      "backend/app/Domain/Football/SeededRandom.php": "077744ccf94c7574e382305506dde2de770b3e01eb5cb3c72c591d59302cb6b8",
+      "backend/app/Domain/Football/SquadConfidence.php": "0b509e4fc7dfeef461b63d6680d6b9884b6c061f531620ced29ee385627b1137",
+      "backend/app/Domain/Football/TeamStrengthCalculator.php": "1e4d23b941eb54901d0748a574183cce46e80f75037807b8f1dfeaba2c424355",
+      "backend/app/Domain/Football/TeamTactics.php": "03bb693c3eb02e665928a9c590f64293bdb8cf9693edc22fe1d99de81c0ab7a3",
+      "backend/app/Domain/Football/TimelineProjector.php": "78f77172d1b72d97fcfbd7f312f2cd2595c593acdc0f22ea63980c4bf6424611",
+      "backend/app/Domain/Football/TransferAskingPrice.php": "8fffbed109951475645aa115ab36c96c8518ca967e328583695b0757affa707a",
+      "backend/app/Domain/Football/TransferDestination.php": "1066c2a4468936e7821b33dce83cfda3534ad24cbb30ee41d4de2d0e1fbaddf9",
+      "backend/app/Domain/Football/TwoLegTie.php": "f156d27092ce9b8b3dc7f2b28aed7eb7ba85beafa23c69a4f11a7b34c9c6ae65",
+      "backend/app/Domain/Football/Value/ClubId.php": "0fe740d92bedafe73c5daaa88b88122c981e5b652b0e080593b277ddb3f034bb",
+      "backend/app/Domain/Football/Value/GameWeek.php": "0c48427f64acae8c45fdc32b9493cc8634079cd0aed12e6958e299791f181c65",
+      "backend/app/Domain/Football/Value/Money.php": "11503e980fcc7eb1cf7bb4867b9342539e88bcef16cf3e89daf576d0976fe734",
+      "backend/app/Domain/Football/Value/PlayerId.php": "6771a6ea1852344e1f71b5e122fe6f6a3695251baedee45f01a7e426f02569ca",
+      "backend/app/Domain/Football/Value/Season.php": "9329c80fcbd0f303032bfdec2d4a91d127e500790c4dad9307a6f1cd1b32783a",
+      "backend/app/Domain/Football/WeeklyAccountsIntent.php": "a8b93891262e5f6ce8203ce67b5be2ffff7ebfe28beb1a6e926b5f6bd638bbac",
+      "backend/app/Domain/Football/WorldFactory.php": "b474f87023d7a14995d13d18eb153b2f12222349d68d7aaa2e960bbc110f80d6",
+      "backend/app/Domain/Football/WunderKid.php": "a0c9ee8b77a70aab58644a650d66ddb4c0f29d12f7c98f527f6a6c7101e95485",
+      "backend/app/Domain/Football/YouthTrialistProfile.php": "eef38591982a3547bcabe72a5cb670f7e6249be86633a3d95645b3d5ea1a3b2e",
+      "backend/app/Http/Controllers/Api/V1/ClubDecisionController.php": "571d14aa457bb9998e49b56867308207c562d8fd601fc54c05758abe85b70722",
+      "backend/app/Http/Controllers/Api/V1/LiveMatchManagementController.php": "eab759f6e085d1c11cf574feb1b8248db2c4d21371d19acf4c946b24af8dce31",
+      "backend/app/Http/Controllers/Api/V1/MatchController.php": "9854b69bf7eacc133457beab56ac8050aa8d9608b192b38c73a95c8ef7d86503",
+      "backend/app/Http/Controllers/Api/V1/MatchReceiptController.php": "d793364f8f46de0203aa974bed4613283368e0f196d14d1d895735e36832626c",
+      "backend/app/Http/Controllers/Api/V1/MatchSummaryController.php": "b682bf0c2522c50d0427a62fd273e4723a279276c340de05e2402c473df21b74",
+      "backend/app/Http/Controllers/Api/V1/WeeklyAccountsController.php": "c82e81c52742f46c0ba6e10952f1ae0a92c52b02b2bd77a7e13d48b3c6e88f16",
+      "backend/app/Http/Requests/AdjustCreditRequest.php": "44363d43e1fb060351edf0fe0270b82791df064298c3f29bd9011b3769881a25",
+      "backend/app/Http/Requests/ClubDecisionRequest.php": "930ea25ae46ae5c771272ab5e690dba891435225c253acaa64df02b5f6303cea",
+      "backend/app/Http/Requests/CompleteSeasonRequest.php": "96c7becd136036a190c6ca52f7089e4ee995936217f9914efd6ccdf8ef3b3c6b",
+      "backend/app/Http/Requests/EconomyCommandRequest.php": "4c398a90cef4edcf08cfb4712fa4e2160ffc97f723284597610487bdb3d1e9c6",
+      "backend/app/Http/Requests/KeyedMatchJson.php": "efdab2df1e1fdb8ece8a2081d9cff28c0785b213bdec057af9fd6fbea3d0f055",
+      "backend/app/Http/Requests/LiveMatchManagementRequest.php": "d4b023239c5d0760fbc03b34e454c873d05b380806d59d82cff9105edd99f4d7",
+      "backend/app/Http/Requests/LivingCareerCommandRequest.php": "1fc051985c4bdd9a565d488e7649ee47360b1c354cf49f8e3bf16c5542470843",
+      "backend/app/Http/Requests/LoadCareerRequest.php": "4d74032492fba4e134a738940346afe9953175c1699a7299a43576b6d482d662",
+      "backend/app/Http/Requests/PlayMatchRequest.php": "ef33766a95f33de3598ef85da0f6f392fdae17e23384cfe83592f3326598aab0",
+      "backend/app/Http/Requests/RedeemChairmanEntitlementRequest.php": "bff7747d91d870673b63a18dee32ead2b0bc49609e1892ef09f625d5ba527c90",
+      "backend/app/Http/Requests/StoreCareerRequest.php": "1fbf002c2f7061c9b80f8dc0dedf2da38a0964bc4905b5d9d51a8106703e85a0",
+      "backend/app/Http/Requests/StoreCommerceOrderRequest.php": "6119e4c4f68f167b491fecce7a74a5748075d4b143379cb5a3f46059abfc41e4",
+      "backend/app/Http/Requests/StoreManualSaveRequest.php": "7ac1a5e4545d9ba5c7d228d185d6f40ed486a79f5c703f98bcf9763ccfad4a7b",
+      "backend/app/Http/Requests/WeeklyAccountsRequest.php": "d1e817cd1f066ce5f2921f479d77aedc4d161335fee3c98c9f588765aee85fec",
+      "backend/app/Infrastructure/Persistence/SaveMigratorRegistry.php": "f319fa02448c5201e7e002f8b7c15d191bdb0cda14ad7fbfdf03280b18eb0700",
+      "backend/app/Infrastructure/Persistence/SnapshotCodec.php": "7a2caa705e848f9a62ea4e74d66dd456af69d81dff34660d64ca89ae25d53d99",
+      "backend/composer.lock": "e40d4cf75187c14a223b83d0ae9daaa23c883104b9bb4419b92cda969cd86589",
+      "contracts/next-friendly-intent-vectors.json": "b2dc713a6608fa021be23d3466db3efd609b0384da4cdb562dbf442b53652dfb",
+      "contracts/third-friendly-intent-vectors.json": "7d6bf5a064fe5aaae1e0c4ad682f78b9fd671eb0b5787f1dba32527ba09ccee8",
+      "frontend/dist/index.html": "d20de659f365c5ca3536859575bea63d42af2a76fd38a09b6f8fb17b3be11458",
+      "tools/financial_receipt_oracle.py": "68e35a2d474f4b55e24ff23e921045f63f600ee2b24b5ed3230576c8a1fbc599",
+      "tools/native_journey_fixture.py": "05a6b6e6d4b6a51394b8587fe3a94bde512c71679faf589a9bf9838afe4c042a",
+      "tools/native_apple_fixture.py": "4677e6eb46e39165af44fa0a0d7b3ddcff47120099e19d3b95e706a61440a54a",
+      "tools/session_probe.php": "fbd163b8a39bba373d433276325f252bbd87097c1b3117e8028a2de6ddd2ba8d",
+      "tools/test_real_session.py": "937c79315de3c2f7779262c2a87faf05f64f6a1ca787756bbada04543debc0cc",
+      "backend/vendor/autoload.php": "a820b0d81dc923ed8bc8e500313823dfc58de7b299a301a5109a59eab3249092",
+      "backend/vendor/composer/autoload_classmap.php": "1f8726fcefc068098c398f16ac50fd9113052668d3a08c196f0c25ffdb04ffba",
+      "backend/vendor/composer/autoload_files.php": "d66aa1fed32bd793ebbc1a89357db91c192ba19595fe58d0e50fea0a6dac1622",
+      "backend/vendor/composer/autoload_namespaces.php": "ede505407590638a435137f4e060136f1008de79fc169b3de9793423b0cea38c",
+      "backend/vendor/composer/autoload_psr4.php": "e7cee044a440916a8bc8606acdf41debc9848e2962b39d5caddcfb6fba277d6e",
+      "backend/vendor/composer/autoload_real.php": "b8ef647e3d64a1b9771333f47ae36781ebd82cd8bd56723206536d6efaffab1b",
+      "backend/vendor/composer/autoload_static.php": "c418d4be726d4edc9dc546352e47aa480a779888a01e7188a389036f55980e53",
+      "backend/vendor/composer/installed.json": "0a2ec25f1a4634e0de2016f6e41c2fa92d555bff31349b0ab959344350ca0b14",
+      "backend/vendor/composer/installed.php": "9f52be09b1dde2426204f2d81cc00aea30f0dde69b834c131e4ab67d9146e82a"
+    },
+    "proof_sha256": {
+      "tools/test_third_friendly_http.py": "1f37cdb265a9b0cc936fdb09b72f2dc35a749b1d0ab7e0b65fe71cb4f37b2bcb",
+      "tools/test_third_friendly_http_oracles.py": "173cc0591e8f1ada5a184a0e79e5117ab5ee7162dcc247d733a665a3d20d3149",
+      "tools/test_next_friendly_http.py": "d6edb3f7f26e74552e80e39e605a82f115e0b47ff0d82fddaa0fb434b8166fb3"
+    },
+    "fixture_source": {
+      "revision": "0317b7c74a33a9122daab969e173130aba3d3707",
+      "sha256": {
+        "tools/session_probe.php": "fbd163b8a39bba373d433276325f252bbd87097c1b3117e8028a2de6ddd2ba8d",
+        "tools/test_real_session.py": "937c79315de3c2f7779262c2a87faf05f64f6a1ca787756bbada04543debc0cc",
+        "backend/routes/web.php": "ecd3a4e4e1c765e2878997bff5d3ae3634dce5946686458916c06a31a3893ed9",
+        "backend/app/Http/Controllers/Api/V1/Auth/LoginController.php": "2a8ce6da8fc096350f77bb3d9eaa194a3523bf60d1bdb95edc18df920ba5be4a",
+        "backend/app/Http/Controllers/Api/V1/Auth/LogoutController.php": "461f8d7c9fcddb3d4957ec7c5df170a987397389194920cb7c017d83150afa90",
+        "backend/app/Http/Middleware/EnsureActiveAccount.php": "c91ee32c9215703d7b79c26476f377c4fe14cd5e6caceca05d883f807e24158b",
+        "backend/app/Application/Identity/SessionRevoker.php": "83ce466d0e792f22ae0353a029b56667eaa777a026db84b9c50edc360eea506a",
+        "backend/config/session.php": "64272cfbef6f47c65bf857f1c5b1e853700c0d0278de46b86663fd83ef4aeed8",
+        "backend/bootstrap/app.php": "de886cc1e8e09d9d3d81ca43c292eb32a8fda2472690edd2bbd5a2c4db9f21ba",
+        "backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestForgery.php": "d636885af0f2c06d244a2dfb9ae754af89694c8e9f099ca94946cf5e37bbf04d",
+        "tools/apple_sign_in_proof.py": "df668d61263bd755288b6db01f15a6192be58ad6a9ce8c1db74224ae28b7af59",
+        "backend/tests/Support/SignedAppleProvider.php": "e5f30de22468058105a931c95762c7fad1fe69ea2594e9ddb145d567667183d4",
+        "backend/app/Application/Identity/AppleSignInService.php": "481cfb800c00bdbe06986948f2ce6db19e53563d9e61fbfd34b8b389c6def180",
+        "backend/app/Application/Identity/AppleProvider.php": "03140018284e44344033eb0695adc06dda244f482a7b9d6241ffaab8a2ae0a57",
+        "backend/app/Application/Identity/AppleTokenVerifier.php": "fe19f87c0e1178025c223d1d69ab2d35d400290d296e966733b78c757dcee5fc",
+        "backend/app/Application/Identity/AppleClientSecret.php": "9376ee50fdb0904f39711eff5d355189a93e88712d0809a6eda6b2fe0f4553d7",
+        "backend/app/Http/Controllers/Api/V1/Auth/AppleChallengeController.php": "8b82a2f4007dd420a40b0c560ca25b5be8038b1c19aa6394be0d40049b9f031e",
+        "backend/app/Http/Controllers/Api/V1/Auth/AppleExchangeController.php": "86f67fc359bc128ad8c1ef215b1c1aa76437ea5d57171c84bab3205fa3263b88",
+        "backend/app/Http/Requests/Api/V1/Auth/AppleAuthRequest.php": "7783fb8a65552012f70611bd724c7770e4db61be3f2e2bf420ca8de8d417afde",
+        "backend/app/Http/Requests/Api/V1/Auth/AppleChallengeRequest.php": "efa9bdd0bb8cb798798b59ad8a0cd7e939b9476852c08d7acbc50b13d1ca3da6",
+        "backend/app/Http/Requests/Api/V1/Auth/AppleExchangeRequest.php": "97a063a5b0fb2bdbd8e2ec2cc888fc9ad96c8cb8a994fd8fc04eef3afaa534f4",
+        "backend/database/migrations/2026_12_07_000001_add_verified_apple_accounts.php": "15c4663de938938419226ca00060e5be48107db89fc8ad7d4d09c044d3c8b92e",
+        "backend/app/Application/Credits/CreditService.php": "2a527af5ca03b58d259d18fdd406046b262350842e8235f6d04dc30b12c1d6a9",
+        "backend/app/Models/User.php": "46b45eb6f9ea9a3a152fe9d12b6668535ffe234161c8328c5de5216ecbf5fc72",
+        "backend/app/Models/AppleIdentity.php": "588e8ca4fddb68b8c41ed640a9b025edb10725d9042d0ede5c794e31510afcd6",
+        "backend/app/Models/AppleAuthChallenge.php": "24d2f038c4a932196f08e88bcaf860bdfed60784a577ba6b0031810772608565",
+        "backend/app/Http/Controllers/Api/V1/CareerController.php": "63daa122634586c2fd8282dbca24e68e3b9aac22cbf2d3ffb341c0a01fc5c05d",
+        "backend/app/Http/Controllers/Api/V1/CareerLoadController.php": "3af3165e0159ccbc1ea1c7b0d97d803269e39d6d3f3bb4ec611a5acb51414364",
+        "tools/native_apple_fixture.py": "4677e6eb46e39165af44fa0a0d7b3ddcff47120099e19d3b95e706a61440a54a",
+        "backend/tests/Support/NativeAppleFixture.php": "3962f5346ed118b40c14d82310c157a95d197aa78eec61af0fff7fbd683a0419",
+        "tools/native_journey_fixture.py": "05a6b6e6d4b6a51394b8587fe3a94bde512c71679faf589a9bf9838afe4c042a",
+        "backend/tests/Support/NativeJourneyFixture.php": "b209b8e45850e122b2bfc7a7635ccba1c3dea72f9735a955e0f4c679773accfa",
+        "backend/app/Application/Careers/WeeklyAccountsService.php": "ccaafe624a296d0ac29bc71bc7840d31bf5b90178a4a462468c4e945b26d7848",
+        "backend/app/Application/Careers/WeeklyAccountsReceiptService.php": "9c2a6d85e3f675aa57eecf59f840ac1f7ee66d4944b24cb6a6d8913ed5422649",
+        "backend/app/Application/Careers/ClubDecisionService.php": "243d3808fad9623103f1e6f7372cb44b0c531743f3af1f1d8a868ec5caa34b1a",
+        "backend/app/Application/Careers/ClubDecisionReceiptService.php": "b879c569592b2aa770079f31f0107d000a4bc926fe8d472608a556016797a7ff",
+        "backend/app/Domain/Football/ClubDecisionProjection.php": "7b6441cfa30aff32c812c7be1c74d0d462d8dbcc9facfe8705700e63ddd8aef9",
+        "backend/app/Application/Careers/SnapshotService.php": "d5a4b1b4059c45c7b08367f0e3cb633cb3e3186b768b80d4f5e2bbce1ddf178b",
+        "backend/app/Application/Careers/EconomyService.php": "4f9c3ba76c71d268f1ef83112a935c348c3bb6bcaa611b9e48a186ca5fc64414",
+        "backend/app/Domain/Football/LivingCareerEngine.php": "133975d561ae83bc030224a6fd812192bb133783a0c682e4d0152f9efbb3642f"
+      }
+    },
+    "attribution": "Executing developer/coordinator controlled HTTP, not native/UI/liveApple/socketloss"
+  },
+  "independent_coordinator_review": {
+    "result": "PASS",
+    "method": "Independent root read-only audit of frozen003 public data/source hashes; no replay or additional server execution",
+    "checks": [
+      "133 recordedHTTPcalls/49first+84extensionchecks",
+      "5 positive extension mutation invocations",
+      "Both canonical/action/report identities and ordered compact projections independently recomputed",
+      "Both weekly minor-unit ledger chains independently summed",
+      "Thirdhumanhome/opponent2/dateleague-minus14 bound to actualprethirdpublicsave",
+      "Explicitrelease10/actualmatch11/weekly12/queues0/credits499/one500grant",
+      "All recorded actual source/dependency/proof pins still exact"
+    ],
+    "source_manifest_sha256": "0fe53b89a48a12bff3a7983613a72c3285f58d8c465a7bdbce414b6e490517c9",
+    "backend_evidence_sha256": "333d78e2466915e6192e8ccc9c67cd878134e2e708e904396a99459351971917",
+    "limits": [
+      "Controlledsignedprovider/SQLiteHTTPonly; no native/client/UI/physicaldevice/MySQL acceptance",
+      "Historical GET/readpurity assertions attributed to frozen executing wrapper; no raw database rerun"
+    ]
+  },
+  "prior_failures": [
+    {
+      "run": "001",
+      "kind": "Startup environment",
+      "boundary": "Before HTTP; isolated ignored bootstrap/cache was not writable under default sandbox",
+      "resolution": "Scoped cache/loopback permission, no source/product change"
+    },
+    {
+      "run": "002",
+      "kind": "Harness check",
+      "boundary": "Other-owner root200HTML treated as JSON; not a product failure or accepted fixture",
+      "resolution": "Explicit root status-only check, API JSON validation unchanged; complete fresh003 run required and passed"
+    }
+  ],
+  "limits": [
+    "Controlled signed Apple provider and synthetic account, no real Apple acceptance",
+    "Python HTTP and framework engine/ledger, no Foundation/Keychain/native/UI/device acceptance",
+    "No socket-loss/process/physical-network-attempt/MySQL/concurrency proof",
+    "Private row digests used only for effect/read-purity; no measured private snapshot-count oracle",
+    "Workspace full public synthetic saves/reports are omitted here; only public hashes/receipts/summaries retained"
+  ]
+}
