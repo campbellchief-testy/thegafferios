@@ -30,7 +30,11 @@ public indirect enum LocalJSONValue: Equatable {
                 let byte = bytes[offset]; offset += 1
                 if byte == 92 { guard offset < bytes.count else { throw Failure.malformed }; offset += 1 }
                 else if byte == 34 {
-                    guard let result = try JSONSerialization.jsonObject(with: Data(bytes[start..<offset]), options: [.fragmentsAllowed]) as? String else { throw Failure.malformed }
+                    // Foundation's per-token temporaries must not accumulate across a whole career decode.
+                    let decoded: String? = try autoreleasepool {
+                        try JSONSerialization.jsonObject(with: Data(bytes[start..<offset]), options: [.fragmentsAllowed]) as? String
+                    }
+                    guard let result = decoded else { throw Failure.malformed }
                     return result
                 }
             }
@@ -66,8 +70,11 @@ public indirect enum LocalJSONValue: Equatable {
             }
             let start = offset
             while offset < bytes.count && ![9, 10, 13, 32, 44, 93, 125].contains(bytes[offset]) { offset += 1 }
-            guard offset > start, let token = String(bytes: bytes[start..<offset], encoding: .utf8),
-                  (try? JSONSerialization.jsonObject(with: Data(token.utf8), options: [.fragmentsAllowed])) is NSNumber else { throw Failure.malformed }
+            guard offset > start, let token = String(bytes: bytes[start..<offset], encoding: .utf8) else { throw Failure.malformed }
+            let validNumber = autoreleasepool {
+                (try? JSONSerialization.jsonObject(with: Data(token.utf8), options: [.fragmentsAllowed])) is NSNumber
+            }
+            guard validNumber else { throw Failure.malformed }
             if token.contains(".") || token.contains("e") || token.contains("E") {
                 guard let number = Double(token), number.isFinite else { throw Failure.unsupportedNumber }
                 return .number(number)
@@ -110,7 +117,9 @@ public indirect enum LocalJSONValue: Equatable {
             guard value.isFinite else { throw Failure.unsupportedNumber }
             return Data(String(value).utf8)
         default:
-            return try JSONSerialization.data(withJSONObject: foundation(), options: [.fragmentsAllowed, .withoutEscapingSlashes])
+            return try autoreleasepool {
+                try JSONSerialization.data(withJSONObject: foundation(), options: [.fragmentsAllowed, .withoutEscapingSlashes])
+            }
         }
     }
     public subscript(_ key: String) -> LocalJSONValue? {
