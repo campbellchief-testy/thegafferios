@@ -205,3 +205,14 @@ shutdown. It does not count physical socket attempts. No actual execution of thi
 new source is claimed by this preparation note; later controlled Foundation
 proof, independent artifact audit, watched UI and native process-restart checks
 are separate. Credentials remain memory-only and provider trust synthetic.
+
+
+### Combined offer-review and fourth-friendly actual proof
+
+The opt-in `--offer-review-fourth --journey-fixture FIX-J02-v1` run passed 167 checks against immutable backend `1a49933` using the standard 512 MiB PHP test configuration. The parent exited 0 after fixture shutdown. [Portable result and source pins](../../../docs/qa/evidence/offer-review023-native-wire-proof.json) retain the actual native result, backend effects and completion record.
+
+This run follows the native SIGN10 path. An explicit three-offer review advances 12→13, native fourth match 14 contains 485 frames/29 actions, and explicit weekly accounts advance to 15. The new weekly offer triggers a separate explicit one-offer review to 16: four pending offers remain, all reviewed. Credits end at 499 with one 500-credit grant; the active cycle pointer is revision 4. No numerical match score is exported.
+
+The executed README hash was `8e8d37cd0a0f14afd35e693c4992f00c896989ff10968f30f4bcc6d07df02791`; this section is a factual post-run documentation update. Swift and Python source bytes are unchanged. The raw `third_friendly:false` field denotes the explicit CLI flag; the offer-review-fourth mode activates the effective third cycle. Receipt-body, journal, full-state flag-only and retained-history comparisons are executed-source assertions because those private raw artifacts are not retained.
+
+This is actual Foundation-to-PHP HTTP with memory-only secure storage and a simulated signed Apple provider. It does not establish Keychain, WebKit/SwiftUI screens, watched playback, process-loss recovery, physical-device, live-provider or complete-career acceptance. Existing default/FIX/next/third modes and historical evidence remain preserved, without a redundant rerun.
