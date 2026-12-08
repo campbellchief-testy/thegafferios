@@ -60,12 +60,14 @@ def main():
     read_fd = write_fd = None
     previous_term = signal.signal(signal.SIGTERM, interrupt)
     try:
-        folders = ['NativeSession', 'NativeAppleAuth', 'NativeAppleSession', 'NativeAppleFixture', 'NativeJournal', 'NativeLoadFlow', 'NativeLoadPort', 'NativeCareerLoadBridge', 'NativeFirstFriendly', 'NativeCommandAdmission', 'NativeFirstFriendlyBridge', 'NativeJourneyContinuation', 'NativeAppleWireTests']
+        folders = ['NativeSession', 'NativeAppleAuth', 'NativeAppleSession', 'NativeAppleFixture', 'NativeJournal', 'NativeLoadFlow', 'NativeLoadPort', 'NativeCareerLoadBridge', 'NativeFirstFriendly', 'NativeCommandAdmission', 'NativeFirstFriendlyBridge', 'NativeJourneyContinuation', 'NativeWeeklyAccounts', 'NativeWeeklyBridge', 'NativeAppleWireTests']
         selection_fixture = app / 'client/e2e/fixtures/native-match-public.json'
         paths = sorted([p for folder in folders for p in (app / 'apple' / folder).glob('*.swift')] + [app / 'apple/test-native-apple-wire.sh', Path(__file__).resolve(), selection_fixture])
         hashes = {str(p.relative_to(app)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
         match_paths = ['app/Application/Careers/PlayMatchService.php', 'app/Application/Careers/MatchReceiptService.php', 'app/Application/Careers/MatchSummaryService.php', 'app/Application/Careers/SnapshotService.php', 'app/Http/Controllers/Api/V1/MatchController.php', 'app/Http/Controllers/Api/V1/MatchReceiptController.php', 'app/Http/Controllers/Api/V1/MatchSummaryController.php', 'app/Http/Requests/PlayMatchRequest.php', 'app/Http/Requests/KeyedMatchJson.php', 'app/Domain/Football/Match/MatchIntentCanonicalizer.php', 'app/Domain/Football/Match/MatchReportIdentity.php', 'app/Domain/Football/Match/SpatialMatchEngine.php', 'app/Domain/Football/SeasonEngine.php', 'app/Domain/Football/TimelineProjector.php', 'app/Domain/Football/WorldFactory.php', 'app/Domain/Football/MatchEngine.php', 'app/Domain/Football/SeededRandom.php', 'app/Infrastructure/Persistence/SnapshotCodec.php', 'app/Infrastructure/Persistence/SaveMigratorRegistry.php', 'resources/game-data/next-world-v1.json']
         match_hashes = {p: hashlib.sha256((backend / 'web/backend' / p).read_bytes()).hexdigest() for p in match_paths}
+        weekly_paths = ['app/Application/Careers/WeeklyAccountsService.php', 'app/Application/Careers/WeeklyAccountsReceiptService.php', 'app/Application/Careers/EconomyService.php', 'app/Domain/Football/WeeklyAccountsIntent.php', 'app/Http/Controllers/Api/V1/WeeklyAccountsController.php', 'app/Http/Requests/WeeklyAccountsRequest.php']
+        weekly_hashes = {p: hashlib.sha256((backend / 'web/backend' / p).read_bytes()).hexdigest() for p in weekly_paths}
         with (evidence / 'compile.log').open('w') as log:
             compiler = subprocess.Popen(['sh', str(app / 'apple/test-native-apple-wire.sh'), '--compile-only'], stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
             if compiler.wait(timeout=60) != 0:
@@ -110,7 +112,7 @@ def main():
             raise RuntimeError('snapshot unavailable')
         backend_report = json.loads(backend_evidence.read_text())
         state = backend_report['backend_effects']
-        if state['balance'] != 499 or state['grants'] != [{'amount': 500, 'balance_after': 500}] or len(state['careers']) != 1 or state['careers'][0]['version'] != 2:
+        if state['balance'] != 499 or state['grants'] != [{'amount': 500, 'balance_after': 500}] or len(state['careers']) != 1 or state['careers'][0]['version'] != 3:
             raise RuntimeError('unexpected backend effects')
         if hashes != {str(p.relative_to(app)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}:
             raise RuntimeError('native source changed during execution')
@@ -119,7 +121,9 @@ def main():
             raise RuntimeError('backend source changed during execution')
         if match_hashes != {p: hashlib.sha256((backend / 'web/backend' / p).read_bytes()).hexdigest() for p in match_paths}:
             raise RuntimeError('match runtime source changed during execution')
-        provenance = {'native_revision': subprocess.check_output(['git', '-C', str(app), 'rev-parse', 'HEAD'], text=True).strip(), 'native_source_sha256': hashes, 'backend_source': backend_source, 'backend_match_source_sha256': match_hashes}
+        if weekly_hashes != {p: hashlib.sha256((backend / 'web/backend' / p).read_bytes()).hexdigest() for p in weekly_paths}:
+            raise RuntimeError('weekly runtime source changed during execution')
+        provenance = {'native_revision': subprocess.check_output(['git', '-C', str(app), 'rev-parse', 'HEAD'], text=True).strip(), 'native_source_sha256': hashes, 'backend_source': backend_source, 'backend_match_source_sha256': match_hashes, 'backend_weekly_source_sha256': weekly_hashes}
         (evidence / 'source.json').write_text(json.dumps(provenance, indent=2) + '\n')
         stage = 'fixture-shutdown'
         fixture.stdin.write(b'stop\n')

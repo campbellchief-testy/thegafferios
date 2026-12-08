@@ -10,6 +10,7 @@ mkdir -p "$build_dir"
   "$apple_dir"/NativeAppleSession/*.swift "$apple_dir"/NativeAppleFixture/*.swift \
   "$apple_dir"/NativeFirstFriendly/*.swift "$apple_dir"/NativeCommandAdmission/*.swift "$apple_dir"/NativeFirstFriendlyBridge/*.swift \
   "$apple_dir"/NativeJourneyContinuation/*.swift \
+  "$apple_dir"/NativeWeeklyAccounts/*.swift "$apple_dir"/NativeWeeklyBridge/*.swift \
   "$apple_dir"/NativeJournal/*.swift "$apple_dir"/NativeLoadFlow/*.swift "$apple_dir"/NativeLoadPort/*.swift "$apple_dir"/NativeCareerLoadBridge/*.swift \
   "$apple_dir/NativeAppleWireTests/SignedAppleWireProbe.swift" -framework Security -o "$build_dir/apple-wire-probe"
 if [ "${1:-}" = "--compile-only" ]; then exit 0; fi

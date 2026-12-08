@@ -129,12 +129,48 @@ private enum WireFailure: Error { case assertion, configuration }
             try check(true, "all seven actual post-match club projections remain readable")
             let currentWallet = try await next.readNativeAppleWallet(accountID: account.id, expectedEpoch: identity.epoch)
             try check(currentWallet.balance == 499, "match and free report recovery preserve app credit balance 499")
+            stage = "native-weekly-accounts"
+            func weeklyRequest(_ action: CareerWeeklyAction) throws -> CareerWeeklyBridgeRequest {
+                var body: [String: Any] = ["version": 1, "binding": "wire", "action": action.rawValue, "accountID": account.id, "epoch": identity.epoch, "careerID": career]
+                if action == .begin { body["expected_version"] = 2 }
+                return try CareerWeeklyBridgeRequest(body: body, binding: "wire")
+            }
+            let weeklyOwner = NativeWeeklyController(broker: next, directory: URL(fileURLWithPath: directory))
+            let weeklyBefore = try await weeklyOwner.perform(weeklyRequest(.status), access: matchAccess)
+            try check(weeklyBefore.object["phase"] as? String == "due", "witnessed source offers weekly accounts without dispatch")
+            let settled = try await weeklyOwner.perform(weeklyRequest(.begin), access: matchAccess)
+            try check(settled.object["phase"] as? String == "confirmed" && settled.object["canResume"] as? Bool == true, "explicit native weekly request verifies its receipt before acknowledgement")
+            let weeklyResult = try await weeklyOwner.perform(weeklyRequest(.resume), access: matchAccess)
+            guard let result = weeklyResult.object["result"] as? [String: Any], let accounts = result["accounts"] as? [String: Any],
+                  let entries = accounts["entries"] as? [[String: Any]], !entries.isEmpty,
+                  let opening = accounts["opening_balance_minor_units"] as? Int, let closing = accounts["closing_balance_minor_units"] as? Int else { throw WireFailure.assertion }
+            try check(result["resultingVersion"] as? Int == 3 && accounts.count == 12, "native weekly continuation returns the actual twelve-field ledger at version three")
+            var total = opening
+            for row in entries {
+                guard let amount = row["amount_minor_units"] as? Int, let balance = row["balance_minor_units"] as? Int else { throw WireFailure.assertion }
+                total += amount
+                try check(total == balance, "actual weekly ledger row preserves the balance chain")
+            }
+            let categories = entries.compactMap { $0["category"] as? String }
+            try check(total == closing && ["wages", "gate-and-commercial", "television-income", "operating-costs"].allSatisfy { category in categories.filter { $0 == category }.count == 1 }, "actual weekly accounts include wages and income once")
+            let freshWeekly = NativeWeeklyController(broker: next, directory: URL(fileURLWithPath: directory))
+            let restoredWeekly = try await freshWeekly.perform(weeklyRequest(.status), access: matchAccess)
+            try check(restoredWeekly.object["phase"] as? String == "confirmed", "fresh native weekly owner restores acknowledged accounts")
+            let repeated = try await freshWeekly.perform(weeklyRequest(.resume), access: matchAccess)
+            guard let repeatedAccounts = (repeated.object["result"] as? [String: Any])?["accounts"] as? [String: Any] else { throw WireFailure.assertion }
+            try check(JSONSerialization.data(withJSONObject: accounts, options: [.sortedKeys]) == JSONSerialization.data(withJSONObject: repeatedAccounts, options: [.sortedKeys]), "free weekly recovery returns the same immutable accounts")
+            guard let sourceAfter = try admission.journeySource(careerID: career), let weeklySource = try admission.weeklySource(careerID: career) else { throw WireFailure.assertion }
+            try check(sourceAfter.phase == .settled && weeklySource.phase == .acknowledged && sourceAfter.weekly?.intentDigest == weeklySource.intent.digest, "actual weekly acknowledgement settles the retained per-career source")
+            let afterWeekly = try payload(await next.perform(.read(path: "/careers/\(career)", accountID: account.id, epoch: identity.epoch)))
+            try check((afterWeekly["career"] as? [String: Any])?["version"] as? Int == 3, "one native financial settlement advances the saved career once")
+            let financialWallet = try await next.readNativeAppleWallet(accountID: account.id, expectedEpoch: identity.epoch)
+            try check(financialWallet.balance == 499, "native weekly accounts and free recovery preserve 499 app credits")
             _ = try await next.perform(.logout)
             try check(store.saved == nil, "confirmed logout clears mock credential")
             await broker.close(); await next.close()
             let evidence: [String: Any] = ["result": "PASS", "checks": checks, "check_count": checks.count,
-                "transport": "Actual native Security signer, session driver/coordinator, Foundation HTTP, shared load/match admission, native owners and durable journals against isolated Laravel",
-                "limits": ["Memory-only secure store; no actual Keychain", "Synthetic signed Apple provider and credential-state callback", "Fresh controllers in one process; no process-kill/fault proof", "No WebKit/SwiftUI/Office rendering, watched replay, simulator UI or physical device", "No weekly settlement/decisions or complete connected-career acceptance"]]
+                "transport": "Actual native Security signer, session driver/coordinator, Foundation HTTP, shared load/match/weekly admission, native owners and durable journals against isolated Laravel",
+                "limits": ["Memory-only secure store; no actual Keychain", "Synthetic signed Apple provider and credential-state callback", "Fresh controllers in one process; no process-kill/fault proof", "No WebKit/SwiftUI/Office rendering, watched replay, simulator UI or physical device", "No native club decisions or complete connected-career acceptance"]]
             print(String(decoding: try JSONSerialization.data(withJSONObject: evidence, options: [.prettyPrinted, .sortedKeys]), as: UTF8.self))
         } catch {
             // Never interpolate arbitrary errors, credentials or response bodies.
