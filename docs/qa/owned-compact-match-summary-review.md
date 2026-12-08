@@ -6,4 +6,6 @@ Ownership precedes disclosure. The read validates the original immutable match r
 
 See [exact evidence](evidence/owned-compact-match-summary-review.json), [controller output](evidence/owned-compact-match-summary-php.log) and [compiler output](evidence/owned-compact-match-summary-compiler.log).
 
-These are feature/controller and compiler checks. Actual HTTP/session, native compact presentation, other fixture families, MySQL concurrency and complete career acceptance remain open.
+The initial checks above are feature/controller and compiler checks. Native compact presentation, other fixture families, MySQL concurrency and complete career acceptance remain open.
+
+Follow-up coordinator HTTP verification passed: the existing 74 checked match/session assertions and three planned response drops still passed, and an additional authenticated summary GET matched all 33 original full-report actions, commentary, minutes, receipt fields and action identity. See [HTTP evidence and actual source hashes](evidence/owned-compact-match-summary-http.json). The resettable fixture uses synthetic password accounts and funding; pending weekly source is explicitly identified by hashes. Native presentation, summary-negative HTTP variants, Apple/Keychain and complete journey acceptance remain separate.

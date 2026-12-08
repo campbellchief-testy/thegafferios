@@ -1,0 +1,68 @@
+{
+  "executor": "Coordinator",
+  "result": "PASS owned compact summary actual HTTP",
+  "summary_revision": "2730873",
+  "summary_source_sha256": {
+    "web/backend/app/Application/Careers/MatchSummaryService.php": "76a81ec356289ff9078b0f0fd00c2c08eaa4b81347c8b8964a03867de35df351",
+    "web/backend/app/Http/Controllers/Api/V1/MatchSummaryController.php": "b682bf0c2522c50d0427a62fd273e4723a279276c340de05e2402c473df21b74",
+    "web/backend/app/Domain/Football/TimelineProjector.php": "78f77172d1b72d97fcfbd7f312f2cd2595c593acdc0f22ea63980c4bf6424611"
+  },
+  "original_match_proof": {
+    "result": "PASS",
+    "checked_http_assertions": 74,
+    "source_revision_baseline": "27308736863d04f9d10ab1b8459f8d8b72b0582f",
+    "actual_source_sha256": {
+      "tools/session_probe.php": "568ee71c403249d270342c8a036931478e5bdef24bb24b913aa89c36ee1cc93f",
+      "tools/test_real_session.py": "dd4f3ed3caf9aff5c696e23a3ba8e1cf363bea19fb42b030efc6e9705b2ea641",
+      "backend/routes/web.php": "66226a8e589619f5d6288f1683e2957881db0858727cc10728010564d50c306c",
+      "backend/app/Http/Controllers/Api/V1/Auth/LoginController.php": "2a8ce6da8fc096350f77bb3d9eaa194a3523bf60d1bdb95edc18df920ba5be4a",
+      "backend/app/Http/Controllers/Api/V1/Auth/LogoutController.php": "461f8d7c9fcddb3d4957ec7c5df170a987397389194920cb7c017d83150afa90",
+      "backend/app/Http/Middleware/EnsureActiveAccount.php": "c91ee32c9215703d7b79c26476f377c4fe14cd5e6caceca05d883f807e24158b",
+      "backend/app/Application/Identity/SessionRevoker.php": "83ce466d0e792f22ae0353a029b56667eaa777a026db84b9c50edc360eea506a",
+      "backend/config/session.php": "64272cfbef6f47c65bf857f1c5b1e853700c0d0278de46b86663fd83ef4aeed8",
+      "backend/bootstrap/app.php": "de886cc1e8e09d9d3d81ca43c292eb32a8fda2472690edd2bbd5a2c4db9f21ba",
+      "backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestForgery.php": "d636885af0f2c06d244a2dfb9ae754af89694c8e9f099ca94946cf5e37bbf04d",
+      "tools/session_fault_relay.py": "5c55a0bc8ec0918fde1fd1bafb6b801997047b1f5a7cfb86f3b2a32619d6d2eb",
+      "tools/match_receipt_proof.py": "2c9080c08ccb2a6cc9dd5209e902b59cca5bdbadfd2a0bfa9b79fc10cbd93b34",
+      "backend/app/Application/Careers/PlayMatchService.php": "7977528d36cb65e645d80fbdaafda52e98f64e22a503746ff0eafb6783d1f59d",
+      "backend/app/Application/Careers/MatchReceiptService.php": "0f6a887e12f69735f278bbdb57c1ddd11190193279620a9b73442080670853a5",
+      "backend/app/Application/Careers/SnapshotService.php": "6bc10d39ff146feb632b3aa31f818343ff9ee7c6d67311d6eba74e26b54bdc57",
+      "backend/app/Application/Careers/CareerService.php": "08ef418bc9f23ebc267c3c7243610b22754a8e6f866343c45994b8dbc982a5bb",
+      "backend/app/Application/Credits/CreditService.php": "2a527af5ca03b58d259d18fdd406046b262350842e8235f6d04dc30b12c1d6a9",
+      "backend/app/Http/Controllers/Api/V1/MatchController.php": "f3e8b3c3f3765a235899072b979a856e262e64115e6968b642340c8e154418c8",
+      "backend/app/Http/Controllers/Api/V1/MatchReceiptController.php": "d793364f8f46de0203aa974bed4613283368e0f196d14d1d895735e36832626c",
+      "backend/app/Http/Requests/PlayMatchRequest.php": "150780e030e467ffbef8e1073dc0ace8d0163ad56105f7868c8c0b1b7b7911fd",
+      "backend/app/Http/Requests/KeyedMatchJson.php": "efdab2df1e1fdb8ece8a2081d9cff28c0785b213bdec057af9fd6fbea3d0f055",
+      "backend/app/Domain/Football/Match/MatchIntentCanonicalizer.php": "c0c850d5fb3a67d0848e81dfd42846e00400d645b1f6bb85f298642029acb9de",
+      "backend/app/Domain/Football/Match/MatchReportIdentity.php": "2b0866e5ac2ae71a7aae81a5808877a98de47c142e1a7c99c8820cbefb70a27f",
+      "backend/app/Domain/Football/Match/SpatialMatchEngine.php": "7ded134f560079805c599234ab4c0f173c5a25aa8a0bb9a429c0eda4ea0f6c0c",
+      "backend/app/Domain/Football/SeasonEngine.php": "e52cffff0ed3fcd1c3fc215048c725f6978a81409918fda67bac5beccdadfbd8",
+      "contracts/match-intent-vectors.json": "e5d3069950c131f2ff87cdb1c4422c88d58ca0ad644a7857e95aa303113502e5",
+      "contracts/match-report-identity-vectors.json": "a75fb530e04cdf33274b6e0094fe527448d93f9924cf56dd1d8e784093acf05c",
+      "backend/app/Infrastructure/Persistence/SnapshotCodec.php": "7a2caa705e848f9a62ea4e74d66dd456af69d81dff34660d64ca89ae25d53d99",
+      "backend/app/Infrastructure/Persistence/SaveMigratorRegistry.php": "f319fa02448c5201e7e002f8b7c15d191bdb0cda14ad7fbfdf03280b18eb0700",
+      "backend/app/Domain/Football/WorldFactory.php": "b474f87023d7a14995d13d18eb153b2f12222349d68d7aaa2e960bbc110f80d6",
+      "backend/app/Domain/Football/MatchEngine.php": "95b82ddc362a0282f28f8bbac3ed5284261bd71b73677b53279c360eb137cf4c",
+      "backend/app/Domain/Football/SeededRandom.php": "077744ccf94c7574e382305506dde2de770b3e01eb5cb3c72c591d59302cb6b8",
+      "backend/resources/game-data/next-world-v1.json": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d"
+    },
+    "worktree_note": "Pending weekly capability source existed; execution is attributed to these actual hashes, not a clean whole-tree revision."
+  },
+  "additional_public_summary_check": {
+    "status": 200,
+    "exact_ten_fields": true,
+    "bindings_and_seventeen_field_effect_equal_receipt": true,
+    "all_ordered_action_minute_commentary_equal_actual_original_full_report": true,
+    "action_count": 33,
+    "action_ids_sha256": "581801335ea19e5e08f7e3098aad1935979cb55783211861386e0f79875c066d",
+    "report_identity_sha256": "83053d6d8cc90c84214ee156fc4a65a8c04a08b168fbec689b9e83f33ae09428"
+  },
+  "capture_sha256": "2cde71a599ee8ebab221d5ecd5454d0ccc23f37e09bc50fba7212baa6896576e",
+  "export_helper_sha256": "82266eea8d38aa35538a8e5a230de7184e9ce0ea163bc5612703a8661eb3b9c7",
+  "limits": [
+    "Python HTTP against resettable synthetic password/funding fixture; not native/Apple/UI acceptance",
+    "Capture reads are additional to the checked HTTP assertions, not a total network-call count",
+    "Actual HTTP summary-negative/corrupt variants not repeated here; independent feature tests cover them",
+    "No original frames reconstructed; subsequent browser-native adapters remain mocked"
+  ]
+}
