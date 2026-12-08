@@ -1,0 +1,357 @@
+{
+  "result": "PASS bounded refrozen native host",
+  "candidate": {
+    "checkout": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/ios",
+    "branch": "delivery/ios-foundation",
+    "files": [
+      {
+        "path": "app/apple/NativeCareerLoadBridge/NativeCareerLoadController.swift",
+        "sha256": "7b73cdda0a9abb1f89c85babba23ffe7309f13c9d41f040aceb4f4f239e0ecc0"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendlyBridge/MatchBridgeTypes.swift",
+        "sha256": "28475eaf2a7c6f15a3978a8ab7133bc8cc72a71633b7f45beffd21535912758d"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendlyBridge/MatchPresentation.swift",
+        "sha256": "b6d95213c7aa6657b391af41685f041508835ee571195ba8ed081c6124536250"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendlyBridge/NativeFirstFriendlyController.swift",
+        "sha256": "c9992b26cf52f941081b0a676a3f4226b387c679a115409fe4bfb34c0fdb06db"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendlyBridge/NativeFirstFriendlyPort.swift",
+        "sha256": "6b0608770d725051ef9a73caad22c6977da587005720ee10d63cffc64db45998"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendlyBridge/README.md",
+        "sha256": "75d792cf59fb38d0f4940fc51d555b9d9679e450c727d33e6f511328b51ed15b"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendlyBridgeTests/MatchBridgeTests.swift",
+        "sha256": "b4de4a1c419a920738647af75326efeb819d2c786898ae9602f50c1aecd32a2e"
+      },
+      {
+        "path": "app/apple/NativeLoadPort/NativeCareerLoadPort.swift",
+        "sha256": "75dd07885cbab590017fb8c51aa815241dcbce03dc40fcbabe03caa582b5c1f6"
+      },
+      {
+        "path": "app/apple/NativeSession/NativeMatchTarget.swift",
+        "sha256": "627fcdcfad9c4415a804b7f5ee18ed2780e43145fb61fef9a13c93d0d8b340bb"
+      },
+      {
+        "path": "app/apple/NativeSession/SessionBroker.swift",
+        "sha256": "fb16e6239ff5731d6248ee023aa1d4a775db10360718aca96817104ddcb9b908"
+      },
+      {
+        "path": "app/apple/TheGaffer.xcodeproj/project.pbxproj",
+        "sha256": "490e52f74a6032ac09fc87820a16f94cc19dbf8c7e63a9b19512591a6cc2b390"
+      },
+      {
+        "path": "app/apple/TheGaffer/NativeConnection.swift",
+        "sha256": "78003e7e7a1df46de521dd0ee670cb127fd2b90a51111961d6f43bf9430cf46e"
+      },
+      {
+        "path": "app/apple/TheGaffer/ReadOnlyWebBridge.swift",
+        "sha256": "1140f58da286d4d5c89346c16705ca3ad70c45cb8072373617acbb8c1e4c66a9"
+      },
+      {
+        "path": "app/apple/test-native-first-friendly-bridge.sh",
+        "sha256": "a64ea6776272c14a63cc4fb3911fb4af44e6596b472dbdf5023821eb27a2bbf8"
+      },
+      {
+        "path": "app/apple/test-native-load-bridge.sh",
+        "sha256": "016558c5451391eacd71caab02f6f4da810e736389d04eec87ffc10049705c61"
+      },
+      {
+        "path": "docs/contracts/native-first-friendly-bridge.md",
+        "sha256": "0b0135b1c76d1d7c58ca0c372f11271ffb48f9284c08dcc6423d020a899d8614"
+      }
+    ],
+    "subject": "Connect native first-friendly submission and receipt recovery to the real game bridge",
+    "body": "Add five exact first-friendly actions behind existing provider, account, epoch and trusted-view readiness. Persist one canonical intent before the typed private POST; serialize actual load and match paths through the same durable admission lock, including final one-use permit consumption and fenced receipt acknowledgement. Preserve one-action normal received-report flow; retain unknown outcomes for explicit Check/Continue and return an honest compact saved summary after original response/process loss. Include actual project sources and the frozen bridge contract; generic requests and every other game command remain restricted.",
+    "checks": [
+      "65 focused first-friendly URLProtocol/real-journal checks PASS",
+      "105 existing load bridge checks PASS with actual shared-admission wiring",
+      "90 existing load port checks PASS",
+      "103 existing session core checks PASS",
+      "Final full-host Mac14 Debug / iOS17 simulator Debug + Release source SDK typechecks all exit0",
+      "plutil project PASS; diffcheck PASS"
+    ],
+    "limitations": [
+      "Actual Laravel first-friendly wire/fault proof is separate and pending for this native integration",
+      "No actual WebKit/Keychain/AuthenticationServices/simulator/device gameplay acceptance from mocked checks",
+      "Default unconfigured; no generic command bridge, weekly settlement or other fixture family enabled",
+      "Original full frames are transient only; restored response uses actual compact score/commentary, never reconstructed MatchReport"
+    ],
+    "new_root_wire_dependencies": [
+      "NativeFirstFriendly/*.swift",
+      "NativeCommandAdmission/*.swift",
+      "NativeFirstFriendlyBridge/*.swift (only for match controller probe)"
+    ],
+    "dependencies": [
+      {
+        "path": "app/apple/NativeJournal/AtomicJournalFile.swift",
+        "sha256": "8e5f528fa0e11bcdd7c592eb13314dd50795f0942305e0dc2d3826548a54b5d0"
+      },
+      {
+        "path": "app/apple/NativeJournal/LoadJournal.swift",
+        "sha256": "c28be95803cdfd943548fefa46177a77db94a3ed2948cd14739b3799aef14a6d"
+      },
+      {
+        "path": "app/apple/NativeJournal/LoadIntent.swift",
+        "sha256": "028e75ec8f118bdbb90befcae6fdd62acb5a05ebac3b068dfa11a5100c360c68"
+      },
+      {
+        "path": "app/apple/NativeJournal/LoadReceipt.swift",
+        "sha256": "41c3ed00c6821807b3995d057351652ac103414947c645445a73a599ac731aa1"
+      },
+      {
+        "path": "app/apple/NativeLoadFlow/LoadFlow.swift",
+        "sha256": "9407337a388ee9c32aff51e310d11f5a1b9f5a1544f886bd64497e1fc07b108c"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendly/MatchIntent.swift",
+        "sha256": "0954f570cad3ca025c26102e5e97772b0674129d542ae273d2ca6a6670002e15"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendly/MatchReceipt.swift",
+        "sha256": "2a230670e382f10a165c1371dca33df008eeea54b0a64a9816b72199fe262d38"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendly/MatchJournal.swift",
+        "sha256": "02553073a171058f2b216f7c4715701332c2daab283c99c62a3753f63672eb34"
+      },
+      {
+        "path": "app/apple/NativeCommandAdmission/NativeCommandAdmission.swift",
+        "sha256": "c947be200227944597e3f9ee51707f4291e685d41bef563e9c5c0bb599c1035b"
+      },
+      {
+        "path": "app/apple/NativeCareerLoadBridge/LoadBridgeTypes.swift",
+        "sha256": "63d3a500d901384e56ca6b959120a4de12eccda07fdcdece7f6e63d0ed06692e"
+      },
+      {
+        "path": "fixtures/reports/seed-36896.json",
+        "sha256": "947dcb41258607d520432472c676accae16daa1a8b57a417c532553526bf8bdd"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendlyTests/match-report-identity-vectors.json",
+        "sha256": "a75fb530e04cdf33274b6e0094fe527448d93f9924cf56dd1d8e784093acf05c"
+      }
+    ],
+    "test_commands": [
+      "DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer sh app/apple/test-native-first-friendly-bridge.sh",
+      "DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer sh app/apple/test-native-load-bridge.sh",
+      "DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer sh app/apple/test-native-load-port.sh",
+      "DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer sh app/apple/test-native-core.sh"
+    ],
+    "sdk_source_directories": [
+      "NativeSession",
+      "NativeAppleAuth",
+      "NativeAppleSession",
+      "NativeAppleFixture",
+      "NativeJournal",
+      "NativeFirstFriendly",
+      "NativeCommandAdmission",
+      "NativeLoadFlow",
+      "NativeLoadPort",
+      "NativeCareerLoadBridge",
+      "NativeFirstFriendlyBridge",
+      "TheGaffer"
+    ],
+    "frozen": true,
+    "qa_correction": {
+      "files_changed": [
+        "app/apple/NativeFirstFriendlyBridge/MatchBridgeTypes.swift",
+        "app/apple/NativeFirstFriendlyBridgeTests/MatchBridgeTests.swift"
+      ],
+      "finding": "Native DTO must enforce XI/bench disjointness and object-only tactical maps before canonical legacy compatibility. Added five pre-intent negatives with zero UUID/POST/no directory or journal. Core vectors unchanged."
+    }
+  },
+  "independent": {
+    "final_match_checks": 65,
+    "load_compatibility_checks": 105,
+    "earlier_match_checks": 58,
+    "exit_codes": [
+      0,
+      0
+    ],
+    "scope": "isolated exact-source SDK executables; URLProtocol/temp journals/memory store"
+  },
+  "resolved_structural_findings": [
+    "cross-list starting/bench overlap",
+    "array individual tactics and sparse overrides",
+    "array team tactics legacy representation"
+  ],
+  "prior_candidate": {
+    "checkout": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/agents/ios",
+    "branch": "delivery/ios-foundation",
+    "files": [
+      {
+        "path": "app/apple/NativeCareerLoadBridge/NativeCareerLoadController.swift",
+        "sha256": "7b73cdda0a9abb1f89c85babba23ffe7309f13c9d41f040aceb4f4f239e0ecc0"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendlyBridge/MatchBridgeTypes.swift",
+        "sha256": "b53abefe1dccdea699dd50481508e18ff509879138294966e1cbb58c285d8b11"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendlyBridge/MatchPresentation.swift",
+        "sha256": "b6d95213c7aa6657b391af41685f041508835ee571195ba8ed081c6124536250"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendlyBridge/NativeFirstFriendlyController.swift",
+        "sha256": "c9992b26cf52f941081b0a676a3f4226b387c679a115409fe4bfb34c0fdb06db"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendlyBridge/NativeFirstFriendlyPort.swift",
+        "sha256": "6b0608770d725051ef9a73caad22c6977da587005720ee10d63cffc64db45998"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendlyBridge/README.md",
+        "sha256": "75d792cf59fb38d0f4940fc51d555b9d9679e450c727d33e6f511328b51ed15b"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendlyBridgeTests/MatchBridgeTests.swift",
+        "sha256": "306ef0063cca5734a6dd8c6b5f27070a7e39e8c11f877473b81ebb882760d992"
+      },
+      {
+        "path": "app/apple/NativeLoadPort/NativeCareerLoadPort.swift",
+        "sha256": "75dd07885cbab590017fb8c51aa815241dcbce03dc40fcbabe03caa582b5c1f6"
+      },
+      {
+        "path": "app/apple/NativeSession/NativeMatchTarget.swift",
+        "sha256": "627fcdcfad9c4415a804b7f5ee18ed2780e43145fb61fef9a13c93d0d8b340bb"
+      },
+      {
+        "path": "app/apple/NativeSession/SessionBroker.swift",
+        "sha256": "fb16e6239ff5731d6248ee023aa1d4a775db10360718aca96817104ddcb9b908"
+      },
+      {
+        "path": "app/apple/TheGaffer.xcodeproj/project.pbxproj",
+        "sha256": "490e52f74a6032ac09fc87820a16f94cc19dbf8c7e63a9b19512591a6cc2b390"
+      },
+      {
+        "path": "app/apple/TheGaffer/NativeConnection.swift",
+        "sha256": "78003e7e7a1df46de521dd0ee670cb127fd2b90a51111961d6f43bf9430cf46e"
+      },
+      {
+        "path": "app/apple/TheGaffer/ReadOnlyWebBridge.swift",
+        "sha256": "1140f58da286d4d5c89346c16705ca3ad70c45cb8072373617acbb8c1e4c66a9"
+      },
+      {
+        "path": "app/apple/test-native-first-friendly-bridge.sh",
+        "sha256": "a64ea6776272c14a63cc4fb3911fb4af44e6596b472dbdf5023821eb27a2bbf8"
+      },
+      {
+        "path": "app/apple/test-native-load-bridge.sh",
+        "sha256": "016558c5451391eacd71caab02f6f4da810e736389d04eec87ffc10049705c61"
+      },
+      {
+        "path": "docs/contracts/native-first-friendly-bridge.md",
+        "sha256": "0b0135b1c76d1d7c58ca0c372f11271ffb48f9284c08dcc6423d020a899d8614"
+      }
+    ],
+    "subject": "Connect native first-friendly submission and receipt recovery to the real game bridge",
+    "body": "Add five exact first-friendly actions behind existing provider, account, epoch and trusted-view readiness. Persist one canonical intent before the typed private POST; serialize actual load and match paths through the same durable admission lock, including final one-use permit consumption and fenced receipt acknowledgement. Preserve one-action normal received-report flow; retain unknown outcomes for explicit Check/Continue and return an honest compact saved summary after original response/process loss. Include actual project sources and the frozen bridge contract; generic requests and every other game command remain restricted.",
+    "checks": [
+      "58 focused first-friendly URLProtocol/real-journal checks PASS",
+      "105 existing load bridge checks PASS with actual shared-admission wiring",
+      "90 existing load port checks PASS",
+      "103 existing session core checks PASS",
+      "Final full-host Mac14 Debug / iOS17 simulator Debug + Release source SDK typechecks all exit0",
+      "plutil project PASS; diffcheck PASS"
+    ],
+    "limitations": [
+      "Actual Laravel first-friendly wire/fault proof is separate and pending for this native integration",
+      "No actual WebKit/Keychain/AuthenticationServices/simulator/device gameplay acceptance from mocked checks",
+      "Default unconfigured; no generic command bridge, weekly settlement or other fixture family enabled",
+      "Original full frames are transient only; restored response uses actual compact score/commentary, never reconstructed MatchReport"
+    ],
+    "new_root_wire_dependencies": [
+      "NativeFirstFriendly/*.swift",
+      "NativeCommandAdmission/*.swift",
+      "NativeFirstFriendlyBridge/*.swift (only for match controller probe)"
+    ],
+    "dependencies": [
+      {
+        "path": "app/apple/NativeJournal/AtomicJournalFile.swift",
+        "sha256": "8e5f528fa0e11bcdd7c592eb13314dd50795f0942305e0dc2d3826548a54b5d0"
+      },
+      {
+        "path": "app/apple/NativeJournal/LoadJournal.swift",
+        "sha256": "c28be95803cdfd943548fefa46177a77db94a3ed2948cd14739b3799aef14a6d"
+      },
+      {
+        "path": "app/apple/NativeJournal/LoadIntent.swift",
+        "sha256": "028e75ec8f118bdbb90befcae6fdd62acb5a05ebac3b068dfa11a5100c360c68"
+      },
+      {
+        "path": "app/apple/NativeJournal/LoadReceipt.swift",
+        "sha256": "41c3ed00c6821807b3995d057351652ac103414947c645445a73a599ac731aa1"
+      },
+      {
+        "path": "app/apple/NativeLoadFlow/LoadFlow.swift",
+        "sha256": "9407337a388ee9c32aff51e310d11f5a1b9f5a1544f886bd64497e1fc07b108c"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendly/MatchIntent.swift",
+        "sha256": "0954f570cad3ca025c26102e5e97772b0674129d542ae273d2ca6a6670002e15"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendly/MatchReceipt.swift",
+        "sha256": "2a230670e382f10a165c1371dca33df008eeea54b0a64a9816b72199fe262d38"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendly/MatchJournal.swift",
+        "sha256": "02553073a171058f2b216f7c4715701332c2daab283c99c62a3753f63672eb34"
+      },
+      {
+        "path": "app/apple/NativeCommandAdmission/NativeCommandAdmission.swift",
+        "sha256": "c947be200227944597e3f9ee51707f4291e685d41bef563e9c5c0bb599c1035b"
+      },
+      {
+        "path": "app/apple/NativeCareerLoadBridge/LoadBridgeTypes.swift",
+        "sha256": "63d3a500d901384e56ca6b959120a4de12eccda07fdcdece7f6e63d0ed06692e"
+      },
+      {
+        "path": "fixtures/reports/seed-36896.json",
+        "sha256": "947dcb41258607d520432472c676accae16daa1a8b57a417c532553526bf8bdd"
+      },
+      {
+        "path": "app/apple/NativeFirstFriendlyTests/match-report-identity-vectors.json",
+        "sha256": "a75fb530e04cdf33274b6e0094fe527448d93f9924cf56dd1d8e784093acf05c"
+      }
+    ],
+    "test_commands": [
+      "DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer sh app/apple/test-native-first-friendly-bridge.sh",
+      "DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer sh app/apple/test-native-load-bridge.sh",
+      "DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer sh app/apple/test-native-load-port.sh",
+      "DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer sh app/apple/test-native-core.sh"
+    ],
+    "sdk_source_directories": [
+      "NativeSession",
+      "NativeAppleAuth",
+      "NativeAppleSession",
+      "NativeAppleFixture",
+      "NativeJournal",
+      "NativeFirstFriendly",
+      "NativeCommandAdmission",
+      "NativeLoadFlow",
+      "NativeLoadPort",
+      "NativeCareerLoadBridge",
+      "NativeFirstFriendlyBridge",
+      "TheGaffer"
+    ],
+    "frozen": true
+  },
+  "source_hashes_final": "all sixteen files and twelve dependencies matched",
+  "no_acceptance": [
+    "actual HTTP or socket loss",
+    "WebKit/UI/current-target gameplay",
+    "Keychain",
+    "live Apple provider",
+    "full career journey"
+  ]
+}
