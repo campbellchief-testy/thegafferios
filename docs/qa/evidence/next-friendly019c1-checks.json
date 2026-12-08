@@ -1,0 +1,48 @@
+{
+  "result": "PASS bounded unconnected storage/migration",
+  "attribution": "Independent source review and exact-copy SDK compilation/focused real-file/process execution",
+  "command": "DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer sh app/apple/test-native-career-cycle.sh",
+  "execution": {
+    "exit_code": 0,
+    "checks": 103,
+    "output": "Native career cycle C1: 103 checks PASS; storage-only synthetic cycles, real CAS/SIGKILL, no -3/runtime enablement",
+    "compiled_source_files": 19,
+    "candidate_files": 6,
+    "pinned_dependencies": 18,
+    "serial_slot_released": true
+  },
+  "source_review": [
+    "Pointer pins immutable source UUID/intent digest/canonical completed receipt identity/report identity/result version/actual ack revision; due\u2192settled and weekly witness changes do not rewrite it.",
+    "All files checksum/type validate independently. Plan stores predecessor pointer identity/revision, CAS one winner, same publication idempotent.",
+    "Stage before actual MatchJournal ack; wrapper verifies actual durable journal snapshot before first retained witness; staged legacy cannot publish based on caller-shaped ack.",
+    "Witness completes retained-file work before pointer publication; pointer/plan may read retained file, no retained-file lock calls pointer publication. Legacy snapshot/copy locks sequential.",
+    "Legacy files untouched, source-keyed match/weekly copies preserve old history, missing/corrupt witness failsclosed, exact UUID bytes hashed for case safety.",
+    "Pure resolver prioritizes any current account pending family, explicit other-career blocker and active-source match/weekly/Decision filtering. No dispatch or endpoint exists in C1."
+  ],
+  "meaningful_process_cases": [
+    "Two simultaneous publication processes with exactly one CAS winner; later loser explicitly stale",
+    "SIGKILL after staged source, actual ack, retained witness, prepointer and postpointer; exact repair only",
+    "Old bytes preserved through copy/publication, old Decision7/weekly4 cannot mask new synthetic match8",
+    "Pointer byte-identical after actual retained weekly settlement",
+    "Wrong account/career, torn source/plan/pointer and forged ack value reject",
+    "Rechecksummed plan accountID decimal/exponent raw types reject without modifying predecessor"
+  ],
+  "qa_correction": {
+    "kind": "source-review correction, no executed old-failure claim",
+    "finding": "Raw plan.scope accepted Foundation integer coercion without exact own-file validation. Added exact scope keys/string and raw integer guard plus recomputed-checksum .0/e0 rejection regressions.",
+    "prior_store_sha256": "367a67a418dca49c47e11829321593f7099d8028c7164479bfad55c5537aae56",
+    "prior_test_sha256": "4a36c92e31db39784ad5ad17c98a360f5db1473c4770e6610b20fffb5ce7e4c4",
+    "prior_focused_checks": 101
+  },
+  "developer_only": {
+    "legacy_journey_checks": 33,
+    "weekly_host_checks": 59,
+    "sdk": "Pre raw-plan-scope correction Release Mac14/iOS17sim module checks; no independent final iOS/full app claim"
+  },
+  "limits": [
+    "Only synthetic first-friendly receipts with distinct operation identities; no actual second-friendly decoder or engine proof",
+    "No host/project/action/broker/client/network enablement",
+    "Process-crash durability is not physical power-loss/device protection proof",
+    "HTTP/native UI/Keychain/live Apple/device/reinstall/pending network recovery/wider-game acceptance remain separate"
+  ]
+}
