@@ -1,0 +1,43 @@
+{
+  "result": "PASS",
+  "candidate_base": "ad72ebf01263b2b3cdf5613ad69e9427cd98f5a7",
+  "manifest_sha256": "4f6ff7c9ac9a4c6924c0f206fa57b97b1cf12aac88ac1649220c70f815a1c302",
+  "source_sha256_before_after": [
+    {
+      "path": "app/apple/NativeAppleWireTests/SignedAppleWireProbe.swift",
+      "sha256": "b63b5c77455b941ee6bd8d787e442d527227c21de4a791235bcf64992cea9d07"
+    },
+    {
+      "path": "app/tools/test_signed_apple_wire.py",
+      "sha256": "984e7f2841b36cb5bace64aa9a546638b8a931369070d82f61fd1f01db99e66e"
+    },
+    {
+      "path": "app/apple/NativeAppleWireTests/README.md",
+      "sha256": "8e8d37cd0a0f14afd35e693c4992f00c896989ff10968f30f4bcc6d07df02791"
+    }
+  ],
+  "python_AST": true,
+  "invalid_without_FIX": {
+    "exit_code": 2,
+    "no_evidence_or_backend_access": true,
+    "safe_error": "requires --journey-fixture FIX-J02-v1"
+  },
+  "scoped_diff_check": true,
+  "no_Swift_compile_or_fixture_process": true,
+  "review": {
+    "mode": "Additive --offer-review-fourth requiresFIX and implies existing second/third nativeSIGN10; old default/FIX/next/third guards remain. New mode pins separate detached1a49933 with explicit512M test PHP memory, physical120 lock references/package manifests/autoload and five generated shell files.",
+    "native_authority": "Only expected_version on explicit begin; native owns UUID/source/weekly/full batch. Original receipt GET and durable journal/retained acknowledgement identities are checked. No JS selector or generic writer is introduced.",
+    "oracles": "Complete raw/public ordered inbox, strict reviewed boolean/count/owner/buyer/amount, six-field effect and whole saved-state flag-only comparison. Fourth schedule/full versus compact action/score identity, actual pointer/ack/predecessor, ledger chain and latest family are observed. No borrowed HTTP outcome counts or score.",
+    "history": "Prior three original match/weekly receipts and first review retained receipt/witness must stay unchanged; fresh owners free-resume exact saved results.",
+    "dynamic_outcomes": "Additional review only follows observed actual new-source unreviewed batch; final version derives actual native result and backend state. Required additional senior/academy choice stops at named gate, not silently waived.",
+    "privacy_cleanup": "Existing private credentials/FD/key handling, sanitized stage-only failure outputs, owned session groups and successful fixture shutdown before PASS remain. Source/runtime pins checked before and after."
+  },
+  "limits": [
+    "Source review and Python AST/invalid CLI only",
+    "No Swift compile or actual fixture/HTTP/native execution performed in this slice",
+    "No old39/59/87/109 mode reruns or preservation-runtime claim",
+    "Actual single parent must fresh-compile and validate results before acceptance",
+    "No UI/Keychain/process loss/live Apple/device claim"
+  ],
+  "findings": []
+}
