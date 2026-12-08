@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "scope": "Actual native simulator GUI, controlled signed simulated Apple provider, normal completed-outcome restart",
+  "watched_source": "fc4abc6459e900bcbbb37eaf50900457c8ee9ff6",
+  "copy_fixed_restart_source": "7bc8d9d0fabed9609bc6f7df91ef1a0bbe72315d",
+  "backend_revision": "1a49933",
+  "actual_scores": [
+    "My Club 3\u20131 Hibernians",
+    "Anderlecht 1\u20130 My Club",
+    "My Club 2\u20131 Q.P.R",
+    "Sparta Prague 3\u20132 My Club"
+  ],
+  "first_review": {
+    "before": 11,
+    "after": 12,
+    "selected": 3,
+    "pending_after": 3,
+    "reviewed_after": 3
+  },
+  "second_review": {
+    "before": 14,
+    "after": 15,
+    "selected_new": 1,
+    "pending_after": 4,
+    "reviewed_after": 4
+  },
+  "flag_only_evidence": "Backend immutable source verifies projection before receipt; independently checked canonical receipts and observed UI statuses. Raw GUI pre/post whole worlds were not independently compared.",
+  "copy_install": {
+    "all74_journals_identical": true,
+    "installed_mach_o_verified": 3,
+    "assets_verified": 21
+  },
+  "restart": {
+    "backend_effects_equal": true,
+    "all_seven_row_hashes_equal": true,
+    "all_journals_identical": true,
+    "journal_count": 74,
+    "older_preserved": 48,
+    "older_count": 48,
+    "career_version": 15,
+    "credits": 499,
+    "grants": [
+      {
+        "amount": 500,
+        "balance_after": 500
+      }
+    ]
+  },
+  "limits": [
+    "No live Apple provider acceptance",
+    "No physical device acceptance",
+    "No physical HTTP request attempt count claimed",
+    "No frame or action count borrowed from wire proof",
+    "No pending fault injection acceptance",
+    "First league fixture displayed, not played"
+  ]
+}
