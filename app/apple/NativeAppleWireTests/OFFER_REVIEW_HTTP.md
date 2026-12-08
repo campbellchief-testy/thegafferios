@@ -60,3 +60,17 @@ pin and source review are required before003. Memory filtering recognizes only
 the exact named test server/port and standard default/512M prefixes, not arbitrary
 PHP commands. Historical128M001/002 failures remain recorded without an invented
 fatal allocation diagnosis. Production PHP configuration is unchanged.
+
+Actual003 subsequently passed and was independently audited:198 logical HTTP calls,
+eight original positive extension writes, original three offers reviewed12→13,
+fourth14 and explicit weekly15,499 credits and one500 grant. All three offers
+remain pending/reviewed; weekly15 creates one new unreviewed offer, so the inbox
+can require another explicit review. No memory-fatal diagnostic was recorded on
+the512M test baseline. Earlier128M001/002 failures remain preserved with exact
+fatal cause unconfirmed. Native/Foundation and installed UI acceptance stay open.
+See the [independent audit](../../../docs/qa/offer-review023-combined-http-independent-review.md)
+and [sanitized proof](../../../docs/qa/evidence/offer-review023-combined-http-proof.json).
+
+This is a post-run factual documentation refresh. Execution-time runbook SHA
+15a2a0a917d23cb2b10c27af7a28a53d584f1893f2bc3bc0b74e1c2a0ab5b7ce
+remains in the proof; executed script30002e92 and pure controls0be6c9d2 are unchanged.
