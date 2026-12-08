@@ -1,0 +1,141 @@
+{
+  "result": "PASS",
+  "candidate_base": "cbf133450b246d207c3da7481afcf145c070e8bf",
+  "manifest_sha256": "b445ac7510ea84a9c081ff763cfd0e94637f50cd4c01b6545709319c062f3bba",
+  "source_scope": [
+    {
+      "path": "app/apple/NativeOfferReview/OfferReviewIntent.swift",
+      "sha256": "3fbfbb0da586b1404e95e8976dc911060487d5f09a0f84879f5d240a2f0252c1",
+      "bytes": 4483
+    },
+    {
+      "path": "app/apple/NativeOfferReview/OfferReviewReceipt.swift",
+      "sha256": "b803920d746c2caa8799fbb7273f49f159dae3a43e1e1c3391d1df87314c87ff",
+      "bytes": 4106
+    },
+    {
+      "path": "app/apple/NativeOfferReview/OfferReviewJournal.swift",
+      "sha256": "e75c3be6b3f282b19248e222bac00b335a2645efdd88564ed42376ed6ac60915",
+      "bytes": 7780
+    },
+    {
+      "path": "app/apple/NativeOfferReview/README.md",
+      "sha256": "d3defdc96b979b7d9b18f18045292c46eff0abaa6dda24b548c074553a117806",
+      "bytes": 1688
+    },
+    {
+      "path": "app/apple/NativeOfferReviewTests/OfferReviewTests.swift",
+      "sha256": "eb9ee6e3884b3b9ef786301655895d1b836b43119cda67f332649183d18771ce",
+      "bytes": 11625
+    },
+    {
+      "path": "app/apple/NativeOfferReviewTests/offer-review-intent-vectors.json",
+      "sha256": "7190bedc3cb7e2c70cb6afddf7b6af8ef6b95e35ef3997017d8ad334b8caed1b",
+      "bytes": 2402
+    },
+    {
+      "path": "app/apple/test-native-offer-review.sh",
+      "sha256": "bde02b5535d8f738c03f0e4095de8ceb357ea00fd793b6625ef267b583d163c0",
+      "bytes": 769
+    }
+  ],
+  "compiled_sources": [
+    {
+      "path": "app/apple/NativeJournal/AtomicJournalFile.swift",
+      "sha256": "8d035c90a9f8068f17a73ba00204983581ac58f0626a64309cecc5b339daebb0",
+      "bytes": 3446
+    },
+    {
+      "path": "app/apple/NativeJournal/LoadIntent.swift",
+      "sha256": "028e75ec8f118bdbb90befcae6fdd62acb5a05ebac3b068dfa11a5100c360c68",
+      "bytes": 3367
+    },
+    {
+      "path": "app/apple/NativeJournal/LoadJournal.swift",
+      "sha256": "c28be95803cdfd943548fefa46177a77db94a3ed2948cd14739b3799aef14a6d",
+      "bytes": 10088
+    },
+    {
+      "path": "app/apple/NativeJournal/LoadReceipt.swift",
+      "sha256": "41c3ed00c6821807b3995d057351652ac103414947c645445a73a599ac731aa1",
+      "bytes": 4414
+    },
+    {
+      "path": "app/apple/NativeFirstFriendly/MatchIntent.swift",
+      "sha256": "30c2e5e8427f6d59652d3f5d229d3d0654c8e4746b0304fbabb37651e81d31ae",
+      "bytes": 12208
+    },
+    {
+      "path": "app/apple/NativeFirstFriendly/MatchJournal.swift",
+      "sha256": "28a14979e4d81520b5ae1a56d04b61b3c12db51d620374075ee7d83b3ae668ef",
+      "bytes": 6889
+    },
+    {
+      "path": "app/apple/NativeFirstFriendly/MatchReceipt.swift",
+      "sha256": "f736612e0da4750c3ff576436efa86a7dd9a90b77c76c528cfb99351c116c48e",
+      "bytes": 7482
+    },
+    {
+      "path": "app/apple/NativeWeeklyAccounts/WeeklyIntent.swift",
+      "sha256": "04213c99677648b2f9af945d2645c4f78e66a6f7883b65ac2470b4baf908430e",
+      "bytes": 2434
+    },
+    {
+      "path": "app/apple/NativeWeeklyAccounts/WeeklyJournal.swift",
+      "sha256": "7de07b562a7b157366433ba5b78fbe948b4c6be8abbe637dc7288bfeb3f55385",
+      "bytes": 7075
+    },
+    {
+      "path": "app/apple/NativeWeeklyAccounts/WeeklyReceipt.swift",
+      "sha256": "782c134cf1e4282d7e0f8bdbbe9fa095bab62ae0042de2cf543e22975746f9f4",
+      "bytes": 7292
+    },
+    {
+      "path": "app/apple/NativeOfferReview/OfferReviewIntent.swift",
+      "sha256": "3fbfbb0da586b1404e95e8976dc911060487d5f09a0f84879f5d240a2f0252c1",
+      "bytes": 4483
+    },
+    {
+      "path": "app/apple/NativeOfferReview/OfferReviewJournal.swift",
+      "sha256": "e75c3be6b3f282b19248e222bac00b335a2645efdd88564ed42376ed6ac60915",
+      "bytes": 7780
+    },
+    {
+      "path": "app/apple/NativeOfferReview/OfferReviewReceipt.swift",
+      "sha256": "b803920d746c2caa8799fbb7273f49f159dae3a43e1e1c3391d1df87314c87ff",
+      "bytes": 4106
+    },
+    {
+      "path": "app/apple/NativeOfferReviewTests/OfferReviewTests.swift",
+      "sha256": "eb9ee6e3884b3b9ef786301655895d1b836b43119cda67f332649183d18771ce",
+      "bytes": 11625
+    }
+  ],
+  "actor_and_copy_pins_before_after_equal": true,
+  "excluded_integration_WIP_absent_from_copy": [
+    "app/apple/NativeSession/NativeOfferReviewTarget.swift",
+    "app/apple/NativeJourneyContinuation/NativeOfferReviewContinuation.swift"
+  ],
+  "independent_execution": {
+    "exit_code": 0,
+    "checks": 60,
+    "real_SIGKILL_children": 3,
+    "goldens": 2
+  },
+  "review": {
+    "intent": "Exact canonical9 and case/order sensitive SHA256 preserve backend vectors; separate descriptor/pending-count witness retained with submission.",
+    "DTO": "Exact11 receipt and6-field effect, exact6 reviewed rows; strict safe integers, CFBoolean reviewed=true, UTF8 bounded buyer, source/weekly/key/descriptor/count/version/digest binding. Absence remains nonterminal.",
+    "journal": "Persist before dispatch, durable observation revision increments before IO, latest candidate and exact record bytes required for explicit acknowledgement under synchronous authorization fence. Prepared/observed restores do not acknowledge automatically.",
+    "lifecycle": "Cross-instance newer failed observation rejects old candidate and late callback; failed authorization leaves record unchanged; torn/rechecksummed numeric-scope corruption fails closed; real SIGKILL prepared/observed/acked fresh-instance checks.",
+    "isolation": "Runner compiles only declared core and pinned existing dependencies; no integration WIP, broker, shared admission, target or host enablement."
+  },
+  "findings": [],
+  "limits": [
+    "No shared all-family admission or retained witness publication enabled yet.",
+    "Core target not included in actual app project.",
+    "No actual offer review, combined HTTP, Keychain, provider or client/native UI pass.",
+    "Review malformed/failed/absent outcome never authorizes automatic resend/rekey.",
+    "Synthetic parser descriptors/receipts; no actual reviewed offer or raw/public batch derivation proof",
+    "No inference about PHP diagnostic failure causes or production memory behavior"
+  ]
+}

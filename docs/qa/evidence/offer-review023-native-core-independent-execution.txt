@@ -1,0 +1,5 @@
+Independent exact temporary-copy execution.
+Command: DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer sh app/apple/test-native-offer-review.sh
+Exit: 0
+Native offer-review core: 60 checks PASS; synthetic parser witnesses, actual temporary files/SIGKILL; no admission/network/UI authority
+All7 scoped source and14 compiled-source hashes matched before/after. Both integration WIP files absent from independent copy. Backend vectors byte-identical; both exact preimages/digests independently recomputed.
