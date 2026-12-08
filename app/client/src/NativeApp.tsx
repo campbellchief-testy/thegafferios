@@ -1,3 +1,4 @@
+import { createNativeOfferReview } from "./platform/nativeOfferReview";
 import { useEffect, useState } from "react";
 import App from "./App";
 import { createNativeClubDecisions } from "./platform/nativeClubDecisions";
@@ -46,6 +47,11 @@ export default function NativeApp() {
           setPlatform({
             ...session.platform,
             careerLoad: createNativeCareerLoad(bridge, session.current, state),
+            offerReview: createNativeOfferReview(
+              bridge,
+              session.current,
+              state,
+            ),
             clubDecisions: createNativeClubDecisions(
               bridge,
               session.current,

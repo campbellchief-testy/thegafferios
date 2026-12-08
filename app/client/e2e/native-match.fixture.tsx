@@ -50,6 +50,10 @@ Object.assign(window, {
     version: 1,
     async request(message: Record<string, unknown>) {
       calls.push(message);
+      if (message.action === "careerOfferReviewStatus") return {
+        accountID: message.accountID, epoch: message.epoch, careerID: message.careerID,
+        phase: "empty", reason: null, canCheckReceipt: false, canContinue: false, canResume: false,
+      };
       switch (message.action) {
         case "careerDecisionStatus":
           return {

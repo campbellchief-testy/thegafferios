@@ -14,6 +14,7 @@ const actions = (page: Page) =>
             "careerWeeklyStatus",
             "careerDecisionStatus",
             "careerMatchStatus",
+            "careerOfferReviewStatus",
           ].includes(call.action),
       )
       .map((call) => call.action),

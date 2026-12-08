@@ -1,3 +1,4 @@
+import type { OfferReviewStatus, OfferReview } from "../platform/nativeOfferReview";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type {
   CSSProperties,
@@ -1108,12 +1109,18 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
   const matchCapability = platform.firstFriendly;
   const weeklyCapability = platform.weeklyAccounts;
   const decisionCapability = platform.clubDecisions;
-  const [activeRecoveryFamily, setActiveRecoveryFamily] = useState<"decision" | "weekly" | "match" | null>(null);
-  const activeRecoveryFamilyRef = useRef<"decision" | "weekly" | "match" | null>(null);
-  function selectRecoveryFamily(family: "decision" | "weekly" | "match" | null) {
+  const reviewCapability = platform.offerReview;
+  const [activeRecoveryFamily, setActiveRecoveryFamily] = useState<"review" | "decision" | "weekly" | "match" | null>(null);
+  const activeRecoveryFamilyRef = useRef<"review" | "decision" | "weekly" | "match" | null>(null);
+  function selectRecoveryFamily(family: "review" | "decision" | "weekly" | "match" | null) {
     activeRecoveryFamilyRef.current = family;
     setActiveRecoveryFamily(family);
   }
+  const [nativeReview, setNativeReview] = useState<OfferReviewStatus | null>(null);
+  const [reviewRecoveryCareer, setReviewRecoveryCareer] = useState<Career | null>(null);
+  const [reviewResult, setReviewResult] = useState<OfferReview | null>(null);
+  const [reviewBusy, setReviewBusy] = useState(false);
+  const reviewBusyRef = useRef(false);
   const [nativeDecision, setNativeDecision] = useState<DecisionStatus | null>(null);
   const [decisionRecoveryCareer, setDecisionRecoveryCareer] = useState<Career | null>(null);
   const [decisionResult, setDecisionResult] = useState<ClubDecision | null>(null);
@@ -1765,24 +1772,27 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     const current = () => mounted.current && generation === careerViewGeneration.current && window.location.hash === hash && isLive();
     if (!current()) throw new ApiRequestError(409, "The game view changed. Reopen the saved career.");
     // Native status actors share one nonblocking journal admission.
+    const review = await (reviewCapability?.status(id) ?? null);
+    if (!current()) throw new ApiRequestError(409, "The game view changed. Reopen the saved career.");
     const decision = await (decisionCapability?.status(id) ?? null);
     if (!current()) throw new ApiRequestError(409, "The game view changed. Reopen the saved career.");
     const weekly = await (weeklyCapability?.status(id) ?? null);
     if (!current()) throw new ApiRequestError(409, "The game view changed. Reopen the saved career.");
     const match = await (matchCapability?.status(id) ?? null);
     if (!current()) throw new ApiRequestError(409, "The game view changed. Reopen the saved career.");
-    const pending = decision && ["unknown", "unavailable"].includes(decision.phase) ? "decision"
+    const pending = review && (review.phase === "unknown" || review.phase === "unavailable" && review.reason !== "offer_review_batch_unavailable") ? "review" : decision && ["unknown", "unavailable"].includes(decision.phase) ? "decision"
       : weekly && ["unknown", "unavailable"].includes(weekly.phase) ? "weekly"
       : match && ["unknown", "unavailable"].includes(match.phase) ? "match" : null;
-    const family = pending ?? (match?.phase === "confirmed" && weekly?.phase === "due" && !report && !savedMatchSummary ? "match" : weekly?.phase === "due" ? "weekly" : decision?.phase === "confirmed" ? "decision" : weekly?.phase === "confirmed" ? "weekly" : match?.phase === "confirmed" ? "match" : null);
+    const family = pending ?? (review?.phase === "confirmed" ? "review" : match?.phase === "confirmed" && weekly?.phase === "due" && !report && !savedMatchSummary ? "match" : weekly?.phase === "due" ? "weekly" : decision?.phase === "confirmed" ? "decision" : weekly?.phase === "confirmed" ? "weekly" : match?.phase === "confirmed" ? "match" : null);
     if (!current()) throw new ApiRequestError(409, "The game view changed. Reopen the saved career.");
     {
+      setNativeReview(review);
       setNativeDecision(decision);
       setNativeWeekly(weekly);
       setNativeMatch(match);
       selectRecoveryFamily(family);
     }
-    return { decision, weekly, match, family };
+    return { review, decision, weekly, match, family };
   }
 
   async function openCareer(item: Career, restoreOffice = false) {
@@ -1793,6 +1803,9 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     const generation = ++careerViewGeneration.current;
     const hash = window.location.hash;
     const live = () => mounted.current && careerViewGeneration.current === generation && window.location.hash === hash;
+    setReviewResult(null);
+    setNativeReview(null);
+    setReviewRecoveryCareer(null);
     setDecisionResult(null);
     setNativeDecision(null);
     setNativeMatch(null);
@@ -1811,6 +1824,11 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
       if (!loadCapability) throw new ApiRequestError(403, "Career loading requires saved-load recovery on a verified native connection.");
       const stages = await refreshNativeStages(item.id, live);
       if (!live()) return false;
+      if (stages.family === "review") {
+        setReviewRecoveryCareer(item);
+        setStatus("Use the latest saved offer review recovery to continue for free.");
+        return false;
+      }
       if (stages.family === "decision") {
         setDecisionRecoveryCareer(item);
         setStatus("Use the latest saved Club Decision recovery to continue for free.");
@@ -2031,7 +2049,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
   }
 
   async function resumeNativeDecision(item: Career, hash: string) {
-    if (!decisionCapability) throw new Error("Decision recovery is unavailable.");
+    if (!decisionCapability || activeRecoveryFamilyRef.current === "review") throw new Error("Use saved offer review recovery for the latest stage.");
     const generation = careerViewGeneration.current;
     const live = () => generation === careerViewGeneration.current && mounted.current && window.location.hash === hash && (!careerRef.current || careerRef.current.id === item.id);
     const result = await decisionCapability.resume(item.id);
@@ -2064,7 +2082,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     return snapshot;
   }
   async function submitNativeDecision(input: ClubDecisionInput) {
-    if (!career || !decisionCapability || decisionBusyRef.current || processingEconomyCommandRef.current || processingLivingCommandRef.current || uncertainWriteRef.current) return null;
+    if (!career || !decisionCapability || reviewBusyRef.current || activeRecoveryFamilyRef.current === "review" && !reviewResult || decisionBusyRef.current || processingEconomyCommandRef.current || processingLivingCommandRef.current || uncertainWriteRef.current) return null;
     const item = career, hash = window.location.hash;
     const generation = careerViewGeneration.current;
     const live = () => generation === careerViewGeneration.current && mounted.current && careerRef.current?.id === item.id && window.location.hash === hash;
@@ -2476,10 +2494,65 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     else setMatchDayStage(destination);
   }
 
+  async function resumeNativeReview(item: Career, hash: string, generation: number) {
+    const live = () => mounted.current && generation === careerViewGeneration.current && window.location.hash === hash && (!careerRef.current || careerRef.current.id === item.id);
+    if (!reviewCapability) throw new Error("Native offer review recovery is unavailable.");
+    const result = await reviewCapability.resume(item.id);
+    if (!live()) return;
+    await refreshNativeStages(item.id, live);
+    if (!live()) return;
+    const snapshot = await readCareerSnapshot(item.id, result.resultingVersion, reviewCapability.assertCurrent);
+    if (!live()) return;
+    const offers = snapshot.economy.incoming_offers;
+    const pending = offers.filter((offer) => offer.status === "pending");
+    let previousIndex = -1;
+    if (pending.length !== result.review.pending_offer_count || offers.some((offer) => "reviewed" in offer && typeof offer.reviewed !== "boolean") || pending.some((offer) => offer.reviewed !== true)) throw new ApiRequestError(409, "Saved inbox changed. Resume saved offer review again for free.");
+    for (const row of result.review.reviewed_offers) {
+      const index = offers.findIndex((offer) => offer.offer_key === row.offer_key);
+      const offer = offers[index];
+      if (index <= previousIndex || !offer || offer.selection_key !== row.selection_key || offer.club_name !== row.club_name || offer.amount_minor_units !== row.amount_minor_units || offer.status !== "pending" || offer.reviewed !== true) throw new ApiRequestError(409, "Saved inbox attribution changed. Resume saved offer review again for free.");
+      previousIndex = index;
+    }
+    setCareer(snapshot.career); setFootball(snapshot.football); setEconomy(snapshot.economy); setLiving(snapshot.living); setCredits(snapshot.credits);
+    setReviewResult(result.review); setReviewRecoveryCareer(null); setDecisionResult(null); setWeeklyFinanceReport(null); setReport(null); setSavedMatchSummary(null); setMatchInProgress(false); setMatchDayStage("none"); setPostMatchAccountsProcessed(true); setView("dashboard");
+    window.location.hash = `/career/${item.id}/dashboard`;
+    setStatus("Offers kept open · review saved. No offers accepted or rejected.");
+  }
+  async function recoverNativeReview(action: "status" | "check" | "continue" | "resume" | "begin") {
+    const item = action === "begin" ? career : reviewRecoveryCareer ?? career;
+    if (!item || !reviewCapability || reviewBusyRef.current || decisionBusyRef.current || matchBusy.current || processingEconomyCommandRef.current || processingLivingCommandRef.current || processingWeeklyFinancesRef.current) return;
+    const hash = window.location.hash, generation = careerViewGeneration.current;
+    const live = () => mounted.current && generation === careerViewGeneration.current && window.location.hash === hash && (!careerRef.current || careerRef.current.id === item.id);
+    if (action === "begin" && (!economy || nativeReview?.phase !== "due" || !reviewInboxValid(economy))) return;
+    reviewBusyRef.current = true; setReviewBusy(true); setReviewRecoveryCareer(item); setReviewResult(null);
+    try {
+      if (action === "status") { await refreshNativeStages(item.id, live); return; }
+      selectRecoveryFamily("review");
+      if (action === "resume") await resumeNativeReview(item, hash, generation);
+      else {
+        const state = action === "begin" ? await reviewCapability.begin(item.id, item.version) : action === "continue" ? await reviewCapability.confirm(item.id) : await reviewCapability.check(item.id);
+        if (!live()) return;
+        setNativeReview(state);
+        if ((action === "begin" || action === "continue") && state.phase === "confirmed" && state.canResume) await resumeNativeReview(item, hash, generation);
+        else setStatus("Check the saved offer review before continuing. No review will be resubmitted.");
+      }
+    } catch (error) {
+      if (!live()) return;
+      setStatus(error instanceof ApiRequestError ? error.message : "The offer review could not be verified. Use saved review recovery.");
+      try { await refreshNativeStages(item.id, live); } catch { /* No retry or fallback mutation. */ }
+    } finally { reviewBusyRef.current = false; if (mounted.current) setReviewBusy(false); }
+  }
+  function reviewInboxValid(value: Economy) {
+    if (!Array.isArray(value.incoming_offers) || value.incoming_offers.some((offer) => !offer || typeof offer !== "object" || "reviewed" in offer && typeof offer.reviewed !== "boolean")) return false;
+    const allPending = value.incoming_offers.filter((offer) => offer.status === "pending");
+    const pending = allPending.filter((offer) => offer.reviewed !== true);
+    return pending.length >= 1 && pending.length <= 10 && new Set(allPending.map((offer) => offer.offer_key)).size === allPending.length && allPending.every((offer) => typeof offer.offer_key === "string" && /^[A-Za-z0-9._-]{1,50}$/.test(offer.offer_key) && Number.isSafeInteger(offer.selection_key) && offer.selection_key >= 0 && Number.isSafeInteger(offer.amount_minor_units) && offer.amount_minor_units >= 1 && typeof offer.club_name === "string" && new TextEncoder().encode(offer.club_name).length >= 1 && new TextEncoder().encode(offer.club_name).length <= 4096);
+  }
+
   async function resumeNativeWeekly(item: Career, hash: string) {
     const generation = careerViewGeneration.current;
     const live = () => generation === careerViewGeneration.current && mounted.current && window.location.hash === hash && (!careerRef.current || careerRef.current.id === item.id);
-    if (!weeklyCapability || activeRecoveryFamilyRef.current === "decision" || activeRecoveryFamilyRef.current === "match") throw new Error("Use saved decision recovery for the latest stage.");
+    if (!weeklyCapability || activeRecoveryFamilyRef.current === "review" || activeRecoveryFamilyRef.current === "decision" || activeRecoveryFamilyRef.current === "match") throw new Error("Use saved decision recovery for the latest stage.");
     const result = await weeklyCapability.resume(item.id);
     if (!live()) return;
     await refreshNativeStages(item.id, live);
@@ -2531,7 +2604,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     } finally { processingWeeklyFinancesRef.current = false; if (mounted.current) setProcessingWeeklyFinances(false); }
   }
   async function processWeeklyFinances(_destination: "finance" | "dismissal-office" | "office" = "finance") {
-    if (!career || !weeklyCapability || processingWeeklyFinancesRef.current || uncertainWriteRef.current) return;
+    if (!career || !weeklyCapability || reviewBusyRef.current || activeRecoveryFamilyRef.current === "review" && !reviewResult || processingWeeklyFinancesRef.current || uncertainWriteRef.current) return;
     const item = career, hash = window.location.hash;
     const generation = careerViewGeneration.current;
     const live = () => generation === careerViewGeneration.current && mounted.current && careerRef.current?.id === item.id && window.location.hash === hash;
@@ -2991,7 +3064,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
   }
   async function resumeNativeMatch(id: number, hash: string) {
     const generation = careerViewGeneration.current;
-    if (!matchCapability || activeRecoveryFamilyRef.current === "decision" || (activeRecoveryFamilyRef.current === "weekly" && nativeWeekly?.phase !== "due")) throw new Error("Use weekly accounts recovery for the latest saved stage.");
+    if (!matchCapability || activeRecoveryFamilyRef.current === "review" && !reviewResult || activeRecoveryFamilyRef.current === "decision" || (activeRecoveryFamilyRef.current === "weekly" && nativeWeekly?.phase !== "due")) throw new Error("Use weekly accounts recovery for the latest saved stage.");
     const result = await matchCapability.resume(id);
     if (!matchViewCurrent(id, hash, generation)) return;
     const stages = await refreshNativeStages(id, () => matchViewCurrent(id, hash, generation));
@@ -3080,6 +3153,10 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
       setStatus("There is no unplayed club fixture.");
       return;
     }
+    if (reviewBusyRef.current || activeRecoveryFamilyRef.current === "review" && !reviewResult) {
+      setStatus("Resolve the saved offer review before preparing another match.");
+      return;
+    }
     if (matchCapability && next.fixture_index === -1 && (!economy || economy.incoming_offers.some((offer) => offer.status === "pending" && offer.reviewed !== true))) {
       setStatus("Transfer inbox review is unavailable in this build. Review all pending offers before preparing the fourth friendly.");
       return;
@@ -3129,6 +3206,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
       setSavedMatchSummary(null);
       selectRecoveryFamily("match");
       setDecisionResult(null);
+      setReviewResult(null);
       setWeeklyFinanceReport(null);
       const begin = next.fixture_index === -1 ? matchCapability.beginFourth : next.fixture_index === -2 ? matchCapability.beginThird : next.fixture_index === -3 ? matchCapability.beginNext : matchCapability.begin;
       const state = await begin(career.id, {
@@ -3289,6 +3367,14 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     .filter(Boolean)
     .join(" ");
 
+  const reviewRecoveryPanel = reviewCapability && activeRecoveryFamily === "review" && !reviewResult && (career || reviewRecoveryCareer) && <section className="window" aria-label="Saved offer review recovery">
+    <p>Resolve the latest saved inbox review before older financial or match outcomes.</p>
+    <button disabled={reviewBusy} onClick={() => void recoverNativeReview("status")}>Refresh offer review status</button>
+    {nativeReview?.canCheckReceipt && <button disabled={reviewBusy} onClick={() => void recoverNativeReview("check")}>Check saved offer review</button>}
+    {nativeReview?.canContinue && <button disabled={reviewBusy} onClick={() => void recoverNativeReview("continue")}>Continue saved offer review</button>}
+    {nativeReview?.canResume && <button disabled={reviewBusy} onClick={() => void recoverNativeReview("resume")}>Resume saved offer review</button>}
+  </section>;
+
   const decisionRecoveryPanel = decisionCapability && (career || decisionRecoveryCareer) && !decisionResult && (decisionOwnsStage || decisionBusy || nativeDecision === null) && <section className="window" aria-label="Saved decision recovery">
     <p>Use the latest saved Club Decision before an older weekly or match result.</p>
     <button disabled={decisionBusy} onClick={() => void recoverNativeDecision("status")}>Refresh decision status</button>
@@ -3364,6 +3450,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
           <WindowTitle number="01" title="Saved careers" />
           {decisionRecoveryPanel}
           {weeklyRecoveryPanel}
+      {reviewRecoveryPanel}
           {loadCapability && <p role="status">{loadBusy ? "Checking saved load…" : !nativeLoad ? "Saved-load recovery unavailable. Refresh the save room to retry." : nativeLoad.phase === "empty" ? "Choose Load career to start an ordinary load." : nativeLoad.reason ?? "An existing saved load must be resolved before another load."}</p>}
           {loadCapability && <button className="secondary" disabled={loadBusy} onClick={() => void loadLibrary()}>Refresh save room</button>}
           {careers.length === 0 && !status && (
@@ -3778,7 +3865,9 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     onContinue: () => void;
     disabled?: boolean;
   } | null =
-    decisionCapability && decisionOwnsStage && !decisionResult
+    reviewCapability && activeRecoveryFamily === "review" && nativeReview && !reviewResult
+      ? { label: nativeReview.canResume ? "RESUME SAVED OFFER REVIEW →" : nativeReview.canContinue ? "CONTINUE SAVED OFFER REVIEW →" : nativeReview.canCheckReceipt ? "CHECK SAVED OFFER REVIEW →" : "REFRESH OFFER REVIEW STATUS →", onContinue: () => void recoverNativeReview(nativeReview.canResume ? "resume" : nativeReview.canContinue ? "continue" : nativeReview.canCheckReceipt ? "check" : "status"), disabled: reviewBusy }
+      : decisionCapability && decisionOwnsStage && !decisionResult
       ? {
           label: nativeDecision.canResume ? "RESUME SAVED DECISION →" : nativeDecision.canContinue ? "CONTINUE SAVED DECISION →" : nativeDecision.canCheckReceipt ? "CHECK SAVED DECISION →" : "REFRESH DECISION STATUS →",
           onContinue: () => void recoverNativeDecision(nativeDecision.canResume ? "resume" : nativeDecision.canContinue ? "continue" : nativeDecision.canCheckReceipt ? "check" : "status"), disabled: decisionBusy,
@@ -3796,7 +3885,9 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
           disabled: processingMatchSubmission,
         }
       : matchDayStage === "none" && matchCapability && continueStep === "transfer-offers"
-      ? { label: "TRANSFER INBOX REVIEW UNAVAILABLE", onContinue: () => setStatus("Transfer inbox review is unavailable in this build."), disabled: true }
+      ? reviewCapability && nativeReview?.phase === "due" && economy && reviewInboxValid(economy)
+        ? { label: "REVIEW TRANSFER INBOX →", onContinue: () => { setMarketSection("offers"); navigate("market"); }, disabled: reviewBusy }
+        : { label: "TRANSFER INBOX REVIEW UNAVAILABLE", onContinue: () => setStatus("Transfer inbox review is unavailable in this build."), disabled: true }
       : matchDayStage === "none"
       ? {
           label: processingPreseasonWeek
@@ -3947,6 +4038,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
       <StatusLine status={status} />
       {decisionRecoveryPanel}
       {weeklyRecoveryPanel}
+      {reviewRecoveryPanel}
       {decisionResult && <section className="window" aria-label="Saved Club Decision outcome"><h2>Club Decision saved</h2><p>{decisionResult.contract_outcome?.message ?? `Academy outcome: ${decisionResult.academy_outcome}`}</p><p>{decisionResult.expired_contract_count} expired contracts · {decisionResult.pending_academy_review_count} academy reviews remaining.</p></section>}
       {activeRecoveryFamily === "match" && matchCapability && !report && !savedMatchSummary && nativeMatch?.phase !== "empty" && <section className="window" aria-label="Saved match recovery">
         <p>Only free saved-match recovery is available until the existing outcome is resolved.</p>
@@ -4639,9 +4731,11 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
                   economy={economy}
                   command={economyCommand}
                   processing={
-                    decisionBusy || processingLivingCommand || processingEconomyCommand
+                    reviewBusy || decisionBusy || processingLivingCommand || processingEconomyCommand
                   }
                   pendingCommand={pendingEconomyCommand}
+                  reviewOffers={reviewCapability && nativeReview?.phase === "due" && reviewInboxValid(economy) ? () => void recoverNativeReview("begin") : undefined}
+                  reviewBusy={reviewBusy}
                   section={marketSection}
                   setSection={setMarketSection}
                   returnToOffice={() => navigate("dashboard")}
@@ -10933,6 +11027,8 @@ function TransferShortlist({
 }
 
 function Market({
+  reviewOffers,
+  reviewBusy = false,
   decisionsOnly = false,
   economy,
   command,
@@ -10942,6 +11038,8 @@ function Market({
   setSection,
   formation,
 }: {
+  reviewOffers?: () => void;
+  reviewBusy?: boolean;
   decisionsOnly?: boolean;
   economy: Economy;
   formation: string;
@@ -13145,12 +13243,12 @@ function Market({
             Review your bids together. Keeping an offer open does not approve a
             sale. Return to Offers whenever you want to decide.
           </p>
-          <button disabled>OFFER REVIEW UNAVAILABLE</button>
-          <p>Transfer inbox review is unavailable in this build. No offer has been accepted or reviewed.</p>
+          <button disabled={!reviewOffers || reviewBusy} onClick={reviewOffers}>{reviewBusy ? "Saving offer review…" : reviewOffers ? "Keep offers open & return to office" : "OFFER REVIEW UNAVAILABLE"}</button>
+          <p>{reviewOffers ? "Keep every offer pending and save that you reviewed this inbox. No sale or rejection is made." : "Transfer inbox review is unavailable for this saved stage. No offer has been accepted or reviewed."}</p>
           <div className="market-grid">
             {economy.incoming_offers.map((offer) => (
               <article key={offer.offer_key}>
-                <small>{offer.status.toUpperCase()}</small>
+                <small>{offer.status.toUpperCase()}{offer.reviewed === true ? " · REVIEWED" : offer.status === "pending" ? " · NOT REVIEWED" : ""}</small>
                 <h3>{offer.club_name}</h3>
                 <h4>{offer.player_name}</h4>
                 {offer.interest_reason && (

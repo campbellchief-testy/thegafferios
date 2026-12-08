@@ -1,3 +1,4 @@
+import type { NativeOfferReview } from "./nativeOfferReview";
 import type { NativeClubDecisions } from "./nativeClubDecisions";
 import type { NativeWeeklyAccounts } from "./nativeWeeklyAccounts";
 import type { NativeFirstFriendly } from "./nativeFirstFriendly";
@@ -15,6 +16,7 @@ export type PlayerGamePlatform = Readonly<{
   firstFriendly?: NativeFirstFriendly;
   weeklyAccounts?: NativeWeeklyAccounts;
   clubDecisions?: NativeClubDecisions;
+  offerReview?: NativeOfferReview;
 }>;
 export type InjectedPlayerRequest = (
   path: string,
