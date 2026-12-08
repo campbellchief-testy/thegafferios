@@ -1,0 +1,22 @@
+{
+  "scope": "Nine-file first-friendly navigation client only",
+  "checkout": "/Users/lukecampbell/.codex/worktrees/gaffer-load015/thegafferios",
+  "branch": "delivery/native-load-ui",
+  "base": "da57ade4e7e71c4fe01ab0001269c642321ea628",
+  "files": {
+    "app/README.md": "c071aed79c99b5a11cd9c5b0b466d258bc2b2ab56eeaba5e2b7555e911766361",
+    "app/client/src/game/PlayerGame.tsx": "aaabc5f81fb900f4a65b6079bd33735b6eca86a7ad6699717094b4e2a24600bc",
+    "app/client/upstream.json": "a7d19be94873c449d971675c9c7b423b76186f953b94936c7ce6eca1ff322f34",
+    "app/client/src/platform/nativeFirstFriendly.test.ts": "b18df12b70d912ad8d67f4ef7576bd09293dbc7b9cfff3f3db7ca22e8c3ed8cd",
+    "app/client/e2e/native-match.fixture.tsx": "2878a1c355265e390e0b0c856bd85ef54ac44aa5655c37be18751210e6881128",
+    "app/client/e2e/native-match.spec.ts": "7318b427b616e9b21b9d5ad75de074211163c9066b3aec197612d9987c0cdcc9",
+    "app/client/e2e/native-decision.spec.ts": "e1089898d0ca1330ee81b248914acfa996606a2862810bb42326fab6f28b6895",
+    "app/client/e2e/fixtures/native-navigation-public.json": "366e8dbf3ac19f468abf3c86559c5aeca11fe4629e2a0a30f9db68e323455d12",
+    "app/client/e2e/fixtures/native-navigation-public.provenance.json": "735197bb879d6328a3d64b4547daafc4c807e9a9d8bac1d36df10de9f5e7c5cf"
+  },
+  "candidate_fingerprint": "40329b607190dd2a3c248a73845c8a85cd3089124e1d61c4fff8c3ebf303365b",
+  "independent_qa_copy": "/var/folders/q5/kp5zdvh94c1by1q99n654kp80000gn/T/qa-navigation-6ptborom",
+  "source_hashes_stable_before_after": true,
+  "production_delta": "PlayerGame supported next-4 navigation, native recovery precedence, disabled unsupported offer-review; upstream provenance updated",
+  "unchanged": "Copied CSS, match engine, native host, backend, receipt/journal authority"
+}

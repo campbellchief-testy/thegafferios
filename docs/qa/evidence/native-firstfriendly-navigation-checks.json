@@ -1,0 +1,44 @@
+{
+  "attribution": "Independent QA execution and source review",
+  "result": "PASS bounded client navigation",
+  "unit": {
+    "command": "./app/client/node_modules/.bin/vitest run app/client/src/platform/nativeFirstFriendly.test.ts app/client/src/platform/upstreamProvenance.test.ts",
+    "passed": 54,
+    "exit_code": 0,
+    "copy": "/var/folders/q5/kp5zdvh94c1by1q99n654kp80000gn/T/qa-navigation-6ptborom"
+  },
+  "browser": {
+    "command": "playwright test --config=playwright.config.mjs native-match.spec.ts native-weekly.spec.ts native-decision.spec.ts --grep <five frozen navigation cases> --max-failures=1",
+    "server": "http://127.0.0.1:4196",
+    "isolated_frozen_copy": "/var/folders/q5/kp5zdvh94c1by1q99n654kp80000gn/T/qa-navigation-6ptborom",
+    "passed": 5,
+    "exit_code": 0,
+    "seconds": 7.3,
+    "cases": [
+      "restored latest Decision7 has priority over earlier weekly4/match3",
+      "unknown match has explicit Check priority while weekly empty, no dispatch",
+      "actual FIX-J02 pending offer: Continue\u2192valid XI\u2192season preview\u2192explicit one begin",
+      "unsupported offer review disabled, no begin/review action",
+      "weekly3 recovery precedes earlier match2 and no new weekly begin"
+    ]
+  },
+  "setup_failure": {
+    "server": "http://127.0.0.1:4195",
+    "outcome": "Connection refused before app load; existing author server was stopped. No app defect/pass inferred. Retested successfully on owned QA4196 then stopped it."
+  },
+  "fixture_audit": {
+    "capture": "workspace work/FIXJ02-client-public-stages.json",
+    "capture_sha256": "4523571447ccb9be1ad9f2c25cca9c14010f2893741e39520d90a3649eb41852",
+    "backend_evidence_sha256": "b3520448bea7194d8b910e275a07005e2d69f240406b63d4606550e99ce97cc1",
+    "career": "initial version2 exact",
+    "public_models": "All seven exact except economy.market catalogue3500\u21920; actual pending incoming offer unchanged",
+    "wallet": 499,
+    "mock_boundary": "Native begin returns unknown, does not generate/return server report; browser proves source navigation and action count only"
+  },
+  "limitations": [
+    "No native current-target UI or dispatch/report/receipt acceptance from mocked browser",
+    "No real Apple/Keychain/full-journey claim",
+    "No generic writer, UUID generation, automatic offer review or approval enabled",
+    "Production build developer-attributed; not repeated for this QA"
+  ]
+}
