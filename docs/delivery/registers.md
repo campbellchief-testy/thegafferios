@@ -198,3 +198,11 @@ Nativebff734a/review29a269f actualFIX-J02 FoundationHTTP59/default39 passed:500�
 Navbad0167/QA153b46354unit+5browser committed, actualtwopendingoffersretained/noautoapproval/backendmutation. First153b463build failed/notinstalled; footeraccesscompilefix733c262 thenDebugBUILD SUCCEEDED and installedexecutable83af4c0d../7verifiedassets (21previous, no causeinferred). GlobalCSS44b4a8e../MatchViewerCSS4342bd19.. unchanged; no visualacceptancewithoutwatch. [Current build/install record](../qa/connected020-simulator-build.md) is committed669a52f. CUAgetAppMaclockedagain, no currenttargetinteraction; earlieredadcebGUI500/load499/WKMyClub/freeRefresh isseparatevalidpartial.
 
 Financial065f79e/QA9b30884 committed103HTTP/6socketdrops/5pureoracle; earlier0196pure shorthandcorrected. CurrentGUIhighestpriority; nextfriendly-3read-onlyreviewauthorizedwithoutimplementation.61/183/199unchanged; fullJOURNEY001notaccepted.
+
+## Checkpoint021 — controlled native happyjourney and completedack restore PASS
+
+[CoordinatorGUIrecord](../qa/native-connected021-simulator-journey.md)7bc7ab7 plus[independentQA](../qa/native-connected021-independent-review.md)14c929f→ea80311 pin current733installedexe/sevenassets/sixcommandfiles. Controlledsyntheticprovider500→load499→actualRetro(finalreceipt3-1;midplay3-0)→realweeklyfourrows500000000→471355837→explicit500GBP/wkrenewreject5/nofee→NEW109000GBP/wk3yearoffer+58723431feeagree6/cash412632406→retain7/queues0/0/Office499. Normalrelaunch+actualappKeychainRestore+latestDecisionResume returnsOfficeunchanged: sevenbackendhashesidentical, onegrant/head7, fivecompletedoutcomes/latestindexverified. NoKeychainsecretread.
+
+This is PASS forcontrolledhappyGUIandnormalcompletedackrestart only; pendingnativefault/processkill/reinstall/liveApple/physical/widergame/fullJOURNEYvariantgatesremainopen. Historicalheadless/build/UIlockrecordsretaintheir originalscope.
+
+019Acode6b915cf exact4+QA120bde7→1628956 independently41/54/syntheticgoldens committed, purelyunwired supplied-stateconsistency.019Bexactcontractactiveisolated; originalrow/provenance/sequencingandnativecycle rotationstillrequired beforecodewidening. Fixture18801left running foruser; no extraappmutations.61/183/199unchanged.

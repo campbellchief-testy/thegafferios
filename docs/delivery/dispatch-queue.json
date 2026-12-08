@@ -1,6 +1,6 @@
 {
   "standing_authorization": "Commit every delivery slice and keep coordinating/developing across M0-M9; final launch remains separately authorized.",
-  "integration_baseline": "669a52f0dddbc00dfb53fe58b942b599f7dda25a",
+  "integration_baseline": "1628956bf803d92d6fa3244049fee70accb3b6b0",
   "packets": [
     {
       "id": "FOUNDATION-001",
@@ -557,7 +557,7 @@
     {
       "id": "NATIVE-WEEKLY-DECISIONS-018-HANDOFF",
       "owner": "root temporaryDTOowner,iOS,client developer,match_developer weeklycore,backend,QA",
-      "state": "Decisionpaired/nativeFIXJ02sourcebff734a+review29a269f actualHTTP59/default39PASS. Newcurrent733c262Debugbuild+install7assets verified; currentGUIblockedMaclockedagain, nofullJOURNEYacceptance.",
+      "state": "Controllednative733simulatorhappyjourney andnormalcompletedackrelaunch/actualappKeychainrestore PASS;root7bc7ab7+independentQA14c929f\u2192ea80311. RealApple/pendingnativefault/reinstall/physical/widergame remainopen.",
       "tasks": [
         "TASK-007",
         "TASK-013",
@@ -575,7 +575,7 @@
     {
       "id": "FOLLOWON-FOOTBALL-019",
       "owner": "delivery manager,backend then iOS/client/QA",
-      "state": "Read-onlynextfriendly-3contractreview nowauthorized; currentGUIgatehighestpriority. Concreteproposalonly, no backend/native/clientimplementationuntilseparateboundeddispatch.",
+      "state": "019A purehelper committed6b915cf withQA120bde7\u2192main1628956;019B concretecontract draft active isolatednextfriendlyworktree. Runtime/native/clientwidening requiresindependentcontractreview+separateboundedassignment.",
       "tasks": [
         "TASK-004",
         "TASK-013",
@@ -584,6 +584,39 @@
         "TASK-033"
       ],
       "scope": "Review smallest nextfriendly-3 extension of attributedmatch/sourceboundweekly/decision/nativebinding tocontinueafterfirstplayable; preservefirstfriendly/legacyrules, explicitpendingqueues and no reroll. Produce exactfiles/fixtures/receiptversion/intervalguards and tests beforeboundedimplementation; league/cup/season families later.",
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "NEXT-FRIENDLY-019A",
+      "owner": "backend,independentQA,DM",
+      "state": "Completedunwired4filepureconsistencyhelper6b915cf isolatedbackend;independent41tests54assertions/syntheticgoldens QA120bde7 integrated1628956. No productionauthorizationwidening.",
+      "tasks": [
+        "TASK-004",
+        "TASK-005",
+        "TASK-021",
+        "TASK-033"
+      ],
+      "contract": "next-friendly019A-assignment.md",
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "NEXT-FRIENDLY-019B-CONTRACT",
+      "owner": "backend,QA,DM/root",
+      "state": "Active exactcontract/file/testpreparation in isolatednextfriendlyworktree; independentreviewbefore anyruntimewiring",
+      "tasks": [
+        "TASK-004",
+        "TASK-013",
+        "TASK-021",
+        "TASK-030",
+        "TASK-033"
+      ],
+      "depends_on": [
+        "NEXT-FRIENDLY-019A"
+      ],
+      "scope": "Bounded-3/round2 writer/receipt/summary/weeklysource contract withold-4history, immutablemetadataandpriorcycleclosureauthority; no guessedJSclock/head/unhashedfields, no native/clientwidening or codeuntilreviewedassignment.",
+      "contract": "next-friendly019A-assignment.md",
       "commit_required": true,
       "whole_tasks_accepted": false
     }
@@ -703,14 +736,20 @@
     "native_continue_navigation_fix": "bad0167",
     "native_continue_navigation_qa": "153b463",
     "native_footer_compile_fix": "733c262",
-    "current_build_install_record": "669a52f"
+    "current_build_install_record": "669a52f",
+    "controlled_native_GUI_happy_record": "7bc7ab7",
+    "controlled_native_GUI_independent_QA_source": "14c929f",
+    "controlled_native_GUI_QA_main": "ea80311",
+    "nextfriendly_pure_backend": "6b915cf",
+    "nextfriendly_pure_QA_source": "120bde7",
+    "nextfriendly_pure_QA_main": "1628956"
   },
   "environment_gates": [
     "Root serializes heavy checks and one simulator/device on the8GB host; no unrelated large suite repetition.",
     "Simulator26.5 recovered and existing Preview0.1.0 launched; the observed binary is the older19:54 bridge build, not current load-target integration. Manual/replay subset only, no full match/final result.",
     "Actual current-target Keychain/WK privileged-frame/navigation/custom-scheme crypto, connected career, physical device, accessibility/performance and productionTLS gates remain open.",
     "Actual corrected manual focus/geometry subset passed on pinned current candidate; actual full Keychain/WK/Apple provider/physical-device/connected-journey gates remain open.",
-    "Current733c262Debugbuild+installation executable83af4c0d/7assetsverified; CUAgetAppreportsMaclockedagain, no currenttargetinteraction. EarlieredadcebGUI500\u2192499/WKMyClub/freeRefresh remainsvalidpartial. GlobalCSS44b4a8e/MatchViewerCSS4342bd19 unchangedbytes, no visualparitypasswithoutwatch."
+    "Currentinstalled733c262controlledsimulatorGUIhappyjourney+normalcompletedackKeychainrestoreobservedandindependentlyaudited. SyntheticAppleproviderlabelled; liveApple/physical/pendingoutcomefault/reinstall/accessibilityperformance/widergame remainopen."
   ],
   "gating_decisions": [
     "All create/match/economy/season/manualsave/commerce command families remain disabled in native app.",
