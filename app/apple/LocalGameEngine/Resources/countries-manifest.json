@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "file": "countries-v1.json",
+  "bytes": 13634,
+  "sha256": "4ef4425fdc1ffe09860135f4ffc0eb0a3cb9e51c684ae8a65be1d585cf644ad2",
+  "row_count": 268,
+  "icu_version": "78.3",
+  "icu_data_version": "78.3",
+  "source": "web/backend/app/Domain/Football/CountryCatalog.php",
+  "source_sha256": "beae980ec160ce749da61fa4e09d79807c09189c013f4857996d8357250b9af5",
+  "php_revision": "3bb0dc5576841afe3cd68cf4910514b552dc1c67",
+  "format": "exact PHP canonical ordered CountryCatalog::all output; no trailing newline"
+}
