@@ -15,7 +15,7 @@ public struct NativeMatchTarget {
         let value = try AppleAuthWire.object(body,maximumBytes:16 * 1024)
         guard Set(value.keys) == Set(["operation_id","expected_version","fixture_index","playback_mode","formation","starting","bench","tactics","individual_tactics","planned_substitutions","mentality"]),
               value["operation_id"] as? String == operationID,
-              let fixture = value["fixture_index"] as? NSNumber, CFGetTypeID(fixture) != CFBooleanGetTypeID(), [-4.0,-3.0].contains(fixture.doubleValue),
+              let fixture = value["fixture_index"] as? NSNumber, CFGetTypeID(fixture) != CFBooleanGetTypeID(), [-4.0,-3.0,-2.0].contains(fixture.doubleValue),
               let version = value["expected_version"] as? NSNumber, CFGetTypeID(version) != CFBooleanGetTypeID(),
               version.doubleValue >= 1, version.doubleValue <= 9_007_199_254_740_991, version.doubleValue.rounded() == version.doubleValue else { throw SessionFailure.forbiddenRequest }
     }

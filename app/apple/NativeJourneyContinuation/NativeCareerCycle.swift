@@ -98,6 +98,21 @@ public final class NativeCareerCycle {
         return record.pointer
     }
     public func active()throws->NativeCareerCyclePointer? { try pointer.locked { try currentLocked() } }
+    public func predecessor(of current:NativeCareerCyclePointer)throws->NativeCareerCyclePointer? {
+        try pointer.locked {
+            guard try currentLocked()==current else { throw JournalFailure.staleReceipt }
+            let file=try planFile(current.identity.sourceOperationID)
+            guard let plan=try file.locked({try readPlan(file)}),plan.operationID==current.identity.sourceOperationID,
+                  plan.intentDigest==current.identity.intentDigest else { throw JournalFailure.corrupt }
+            guard let previous=plan.predecessor else {
+                guard current.revision==1 else { throw JournalFailure.corrupt };return nil
+            }
+            guard previous.revision+1==current.revision,previous.identity.resultVersion<current.identity.resultVersion,
+                  let source=try match(previous.identity.sourceOperationID).snapshot(),
+                  try NativeCareerCycleIdentity(source)==previous.identity else { throw JournalFailure.corrupt }
+            return previous
+        }
+    }
     public func retainedMatch(operationID:String)throws->NativeJourneySource? { try match(operationID).snapshot() }
     public func retainedWeekly(sourceMatchOperationID:String)throws->NativeWeeklySource? { try weekly(sourceMatchOperationID).snapshot() }
     private func readPlan(_ file:AtomicJournalFile)throws->Plan? {

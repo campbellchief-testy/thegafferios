@@ -55,7 +55,7 @@ public actor NativeFirstFriendlyController {
             switch request.action {
             case .status:
                 reply = try status(request,selected:selected)
-            case .begin,.beginNext:
+            case .begin,.beginNext,.beginThird:
                 invalidateConfirmation()
                 let actionFence = NativeLoadFence(); activeFence = actionFence
                 let ticket = generation
@@ -63,9 +63,9 @@ public actor NativeFirstFriendlyController {
                 let old = try selected.admission.matchSnapshot()
                 guard old?.acknowledged != false else { throw CareerMatchFailure.unresolved }
                 guard request.expectedVersion == version else { throw CareerMatchFailure.versionChanged }
-                if request.action == .beginNext {
-                    try selected.admission.requireNextMatch(careerID:request.careerID,expectedVersion:version)
-                    try await selected.port.requireNextQueues(careerID:request.careerID,version:version,context:expected,access:access)
+                if request.action == .beginNext || request.action == .beginThird {
+                    try selected.admission.requireNextMatch(careerID:request.careerID,expectedVersion:version,targetFixtureIndex:request.action.fixtureIndex)
+                    try await selected.port.requireNextQueues(careerID:request.careerID,version:version,context:expected,access:access,targetFixtureIndex:request.action.fixtureIndex)
                 }
                 let intent = try request.intent(scope:expected.scope,operationID:operationID())
                 guard intent.expectedVersion == version, intent.operationID != old?.intent.operationID else { throw CareerMatchFailure.versionChanged }

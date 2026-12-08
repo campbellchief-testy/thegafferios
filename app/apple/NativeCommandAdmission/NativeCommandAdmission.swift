@@ -40,7 +40,7 @@ public final class NativeCommandAdmission: LoadJournalAdmission {
             if let old = try match.snapshot(),old.acknowledged { _ = try witnessedSource(old) }
             let cycles=try cycle(intent.careerID)
             let previous=try activeCycle(intent.careerID)
-            if intent.fixtureIndex == -3 { try requireNextMatchLocked(careerID:intent.careerID,expectedVersion:intent.expectedVersion) }
+            if [-3,-2].contains(intent.fixtureIndex) { try requireNextMatchLocked(careerID:intent.careerID,expectedVersion:intent.expectedVersion,targetFixtureIndex:intent.fixtureIndex) }
             else { guard previous == nil,try continuation(intent.careerID).snapshot() == nil else { throw JournalFailure.pendingOutcome } }
             try cycles.prepare(intent:intent,expectedPredecessor:previous)
             try match.begin(intent)
@@ -76,24 +76,42 @@ public final class NativeCommandAdmission: LoadJournalAdmission {
               let value=try cycles.retainedMatch(operationID:current.intent.operationID) else { throw JournalFailure.mismatchedIntent }
         return value
     }
-    public func requireNextMatch(careerID:Int,expectedVersion:Int)throws {
-        try locked { try requireNextMatchLocked(careerID:careerID,expectedVersion:expectedVersion) }
+    public func requireNextMatch(careerID:Int,expectedVersion:Int,targetFixtureIndex:Int = -3)throws {
+        try locked { _=try requireNextMatchLocked(careerID:careerID,expectedVersion:expectedVersion,targetFixtureIndex:targetFixtureIndex) }
     }
-    private func requireNextMatchLocked(careerID:Int,expectedVersion:Int)throws {
+    @discardableResult private func requireNextMatchLocked(careerID:Int,expectedVersion:Int,targetFixtureIndex:Int)throws->[NativeJourneySource] {
             try requireLoadCompleted();try requireMatchCompleted();try requireWeeklyCompleted();try requireDecisionCompleted()
-            try requireNextSourceLocked(careerID:careerID,expectedVersion:expectedVersion)
+            return try requireNextSourceLocked(careerID:careerID,expectedVersion:expectedVersion,targetFixtureIndex:targetFixtureIndex)
     }
-    private func requireNextSourceLocked(careerID:Int,expectedVersion:Int)throws {
+    public func nextMatchSources(careerID:Int,expectedVersion:Int,targetFixtureIndex:Int)throws->[NativeJourneySource] {
+        try locked {
+            try requireNextMatchLocked(careerID:careerID,expectedVersion:expectedVersion,targetFixtureIndex:targetFixtureIndex)
+        }
+    }
+    @discardableResult private func requireNextSourceLocked(careerID:Int,expectedVersion:Int,targetFixtureIndex:Int)throws->[NativeJourneySource] {
+            let prior:Int
+            switch targetFixtureIndex { case -3:prior = -4;case -2:prior = -3;default:throw JournalFailure.invalidIntent }
             guard let active=try activeCycle(careerID),let source=try continuation(careerID).snapshot(),source.phase == .settled,
-                  source.intent.fixtureIndex == -4,active.identity.sourceOperationID==source.intent.operationID,
+                  source.intent.fixtureIndex == prior,active.identity.sourceOperationID==source.intent.operationID,
                   let finance=try weeklyStore(careerID).snapshot(),finance.phase == .acknowledged,
-                  finance.intent.sourceMatchOperationID==source.intent.operationID else { throw JournalFailure.pendingOutcome }
+                  finance.intent.sourceMatchOperationID==source.intent.operationID,
+                  source.weekly?.operationID==finance.intent.operationID,source.weekly?.intentDigest==finance.intent.digest,
+                  source.weekly?.acknowledgementRevision==finance.acknowledgementRevision else { throw JournalFailure.pendingOutcome }
             let latest=try decisionStore(careerID).latest()
             if let latest {
                 guard latest.intent.sourceMatchOperationID==source.intent.operationID,latest.intent.weeklyOperationID==finance.intent.operationID else { throw JournalFailure.mismatchedIntent }
             }
             let version=(latest?.intent.expectedVersion ?? finance.intent.expectedVersion)+1
             guard expectedVersion==version else { throw JournalFailure.mismatchedIntent }
+            if targetFixtureIndex == -3 { return [source] }
+            let cycles=try cycle(careerID)
+            guard let predecessor=try cycles.predecessor(of:active),
+                  let first=try cycles.retainedMatch(operationID:predecessor.identity.sourceOperationID),
+                  first.intent.fixtureIndex == -4,first.phase == .settled,
+                  let originalWeekly=try weeklyStore(careerID,sourceOperationID:first.intent.operationID).snapshot(),originalWeekly.phase == .acknowledged,
+                  first.weekly?.operationID==originalWeekly.intent.operationID,first.weekly?.intentDigest==originalWeekly.intent.digest,
+                  first.weekly?.acknowledgementRevision==originalWeekly.acknowledgementRevision else { throw JournalFailure.mismatchedIntent }
+            return [first,source]
     }
     public func cycleStage(careerID:Int)throws->NativeCycleStage {
         try locked {
@@ -132,6 +150,7 @@ public final class NativeCommandAdmission: LoadJournalAdmission {
             try requireWeeklyCompleted()
             try requireDecisionCompleted()
             guard let pending = try match.snapshot(),!pending.acknowledged else { throw JournalFailure.mismatchedIntent }
+            if [-3,-2].contains(pending.intent.fixtureIndex) { try requireNextSourceLocked(careerID:pending.intent.careerID,expectedVersion:pending.intent.expectedVersion,targetFixtureIndex:pending.intent.fixtureIndex) }
             let cycles=try cycle(pending.intent.careerID)
             if pending.intent.fixtureIndex == -4,try cycles.active()==nil { try cycles.prepare(intent:pending.intent,expectedPredecessor:nil) }
             let previous=try cycles.requirePredecessor(pending.intent)
@@ -166,7 +185,7 @@ public final class NativeCommandAdmission: LoadJournalAdmission {
             guard let current = try match.snapshot(), current.intent == intent, current.revision == revision,
                   !current.acknowledged else { throw JournalFailure.mismatchedIntent }
             _=try cycle(intent.careerID).requirePredecessor(intent)
-            if intent.fixtureIndex == -3 { try requireNextSourceLocked(careerID:intent.careerID,expectedVersion:intent.expectedVersion) }
+            if [-3,-2].contains(intent.fixtureIndex) { try requireNextSourceLocked(careerID:intent.careerID,expectedVersion:intent.expectedVersion,targetFixtureIndex:intent.fixtureIndex) }
             try consume()
         }
     }
