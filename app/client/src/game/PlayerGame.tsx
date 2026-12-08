@@ -13244,7 +13244,7 @@ function Market({
             sale. Return to Offers whenever you want to decide.
           </p>
           <button disabled={!reviewOffers || reviewBusy} onClick={reviewOffers}>{reviewBusy ? "Saving offer review…" : reviewOffers ? "Keep offers open & return to office" : "OFFER REVIEW UNAVAILABLE"}</button>
-          <p>{reviewOffers ? "Keep every offer pending and save that you reviewed this inbox. No sale or rejection is made." : "Transfer inbox review is unavailable for this saved stage. No offer has been accepted or reviewed."}</p>
+          <p>{reviewOffers ? "Keep every offer pending and save that you reviewed this inbox. No sale or rejection is made." : "Transfer inbox review is unavailable for this saved stage. No offer has been accepted or rejected."}</p>
           <div className="market-grid">
             {economy.incoming_offers.map((offer) => (
               <article key={offer.offer_key}>

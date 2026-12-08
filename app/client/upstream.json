@@ -30,7 +30,7 @@
     {
       "path": "PlayerGame.tsx",
       "sha256": "c650687fed7d1d5e9c4933efabb0028c1a61dfd09a2ba6788ab4f02ed49d86d1",
-      "runtime_sha256": "f13d3f945bbdfb47c965ca9e071dd894c211f3477d99f1ff1c0fa5c141ac28f2",
+      "runtime_sha256": "a252e5f9bce665fea1645be18a4692bc035fd1723f3166f6277d538235a7806e",
       "status": "adapted",
       "adaptations": [
         "Replace module-local fetch/CSRF/document.cookie with an injected request boundary and enforce read-only routing inside the actual component even for a raw provider.",
