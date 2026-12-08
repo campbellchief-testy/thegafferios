@@ -1,3 +1,4 @@
+import type { NativeFirstFriendly } from "./nativeFirstFriendly";
 import type { NativeCareerLoad } from "./nativeCareerLoad";
 import { ApiRequestError } from "../game/apiRequestError";
 
@@ -9,6 +10,7 @@ export type PlayerGamePlatform = Readonly<{
   connection: "unconfigured" | "read-only";
   request: PlayerRequest;
   careerLoad?: NativeCareerLoad;
+  firstFriendly?: NativeFirstFriendly;
 }>;
 export type InjectedPlayerRequest = (
   path: string,

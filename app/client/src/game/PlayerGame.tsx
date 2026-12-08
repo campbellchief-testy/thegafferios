@@ -8,6 +8,7 @@ import type {
 } from "react";
 import "./PlayerGame.css";
 import { createReadOnlyPlayerGame, disconnectedPlayerGame, type PlayerGamePlatform } from "../platform/playerGamePlatform";
+import type { NativeMatchStatus, CompactMatchSummary, FirstFriendlySelection } from "../platform/nativeFirstFriendly";
 import { coherentCareerRead, scopedGameStorage, type CareerLoadStatus } from "../platform/nativeCareerLoad";
 import { ApiRequestError, writeOutcomeIsUncertain } from "./apiRequestError";
 import { shortlistBudgetAfter, type ShortlistCosts } from "./transferShortlist";
@@ -135,7 +136,6 @@ import {
   publicationStrapline,
 } from "./newspaperBrand";
 import {
-  careerAfterMatch,
   completedSeasonEntries,
   matchCompletedSeason,
   matchIncludesFinalSeasonFinance,
@@ -1105,6 +1105,10 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     [platform.connection, platform.request],
   );
   const loadCapability = platform.careerLoad;
+  const matchCapability = platform.firstFriendly;
+  const [nativeMatch, setNativeMatch] = useState<NativeMatchStatus | null>(null);
+  const [savedMatchSummary, setSavedMatchSummary] = useState<CompactMatchSummary | null>(null);
+  const matchBusy = useRef(false);
   const localStorage = useMemo(() => scopedGameStorage(window.localStorage, loadCapability?.storageScope), [loadCapability]);
   const sessionStorage = useMemo(() => scopedGameStorage(window.sessionStorage, loadCapability?.storageScope), [loadCapability]);
   const [nativeLoad, setNativeLoad] = useState<CareerLoadStatus | null>(null);
@@ -1720,6 +1724,22 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     setCareer(null);
   }
 
+  async function readCareerSnapshot(itemID: number, version: number, assertCurrent: () => Promise<void>) {
+    const hydration = await coherentCareerRead(request, { id: itemID, version }, async () => Promise.all([
+      request<{ club: Football["club"] }>(`/careers/${itemID}/football/club`),
+      request<Football["squad"]>(`/careers/${itemID}/football/squad`),
+      request<{ divisions: Football["divisions"] }>(`/careers/${itemID}/football/divisions`),
+      request<{ fixtures: Football["fixtures"] }>(`/careers/${itemID}/football/fixtures`),
+      request<Football["calendar"]>(`/careers/${itemID}/football/calendar`),
+      request<Economy>(`/careers/${itemID}/economy`),
+      request<LivingCareer>(`/careers/${itemID}/living-career`),
+    ]));
+    const wallet = await request<Credits>("/me/credits");
+    await assertCurrent();
+    const [club, squad, divisions, fixtures, calendar, economyResponse, livingResponse] = hydration.result;
+    return { career: hydration.career as Career, football: { club: club.data.club, squad: squad.data, divisions: divisions.data.divisions, fixtures: fixtures.data.fixtures, calendar: calendar.data }, economy: economyResponse.data, living: livingResponse.data, credits: wallet.data };
+  }
+
   async function openCareer(item: Career, restoreOffice = false) {
     setStatus("Loading club records…");
     setHistoricalSeason(null);
@@ -1730,36 +1750,13 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     try {
       if (!loadCapability) throw new ApiRequestError(403, "Career loading requires saved-load recovery on a verified native connection.");
       const authorized = await loadCapability.resume(item.id);
-      const hydration = await coherentCareerRead(request, authorized, async () => Promise.all([
-        request<{ club: Football["club"] }>(`/careers/${item.id}/football/club`),
-        request<Football["squad"]>(`/careers/${item.id}/football/squad`),
-        request<{ divisions: Football["divisions"] }>(`/careers/${item.id}/football/divisions`),
-        request<{ fixtures: Football["fixtures"] }>(`/careers/${item.id}/football/fixtures`),
-        request<Football["calendar"]>(`/careers/${item.id}/football/calendar`),
-        request<Economy>(`/careers/${item.id}/economy`),
-        request<LivingCareer>(`/careers/${item.id}/living-career`),
-      ]));
-      const wallet = await request<Credits>("/me/credits");
-      await loadCapability.assertCurrent();
+      const snapshot = await readCareerSnapshot(item.id, authorized.version, loadCapability.assertCurrent);
       if (!mounted.current) return false;
-      item = hydration.career as Career;
-      setCredits(wallet.data);
-      const [
-        club,
-        squad,
-        divisions,
-        fixtures,
-        calendar,
-        economyResponse,
-        livingResponse,
-      ] = hydration.result;
-      const loaded = {
-        club: club.data.club,
-        squad: squad.data,
-        divisions: divisions.data.divisions,
-        fixtures: fixtures.data.fixtures,
-        calendar: calendar.data,
-      };
+      item = snapshot.career;
+      setCredits(snapshot.credits);
+      const livingResponse = { data: snapshot.living };
+      const economyResponse = { data: snapshot.economy };
+      const loaded = snapshot.football;
       setCareer(item);
       setFootball(loaded);
       setEconomy(economyResponse.data);
@@ -1852,7 +1849,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
       });
       setIndividualTactics(draft?.individual_tactics ?? {});
       setStatus("");
-      const storedMatch = restoreOffice
+      const storedMatch = restoreOffice || matchCapability
         ? null
         : sessionStorage.getItem(`gaffer-live-match-${item.id}`);
       if (storedMatch) {
@@ -2917,7 +2914,83 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     setStatus(`${player.name} assigned to substitute slot ${slotIndex + 1}.`);
   }
 
+  useEffect(() => {
+    let active = true;
+    setNativeMatch(null);
+    setSavedMatchSummary(null);
+    if (matchCapability && career?.id) {
+      const id = career.id;
+      void matchCapability.status(id).then((state) => { if (active && mounted.current && careerRef.current?.id === id) setNativeMatch(state); }).catch(() => { /* Missing capability remains blocked; no submission or acknowledgement. */ });
+    }
+    return () => { active = false; };
+  }, [matchCapability, career?.id]);
+
+  function matchViewCurrent(id: number, hash: string) {
+    return mounted.current && careerRef.current?.id === id && window.location.hash === hash;
+  }
+  function applyNativeFullMatch(match: MatchReport, career: Career) {
+    if (!isPlayableMatchReport(match)) throw new Error("The match report is incomplete.");
+    setReport(match);
+    setPostMatchAccountsProcessed(false);
+    const instantResult = match.playback_mode === "instant";
+    setMatchDayStage(instantResult ? "newspaper" : "lineups");
+    setMatchInProgress(!instantResult);
+    try { sessionStorage.setItem(`gaffer-live-match-${career.id}`, JSON.stringify(match)); } catch { /* In-memory original report remains available. */ }
+    setView("report");
+    window.location.hash = `/career/${career.id}/report`;
+    setStatus(instantResult ? "Full time · match result saved." : "Match in progress · club navigation locked");
+  }
+  async function resumeNativeMatch(id: number, hash: string) {
+    if (!matchCapability) throw new Error("Native match recovery is unavailable.");
+    const result = await matchCapability.resume(id);
+    if (!matchViewCurrent(id, hash)) return;
+    const snapshot = await readCareerSnapshot(id, result.resultingVersion, matchCapability.assertCurrent);
+    if (!matchViewCurrent(id, hash)) return;
+    setCareer(snapshot.career);
+    setFootball(snapshot.football);
+    setEconomy(snapshot.economy);
+    setLiving(snapshot.living);
+    setCredits(snapshot.credits);
+    if (result.presentation === "full") {
+      setSavedMatchSummary(null);
+      applyNativeFullMatch(result.match as MatchReport, snapshot.career);
+    } else {
+      setReport(null);
+      setMatchInProgress(false);
+      setMatchDayStage("none");
+      setSavedMatchSummary(result.summary);
+      setStatus("Saved match summary · the original highlight replay is unavailable.");
+    }
+  }
+  async function recoverNativeMatch(action: "status" | "check" | "continue" | "resume") {
+    if (!matchCapability || !career || matchBusy.current) return;
+    const id = career.id, hash = window.location.hash;
+    matchBusy.current = true;
+    setProcessingMatchSubmission(true);
+    try {
+      if (action === "resume") await resumeNativeMatch(id, hash);
+      else if (action === "continue") {
+        const state = await matchCapability.confirm(id);
+        if (!matchViewCurrent(id, hash)) return;
+        setNativeMatch(state);
+        if (state.canResume) await resumeNativeMatch(id, hash);
+      } else {
+        setNativeMatch(null);
+        const state = await matchCapability[action](id);
+        if (!matchViewCurrent(id, hash)) return;
+        setNativeMatch(state);
+        setStatus(state.canContinue ? "Saved match verified. View saved result when ready." : "Saved match status refreshed.");
+      }
+    } catch (error) {
+      if (!matchViewCurrent(id, hash)) return;
+      setStatus(error instanceof ApiRequestError ? error.message : "Saved match reads are unavailable. Retry Resume saved match for free.");
+      try { const state = await matchCapability.status(id); if (matchViewCurrent(id, hash)) setNativeMatch(state); } catch { if (matchViewCurrent(id, hash)) setNativeMatch(null); }
+    } finally { matchBusy.current = false; if (mounted.current) setProcessingMatchSubmission(false); }
+  }
+
   async function playNextMatch(kickOff = false, simulateNeutral = false) {
+    const actionHash = window.location.hash;
+    const actionCareerID = career?.id;
     if (uncertainWriteRef.current) return;
     if (
       processingLivingCommandRef.current ||
@@ -2936,6 +3009,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
       const latestSquad = await request<Football["squad"]>(
         `/careers/${career.id}/football/squad`,
       );
+      if (!actionCareerID || !matchViewCurrent(actionCareerID, actionHash)) return;
       matchSquad = latestSquad.data;
       setFootball((current) =>
         current ? { ...current, squad: latestSquad.data } : current,
@@ -2943,6 +3017,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     } catch {
       // Laravel validates the submitted squad again if this refresh is delayed.
     }
+    if (!actionCareerID || !matchViewCurrent(actionCareerID, actionHash)) return;
     const next = nextClubFixture(football.fixtures, football.club.name);
     if (!next) {
       setStatus("There is no unplayed club fixture.");
@@ -2986,172 +3061,28 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     setProcessingMatchSubmission(true);
     setStatus("Confirming the teams and preparing the match…");
     try {
-      const response = await request<{ match: MatchReport }>(
-        `/careers/${career.id}/matches`,
-        {
-          method: "POST",
-          body: JSON.stringify({
-            fixture_index: next.fixture_index,
-            starting: submittedStarting,
-            bench: submittedBench,
-            formation,
-            mentality,
-            tactics: teamTactics,
-            individual_tactics: individualTactics,
-            playback_mode: simulateNeutral ? "full" : playbackMode,
-            expected_version: career.version,
-          }),
-        },
-      );
-      if (!isPlayableMatchReport(response.data.match)) {
-        throw new Error(
-          "The match report returned by the server is incomplete.",
-        );
-      }
-      setReport(response.data.match);
-      setPostMatchAccountsProcessed(false);
-      const instantResult = response.data.match.playback_mode === "instant";
-      setMatchDayStage(
-        simulateNeutral ? "none" : instantResult ? "newspaper" : "lineups",
-      );
-      setMatchInProgress(!simulateNeutral && !instantResult);
-      try {
-        sessionStorage.setItem(
-          `gaffer-live-match-${career.id}`,
-          JSON.stringify(response.data.match),
-        );
-      } catch {
-        // Some mobile browsers have a particularly small storage quota. The
-        // live in-memory replay remains valid even when it cannot be restored
-        // after a page refresh.
-      }
-      setFootball({
-        ...football,
-        fixtures: football.fixtures.map((fixture) =>
-          fixture.fixture_index === next.fixture_index
-            ? {
-                ...fixture,
-                home_goals: response.data.match.home_goals,
-                away_goals: response.data.match.away_goals,
-              }
-            : fixture,
-        ),
+      if (!matchCapability || next.fixture_index !== -4 || simulateNeutral || nativeMatch?.phase !== "empty" || matchBusy.current) throw new ApiRequestError(403, "Only the first friendly is available through native match recovery. Resolve any saved match before starting another.");
+      matchBusy.current = true;
+      setNativeMatch(null);
+      const state = await matchCapability.begin(career.id, {
+        expected_version: career.version, starting: submittedStarting, bench: submittedBench, formation,
+        mentality, tactics: teamTactics, individual_tactics: individualTactics,
+        playback_mode: playbackMode as FirstFriendlySelection["playback_mode"],
       });
-      setCareer(careerAfterMatch(career, response.data.match));
-      if (simulateNeutral) {
-        setArchivedNeutralReport(response.data.match);
-        try {
-          sessionStorage.setItem(
-            `gaffer-neutral-replay-${career.id}`,
-            JSON.stringify(response.data.match),
-          );
-        } catch {
-          // The score remains in fixtures even if the replay exceeds storage.
-        }
-        sessionStorage.removeItem(`gaffer-live-match-${career.id}`);
-        if (matchCompletedSeason(response.data.match)) {
-          setMatchDayStage("season-review");
-          setStatus(
-            "Neutral fixture result saved · the season review is ready.",
-          );
-        } else {
-          setReport(null);
-          setStatus(
-            "Neutral fixture simulated · continue to the next required decision or match.",
-          );
-        }
-        setView("dashboard");
-        window.location.hash = `/career/${career.id}/dashboard`;
-      }
-      if (matchCompletedSeason(response.data.match)) {
-        setLiving((current) =>
-          current
-            ? {
-                ...current,
-                stage: "preseason-weeks",
-                season: career.season + 1,
-                week: 1,
-                close_season_week: 0,
-              }
-            : current,
-        );
-      }
-      void Promise.all([
-        request<{ fixtures: Football["fixtures"] }>(
-          `/careers/${career.id}/football/fixtures`,
-        ),
-        request<{ divisions: Football["divisions"] }>(
-          `/careers/${career.id}/football/divisions`,
-        ),
-        request<Football["calendar"]>(
-          `/careers/${career.id}/football/calendar`,
-        ),
-        matchCompletedSeason(response.data.match)
-          ? request<{ club: Football["club"] }>(
-              `/careers/${career.id}/football/club`,
-            )
-          : Promise.resolve(null),
-        matchCompletedSeason(response.data.match)
-          ? request<Economy>(`/careers/${career.id}/economy`)
-          : Promise.resolve(null),
-        matchCompletedSeason(response.data.match)
-          ? request<Football["squad"]>(`/careers/${career.id}/football/squad`)
-          : Promise.resolve(null),
-      ])
-        .then(
-          ([
-            latestFixtures,
-            latestDivisions,
-            latestCalendar,
-            latestClub,
-            latestEconomy,
-            latestSquad,
-          ]) => {
-            if (
-              careerRef.current?.id !== career.id ||
-              footballRef.current?.club.name !== football.club.name
-            )
-              return;
-            if (latestEconomy) setEconomy(latestEconomy.data);
-            setFootball((current) =>
-              current && current.club.name === football.club.name
-                ? {
-                    ...current,
-                    club: latestClub?.data.club ?? current.club,
-                    squad: latestSquad?.data ?? current.squad,
-                    fixtures: latestFixtures.data.fixtures,
-                    divisions: latestDivisions.data.divisions,
-                    calendar: latestCalendar.data,
-                  }
-                : current,
-            );
-          },
-        )
-        .catch(() => undefined);
-      void request<LivingCareer>(`/careers/${career.id}/living-career`)
-        .then((latestLiving) => setLiving(latestLiving.data))
-        .catch(() => undefined);
-      if (instantResult) {
-        setView("report");
-        window.location.hash = `/career/${career.id}/report`;
-        setStatus("Full time · match result saved.");
-        if (!matchCompletedSeason(response.data.match))
-          void refreshMatchSquad(career.id);
-      } else if (!simulateNeutral) {
-        setStatus("Match in progress · club navigation locked");
-        setView("report");
-        window.location.hash = `/career/${career.id}/report`;
-      }
+      if (!matchViewCurrent(career.id, actionHash)) return;
+      setNativeMatch(state);
+      if (state.phase === "confirmed" && state.canResume) await resumeNativeMatch(career.id, actionHash);
+      else setStatus("The match outcome is unresolved. Check saved match before continuing.");
     } catch (error) {
-      requireSavedStateRefresh(error);
-      setStatus(
-        error instanceof ApiRequestError
-          ? error.message
-          : "The match could not be completed.",
-      );
+      if (!matchViewCurrent(career.id, actionHash)) return;
+      setStatus(error instanceof ApiRequestError ? error.message : "The match could not be verified. Check saved match before continuing.");
+      if (matchCapability) {
+        try { const state = await matchCapability.status(career.id); if (matchViewCurrent(career.id, actionHash)) setNativeMatch(state); } catch { if (matchViewCurrent(career.id, actionHash)) setNativeMatch(null); }
+      }
     } finally {
+      matchBusy.current = false;
       processingMatchSubmissionRef.current = false;
-      setProcessingMatchSubmission(false);
+      if (mounted.current) setProcessingMatchSubmission(false);
     }
   }
 
@@ -3249,11 +3180,12 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
   }
 
   async function refreshMatchSquad(careerId: number) {
+    if (matchCapability) return; // Native results already hydrate the coherent seven-projection snapshot.
     try {
       const { data: squad } = await request<Football["squad"]>(
         `/careers/${careerId}/football/squad`,
       );
-      if (footballRef.current?.club.name === squad.club_name) {
+      if (mounted.current && careerRef.current?.id === careerId && footballRef.current?.club.name === squad.club_name) {
         setFootball((current) => (current ? { ...current, squad } : current));
       }
     } catch {
@@ -3897,6 +3829,22 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
         onLogout={() => void logout()}
       />
       <StatusLine status={status} />
+      {matchCapability && !report && !savedMatchSummary && nativeMatch?.phase !== "empty" && <section className="window" aria-label="Saved match recovery">
+        <p>Only free saved-match recovery is available until the existing outcome is resolved.</p>
+        <button disabled={processingMatchSubmission} onClick={() => void recoverNativeMatch("status")}>Refresh saved match status</button>
+        {nativeMatch?.canCheckReceipt && <button disabled={processingMatchSubmission} onClick={() => void recoverNativeMatch("check")}>Check saved match</button>}
+        {nativeMatch?.canContinue && <button disabled={processingMatchSubmission} onClick={() => void recoverNativeMatch("continue")}>View saved result</button>}
+        {nativeMatch?.canResume && <button disabled={processingMatchSubmission} onClick={() => void recoverNativeMatch("resume")}>Resume saved match</button>}
+      </section>}
+      {savedMatchSummary && <section className="window" aria-label="Saved match summary">
+        <WindowTitle number="01" title="Saved match summary" />
+        <p>The original highlight replay is unavailable. This is the saved score and commentary.</p>
+        <h2>{savedMatchSummary.home_club} {savedMatchSummary.home_goals}–{savedMatchSummary.away_goals} {savedMatchSummary.away_club}</h2>
+        <p>{savedMatchSummary.competition} · {savedMatchSummary.fixture_date}</p>
+        {savedMatchSummary.penalties && <p>Penalties {savedMatchSummary.penalties.home}–{savedMatchSummary.penalties.away}</p>}
+        <ol>{savedMatchSummary.timeline.map((action) => <li key={action.action_id}>{action.minute}′ {action.commentary}</li>)}</ol>
+      </section>}
+
       {!matchInProgress &&
         archivedNeutralReport &&
         (matchDayStage === "none" ||

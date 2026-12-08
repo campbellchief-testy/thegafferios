@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import App from "./App";
+import { createNativeFirstFriendly } from "./platform/nativeFirstFriendly";
 import { createNativeCareerLoad } from "./platform/nativeCareerLoad";
 import {
   nativeBridge,
@@ -43,6 +44,11 @@ export default function NativeApp() {
           setPlatform({
             ...session.platform,
             careerLoad: createNativeCareerLoad(bridge, session.current, state),
+            firstFriendly: createNativeFirstFriendly(
+              bridge,
+              session.current,
+              state,
+            ),
           });
         }
       })

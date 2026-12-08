@@ -30,7 +30,7 @@
     {
       "path": "PlayerGame.tsx",
       "sha256": "c650687fed7d1d5e9c4933efabb0028c1a61dfd09a2ba6788ab4f02ed49d86d1",
-      "runtime_sha256": "f617678154347ddd493199838d2e336b8001448e42e41f96cef3395fdba2886f",
+      "runtime_sha256": "52eaf0eb359019a26307535d26e7b3e92b5adee5457e547e4f3ae4b2e91268d8",
       "status": "adapted",
       "adaptations": [
         "Replace module-local fetch/CSRF/document.cookie with an injected request boundary and enforce read-only routing inside the actual component even for a raw provider.",
@@ -38,7 +38,8 @@
         "Remove Stripe payment-return effect and replace checkout with an unavailable status; store buttons are disabled and prices are labelled web reference values.",
         "Export the existing UserManual renderer for disconnected help; manual content remains unchanged.",
         "NATIVE-CAREER-LOAD-015: remove legacy paid POST/JS UUID from openCareer; deliberate Save Room begin/check/continue/resume capability; no automatic hash/library load; seven existing projections bracketed by native continuation version with independent current wallet and account/epoch checks; account/epoch scoped drafts/replay and stale unmount guards.",
-        "NATIVE-SUCCESS-FLOW-017: only the original live explicit begin reply phase confirmed/canResume sequences one free hydration; status/check/restored journal never opens automatically and read failure offers explicit free Resume."
+        "NATIVE-SUCCESS-FLOW-017: only the original live explicit begin reply phase confirmed/canResume sequences one free hydration; status/check/restored journal never opens automatically and read failure offers explicit free Resume.",
+        "NATIVE-FIRST-FRIENDLY-016C: only firstfriendly -4 deliberate kickoff uses typed native begin/check/confirm/free resume. Remove generic match POST and obsolete unbracketed postmatch fixture/living refreshes. Reuse source previews, LineupPreview and full report renderer after shared coherent seven-projection/current wallet hydration; recovered compact score/commentary has separate labelled UI and never becomes MatchReport. Account/epoch/mounted/hash guards discard stale completions; local report cache cannot authorize native restore."
       ]
     },
     {
