@@ -1,0 +1,5 @@
+Independent exact temporary-copy execution; frozen native integration33scope/55compiled.
+Command: DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer sh app/apple/test-native-offer-review-bridge.sh
+Exit:0
+Native offer-review integration: 242 checks PASS; actual public003 with URLProtocol faults and realSIGKILL, memory secrets; no live HTTP/UI claim
+Actor+copy33scope/55compiled/core7/protectedproof2 pins unchanged before/after. Runner compilation glob set exactly matches55pins. Fixture extractor reproduces e3b4e64e02bdb61c58d9b7481d86393628241b67001ceea742138845510d71ea byte-identically from actual003. Actual project62source references match62SDK pins; no independent SDK/compatibility rerun.
