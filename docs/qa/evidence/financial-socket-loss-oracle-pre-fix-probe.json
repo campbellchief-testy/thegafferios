@@ -1,0 +1,12 @@
+{
+  "candidate_oracle_sha256": "c348dc01aa070dedcced1d68ec2ef799a8406d81f409139729edd545def9ce59",
+  "independent_standard_tests": {
+    "tests": 4,
+    "exit_code": 0
+  },
+  "actual_coordinator_vector_receipts_verified_equal": true,
+  "extra_negative_sequence": "Actual agreed vector; only contract_outcome.attempts changed to0; original canonical/digest unchanged",
+  "actual_observation": "exact_original_operation_observed",
+  "expected": "unresolved",
+  "classification": "Proof-oracle shape-validation gap, not production mutation defect"
+}

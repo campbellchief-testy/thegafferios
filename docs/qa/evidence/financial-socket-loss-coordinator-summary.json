@@ -1,0 +1,1192 @@
+{
+  "execution_attribution": "Coordinator /root actual HTTP/socket execution; independent QA source/fingerprint/oracle/evidence audit",
+  "summary": {
+    "socket_drops": 6,
+    "original_fault_posts": 4,
+    "auto_retry": false,
+    "account_id": 8,
+    "career_count": 7,
+    "registration_grants": 1,
+    "opening_credits": 500,
+    "explicit_loads": 7,
+    "closing_credits": 493,
+    "private_db_is_not_public_reconciliation_input": true,
+    "remaining_limits": "No native pending-admission/journal/process/UI/Keychain/live Apple/MySQL acceptance; independent career cases share a controlled account but no native owner/admission model is exercised."
+  },
+  "checks": [
+    {
+      "name": "financial bootstrap",
+      "status": 200
+    },
+    {
+      "name": "financial challenge",
+      "status": 201
+    },
+    {
+      "name": "financial real signed registration once",
+      "status": 200
+    },
+    {
+      "name": "financial verified active account",
+      "status": 200
+    },
+    {
+      "name": "financial opening real500",
+      "status": 200
+    },
+    {
+      "name": "financial initial owned library",
+      "status": 200
+    },
+    {
+      "name": "weekly_before owned public library",
+      "status": 200
+    },
+    {
+      "name": "weekly_before explicit paid load",
+      "status": 200
+    },
+    {
+      "name": "weekly_before actual source firstfriendly",
+      "status": 200
+    },
+    {
+      "name": "weekly_before original owned match receipt",
+      "status": 200
+    },
+    {
+      "name": "weekly_before public expired queue",
+      "status": 200
+    },
+    {
+      "name": "weekly_before public academy queue",
+      "status": 200
+    },
+    {
+      "name": "weekly_before exact public receipt after unknown",
+      "status": 200
+    },
+    {
+      "name": "weekly_before repeated free exact receipt",
+      "status": 200
+    },
+    {
+      "name": "weekly_before free saved career",
+      "status": 200
+    },
+    {
+      "name": "weekly_before free actual economy",
+      "status": 200
+    },
+    {
+      "name": "weekly_before free actual living queue",
+      "status": 200
+    },
+    {
+      "name": "weekly_after owned public library",
+      "status": 200
+    },
+    {
+      "name": "weekly_after explicit paid load",
+      "status": 200
+    },
+    {
+      "name": "weekly_after actual source firstfriendly",
+      "status": 200
+    },
+    {
+      "name": "weekly_after original owned match receipt",
+      "status": 200
+    },
+    {
+      "name": "weekly_after public expired queue",
+      "status": 200
+    },
+    {
+      "name": "weekly_after public academy queue",
+      "status": 200
+    },
+    {
+      "name": "weekly_after exact public receipt after unknown",
+      "status": 200
+    },
+    {
+      "name": "weekly_after repeated free exact receipt",
+      "status": 200
+    },
+    {
+      "name": "weekly_after free saved career",
+      "status": 200
+    },
+    {
+      "name": "weekly_after free actual economy",
+      "status": 200
+    },
+    {
+      "name": "weekly_after free actual living queue",
+      "status": 200
+    },
+    {
+      "name": "separate observed-source fresh UUID duplicate is denied",
+      "status": 409,
+      "error_code": "weekly_accounts_rejected"
+    },
+    {
+      "name": "fresh duplicate UUID not attributed to original",
+      "status": 200
+    },
+    {
+      "name": "decision_before owned public library",
+      "status": 200
+    },
+    {
+      "name": "decision_before explicit paid load",
+      "status": 200
+    },
+    {
+      "name": "decision_before actual source firstfriendly",
+      "status": 200
+    },
+    {
+      "name": "decision_before original owned match receipt",
+      "status": 200
+    },
+    {
+      "name": "decision_before public expired queue",
+      "status": 200
+    },
+    {
+      "name": "decision_before public academy queue",
+      "status": 200
+    },
+    {
+      "name": "decision_before ordinary source-bound weekly",
+      "status": 200
+    },
+    {
+      "name": "decision_before actual current renewal quote",
+      "status": 200
+    },
+    {
+      "name": "decision_before exact public receipt after unknown",
+      "status": 200
+    },
+    {
+      "name": "decision_before repeated free exact receipt",
+      "status": 200
+    },
+    {
+      "name": "decision_before free saved career",
+      "status": 200
+    },
+    {
+      "name": "decision_before free actual economy",
+      "status": 200
+    },
+    {
+      "name": "decision_before free actual living queue",
+      "status": 200
+    },
+    {
+      "name": "decision_after owned public library",
+      "status": 200
+    },
+    {
+      "name": "decision_after explicit paid load",
+      "status": 200
+    },
+    {
+      "name": "decision_after actual source firstfriendly",
+      "status": 200
+    },
+    {
+      "name": "decision_after original owned match receipt",
+      "status": 200
+    },
+    {
+      "name": "decision_after public expired queue",
+      "status": 200
+    },
+    {
+      "name": "decision_after public academy queue",
+      "status": 200
+    },
+    {
+      "name": "decision_after ordinary source-bound weekly",
+      "status": 200
+    },
+    {
+      "name": "decision_after actual current renewal quote",
+      "status": 200
+    },
+    {
+      "name": "decision_after exact public receipt after unknown",
+      "status": 200
+    },
+    {
+      "name": "decision_after repeated free exact receipt",
+      "status": 200
+    },
+    {
+      "name": "decision_after free saved career",
+      "status": 200
+    },
+    {
+      "name": "decision_after free actual economy",
+      "status": 200
+    },
+    {
+      "name": "decision_after free actual living queue",
+      "status": 200
+    },
+    {
+      "name": "release_sign owned public library",
+      "status": 200
+    },
+    {
+      "name": "release_sign explicit paid load",
+      "status": 200
+    },
+    {
+      "name": "release_sign actual source firstfriendly",
+      "status": 200
+    },
+    {
+      "name": "release_sign original owned match receipt",
+      "status": 200
+    },
+    {
+      "name": "release_sign public expired queue",
+      "status": 200
+    },
+    {
+      "name": "release_sign public academy queue",
+      "status": 200
+    },
+    {
+      "name": "release_sign ordinary source-bound weekly",
+      "status": 200
+    },
+    {
+      "name": "release_sign explicit release-expired-player",
+      "status": 200
+    },
+    {
+      "name": "release_sign explicit sign-trialist",
+      "status": 200
+    },
+    {
+      "name": "release_sign historical immutable outcome",
+      "status": 200
+    },
+    {
+      "name": "release_sign historical immutable outcome",
+      "status": 200
+    },
+    {
+      "name": "release_sign saved Office after explicit choices",
+      "status": 200
+    },
+    {
+      "name": "failure_release owned public library",
+      "status": 200
+    },
+    {
+      "name": "failure_release explicit paid load",
+      "status": 200
+    },
+    {
+      "name": "failure_release actual source firstfriendly",
+      "status": 200
+    },
+    {
+      "name": "failure_release original owned match receipt",
+      "status": 200
+    },
+    {
+      "name": "failure_release public expired queue",
+      "status": 200
+    },
+    {
+      "name": "failure_release public academy queue",
+      "status": 200
+    },
+    {
+      "name": "failure_release ordinary source-bound weekly",
+      "status": 200
+    },
+    {
+      "name": "failure_release explicit renew",
+      "status": 200
+    },
+    {
+      "name": "failure_release explicit renew",
+      "status": 200
+    },
+    {
+      "name": "failure_release explicit renew",
+      "status": 200
+    },
+    {
+      "name": "failure_release explicit release-trialist",
+      "status": 200
+    },
+    {
+      "name": "failure_release historical immutable outcome",
+      "status": 200
+    },
+    {
+      "name": "failure_release historical immutable outcome",
+      "status": 200
+    },
+    {
+      "name": "failure_release historical immutable outcome",
+      "status": 200
+    },
+    {
+      "name": "failure_release historical immutable outcome",
+      "status": 200
+    },
+    {
+      "name": "failure_release saved Office after explicit choices",
+      "status": 200
+    },
+    {
+      "name": "security owned public library",
+      "status": 200
+    },
+    {
+      "name": "security explicit paid load",
+      "status": 200
+    },
+    {
+      "name": "security actual source firstfriendly",
+      "status": 200
+    },
+    {
+      "name": "security original owned match receipt",
+      "status": 200
+    },
+    {
+      "name": "security public expired queue",
+      "status": 200
+    },
+    {
+      "name": "security public academy queue",
+      "status": 200
+    },
+    {
+      "name": "security ordinary source-bound weekly",
+      "status": 200
+    },
+    {
+      "name": "independent decision CSRF negative",
+      "status": 419
+    },
+    {
+      "name": "CSRF negative receipt remains nonterminal",
+      "status": 200
+    },
+    {
+      "name": "other-owner bootstrap",
+      "status": 200
+    },
+    {
+      "name": "other-owner actual login",
+      "status": 200
+    },
+    {
+      "name": "other owner identity",
+      "status": 200
+    },
+    {
+      "name": "weekly_after other owner receipt opaque",
+      "status": 404,
+      "error_code": "not_found"
+    },
+    {
+      "name": "weekly_after other owner instruction opaque",
+      "status": 404,
+      "error_code": "not_found"
+    },
+    {
+      "name": "weekly_after unknown career same opaque denial",
+      "status": 404,
+      "error_code": "not_found"
+    },
+    {
+      "name": "decision_after other owner receipt opaque",
+      "status": 404,
+      "error_code": "not_found"
+    },
+    {
+      "name": "decision_after other owner instruction opaque",
+      "status": 404,
+      "error_code": "not_found"
+    },
+    {
+      "name": "decision_after unknown career same opaque denial",
+      "status": 404,
+      "error_code": "not_found"
+    },
+    {
+      "name": "all financial commands preserve only seven explicit load debits",
+      "status": 200
+    }
+  ],
+  "transport_drops": [
+    {
+      "stage": "before-forward",
+      "caller_requests": 1,
+      "upstream_forwards": 0,
+      "upstream_status": null,
+      "response_bytes_withheld": 0,
+      "response_bytes_delivered": 0,
+      "socket_drops": 1,
+      "case": "weekly_before",
+      "family": "career-weekly-accounts"
+    },
+    {
+      "stage": "after-commit",
+      "caller_requests": 1,
+      "upstream_forwards": 1,
+      "upstream_status": 200,
+      "response_bytes_withheld": 1596,
+      "response_bytes_delivered": 0,
+      "socket_drops": 1,
+      "case": "weekly_after",
+      "family": "career-weekly-accounts"
+    },
+    {
+      "stage": "read-drop",
+      "caller_requests": 1,
+      "upstream_forwards": 0,
+      "upstream_status": null,
+      "response_bytes_withheld": 0,
+      "response_bytes_delivered": 0,
+      "socket_drops": 1,
+      "case": "weekly_after",
+      "family": "career-weekly-accounts"
+    },
+    {
+      "stage": "before-forward",
+      "caller_requests": 1,
+      "upstream_forwards": 0,
+      "upstream_status": null,
+      "response_bytes_withheld": 0,
+      "response_bytes_delivered": 0,
+      "socket_drops": 1,
+      "case": "decision_before",
+      "family": "career-club-decision"
+    },
+    {
+      "stage": "after-commit",
+      "caller_requests": 1,
+      "upstream_forwards": 1,
+      "upstream_status": 200,
+      "response_bytes_withheld": 1466,
+      "response_bytes_delivered": 0,
+      "socket_drops": 1,
+      "case": "decision_after",
+      "family": "career-club-decision"
+    },
+    {
+      "stage": "read-drop",
+      "caller_requests": 1,
+      "upstream_forwards": 0,
+      "upstream_status": null,
+      "response_bytes_withheld": 0,
+      "response_bytes_delivered": 0,
+      "socket_drops": 1,
+      "case": "decision_after",
+      "family": "career-club-decision"
+    }
+  ],
+  "cases": {
+    "weekly_before": {
+      "career_id": 1,
+      "opening_version": 3,
+      "private_before": {
+        "career_id": 1,
+        "version": 3,
+        "snapshot_count": 3,
+        "market_tick": 0,
+        "cash_minor_units": 500000000,
+        "categories": {
+          "controlled-fixture-opening": 1
+        },
+        "rows_sha256": {
+          "careers": "bc403f04198fd46c19dac4926d6dc0dbcfb01d88ad43e62b6d6334a06b3fead9",
+          "career_heads": "f279d463504328af381f47a17fbef0dfb872f0da719435dd13b868dabe6a5969",
+          "career_snapshots": "36ed72b72b1089acecb4e7f55aa6e9a888f1b7aa827f016a4bab132f0e05ddc6",
+          "credit_wallets": "c7b5e7c8c286dcddd0b4607cd12c904c9bce64128c2d3dfd84fc094bb12661ae",
+          "credit_ledger": "507d397ddc43c407e78597df189e04c5cdb63f5aa0b52e29d33adf06153ea0b1"
+        }
+      },
+      "private_after": {
+        "career_id": 1,
+        "version": 3,
+        "snapshot_count": 3,
+        "market_tick": 0,
+        "cash_minor_units": 500000000,
+        "categories": {
+          "controlled-fixture-opening": 1
+        },
+        "rows_sha256": {
+          "careers": "bc403f04198fd46c19dac4926d6dc0dbcfb01d88ad43e62b6d6334a06b3fead9",
+          "career_heads": "f279d463504328af381f47a17fbef0dfb872f0da719435dd13b868dabe6a5969",
+          "career_snapshots": "36ed72b72b1089acecb4e7f55aa6e9a888f1b7aa827f016a4bab132f0e05ddc6",
+          "credit_wallets": "c7b5e7c8c286dcddd0b4607cd12c904c9bce64128c2d3dfd84fc094bb12661ae",
+          "credit_ledger": "507d397ddc43c407e78597df189e04c5cdb63f5aa0b52e29d33adf06153ea0b1"
+        }
+      },
+      "public_observation": {
+        "state": "unresolved",
+        "automatic_retry_allowed": false,
+        "explicit_acknowledgement_required": true
+      },
+      "free_read_rows_unchanged": true,
+      "no_followup_post_for_unknown": true,
+      "receipt_sha256": "bfd714143e764bae9ce732fc6e330ae6d2569e0247f62e82a9310db70762e028"
+    },
+    "weekly_after": {
+      "career_id": 2,
+      "opening_version": 3,
+      "private_before": {
+        "career_id": 2,
+        "version": 3,
+        "snapshot_count": 3,
+        "market_tick": 0,
+        "cash_minor_units": 500000000,
+        "categories": {
+          "controlled-fixture-opening": 1
+        },
+        "rows_sha256": {
+          "careers": "61972fd4e57d88067b226820f5725a9e46538c133a5fadcef91b91b6be36d4cf",
+          "career_heads": "49ea096a39c841a9c6b26545728aa374df3fdc8536393ec98b4177fdcd703141",
+          "career_snapshots": "db36f38211acd0bb718ae28f80e79e469dc61574f58851ab4b49e6990b39ac7f",
+          "credit_wallets": "8e84b9d776855df13f719343becf2ce6139309763a2795d84690cba4ed812984",
+          "credit_ledger": "911b5e218b357121841a5f799a773bfa8ef4e177cba6806637362acd84c22884"
+        }
+      },
+      "private_after": {
+        "career_id": 2,
+        "version": 4,
+        "snapshot_count": 4,
+        "market_tick": 1,
+        "cash_minor_units": 471355837,
+        "categories": {
+          "wages": 1,
+          "gate-and-commercial": 1,
+          "television-income": 1,
+          "operating-costs": 1
+        },
+        "rows_sha256": {
+          "careers": "71a94959e8fde67ffaadc494c731a33348a0c1532cbfc7c1a54717a0c823f3d6",
+          "career_heads": "7fc33b4e82dad63c0b02c7d1b695f1c4f518e39fc68d965ab1e450118ee723cb",
+          "career_snapshots": "707c8ea21f2274c43154b0a3b6e4e6dd63fd9c75e2c10f915eb952811c6b21e1",
+          "credit_wallets": "8e84b9d776855df13f719343becf2ce6139309763a2795d84690cba4ed812984",
+          "credit_ledger": "911b5e218b357121841a5f799a773bfa8ef4e177cba6806637362acd84c22884"
+        }
+      },
+      "public_observation": {
+        "state": "exact_original_operation_observed",
+        "automatic_retry_allowed": false,
+        "explicit_acknowledgement_required": true,
+        "result_version": 4,
+        "intent_sha256": "005fe20b70ea71ccb6d69ae49815ecfda25c200dc32316558a2e74c62cb705ff"
+      },
+      "free_read_rows_unchanged": true,
+      "no_followup_post_for_unknown": true,
+      "fresh_uuid_negative": "Explicit adversarial test after exact public observation; never a recovery retry",
+      "receipt_sha256": "1a8eca57c48406991236143107c40c3c7c3df09cc34460997be60f1db02a2b75"
+    },
+    "decision_before": {
+      "career_id": 3,
+      "opening_version": 3,
+      "private_before": {
+        "career_id": 3,
+        "version": 4,
+        "snapshot_count": 4,
+        "market_tick": 1,
+        "cash_minor_units": 471355837,
+        "categories": {
+          "wages": 1,
+          "gate-and-commercial": 1,
+          "television-income": 1,
+          "operating-costs": 1
+        },
+        "rows_sha256": {
+          "careers": "65cb04aec6a97ef862262f370e68570f87be0ff8a8b386ebd8e3537d5291bd45",
+          "career_heads": "b3899822e344f5b054c9bdd5b34200927e43a3d76088335875a0850590997f0c",
+          "career_snapshots": "e0e5f812bd0ee1e9d39e0cb335f2904d069a00128d153279d6ffd9557c131009",
+          "credit_wallets": "106f5b297823ac0677d8eac40e7250b8a42ce6297d2ae1dcc6c3be8d7a71ec62",
+          "credit_ledger": "643b25f13bd6d041003c76874c1ce0cf7476ddc3dc38f41c9be02e1a118b1bf2"
+        }
+      },
+      "private_after": {
+        "career_id": 3,
+        "version": 4,
+        "snapshot_count": 4,
+        "market_tick": 1,
+        "cash_minor_units": 471355837,
+        "categories": {
+          "wages": 1,
+          "gate-and-commercial": 1,
+          "television-income": 1,
+          "operating-costs": 1
+        },
+        "rows_sha256": {
+          "careers": "65cb04aec6a97ef862262f370e68570f87be0ff8a8b386ebd8e3537d5291bd45",
+          "career_heads": "b3899822e344f5b054c9bdd5b34200927e43a3d76088335875a0850590997f0c",
+          "career_snapshots": "e0e5f812bd0ee1e9d39e0cb335f2904d069a00128d153279d6ffd9557c131009",
+          "credit_wallets": "106f5b297823ac0677d8eac40e7250b8a42ce6297d2ae1dcc6c3be8d7a71ec62",
+          "credit_ledger": "643b25f13bd6d041003c76874c1ce0cf7476ddc3dc38f41c9be02e1a118b1bf2"
+        }
+      },
+      "public_observation": {
+        "state": "unresolved",
+        "automatic_retry_allowed": false,
+        "explicit_acknowledgement_required": true
+      },
+      "free_read_rows_unchanged": true,
+      "no_followup_post_for_unknown": true,
+      "receipt_sha256": "cbc4498cb0e7d001abc262822fbdf843ceaca07af3d4890cb874727d083a4dc0"
+    },
+    "decision_after": {
+      "career_id": 4,
+      "opening_version": 3,
+      "private_before": {
+        "career_id": 4,
+        "version": 4,
+        "snapshot_count": 4,
+        "market_tick": 1,
+        "cash_minor_units": 471355837,
+        "categories": {
+          "wages": 1,
+          "gate-and-commercial": 1,
+          "television-income": 1,
+          "operating-costs": 1
+        },
+        "rows_sha256": {
+          "careers": "1f5d5480562dd8a78616fabdefcdf4ad6d3afa635ebb3758a953e515402567d3",
+          "career_heads": "013d8ddaa844dffbd5ab7964429dac12fbb6af395610442d9bfb357c3fb5a4dc",
+          "career_snapshots": "072e24fe79a8ca572619b7f7f8785a29a59a33e65fc15976f72ef8aeb1966144",
+          "credit_wallets": "577e0baf50dbd5e325f173df4682249e65297e640eb5c006c3676351f0e432f1",
+          "credit_ledger": "617ba60410973c2ead5b6051487c6ffd7b9e67171d71ee0679d9aa9567df0faf"
+        }
+      },
+      "private_after": {
+        "career_id": 4,
+        "version": 5,
+        "snapshot_count": 5,
+        "market_tick": 1,
+        "cash_minor_units": 415428758,
+        "categories": {
+          "wages": 1,
+          "gate-and-commercial": 1,
+          "television-income": 1,
+          "operating-costs": 1,
+          "signing-on-fee": 1
+        },
+        "rows_sha256": {
+          "careers": "b470cc319f5bef2c52960c66c358d1d42143eb1df9137410e062a92611289cda",
+          "career_heads": "467be8ca94c2a3e46b5f07aa25d2d711930ba0fdbe3e9133e48e652e9e0c93f6",
+          "career_snapshots": "5fc8a55127aaa8ec50d9b76ca95d915f5cac1464c39a66be08158ed5a94fea8e",
+          "credit_wallets": "577e0baf50dbd5e325f173df4682249e65297e640eb5c006c3676351f0e432f1",
+          "credit_ledger": "617ba60410973c2ead5b6051487c6ffd7b9e67171d71ee0679d9aa9567df0faf"
+        }
+      },
+      "public_observation": {
+        "state": "exact_original_operation_observed",
+        "automatic_retry_allowed": false,
+        "explicit_acknowledgement_required": true,
+        "result_version": 5,
+        "intent_sha256": "d4b10ac80916a586eef26eea8aa7d02c5a2b05bffea7774ba1675fd647877927"
+      },
+      "free_read_rows_unchanged": true,
+      "no_followup_post_for_unknown": true,
+      "receipt_sha256": "1c3f5d339cd802b82cd178c7f167e61a3d1c9c118b12f03dbd9653b3fc5c59b7"
+    },
+    "release_sign": {
+      "career_id": 5,
+      "opening_version": 3,
+      "free_read_rows_unchanged": true,
+      "final_version": 6,
+      "explicit_outcomes": [
+        {
+          "action": "release-expired-player",
+          "result_version": 5,
+          "outcome": "released",
+          "receipt_sha256": "7b3ce4423de7d3882c30a8f23bab1deafc590c96f6305e8247a939c06940a1ca"
+        },
+        {
+          "action": "sign-trialist",
+          "result_version": 6,
+          "outcome": "signed",
+          "receipt_sha256": "3789bffcba0a581f2a00ac2496521bdd55e94b617842f45a567d34c462dab530"
+        }
+      ]
+    },
+    "failure_release": {
+      "career_id": 6,
+      "opening_version": 3,
+      "free_read_rows_unchanged": true,
+      "final_version": 8,
+      "explicit_outcomes": [
+        {
+          "action": "renew",
+          "result_version": 5,
+          "outcome": "rejected",
+          "receipt_sha256": "7a1af093aa0bb92645b8032cc0e4288103ed987f3e47c92a8a77a23784d8f0ba"
+        },
+        {
+          "action": "renew",
+          "result_version": 6,
+          "outcome": "rejected",
+          "receipt_sha256": "f6b7990e274bed34ed69094db22f4785bbb8946f2d704fadd28ff1dbfb3af6a6"
+        },
+        {
+          "action": "renew",
+          "result_version": 7,
+          "outcome": "failed",
+          "receipt_sha256": "2ea6447e9378ee98f96c31564b8b7d6fe4e44e6f85ff4cbd1e50fce789f0d6d1"
+        },
+        {
+          "action": "release-trialist",
+          "result_version": 8,
+          "outcome": "released",
+          "receipt_sha256": "e2892a56f0064aef0ef6f237e617cceeb59b0560c239c436fbd0512f6558be28"
+        }
+      ]
+    },
+    "security": {
+      "career_id": 7,
+      "opening_version": 3,
+      "public_observation": {
+        "state": "unresolved",
+        "automatic_retry_allowed": false,
+        "explicit_acknowledgement_required": true
+      },
+      "decision_csrf_no_effect": true
+    }
+  },
+  "recorded_original_intents": {
+    "weekly_before": {
+      "canonical": [
+        "career-weekly-accounts",
+        1,
+        8,
+        1,
+        "00000000-0000-4000-8000-000000190003",
+        3,
+        "00000000-0000-4000-8000-000000190002"
+      ],
+      "body_sha256": "3bf658d62e11ca22196700df1b12d325a3b251c93160a6667f8d3a9fb7baf43f",
+      "caller_post_attempts": 1,
+      "no_automatic_retry": true
+    },
+    "weekly_after": {
+      "canonical": [
+        "career-weekly-accounts",
+        1,
+        8,
+        2,
+        "00000000-0000-4000-8000-000000190103",
+        3,
+        "00000000-0000-4000-8000-000000190102"
+      ],
+      "body_sha256": "6e9a8796c2b6267306f0a4ae20eb13054b67dee96da47dce0d23735fe2085189",
+      "caller_post_attempts": 1,
+      "no_automatic_retry": true
+    },
+    "decision_before:weekly-source": {
+      "canonical": [
+        "career-weekly-accounts",
+        1,
+        8,
+        3,
+        "00000000-0000-4000-8000-000000190203",
+        3,
+        "00000000-0000-4000-8000-000000190202"
+      ],
+      "caller_post_attempts": 1,
+      "no_automatic_retry": true
+    },
+    "decision_before": {
+      "canonical": [
+        "career-club-decision",
+        1,
+        8,
+        3,
+        "00000000-0000-4000-8000-000000190204",
+        4,
+        "00000000-0000-4000-8000-000000190202",
+        "00000000-0000-4000-8000-000000190203",
+        "renew",
+        0,
+        [
+          8604166,
+          3,
+          55927079
+        ]
+      ],
+      "body_sha256": "a081622478074dd927f2fe7a97cf43b38150c49e57ae2307c0dd07155a232095",
+      "caller_post_attempts": 1,
+      "no_automatic_retry": true
+    },
+    "decision_after:weekly-source": {
+      "canonical": [
+        "career-weekly-accounts",
+        1,
+        8,
+        4,
+        "00000000-0000-4000-8000-000000190303",
+        3,
+        "00000000-0000-4000-8000-000000190302"
+      ],
+      "caller_post_attempts": 1,
+      "no_automatic_retry": true
+    },
+    "decision_after": {
+      "canonical": [
+        "career-club-decision",
+        1,
+        8,
+        4,
+        "00000000-0000-4000-8000-000000190304",
+        4,
+        "00000000-0000-4000-8000-000000190302",
+        "00000000-0000-4000-8000-000000190303",
+        "renew",
+        0,
+        [
+          8604166,
+          3,
+          55927079
+        ]
+      ],
+      "body_sha256": "d1945f74f64a5178dc727ba8f364bbb4eba5070c782908d3d374b2ffb341c6f2",
+      "caller_post_attempts": 1,
+      "no_automatic_retry": true
+    },
+    "release_sign:weekly-source": {
+      "canonical": [
+        "career-weekly-accounts",
+        1,
+        8,
+        5,
+        "00000000-0000-4000-8000-000000190403",
+        3,
+        "00000000-0000-4000-8000-000000190402"
+      ],
+      "caller_post_attempts": 1,
+      "no_automatic_retry": true
+    },
+    "release_sign:0": {
+      "canonical": [
+        "career-club-decision",
+        1,
+        8,
+        5,
+        "00000000-0000-4000-8000-000000190410",
+        4,
+        "00000000-0000-4000-8000-000000190402",
+        "00000000-0000-4000-8000-000000190403",
+        "release-expired-player",
+        0,
+        []
+      ],
+      "caller_post_attempts": 1,
+      "no_automatic_retry": true
+    },
+    "release_sign:1": {
+      "canonical": [
+        "career-club-decision",
+        1,
+        8,
+        5,
+        "00000000-0000-4000-8000-000000190411",
+        5,
+        "00000000-0000-4000-8000-000000190402",
+        "00000000-0000-4000-8000-000000190403",
+        "sign-trialist",
+        "open-trial-1-0",
+        []
+      ],
+      "caller_post_attempts": 1,
+      "no_automatic_retry": true
+    },
+    "failure_release:weekly-source": {
+      "canonical": [
+        "career-weekly-accounts",
+        1,
+        8,
+        6,
+        "00000000-0000-4000-8000-000000190503",
+        3,
+        "00000000-0000-4000-8000-000000190502"
+      ],
+      "caller_post_attempts": 1,
+      "no_automatic_retry": true
+    },
+    "failure_release:0": {
+      "canonical": [
+        "career-club-decision",
+        1,
+        8,
+        6,
+        "00000000-0000-4000-8000-000000190510",
+        4,
+        "00000000-0000-4000-8000-000000190502",
+        "00000000-0000-4000-8000-000000190503",
+        "renew",
+        0,
+        [
+          1,
+          3,
+          0
+        ]
+      ],
+      "caller_post_attempts": 1,
+      "no_automatic_retry": true
+    },
+    "failure_release:1": {
+      "canonical": [
+        "career-club-decision",
+        1,
+        8,
+        6,
+        "00000000-0000-4000-8000-000000190511",
+        5,
+        "00000000-0000-4000-8000-000000190502",
+        "00000000-0000-4000-8000-000000190503",
+        "renew",
+        0,
+        [
+          1,
+          3,
+          0
+        ]
+      ],
+      "caller_post_attempts": 1,
+      "no_automatic_retry": true
+    },
+    "failure_release:2": {
+      "canonical": [
+        "career-club-decision",
+        1,
+        8,
+        6,
+        "00000000-0000-4000-8000-000000190512",
+        6,
+        "00000000-0000-4000-8000-000000190502",
+        "00000000-0000-4000-8000-000000190503",
+        "renew",
+        0,
+        [
+          1,
+          3,
+          0
+        ]
+      ],
+      "caller_post_attempts": 1,
+      "no_automatic_retry": true
+    },
+    "failure_release:3": {
+      "canonical": [
+        "career-club-decision",
+        1,
+        8,
+        6,
+        "00000000-0000-4000-8000-000000190513",
+        7,
+        "00000000-0000-4000-8000-000000190502",
+        "00000000-0000-4000-8000-000000190503",
+        "release-trialist",
+        "open-trial-1-0",
+        []
+      ],
+      "caller_post_attempts": 1,
+      "no_automatic_retry": true
+    },
+    "security:weekly-source": {
+      "canonical": [
+        "career-weekly-accounts",
+        1,
+        8,
+        7,
+        "00000000-0000-4000-8000-000000190603",
+        3,
+        "00000000-0000-4000-8000-000000190602"
+      ],
+      "caller_post_attempts": 1,
+      "no_automatic_retry": true
+    },
+    "security:decision-CSRF-negative": {
+      "canonical": [
+        "career-club-decision",
+        1,
+        8,
+        7,
+        "00000000-0000-4000-8000-000000190604",
+        4,
+        "00000000-0000-4000-8000-000000190602",
+        "00000000-0000-4000-8000-000000190603",
+        "release-expired-player",
+        0,
+        []
+      ],
+      "caller_post_attempts": 1,
+      "no_automatic_retry": true
+    }
+  },
+  "execution_source": {
+    "base_revision": "41e1095fefaf3bc8c180f0e301f546f0ef8077df",
+    "tracked_dirty_paths": [
+      "web/tools/native_apple_fixture.py",
+      "web/tools/session_probe.php",
+      "web/tools/test_real_session.py"
+    ],
+    "sha256_before": {
+      "tools/session_probe.php": "fbd163b8a39bba373d433276325f252bbd87097c1b3117e8028a2de6ddd2ba8d",
+      "tools/test_real_session.py": "937c79315de3c2f7779262c2a87faf05f64f6a1ca787756bbada04543debc0cc",
+      "backend/routes/web.php": "ecd3a4e4e1c765e2878997bff5d3ae3634dce5946686458916c06a31a3893ed9",
+      "backend/app/Http/Controllers/Api/V1/Auth/LoginController.php": "2a8ce6da8fc096350f77bb3d9eaa194a3523bf60d1bdb95edc18df920ba5be4a",
+      "backend/app/Http/Controllers/Api/V1/Auth/LogoutController.php": "461f8d7c9fcddb3d4957ec7c5df170a987397389194920cb7c017d83150afa90",
+      "backend/app/Http/Middleware/EnsureActiveAccount.php": "c91ee32c9215703d7b79c26476f377c4fe14cd5e6caceca05d883f807e24158b",
+      "backend/app/Application/Identity/SessionRevoker.php": "83ce466d0e792f22ae0353a029b56667eaa777a026db84b9c50edc360eea506a",
+      "backend/config/session.php": "64272cfbef6f47c65bf857f1c5b1e853700c0d0278de46b86663fd83ef4aeed8",
+      "backend/bootstrap/app.php": "de886cc1e8e09d9d3d81ca43c292eb32a8fda2472690edd2bbd5a2c4db9f21ba",
+      "backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestForgery.php": "d636885af0f2c06d244a2dfb9ae754af89694c8e9f099ca94946cf5e37bbf04d",
+      "tools/apple_sign_in_proof.py": "df668d61263bd755288b6db01f15a6192be58ad6a9ce8c1db74224ae28b7af59",
+      "backend/tests/Support/SignedAppleProvider.php": "e5f30de22468058105a931c95762c7fad1fe69ea2594e9ddb145d567667183d4",
+      "backend/app/Application/Identity/AppleSignInService.php": "481cfb800c00bdbe06986948f2ce6db19e53563d9e61fbfd34b8b389c6def180",
+      "backend/app/Application/Identity/AppleProvider.php": "03140018284e44344033eb0695adc06dda244f482a7b9d6241ffaab8a2ae0a57",
+      "backend/app/Application/Identity/AppleTokenVerifier.php": "fe19f87c0e1178025c223d1d69ab2d35d400290d296e966733b78c757dcee5fc",
+      "backend/app/Application/Identity/AppleClientSecret.php": "9376ee50fdb0904f39711eff5d355189a93e88712d0809a6eda6b2fe0f4553d7",
+      "backend/app/Http/Controllers/Api/V1/Auth/AppleChallengeController.php": "8b82a2f4007dd420a40b0c560ca25b5be8038b1c19aa6394be0d40049b9f031e",
+      "backend/app/Http/Controllers/Api/V1/Auth/AppleExchangeController.php": "86f67fc359bc128ad8c1ef215b1c1aa76437ea5d57171c84bab3205fa3263b88",
+      "backend/app/Http/Requests/Api/V1/Auth/AppleAuthRequest.php": "7783fb8a65552012f70611bd724c7770e4db61be3f2e2bf420ca8de8d417afde",
+      "backend/app/Http/Requests/Api/V1/Auth/AppleChallengeRequest.php": "efa9bdd0bb8cb798798b59ad8a0cd7e939b9476852c08d7acbc50b13d1ca3da6",
+      "backend/app/Http/Requests/Api/V1/Auth/AppleExchangeRequest.php": "97a063a5b0fb2bdbd8e2ec2cc888fc9ad96c8cb8a994fd8fc04eef3afaa534f4",
+      "backend/database/migrations/2026_12_07_000001_add_verified_apple_accounts.php": "15c4663de938938419226ca00060e5be48107db89fc8ad7d4d09c044d3c8b92e",
+      "backend/app/Application/Credits/CreditService.php": "2a527af5ca03b58d259d18fdd406046b262350842e8235f6d04dc30b12c1d6a9",
+      "backend/app/Models/User.php": "46b45eb6f9ea9a3a152fe9d12b6668535ffe234161c8328c5de5216ecbf5fc72",
+      "backend/app/Models/AppleIdentity.php": "588e8ca4fddb68b8c41ed640a9b025edb10725d9042d0ede5c794e31510afcd6",
+      "backend/app/Models/AppleAuthChallenge.php": "24d2f038c4a932196f08e88bcaf860bdfed60784a577ba6b0031810772608565",
+      "backend/app/Http/Controllers/Api/V1/CareerController.php": "63daa122634586c2fd8282dbca24e68e3b9aac22cbf2d3ffb341c0a01fc5c05d",
+      "backend/app/Http/Controllers/Api/V1/CareerLoadController.php": "3af3165e0159ccbc1ea1c7b0d97d803269e39d6d3f3bb4ec611a5acb51414364",
+      "tools/native_apple_fixture.py": "4677e6eb46e39165af44fa0a0d7b3ddcff47120099e19d3b95e706a61440a54a",
+      "backend/tests/Support/NativeAppleFixture.php": "3962f5346ed118b40c14d82310c157a95d197aa78eec61af0fff7fbd683a0419",
+      "tools/native_journey_fixture.py": "05a6b6e6d4b6a51394b8587fe3a94bde512c71679faf589a9bf9838afe4c042a",
+      "backend/tests/Support/NativeJourneyFixture.php": "b209b8e45850e122b2bfc7a7635ccba1c3dea72f9735a955e0f4c679773accfa",
+      "backend/app/Application/Careers/WeeklyAccountsService.php": "ccaafe624a296d0ac29bc71bc7840d31bf5b90178a4a462468c4e945b26d7848",
+      "backend/app/Application/Careers/WeeklyAccountsReceiptService.php": "36f7c6eefdcc49626656ecbbf5fb601811dbc2707c747ee75873536ff8e05aea",
+      "backend/app/Application/Careers/ClubDecisionService.php": "243d3808fad9623103f1e6f7372cb44b0c531743f3af1f1d8a868ec5caa34b1a",
+      "backend/app/Application/Careers/ClubDecisionReceiptService.php": "b879c569592b2aa770079f31f0107d000a4bc926fe8d472608a556016797a7ff",
+      "backend/app/Domain/Football/ClubDecisionProjection.php": "7b6441cfa30aff32c812c7be1c74d0d462d8dbcc9facfe8705700e63ddd8aef9",
+      "backend/app/Application/Careers/SnapshotService.php": "d5a4b1b4059c45c7b08367f0e3cb633cb3e3186b768b80d4f5e2bbce1ddf178b",
+      "backend/app/Application/Careers/EconomyService.php": "4f9c3ba76c71d268f1ef83112a935c348c3bb6bcaa611b9e48a186ca5fc64414",
+      "backend/app/Domain/Football/LivingCareerEngine.php": "133975d561ae83bc030224a6fd812192bb133783a0c682e4d0152f9efbb3642f",
+      "tools/financial_loss_proof.py": "7efea96f4b61e3017c3a6964a8ce0398089ef4d38b2c8dbc7441238287ad9d70",
+      "tools/financial_receipt_oracle.py": "68e35a2d474f4b55e24ff23e921045f63f600ee2b24b5ed3230576c8a1fbc599",
+      "tools/session_fault_relay.py": "5c55a0bc8ec0918fde1fd1bafb6b801997047b1f5a7cfb86f3b2a32619d6d2eb",
+      "contracts/financial-receipt-proof-vectors.json": "abb3e35a2b89a85a265475f1d58f3f3eb59ae2c0f3ac814f853c8e2a40ed98e7",
+      "contracts/weekly-accounts-intent-vectors.json": "b5b67f0defe521ea54c00c629b552615cff50441e1f25ebf6088f14c147a368a",
+      "contracts/club-decision-intent-vectors.json": "3988cc2138a86f2b9d2fa2875bb9361eba736040d9b7c05cddcad1a77b133c5e",
+      "contracts/openapi.json": "48cde0c1ec64f8e6048d0990283cee5ccf76b4986add08135738f5dc1110ff1f",
+      "backend/app/Application/Careers/CareerService.php": "08ef418bc9f23ebc267c3c7243610b22754a8e6f866343c45994b8dbc982a5bb",
+      "backend/app/Application/Careers/WeeklyAccountsConflict.php": "fc13514969a0293818bed4a6b654c66ee4ce0891e0a7d54c4d82b1c2b6919556",
+      "backend/app/Application/Careers/ClubDecisionConflict.php": "4e78c7542700b2c809f188c39bbf264a1a915628a15433938e98e8baac69dedd",
+      "backend/app/Application/Careers/PlayMatchService.php": "7977528d36cb65e645d80fbdaafda52e98f64e22a503746ff0eafb6783d1f59d",
+      "backend/app/Application/Careers/MatchReceiptService.php": "0f6a887e12f69735f278bbdb57c1ddd11190193279620a9b73442080670853a5",
+      "backend/app/Http/Controllers/Api/V1/WeeklyAccountsController.php": "c82e81c52742f46c0ba6e10952f1ae0a92c52b02b2bd77a7e13d48b3c6e88f16",
+      "backend/app/Http/Controllers/Api/V1/ClubDecisionController.php": "571d14aa457bb9998e49b56867308207c562d8fd601fc54c05758abe85b70722",
+      "backend/app/Http/Controllers/Api/V1/MatchController.php": "f3e8b3c3f3765a235899072b979a856e262e64115e6968b642340c8e154418c8",
+      "backend/app/Http/Requests/WeeklyAccountsRequest.php": "d1e817cd1f066ce5f2921f479d77aedc4d161335fee3c98c9f588765aee85fec",
+      "backend/app/Http/Requests/ClubDecisionRequest.php": "930ea25ae46ae5c771272ab5e690dba891435225c253acaa64df02b5f6303cea",
+      "backend/app/Http/Requests/PlayMatchRequest.php": "150780e030e467ffbef8e1073dc0ace8d0163ad56105f7868c8c0b1b7b7911fd",
+      "backend/app/Domain/Football/WeeklyAccountsIntent.php": "a8b93891262e5f6ce8203ce67b5be2ffff7ebfe28beb1a6e926b5f6bd638bbac",
+      "backend/app/Domain/Football/ClubDecisionIntent.php": "252afda444b1025c35ff32c0d92d9eeaf6f431bc1e2f465cd9f882efd4a42275",
+      "backend/app/Domain/Football/ContractClock.php": "8d416e7e82957a89454689c5222ecfc1ee494f2b0c535a67c197cebf29fa6551",
+      "backend/app/Domain/Football/SeasonEngine.php": "e52cffff0ed3fcd1c3fc215048c725f6978a81409918fda67bac5beccdadfbd8",
+      "backend/app/Domain/Football/PlayerWage.php": "61ad1f8ee5773fc08d3d9d8dc7fb05e3fd33e4a5009d848fb9a0f1ca94203a23",
+      "backend/app/Domain/Football/Match/MatchIntentCanonicalizer.php": "c0c850d5fb3a67d0848e81dfd42846e00400d645b1f6bb85f298642029acb9de",
+      "backend/app/Domain/Football/Match/MatchReportIdentity.php": "2b0866e5ac2ae71a7aae81a5808877a98de47c142e1a7c99c8820cbefb70a27f",
+      "backend/app/Infrastructure/Persistence/SnapshotCodec.php": "7a2caa705e848f9a62ea4e74d66dd456af69d81dff34660d64ca89ae25d53d99",
+      "backend/app/Infrastructure/Persistence/SaveMigratorRegistry.php": "f319fa02448c5201e7e002f8b7c15d191bdb0cda14ad7fbfdf03280b18eb0700"
+    },
+    "clean_base_claim": false,
+    "sha256_after": {
+      "tools/session_probe.php": "fbd163b8a39bba373d433276325f252bbd87097c1b3117e8028a2de6ddd2ba8d",
+      "tools/test_real_session.py": "937c79315de3c2f7779262c2a87faf05f64f6a1ca787756bbada04543debc0cc",
+      "backend/routes/web.php": "ecd3a4e4e1c765e2878997bff5d3ae3634dce5946686458916c06a31a3893ed9",
+      "backend/app/Http/Controllers/Api/V1/Auth/LoginController.php": "2a8ce6da8fc096350f77bb3d9eaa194a3523bf60d1bdb95edc18df920ba5be4a",
+      "backend/app/Http/Controllers/Api/V1/Auth/LogoutController.php": "461f8d7c9fcddb3d4957ec7c5df170a987397389194920cb7c017d83150afa90",
+      "backend/app/Http/Middleware/EnsureActiveAccount.php": "c91ee32c9215703d7b79c26476f377c4fe14cd5e6caceca05d883f807e24158b",
+      "backend/app/Application/Identity/SessionRevoker.php": "83ce466d0e792f22ae0353a029b56667eaa777a026db84b9c50edc360eea506a",
+      "backend/config/session.php": "64272cfbef6f47c65bf857f1c5b1e853700c0d0278de46b86663fd83ef4aeed8",
+      "backend/bootstrap/app.php": "de886cc1e8e09d9d3d81ca43c292eb32a8fda2472690edd2bbd5a2c4db9f21ba",
+      "backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestForgery.php": "d636885af0f2c06d244a2dfb9ae754af89694c8e9f099ca94946cf5e37bbf04d",
+      "tools/apple_sign_in_proof.py": "df668d61263bd755288b6db01f15a6192be58ad6a9ce8c1db74224ae28b7af59",
+      "backend/tests/Support/SignedAppleProvider.php": "e5f30de22468058105a931c95762c7fad1fe69ea2594e9ddb145d567667183d4",
+      "backend/app/Application/Identity/AppleSignInService.php": "481cfb800c00bdbe06986948f2ce6db19e53563d9e61fbfd34b8b389c6def180",
+      "backend/app/Application/Identity/AppleProvider.php": "03140018284e44344033eb0695adc06dda244f482a7b9d6241ffaab8a2ae0a57",
+      "backend/app/Application/Identity/AppleTokenVerifier.php": "fe19f87c0e1178025c223d1d69ab2d35d400290d296e966733b78c757dcee5fc",
+      "backend/app/Application/Identity/AppleClientSecret.php": "9376ee50fdb0904f39711eff5d355189a93e88712d0809a6eda6b2fe0f4553d7",
+      "backend/app/Http/Controllers/Api/V1/Auth/AppleChallengeController.php": "8b82a2f4007dd420a40b0c560ca25b5be8038b1c19aa6394be0d40049b9f031e",
+      "backend/app/Http/Controllers/Api/V1/Auth/AppleExchangeController.php": "86f67fc359bc128ad8c1ef215b1c1aa76437ea5d57171c84bab3205fa3263b88",
+      "backend/app/Http/Requests/Api/V1/Auth/AppleAuthRequest.php": "7783fb8a65552012f70611bd724c7770e4db61be3f2e2bf420ca8de8d417afde",
+      "backend/app/Http/Requests/Api/V1/Auth/AppleChallengeRequest.php": "efa9bdd0bb8cb798798b59ad8a0cd7e939b9476852c08d7acbc50b13d1ca3da6",
+      "backend/app/Http/Requests/Api/V1/Auth/AppleExchangeRequest.php": "97a063a5b0fb2bdbd8e2ec2cc888fc9ad96c8cb8a994fd8fc04eef3afaa534f4",
+      "backend/database/migrations/2026_12_07_000001_add_verified_apple_accounts.php": "15c4663de938938419226ca00060e5be48107db89fc8ad7d4d09c044d3c8b92e",
+      "backend/app/Application/Credits/CreditService.php": "2a527af5ca03b58d259d18fdd406046b262350842e8235f6d04dc30b12c1d6a9",
+      "backend/app/Models/User.php": "46b45eb6f9ea9a3a152fe9d12b6668535ffe234161c8328c5de5216ecbf5fc72",
+      "backend/app/Models/AppleIdentity.php": "588e8ca4fddb68b8c41ed640a9b025edb10725d9042d0ede5c794e31510afcd6",
+      "backend/app/Models/AppleAuthChallenge.php": "24d2f038c4a932196f08e88bcaf860bdfed60784a577ba6b0031810772608565",
+      "backend/app/Http/Controllers/Api/V1/CareerController.php": "63daa122634586c2fd8282dbca24e68e3b9aac22cbf2d3ffb341c0a01fc5c05d",
+      "backend/app/Http/Controllers/Api/V1/CareerLoadController.php": "3af3165e0159ccbc1ea1c7b0d97d803269e39d6d3f3bb4ec611a5acb51414364",
+      "tools/native_apple_fixture.py": "4677e6eb46e39165af44fa0a0d7b3ddcff47120099e19d3b95e706a61440a54a",
+      "backend/tests/Support/NativeAppleFixture.php": "3962f5346ed118b40c14d82310c157a95d197aa78eec61af0fff7fbd683a0419",
+      "tools/native_journey_fixture.py": "05a6b6e6d4b6a51394b8587fe3a94bde512c71679faf589a9bf9838afe4c042a",
+      "backend/tests/Support/NativeJourneyFixture.php": "b209b8e45850e122b2bfc7a7635ccba1c3dea72f9735a955e0f4c679773accfa",
+      "backend/app/Application/Careers/WeeklyAccountsService.php": "ccaafe624a296d0ac29bc71bc7840d31bf5b90178a4a462468c4e945b26d7848",
+      "backend/app/Application/Careers/WeeklyAccountsReceiptService.php": "36f7c6eefdcc49626656ecbbf5fb601811dbc2707c747ee75873536ff8e05aea",
+      "backend/app/Application/Careers/ClubDecisionService.php": "243d3808fad9623103f1e6f7372cb44b0c531743f3af1f1d8a868ec5caa34b1a",
+      "backend/app/Application/Careers/ClubDecisionReceiptService.php": "b879c569592b2aa770079f31f0107d000a4bc926fe8d472608a556016797a7ff",
+      "backend/app/Domain/Football/ClubDecisionProjection.php": "7b6441cfa30aff32c812c7be1c74d0d462d8dbcc9facfe8705700e63ddd8aef9",
+      "backend/app/Application/Careers/SnapshotService.php": "d5a4b1b4059c45c7b08367f0e3cb633cb3e3186b768b80d4f5e2bbce1ddf178b",
+      "backend/app/Application/Careers/EconomyService.php": "4f9c3ba76c71d268f1ef83112a935c348c3bb6bcaa611b9e48a186ca5fc64414",
+      "backend/app/Domain/Football/LivingCareerEngine.php": "133975d561ae83bc030224a6fd812192bb133783a0c682e4d0152f9efbb3642f",
+      "tools/financial_loss_proof.py": "7efea96f4b61e3017c3a6964a8ce0398089ef4d38b2c8dbc7441238287ad9d70",
+      "tools/financial_receipt_oracle.py": "68e35a2d474f4b55e24ff23e921045f63f600ee2b24b5ed3230576c8a1fbc599",
+      "tools/session_fault_relay.py": "5c55a0bc8ec0918fde1fd1bafb6b801997047b1f5a7cfb86f3b2a32619d6d2eb",
+      "contracts/financial-receipt-proof-vectors.json": "abb3e35a2b89a85a265475f1d58f3f3eb59ae2c0f3ac814f853c8e2a40ed98e7",
+      "contracts/weekly-accounts-intent-vectors.json": "b5b67f0defe521ea54c00c629b552615cff50441e1f25ebf6088f14c147a368a",
+      "contracts/club-decision-intent-vectors.json": "3988cc2138a86f2b9d2fa2875bb9361eba736040d9b7c05cddcad1a77b133c5e",
+      "contracts/openapi.json": "48cde0c1ec64f8e6048d0990283cee5ccf76b4986add08135738f5dc1110ff1f",
+      "backend/app/Application/Careers/CareerService.php": "08ef418bc9f23ebc267c3c7243610b22754a8e6f866343c45994b8dbc982a5bb",
+      "backend/app/Application/Careers/WeeklyAccountsConflict.php": "fc13514969a0293818bed4a6b654c66ee4ce0891e0a7d54c4d82b1c2b6919556",
+      "backend/app/Application/Careers/ClubDecisionConflict.php": "4e78c7542700b2c809f188c39bbf264a1a915628a15433938e98e8baac69dedd",
+      "backend/app/Application/Careers/PlayMatchService.php": "7977528d36cb65e645d80fbdaafda52e98f64e22a503746ff0eafb6783d1f59d",
+      "backend/app/Application/Careers/MatchReceiptService.php": "0f6a887e12f69735f278bbdb57c1ddd11190193279620a9b73442080670853a5",
+      "backend/app/Http/Controllers/Api/V1/WeeklyAccountsController.php": "c82e81c52742f46c0ba6e10952f1ae0a92c52b02b2bd77a7e13d48b3c6e88f16",
+      "backend/app/Http/Controllers/Api/V1/ClubDecisionController.php": "571d14aa457bb9998e49b56867308207c562d8fd601fc54c05758abe85b70722",
+      "backend/app/Http/Controllers/Api/V1/MatchController.php": "f3e8b3c3f3765a235899072b979a856e262e64115e6968b642340c8e154418c8",
+      "backend/app/Http/Requests/WeeklyAccountsRequest.php": "d1e817cd1f066ce5f2921f479d77aedc4d161335fee3c98c9f588765aee85fec",
+      "backend/app/Http/Requests/ClubDecisionRequest.php": "930ea25ae46ae5c771272ab5e690dba891435225c253acaa64df02b5f6303cea",
+      "backend/app/Http/Requests/PlayMatchRequest.php": "150780e030e467ffbef8e1073dc0ace8d0163ad56105f7868c8c0b1b7b7911fd",
+      "backend/app/Domain/Football/WeeklyAccountsIntent.php": "a8b93891262e5f6ce8203ce67b5be2ffff7ebfe28beb1a6e926b5f6bd638bbac",
+      "backend/app/Domain/Football/ClubDecisionIntent.php": "252afda444b1025c35ff32c0d92d9eeaf6f431bc1e2f465cd9f882efd4a42275",
+      "backend/app/Domain/Football/ContractClock.php": "8d416e7e82957a89454689c5222ecfc1ee494f2b0c535a67c197cebf29fa6551",
+      "backend/app/Domain/Football/SeasonEngine.php": "e52cffff0ed3fcd1c3fc215048c725f6978a81409918fda67bac5beccdadfbd8",
+      "backend/app/Domain/Football/PlayerWage.php": "61ad1f8ee5773fc08d3d9d8dc7fb05e3fd33e4a5009d848fb9a0f1ca94203a23",
+      "backend/app/Domain/Football/Match/MatchIntentCanonicalizer.php": "c0c850d5fb3a67d0848e81dfd42846e00400d645b1f6bb85f298642029acb9de",
+      "backend/app/Domain/Football/Match/MatchReportIdentity.php": "2b0866e5ac2ae71a7aae81a5808877a98de47c142e1a7c99c8820cbefb70a27f",
+      "backend/app/Infrastructure/Persistence/SnapshotCodec.php": "7a2caa705e848f9a62ea4e74d66dd456af69d81dff34660d64ca89ae25d53d99",
+      "backend/app/Infrastructure/Persistence/SaveMigratorRegistry.php": "f319fa02448c5201e7e002f8b7c15d191bdb0cda14ad7fbfdf03280b18eb0700"
+    }
+  },
+  "private_audits_are_not_public_reconciliation_inputs": true
+}

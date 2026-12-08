@@ -1,0 +1,73 @@
+{
+  "result": "PASS bounded corrected public-oracle and coordinator financial-loss proof",
+  "candidate": {
+    "packet": "Actual HTTP weekly/decision socket-loss proof",
+    "base": "41e1095fefaf3bc8c180f0e301f546f0ef8077df",
+    "files": [
+      {
+        "path": "web/contracts/financial-receipt-proof-vectors.json",
+        "sha256": "abb3e35a2b89a85a265475f1d58f3f3eb59ae2c0f3ac814f853c8e2a40ed98e7"
+      },
+      {
+        "path": "web/docs/runbooks/financial-socket-loss-proof.md",
+        "sha256": "4f5ac9016c6045a399270ceb59e793b45bc5eda0334880a5148047615cc70f3e"
+      },
+      {
+        "path": "web/tools/financial_loss_proof.py",
+        "sha256": "7efea96f4b61e3017c3a6964a8ce0398089ef4d38b2c8dbc7441238287ad9d70"
+      },
+      {
+        "path": "web/tools/financial_receipt_oracle.py",
+        "sha256": "68e35a2d474f4b55e24ff23e921045f63f600ee2b24b5ed3230576c8a1fbc599"
+      },
+      {
+        "path": "web/tools/native_apple_fixture.py",
+        "sha256": "4677e6eb46e39165af44fa0a0d7b3ddcff47120099e19d3b95e706a61440a54a"
+      },
+      {
+        "path": "web/tools/session_probe.php",
+        "sha256": "fbd163b8a39bba373d433276325f252bbd87097c1b3117e8028a2de6ddd2ba8d"
+      },
+      {
+        "path": "web/tools/test_financial_receipt_oracle.py",
+        "sha256": "824fdc0f88efe842b23c748a352ca52b40b2ca0f2f03fcdba580470ca240d07c"
+      },
+      {
+        "path": "web/tools/test_real_session.py",
+        "sha256": "937c79315de3c2f7779262c2a87faf05f64f6a1ca787756bbada04543debc0cc"
+      }
+    ],
+    "checks": "5 pure public receipt tests PASS, zero-attempt renewal regression red then green; explicit release prior0 control PASS; Python AST/diff PASS; unchanged prior PHP syntax/Pint PASS. First coordinator host run passed pre-guard, final corrected host execution pending.",
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 web/tools/test_real_session.py --financial-loss-proof --journey-fixture FIX-J02-v1 --port 18787 --fixture-config /Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/financial-loss-final-config.json --fixture-evidence /Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/financial-loss-final-evidence.json",
+    "scope": "Seven independent Python career cases; no native pending-admission/journal/UI/liveApple/MySQL acceptance. One500 grant, seven explicit loads493; no helper credits.",
+    "preserved_pre_correction": [
+      "work/club-journey018/financial-loss-pre-renewal-guard-candidate.json",
+      "work/financial-loss-pre-renewal-guard-evidence.json"
+    ]
+  },
+  "independent_pure_tests": {
+    "tests": 5,
+    "exit_code": 0,
+    "prior_negative_attempts0": "reproduced false positive before fix; now unresolved"
+  },
+  "coordinator_http_execution": {
+    "check_count": 103,
+    "socket_drops": 6,
+    "original_fault_posts": 4,
+    "automatic_retry": false,
+    "exit_code": 0
+  },
+  "source_fingerprints": {
+    "count": 67,
+    "before_equals_after": true,
+    "all_current_match": true
+  },
+  "raw_evidence_sha256": "3f5f543341d4e90670c10085a88f6439d946811175eb6bb5b45ab45b12bf6319",
+  "execution_log_sha256": "7b6527f8a962107c24ad3dcd1abcd189468fe2de9f082d3efbd3f28339389183",
+  "no_acceptance": [
+    "native admission/journal/process/UI/Keychain",
+    "live Apple provider",
+    "MySQL concurrency",
+    "full native journey"
+  ]
+}
