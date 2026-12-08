@@ -1,0 +1,72 @@
+{
+  "packet": "LOCAL-WORLD002-B independent PHP QA",
+  "status": "FINAL PASS: PHP oracle source/positive reproduction/negative guards",
+  "commands": [
+    "python3 audit.py <candidate-manifest> <actor-checkout> <pinned-oracle> <evidence-output>",
+    "php -d memory_limit=512M app/tools/capture_local_world_oracles.php --oracle-root=<pinned-oracle> --verify",
+    "php -d memory_limit=512M app/tools/capture_local_world_oracles.php --oracle-root=<pinned-oracle> --output=<temporary-fixture>",
+    "cmp <accepted-fixture> <temporary-fixture>",
+    "python3 guards.py"
+  ],
+  "execution": {
+    "verify": {
+      "session": 11748,
+      "exit_code": 0
+    },
+    "fresh_capture": {
+      "session": 28631,
+      "exit_code": 0
+    },
+    "cmp_exit_code": 0,
+    "fixture_sha256": "c063501c4ffbdb973016c92ca1ea731131362fc297b3b084a97c65c73e1f0123",
+    "bytes": 19895995,
+    "peak_memory_bytes_each": 120569856,
+    "serial_release": "explicitly reported to delivery manager; no remaining PHP processes",
+    "coordination_limitation": "late HOLD after grant; possible overlap with Swift memory rerun",
+    "negative_guards": {
+      "session": 88719,
+      "harness_exit_code": 0,
+      "expected_failure_exit_code_each": 1,
+      "cases": 4,
+      "output_preservation": "PASS",
+      "serial_window": "explicit sole PHP grant after Swift release; explicit release before next Swift regression"
+    }
+  },
+  "files": [
+    {
+      "path": "audit.py",
+      "sha256": "6be49cfc580352bf059b59aea14199f9e5b321612dbcf0f5625de813c677438a",
+      "bytes": 4520
+    },
+    {
+      "path": "guards.json",
+      "sha256": "cbc56c5d23dcdd02dca8e95fbb93067f2be301213e94cb7603067e7db55a880c",
+      "bytes": 988
+    },
+    {
+      "path": "guards.py",
+      "sha256": "5b6b5bf152ccbf6d67b54c8346cf70972d432d1191d9fa01bc1289985d9d479e",
+      "bytes": 2328
+    },
+    {
+      "path": "report.md",
+      "sha256": "1abaf6d09956993b63adc5adecc3b1a59ed57ee7bca79719a30a372ae2f254cc",
+      "bytes": 3906
+    },
+    {
+      "path": "static-after.json",
+      "sha256": "79421d11e0f9b5c422b8c6c7209dcf4a48c3510b611a96e021965e3bd4239469",
+      "bytes": 7976
+    },
+    {
+      "path": "static-before.json",
+      "sha256": "79421d11e0f9b5c422b8c6c7209dcf4a48c3510b611a96e021965e3bd4239469",
+      "bytes": 7976
+    },
+    {
+      "path": "static-final.json",
+      "sha256": "79421d11e0f9b5c422b8c6c7209dcf4a48c3510b611a96e021965e3bd4239469",
+      "bytes": 7976
+    }
+  ]
+}

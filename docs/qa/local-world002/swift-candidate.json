@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "branch": "delivery/local-world002-swift",
+  "base_commit": "ae54f4b90e49128fe6f1338f329c52549bb3268e",
+  "files": [
+    {
+      "path": "app/apple/LocalGameEngine/LocalJSONValue.swift",
+      "sha256": "6f642abb1a5713064163c798821cb39da1a4ac303eac793b5a37847148eef7e5",
+      "bytes": 7327
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldClubRules.swift",
+      "sha256": "a6d0ddc1b39ba204fd29aa2eaa464396aa8520de3585813e85e8e30ca71dad1a",
+      "bytes": 6051
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldCompetitions.swift",
+      "sha256": "1515ce8d6d15205f136c883a4dcc646858f43023b7d56c583bbe7e3b5a13060d",
+      "bytes": 7829
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldFactory.swift",
+      "sha256": "d010f9377a98d6602de5de6f1a7ad197315fd02105f5f392f7e5b6b02b566da1",
+      "bytes": 12747
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldPlayers.swift",
+      "sha256": "36b053272d4549bb70744cd85ea21a67da49a8fcbbed9f065a4e83357d568831",
+      "bytes": 8615
+    },
+    {
+      "path": "app/apple/LocalGameEngineTests/WorldFactoryTests.swift",
+      "sha256": "04e941e8cc71ace1164e93a69f432b6fee5c13134487b4df8a5b73b09b22fdbf",
+      "bytes": 4910
+    },
+    {
+      "path": "app/apple/test-native-local-world.sh",
+      "sha256": "10c5f77110169581402dc11d40b7bb26137f9bdd4da1c8ec6ce0567ba837ddbc",
+      "bytes": 857
+    },
+    {
+      "path": "app/apple/LocalGameEngine/WorldFactory-README.md",
+      "sha256": "7394a0966d168cf81b809d2eca9b91403c8cc5f8b5607235a182a8bea636f2a9",
+      "bytes": 3468
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "app/apple/LocalGameEngine/SeededRandom.swift",
+      "sha256": "4476ae9698dd4a1c963397676b1f49a6b81ea852cc06677cbda9ad199b2bd9fc",
+      "bytes": 1230
+    },
+    {
+      "path": "app/apple/LocalGameEngine/GameDataBundle.swift",
+      "sha256": "93d2f47bf8b682c4f948bd4804d5e080b2c18fde5e9403cecc77a5a236c8c3b3",
+      "bytes": 1534
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldState.swift",
+      "sha256": "723934b1358293e1eeaadbc50836bc1e066e20ae86e50dd84dc72413ea5b3207",
+      "bytes": 1002
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Resources/next-world-v1.json",
+      "sha256": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d",
+      "bytes": 1287434
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Resources/resource-manifest.json",
+      "sha256": "31253d9c96963ecc331ca894fff3938b4b81506ba094c29a95f697f158b3019b",
+      "bytes": 350
+    },
+    {
+      "path": "app/apple/LocalGameEngineTests/CoreTests.swift",
+      "sha256": "dd8991d940ce17654cd49ce4a899131d906b091a3d4c67a012f384b412de3ee6",
+      "bytes": 7022
+    },
+    {
+      "path": "app/apple/test-native-local-game-engine.sh",
+      "sha256": "24ecefea3570e6eb06a1e78b4e6cadd116800dd285fc0c1af5667379007d6273",
+      "bytes": 847
+    },
+    {
+      "path": "fixtures/local-swift001/rng-and-world-v1.json",
+      "sha256": "34d01176c85c190c8a1b417c9387a09096f6c3d69222dcadf2ee209e5b44baab",
+      "bytes": 292753
+    }
+  ],
+  "oracle": {
+    "path": "fixtures/local-world002/worldfactory-v1.json",
+    "sha256": "c063501c4ffbdb973016c92ca1ea731131362fc297b3b084a97c65c73e1f0123",
+    "bytes": 19895995,
+    "php_source_revision": "3bb0dc5576841afe3cd68cf4910514b552dc1c67"
+  },
+  "source_scope": [
+    "four new actual world-generation Swift files",
+    "one existing value-codec allocation-lifetime correction",
+    "one whole-world test",
+    "one runner",
+    "one README"
+  ],
+  "limits": [
+    "generation only; not match/AI/spatial/report execution",
+    "not weekly rules or local wallet/save/load",
+    "no host/project inclusion or actual phone journey",
+    "whole-world performance not measured",
+    "no network/PHP gameplay dependency"
+  ],
+  "commit": {
+    "subject": "feat(ios): generate complete game worlds locally in Swift",
+    "body": "Port actual WorldFactory initialization and its club, player, financial, fixture, domestic cup and European draw dependencies into pure Swift. Preserve source identities, seeded expiry draw order, stable ties, interleaved return fixtures and approved admin resource checksums. Bound temporary Foundation allocations in the shared value codec for actual world-sized data.\n\nValidation: 966,162 checks compare every field and complete canonical hashes of seven actual PHP-generated worlds, plus non-playable rejection and unseen seeds. The affected 2,195-check foundation regression also passes. Preserve the initial exit137 in check history; its precise cause was not established. World generation is not yet the local match/weekly/save playable slice."
+  }
+}

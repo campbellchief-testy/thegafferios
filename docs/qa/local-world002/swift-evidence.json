@@ -1,0 +1,43 @@
+{
+  "packet": "LOCAL-WORLD002-B independent Swift QA",
+  "result": "PASS exact eight-file bounded commit",
+  "candidate_manifest_sha256": "92ae09ae514e02f5f69a8aa9eb41e7e6079bdfa0728675fc315d8c1a613920d6",
+  "checks": {
+    "whole_world": 966162,
+    "foundation": 2195,
+    "pin_before_after": "PASS"
+  },
+  "scope": "local Swift initialization parity only; no app or playable/offline acceptance",
+  "files": [
+    {
+      "path": "execution.json",
+      "sha256": "3996680dd2864f0647c697fb876c81f8949fcf5da1494fee3fb7d838180e888d",
+      "bytes": 856
+    },
+    {
+      "path": "foundation.log",
+      "sha256": "dd2fcffe61e1287bdbb37fb6234135bafcf1c1cf999e54628376686c5a4c6766",
+      "bytes": 73
+    },
+    {
+      "path": "review.md",
+      "sha256": "92a48cd3d5dae7533cd56758cf70fdf746be04cf7fd1445dba5544645914917c",
+      "bytes": 4330
+    },
+    {
+      "path": "reviewed-candidate.json",
+      "sha256": "b96de50cee83155c0a4250d27398800f5aeccdc22b8ec841d9143a57fca7ac19",
+      "bytes": 4697
+    },
+    {
+      "path": "run-swift-qa.py",
+      "sha256": "8a0d6f58453fc8df5cc2166c7e6d1f89efc4b63cd7124a678be6366af25d455c",
+      "bytes": 2372
+    },
+    {
+      "path": "whole-world.log",
+      "sha256": "2f9a099060d6ee4b33887169f1b27663b7e317dd163bd6d2373849533632073a",
+      "bytes": 394
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "result": "PASS",
+  "guards": [
+    {
+      "case": "malformed",
+      "exit_code": 1,
+      "stderr": "RuntimeException: World fixture differs from actual PHP capture.",
+      "output_unchanged": true
+    },
+    {
+      "case": "mismatch",
+      "exit_code": 1,
+      "stderr": "RuntimeException: World fixture differs from actual PHP capture.",
+      "output_unchanged": true
+    },
+    {
+      "case": "wrong-source-revision",
+      "exit_code": 1,
+      "stderr": "RuntimeException: Oracle must be clean at the pinned commit.",
+      "output_unchanged": true
+    },
+    {
+      "case": "wrong-runtime-memory-limit",
+      "exit_code": 1,
+      "stderr": "RuntimeException: Requires 64-bit PHP with memory_limit=512M.",
+      "output_unchanged": true
+    }
+  ],
+  "accepted_fixture_sha256_before_after": "c063501c4ffbdb973016c92ca1ea731131362fc297b3b084a97c65c73e1f0123",
+  "scope": "CLI malformed/mismatch/source/runtime rejection with output preservation; no source mutations"
+}

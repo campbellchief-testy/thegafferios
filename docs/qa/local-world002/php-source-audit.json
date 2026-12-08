@@ -1,0 +1,215 @@
+{
+  "result": "PASS",
+  "candidate_sha256": "3b179909028cb5df7f72911ced8fb9ea8a8722f7d3634132a229267449b1c52b",
+  "candidate_files": [
+    {
+      "path": "app/tools/capture_local_world_oracles.php",
+      "sha256": "4030a4a1ea01934a0d8aa75fe6e65f252a2d344dc57ba165c5b9f49c23d02a99",
+      "bytes": 15078
+    },
+    {
+      "path": "fixtures/local-world002/worldfactory-v1.json",
+      "sha256": "c063501c4ffbdb973016c92ca1ea731131362fc297b3b084a97c65c73e1f0123",
+      "bytes": 19895995
+    },
+    {
+      "path": "fixtures/local-world002/README.md",
+      "sha256": "52e9e233a54ba1b987b7c336fe76bfc391ebd3519d953e63aa307cc8e9f28fc3",
+      "bytes": 6711
+    }
+  ],
+  "oracle_commit": "3bb0dc5576841afe3cd68cf4910514b552dc1c67",
+  "oracle_tracked_clean": true,
+  "physical_pins": [
+    {
+      "path": "web/backend/app/Domain/Football/ChairmanProfile.php",
+      "sha256": "136318d586b5bc3d34bad7b1812c5a7e5f251eb195699ccf0bd3ee9b1eff8fbc"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/ClubCountry.php",
+      "sha256": "74b7b027d59369055ee970f4b9762c418a7146cfea73cb40e2d9ad41607a8828"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/ClubFinancialPackage.php",
+      "sha256": "477bf4e2ab625e0a9e2ec90ef8a7de6b3e8959095bfc8a0bf179eb9a590c8819"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/ClubOverdraft.php",
+      "sha256": "b785a2a11e4d7a213db52b909aad63a95a5d64ff016f64a7d1e52653c8a436d9"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/ClubRecords.php",
+      "sha256": "6fd1c23d14bd038f4d06287cd6323ac3942ce7d5a541ffdf3fbd9d9903ff534f"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/ClubReputation.php",
+      "sha256": "6ffbd40e0f402f6a4220dcf8404b2d22fa7cc773621e192b4c4c8dc8e9d2057c"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/ContractClock.php",
+      "sha256": "8d416e7e82957a89454689c5222ecfc1ee494f2b0c535a67c197cebf29fa6551"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/CupScheduler.php",
+      "sha256": "abaaa63d45d634bd2dfe97e1942fb5378e5efb1b52f39f7150a508ef4d156b68"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/EuropeanCompetitionScheduler.php",
+      "sha256": "e2205f20ebe99ad556fa6434516eba667ab6dbcd5f3360661c374df66bac740d"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Journeyman.php",
+      "sha256": "7604097ed09819bfa892647823de43a0714b3d62ddd88233bfe8f42a8307401c"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/LeagueTableRanking.php",
+      "sha256": "a83ce50c651d7d993a8b294409535a964a5c33c8ba1696b70a5dfee44a04df6f"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/PlayerAttributes.php",
+      "sha256": "5fd45fdeec1aed3dd98be13692923ffc1fb15e8b711d58c540646ffe63f3235c"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/PlayerProficiency.php",
+      "sha256": "09cd170236d95eb42c53671cc6c6b82192096fcd585c7f725572c9240cbd590d"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/PlayerSkill.php",
+      "sha256": "0f2ada1362b30e894a849360e5cf9e56ef87a3d4e9a5e0c1e148e30a42eb5c2c"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/PlayerWage.php",
+      "sha256": "61ad1f8ee5773fc08d3d9d8dc7fb05e3fd33e4a5009d848fb9a0f1ca94203a23"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/Position.php",
+      "sha256": "8d48907bd7c379c37fa915f37fece98855698b9382bf506dedeeec2073601444"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/PreferredFoot.php",
+      "sha256": "76f6ca946f5cc1fb1446ef012cd5cf045fb2a635fd13468529d987ba8f73141f"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/SeededRandom.php",
+      "sha256": "077744ccf94c7574e382305506dde2de770b3e01eb5cb3c72c591d59302cb6b8"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/TeamTactics.php",
+      "sha256": "03bb693c3eb02e665928a9c590f64293bdb8cf9693edc22fe1d99de81c0ab7a3"
+    },
+    {
+      "path": "web/backend/app/Domain/Football/WorldFactory.php",
+      "sha256": "b474f87023d7a14995d13d18eb153b2f12222349d68d7aaa2e960bbc110f80d6"
+    },
+    {
+      "path": "web/backend/app/Infrastructure/GameData/GameDataRepository.php",
+      "sha256": "6a35165d99b1dfbfddaa18d172696fa97585f13d78ac1377f93d8bb30773d44f"
+    },
+    {
+      "path": "web/backend/app/Infrastructure/Persistence/SnapshotCodec.php",
+      "sha256": "7a2caa705e848f9a62ea4e74d66dd456af69d81dff34660d64ca89ae25d53d99"
+    },
+    {
+      "path": "web/backend/app/Models/GameDataOverride.php",
+      "sha256": "1aadd2a4cfaeaaa18e1412cd7d9b769de1b477ad66ce6f7c95631a726d874633"
+    },
+    {
+      "path": "web/backend/composer.lock",
+      "sha256": "e40d4cf75187c14a223b83d0ae9daaa23c883104b9bb4419b92cda969cd86589"
+    },
+    {
+      "path": "web/backend/resources/game-data/next-world-v1.json",
+      "sha256": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d"
+    },
+    {
+      "path": "web/backend/vendor/autoload.php",
+      "sha256": "a820b0d81dc923ed8bc8e500313823dfc58de7b299a301a5109a59eab3249092"
+    },
+    {
+      "path": "web/backend/vendor/composer/autoload_classmap.php",
+      "sha256": "1f8726fcefc068098c398f16ac50fd9113052668d3a08c196f0c25ffdb04ffba"
+    },
+    {
+      "path": "web/backend/vendor/composer/autoload_psr4.php",
+      "sha256": "e7cee044a440916a8bc8606acdf41debc9848e2962b39d5caddcfb6fba277d6e"
+    },
+    {
+      "path": "web/backend/vendor/composer/autoload_real.php",
+      "sha256": "b8ef647e3d64a1b9771333f47ae36781ebd82cd8bd56723206536d6efaffab1b"
+    },
+    {
+      "path": "web/backend/vendor/composer/autoload_static.php",
+      "sha256": "c418d4be726d4edc9dc546352e47aa480a779888a01e7188a389036f55980e53"
+    },
+    {
+      "path": "web/backend/vendor/composer/installed.json",
+      "sha256": "0a2ec25f1a4634e0de2016f6e41c2fa92d555bff31349b0ab959344350ca0b14"
+    },
+    {
+      "path": "web/backend/vendor/composer/installed.php",
+      "sha256": "9f52be09b1dde2426204f2d81cc00aea30f0dde69b834c131e4ab67d9146e82a"
+    }
+  ],
+  "physical_lock_packages": 120,
+  "world_cases": [
+    {
+      "id": "custom-seed0",
+      "human_club_key": 0,
+      "world_sha256": "8225bc9579dff136086e3391f0bdc06ed9765f8db60bf50fc42bde811d1d7301",
+      "section_count": 18,
+      "expiry_count": 25,
+      "ability_tie_samples": 3
+    },
+    {
+      "id": "existing-division-0",
+      "human_club_key": 1,
+      "world_sha256": "724bae55d5643b2e2f55d596d661315efe332bdac81102c6fb6b416bcf52b145",
+      "section_count": 18,
+      "expiry_count": 25,
+      "ability_tie_samples": 3
+    },
+    {
+      "id": "existing-division-1",
+      "human_club_key": 17,
+      "world_sha256": "9f4606fcc8e8ed596b7bdf8c84c89b14847c13c2ef15e9f6b1fc46cad2582964",
+      "section_count": 18,
+      "expiry_count": 25,
+      "ability_tie_samples": 3
+    },
+    {
+      "id": "existing-division-2",
+      "human_club_key": 33,
+      "world_sha256": "fca94b2567d617e58b57f207881f0834dc31ec971d6c213fb3871dc6830c0c4c",
+      "section_count": 18,
+      "expiry_count": 25,
+      "ability_tie_samples": 3
+    },
+    {
+      "id": "existing-division-3",
+      "human_club_key": 49,
+      "world_sha256": "978ea6919d608dce75c88fe49109cf17c16e88bc3ab7b8d747e5a5980cd02579",
+      "section_count": 18,
+      "expiry_count": 25,
+      "ability_tie_samples": 3
+    },
+    {
+      "id": "existing-division-4",
+      "human_club_key": 65,
+      "world_sha256": "b954be1098f945d4ae4fa749cb1f3a4e59d4c32b315b9c275b8fb82aa5657760",
+      "section_count": 18,
+      "expiry_count": 25,
+      "ability_tie_samples": 3
+    },
+    {
+      "id": "admin-rename-budget-int64min",
+      "human_club_key": 1,
+      "world_sha256": "2b0d952f3fd47a7286c94728a9030e5b10cbf5334ae992f414fda4c0ad28eb92",
+      "section_count": 18,
+      "expiry_count": 25,
+      "ability_tie_samples": 3
+    }
+  ],
+  "section_hashes_independently_verified": 126,
+  "portable_fixture_private_path_scan": "PASS",
+  "scope": "PHP oracle source and fixture integrity only; no Swift/native/offline gameplay acceptance"
+}

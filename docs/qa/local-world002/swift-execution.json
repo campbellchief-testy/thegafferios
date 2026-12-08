@@ -1,0 +1,23 @@
+{
+  "result": "PASS",
+  "candidate_manifest_sha256": "92ae09ae514e02f5f69a8aa9eb41e7e6079bdfa0728675fc315d8c1a613920d6",
+  "source_pins_before_after": "PASS",
+  "isolated_copy_pins": "PASS",
+  "sole_window": "explicit delivery manager grant after Swift and PHP release",
+  "runs": [
+    {
+      "check": "whole-world",
+      "exit_code": 0,
+      "elapsed_seconds": 55.015,
+      "command": "bash app/apple/test-native-local-world.sh",
+      "scope": "isolated copied frozen source, Xcode-beta compiler, macOS arm64 Foundation CLI; elapsed includes compile"
+    },
+    {
+      "check": "foundation",
+      "exit_code": 0,
+      "elapsed_seconds": 3.741,
+      "command": "bash app/apple/test-native-local-game-engine.sh",
+      "scope": "isolated copied frozen source, Xcode-beta compiler, macOS arm64 Foundation CLI; elapsed includes compile"
+    }
+  ]
+}

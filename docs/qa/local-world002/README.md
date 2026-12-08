@@ -1,0 +1,5 @@
+# Independent local world-generation QA
+
+[PHP oracle review](php-review.md) records real source execution and byte-identical representative world captures. [Swift review](swift-review.md) records the isolated whole-world comparisons and affected foundation regression. These reports are unchanged independent QA artifacts; file names mentioned inside them describe their original evidence folder. The evidence manifests retain hashes of additional raw workspace logs/scripts that are not distributed here. Selected portable source/audit, guard, candidate and execution records accompany the reports.
+
+The [actual world fixture](../../../fixtures/local-world002/worldfactory-v1.json) is test-only expected data. Production Swift generates a fresh world from seed and bundled catalogue; it never reads these expected worlds. World initialization parity is verified, while real match simulation, weekly processing, local wallet/save/load, app integration and the offline playable remain separate open gates.
