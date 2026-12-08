@@ -1,0 +1,50 @@
+{
+  "status": "PASS: bounded source correction and browser checks; actual native recovery remains pending",
+  "candidate_base": "cfc28f48a646ca088c0cf394c429f8aef9501d42",
+  "source_files_before_and_after": [
+    {
+      "path": "app/client/src/game/PlayerGame.tsx",
+      "sha256": "420c41e39978bb3caa8c45392b9ccbd3fd2c86d9c69d789a97fb5599e1fd619e"
+    },
+    {
+      "path": "app/client/upstream.json",
+      "sha256": "6cac57de797dfc75f8982a90b2113c896b4733f0e7fecf6d185f1aaf609d6b63"
+    },
+    {
+      "path": "app/client/e2e/native-next-friendly.fixture.tsx",
+      "sha256": "5aead494ef6ffac744c25f9b44f04e879387a20533e27c5f0d7b238816ea09da"
+    },
+    {
+      "path": "app/client/e2e/native-next-friendly.spec.ts",
+      "sha256": "29e75f5fda2b0fbe5c6d49fa707ab37e612440a440ccf89df834e40882fe5277"
+    }
+  ],
+  "source_review": "Sequential Decision, weekly and match calls; current mounted/generation/hash/identity guard after every await before next call; unchanged single coherent state commit and pending priority. No POST/retry added.",
+  "independent_browser": {
+    "isolated_copy": "/var/folders/q5/kp5zdvh94c1by1q99n654kp80000gn/T/qa-status021-wnfivpq5",
+    "command": "node app/client/node_modules/@playwright/test/cli.js test --config=qa-playwright.mjs native-next-friendly.spec.ts --grep 'shared native status admission|deferred status after hash|deferred status after epoch' --max-failures=1",
+    "port": 4198,
+    "tests": 3,
+    "seconds": 6.2,
+    "exit_code": 0,
+    "server_cleanup": "Playwright-owned webServer terminated on completion"
+  },
+  "developer_attributed": {
+    "old_parallel_source": "New busy-admission regression timed out waiting for recovery; independently not rerun against old source",
+    "corrected": "15 browser,10 fixture/provenance,TypeScript/build PASS"
+  },
+  "coordinator_actual_failure": {
+    "evidence_sha256": "a79891edaf9b46473079cf457f356b26f378e8164debce8b0ab3b36fd298c104",
+    "account_id": 8,
+    "career_id": 1,
+    "head": 2,
+    "balance": 499,
+    "grant500_once": true,
+    "observation": "Installed9faa displayed stale500/library verification error despite paid load persisted; no further load authorized for recovery"
+  },
+  "limits": [
+    "Mocked shared native file-admission mechanism at actual stage7 recovery path, not native fresh2 verification",
+    "Existing paid load requires free resume in rebuilt installed app",
+    "No native core/Keychain/backend/provider/UI acceptance"
+  ]
+}
