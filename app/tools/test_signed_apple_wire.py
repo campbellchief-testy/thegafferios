@@ -1,0 +1,148 @@
+"""Run the native signed-provider/load wire probe; no GUI or real Apple account."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import selectors
+import signal
+import subprocess
+import sys
+import tempfile
+
+
+def read_line(stream, timeout):
+    with selectors.DefaultSelector() as selector:
+        selector.register(stream, selectors.EVENT_READ)
+        if not selector.select(timeout):
+            raise RuntimeError('private fixture timed out')
+        line = stream.readline(16385)
+        if not line or len(line) > 16384:
+            raise RuntimeError('invalid private fixture reply')
+        return line
+
+
+def clean_process_group(process):
+    if process is None:
+        return
+    # Each process owns a new session. Clean descendants even if their leader exited.
+    for sig in (signal.SIGTERM, signal.SIGKILL):
+        try:
+            os.killpg(process.pid, sig)
+        except ProcessLookupError:
+            pass
+        if sig == signal.SIGTERM:
+            try:
+                process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                pass
+    process.wait()
+
+
+def interrupt(_signal, _frame):
+    raise KeyboardInterrupt
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--backend', type=Path, required=True, help='Isolated backend repository root')
+    parser.add_argument('--evidence', type=Path, required=True, help='New evidence directory')
+    parser.add_argument('--port', type=int, default=18775)
+    args = parser.parse_args()
+    if not 1024 <= args.port <= 65535:
+        parser.error('Use an unprivileged loopback port')
+    app = Path(__file__).resolve().parents[1]
+    backend = args.backend.resolve()
+    evidence = args.evidence.resolve()
+    evidence.mkdir(parents=True, exist_ok=False)
+    stage = 'compile'
+    fixture = probe = compiler = None
+    read_fd = write_fd = None
+    previous_term = signal.signal(signal.SIGTERM, interrupt)
+    try:
+        folders = ['NativeSession', 'NativeAppleAuth', 'NativeAppleSession', 'NativeAppleFixture', 'NativeJournal', 'NativeLoadFlow', 'NativeLoadPort', 'NativeCareerLoadBridge', 'NativeAppleWireTests']
+        paths = sorted([p for folder in folders for p in (app / 'apple' / folder).glob('*.swift')] + [app / 'apple/test-native-apple-wire.sh', Path(__file__).resolve()])
+        hashes = {str(p.relative_to(app)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+        with (evidence / 'compile.log').open('w') as log:
+            compiler = subprocess.Popen(['sh', str(app / 'apple/test-native-apple-wire.sh'), '--compile-only'], stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+            if compiler.wait(timeout=60) != 0:
+                raise RuntimeError('compile failed')
+            clean_process_group(compiler)
+            compiler = None
+        stage = 'fixture-start'
+        read_fd, write_fd = os.pipe()
+        environment = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', GAFFER_APPLE_FIXTURE_KEY_FD=str(write_fd))
+        config_path = evidence / 'public-config.json'
+        backend_evidence = evidence / 'backend.json'
+        fixture = subprocess.Popen([sys.executable, 'web/tools/test_real_session.py', '--serve-apple-native', '--port', str(args.port), '--fixture-config', str(config_path), '--fixture-evidence', str(backend_evidence)], cwd=backend, env=environment, pass_fds=(write_fd,), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, bufsize=0, start_new_session=True)
+        os.close(write_fd)
+        write_fd = None
+        with os.fdopen(read_fd, 'rb', buffering=0) as private:
+            read_fd = None
+            key = read_line(private, 45).strip().decode('ascii')
+        if not 512 <= len(key) <= 8192:
+            raise RuntimeError('invalid private key boundary')
+        ready = json.loads(read_line(fixture.stdout, 15))
+        if ready.get('event') != 'native-apple-fixture-ready':
+            raise RuntimeError('fixture not ready')
+        configuration = json.loads(config_path.read_text())
+        stage = 'native-wire'
+        with tempfile.TemporaryDirectory(prefix='gaffer-apple-wire-journal-') as journal:
+            environment = dict(os.environ, GAFFER_NATIVE_BASE=configuration['application_base'], GAFFER_NATIVE_COOKIE_NAME=configuration['session_cookie_name'], GAFFER_NATIVE_APPLE_FIXTURE_MODE=configuration['fixture_mode'], GAFFER_NATIVE_APPLE_FIXTURE_SUBJECT=configuration['fixture_subject'], GAFFER_NATIVE_APPLE_FIXTURE_KID=configuration['fixture_kid'], GAFFER_NATIVE_APPLE_FIXTURE_PRIVATE_KEY_DER=key, GAFFER_WIRE_JOURNAL_DIRECTORY=journal)
+            probe = subprocess.Popen([str(app / 'apple/build-native-tests/apple-wire-probe')], env=environment, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, start_new_session=True)
+            del key, environment
+            output, _ = probe.communicate(timeout=60)
+            result = json.loads(output)
+            (evidence / 'native.json').write_text(json.dumps(result, indent=2) + '\n')
+            if probe.returncode != 0 or result.get('result') != 'PASS':
+                raise RuntimeError('native wire failed')
+            clean_process_group(probe)
+            probe = None
+        stage = 'backend-effects'
+        fixture.stdin.write(b'snapshot\n')
+        fixture.stdin.flush()
+        event = json.loads(read_line(fixture.stdout, 15))
+        if event.get('event') != 'native-apple-fixture-snapshot':
+            raise RuntimeError('snapshot unavailable')
+        backend_report = json.loads(backend_evidence.read_text())
+        state = backend_report['backend_effects']
+        if state['balance'] != 499 or state['grants'] != [{'amount': 500, 'balance_after': 500}] or len(state['careers']) != 1 or state['careers'][0]['version'] != 1:
+            raise RuntimeError('unexpected backend effects')
+        if hashes != {str(p.relative_to(app)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}:
+            raise RuntimeError('native source changed during execution')
+        backend_source = backend_report['source']
+        if any(hashlib.sha256((backend / 'web' / p).read_bytes()).hexdigest() != digest for p, digest in backend_source['sha256'].items()):
+            raise RuntimeError('backend source changed during execution')
+        provenance = {'native_revision': subprocess.check_output(['git', '-C', str(app), 'rev-parse', 'HEAD'], text=True).strip(), 'native_source_sha256': hashes, 'backend_source': backend_source}
+        (evidence / 'source.json').write_text(json.dumps(provenance, indent=2) + '\n')
+        stage = 'fixture-shutdown'
+        fixture.stdin.write(b'stop\n')
+        fixture.stdin.flush()
+        if fixture.wait(timeout=10) != 0:
+            raise RuntimeError('fixture shutdown failed')
+        clean_process_group(fixture)
+        fixture = None
+        print(json.dumps({'result': 'PASS', 'native_checks': result['check_count'], 'backend_balance': 499, 'evidence_directory': str(evidence), 'limits': result['limits']}))
+    except (Exception, KeyboardInterrupt):
+        # Credentials/provider errors and arbitrary process output must never reach the log.
+        print(json.dumps({'result': 'FAIL', 'stage': stage, 'code': 'controlled_wire_failed'}))
+        return 1
+    finally:
+        for descriptor in (read_fd, write_fd):
+            if descriptor is not None:
+                os.close(descriptor)
+        if fixture is not None:
+            try:
+                fixture.stdin.write(b'stop\n')
+                fixture.stdin.flush()
+                fixture.wait(timeout=10)
+            except (OSError, subprocess.TimeoutExpired):
+                pass
+        for process in (probe, fixture, compiler):
+            clean_process_group(process)
+        signal.signal(signal.SIGTERM, previous_term)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

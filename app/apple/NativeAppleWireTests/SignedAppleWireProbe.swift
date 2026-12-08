@@ -1,0 +1,99 @@
+import Foundation
+
+// This executable tests actual HTTP with memory-only credentials, never the app's Keychain or UI.
+private final class WireStore: SessionSecretStore {
+    var saved: SavedSession?
+    func load(scope: String) throws -> SavedSession? { saved }
+    func save(_ record: SavedSession) throws { saved = record }
+    func clear(scope: String) throws { saved = nil }
+}
+private enum WireFailure: Error { case assertion, configuration }
+@MainActor private final class WireAuthorizer: NativeAppleAuthorizing {
+    let signer: NativeFixtureRSASigner
+    var isPresenting: Bool { false }
+    init(_ signer: NativeFixtureRSASigner) { self.signer = signer }
+    func authorize(challenge: AppleChallenge) async throws -> NativeAppleAuthorization {
+        try NativeAppleAuthorization(credential: signer.credential(challenge: challenge, now: Date()), userID: NativeSignedFixtureConfiguration.subject)
+    }
+    func cancel() {}
+}
+
+@main private struct SignedAppleWireProbe {
+    @MainActor static func main() async {
+        var stage = "configuration"
+        var checks = [String]()
+        func check(_ value: Bool, _ name: String) throws {
+            guard value else { throw WireFailure.assertion }
+            checks.append(name)
+        }
+        func payload(_ reply: BrokerReply) throws -> [String: Any] {
+            guard reply.status == 200,
+                  let object = try JSONSerialization.jsonObject(with: reply.body) as? [String: Any],
+                  let data = object["data"] as? [String: Any] else { throw WireFailure.assertion }
+            return data
+        }
+        do {
+            let env = ProcessInfo.processInfo.environment
+            guard let base = env["GAFFER_NATIVE_BASE"].flatMap(URL.init(string:)),
+                  let cookie = env["GAFFER_NATIVE_COOKIE_NAME"],
+                  let directory = env["GAFFER_WIRE_JOURNAL_DIRECTORY"] else { throw WireFailure.configuration }
+            let config = try SessionConfiguration(applicationBase: base, sessionCookieName: cookie, allowDebugLoopbackHTTP: true, appleClientID: NativeSignedFixtureConfiguration.audience)
+            guard let fixture = try NativeSignedFixtureConfiguration.parse(environment: env, configuration: config, bundleID: NativeSignedFixtureConfiguration.audience) else { throw WireFailure.configuration }
+            let signer = try NativeFixtureRSASigner(der: fixture.privateDER)
+            let store = WireStore()
+            let broker = NativeSessionBroker(configuration: config, http: SessionHTTPClient(configuration: config), store: store)
+            stage = "signed-native-authentication"
+            let driver = try NativeAppleSessionDriver(broker: broker, authorizer: WireAuthorizer(signer), status: await broker.status(), clientID: NativeSignedFixtureConfiguration.audience, scene: UUID(), presentationIsCurrent: { true })
+            let coordinator = AppleAuthCoordinator(driver: driver)
+            try await coordinator.signIn()
+            guard case .ready(let account, let wallet) = await coordinator.state else { throw WireFailure.assertion }
+            try check(account.id > 0 && account.email == nil, "actual native signed exchange verifies active nullable identity")
+            try check(wallet.balance == 500, "actual new-account wallet starts at 500")
+            try check(store.saved?.appleUserID == NativeSignedFixtureConfiguration.subject, "verified provider identifier bound in mock secure store")
+            let status = await broker.status()
+            let library = try payload(await broker.perform(.read(path: "/careers", accountID: account.id, epoch: status.epoch)))
+            guard let careers = library["careers"] as? [[String: Any]], careers.count == 1,
+                  let career = careers[0]["id"] as? Int else { throw WireFailure.assertion }
+            try check(career > 0, "real fixture career belongs to authenticated account")
+            stage = "single-action-native-load"
+            let controller = NativeCareerLoadController(broker: broker, directory: URL(fileURLWithPath: directory))
+            let access = try NativeLoadAccess(accountID: account.id, epoch: status.epoch, viewID: "controlled-wire-view", fences: [NativeLoadFence()])
+            func request(_ action: CareerLoadAction) throws -> CareerLoadBridgeRequest {
+                var body: [String: Any] = ["version": 1, "binding": "wire", "action": action.rawValue, "accountID": account.id, "epoch": status.epoch]
+                if action != .status { body["careerID"] = career }
+                return try CareerLoadBridgeRequest(body: body, binding: "wire")
+            }
+            let before = try await controller.perform(request(.status), access: access)
+            try check(before.phase == "empty", "status creates no paid intent")
+            let loaded = try await controller.perform(request(.begin), access: access)
+            try check(loaded.phase == "confirmed" && loaded.canResume, "one native Load dispatch verifies receipt and acknowledges")
+            let afterLoad = try await broker.readNativeAppleWallet(accountID: account.id, expectedEpoch: status.epoch)
+            try check(afterLoad.balance == 499, "single native Load consumes exactly one credit")
+            let resumed = try await controller.perform(request(.resume), access: access)
+            try check(resumed.phase == "consumed" && resumed.career?.id == career && resumed.career?.version == 1, "free continuation reads the saved career")
+            let reopened = NativeCareerLoadController(broker: broker, directory: URL(fileURLWithPath: directory))
+            let restored = try await reopened.perform(request(.status), access: access)
+            try check(restored.phase == "consumed" && restored.canResume, "fresh controller restores consumed journal without dispatch")
+            let again = try await reopened.perform(request(.resume), access: access)
+            try check(again.career?.id == career, "restored free continuation reads the same career")
+            stage = "native-session-restore"
+            let next = NativeSessionBroker(configuration: config, http: SessionHTTPClient(configuration: config), store: store)
+            let identity = try await NativeAppleSessionRestore.restore(broker: next, credentialState: { _ in .authorized }, isCurrent: { true })
+            try check(identity.account.id == account.id && identity.wallet.balance == 499, "fresh broker restores session and reads unchanged wallet")
+            let fixtures = try payload(await next.perform(.read(path: "/careers/\(career)/football/fixtures", accountID: account.id, epoch: identity.epoch)))
+            let rows = fixtures["fixtures"] as? [[String: Any]] ?? []
+            try check(rows.contains { ($0["fixture_index"] as? Int) == -4 && ($0["playable"] as? Bool) == true }, "actual first-friendly remains available after load")
+            _ = try await next.perform(.logout)
+            try check(store.saved == nil, "confirmed logout clears mock credential")
+            await broker.close(); await next.close()
+            let evidence: [String: Any] = ["result": "PASS", "checks": checks, "check_count": checks.count,
+                "transport": "Actual native Security signer, session driver/coordinator, Foundation HTTP, load controller and durable journal against isolated Laravel",
+                "limits": ["Memory-only secure store; no actual Keychain", "Synthetic signed Apple provider and credential-state callback", "No WebKit/SwiftUI/Office rendering, simulator UI or physical device", "No match submission or complete connected-career acceptance"]]
+            print(String(decoding: try JSONSerialization.data(withJSONObject: evidence, options: [.prettyPrinted, .sortedKeys]), as: UTF8.self))
+        } catch {
+            // Never interpolate arbitrary errors, credentials or response bodies.
+            print("{\"result\":\"FAIL\",\"stage\":\"\(stage)\",\"code\":\"controlled_wire_failed\"}")
+            exit(1)
+        }
+    }
+}
