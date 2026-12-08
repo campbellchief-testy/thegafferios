@@ -1,5 +1,8 @@
 # The Gaffer Apple delivery
 
+**DEC-014 — current user authority:** all game logic runs locally in Swift on the device. PHP is a read-only parity oracle, never a gameplay/save/load dependency. See `docs/contracts/local-swift-game-engine.md` and `docs/delivery/local-first-playable-assignment.md`. Stop new gameplay API/private-port/wire expansion. Existing hybrid evidence is historical and does not prove the selected native engine.
+
+
 Read `docs/README.md`, the current game and visual specifications, and `docs/delivery/coordination.md` before work. Use the assigned task IDs, criteria and contracts in `docs/delivery/` and `docs/contracts/`.
 
 ## Standing delivery workflow
@@ -14,10 +17,10 @@ QA independently reviews criteria and verifies the integrated candidate. Record 
 
 - Preserve the current web game's green terminal interface and actual retro renderer; reuse the complete player client rather than reconstructing it from gallery examples.
 - The captured current world has five sixteen-club divisions. Older twenty/twenty-four-club narratives are superseded; preserve existing career sizes and data when applying compatibility fixes.
-- Keep Laravel authoritative for results, careers, money, saves and entitlements. Current live tactics/substitutions do not reroll the already generated replay.
+- Swift is authoritative for results, careers, AI/CPU matchdays, finances, transfers/contracts/academy, fixtures/seasons, local saves/loads and the local wallet/entitlement effects. Translate the actual PHP domain rules and seeded draw order; do not wrap HTTP or replay canned outcomes as an engine. Current live tactics/substitutions do not reroll the already generated replay.
 - `docs/reference/` is immutable development evidence. Never edit it to implement a change or conceal a mismatch. Record baseline refreshes explicitly.
 - `/Users/lukecampbell/GitHub/thegafferweb` is a separate repository. Backend changes require a named isolated backend packet and its own tests/commit; do not edit the user's current web checkout as a shortcut. Follow its applicable AGENTS/rules for backend work.
-- Never commit credentials, cookies, private saves, dependency directories, generated build output or machine-specific workspace state. Use controlled non-production accounts and resettable fixtures for integration tests.
+- Never commit credentials, cookies, private saves, dependency directories, generated build output or machine-specific workspace state. Use controlled local identities and resettable local/parity fixtures for integration tests. Apple initial identity and explicit optional purchases are separate steps; neither creates a per-action gameplay network dependency. A local account receives its initial 500 credits once through a durable local ledger, never a remote per-load debit. Reinstall/cross-device recovery remains an explicit unverified policy gate; do not invent mandatory cloud sync.
 
 ## Validation and environment
 

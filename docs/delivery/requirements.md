@@ -1,3 +1,7 @@
+> **DEC-014 CURRENT ARCHITECTURE:** the complete game is being ported to local Swift. PHP is a parity oracle only; gameplay/save/load/credit APIs and the hybrid setup/assessment below are historical, not the selected production engine. See [local architecture](../contracts/local-swift-game-engine.md) and the revised local backlog. Existing reference coverage/business rules remain in force; old hybrid evidence is not local-engine completion.
+
+Stable requirement/task IDs are retained. Legacy API-named identifiers describe the source inventory; under DEC-014 their active game acceptance is the equivalent local Swift contract, not a production network route. Business and visual rules remain unchanged.
+
 # Requirement register and source coverage
 
 **Current product override DEC-013:** native Sign in with Apple only; verified new app accounts are active automatically and receive500 load-game credits once from an atomic server ledger grant. No manual approval or app password flow; existing blocked/deleted identities and balances are preserved. See [Apple sign-in contract and dispatch](apple-sign-in-contract.md). Historical password/approval evidence is reusable infrastructure, not final Apple sign-in acceptance.

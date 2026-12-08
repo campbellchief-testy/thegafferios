@@ -1,0 +1,26 @@
+# The Gaffer Apple delivery
+
+Read `docs/README.md`, the current game and visual specifications, and `docs/delivery/coordination.md` before work. Use the assigned task IDs, criteria and contracts in `docs/delivery/` and `docs/contracts/`.
+
+## Standing delivery workflow
+
+The product owner has authorized continued implementation through the agreed delivery slices. The delivery manager coordinates the iOS developer, backend developer and independent QA, owns dependencies and integration, and queues the next ready bounded packet. Continue unrelated ready work when a particular environment or decision gate is blocked; do not request repeated blanket implementation approval.
+
+Use isolated branches/workspaces with explicit file ownership. Confirm the exact repository and checkout before every edit or commit. Commit all intended code, tests, fixtures, configuration and required documentation at each completed slice, including QA correction slices. If an agent cannot write shared Git metadata, immediately give the coordinator the exact file scope, message, checks and limitations for a verified commit on its branch. Do not leave a delivered slice uncommitted for that reason. Distinguish local commits, remote pushes, deployed services and releases.
+
+QA independently reviews criteria and verifies the integrated candidate. Record actual revision, source/fixture hashes, environment and observed results. A developer handoff, source copy, successful build or simulated response alone does not close a full gameplay, native runtime, device or purchase requirement. Preserve criterion-level open gates and defects. Product-owner decisions remain necessary for changed promised scope, significant costs and final submission/launch.
+
+## Product and repository boundaries
+
+- Preserve the current web game's green terminal interface and actual retro renderer; reuse the complete player client rather than reconstructing it from gallery examples.
+- The captured current world has five sixteen-club divisions. Older twenty/twenty-four-club narratives are superseded; preserve existing career sizes and data when applying compatibility fixes.
+- Keep Laravel authoritative for results, careers, money, saves and entitlements. Current live tactics/substitutions do not reroll the already generated replay.
+- `docs/reference/` is immutable development evidence. Never edit it to implement a change or conceal a mismatch. Record baseline refreshes explicitly.
+- `/Users/lukecampbell/GitHub/thegafferweb` is a separate repository. Backend changes require a named isolated backend packet and its own tests/commit; do not edit the user's current web checkout as a shortcut. Follow its applicable AGENTS/rules for backend work.
+- Never commit credentials, cookies, private saves, dependency directories, generated build output or machine-specific workspace state. Use controlled non-production accounts and resettable fixtures for integration tests.
+
+## Validation and environment
+
+Follow the current `app/README.md` and QA packet rather than assuming an old command or result still applies. The selected global developer tools can differ from the installed Xcode. Xcode Beta is currently under `/Users/lukecampbell/Downloads/Xcode-beta.app`; use an explicit `DEVELOPER_DIR` when applicable and verify the actual environment.
+
+Native Mac project build/replay has been observed through Xcode UI. That is separate from iOS Simulator, physical-device, VoiceOver, performance and connected-career acceptance. A locked Mac or unavailable simulator blocks the affected UI check, not code and independent automated work. Do not weaken host security or misreport an unavailable test as passing.

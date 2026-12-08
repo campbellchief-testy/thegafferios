@@ -1,7 +1,7 @@
 {
-  "revision": "1.0",
-  "date": "2026-12-07",
-  "status": "Continuous delivery in progress; criterion-level bounded evidence recorded, no whole implementation task accepted",
+  "revision": "2.0-local-swift",
+  "date": "2026-12-08",
+  "status": "Local Swift architecture rebaseline; implementation/evidence reassessment active; no whole task accepted",
   "source_head": "3b755533297da1ef0e521a8fcea5e05cf6e9a49c",
   "source_manifest": "../reference/web-2026-12-07/manifest.json",
   "tasks": [
@@ -15,11 +15,11 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a7\u00a71\u20133,12"
+          "§§1–3,12"
         ],
         [
           "../The_Gaffer_Agentic_Development_Team.md",
-          "\u00a7\u00a73,6,8"
+          "§§3,6,8"
         ]
       ],
       "criteria": [
@@ -32,14 +32,21 @@
       "status": "In progress",
       "qa_case": "TEST-001",
       "evidence": [],
-      "progress": {
-        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
-        "verified_scope": "Planning criteria/source coverage independently reviewed and committed at27cd7e2; current runtime tasks stay unaccepted. Manager maintains following slice status/evidence.",
-        "evidence": [
-          "qa-planning-review.md"
-        ],
-        "whole_task_accepted": false
-      }
+      "historical_hybrid_evidence": {
+        "status": "In progress",
+        "evidence": [],
+        "progress": {
+          "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+          "verified_scope": "Planning criteria/source coverage independently reviewed and committed at27cd7e2; current runtime tasks stay unaccepted. Manager maintains following slice status/evidence.",
+          "evidence": [
+            "qa-planning-review.md"
+          ],
+          "whole_task_accepted": false
+        },
+        "method": "independent document/traceability review"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-002",
@@ -53,11 +60,11 @@
       "sources": [
         [
           "../The_Gaffer_Agentic_Development_Team.md",
-          "\u00a74"
+          "§4"
         ],
         [
           "../The_Gaffer_iOS_Delivery_Plan.md",
-          "P0; \u00a77"
+          "P0; §7"
         ]
       ],
       "criteria": [
@@ -70,15 +77,22 @@
       "status": "In progress",
       "qa_case": "TEST-002",
       "evidence": [],
-      "progress": {
-        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
-        "verified_scope": "Planning baseline committed27cd7e2; isolated iOS/backend/QA branches/workspaces exist, scoped commits integrated. Locked clean builds verified; complete rollback/reproduction closure not claimed.",
-        "evidence": [
-          "coordination.md",
-          "../qa/evidence/clean-full-client-build.json"
-        ],
-        "whole_task_accepted": false
-      }
+      "historical_hybrid_evidence": {
+        "status": "In progress",
+        "evidence": [],
+        "progress": {
+          "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+          "verified_scope": "Planning baseline committed27cd7e2; isolated iOS/backend/QA branches/workspaces exist, scoped commits integrated. Locked clean builds verified; complete rollback/reproduction closure not claimed.",
+          "evidence": [
+            "coordination.md",
+            "../qa/evidence/clean-full-client-build.json"
+          ],
+          "whole_task_accepted": false
+        },
+        "method": "repository inventory and clean-checkout reproduction"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-003",
@@ -92,11 +106,11 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a71"
+          "§1"
         ],
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "\u00a7\u00a75,12"
+          "§§5,12"
         ],
         [
           "../../native-macos-ios-packaging-migration-plan.md",
@@ -113,20 +127,27 @@
       "status": "In progress",
       "qa_case": "TEST-003",
       "evidence": [],
-      "progress": {
-        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
-        "verified_scope": "XcodeBeta SDKs/directcompile and one foundation Mac project/runtime smoke confirmed; supportmatrix/signing/iOS runtime/physical devices/budgets remain open.",
-        "evidence": [
-          "../qa/evidence/coordinator-native-mac-smoke.json",
-          "../qa/full-game-port-review.md"
-        ],
-        "whole_task_accepted": false
-      }
+      "historical_hybrid_evidence": {
+        "status": "In progress",
+        "evidence": [],
+        "progress": {
+          "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+          "verified_scope": "XcodeBeta SDKs/directcompile and one foundation Mac project/runtime smoke confirmed; supportmatrix/signing/iOS runtime/physical devices/budgets remain open.",
+          "evidence": [
+            "../qa/evidence/coordinator-native-mac-smoke.json",
+            "../qa/full-game-port-review.md"
+          ],
+          "whole_task_accepted": false
+        },
+        "method": "matrix/measurement-protocol review; later device runs"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-004",
       "requirement": "REQ-API-001",
-      "title": "Inventory and agree Apple API/authority contracts",
+      "title": "Inventory PHP services and define local Swift authority contracts",
       "owner": "Backend developer",
       "milestone": "M0",
       "dependencies": [
@@ -135,7 +156,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a7\u00a72,7,11"
+          "§§2,7,11"
         ],
         [
           "../../native-macos-ios-packaging-migration-plan.md",
@@ -143,28 +164,35 @@
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "\u00a7\u00a79.2.4,9.12"
+          "§§9.2.4,9.12"
         ]
       ],
       "criteria": [
-        "For every player command/read model, record actual captured route, request/response schema, validation/authorization/conflict/maintenance/timeout behavior and whether idempotency/outcome lookup exists or needs a scoped change; do not substitute hypothetical routes from the old web spec.",
-        "iOS and backend owners agree contract examples for auth, library/load/refresh, career versions, match reports, post-match accounts and live-management replay updates before dependent implementation.",
-        "Identify live-web gaps with proposed files/tests/compatibility impact; this initial assignment is inspection/contracts only and does not mutate or deploy the live web repo."
+        "Record the actual PHP domain services, rules, data resources, side effects, RNG/numeric/report behavior and dependencies to translate into Swift; PHP is a read-only parity oracle, not a production gameplay API.",
+        "The Swift and domain owners agree local command/read-model, world/report and atomic save/wallet examples before dependent implementation. Record initial Apple identity and explicit optional purchases separately; gameplay and save/load require no network.",
+        "Freeze exact isolated source/file scopes and parity fixtures for each Swift port. Preserve original web and historical evidence; do not build new remote gameplay routes or deploy a backend as the game engine."
       ],
       "fixture": "",
-      "method": "contract inventory review against captured OpenAPI/routes/services",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "In progress",
       "qa_case": "TEST-004",
       "evidence": [],
-      "progress": {
-        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
-        "verified_scope": "35-operation / 44-source-hash inventory and eight omitted contracts delivered; isolatedfab2691 typed nullable/map correction verified26 cases / 184 assertions plus 7 compiler cases. Match input drift actively being corrected separately; nativebridge/completecontract gates open. Follow-on actual MatchInput contract correction committed isolated backend 1dd1828: coordinator ran 56 tests / 757 assertions and 10 compiler cases; existing runtime paths unchanged. Native match submission remains unverified.",
-        "evidence": [
-          "../contracts/README.md",
-          "../qa/api-contracts-003-review.md"
-        ],
-        "whole_task_accepted": false
-      }
+      "historical_hybrid_evidence": {
+        "status": "In progress",
+        "evidence": [],
+        "progress": {
+          "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+          "verified_scope": "35-operation / 44-source-hash inventory and eight omitted contracts delivered; isolatedfab2691 typed nullable/map correction verified26 cases / 184 assertions plus 7 compiler cases. Match input drift actively being corrected separately; nativebridge/completecontract gates open. Follow-on actual MatchInput contract correction committed isolated backend 1dd1828: coordinator ran 56 tests / 757 assertions and 10 compiler cases; existing runtime paths unchanged. Native match submission remains unverified.",
+          "evidence": [
+            "../contracts/README.md",
+            "../qa/api-contracts-003-review.md"
+          ],
+          "whole_task_accepted": false
+        },
+        "method": "contract inventory review against captured OpenAPI/routes/services"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-005",
@@ -178,15 +206,15 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a7\u00a74\u201311"
+          "§§4–11"
         ],
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "\u00a712"
+          "§12"
         ],
         [
           "../The_Gaffer_iOS_Delivery_Plan.md",
-          "\u00a7\u00a73\u20135"
+          "§§3–5"
         ]
       ],
       "criteria": [
@@ -199,15 +227,22 @@
       "status": "In progress",
       "qa_case": "TEST-005",
       "evidence": [],
-      "progress": {
-        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
-        "verified_scope": "14 reports (12 source-generated and 2 derived compatibility), deterministic regeneration/provenance independently reviewed. Real career/ledger/decision/failure fixtures remain pending.",
-        "evidence": [
-          "../qa/expanded-fixture-review.md",
-          "../contracts/README.md"
-        ],
-        "whole_task_accepted": false
-      }
+      "historical_hybrid_evidence": {
+        "status": "In progress",
+        "evidence": [],
+        "progress": {
+          "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+          "verified_scope": "14 reports (12 source-generated and 2 derived compatibility), deterministic regeneration/provenance independently reviewed. Real career/ledger/decision/failure fixtures remain pending.",
+          "evidence": [
+            "../qa/expanded-fixture-review.md",
+            "../contracts/README.md"
+          ],
+          "whole_task_accepted": false
+        },
+        "method": "fixture-schema/assertion review and reproducible reset instructions"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-006",
@@ -222,15 +257,15 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "\u00a7\u00a71\u20134"
+          "§§1–4"
         ],
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a73"
+          "§3"
         ]
       ],
       "criteria": [
-        "Computed game tokens equal all nine values in visual \u00a72, with Courier New/monospace 15px/1.4 reference styling, square controls, numbered panel titles, gold Continue and visible gold focus; starter-theme black text never appears on green panels.",
+        "Computed game tokens equal all nine values in visual §2, with Courier New/monospace 15px/1.4 reference styling, square controls, numbered panel titles, gold Continue and visible gold focus; starter-theme black text never appears on green panels.",
         "Save-room/Office/table/dossier/dialog examples match the specified composition at review widths; no clipped heading or page overflow, and loading/empty/error/pending/completed/stale states have labelled content.",
         "Capture matched static reference/Apple images with identical content and logical viewport; document safe-area/font differences rather than masking missing elements."
       ],
@@ -239,15 +274,22 @@
       "status": "In progress",
       "qa_case": "TEST-006",
       "evidence": [],
-      "progress": {
-        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
-        "verified_scope": "Exact green source/foundation and full PlayerGame source port committed, 191 checks and build pass, narrow earlier-foundation browser subset observed. Full targetgallery/geometry/input matrix remains open.",
-        "evidence": [
-          "../qa/first-foundation-review.md",
-          "../qa/full-game-port-review.md"
-        ],
-        "whole_task_accepted": false
-      }
+      "historical_hybrid_evidence": {
+        "status": "In progress",
+        "evidence": [],
+        "progress": {
+          "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+          "verified_scope": "Exact green source/foundation and full PlayerGame source port committed, 191 checks and build pass, narrow earlier-foundation browser subset observed. Full targetgallery/geometry/input matrix remains open.",
+          "evidence": [
+            "../qa/first-foundation-review.md",
+            "../qa/full-game-port-review.md"
+          ],
+          "whole_task_accepted": false
+        },
+        "method": "component checks + matched images + keyboard/VoiceOver review"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-007",
@@ -263,11 +305,11 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a7\u00a71,3,11"
+          "§§1,3,11"
         ],
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "\u00a7\u00a75,11"
+          "§§5,11"
         ],
         [
           "../../native-macos-ios-packaging-migration-plan.md",
@@ -284,24 +326,31 @@
       "status": "In progress",
       "qa_case": "TEST-007",
       "evidence": [],
-      "progress": {
-        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
-        "verified_scope": "Typed API transport with numeric-ID and explicit recovery lock corrected/verified; full source port is fail-closed/read-only. Native sessionbroker in progress, full lifecycle/route/securestorage behavior not accepted.",
-        "evidence": [
-          "../qa/transport-review.md",
-          "../qa/full-game-port-review.md",
-          "../qa/session-004-checkset.md"
-        ],
-        "whole_task_accepted": false,
-        "checkpoint025": {
-          "verified_scope": "Actual Foundation pending-match proof003:6executables3SIGKILL100relaycalls,onephysicalattempt each/0-or-1forward,samekey/no retry,latestexplicitack/freecompact499. Independent source/evidence audit, not installed-app pending/Keychainfault/device/fullvariant acceptance.",
+      "historical_hybrid_evidence": {
+        "status": "In progress",
+        "evidence": [],
+        "progress": {
+          "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+          "verified_scope": "Typed API transport with numeric-ID and explicit recovery lock corrected/verified; full source port is fail-closed/read-only. Native sessionbroker in progress, full lifecycle/route/securestorage behavior not accepted.",
           "evidence": [
-            "../qa/pending-match021-http-proof.md",
-            "../qa/pending-match021-actual-independent-review.md"
+            "../qa/transport-review.md",
+            "../qa/full-game-port-review.md",
+            "../qa/session-004-checkset.md"
           ],
-          "whole_task_accepted": false
-        }
-      }
+          "whole_task_accepted": false,
+          "checkpoint025": {
+            "verified_scope": "Actual Foundation pending-match proof003:6executables3SIGKILL100relaycalls,onephysicalattempt each/0-or-1forward,samekey/no retry,latestexplicitack/freecompact499. Independent source/evidence audit, not installed-app pending/Keychainfault/device/fullvariant acceptance.",
+            "evidence": [
+              "../qa/pending-match021-http-proof.md",
+              "../qa/pending-match021-actual-independent-review.md"
+            ],
+            "whole_task_accepted": false
+          }
+        },
+        "method": "automated + integration; manual/device evidence where the criterion involves presentation or platform behavior"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-008",
@@ -322,11 +371,11 @@
         ],
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "\u00a7\u00a76\u201312"
+          "§§6–12"
         ],
         [
           "../../native-macos-ios-packaging-migration-plan.md",
-          "N2.1\u2013N2.3"
+          "N2.1–N2.3"
         ]
       ],
       "criteria": [
@@ -339,20 +388,27 @@
       "status": "In progress",
       "qa_case": "TEST-008",
       "evidence": [],
-      "progress": {
-        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
-        "verified_scope": "Actual renderer and minimal WebKit foundation Mac project built/ran by coordinator. Full source port built but its runtime/native checks are not inferred; iOS/device/candidatecomparison/purchase proof remain open.",
-        "evidence": [
-          "../qa/evidence/coordinator-native-mac-smoke.json",
-          "../qa/full-game-port-review.md"
-        ],
-        "whole_task_accepted": false
-      }
+      "historical_hybrid_evidence": {
+        "status": "In progress",
+        "evidence": [],
+        "progress": {
+          "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+          "verified_scope": "Actual renderer and minimal WebKit foundation Mac project built/ran by coordinator. Full source port built but its runtime/native checks are not inferred; iOS/device/candidatecomparison/purchase proof remain open.",
+          "evidence": [
+            "../qa/evidence/coordinator-native-mac-smoke.json",
+            "../qa/full-game-port-review.md"
+          ],
+          "whole_task_accepted": false
+        },
+        "method": "candidate-build comparison + physical-device clips/metrics"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-009",
       "requirement": "REQ-PLAN-003",
-      "title": "Select shell and record architecture/remaining blockers",
+      "title": "Record the selected local Swift engine and presentation boundary",
       "owner": "Delivery manager",
       "milestone": "M1",
       "dependencies": [
@@ -361,7 +417,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a71"
+          "§1"
         ],
         [
           "../The_Gaffer_iOS_Delivery_Plan.md",
@@ -373,20 +429,27 @@
         ]
       ],
       "criteria": [
-        "Publish a comparison using the recorded performance, lifecycle, accessibility, plugin/native-code burden and clean-build results, with explicit failures and missing evidence.",
-        "Select a reuse-first route only when its gates pass; a rewrite, dropped Apple target, changed promised game or material cost requires a product-owner decision rather than silent fallback.",
-        "Record chosen architecture, support matrix and remaining actions in DEC-002/DEC-003; current planning docs do not assert either decision is closed."
+        "Record the product-owner DEC-014 selection: all game rules, AI, simulation, finances, progression, local credits and persistence execute in Swift; PHP is a development oracle only.",
+        "Reuse the existing UI/Retro renderer only as a view of local Swift state and reports. No HTTP wrapper, canned result or required cloud sync counts as the engine; changed game scope/targets or significant costs need an explicit decision.",
+        "Record the support matrix, concrete PHP-to-Swift module inventory, first local playable and remaining risks. Preserve missing device evidence and historical hybrid results without calling them native-engine acceptance."
       ],
       "fixture": "",
-      "method": "QA evidence review + decision record",
-      "status": "Planned",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
+      "status": "In progress",
       "qa_case": "TEST-009",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "QA evidence review + decision record"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-010",
       "requirement": "REQ-API-003",
-      "title": "Implement verified Apple accounts, automatic activation and secure sessions",
+      "title": "Implement initial Apple identity and local account boundaries",
       "owner": "Backend developer",
       "milestone": "M2",
       "dependencies": [
@@ -396,7 +459,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a711"
+          "§11"
         ],
         [
           "../../native-macos-ios-packaging-migration-plan.md",
@@ -408,29 +471,36 @@
         ]
       ],
       "criteria": [
-        "Native registration/sign-in uses server-verified Sign in with Apple: validate trusted signature/key/algorithm, issuer, configured audience, time, one-use challenge/state/nonce and authorization code; bind a unique verified issuer/subject, never email. A genuinely new eligible app identity is active immediately without manual approval, with account/wallet and one authoritative +500 registration ledger grant committed atomically; no session before commit. Missing name/email or private relay is supported without fabricated profile/password. Existing banned/suspended/rejected/deleted identities cannot be reactivated/recreated; owner isolation covers careers, snapshots, wallet, orders and entitlements.",
-        "Reuse an agreed private native app-session/CSRF contract after Apple exchange; Keychain-backed app credentials and server-only Apple signing/refresh secrets never enter JS/logs/ordinary storage. Restore validates app identity and Apple credential state; expiry, suspension, revocation, deletion and account switch invalidate access and stale replies without clearing unresolved domain journals. Invalid/cancelled/unknown Apple authorization never fabricates login or automatically repeats an exchange.",
-        "Original web password/approval/CSRF behavior remains compatible. Duplicate/concurrent callback or fresh sign-in/reinstall/device change yields one account and one500 grant; grant/identity failure rolls back, existing balances are unchanged and no retroactive grant occurs. Tests cover replay/code reuse, wrong claims/nonce, email collision/no auto-link, unavailable verification, session rotation/revocation and500\u2192499 ordinary-load/free-refresh invariants. Backend changes require a named isolated scope; controlled password/stub proofs are not actual Apple/provider/Keychain acceptance."
+        "Use native Sign in with Apple for initial eligible account establishment with trusted identity validation; never link by email or fabricate profile/password data. Commit the local account, wallet and once-only initial 500-credit grant atomically before exposing local careers.",
+        "Keep identity secrets in Keychain/native code; account switch, cancellation, invalid/late callbacks, revoked/deleted identity and unsupported recovery have explicit safe outcomes. Gameplay, saving, loading and wallet operations do not call identity/session/gameplay APIs.",
+        "Repeated callbacks, normal restart and returning local use cannot duplicate a grant or reset a balance. Reinstall/deleted-data/cross-device recovery requires a defined and tested protocol before acceptance; do not invent mandatory cloud sync. Existing web behavior remains unchanged."
       ],
       "fixture": "APPLE014 new/returning/blocked/deleted subject, relay/missing-profile, duplicate/concurrent callback, rolled-back grant, native cancel/revoke, existing web compatibility",
-      "method": "server identity/replay/atomic ledger matrix + native AuthenticationServices/Keychain/current-target verification",
-      "status": "In progress",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
+      "status": "Planned",
       "qa_case": "TEST-010",
       "evidence": [],
-      "progress": {
-        "checkpoint_base": "3bfcb9999c6f1ca657965cbf80d71dc8c276702d",
-        "verified_scope": "Prior cookie/CSRF/native journal/wire proofs remain reusable test infrastructure. DEC013 supersedes final password/approval sign-in; Apple provider/native autoactivation/500 grant implementation and acceptance remain open.",
-        "evidence": [
-          "../qa/session-004-http-review.md",
-          "../qa/native-load-wire-review.md"
-        ],
-        "whole_task_accepted": false
-      }
+      "historical_hybrid_evidence": {
+        "status": "In progress",
+        "evidence": [],
+        "progress": {
+          "checkpoint_base": "3bfcb9999c6f1ca657965cbf80d71dc8c276702d",
+          "verified_scope": "Prior cookie/CSRF/native journal/wire proofs remain reusable test infrastructure. DEC013 supersedes final password/approval sign-in; Apple provider/native autoactivation/500 grant implementation and acceptance remain open.",
+          "evidence": [
+            "../qa/session-004-http-review.md",
+            "../qa/native-load-wire-review.md"
+          ],
+          "whole_task_accepted": false
+        },
+        "method": "server identity/replay/atomic ledger matrix + native AuthenticationServices/Keychain/current-target verification"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-011",
       "requirement": "REQ-PLAT-004",
-      "title": "Deliver native Sign in with Apple and account lifecycle",
+      "title": "Deliver native Apple account lifecycle independently of gameplay",
       "owner": "iOS developer",
       "milestone": "M2",
       "dependencies": [
@@ -440,7 +510,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a711"
+          "§11"
         ],
         [
           "../../native-macos-ios-packaging-migration-plan.md",
@@ -452,20 +522,27 @@
         ]
       ],
       "criteria": [
-        "The shipped app uses native AuthenticationServices Sign in with Apple with supported system button/presentation on iPhone/iPad/Mac; no app email/password signup, invitation, approval wait, email-verification or password-reset detour. A new server-verified eligible account reaches its owned library immediately with fresh authoritative500-credit wallet; returning account keeps its balance. Nonce/state are native-bound, cancellation before exchange creates no account/session/credits; failed/replayed authorization creates no grant, late callbacks cannot hydrate a different account and an unknown dispatched exchange stays explicitly unresolved and codes/tokens never enter WebKit.",
-        "Restore, sign-out, Apple credential revoked/notFound/account-change, in-app account deletion initiation/confirmation/status, privacy/data-export access and supported incoming links have explicit safe outcomes. Server Apple token revocation and app-session invalidation are verified; deletion is not stalled indefinitely by a remote revoke failure, deleted subjects cannot silently resurrect or repeat the grant. Unknown/malicious/expired/replayed links cannot execute a command; any retained browser fallback is account-safe.",
-        "Actual current-target Keychain/process-relaunch and native Apple authorization evidence verifies account/epoch transitions, no prior career/entitlement cache or stale callback hydration, no secret-bearing link/token logging, and correct handling of relay/absent email/name without email-based linking. Original web flows stay intact; historical password fixture or policy mocks do not close the Apple/device/Keychain gates."
+        "Use the supported native Apple presentation on iPhone/iPad/Mac, without app-password or manual approval detours. Separate the initial identity step from a locally available career library and locally preserved balance; codes/tokens never enter the UI renderer.",
+        "Account restore/sign-out/revocation/deletion/export have explicit local data and recovery behavior. Optional account/purchase network outages do not prevent an established local account from offline gameplay/save/load; unsupported recovery remains visibly open.",
+        "Actual native authorization/Keychain/process evidence verifies identity and epoch isolation, stale callback rejection and no repeat initial grant. Historical mock or Laravel proofs do not close live Apple, device or local-engine gates."
       ],
       "fixture": "APPLE014 native authorization/cancel/unknown/revoke/delete/account-switch and actual signed-target matrix",
-      "method": "native Apple provider + account lifecycle/link matrix, current-target Keychain/process/device verification",
-      "status": "In progress",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
+      "status": "Planned",
       "qa_case": "TEST-011",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "In progress",
+        "evidence": [],
+        "method": "native Apple provider + account lifecycle/link matrix, current-target Keychain/process/device verification"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-012",
       "requirement": "REQ-API-004",
-      "title": "Handle versions, maintenance and API compatibility",
+      "title": "Handle local engine, resource and save compatibility",
       "owner": "Backend developer",
       "milestone": "M2",
       "dependencies": [
@@ -479,24 +556,31 @@
         ],
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a7\u00a72,11"
+          "§§2,11"
         ]
       ],
       "criteria": [
-        "Native requests identify platform/client version under an agreed contract; minimum/recommended-version, maintenance and feature-disabled responses have deterministic test fixtures.",
-        "Stale expected career versions reject without partial mutation and return enough safe information for refresh; older supported app contracts remain compatible across a test deployment.",
-        "iOS displays actionable maintenance/update/conflict states without losing accepted results or retrying an unconfirmed mutation."
+        "Local saves identify app/engine/schema/resource versions and supported migration paths; incompatible or incomplete data has deterministic error/recovery fixtures rather than silent reinterpretation.",
+        "Stale local expected versions reject atomically without partial state or ledger mutation; supported older saves retain explicit compatibility and previous-good recovery.",
+        "Actionable update/corruption/conflict states preserve accepted local results. External maintenance or account-service availability never becomes a per-action gameplay/save/load dependency."
       ],
       "fixture": "",
-      "method": "contract/compatibility integration matrix",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "Planned",
       "qa_case": "TEST-012",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "contract/compatibility integration matrix"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-013",
       "requirement": "REQ-API-005",
-      "title": "Enforce single-command and unknown-outcome recovery",
+      "title": "Enforce atomic local commands and interrupted-transaction recovery",
       "owner": "iOS developer",
       "milestone": "M2",
       "dependencies": [
@@ -507,67 +591,74 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a7\u00a73,5,11"
+          "§§3,5,11"
         ],
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "\u00a711"
+          "§11"
         ],
         [
           "../The_Gaffer_iOS_Delivery_Plan.md",
-          "\u00a75"
+          "§5"
         ]
       ],
       "criteria": [
-        "Repeated taps and retries cannot duplicate match settlement, transfer/contract/finance/training changes, debit or entitlement; controls show operation-specific pending/completed feedback.",
-        "Inject a lost response after server commit: further mutations block, Refresh Saved Career reads the authoritative saved version without resubmitting the prior action or consuming a load credit, and the UI reconciles the actual result.",
-        "Inject failure before commit and stale conflict: no partial squad/ledger/version advance; a deliberate retry is permitted only after outcome reconciliation. Cancelled/timeout requests never imply rollback of a server commit."
+        "Repeated taps cannot duplicate local match settlement, transfer/contract/finance/training changes, local load debit or entitlement application; controls show operation-specific pending/completed state.",
+        "Inject interruption after local persistence but before UI acknowledgement: restart recovers the original committed state/outcome without resimulation, repeated mutation or another load debit; no HTTP lookup is required.",
+        "Inject failure before local commit and stale conflicts: no partial squad/wallet/ledger/version advance. Retry follows explicit local outcome recovery; process cancellation is not treated as proof that a completed local write rolled back."
       ],
       "fixture": "",
-      "method": "fault-injection API + app integration",
-      "status": "In progress",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
+      "status": "Planned",
       "qa_case": "TEST-013",
       "evidence": [],
-      "progress": {
-        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
-        "verified_scope": "43 transport fault tests (89 combined attransportcommit) verify explicit recoverylock; freeGET alone doesnot acknowledge unknown command. All careerwrites remain disabled; realledger/command/processdeath reconciliation not proved.",
-        "evidence": [
-          "../qa/transport-review.md",
-          "../qa/full-game-port-review.md"
-        ],
-        "whole_task_accepted": false,
-        "checkpoint024": {
-          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
-          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+      "historical_hybrid_evidence": {
+        "status": "In progress",
+        "evidence": [],
+        "progress": {
+          "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+          "verified_scope": "43 transport fault tests (89 combined attransportcommit) verify explicit recoverylock; freeGET alone doesnot acknowledge unknown command. All careerwrites remain disabled; realledger/command/processdeath reconciliation not proved.",
           "evidence": [
-            "../qa/native-gui024-journey.md"
+            "../qa/transport-review.md",
+            "../qa/full-game-port-review.md"
           ],
-          "whole_task_accepted": false
+          "whole_task_accepted": false,
+          "checkpoint024": {
+            "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+            "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3–1, secondaway0–1, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+            "evidence": [
+              "../qa/native-gui024-journey.md"
+            ],
+            "whole_task_accepted": false
+          },
+          "checkpoint025": {
+            "verified_scope": "Actual Foundation pending-match proof003:6executables3SIGKILL100relaycalls,onephysicalattempt each/0-or-1forward,samekey/no retry,latestexplicitack/freecompact499. Independent source/evidence audit, not installed-app pending/Keychainfault/device/fullvariant acceptance.",
+            "evidence": [
+              "../qa/pending-match021-http-proof.md",
+              "../qa/pending-match021-actual-independent-review.md"
+            ],
+            "whole_task_accepted": false
+          },
+          "checkpoint026": {
+            "source": "609d5fb63ffd5b6e26cf0f32bae9d8147999fd63",
+            "verified_scope": "ThirdHTTP133calls independentlyaudited; nativefixture-backed50+135 andclient88+10/reprofixture independentQA integrated. ActualthirdnativeFoundationHTTP/watchedUI and fullvariant/device/provider/widerfamily gates remain open.",
+            "evidence": [
+              "../qa/third-friendly020-http-independent-review.md",
+              "../qa/third-friendly020-native-independent-review.md",
+              "../qa/third-friendly020-client-independent-review.md"
+            ],
+            "whole_task_accepted": false
+          }
         },
-        "checkpoint025": {
-          "verified_scope": "Actual Foundation pending-match proof003:6executables3SIGKILL100relaycalls,onephysicalattempt each/0-or-1forward,samekey/no retry,latestexplicitack/freecompact499. Independent source/evidence audit, not installed-app pending/Keychainfault/device/fullvariant acceptance.",
-          "evidence": [
-            "../qa/pending-match021-http-proof.md",
-            "../qa/pending-match021-actual-independent-review.md"
-          ],
-          "whole_task_accepted": false
-        },
-        "checkpoint026": {
-          "source": "609d5fb63ffd5b6e26cf0f32bae9d8147999fd63",
-          "verified_scope": "ThirdHTTP133calls independentlyaudited; nativefixture-backed50+135 andclient88+10/reprofixture independentQA integrated. ActualthirdnativeFoundationHTTP/watchedUI and fullvariant/device/provider/widerfamily gates remain open.",
-          "evidence": [
-            "../qa/third-friendly020-http-independent-review.md",
-            "../qa/third-friendly020-native-independent-review.md",
-            "../qa/third-friendly020-client-independent-review.md"
-          ],
-          "whole_task_accepted": false
-        }
-      }
+        "method": "fault-injection API + app integration"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-014",
       "requirement": "REQ-COM-001",
-      "title": "Deliver private save library and credit-correct saves",
+      "title": "Deliver the local private save library and local credit ledger",
       "owner": "iOS developer",
       "milestone": "M2",
       "dependencies": [
@@ -577,7 +668,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a711"
+          "§11"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -585,7 +676,7 @@
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "\u00a716.1 (current precedence applies)"
+          "§16.1 (current precedence applies)"
         ],
         [
           "apple-sign-in-contract.md",
@@ -593,25 +684,32 @@
         ]
       ],
       "criteria": [
-        "List/create/load/delete only owned careers; deletion needs in-app confirmation and never exposes another account's identifiers; last saved/play time and failure/retry states are visible.",
-        "New eligible Apple app registration receives500 load-game credits once through the server account/wallet/grant transaction; no purchase is needed to begin, existing balances are not reset and no implicit retroactive grant applies. Fresh new wallet is500; first successful ordinary limited load is499, unless unlimited applies. Zero-credit/unlimited cases follow current services; autosave/manual save/free saved-state refresh/training do not consume load credits.",
-        "Duplicate/concurrent registration callbacks, returning sign-in/reinstall/device change and failed grant cannot multiply or partially commit the500 allocation. Failed/duplicate/unknown loads do not double-debit; use attributable operation receipts rather than balance inference. Corrupted/newest or migrated-save fixtures retain supported recovery and schema/data version rather than overwriting a good save."
+        "Create/list/load/delete only the selected local account careers; deletion is explicit, data is private and versioned, and last saved/play time plus supported recovery states are visible.",
+        "Grant 500 credits once locally to a genuinely new eligible account; first ordinary limited load leaves 499 and zero/unlimited rules are ported faithfully. Autosave/manual save/saved-state refresh/training remain free; no per-load or gameplay API is used.",
+        "Local account/wallet/load transactions survive interruption without duplicate grant/debit. Keep previous good saves, schema/data versions and explicit corruption/migration handling. Reinstall/cross-device balance recovery is a separate unaccepted protocol gate until defined/tested."
       ],
       "fixture": "",
-      "method": "ledger assertions + save/recovery integration",
-      "status": "In progress",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
+      "status": "Planned",
       "qa_case": "TEST-014",
       "evidence": [],
-      "progress": {
-        "checkpoint024": {
-          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
-          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
-          "evidence": [
-            "../qa/native-gui024-journey.md"
-          ],
-          "whole_task_accepted": false
-        }
-      }
+      "historical_hybrid_evidence": {
+        "status": "In progress",
+        "evidence": [],
+        "progress": {
+          "checkpoint024": {
+            "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+            "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3–1, secondaway0–1, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+            "evidence": [
+              "../qa/native-gui024-journey.md"
+            ],
+            "whole_task_accepted": false
+          }
+        },
+        "method": "ledger assertions + save/recovery integration"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-015",
@@ -626,7 +724,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a74"
+          "§4"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -634,19 +732,26 @@
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "\u00a7\u00a73,16.4"
+          "§§3,16.4"
         ]
       ],
       "criteria": [
         "Quick Start deterministically chooses a Premier club; Choose Club exposes only playable England/Europe divisions including Euro Super League, with names and reputation, not internal IDs.",
-        "New state starts Season 1 Week 1 with current imported identities, squads, seed/data versions, managers/chairmen, club strips, opening budgets and four friendlies; no independent iOS world generation changes these values.",
+        "Swift WorldFactory reproduces source Season 1 Week 1, identities, squads, data/engine/seed versions, managers/chairmen, strips, opening budgets and four friendlies for pinned PHP parity fixtures; it must actually generate state locally, not load a canned career.",
         "Initial world has exactly16 clubs in each of Premier League, Championship, League One, League Two and Euro Super League (80 playable), matching captured next-world-v1.json/WorldFactory. Current SeasonMovement/SeasonEngine, not historical20/24 counts, control movement; non-playable countries do not become new leagues and world resources remain checksum/version bound."
       ],
       "fixture": "",
-      "method": "fixed-seed API/read-model fixtures + creation journey",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "Planned",
       "qa_case": "TEST-015",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "fixed-seed API/read-model fixtures + creation journey"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-016",
@@ -661,7 +766,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a7\u00a73,5"
+          "§§3,5"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -674,10 +779,17 @@
         "Employed unsolicited approaches do not interrupt Continue; no decision timer silently accepts offers/renewals/trialist choices, and navigation cannot issue conflicting commands while saving."
       ],
       "fixture": "",
-      "method": "table-driven routing cases + integration",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "Planned",
       "qa_case": "TEST-016",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "table-driven routing cases + integration"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-017",
@@ -692,7 +804,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a76"
+          "§6"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -700,7 +812,7 @@
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "\u00a7\u00a76.3\u20136.4,16.3,16.5,16.7"
+          "§§6.3–6.4,16.3,16.5,16.7"
         ]
       ],
       "criteria": [
@@ -709,10 +821,17 @@
         "Reopening a profile does not reroll assessment; current confidence and elite valuation fixtures yield the same saved assessment/value across web and Apple, and missing display names use public fallback wording rather than Club {id}."
       ],
       "fixture": "",
-      "method": "read-model/snapshot assertions + dossier accessibility",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "Planned",
       "qa_case": "TEST-017",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "read-model/snapshot assertions + dossier accessibility"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-018",
@@ -727,11 +846,11 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a76"
+          "§6"
         ],
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "\u00a7\u00a74\u20135"
+          "§§4–5"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -744,10 +863,17 @@
         "Five bench places exist; empty bench/severe non-GK mismatches yield advice rather than blocking an otherwise valid XI; injured/suspended/reserve players are excluded and assigned role labels remain visible."
       ],
       "fixture": "",
-      "method": "interaction matrix + lineup validation fixtures",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "Planned",
       "qa_case": "TEST-018",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "interaction matrix + lineup validation fixtures"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-019",
@@ -762,7 +888,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a7\u00a76\u20137"
+          "§§6–7"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -770,19 +896,26 @@
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "\u00a75.4"
+          "§5.4"
         ]
       ],
       "criteria": [
-        "Every captured FormationName ID/slot is retained, including all CF/DM/AM/diamond/winger and back-five variants; paired ST/CF and CM\u2194AM/DM suitability follows source without changing natural position.",
+        "Every captured FormationName ID/slot is retained, including all CF/DM/AM/diamond/winger and back-five variants; paired ST/CF and CM↔AM/DM suitability follows source without changing natural position.",
         "Team instructions preserve all seven paired keys and personal inherit/override values; confirmed submission matches UI and does not expose hidden numeric modifiers.",
-        "Identical seed/input reproduces the tactical profile/result; passive 3-4-3 versus supported sample, lone-CF long service, incompatible line/press/offside and back-five cases retain current deterministic coherence effects; no independent iOS simulation."
+        "Identical seed/input reproduces the tactical profile/result; passive 3-4-3 versus supported sample, lone-CF long service, incompatible line/press/offside and back-five cases retain current deterministic coherence effects; the Swift implementation mirrors these PHP rules and draw order, without a changed game or remote simulation."
       ],
       "fixture": "",
-      "method": "shared fixed-seed domain tests + submitted-contract comparison",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "Planned",
       "qa_case": "TEST-019",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "shared fixed-seed domain tests + submitted-contract comparison"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-020",
@@ -797,7 +930,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a76"
+          "§6"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -810,15 +943,22 @@
         "Save Draft restores formation, XI/bench as supported, seven instructions and personal overrides on the intended career/device; account/career switch cannot leak another draft."
       ],
       "fixture": "",
-      "method": "assistant fixtures + save/reopen interaction",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "Planned",
       "qa_case": "TEST-020",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "assistant fixtures + save/reopen interaction"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-021",
       "requirement": "REQ-API-006",
-      "title": "Integrate authoritative match submission and report contract",
+      "title": "Port authoritative on-device match simulation and report contracts",
       "owner": "Backend developer",
       "milestone": "M2",
       "dependencies": [
@@ -828,7 +968,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a77"
+          "§7"
         ],
         [
           "../../native-macos-ios-packaging-migration-plan.md",
@@ -840,50 +980,57 @@
         ]
       ],
       "criteria": [
-        "Same seed/version/pre-match command yields the same result and final seed for Full Text and Instant; outcome is committed before replay and cannot be supplied by client.",
-        "Report/event/frame schema retains stable action/player identities, packed/unpacked frames, resolved kits/stadium, timeline/statistics, ordinary score and separate shootout score; accepted goal events reconcile to ordinary score.",
-        "Old reports without newer frame/identity fields use readable deterministic fallback; malformed/unowned/stale fixture commands fail without settlement. Contract fixtures include both new/old versions."
+        "Swift runs the actual PHP-equivalent MatchEngine and SpatialMatchEngine rules locally. Same engine/data version, seed and pre-match command reproduces the PHP oracle result/final seed; Full Text/Instant consume one local simulation and JS never supplies outcomes.",
+        "Local reports preserve stable action/player identities, frames, kits/stadium, ordered timeline/statistics, ordinary goals and separate shootouts. Compare actual Swift outcomes and relevant canonical projections to pinned PHP fixtures, with explicit justified numeric policy.",
+        "Old local reports retain readable fallback; malformed/unowned/stale local fixture commands fail without settlement. Offline execution and actual UI playback must use Swift-produced reports, never canned fixture playback or a gameplay API."
       ],
       "fixture": "",
-      "method": "API/golden report and authority tests",
-      "status": "In progress",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
+      "status": "Planned",
       "qa_case": "TEST-021",
       "evidence": [],
-      "progress": {
-        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
-        "verified_scope": "Actualengine/report/publicprojection exercised by14fixtures; real PlayMatchInput schema drift currently isolatedfix. No native submission or real saved-career / credit / settlement equivalence acceptance. Follow-on actual MatchInput contract correction committed isolated backend 1dd1828: coordinator ran 56 tests / 757 assertions and 10 compiler cases; existing runtime paths unchanged. Native match submission remains unverified.",
-        "evidence": [
-          "../qa/expanded-fixture-review.md",
-          "../contracts/native-gaps.md"
-        ],
-        "whole_task_accepted": false,
-        "checkpoint024": {
-          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
-          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+      "historical_hybrid_evidence": {
+        "status": "In progress",
+        "evidence": [],
+        "progress": {
+          "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+          "verified_scope": "Actualengine/report/publicprojection exercised by14fixtures; real PlayMatchInput schema drift currently isolatedfix. No native submission or real saved-career / credit / settlement equivalence acceptance. Follow-on actual MatchInput contract correction committed isolated backend 1dd1828: coordinator ran 56 tests / 757 assertions and 10 compiler cases; existing runtime paths unchanged. Native match submission remains unverified.",
           "evidence": [
-            "../qa/native-gui024-journey.md"
+            "../qa/expanded-fixture-review.md",
+            "../contracts/native-gaps.md"
           ],
-          "whole_task_accepted": false
+          "whole_task_accepted": false,
+          "checkpoint024": {
+            "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+            "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3–1, secondaway0–1, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+            "evidence": [
+              "../qa/native-gui024-journey.md"
+            ],
+            "whole_task_accepted": false
+          },
+          "checkpoint025": {
+            "verified_scope": "Actual Foundation pending-match proof003:6executables3SIGKILL100relaycalls,onephysicalattempt each/0-or-1forward,samekey/no retry,latestexplicitack/freecompact499. Independent source/evidence audit, not installed-app pending/Keychainfault/device/fullvariant acceptance.",
+            "evidence": [
+              "../qa/pending-match021-http-proof.md",
+              "../qa/pending-match021-actual-independent-review.md"
+            ],
+            "whole_task_accepted": false
+          },
+          "checkpoint026": {
+            "source": "609d5fb63ffd5b6e26cf0f32bae9d8147999fd63",
+            "verified_scope": "ThirdHTTP133calls independentlyaudited; nativefixture-backed50+135 andclient88+10/reprofixture independentQA integrated. ActualthirdnativeFoundationHTTP/watchedUI and fullvariant/device/provider/widerfamily gates remain open.",
+            "evidence": [
+              "../qa/third-friendly020-http-independent-review.md",
+              "../qa/third-friendly020-native-independent-review.md",
+              "../qa/third-friendly020-client-independent-review.md"
+            ],
+            "whole_task_accepted": false
+          }
         },
-        "checkpoint025": {
-          "verified_scope": "Actual Foundation pending-match proof003:6executables3SIGKILL100relaycalls,onephysicalattempt each/0-or-1forward,samekey/no retry,latestexplicitack/freecompact499. Independent source/evidence audit, not installed-app pending/Keychainfault/device/fullvariant acceptance.",
-          "evidence": [
-            "../qa/pending-match021-http-proof.md",
-            "../qa/pending-match021-actual-independent-review.md"
-          ],
-          "whole_task_accepted": false
-        },
-        "checkpoint026": {
-          "source": "609d5fb63ffd5b6e26cf0f32bae9d8147999fd63",
-          "verified_scope": "ThirdHTTP133calls independentlyaudited; nativefixture-backed50+135 andclient88+10/reprofixture independentQA integrated. ActualthirdnativeFoundationHTTP/watchedUI and fullvariant/device/provider/widerfamily gates remain open.",
-          "evidence": [
-            "../qa/third-friendly020-http-independent-review.md",
-            "../qa/third-friendly020-native-independent-review.md",
-            "../qa/third-friendly020-client-independent-review.md"
-          ],
-          "whole_task_accepted": false
-        }
-      }
+        "method": "API/golden report and authority tests"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-022",
@@ -898,32 +1045,39 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "\u00a76"
+          "§6"
         ],
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a77"
+          "§7"
         ]
       ],
       "criteria": [
-        "Day/night small/medium/large stadiums use report capacity/variant and stable 1\u20133 fallback; gold frame, stands/crowds/roofs/aisles/lights, markings/nets and specified turf colours/insets match visual \u00a76.",
+        "Day/night small/medium/large stadiums use report capacity/variant and stable 1–3 fallback; gold frame, stands/crowds/roofs/aisles/lights, markings/nets and specified turf colours/insets match visual §6.",
         "Whole camera defaults on; Follow uses 1.35 scale/current translation without losing action/ball readability; 22 players are represented whenever framing permits and no camera command changes result.",
         "Phone height/safe-area overrides avoid a forced 510px overflow; matched images show each stadium/day/night/camera case and document necessary native geometry differences."
       ],
       "fixture": "",
-      "method": "matched gallery + device orientation/resize",
-      "status": "In progress",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
+      "status": "Planned",
       "qa_case": "TEST-022",
       "evidence": [],
-      "progress": {
-        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
-        "verified_scope": "Copiedreal renderer and14fixtures prepare all stadiums/day/night/variants, plus attributed earlierMacreplay smoke; full newclient camera/layout/devicegallery remains open.",
-        "evidence": [
-          "../qa/expanded-fixture-review.md",
-          "../qa/evidence/coordinator-native-mac-smoke.json"
-        ],
-        "whole_task_accepted": false
-      }
+      "historical_hybrid_evidence": {
+        "status": "In progress",
+        "evidence": [],
+        "progress": {
+          "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+          "verified_scope": "Copiedreal renderer and14fixtures prepare all stadiums/day/night/variants, plus attributed earlierMacreplay smoke; full newclient camera/layout/devicegallery remains open.",
+          "evidence": [
+            "../qa/expanded-fixture-review.md",
+            "../qa/evidence/coordinator-native-mac-smoke.json"
+          ],
+          "whole_task_accepted": false
+        },
+        "method": "matched gallery + device orientation/resize"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-023",
@@ -937,28 +1091,35 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "\u00a77"
+          "§7"
         ]
       ],
       "criteria": [
-        "Retro is default and Classic preference remains available; reference 30\u00d738 wrapper, 20\u00d729 figure, seven-pixel head, block limbs/boots/shadow, facing/depth/anchor and <=520px 0.78 scale remain recognizable in matched captures.",
+        "Retro is default and Classic preference remains available; reference 30×38 wrapper, 20×29 figure, seven-pixel head, block limbs/boots/shadow, facing/depth/anchor and <=520px 0.78 scale remain recognizable in matched captures.",
         "Kits follow captured ClubColourResolver/report data for home/away/third/goalkeeper/shorts and all eleven patterns; away clash/fallback and renamed-club source identity are preserved without client re-resolution.",
         "Active/receiving rings differ; deterministic skin/hair/variant and current role/surname labeling remain stable through the same report; accessible player context stays readable."
       ],
       "fixture": "",
-      "method": "kit/data assertions + sprite gallery",
-      "status": "In progress",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
+      "status": "Planned",
       "qa_case": "TEST-023",
       "evidence": [],
-      "progress": {
-        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
-        "verified_scope": "Originalsprites/styles and explicitclash fixtures preserved and checked; complete patterns/identity / gallery / native input criteria remain open.",
-        "evidence": [
-          "../qa/expanded-fixture-review.md",
-          "../qa/full-game-port-review.md"
-        ],
-        "whole_task_accepted": false
-      }
+      "historical_hybrid_evidence": {
+        "status": "In progress",
+        "evidence": [],
+        "progress": {
+          "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+          "verified_scope": "Originalsprites/styles and explicitclash fixtures preserved and checked; complete patterns/identity / gallery / native input criteria remain open.",
+          "evidence": [
+            "../qa/expanded-fixture-review.md",
+            "../qa/full-game-port-review.md"
+          ],
+          "whole_task_accepted": false
+        },
+        "method": "kit/data assertions + sprite gallery"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-024",
@@ -973,32 +1134,39 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "\u00a7\u00a78\u20139 (all timing tables)"
+          "§§8–9 (all timing tables)"
         ],
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a77"
+          "§7"
         ]
       ],
       "criteria": [
         "Packed/unpacked frame interpolation and legacy fallback keep ball flight/height and player identities coherent; a substituted outgoing player is never forced onto incoming frames and outcome reveal does not precede its action.",
-        "Sprite cycles equal visual \u00a78 table (run 240ms, ready 360, kick 300, tackle 320, celebrate 380, keeper dive 360/catch 420/beaten 520/celebrate 360) with stated stepped phases.",
-        "Action timing equals ordered visual \u00a79 table: scoring/open-play penalty 4200ms or 2000 reduced, movement-wait 3200/2000, other critical 2000, routine 2000/speed or 120 reduced/Max. Fixed highlights are independent of speed; reveal scheduling meets agreed one-frame tolerance."
+        "Sprite cycles equal visual §8 table (run 240ms, ready 360, kick 300, tackle 320, celebrate 380, keeper dive 360/catch 420/beaten 520/celebrate 360) with stated stepped phases.",
+        "Action timing equals ordered visual §9 table: scoring/open-play penalty 4200ms or 2000 reduced, movement-wait 3200/2000, other critical 2000, routine 2000/speed or 120 reduced/Max. Fixed highlights are independent of speed; reveal scheduling meets agreed one-frame tolerance."
       ],
       "fixture": "",
-      "method": "clock-controlled playback tests + captured motion/timing",
-      "status": "In progress",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
+      "status": "Planned",
       "qa_case": "TEST-024",
       "evidence": [],
-      "progress": {
-        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
-        "verified_scope": "Capturedrenderer regression/source / frame checks run and code reused; exact observed timing/clips/identity behavior across native targets remain unaccepted.",
-        "evidence": [
-          "../qa/first-foundation-review.md",
-          "../qa/expanded-fixture-review.md"
-        ],
-        "whole_task_accepted": false
-      }
+      "historical_hybrid_evidence": {
+        "status": "In progress",
+        "evidence": [],
+        "progress": {
+          "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+          "verified_scope": "Capturedrenderer regression/source / frame checks run and code reused; exact observed timing/clips/identity behavior across native targets remain unaccepted.",
+          "evidence": [
+            "../qa/first-foundation-review.md",
+            "../qa/expanded-fixture-review.md"
+          ],
+          "whole_task_accepted": false
+        },
+        "method": "clock-controlled playback tests + captured motion/timing"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-025",
@@ -1012,7 +1180,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "\u00a79 goals; \u00a712"
+          "§9 goals; §12"
         ]
       ],
       "criteria": [
@@ -1021,19 +1189,26 @@
         "Correct scorer leads up to five outfield participants where available; keeper is excluded from outfield grouping; reduced motion retains labelled result without flashes/decorative motion."
       ],
       "fixture": "",
-      "method": "goal fixtures + deterministic selection tests + clips",
-      "status": "In progress",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
+      "status": "Planned",
       "qa_case": "TEST-025",
       "evidence": [],
-      "progress": {
-        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
-        "verified_scope": "Real goal/celebration events and source components retained in replay fixtures; exact sequence/reveal/clip/native accessibility criteria not all executed.",
-        "evidence": [
-          "../qa/expanded-fixture-review.md",
-          "../qa/full-game-port-review.md"
-        ],
-        "whole_task_accepted": false
-      }
+      "historical_hybrid_evidence": {
+        "status": "In progress",
+        "evidence": [],
+        "progress": {
+          "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+          "verified_scope": "Real goal/celebration events and source components retained in replay fixtures; exact sequence/reveal/clip/native accessibility criteria not all executed.",
+          "evidence": [
+            "../qa/expanded-fixture-review.md",
+            "../qa/full-game-port-review.md"
+          ],
+          "whole_task_accepted": false
+        },
+        "method": "goal fixtures + deterministic selection tests + clips"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-026",
@@ -1047,31 +1222,38 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "\u00a79 penalties"
+          "§9 penalties"
         ],
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a77"
+          "§7"
         ]
       ],
       "criteria": [
-        "Front-goal cutaway retains spot/net/taker/keeper/lifted ball; run-up ends .40, flight spans .40\u2013.68 and keeper dive starts .46 over .20 progress, matching captured source staging.",
+        "Front-goal cutaway retains spot/net/taker/keeper/lifted ball; run-up ends .40, flight spans .40–.68 and keeper dive starts .46 over .20 progress, matching captured source staging.",
         "Scored/saved/wide/over/crossbar fixtures show distinct ball/keeper/result reveal and correct label, with no early final-score leak; normal and reduced timings follow TASK-024.",
         "Shootout kicks and tie resolution display separately from normal/extra-time goals; replay, speed or resume cannot append a kick twice."
       ],
       "fixture": "",
-      "method": "all penalty outcome fixtures + clips/score assertions",
-      "status": "In progress",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
+      "status": "Planned",
       "qa_case": "TEST-026",
       "evidence": [],
-      "progress": {
-        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
-        "verified_scope": "Real penalty variants/shootout fixtures and score invariants independently checked; actual full client/native cutaway/timing evidence remains open.",
-        "evidence": [
-          "../qa/expanded-fixture-review.md"
-        ],
-        "whole_task_accepted": false
-      }
+      "historical_hybrid_evidence": {
+        "status": "In progress",
+        "evidence": [],
+        "progress": {
+          "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+          "verified_scope": "Real penalty variants/shootout fixtures and score invariants independently checked; actual full client/native cutaway/timing evidence remains open.",
+          "evidence": [
+            "../qa/expanded-fixture-review.md"
+          ],
+          "whole_task_accepted": false
+        },
+        "method": "all penalty outcome fixtures + clips/score assertions"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-027",
@@ -1087,11 +1269,11 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a75"
+          "§5"
         ],
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "\u00a7\u00a79\u201310"
+          "§§9–10"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1100,40 +1282,47 @@
       ],
       "criteria": [
         "Preview newspaper shows teams/form/expectation/fractional odds as assessment; Full Text displays confirmed XI/roles/qualitative ratings and competition/stage before explicit Start Match; Instant skips replay only by choice.",
-        "Play/Pause, 2\u00d7, 3\u00d7, Max(16), All/Promising/Major/Critical, Whole/Follow, Retro/Classic and text-only paths preserve event order/result and required decisions; no 0.5\u00d7/4\u00d7 control is added solely from old spec.",
+        "Play/Pause, 2×, 3×, Max(16), All/Promising/Major/Critical, Whole/Follow, Retro/Classic and text-only paths preserve event order/result and required decisions; no 0.5×/4× control is added solely from old spec.",
         "Score/minute/controls stay in mobile bottom strip while scrolling, Return to Match appears for panels, club navigation stays locked, commentary/semantic text remains complete without announcing each frame."
       ],
       "fixture": "",
-      "method": "playback/control matrix + VoiceOver/touch checks",
-      "status": "In progress",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
+      "status": "Planned",
       "qa_case": "TEST-027",
       "evidence": [],
-      "progress": {
-        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
-        "verified_scope": "Full source pre-match/viewer/control code ported behind read-only boundary; actual confirmed-career/teamsheet/start/native control path remains unverified.",
-        "evidence": [
-          "../qa/full-game-port-review.md"
-        ],
-        "whole_task_accepted": false,
-        "checkpoint024": {
-          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
-          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+      "historical_hybrid_evidence": {
+        "status": "In progress",
+        "evidence": [],
+        "progress": {
+          "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+          "verified_scope": "Full source pre-match/viewer/control code ported behind read-only boundary; actual confirmed-career/teamsheet/start/native control path remains unverified.",
           "evidence": [
-            "../qa/native-gui024-journey.md"
+            "../qa/full-game-port-review.md"
           ],
-          "whole_task_accepted": false
+          "whole_task_accepted": false,
+          "checkpoint024": {
+            "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+            "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3–1, secondaway0–1, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+            "evidence": [
+              "../qa/native-gui024-journey.md"
+            ],
+            "whole_task_accepted": false
+          },
+          "checkpoint026": {
+            "source": "609d5fb63ffd5b6e26cf0f32bae9d8147999fd63",
+            "verified_scope": "ThirdHTTP133calls independentlyaudited; nativefixture-backed50+135 andclient88+10/reprofixture independentQA integrated. ActualthirdnativeFoundationHTTP/watchedUI and fullvariant/device/provider/widerfamily gates remain open.",
+            "evidence": [
+              "../qa/third-friendly020-http-independent-review.md",
+              "../qa/third-friendly020-native-independent-review.md",
+              "../qa/third-friendly020-client-independent-review.md"
+            ],
+            "whole_task_accepted": false
+          }
         },
-        "checkpoint026": {
-          "source": "609d5fb63ffd5b6e26cf0f32bae9d8147999fd63",
-          "verified_scope": "ThirdHTTP133calls independentlyaudited; nativefixture-backed50+135 andclient88+10/reprofixture independentQA integrated. ActualthirdnativeFoundationHTTP/watchedUI and fullvariant/device/provider/widerfamily gates remain open.",
-          "evidence": [
-            "../qa/third-friendly020-http-independent-review.md",
-            "../qa/third-friendly020-native-independent-review.md",
-            "../qa/third-friendly020-client-independent-review.md"
-          ],
-          "whole_task_accepted": false
-        }
-      }
+        "method": "playback/control matrix + VoiceOver/touch checks"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-028",
@@ -1149,11 +1338,11 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a77"
+          "§7"
         ],
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "\u00a711"
+          "§11"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1166,10 +1355,17 @@
         "Match has at most three injury events; interrupted managed decision remains pending after return; close/resume respects pre-panel playback state without duplicate command/reveal."
       ],
       "fixture": "",
-      "method": "managed/opponent/exhausted-sub fixtures + fault interruption",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "Planned",
       "qa_case": "TEST-028",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "managed/opponent/exhausted-sub fixtures + fault interruption"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-029",
@@ -1186,11 +1382,11 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "\u00a7\u00a710\u201311"
+          "§§10–11"
         ],
         [
           "../../native-macos-ios-packaging-migration-plan.md",
-          "N6.1,N6.3\u2013N6.4"
+          "N6.1,N6.3–N6.4"
         ]
       ],
       "criteria": [
@@ -1199,10 +1395,17 @@
         "Persist deliberately documented preferences for speed/camera/filter/text-only/style/audio/large text/reduced motion; reduced mode removes sprite/crowd/camera decorative motion and rapid flashing while preserving readable event results."
       ],
       "fixture": "",
-      "method": "physical-device interruption/audio suite + checkpoint assertions",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "Planned",
       "qa_case": "TEST-029",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "physical-device interruption/audio suite + checkpoint assertions"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-030",
@@ -1219,11 +1422,11 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a75"
+          "§5"
         ],
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "\u00a7\u00a74,10"
+          "§§4,10"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1236,35 +1439,42 @@
         "Assistant stays in Report and transfers in Finance. Season1/Week1 stays on first-friendly reports, Office advances afterward. Final/neutral/season branches retain separate guided flow and eligible15-second timer without autoaccepting decisions or skipping watched playback."
       ],
       "fixture": "",
-      "method": "routine/final/season branch + duplicate-Continue integration",
-      "status": "In progress",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
+      "status": "Planned",
       "qa_case": "TEST-030",
       "evidence": [],
-      "progress": {
-        "checkpoint024": {
-          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
-          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
-          "evidence": [
-            "../qa/native-gui024-journey.md"
-          ],
-          "whole_task_accepted": false
+      "historical_hybrid_evidence": {
+        "status": "In progress",
+        "evidence": [],
+        "progress": {
+          "checkpoint024": {
+            "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+            "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3–1, secondaway0–1, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+            "evidence": [
+              "../qa/native-gui024-journey.md"
+            ],
+            "whole_task_accepted": false
+          },
+          "checkpoint026": {
+            "source": "609d5fb63ffd5b6e26cf0f32bae9d8147999fd63",
+            "verified_scope": "ThirdHTTP133calls independentlyaudited; nativefixture-backed50+135 andclient88+10/reprofixture independentQA integrated. ActualthirdnativeFoundationHTTP/watchedUI and fullvariant/device/provider/widerfamily gates remain open.",
+            "evidence": [
+              "../qa/third-friendly020-http-independent-review.md",
+              "../qa/third-friendly020-native-independent-review.md",
+              "../qa/third-friendly020-client-independent-review.md"
+            ],
+            "whole_task_accepted": false
+          }
         },
-        "checkpoint026": {
-          "source": "609d5fb63ffd5b6e26cf0f32bae9d8147999fd63",
-          "verified_scope": "ThirdHTTP133calls independentlyaudited; nativefixture-backed50+135 andclient88+10/reprofixture independentQA integrated. ActualthirdnativeFoundationHTTP/watchedUI and fullvariant/device/provider/widerfamily gates remain open.",
-          "evidence": [
-            "../qa/third-friendly020-http-independent-review.md",
-            "../qa/third-friendly020-native-independent-review.md",
-            "../qa/third-friendly020-client-independent-review.md"
-          ],
-          "whole_task_accepted": false
-        }
-      }
+        "method": "routine/final/season branch + duplicate-Continue integration"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-031",
       "requirement": "REQ-PLAN-004",
-      "title": "Verify the first complete saved-career journey",
+      "title": "Verify the first complete offline local-career journey",
       "owner": "QA engineer",
       "milestone": "M3",
       "dependencies": [
@@ -1289,51 +1499,58 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Delivery_Plan.md",
-          "P3/P4/P7; \u00a7\u00a73\u20135"
+          "P3/P4/P7; §§3–5"
         ],
         [
           "../The_Gaffer_Agentic_Development_Team.md",
-          "\u00a7\u00a75\u20136"
+          "§§5–6"
         ]
       ],
       "criteria": [
-        "Execute JOURNEY-001 happy path and its required decision/unknown-outcome variants from first-journey-and-qa.md against the exact integrated revision; record each TEST-001\u2013TEST-030 criterion result relevant to the journey.",
-        "Complete on the agreed iPhone/iPad/Mac matrix with matched imagery/motion, VoiceOver/keyboard alternatives and real device interruption evidence; no mocked app/API substitute counts as integrated closure.",
-        "QA issues pass/fail/blocked with defect/evidence IDs; delivery manager can accept the milestone only after all blocking criteria pass. Current planning review is not this runtime acceptance."
+        "Execute the revised LOCAL-JOURNEY-001 world/selection/Swift match/weekly/required-choice/save/load path against an exact integrated build, with networking disabled and criterion-level parity evidence.",
+        "Actual supported-target imagery/motion, accessibility and interruption tests verify local state and report behavior. A mocked result, PHP simulation or remote API journey does not count as the local playable.",
+        "Independent QA names pass/fail/open cases and compares local saves, wallet and state across process restart. No milestone acceptance is inferred from catalogue/RNG-only progress or missing device/choice cases."
       ],
       "fixture": "",
-      "method": "independent end-to-end/device verification",
-      "status": "In progress",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
+      "status": "Planned",
       "qa_case": "TEST-031",
       "evidence": [],
-      "progress": {
-        "checkpoint024": {
-          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
-          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
-          "evidence": [
-            "../qa/native-gui024-journey.md"
-          ],
-          "whole_task_accepted": false
+      "historical_hybrid_evidence": {
+        "status": "In progress",
+        "evidence": [],
+        "progress": {
+          "checkpoint024": {
+            "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+            "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3–1, secondaway0–1, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+            "evidence": [
+              "../qa/native-gui024-journey.md"
+            ],
+            "whole_task_accepted": false
+          },
+          "checkpoint025": {
+            "verified_scope": "Actual Foundation pending-match proof003:6executables3SIGKILL100relaycalls,onephysicalattempt each/0-or-1forward,samekey/no retry,latestexplicitack/freecompact499. Independent source/evidence audit, not installed-app pending/Keychainfault/device/fullvariant acceptance.",
+            "evidence": [
+              "../qa/pending-match021-http-proof.md",
+              "../qa/pending-match021-actual-independent-review.md"
+            ],
+            "whole_task_accepted": false
+          },
+          "checkpoint026": {
+            "source": "609d5fb63ffd5b6e26cf0f32bae9d8147999fd63",
+            "verified_scope": "ThirdHTTP133calls independentlyaudited; nativefixture-backed50+135 andclient88+10/reprofixture independentQA integrated. ActualthirdnativeFoundationHTTP/watchedUI and fullvariant/device/provider/widerfamily gates remain open.",
+            "evidence": [
+              "../qa/third-friendly020-http-independent-review.md",
+              "../qa/third-friendly020-native-independent-review.md",
+              "../qa/third-friendly020-client-independent-review.md"
+            ],
+            "whole_task_accepted": false
+          }
         },
-        "checkpoint025": {
-          "verified_scope": "Actual Foundation pending-match proof003:6executables3SIGKILL100relaycalls,onephysicalattempt each/0-or-1forward,samekey/no retry,latestexplicitack/freecompact499. Independent source/evidence audit, not installed-app pending/Keychainfault/device/fullvariant acceptance.",
-          "evidence": [
-            "../qa/pending-match021-http-proof.md",
-            "../qa/pending-match021-actual-independent-review.md"
-          ],
-          "whole_task_accepted": false
-        },
-        "checkpoint026": {
-          "source": "609d5fb63ffd5b6e26cf0f32bae9d8147999fd63",
-          "verified_scope": "ThirdHTTP133calls independentlyaudited; nativefixture-backed50+135 andclient88+10/reprofixture independentQA integrated. ActualthirdnativeFoundationHTTP/watchedUI and fullvariant/device/provider/widerfamily gates remain open.",
-          "evidence": [
-            "../qa/third-friendly020-http-independent-review.md",
-            "../qa/third-friendly020-native-independent-review.md",
-            "../qa/third-friendly020-client-independent-review.md"
-          ],
-          "whole_task_accepted": false
-        }
-      }
+        "method": "independent end-to-end/device verification"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-032",
@@ -1349,7 +1566,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a76"
+          "§6"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1362,10 +1579,17 @@
         "Leaving/dismissal restores old-club reserves to normal AI main squad once; moving squads preserves contracts/player identity and refreshes selection eligibility."
       ],
       "fixture": "",
-      "method": "capacity boundary API + app interaction",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "Planned",
       "qa_case": "TEST-032",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "capacity boundary API + app interaction"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-033",
@@ -1380,7 +1604,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a74"
+          "§4"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1388,39 +1612,46 @@
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "\u00a7\u00a73,16.10"
+          "§§3,16.10"
         ]
       ],
       "criteria": [
         "Chronological fixture view starts with four friendlies then actual managed fixtures; reserved cup slots state Bye/Draw pending/Eliminated as appropriate and do not list unrelated ties as club fixtures.",
         "Friendly resolution changes readiness/form/confidence/injury as allowed but neither table nor unrelated league fixtures; competitive matchday resolves other league fixtures before authoritative table/board display.",
-        "Tables default to managed division, rank points/GD/GF/stable name exactly as server and remain identical in board/report views; fixture navigation never advances calendar."
+        "Tables default to managed division, rank points/GD/GF/stable name exactly as the PHP-equivalent local Swift rules and remain identical in board/report views; fixture navigation never advances calendar."
       ],
       "fixture": "",
-      "method": "calendar/table fixtures + integration",
-      "status": "In progress",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
+      "status": "Planned",
       "qa_case": "TEST-033",
       "evidence": [],
-      "progress": {
-        "checkpoint024": {
-          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
-          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
-          "evidence": [
-            "../qa/native-gui024-journey.md"
-          ],
-          "whole_task_accepted": false
+      "historical_hybrid_evidence": {
+        "status": "In progress",
+        "evidence": [],
+        "progress": {
+          "checkpoint024": {
+            "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+            "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3–1, secondaway0–1, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+            "evidence": [
+              "../qa/native-gui024-journey.md"
+            ],
+            "whole_task_accepted": false
+          },
+          "checkpoint026": {
+            "source": "609d5fb63ffd5b6e26cf0f32bae9d8147999fd63",
+            "verified_scope": "ThirdHTTP133calls independentlyaudited; nativefixture-backed50+135 andclient88+10/reprofixture independentQA integrated. ActualthirdnativeFoundationHTTP/watchedUI and fullvariant/device/provider/widerfamily gates remain open.",
+            "evidence": [
+              "../qa/third-friendly020-http-independent-review.md",
+              "../qa/third-friendly020-native-independent-review.md",
+              "../qa/third-friendly020-client-independent-review.md"
+            ],
+            "whole_task_accepted": false
+          }
         },
-        "checkpoint026": {
-          "source": "609d5fb63ffd5b6e26cf0f32bae9d8147999fd63",
-          "verified_scope": "ThirdHTTP133calls independentlyaudited; nativefixture-backed50+135 andclient88+10/reprofixture independentQA integrated. ActualthirdnativeFoundationHTTP/watchedUI and fullvariant/device/provider/widerfamily gates remain open.",
-          "evidence": [
-            "../qa/third-friendly020-http-independent-review.md",
-            "../qa/third-friendly020-native-independent-review.md",
-            "../qa/third-friendly020-client-independent-review.md"
-          ],
-          "whole_task_accepted": false
-        }
-      }
+        "method": "calendar/table fixtures + integration"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-034",
@@ -1435,7 +1666,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a74"
+          "§4"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1443,28 +1674,35 @@
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "\u00a7\u00a73.1\u20133.2,16.10"
+          "§§3.1–3.2,16.10"
         ]
       ],
       "criteria": [
         "FA/League Cup retain initial and progressive draws, named Quarter-finals/Semi-finals/Final, single ties/no replays, ET/penalties and neutral finals on source dates 15 May/1 March.",
-        "For a16-club-per-division fixture with no Euro exchange, source movement swaps bottom3 from each of Premier/Championship/LeagueOne with top2 plus 3rd\u20136th play-off winner from Championship/LeagueOne/LeagueTwo; LeagueTwo swaps bottom1 with one seeded English non-league club. Additional fixtures with English Euro promotion/relegation match current SeasonMovement count adjustments and retain target sizes/valid unique membership. Historical20/24 and different EFL movement counts are superseded by DEC-012.",
+        "For a16-club-per-division fixture with no Euro exchange, source movement swaps bottom3 from each of Premier/Championship/LeagueOne with top2 plus 3rd–6th play-off winner from Championship/LeagueOne/LeagueTwo; LeagueTwo swaps bottom1 with one seeded English non-league club. Additional fixtures with English Euro promotion/relegation match current SeasonMovement count adjustments and retain target sizes/valid unique membership. Historical20/24 and different EFL movement counts are superseded by DEC-012.",
         "Final win updates holder, club honours, manager trophies/reputation exactly once across reload and settlement; other-club finals allow Watch/Simulate, simulation advances directly and watched replay persists until Continue."
       ],
       "fixture": "",
-      "method": "competition boundary/golden + final flow tests",
-      "status": "In progress",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
+      "status": "Planned",
       "qa_case": "TEST-034",
       "evidence": [],
-      "progress": {
-        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
-        "verified_scope": "DEC012 corrects captured16-club world; isolatedBUG002fix67c6370 independently passes23 cases / 2112 assertions and boundary probes. Othercup/playoff/actualseason/native criteria remain open; original web checkout unchanged.",
-        "evidence": [
-          "../qa/defects.md",
-          "../qa/evidence/bug002-fixed-candidate.json"
-        ],
-        "whole_task_accepted": false
-      }
+      "historical_hybrid_evidence": {
+        "status": "In progress",
+        "evidence": [],
+        "progress": {
+          "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+          "verified_scope": "DEC012 corrects captured16-club world; isolatedBUG002fix67c6370 independently passes23 cases / 2112 assertions and boundary probes. Othercup/playoff/actualseason/native criteria remain open; original web checkout unchanged.",
+          "evidence": [
+            "../qa/defects.md",
+            "../qa/evidence/bug002-fixed-candidate.json"
+          ],
+          "whole_task_accepted": false
+        },
+        "method": "competition boundary/golden + final flow tests"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-035",
@@ -1479,11 +1717,11 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a74"
+          "§4"
         ],
         [
           "../reference/web-2026-12-07/docs/euro/EUROPEAN_COMPETITIONS_SPEC.md",
-          "\u00a7\u00a71\u201310 (implementation precedence)"
+          "§§1–10 (implementation precedence)"
         ],
         [
           "../reference/web-2026-12-07/web/backend/app/Domain/Football/EuropeanCompetitionScheduler.php",
@@ -1496,10 +1734,17 @@
         "Current reserved dates/group/neutral final paths reconcile to scheduler including European Cup final 13 March; whole season does not settle until all required competition completion checks pass."
       ],
       "fixture": "",
-      "method": "two-leg/group/qualification/schedule golden fixtures",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "Planned",
       "qa_case": "TEST-035",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "two-leg/group/qualification/schedule golden fixtures"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-036",
@@ -1514,7 +1759,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a78"
+          "§8"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1523,14 +1768,21 @@
       ],
       "criteria": [
         "Scouting/Listed/Free Agents share dossier identity, broad/exact filters and canonical position order; available transfer/wage funds and pending commitments appear before action.",
-        "Age 17 versus 18 transfer/list/incoming boundaries are enforced in UI and server; hard rival refusal and direct-competition restrictions are distinguished from negotiable reputation concerns and same-division-only cases.",
+        "Age 17 versus 18 transfer/list/incoming boundaries are enforced in UI and local Swift domain service; hard rival refusal and direct-competition restrictions are distinguished from negotiable reputation concerns and same-division-only cases.",
         "Free agent age27 stronger-than-best refuses talks; equal-to-best at27 and age28 stronger cases do not trigger that restriction; financial/reputation tests still apply and preview conditions revalidate on submission."
       ],
       "fixture": "",
-      "method": "boundary restriction API + app dossiers",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "Planned",
       "qa_case": "TEST-036",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "boundary restriction API + app dossiers"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-037",
@@ -1545,7 +1797,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a78"
+          "§8"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1553,7 +1805,7 @@
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "\u00a75.6"
+          "§5.6"
         ]
       ],
       "criteria": [
@@ -1562,10 +1814,17 @@
         "Identical rejected commands cannot reroll outcomes; too little cash/budget, stale version and lost response cannot partially move squad/ledger or duplicate reservation."
       ],
       "fixture": "",
-      "method": "money/bid API boundaries + integration",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "Planned",
       "qa_case": "TEST-037",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "money/bid API boundaries + integration"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-038",
@@ -1579,7 +1838,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a78"
+          "§8"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1587,7 +1846,7 @@
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "\u00a75.6"
+          "§5.6"
         ]
       ],
       "criteria": [
@@ -1596,10 +1855,17 @@
         "Cancel pending/rejected talks removes negotiation/releases reservation atomically; success signs to eligible main/reserve squad and updates cash/fees/wages/history once; current-cycle confirmation cleanup retains pending talks."
       ],
       "fixture": "",
-      "method": "negotiation API + accessibility/atomicity integration",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "Planned",
       "qa_case": "TEST-038",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "negotiation API + accessibility/atomicity integration"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-039",
@@ -1614,7 +1880,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a7\u00a75,8"
+          "§§5,8"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1627,10 +1893,17 @@
         "Accepted sale removes player/updates fee and ledger once; accepted/rejected confirmations disappear after two market cycles while pending offers never expire from this cleanup; screen visits alone change neither clock."
       ],
       "fixture": "",
-      "method": "cooldown clock/boundary tests + inbox interaction",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "Planned",
       "qa_case": "TEST-039",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "cooldown clock/boundary tests + inbox interaction"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-040",
@@ -1645,7 +1918,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a78"
+          "§8"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1658,10 +1931,17 @@
         "Forecast handles cash-limited and budget-limited cases one player at a time, includes free-agent compensation/cash rules, and never claims the six separate forecasts guarantee simultaneous affordability."
       ],
       "fixture": "",
-      "method": "shortlist capacity/forecast fixtures + saved-state integration",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "Planned",
       "qa_case": "TEST-040",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "shortlist capacity/forecast fixtures + saved-state integration"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-041",
@@ -1676,7 +1956,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a78"
+          "§8"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1689,20 +1969,27 @@
         "Release confirmation shows all remaining weekly-wage compensation plus remaining cash/budget; insufficient funds blocks, success moves player to free agents with one ledger/squad change."
       ],
       "fixture": "",
-      "method": "contract-expiry/release money boundaries + decisions UI",
-      "status": "In progress",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
+      "status": "Planned",
       "qa_case": "TEST-041",
       "evidence": [],
-      "progress": {
-        "checkpoint024": {
-          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
-          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
-          "evidence": [
-            "../qa/native-gui024-journey.md"
-          ],
-          "whole_task_accepted": false
-        }
-      }
+      "historical_hybrid_evidence": {
+        "status": "In progress",
+        "evidence": [],
+        "progress": {
+          "checkpoint024": {
+            "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+            "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3–1, secondaway0–1, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+            "evidence": [
+              "../qa/native-gui024-journey.md"
+            ],
+            "whole_task_accepted": false
+          }
+        },
+        "method": "contract-expiry/release money boundaries + decisions UI"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-042",
@@ -1718,7 +2005,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a79"
+          "§9"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1731,20 +2018,27 @@
         "Weekly cashflow lists income/wages/operating/transaction effects/new balance and wage ceiling/payroll/signed variance; no duplicate income/fee after refresh or repeated Continue."
       ],
       "fixture": "",
-      "method": "integer-money/ledger fixtures + screen reconciliation",
-      "status": "In progress",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
+      "status": "Planned",
       "qa_case": "TEST-042",
       "evidence": [],
-      "progress": {
-        "checkpoint024": {
-          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
-          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
-          "evidence": [
-            "../qa/native-gui024-journey.md"
-          ],
-          "whole_task_accepted": false
-        }
-      }
+      "historical_hybrid_evidence": {
+        "status": "In progress",
+        "evidence": [],
+        "progress": {
+          "checkpoint024": {
+            "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+            "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3–1, secondaway0–1, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+            "evidence": [
+              "../qa/native-gui024-journey.md"
+            ],
+            "whole_task_accepted": false
+          }
+        },
+        "method": "integer-money/ledger fixtures + screen reconciliation"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-043",
@@ -1758,23 +2052,30 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a79"
+          "§9"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "\u00a716.11"
+          "§16.11"
         ]
       ],
       "criteria": [
         "Allocation changes use remaining-season weeks, cannot lower ceiling below payroll or move reserved transfers, and atomically reconcile exact cash/budget figures.",
-        "Exact payroll shortfall\u00d7remainingweeks funding raises ceiling to payroll and debits uncommitted transfer budget once; equal funds succeeds, one minor unit short fails without partial change.",
+        "Exact payroll shortfall×remainingweeks funding raises ceiling to payroll and debits uncommitted transfer budget once; equal funds succeeds, one minor unit short fails without partial change.",
         "Weekly overspend confidence loss reflects amount/patience, listing mitigates rather than erases it and stops when payroll fits; season reset/forced-sale path remains source-authoritative."
       ],
       "fixture": "",
-      "method": "boundary finance/domain tests + integrated budget view",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "Planned",
       "qa_case": "TEST-043",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "boundary finance/domain tests + integrated budget view"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-044",
@@ -1788,7 +2089,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a79"
+          "§9"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1801,10 +2102,17 @@
         "Beyond facility embargo lists senior players and accepts corrective offers until balance recovers; under18s are never listed/sold through intervention and repeated recovery cannot duplicate fees or sales."
       ],
       "fixture": "",
-      "method": "migration/valuation/interest/embargo golden fixtures",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "Planned",
       "qa_case": "TEST-044",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "migration/valuation/interest/embargo golden fixtures"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-045",
@@ -1820,7 +2128,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a79"
+          "§9"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1833,10 +2141,17 @@
         "Unstable-finance review uses source four-to-eight-week interval and profile-dependent support ledger; contribution is labelled possible support rather than guaranteed rescue."
       ],
       "fixture": "",
-      "method": "board/review/dismissal fixtures + evidence UI",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "Planned",
       "qa_case": "TEST-045",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "board/review/dismissal fixtures + evidence UI"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-046",
@@ -1852,7 +2167,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a79"
+          "§9"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1865,10 +2180,17 @@
         "Results/transfers/development/infrastructure reputation and dismissal/jobs/history persist across seasons and clubs; use current job flow, not mandatory old interview stages unless implementation inventory confirms them."
       ],
       "fixture": "",
-      "method": "job/club-change/reputation fixtures + app journey",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "Planned",
       "qa_case": "TEST-046",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "job/club-change/reputation fixtures + app journey"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-047",
@@ -1884,7 +2206,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a7\u00a75,9\u201310"
+          "§§5,9–10"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1897,20 +2219,27 @@
         "Renewals and academy reviews appear together; each offer/release/sign/retain is explicit, queues survive reopen and Continue/timers cannot auto-accept or skip a pending choice."
       ],
       "fixture": "",
-      "method": "appointment/decision-queue interaction + saved-state tests",
-      "status": "In progress",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
+      "status": "Planned",
       "qa_case": "TEST-047",
       "evidence": [],
-      "progress": {
-        "checkpoint024": {
-          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
-          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
-          "evidence": [
-            "../qa/native-gui024-journey.md"
-          ],
-          "whole_task_accepted": false
-        }
-      }
+      "historical_hybrid_evidence": {
+        "status": "In progress",
+        "evidence": [],
+        "progress": {
+          "checkpoint024": {
+            "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+            "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3–1, secondaway0–1, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+            "evidence": [
+              "../qa/native-gui024-journey.md"
+            ],
+            "whole_task_accepted": false
+          }
+        },
+        "method": "appointment/decision-queue interaction + saved-state tests"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-048",
@@ -1925,7 +2254,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a710"
+          "§10"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1933,15 +2262,22 @@
         ]
       ],
       "criteria": [
-        "Invite ages14\u201317 only, up to10 simultaneous trialists, chosen position and one-to-four-match term; boundary cases13/18,11th trialist,0/5 length reject appropriately.",
+        "Invite ages14–17 only, up to10 simultaneous trialists, chosen position and one-to-four-match term; boundary cases13/18,11th trialist,0/5 length reject appropriately.",
         "At most10 contracted under18s, trialists do not occupy25/35 until signing, and after-match/finance review explicitly retain/release/offer; dossier shows skill bars without overall/potential.",
         "Under18 involvement boosts development within hidden potential and cannot exceed Very good before18; reserves stay unselected automatically and release frees youth capacity."
       ],
       "fixture": "",
-      "method": "youth boundary/golden + review integration",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "Planned",
       "qa_case": "TEST-048",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "youth boundary/golden + review integration"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-049",
@@ -1955,7 +2291,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a710"
+          "§10"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1968,10 +2304,17 @@
         "No plan grants automatic retraining or skill bonus; transfer/club-change/season transitions retain only applicable progress and labelled history."
       ],
       "fixture": "",
-      "method": "minute-counter boundaries + plan persistence",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "Planned",
       "qa_case": "TEST-049",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "minute-counter boundaries + plan persistence"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-050",
@@ -1986,7 +2329,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a7\u00a74,10"
+          "§§4,10"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -1995,14 +2338,21 @@
       ],
       "criteria": [
         "Source age/position/potential/involvement development/decline and later keeper peak remain seeded; retirements and AI replacements preserve population/position availability.",
-        "Summer training names weekN, saves before next command, shows saving/completion, free-refreshes state and cannot consume load credit; client/server block friendly while close-season/preseason-weeks.",
+        "Summer training names weekN, saves before next command, shows saving/completion, free-refreshes state and cannot consume load credit; UI and local Swift service block friendly while close-season/preseason-weeks.",
         "After training week1 grouped retirement announcements and contract/wage flags identify retiring players; new-season fitness/confidence vary deterministically with assessment recalculated, rather than all returning fit or preserving prior extremes."
       ],
       "fixture": "",
-      "method": "development/training clock + concurrency/migration tests",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "Planned",
       "qa_case": "TEST-050",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "development/training clock + concurrency/migration tests"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-051",
@@ -2017,11 +2367,11 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a710"
+          "§10"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "\u00a75.9"
+          "§5.9"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -2030,14 +2380,21 @@
       ],
       "criteria": [
         "Expansion requests use source1000-seat blocks, demand/finance/board/commitment validation and clear cost/time/temporary capacity effects before confirmation.",
-        "Construction progresses under current service clock (historical target10\u201315 home matches must be checked in inventory), opens at the appropriate home fixture and updates capacity/revenue/expectations once.",
+        "Construction progresses under current service clock (historical target10–15 home matches must be checked in inventory), opens at the appropriate home fixture and updates capacity/revenue/expectations once.",
         "Infrastructure reputation/history, current project and remaining commitments survive reload; insufficient/reserved money prevents duplicate or unaffordable project."
       ],
       "fixture": "",
-      "method": "request/construction/opening fixtures + ledger/history",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "Planned",
       "qa_case": "TEST-051",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "request/construction/opening fixtures + ledger/history"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-052",
@@ -2056,7 +2413,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a710"
+          "§10"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -2064,7 +2421,7 @@
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "\u00a7\u00a75.8,11.2"
+          "§§5.8,11.2"
         ]
       ],
       "criteria": [
@@ -2073,10 +2430,17 @@
         "Contracts remain match-counted, retained rosters/development/plans/honours remain valid, and new season leads into saved summer training rather than early friendly. Historical bounded-history/counter policies are verified against current services, with mismatches resolved before closure."
       ],
       "fixture": "",
-      "method": "complete-season golden + history/reload integration",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "Planned",
       "qa_case": "TEST-052",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "complete-season golden + history/reload integration"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-053",
@@ -2092,7 +2456,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a711"
+          "§11"
         ],
         [
           "../../native-macos-ios-packaging-migration-plan.md",
@@ -2110,18 +2474,25 @@
       "criteria": [
         "Confirm store territories, product types/IDs, current policy and account association before implementation; record iOS/Mac universal entitlement and Mac distribution decisions with actual costs/limitations. Associate entitlements with the verified app account, not Apple relay/email; distinguish the free once-only500 registration grant from paid products and retain existing balances.",
         "Catalogue preserves50/100 load packs, unlimited loads and reusable chairman unlock identity/cash semantics, with actual store-localized prices/terms rather than hardcoded old Stripe prices.",
-        "Classify restore behavior per consumable/permanent product, account-switch/refund/revoke rules and compatibility with web entitlements; no client callback alone grants goods and no web Stripe redirect is embedded as the native purchase path."
+        "Classify restore behavior per consumable/permanent product, account-switch/refund/revoke rules and compatibility with web entitlements; no unverified UI callback grants goods and no web Stripe redirect is embedded as the native purchase path."
       ],
       "fixture": "",
       "method": "owned product/policy/contract decision review",
       "status": "Planned",
       "qa_case": "TEST-053",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "owned product/policy/contract decision review"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-054",
       "requirement": "REQ-COM-003",
-      "title": "Deliver verified Apple transactions and durable entitlement ledger",
+      "title": "Deliver verified Apple transactions and a local entitlement ledger",
       "owner": "Backend developer",
       "milestone": "M8",
       "dependencies": [
@@ -2132,7 +2503,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a711"
+          "§11"
         ],
         [
           "../../native-macos-ios-packaging-migration-plan.md",
@@ -2140,7 +2511,7 @@
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "\u00a7\u00a79.10\u20139.11 (Apple adapter replaces Stripe)"
+          "§§9.10–9.11 (Apple adapter replaces Stripe)"
         ],
         [
           "apple-sign-in-contract.md",
@@ -2148,15 +2519,22 @@
         ]
       ],
       "criteria": [
-        "Native purchase pending/cancel/failure/completion and interrupted delivery are verified by server transaction contract before one durable ledger/entitlement grant; duplicate/replayed/out-of-order notifications cannot double-grant.",
-        "Refund/revoke/reconcile and correct product-type restore behavior preserve auditable history and account association across restart/account switch; consumable credits are not promised automatic store restoration. Store restore, refund or a returning Apple sign-in must never repeat the500 registration grant or relink another account by email.",
-        "Store test and production environments remain separated; configured actual product/receipt fixtures test wrong product/account/environment and no secret/receipt leaks to diagnostics."
+        "At an explicit optional purchase/restore step, native StoreKit verification precedes a durable local transaction/entitlement grant. Unverified UI callbacks and duplicate/out-of-order transactions cannot grant twice; ordinary gameplay/load/save needs no purchase-service call.",
+        "Refund/revocation/restore rules retain verified local history and account isolation; consumable credits are not promised automatic restoration. Returning sign-in/store restore cannot repeat the local initial 500-credit grant.",
+        "Store test and production environments remain separate; actual product/account/environment fixtures and offline use of previously verified entitlements are tested without secret/receipt leaks."
       ],
       "fixture": "",
-      "method": "store test environment + transaction/ledger fault matrix",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "Planned",
       "qa_case": "TEST-054",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "store test environment + transaction/ledger fault matrix"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-055",
@@ -2171,7 +2549,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a711"
+          "§11"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -2179,7 +2557,7 @@
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "\u00a79.10"
+          "§9.10"
         ],
         [
           "apple-sign-in-contract.md",
@@ -2195,7 +2573,14 @@
       "method": "storefront/purchase/installation integrated cases",
       "status": "Planned",
       "qa_case": "TEST-055",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "storefront/purchase/installation integrated cases"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-056",
@@ -2214,7 +2599,7 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a711"
+          "§11"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
@@ -2222,7 +2607,7 @@
         ],
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "\u00a7\u00a75,10\u201311"
+          "§§5,10–11"
         ],
         [
           "apple-sign-in-contract.md",
@@ -2230,23 +2615,30 @@
         ]
       ],
       "criteria": [
-        "Searchable manual covers every current imported section, adapts click/touch/keyboard/orientation/interruption/account/store wording and honestly states live controls' batch semantics; original copied manual stays byte-identical. Current Apple account/help text states native Apple-only registration, automatic activation,500 starting credits once/no purchase needed, returning-account balance preservation and actual revocation/deletion behavior; imported web approval/password guidance is explicitly platform-superseded.",
+        "Searchable manual covers every current imported section, adapts click/touch/keyboard/orientation/interruption/account/store wording and honestly states live controls' batch semantics; original copied manual stays byte-identical. Current Apple account/help text states native Apple-only registration, automatic activation,500 starting credits once/no purchase needed, local ledger/returning-account balance preservation and offline game/save/load behavior and actual revocation/deletion behavior; imported web approval/password guidance is explicitly platform-superseded.",
         "Displayed guidance matches tested credits, compact results, Club Decisions, youth clocks, spending restrictions and Apple purchase path; no hidden multipliers/IDs/flags/admin secrets are published.",
         "Large text/reduced motion/audio/style preferences and help remain reachable; search/clear/no-results and relevant text-only accessibility paths work."
       ],
       "fixture": "",
       "method": "manual coverage/content checks + accessibility interaction",
-      "status": "In progress",
+      "status": "Planned",
       "qa_case": "TEST-056",
       "evidence": [],
-      "progress": {
-        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
-        "verified_scope": "Complete captured manual copied and availableoffline with reference labels; final Apple session/commerce/control adaptations and actualfull client search/accessibility remain pending.",
-        "evidence": [
-          "../qa/full-game-port-review.md"
-        ],
-        "whole_task_accepted": false
-      }
+      "historical_hybrid_evidence": {
+        "status": "In progress",
+        "evidence": [],
+        "progress": {
+          "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+          "verified_scope": "Complete captured manual copied and availableoffline with reference labels; final Apple session/commerce/control adaptations and actualfull client search/accessibility remain pending.",
+          "evidence": [
+            "../qa/full-game-port-review.md"
+          ],
+          "whole_task_accepted": false
+        },
+        "method": "manual coverage/content checks + accessibility interaction"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-057",
@@ -2268,11 +2660,11 @@
       "sources": [
         [
           "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
-          "\u00a712"
+          "§12"
         ],
         [
           "../The_Gaffer_iOS_Delivery_Plan.md",
-          "\u00a7\u00a73\u20135"
+          "§§3–5"
         ],
         [
           "../../native-macos-ios-packaging-migration-plan.md",
@@ -2280,7 +2672,7 @@
         ]
       ],
       "criteria": [
-        "All visual gallery cases in visual\u00a712 and full functional checklist in delivery\u00a73 execute on the agreed matrix, including smallest phone both orientations, iPad/Mac, keyboard/pointer/VoiceOver, large text and reduced motion.",
+        "All visual gallery cases in visual§12 and full functional checklist in delivery§3 execute on the agreed matrix, including smallest phone both orientations, iPad/Mac, keyboard/pointer/VoiceOver, large text and reduced motion.",
         "Exact token/state/kit/score parity and agreed geometry/timing budgets pass documented comparisons; full match and three consecutive matches meet measured minimum30fps target without progressive leak/thermal failure under agreed protocol.",
         "No inaccessible critical action/clipped command/page overflow remains; defects are reproduced/retested against actual build and no missing hardware run is marked passed."
       ],
@@ -2288,7 +2680,14 @@
       "method": "independent full matrix + galleries/clips/metrics",
       "status": "Planned",
       "qa_case": "TEST-057",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "independent full matrix + galleries/clips/metrics"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-058",
@@ -2303,15 +2702,15 @@
       "sources": [
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "\u00a7\u00a711.1\u201311.2,11.4"
+          "§§11.1–11.2,11.4"
         ],
         [
           "../../native-macos-ios-packaging-migration-plan.md",
-          "\u00a718"
+          "§18"
         ],
         [
           "../The_Gaffer_iOS_Game_Spec.md",
-          "\u00a712"
+          "§12"
         ]
       ],
       "criteria": [
@@ -2323,12 +2722,19 @@
       "method": "long-run/property/golden + corruption injection",
       "status": "Planned",
       "qa_case": "TEST-058",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "long-run/property/golden + corruption injection"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-059",
       "requirement": "REQ-PLAT-007",
-      "title": "Complete security, privacy and support operations",
+      "title": "Complete local-game privacy, integrity and support operations",
       "owner": "Backend developer",
       "milestone": "M9",
       "dependencies": [
@@ -2340,23 +2746,30 @@
       "sources": [
         [
           "../../native-macos-ios-packaging-migration-plan.md",
-          "N8.2\u2013N8.3,N7.1"
+          "N8.2–N8.3,N7.1"
         ],
         [
           "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
-          "\u00a7\u00a79.13\u20139.14,11.4"
+          "§§9.13–9.14,11.4"
         ]
       ],
       "criteria": [
-        "Account/native-auth/commerce/plugin/dependency review has no unresolved critical/high findings; permissions/privacy declarations, data retention/deletion/export and redacted logs match actual behavior.",
-        "Documented backup restore into clean environment, API/store outage/unknown-write support, signing/certificate/reviewer accounts, feature kill/version rollback and diagnostic request IDs are exercised without exposing secrets.",
-        "Existing web admin approval/invite/suspension/audit and user ownership remain regression-safe; native admin UI is out of scope. No production migration or deployment is run merely to complete planning."
+        "Review native identity/purchases, local data isolation, save integrity, dependencies and privacy disclosures; no unresolved critical/high findings in the selected shipped scope.",
+        "Exercise local backup/recovery into a clean environment, interrupted local transactions, signing/reviewer flows and diagnostics. Optional identity/store outages remain separate from offline gameplay; no mandatory cloud or gameplay API is introduced.",
+        "Preserve original web systems without deploying or modifying them for the native port. Define and test supported account deletion/export/reinstall/cross-device recovery before release; do not silently promise unavailable restoration."
       ],
       "fixture": "",
-      "method": "security/privacy review + operational drills in safe environment",
+      "method": "Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.",
       "status": "Planned",
       "qa_case": "TEST-059",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "security/privacy review + operational drills in safe environment"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-060",
@@ -2376,7 +2789,7 @@
         ],
         [
           "../The_Gaffer_Agentic_Development_Team.md",
-          "\u00a7\u00a75\u20137"
+          "§§5–7"
         ]
       ],
       "criteria": [
@@ -2388,7 +2801,14 @@
       "method": "beta/regression + release dossier review",
       "status": "Planned",
       "qa_case": "TEST-060",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "beta/regression + release dossier review"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     },
     {
       "id": "TASK-061",
@@ -2402,11 +2822,11 @@
       "sources": [
         [
           "../../native-macos-ios-packaging-migration-plan.md",
-          "N9.2\u2013N9.3"
+          "N9.2–N9.3"
         ],
         [
           "../The_Gaffer_Agentic_Development_Team.md",
-          "\u00a75 stage6"
+          "§5 stage6"
         ]
       ],
       "criteria": [
@@ -2418,10 +2838,18 @@
       "method": "documented owner decision + release/rollback evidence",
       "status": "Planned",
       "qa_case": "TEST-061",
-      "evidence": []
+      "evidence": [],
+      "historical_hybrid_evidence": {
+        "status": "Planned",
+        "evidence": [],
+        "method": "documented owner decision + release/rollback evidence"
+      },
+      "architecture": "DEC-014 local Swift",
+      "whole_task_accepted": false
     }
   ],
-  "criteria_amendments": [
+  "architecture_decision": "../contracts/local-swift-game-engine.md",
+  "historical_criteria_amendments": [
     {
       "decision": "DEC-012",
       "tasks": [
@@ -2451,9 +2879,223 @@
       "status": "Product decision settled; revised criteria and Apple implementation require independent follow-on QA; historical fingerprints/results preserved"
     }
   ],
-  "progress_checkpoint": {
+  "criteria_amendments": [
+    {
+      "decision": "DEC-014",
+      "reason": "Explicit user correction: all underlying game logic and saves/loads/credits run locally in Swift; PHP is parity oracle only. Stable IDs and business scope retained, remote authority criteria explicitly revised.",
+      "historical_baseline": "history/hybrid-v1/manifest.json",
+      "changes": [
+        {
+          "id": "TASK-004.AC1",
+          "before_sha256": "507db813a22bc58569a06988fada5a23f515b944b173586415f79470f64d1e95",
+          "after_sha256": "dd5851d91b19e74f0633d13374ae0765a52da955ba918373a0621fbb19e00a4c"
+        },
+        {
+          "id": "TASK-004.AC2",
+          "before_sha256": "7341acf14a993800ff23cb741bb9c0dda7ac5bd5de594527444dcdd7aa97a210",
+          "after_sha256": "de2f5c6bc77f71fc06b1106af7138203f3867c24c745a691f9dd5eafc6f1ff12"
+        },
+        {
+          "id": "TASK-004.AC3",
+          "before_sha256": "92e3d63429cd172cdecc2212204b844f9afd583f74b3e2e77c0de604eaf98712",
+          "after_sha256": "78e0fb6c4cbd7edd01c252f0928a9b3bbc32cc56338aec3742a4bc6e59adace3"
+        },
+        {
+          "id": "TASK-009.AC1",
+          "before_sha256": "bce8218df682d41b40808da1efe2bfaafcde3e141d6f45f7b4092c89da0cf9ef",
+          "after_sha256": "d415f5ff1558267ef4bc5a028f8d51dab796ab1f56096b615e760d1780ad5a70"
+        },
+        {
+          "id": "TASK-009.AC2",
+          "before_sha256": "2739b55b35a4e38cdff2c1b93f627e516a8b590b984723235de537d807ee9fee",
+          "after_sha256": "c0f11985f28f9d57184469b82616486bf199b43ee50bcf96b71b53e58c6ece4e"
+        },
+        {
+          "id": "TASK-009.AC3",
+          "before_sha256": "feef78beeed464990b4f0d710085e5356edaed7b3ea1b09304b7d114aaed08e5",
+          "after_sha256": "5af49920494383680b2711a9699562f04a4ab0e60ed06920403210c1603fbcc6"
+        },
+        {
+          "id": "TASK-010.AC1",
+          "before_sha256": "9f2965983b11461fa20f02459901f4475e08e9db1bfee3f1238e1568f7399438",
+          "after_sha256": "b201d2bd5430be003d6d49e2cdada7a047758336143040f614ab80b3f0db388d"
+        },
+        {
+          "id": "TASK-010.AC2",
+          "before_sha256": "e6e0c6fe066ae2f630f446a5d8e634172644700dc7f9ca0c86b5815e634f0777",
+          "after_sha256": "069c505875e753121f49275f33c5169cba6dc23bdb35f837629f80950b0e953c"
+        },
+        {
+          "id": "TASK-010.AC3",
+          "before_sha256": "9e0834208f7e1caa9faea8121decaec4be444b7c7f6d17c1689b64c4f0f962a5",
+          "after_sha256": "d38eb11194aaf8c075c37e4e3420a7c12fabec49829c73fa768d81f7d06cedfa"
+        },
+        {
+          "id": "TASK-011.AC1",
+          "before_sha256": "d640d0eb1c74a9e5b50cbb29c5b5f655bcdcb90ad7ab00089d513205cc336389",
+          "after_sha256": "2e6ef7dcdd63daf9f52f9d6172ce66313dd12ed401c13684b92c13f1ebb03dff"
+        },
+        {
+          "id": "TASK-011.AC2",
+          "before_sha256": "823267ff2d8782b032c874b73a7ca616470cd114132c3436a3770df71f76eb12",
+          "after_sha256": "8923231c7d1fb0284cf5562e0fdd5c213f396223a43d9b45e95fa83498d695af"
+        },
+        {
+          "id": "TASK-011.AC3",
+          "before_sha256": "b319a8b8f76f3a878d9e485fbdf307c7ca3925652e59b54cb8536a3a2d5e54c2",
+          "after_sha256": "c9122aa43ac35281719f65cf419ce0153c057e53e009a6761675f772b8ec9e66"
+        },
+        {
+          "id": "TASK-012.AC1",
+          "before_sha256": "1debc651529da3eb23cf6decfad7cee9771c40f179b884d12952b4088e92e15d",
+          "after_sha256": "f819c47df77a21d7dee4fc5c348c56f2b6de27ed0a013b00a85988c586fcd992"
+        },
+        {
+          "id": "TASK-012.AC2",
+          "before_sha256": "1d1c24f70ed5bc74a0f75ebb7456b602c53577c1b7f05e639e42ce05bc91f1af",
+          "after_sha256": "1381e7dff4f8dbd9ebb1307a07a0ebe2fae56418de47cc77a16607be091ecba7"
+        },
+        {
+          "id": "TASK-012.AC3",
+          "before_sha256": "169863e6b966e21eaf6dcf7119d142641afe94273f227d55ab5acbe7dd460141",
+          "after_sha256": "eb353460e0f57b4d9f37ee0595639df85b02eda9e1e967a39ac836871cddf93f"
+        },
+        {
+          "id": "TASK-013.AC1",
+          "before_sha256": "6d8bae4f0bef084051f4fd9333d302dcb1e92f24ab8b114e62d256bf41813594",
+          "after_sha256": "33c2dab6bd9d0e3a4797c977ff15ca026dad1bf23c9f90bcf148c198712cfd14"
+        },
+        {
+          "id": "TASK-013.AC2",
+          "before_sha256": "331959189cc98d70188b4f235ebf3f3caab506b886b8877c9fac077128b68ff9",
+          "after_sha256": "022694ed42bb121cafee6dff0f0c1e11f3ee3645e5ae104f2d9e40059e239b72"
+        },
+        {
+          "id": "TASK-013.AC3",
+          "before_sha256": "2215f933cbdbb9a29b39e613e27def8c0b78fb3ff1d65e044dfa7acadb911564",
+          "after_sha256": "148df3e3336d57f9f135ef4c26e900425fedab9d96021dcd7ecb46ddd0383db1"
+        },
+        {
+          "id": "TASK-014.AC1",
+          "before_sha256": "c77dc2e68dcaa9903017c33edc3ba7d38725524ba9d4974204a486b7cb91fc47",
+          "after_sha256": "e0bed74873b41a5b6d1b322dc5273c2b1073b4543f97b120bc7e3c01e1fc906f"
+        },
+        {
+          "id": "TASK-014.AC2",
+          "before_sha256": "742a6d8ede95487c87abfe9831c78f7084cb583a07f3b0d8b9decfc388994657",
+          "after_sha256": "5602548fa82ddf729d0aac6b5e9e531b44f2f29fa233fbb744a6b5e1b7bb7015"
+        },
+        {
+          "id": "TASK-014.AC3",
+          "before_sha256": "96e46272949fe06692b6e7b3c36081a8dc6431aff310d0106db08e841bc2076c",
+          "after_sha256": "fcbc272666df53044b8780306db12a2676749a6070ce5730886a72c9769bad4b"
+        },
+        {
+          "id": "TASK-015.AC2",
+          "before_sha256": "f7d8cbae637212126d73b5d7a96139fcdac31b7e707aa8499a59faf082ca29d3",
+          "after_sha256": "787ee7490c41e7e2e57c0f9cb4627e1586e688fbaf9e8f5e63a1bb5ce0b198cf"
+        },
+        {
+          "id": "TASK-019.AC3",
+          "before_sha256": "659d2bef05caffaf42800f4d66d0e152d3bab4d9aa1c0c6d37414aff42bbcbbc",
+          "after_sha256": "da31b7e39274fb2d1808d3d28961de6dde4f587ab7e1309860bcd389697eccc1"
+        },
+        {
+          "id": "TASK-021.AC1",
+          "before_sha256": "48f656776a8e0533dc16e4d5f8a0973b2247dd0fc977624c63df5a4a78f9c83b",
+          "after_sha256": "3029b2e1322728b221fa3e5c02b08622a36f3122f9e416624484ca0d648b4a98"
+        },
+        {
+          "id": "TASK-021.AC2",
+          "before_sha256": "90c8a742b4770f7f58fa69a4855f66f78a24d6a06c3e28dc75eac2307839cf0a",
+          "after_sha256": "93c4e1d1ccfe294a2e297954a0576fb6c2d725adb1069ffa10d8aebc9e2d5998"
+        },
+        {
+          "id": "TASK-021.AC3",
+          "before_sha256": "24b0d2f7b7bf534928a35667f938a5ccea394da0cac7edf6ec5ebf6555f3356b",
+          "after_sha256": "47342f7a37bb15ff38e3a7e774f2a9dfaf27ae377e55c4fc6cbeb1c98aa1dcb3"
+        },
+        {
+          "id": "TASK-031.AC1",
+          "before_sha256": "f578269496e83185f1bf9b78b34d8f40f6c4ccabc2a7148a16b1668c572da703",
+          "after_sha256": "ca6ee76decb7793a19d0774047c84c5657d7bb1217910d0e45565f8037d3b489"
+        },
+        {
+          "id": "TASK-031.AC2",
+          "before_sha256": "32bf5e583992d9be6eca6973440315e6ff099bcf4bb702883a10a7173bde7a4b",
+          "after_sha256": "532aa4141cbfc77c564d87715251be811427711f9610e4769509213b2656e26a"
+        },
+        {
+          "id": "TASK-031.AC3",
+          "before_sha256": "0d4c9bee9026a2131d511ffae6e8c828aaaa72e413abec10b90b2b213a974116",
+          "after_sha256": "7a8a8a1467a6b1f466444df4b783e3d318d1e488d807d03c41db4dfbd198f658"
+        },
+        {
+          "id": "TASK-033.AC3",
+          "before_sha256": "2f7fef42e4293769ebab05167c141fe8ad4d13b42b55055f09fac55ca6ded5cd",
+          "after_sha256": "8efe6979064d3dd3e3919f4a7b73e6b1b365a85c0ee95586e028ff85c504d6e5"
+        },
+        {
+          "id": "TASK-036.AC2",
+          "before_sha256": "d96eaed4fee75c04cc5d6fbf0f06313dc5fc11f59ab782a773b69324da362e08",
+          "after_sha256": "93339bdba4846684ca13d9ce5d4341a90b09e97e9934b65057142fd846634643"
+        },
+        {
+          "id": "TASK-050.AC2",
+          "before_sha256": "ef90bc8347bb7a5955a4dec54efc5f4ece2407df9266ef6f64b156c9688584b5",
+          "after_sha256": "cd1368defb0ad8810cb2a5913a15b1a9fe43212acf45f571ad76f2f2d1527ea8"
+        },
+        {
+          "id": "TASK-053.AC3",
+          "before_sha256": "ce2a83c7a6ce28295189d097ab08585ec8a67dd1a2307929e4e5269d3897c933",
+          "after_sha256": "3804cc19cb0eaf76472ad6299dabf983499b37ab5812ba294ab36899cfd9fccd"
+        },
+        {
+          "id": "TASK-054.AC1",
+          "before_sha256": "f8965f9a6c0219f365a7696974186f2c4b723b6c8060e5595f136fb8796d469a",
+          "after_sha256": "f4a9164284dd90c3c598f079690ba4d7d1638d26c9e5027c02d9999f42d2bbd3"
+        },
+        {
+          "id": "TASK-054.AC2",
+          "before_sha256": "3d437b7b05cfdbe60a892ada2ea2c07afdee89675e1d0a7e6889da0bf0cf2853",
+          "after_sha256": "09dc1fd696e66f0d37795955cbd35a8336abe88caa5e9e8aa02ac76c09625cb5"
+        },
+        {
+          "id": "TASK-054.AC3",
+          "before_sha256": "5ebbfcc4155821fd1b4ac79f2f77b185af6b0c91c4bb99d110b1d718de97f6d7",
+          "after_sha256": "bace0ed0ed7eb60e7a9a1ab800ed29840a2efed1475dc551f319658b26a7010f"
+        },
+        {
+          "id": "TASK-056.AC1",
+          "before_sha256": "60ddfaa191da7f1a276a690c63c24aa014cec13d93c42895a61a0ef49c1a7007",
+          "after_sha256": "5c319e652d0a3daacc02f4faec4c2213cfa16e9fddf74065e02b405accc0731e"
+        },
+        {
+          "id": "TASK-059.AC1",
+          "before_sha256": "a2a721d3c19b18da05ab076fd34272cf54d8cf9367f4ff6908c1708369953236",
+          "after_sha256": "9c74fdd3b0a5f33ea6617b369a9174e4028ec453a7435350197b15ed368c813a"
+        },
+        {
+          "id": "TASK-059.AC2",
+          "before_sha256": "0b6fbc38b33f65ff4480819a7519a9f548f8eec19c6cab50fcf576dc59cf5704",
+          "after_sha256": "87776914f4a1c28a769b4463d2d399ca8738e182f55cf7b29ee870b7981aba8e"
+        },
+        {
+          "id": "TASK-059.AC3",
+          "before_sha256": "aac1fae57aa87a512c27e914cd6e342e31f14e240471d64b0ca5bb86e652ead8",
+          "after_sha256": "524a4cf89984b093b2954d9dab9749ec12b7827f6ecd56c767491bf1f8a55eaa"
+        }
+      ]
+    }
+  ],
+  "historical_progress_checkpoint": {
     "baseline": "3bfcb9999c6f1ca657965cbf80d71dc8c276702d",
     "decision": "DEC-013",
     "note": "Apple sign-in/500-grant requirements supersede prior password/approval task acceptance. Prior bounded transport proofs remain historical evidence only. No whole implementation task accepted."
+  },
+  "progress_checkpoint": {
+    "baseline": "ffaf3fed1622e4e26d3f0f2cfa270bbd74f4a957",
+    "decision": "DEC-014",
+    "note": "No local-engine completion percentage has been scored. Old hybrid classifications/counts remain historical and cannot establish local Swift implementation or acceptance."
   }
 }

@@ -1,0 +1,3 @@
+
+# Preserve captured authored document bytes, including historical Markdown spaces.
+docs/delivery/history/hybrid-v1/*.txt -whitespace

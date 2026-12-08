@@ -1,3 +1,9 @@
+# Current local-engine evidence status
+
+DEC-014 supersedes the hybrid runtime. The [local assignment](local-first-playable-assignment.md) and revised backlog are active; PHP is a parity oracle only. Local Swift implementation/verification is being rebaselined, with no local-engine completion percentage or whole-task acceptance inferred from prototype tests. Existing evidence and defects below retain their original historical scope. First-league transport work has stopped; unaccepted local codec/storage findings remain recorded on their preserved branch.
+
+## Historical hybrid registers
+
 # Delivery status, defects and bounded evidence
 
 **Current product override DEC-013:** native Sign in with Apple only; verified new app accounts are active automatically and receive500 load-game credits once from an atomic server ledger grant. No manual approval or app password flow; existing blocked/deleted identities and balances are preserved. See [Apple sign-in contract and dispatch](apple-sign-in-contract.md). Historical password/approval evidence is reusable infrastructure, not final Apple sign-in acceptance.

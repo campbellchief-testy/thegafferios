@@ -1,0 +1,2459 @@
+{
+  "revision": "1.0",
+  "date": "2026-12-07",
+  "status": "Continuous delivery in progress; criterion-level bounded evidence recorded, no whole implementation task accepted",
+  "source_head": "3b755533297da1ef0e521a8fcea5e05cf6e9a49c",
+  "source_manifest": "../reference/web-2026-12-07/manifest.json",
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "requirement": "REQ-PLAN-001",
+      "title": "Freeze traceability and review acceptance criteria",
+      "owner": "Delivery manager",
+      "milestone": "M0",
+      "dependencies": [],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a7\u00a71\u20133,12"
+        ],
+        [
+          "../The_Gaffer_Agentic_Development_Team.md",
+          "\u00a7\u00a73,6,8"
+        ]
+      ],
+      "criteria": [
+        "Every current game and visual section and every manual subsection appears in requirements.md with requirement/task IDs; historical conflicting or deferred content has an explicit disposition.",
+        "QA records a planning review against this exact backlog revision; unresolved criteria defects are linked and corrected before affected implementation starts.",
+        "Implementation, device verification, QA acceptance and launch approval remain separate statuses; no task is marked Accepted without its required evidence."
+      ],
+      "fixture": "",
+      "method": "independent document/traceability review",
+      "status": "In progress",
+      "qa_case": "TEST-001",
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "Planning criteria/source coverage independently reviewed and committed at27cd7e2; current runtime tasks stay unaccepted. Manager maintains following slice status/evidence.",
+        "evidence": [
+          "qa-planning-review.md"
+        ],
+        "whole_task_accepted": false
+      }
+    },
+    {
+      "id": "TASK-002",
+      "requirement": "REQ-PLAN-002",
+      "title": "Establish source baseline and isolated delivery workspaces",
+      "owner": "Delivery manager",
+      "milestone": "M0",
+      "dependencies": [
+        "TASK-001"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_Agentic_Development_Team.md",
+          "\u00a74"
+        ],
+        [
+          "../The_Gaffer_iOS_Delivery_Plan.md",
+          "P0; \u00a77"
+        ]
+      ],
+      "criteria": [
+        "Record the exact iOS repo baseline and manifest hash, current untracked/dirty files and agreed integration revision before creating any developer checkout; preserve all existing documents.",
+        "Record unique branch/workspace ownership for iOS, backend inspection and QA; confirm target repository before every mutation and prevent concurrent edits to one working tree.",
+        "A clean checkout of the agreed baseline contains the spec and source reference; reviewed integration and rollback instructions are reproducible. No branch or baseline commit is claimed to exist until actually created."
+      ],
+      "fixture": "",
+      "method": "repository inventory and clean-checkout reproduction",
+      "status": "In progress",
+      "qa_case": "TEST-002",
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "Planning baseline committed27cd7e2; isolated iOS/backend/QA branches/workspaces exist, scoped commits integrated. Locked clean builds verified; complete rollback/reproduction closure not claimed.",
+        "evidence": [
+          "coordination.md",
+          "../qa/evidence/clean-full-client-build.json"
+        ],
+        "whole_task_accepted": false
+      }
+    },
+    {
+      "id": "TASK-003",
+      "requirement": "REQ-PLAT-001",
+      "title": "Define support matrix, environments and measured budgets",
+      "owner": "Delivery manager",
+      "milestone": "M0",
+      "dependencies": [
+        "TASK-001"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a71"
+        ],
+        [
+          "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
+          "\u00a7\u00a75,12"
+        ],
+        [
+          "../../native-macos-ios-packaging-migration-plan.md",
+          "N0.1,N0.3,N8.1"
+        ]
+      ],
+      "criteria": [
+        "Record minimum/current OS and physical iPhone/iPad/Mac coverage, owner/access for each device, staging and signing accounts, and a gap for each unavailable resource; no invented device availability.",
+        "QA approves a runnable matrix covering widths 320/375/390/430/768/1024/1440 CSS px, both phone orientations, large text, reduced motion, VoiceOver and Mac keyboard/pointer; layout widths do not imply an OS support promise.",
+        "Record measurement procedures and pass/fail budgets before the shell decision: stable 30fps minimum-device target, exact tokens, proposed 2-logical-pixel static geometry tolerance and one-frame fixed-event scheduling tolerance; benchmark startup/memory/payload/API without claiming old targets measured."
+      ],
+      "fixture": "",
+      "method": "matrix/measurement-protocol review; later device runs",
+      "status": "In progress",
+      "qa_case": "TEST-003",
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "XcodeBeta SDKs/directcompile and one foundation Mac project/runtime smoke confirmed; supportmatrix/signing/iOS runtime/physical devices/budgets remain open.",
+        "evidence": [
+          "../qa/evidence/coordinator-native-mac-smoke.json",
+          "../qa/full-game-port-review.md"
+        ],
+        "whole_task_accepted": false
+      }
+    },
+    {
+      "id": "TASK-004",
+      "requirement": "REQ-API-001",
+      "title": "Inventory and agree Apple API/authority contracts",
+      "owner": "Backend developer",
+      "milestone": "M0",
+      "dependencies": [
+        "TASK-001"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a7\u00a72,7,11"
+        ],
+        [
+          "../../native-macos-ios-packaging-migration-plan.md",
+          "N1.3,N3.3"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
+          "\u00a7\u00a79.2.4,9.12"
+        ]
+      ],
+      "criteria": [
+        "For every player command/read model, record actual captured route, request/response schema, validation/authorization/conflict/maintenance/timeout behavior and whether idempotency/outcome lookup exists or needs a scoped change; do not substitute hypothetical routes from the old web spec.",
+        "iOS and backend owners agree contract examples for auth, library/load/refresh, career versions, match reports, post-match accounts and live-management replay updates before dependent implementation.",
+        "Identify live-web gaps with proposed files/tests/compatibility impact; this initial assignment is inspection/contracts only and does not mutate or deploy the live web repo."
+      ],
+      "fixture": "",
+      "method": "contract inventory review against captured OpenAPI/routes/services",
+      "status": "In progress",
+      "qa_case": "TEST-004",
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "35-operation / 44-source-hash inventory and eight omitted contracts delivered; isolatedfab2691 typed nullable/map correction verified26 cases / 184 assertions plus 7 compiler cases. Match input drift actively being corrected separately; nativebridge/completecontract gates open. Follow-on actual MatchInput contract correction committed isolated backend 1dd1828: coordinator ran 56 tests / 757 assertions and 10 compiler cases; existing runtime paths unchanged. Native match submission remains unverified.",
+        "evidence": [
+          "../contracts/README.md",
+          "../qa/api-contracts-003-review.md"
+        ],
+        "whole_task_accepted": false
+      }
+    },
+    {
+      "id": "TASK-005",
+      "requirement": "REQ-API-002",
+      "title": "Prepare deterministic parity and failure fixtures",
+      "owner": "Backend developer",
+      "milestone": "M0",
+      "dependencies": [
+        "TASK-004"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a7\u00a74\u201311"
+        ],
+        [
+          "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
+          "\u00a712"
+        ],
+        [
+          "../The_Gaffer_iOS_Delivery_Plan.md",
+          "\u00a7\u00a73\u20135"
+        ]
+      ],
+      "criteria": [
+        "Provide versioned, non-production fixtures with source snapshot/seed/engine/report/action identities and expected score, ledger, career version and credit effects; no credentials or real user saves in evidence.",
+        "Fixture catalogue covers happy friendly, managed/opponent injury and used-up substitutions, each penalty miss type, goal celebration, old report, stale/unknown write, pending Club Decisions, transfer boundaries, European tie/groups and season rollover.",
+        "QA can reset and replay each fixture without altering the original web reference or sharing a mutable career between agents."
+      ],
+      "fixture": "",
+      "method": "fixture-schema/assertion review and reproducible reset instructions",
+      "status": "In progress",
+      "qa_case": "TEST-005",
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "14 reports (12 source-generated and 2 derived compatibility), deterministic regeneration/provenance independently reviewed. Real career/ledger/decision/failure fixtures remain pending.",
+        "evidence": [
+          "../qa/expanded-fixture-review.md",
+          "../contracts/README.md"
+        ],
+        "whole_task_accepted": false
+      }
+    },
+    {
+      "id": "TASK-006",
+      "requirement": "REQ-VIS-001",
+      "title": "Implement green terminal primitives and screen states",
+      "owner": "iOS developer",
+      "milestone": "M1",
+      "dependencies": [
+        "TASK-002",
+        "TASK-003"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
+          "\u00a7\u00a71\u20134"
+        ],
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a73"
+        ]
+      ],
+      "criteria": [
+        "Computed game tokens equal all nine values in visual \u00a72, with Courier New/monospace 15px/1.4 reference styling, square controls, numbered panel titles, gold Continue and visible gold focus; starter-theme black text never appears on green panels.",
+        "Save-room/Office/table/dossier/dialog examples match the specified composition at review widths; no clipped heading or page overflow, and loading/empty/error/pending/completed/stale states have labelled content.",
+        "Capture matched static reference/Apple images with identical content and logical viewport; document safe-area/font differences rather than masking missing elements."
+      ],
+      "fixture": "",
+      "method": "component checks + matched images + keyboard/VoiceOver review",
+      "status": "In progress",
+      "qa_case": "TEST-006",
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "Exact green source/foundation and full PlayerGame source port committed, 191 checks and build pass, narrow earlier-foundation browser subset observed. Full targetgallery/geometry/input matrix remains open.",
+        "evidence": [
+          "../qa/first-foundation-review.md",
+          "../qa/full-game-port-review.md"
+        ],
+        "whole_task_accepted": false
+      }
+    },
+    {
+      "id": "TASK-007",
+      "requirement": "REQ-PLAT-002",
+      "title": "Create portable navigation, storage and platform adapters",
+      "owner": "iOS developer",
+      "milestone": "M1",
+      "dependencies": [
+        "TASK-002",
+        "TASK-004",
+        "TASK-006"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a7\u00a71,3,11"
+        ],
+        [
+          "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
+          "\u00a7\u00a75,11"
+        ],
+        [
+          "../../native-macos-ios-packaging-migration-plan.md",
+          "N1.1,N1.2,N1.5"
+        ]
+      ],
+      "criteria": [
+        "Platform boundaries own credentials, ordinary preferences/cache, lifecycle, links and diagnostics; schema-versioned presentation state cannot become a source of scores, money or career authority.",
+        "All menu and modal routes restore safely; Back/Escape close/return without discarding accepted results, destructive actions have explicit confirmation, and all critical flows work without drag or hover.",
+        "Keyboard-open/orientation/safe-area tests keep Continue and modal actions reachable; dialogs restore focus; local cleanup removes user-specific data on account switch."
+      ],
+      "fixture": "",
+      "method": "automated + integration; manual/device evidence where the criterion involves presentation or platform behavior",
+      "status": "In progress",
+      "qa_case": "TEST-007",
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "Typed API transport with numeric-ID and explicit recovery lock corrected/verified; full source port is fail-closed/read-only. Native sessionbroker in progress, full lifecycle/route/securestorage behavior not accepted.",
+        "evidence": [
+          "../qa/transport-review.md",
+          "../qa/full-game-port-review.md",
+          "../qa/session-004-checkset.md"
+        ],
+        "whole_task_accepted": false,
+        "checkpoint025": {
+          "verified_scope": "Actual Foundation pending-match proof003:6executables3SIGKILL100relaycalls,onephysicalattempt each/0-or-1forward,samekey/no retry,latestexplicitack/freecompact499. Independent source/evidence audit, not installed-app pending/Keychainfault/device/fullvariant acceptance.",
+          "evidence": [
+            "../qa/pending-match021-http-proof.md",
+            "../qa/pending-match021-actual-independent-review.md"
+          ],
+          "whole_task_accepted": false
+        }
+      }
+    },
+    {
+      "id": "TASK-008",
+      "requirement": "REQ-PLAT-003",
+      "title": "Prove the real retro match in candidate Apple shells",
+      "owner": "iOS developer",
+      "milestone": "M1",
+      "dependencies": [
+        "TASK-003",
+        "TASK-005",
+        "TASK-006",
+        "TASK-007"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Delivery_Plan.md",
+          "P2"
+        ],
+        [
+          "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
+          "\u00a7\u00a76\u201312"
+        ],
+        [
+          "../../native-macos-ios-packaging-migration-plan.md",
+          "N2.1\u2013N2.3"
+        ]
+      ],
+      "criteria": [
+        "Run the same immutable report in a unified-shell candidate and fallback where required; show actual 22-player retro pitch, goal/net/celebration, each penalty outcome, sound, controls and reduced motion, not a boot-only or static mock.",
+        "Physical-device evidence records OS/build/settings, frame pacing across a full match and three consecutive matches, memory/thermal/audio/lifecycle behavior, VoiceOver and Mac keyboard/resize; unavailable hardware leaves its gate open.",
+        "From a clean checkout produce reproducible development builds and record secure-storage, purchase-bridge test feasibility, plugin ownership and signing constraints; no real purchase or release is implied."
+      ],
+      "fixture": "",
+      "method": "candidate-build comparison + physical-device clips/metrics",
+      "status": "In progress",
+      "qa_case": "TEST-008",
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "Actual renderer and minimal WebKit foundation Mac project built/ran by coordinator. Full source port built but its runtime/native checks are not inferred; iOS/device/candidatecomparison/purchase proof remain open.",
+        "evidence": [
+          "../qa/evidence/coordinator-native-mac-smoke.json",
+          "../qa/full-game-port-review.md"
+        ],
+        "whole_task_accepted": false
+      }
+    },
+    {
+      "id": "TASK-009",
+      "requirement": "REQ-PLAN-003",
+      "title": "Select shell and record architecture/remaining blockers",
+      "owner": "Delivery manager",
+      "milestone": "M1",
+      "dependencies": [
+        "TASK-008"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a71"
+        ],
+        [
+          "../The_Gaffer_iOS_Delivery_Plan.md",
+          "P2"
+        ],
+        [
+          "../../native-macos-ios-packaging-migration-plan.md",
+          "N2.4"
+        ]
+      ],
+      "criteria": [
+        "Publish a comparison using the recorded performance, lifecycle, accessibility, plugin/native-code burden and clean-build results, with explicit failures and missing evidence.",
+        "Select a reuse-first route only when its gates pass; a rewrite, dropped Apple target, changed promised game or material cost requires a product-owner decision rather than silent fallback.",
+        "Record chosen architecture, support matrix and remaining actions in DEC-002/DEC-003; current planning docs do not assert either decision is closed."
+      ],
+      "fixture": "",
+      "method": "QA evidence review + decision record",
+      "status": "Planned",
+      "qa_case": "TEST-009",
+      "evidence": []
+    },
+    {
+      "id": "TASK-010",
+      "requirement": "REQ-API-003",
+      "title": "Implement verified Apple accounts, automatic activation and secure sessions",
+      "owner": "Backend developer",
+      "milestone": "M2",
+      "dependencies": [
+        "TASK-004",
+        "TASK-009"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a711"
+        ],
+        [
+          "../../native-macos-ios-packaging-migration-plan.md",
+          "N3.1,N8.2"
+        ],
+        [
+          "apple-sign-in-contract.md",
+          "DEC-013; APPLE-AUTH-014"
+        ]
+      ],
+      "criteria": [
+        "Native registration/sign-in uses server-verified Sign in with Apple: validate trusted signature/key/algorithm, issuer, configured audience, time, one-use challenge/state/nonce and authorization code; bind a unique verified issuer/subject, never email. A genuinely new eligible app identity is active immediately without manual approval, with account/wallet and one authoritative +500 registration ledger grant committed atomically; no session before commit. Missing name/email or private relay is supported without fabricated profile/password. Existing banned/suspended/rejected/deleted identities cannot be reactivated/recreated; owner isolation covers careers, snapshots, wallet, orders and entitlements.",
+        "Reuse an agreed private native app-session/CSRF contract after Apple exchange; Keychain-backed app credentials and server-only Apple signing/refresh secrets never enter JS/logs/ordinary storage. Restore validates app identity and Apple credential state; expiry, suspension, revocation, deletion and account switch invalidate access and stale replies without clearing unresolved domain journals. Invalid/cancelled/unknown Apple authorization never fabricates login or automatically repeats an exchange.",
+        "Original web password/approval/CSRF behavior remains compatible. Duplicate/concurrent callback or fresh sign-in/reinstall/device change yields one account and one500 grant; grant/identity failure rolls back, existing balances are unchanged and no retroactive grant occurs. Tests cover replay/code reuse, wrong claims/nonce, email collision/no auto-link, unavailable verification, session rotation/revocation and500\u2192499 ordinary-load/free-refresh invariants. Backend changes require a named isolated scope; controlled password/stub proofs are not actual Apple/provider/Keychain acceptance."
+      ],
+      "fixture": "APPLE014 new/returning/blocked/deleted subject, relay/missing-profile, duplicate/concurrent callback, rolled-back grant, native cancel/revoke, existing web compatibility",
+      "method": "server identity/replay/atomic ledger matrix + native AuthenticationServices/Keychain/current-target verification",
+      "status": "In progress",
+      "qa_case": "TEST-010",
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "3bfcb9999c6f1ca657965cbf80d71dc8c276702d",
+        "verified_scope": "Prior cookie/CSRF/native journal/wire proofs remain reusable test infrastructure. DEC013 supersedes final password/approval sign-in; Apple provider/native autoactivation/500 grant implementation and acceptance remain open.",
+        "evidence": [
+          "../qa/session-004-http-review.md",
+          "../qa/native-load-wire-review.md"
+        ],
+        "whole_task_accepted": false
+      }
+    },
+    {
+      "id": "TASK-011",
+      "requirement": "REQ-PLAT-004",
+      "title": "Deliver native Sign in with Apple and account lifecycle",
+      "owner": "iOS developer",
+      "milestone": "M2",
+      "dependencies": [
+        "TASK-007",
+        "TASK-010"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a711"
+        ],
+        [
+          "../../native-macos-ios-packaging-migration-plan.md",
+          "N3.2,N7.1"
+        ],
+        [
+          "apple-sign-in-contract.md",
+          "DEC-013; APPLE-AUTH-014"
+        ]
+      ],
+      "criteria": [
+        "The shipped app uses native AuthenticationServices Sign in with Apple with supported system button/presentation on iPhone/iPad/Mac; no app email/password signup, invitation, approval wait, email-verification or password-reset detour. A new server-verified eligible account reaches its owned library immediately with fresh authoritative500-credit wallet; returning account keeps its balance. Nonce/state are native-bound, cancellation before exchange creates no account/session/credits; failed/replayed authorization creates no grant, late callbacks cannot hydrate a different account and an unknown dispatched exchange stays explicitly unresolved and codes/tokens never enter WebKit.",
+        "Restore, sign-out, Apple credential revoked/notFound/account-change, in-app account deletion initiation/confirmation/status, privacy/data-export access and supported incoming links have explicit safe outcomes. Server Apple token revocation and app-session invalidation are verified; deletion is not stalled indefinitely by a remote revoke failure, deleted subjects cannot silently resurrect or repeat the grant. Unknown/malicious/expired/replayed links cannot execute a command; any retained browser fallback is account-safe.",
+        "Actual current-target Keychain/process-relaunch and native Apple authorization evidence verifies account/epoch transitions, no prior career/entitlement cache or stale callback hydration, no secret-bearing link/token logging, and correct handling of relay/absent email/name without email-based linking. Original web flows stay intact; historical password fixture or policy mocks do not close the Apple/device/Keychain gates."
+      ],
+      "fixture": "APPLE014 native authorization/cancel/unknown/revoke/delete/account-switch and actual signed-target matrix",
+      "method": "native Apple provider + account lifecycle/link matrix, current-target Keychain/process/device verification",
+      "status": "In progress",
+      "qa_case": "TEST-011",
+      "evidence": []
+    },
+    {
+      "id": "TASK-012",
+      "requirement": "REQ-API-004",
+      "title": "Handle versions, maintenance and API compatibility",
+      "owner": "Backend developer",
+      "milestone": "M2",
+      "dependencies": [
+        "TASK-004",
+        "TASK-009"
+      ],
+      "sources": [
+        [
+          "../../native-macos-ios-packaging-migration-plan.md",
+          "N1.3,N3.3"
+        ],
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a7\u00a72,11"
+        ]
+      ],
+      "criteria": [
+        "Native requests identify platform/client version under an agreed contract; minimum/recommended-version, maintenance and feature-disabled responses have deterministic test fixtures.",
+        "Stale expected career versions reject without partial mutation and return enough safe information for refresh; older supported app contracts remain compatible across a test deployment.",
+        "iOS displays actionable maintenance/update/conflict states without losing accepted results or retrying an unconfirmed mutation."
+      ],
+      "fixture": "",
+      "method": "contract/compatibility integration matrix",
+      "status": "Planned",
+      "qa_case": "TEST-012",
+      "evidence": []
+    },
+    {
+      "id": "TASK-013",
+      "requirement": "REQ-API-005",
+      "title": "Enforce single-command and unknown-outcome recovery",
+      "owner": "iOS developer",
+      "milestone": "M2",
+      "dependencies": [
+        "TASK-007",
+        "TASK-010",
+        "TASK-012"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a7\u00a73,5,11"
+        ],
+        [
+          "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
+          "\u00a711"
+        ],
+        [
+          "../The_Gaffer_iOS_Delivery_Plan.md",
+          "\u00a75"
+        ]
+      ],
+      "criteria": [
+        "Repeated taps and retries cannot duplicate match settlement, transfer/contract/finance/training changes, debit or entitlement; controls show operation-specific pending/completed feedback.",
+        "Inject a lost response after server commit: further mutations block, Refresh Saved Career reads the authoritative saved version without resubmitting the prior action or consuming a load credit, and the UI reconciles the actual result.",
+        "Inject failure before commit and stale conflict: no partial squad/ledger/version advance; a deliberate retry is permitted only after outcome reconciliation. Cancelled/timeout requests never imply rollback of a server commit."
+      ],
+      "fixture": "",
+      "method": "fault-injection API + app integration",
+      "status": "In progress",
+      "qa_case": "TEST-013",
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "43 transport fault tests (89 combined attransportcommit) verify explicit recoverylock; freeGET alone doesnot acknowledge unknown command. All careerwrites remain disabled; realledger/command/processdeath reconciliation not proved.",
+        "evidence": [
+          "../qa/transport-review.md",
+          "../qa/full-game-port-review.md"
+        ],
+        "whole_task_accepted": false,
+        "checkpoint024": {
+          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+          "evidence": [
+            "../qa/native-gui024-journey.md"
+          ],
+          "whole_task_accepted": false
+        },
+        "checkpoint025": {
+          "verified_scope": "Actual Foundation pending-match proof003:6executables3SIGKILL100relaycalls,onephysicalattempt each/0-or-1forward,samekey/no retry,latestexplicitack/freecompact499. Independent source/evidence audit, not installed-app pending/Keychainfault/device/fullvariant acceptance.",
+          "evidence": [
+            "../qa/pending-match021-http-proof.md",
+            "../qa/pending-match021-actual-independent-review.md"
+          ],
+          "whole_task_accepted": false
+        },
+        "checkpoint026": {
+          "source": "609d5fb63ffd5b6e26cf0f32bae9d8147999fd63",
+          "verified_scope": "ThirdHTTP133calls independentlyaudited; nativefixture-backed50+135 andclient88+10/reprofixture independentQA integrated. ActualthirdnativeFoundationHTTP/watchedUI and fullvariant/device/provider/widerfamily gates remain open.",
+          "evidence": [
+            "../qa/third-friendly020-http-independent-review.md",
+            "../qa/third-friendly020-native-independent-review.md",
+            "../qa/third-friendly020-client-independent-review.md"
+          ],
+          "whole_task_accepted": false
+        }
+      }
+    },
+    {
+      "id": "TASK-014",
+      "requirement": "REQ-COM-001",
+      "title": "Deliver private save library and credit-correct saves",
+      "owner": "iOS developer",
+      "milestone": "M2",
+      "dependencies": [
+        "TASK-010",
+        "TASK-013"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a711"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "Starting and Saving"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
+          "\u00a716.1 (current precedence applies)"
+        ],
+        [
+          "apple-sign-in-contract.md",
+          "DEC-013; APPLE-AUTH-014"
+        ]
+      ],
+      "criteria": [
+        "List/create/load/delete only owned careers; deletion needs in-app confirmation and never exposes another account's identifiers; last saved/play time and failure/retry states are visible.",
+        "New eligible Apple app registration receives500 load-game credits once through the server account/wallet/grant transaction; no purchase is needed to begin, existing balances are not reset and no implicit retroactive grant applies. Fresh new wallet is500; first successful ordinary limited load is499, unless unlimited applies. Zero-credit/unlimited cases follow current services; autosave/manual save/free saved-state refresh/training do not consume load credits.",
+        "Duplicate/concurrent registration callbacks, returning sign-in/reinstall/device change and failed grant cannot multiply or partially commit the500 allocation. Failed/duplicate/unknown loads do not double-debit; use attributable operation receipts rather than balance inference. Corrupted/newest or migrated-save fixtures retain supported recovery and schema/data version rather than overwriting a good save."
+      ],
+      "fixture": "",
+      "method": "ledger assertions + save/recovery integration",
+      "status": "In progress",
+      "qa_case": "TEST-014",
+      "evidence": [],
+      "progress": {
+        "checkpoint024": {
+          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+          "evidence": [
+            "../qa/native-gui024-journey.md"
+          ],
+          "whole_task_accepted": false
+        }
+      }
+    },
+    {
+      "id": "TASK-015",
+      "requirement": "REQ-GAME-001",
+      "title": "Create careers using the complete current football world",
+      "owner": "iOS developer",
+      "milestone": "M2",
+      "dependencies": [
+        "TASK-005",
+        "TASK-014"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a74"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "Starting a career"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
+          "\u00a7\u00a73,16.4"
+        ]
+      ],
+      "criteria": [
+        "Quick Start deterministically chooses a Premier club; Choose Club exposes only playable England/Europe divisions including Euro Super League, with names and reputation, not internal IDs.",
+        "New state starts Season 1 Week 1 with current imported identities, squads, seed/data versions, managers/chairmen, club strips, opening budgets and four friendlies; no independent iOS world generation changes these values.",
+        "Initial world has exactly16 clubs in each of Premier League, Championship, League One, League Two and Euro Super League (80 playable), matching captured next-world-v1.json/WorldFactory. Current SeasonMovement/SeasonEngine, not historical20/24 counts, control movement; non-playable countries do not become new leagues and world resources remain checksum/version bound."
+      ],
+      "fixture": "",
+      "method": "fixed-seed API/read-model fixtures + creation journey",
+      "status": "Planned",
+      "qa_case": "TEST-015",
+      "evidence": []
+    },
+    {
+      "id": "TASK-016",
+      "requirement": "REQ-GAME-002",
+      "title": "Deliver Office and exact Continue routing",
+      "owner": "iOS developer",
+      "milestone": "M2",
+      "dependencies": [
+        "TASK-013",
+        "TASK-015"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a7\u00a73,5"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "The Manager's Office"
+        ]
+      ],
+      "criteria": [
+        "Office shows next fixture/action, tactical/formation/team-value summary, unit labels, cash/available transfers/overdraft and job/retirement inbox context.",
+        "With competing fixture queues, Continue prioritizes explicit job offer, unemployed approach, unemployed week, incoming transfers, combined renewals/academy reviews, personal talks, summer training then fixture; each fixture case names destination before acting.",
+        "Employed unsolicited approaches do not interrupt Continue; no decision timer silently accepts offers/renewals/trialist choices, and navigation cannot issue conflicting commands while saving."
+      ],
+      "fixture": "",
+      "method": "table-driven routing cases + integration",
+      "status": "Planned",
+      "qa_case": "TEST-016",
+      "evidence": []
+    },
+    {
+      "id": "TASK-017",
+      "requirement": "REQ-GAME-003",
+      "title": "Deliver squad dossiers and protected qualitative knowledge",
+      "owner": "iOS developer",
+      "milestone": "M2",
+      "dependencies": [
+        "TASK-015",
+        "TASK-006"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a76"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "Players and Ratings"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
+          "\u00a7\u00a76.3\u20136.4,16.3,16.5,16.7"
+        ]
+      ],
+      "criteria": [
+        "Ability/skill words use exactly None/Terrible/Bad/Not bad/Good/Very good/Excellent/Superb/Supremo/Ace; suitability uses Natural/Accomplished/Competent/Makeshift/Unsuitable; no raw ratings/potential/IDs/protected flags appear in visible or accessible copy.",
+        "Squad/dossier shows position, age, transfer value, fitness/injury/suspension, confidence/form, contract and full named skill bars, including specialist penalty/free-kick/keeper skills; broad/exact filters and canonical position/name ordering work.",
+        "Reopening a profile does not reroll assessment; current confidence and elite valuation fixtures yield the same saved assessment/value across web and Apple, and missing display names use public fallback wording rather than Club {id}."
+      ],
+      "fixture": "",
+      "method": "read-model/snapshot assertions + dossier accessibility",
+      "status": "Planned",
+      "qa_case": "TEST-017",
+      "evidence": []
+    },
+    {
+      "id": "TASK-018",
+      "requirement": "REQ-GAME-004",
+      "title": "Deliver exact-slot XI/bench selection on touch and pointer",
+      "owner": "iOS developer",
+      "milestone": "M2",
+      "dependencies": [
+        "TASK-017",
+        "TASK-007"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a76"
+        ],
+        [
+          "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
+          "\u00a7\u00a74\u20135"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "Building the eleven"
+        ]
+      ],
+      "criteria": [
+        "Player-then-shirt and shirt-then-player produce the same assignment; selection guide/fit text and Cancel Selection reflect state; bench assignment remains player-first; opening Details alone never changes XI.",
+        "Pointer drag swaps exact shirt/bench slots; non-drag keyboard/touch alternatives give the same result; starter and bench never duplicate; eleven distinct available starters/GK constraints block invalid kick-off with named cause.",
+        "Five bench places exist; empty bench/severe non-GK mismatches yield advice rather than blocking an otherwise valid XI; injured/suspended/reserve players are excluded and assigned role labels remain visible."
+      ],
+      "fixture": "",
+      "method": "interaction matrix + lineup validation fixtures",
+      "status": "Planned",
+      "qa_case": "TEST-018",
+      "evidence": []
+    },
+    {
+      "id": "TASK-019",
+      "requirement": "REQ-GAME-005",
+      "title": "Preserve formations, seven tactics and deterministic coherence",
+      "owner": "Backend developer",
+      "milestone": "M2",
+      "dependencies": [
+        "TASK-004",
+        "TASK-018"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a7\u00a76\u20137"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "Formations and tactics"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
+          "\u00a75.4"
+        ]
+      ],
+      "criteria": [
+        "Every captured FormationName ID/slot is retained, including all CF/DM/AM/diamond/winger and back-five variants; paired ST/CF and CM\u2194AM/DM suitability follows source without changing natural position.",
+        "Team instructions preserve all seven paired keys and personal inherit/override values; confirmed submission matches UI and does not expose hidden numeric modifiers.",
+        "Identical seed/input reproduces the tactical profile/result; passive 3-4-3 versus supported sample, lone-CF long service, incompatible line/press/offside and back-five cases retain current deterministic coherence effects; no independent iOS simulation."
+      ],
+      "fixture": "",
+      "method": "shared fixed-seed domain tests + submitted-contract comparison",
+      "status": "Planned",
+      "qa_case": "TEST-019",
+      "evidence": []
+    },
+    {
+      "id": "TASK-020",
+      "requirement": "REQ-GAME-006",
+      "title": "Deliver assistant selection explanations and durable drafts",
+      "owner": "iOS developer",
+      "milestone": "M2",
+      "dependencies": [
+        "TASK-018",
+        "TASK-019"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a76"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "Assistant Team Advice; Formations and tactics"
+        ]
+      ],
+      "criteria": [
+        "Assistant selects eleven unique eligible starters plus balanced five-player cover including keeper where available, weighing actual current fitness/role/skill logic; player can edit any choice.",
+        "Why the Assistant Chose This XI shows role/fitness/skill with strongest alternatives and warnings for readiness/confidence/overconfidence; advice is not presented as guaranteed truth.",
+        "Save Draft restores formation, XI/bench as supported, seven instructions and personal overrides on the intended career/device; account/career switch cannot leak another draft."
+      ],
+      "fixture": "",
+      "method": "assistant fixtures + save/reopen interaction",
+      "status": "Planned",
+      "qa_case": "TEST-020",
+      "evidence": []
+    },
+    {
+      "id": "TASK-021",
+      "requirement": "REQ-API-006",
+      "title": "Integrate authoritative match submission and report contract",
+      "owner": "Backend developer",
+      "milestone": "M2",
+      "dependencies": [
+        "TASK-013",
+        "TASK-019"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a77"
+        ],
+        [
+          "../../native-macos-ios-packaging-migration-plan.md",
+          "N6.1"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "The match viewer"
+        ]
+      ],
+      "criteria": [
+        "Same seed/version/pre-match command yields the same result and final seed for Full Text and Instant; outcome is committed before replay and cannot be supplied by client.",
+        "Report/event/frame schema retains stable action/player identities, packed/unpacked frames, resolved kits/stadium, timeline/statistics, ordinary score and separate shootout score; accepted goal events reconcile to ordinary score.",
+        "Old reports without newer frame/identity fields use readable deterministic fallback; malformed/unowned/stale fixture commands fail without settlement. Contract fixtures include both new/old versions."
+      ],
+      "fixture": "",
+      "method": "API/golden report and authority tests",
+      "status": "In progress",
+      "qa_case": "TEST-021",
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "Actualengine/report/publicprojection exercised by14fixtures; real PlayMatchInput schema drift currently isolatedfix. No native submission or real saved-career / credit / settlement equivalence acceptance. Follow-on actual MatchInput contract correction committed isolated backend 1dd1828: coordinator ran 56 tests / 757 assertions and 10 compiler cases; existing runtime paths unchanged. Native match submission remains unverified.",
+        "evidence": [
+          "../qa/expanded-fixture-review.md",
+          "../contracts/native-gaps.md"
+        ],
+        "whole_task_accepted": false,
+        "checkpoint024": {
+          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+          "evidence": [
+            "../qa/native-gui024-journey.md"
+          ],
+          "whole_task_accepted": false
+        },
+        "checkpoint025": {
+          "verified_scope": "Actual Foundation pending-match proof003:6executables3SIGKILL100relaycalls,onephysicalattempt each/0-or-1forward,samekey/no retry,latestexplicitack/freecompact499. Independent source/evidence audit, not installed-app pending/Keychainfault/device/fullvariant acceptance.",
+          "evidence": [
+            "../qa/pending-match021-http-proof.md",
+            "../qa/pending-match021-actual-independent-review.md"
+          ],
+          "whole_task_accepted": false
+        },
+        "checkpoint026": {
+          "source": "609d5fb63ffd5b6e26cf0f32bae9d8147999fd63",
+          "verified_scope": "ThirdHTTP133calls independentlyaudited; nativefixture-backed50+135 andclient88+10/reprofixture independentQA integrated. ActualthirdnativeFoundationHTTP/watchedUI and fullvariant/device/provider/widerfamily gates remain open.",
+          "evidence": [
+            "../qa/third-friendly020-http-independent-review.md",
+            "../qa/third-friendly020-native-independent-review.md",
+            "../qa/third-friendly020-client-independent-review.md"
+          ],
+          "whole_task_accepted": false
+        }
+      }
+    },
+    {
+      "id": "TASK-022",
+      "requirement": "REQ-VIS-002",
+      "title": "Deliver pitch, stadium variants and whole/follow cameras",
+      "owner": "iOS developer",
+      "milestone": "M3",
+      "dependencies": [
+        "TASK-008",
+        "TASK-021"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
+          "\u00a76"
+        ],
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a77"
+        ]
+      ],
+      "criteria": [
+        "Day/night small/medium/large stadiums use report capacity/variant and stable 1\u20133 fallback; gold frame, stands/crowds/roofs/aisles/lights, markings/nets and specified turf colours/insets match visual \u00a76.",
+        "Whole camera defaults on; Follow uses 1.35 scale/current translation without losing action/ball readability; 22 players are represented whenever framing permits and no camera command changes result.",
+        "Phone height/safe-area overrides avoid a forced 510px overflow; matched images show each stadium/day/night/camera case and document necessary native geometry differences."
+      ],
+      "fixture": "",
+      "method": "matched gallery + device orientation/resize",
+      "status": "In progress",
+      "qa_case": "TEST-022",
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "Copiedreal renderer and14fixtures prepare all stadiums/day/night/variants, plus attributed earlierMacreplay smoke; full newclient camera/layout/devicegallery remains open.",
+        "evidence": [
+          "../qa/expanded-fixture-review.md",
+          "../qa/evidence/coordinator-native-mac-smoke.json"
+        ],
+        "whole_task_accepted": false
+      }
+    },
+    {
+      "id": "TASK-023",
+      "requirement": "REQ-VIS-003",
+      "title": "Deliver retro footballers, curated kits and Classic option",
+      "owner": "iOS developer",
+      "milestone": "M3",
+      "dependencies": [
+        "TASK-022"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
+          "\u00a77"
+        ]
+      ],
+      "criteria": [
+        "Retro is default and Classic preference remains available; reference 30\u00d738 wrapper, 20\u00d729 figure, seven-pixel head, block limbs/boots/shadow, facing/depth/anchor and <=520px 0.78 scale remain recognizable in matched captures.",
+        "Kits follow captured ClubColourResolver/report data for home/away/third/goalkeeper/shorts and all eleven patterns; away clash/fallback and renamed-club source identity are preserved without client re-resolution.",
+        "Active/receiving rings differ; deterministic skin/hair/variant and current role/surname labeling remain stable through the same report; accessible player context stays readable."
+      ],
+      "fixture": "",
+      "method": "kit/data assertions + sprite gallery",
+      "status": "In progress",
+      "qa_case": "TEST-023",
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "Originalsprites/styles and explicitclash fixtures preserved and checked; complete patterns/identity / gallery / native input criteria remain open.",
+        "evidence": [
+          "../qa/expanded-fixture-review.md",
+          "../qa/full-game-port-review.md"
+        ],
+        "whole_task_accepted": false
+      }
+    },
+    {
+      "id": "TASK-024",
+      "requirement": "REQ-VIS-004",
+      "title": "Deliver frame identity, movement and exact action pacing",
+      "owner": "iOS developer",
+      "milestone": "M3",
+      "dependencies": [
+        "TASK-021",
+        "TASK-023"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
+          "\u00a7\u00a78\u20139 (all timing tables)"
+        ],
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a77"
+        ]
+      ],
+      "criteria": [
+        "Packed/unpacked frame interpolation and legacy fallback keep ball flight/height and player identities coherent; a substituted outgoing player is never forced onto incoming frames and outcome reveal does not precede its action.",
+        "Sprite cycles equal visual \u00a78 table (run 240ms, ready 360, kick 300, tackle 320, celebrate 380, keeper dive 360/catch 420/beaten 520/celebrate 360) with stated stepped phases.",
+        "Action timing equals ordered visual \u00a79 table: scoring/open-play penalty 4200ms or 2000 reduced, movement-wait 3200/2000, other critical 2000, routine 2000/speed or 120 reduced/Max. Fixed highlights are independent of speed; reveal scheduling meets agreed one-frame tolerance."
+      ],
+      "fixture": "",
+      "method": "clock-controlled playback tests + captured motion/timing",
+      "status": "In progress",
+      "qa_case": "TEST-024",
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "Capturedrenderer regression/source / frame checks run and code reused; exact observed timing/clips/identity behavior across native targets remain unaccepted.",
+        "evidence": [
+          "../qa/first-foundation-review.md",
+          "../qa/expanded-fixture-review.md"
+        ],
+        "whole_task_accepted": false
+      }
+    },
+    {
+      "id": "TASK-025",
+      "requirement": "REQ-VIS-005",
+      "title": "Deliver goal announcement, net ripple and celebrations",
+      "owner": "iOS developer",
+      "milestone": "M3",
+      "dependencies": [
+        "TASK-024"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
+          "\u00a79 goals; \u00a712"
+        ]
+      ],
+      "criteria": [
+        "Goal sequence shows build-up/shot before accepted-score reveal, retro GOAL announcement, net reaction and cutaway before restart/period end; score increments exactly once through pause/filter/resume.",
+        "Cutaway uses matching scorer/teammate kits and close stand/crowd/lights; action ID deterministically selects knee-slide/jump-turn/arms-up-run/pile-on and direction.",
+        "Correct scorer leads up to five outfield participants where available; keeper is excluded from outfield grouping; reduced motion retains labelled result without flashes/decorative motion."
+      ],
+      "fixture": "",
+      "method": "goal fixtures + deterministic selection tests + clips",
+      "status": "In progress",
+      "qa_case": "TEST-025",
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "Real goal/celebration events and source components retained in replay fixtures; exact sequence/reveal/clip/native accessibility criteria not all executed.",
+        "evidence": [
+          "../qa/expanded-fixture-review.md",
+          "../qa/full-game-port-review.md"
+        ],
+        "whole_task_accepted": false
+      }
+    },
+    {
+      "id": "TASK-026",
+      "requirement": "REQ-VIS-006",
+      "title": "Deliver penalties and separate shootout resolution",
+      "owner": "iOS developer",
+      "milestone": "M3",
+      "dependencies": [
+        "TASK-024"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
+          "\u00a79 penalties"
+        ],
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a77"
+        ]
+      ],
+      "criteria": [
+        "Front-goal cutaway retains spot/net/taker/keeper/lifted ball; run-up ends .40, flight spans .40\u2013.68 and keeper dive starts .46 over .20 progress, matching captured source staging.",
+        "Scored/saved/wide/over/crossbar fixtures show distinct ball/keeper/result reveal and correct label, with no early final-score leak; normal and reduced timings follow TASK-024.",
+        "Shootout kicks and tie resolution display separately from normal/extra-time goals; replay, speed or resume cannot append a kick twice."
+      ],
+      "fixture": "",
+      "method": "all penalty outcome fixtures + clips/score assertions",
+      "status": "In progress",
+      "qa_case": "TEST-026",
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "Real penalty variants/shootout fixtures and score invariants independently checked; actual full client/native cutaway/timing evidence remains open.",
+        "evidence": [
+          "../qa/expanded-fixture-review.md"
+        ],
+        "whole_task_accepted": false
+      }
+    },
+    {
+      "id": "TASK-027",
+      "requirement": "REQ-GAME-007",
+      "title": "Deliver preview, teamsheets and complete playback controls",
+      "owner": "iOS developer",
+      "milestone": "M3",
+      "dependencies": [
+        "TASK-016",
+        "TASK-020",
+        "TASK-024"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a75"
+        ],
+        [
+          "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
+          "\u00a7\u00a79\u201310"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "Match preview; The match viewer"
+        ]
+      ],
+      "criteria": [
+        "Preview newspaper shows teams/form/expectation/fractional odds as assessment; Full Text displays confirmed XI/roles/qualitative ratings and competition/stage before explicit Start Match; Instant skips replay only by choice.",
+        "Play/Pause, 2\u00d7, 3\u00d7, Max(16), All/Promising/Major/Critical, Whole/Follow, Retro/Classic and text-only paths preserve event order/result and required decisions; no 0.5\u00d7/4\u00d7 control is added solely from old spec.",
+        "Score/minute/controls stay in mobile bottom strip while scrolling, Return to Match appears for panels, club navigation stays locked, commentary/semantic text remains complete without announcing each frame."
+      ],
+      "fixture": "",
+      "method": "playback/control matrix + VoiceOver/touch checks",
+      "status": "In progress",
+      "qa_case": "TEST-027",
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "Full source pre-match/viewer/control code ported behind read-only boundary; actual confirmed-career/teamsheet/start/native control path remains unverified.",
+        "evidence": [
+          "../qa/full-game-port-review.md"
+        ],
+        "whole_task_accepted": false,
+        "checkpoint024": {
+          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+          "evidence": [
+            "../qa/native-gui024-journey.md"
+          ],
+          "whole_task_accepted": false
+        },
+        "checkpoint026": {
+          "source": "609d5fb63ffd5b6e26cf0f32bae9d8147999fd63",
+          "verified_scope": "ThirdHTTP133calls independentlyaudited; nativefixture-backed50+135 andclient88+10/reprofixture independentQA integrated. ActualthirdnativeFoundationHTTP/watchedUI and fullvariant/device/provider/widerfamily gates remain open.",
+          "evidence": [
+            "../qa/third-friendly020-http-independent-review.md",
+            "../qa/third-friendly020-native-independent-review.md",
+            "../qa/third-friendly020-client-independent-review.md"
+          ],
+          "whole_task_accepted": false
+        }
+      }
+    },
+    {
+      "id": "TASK-028",
+      "requirement": "REQ-GAME-008",
+      "title": "Deliver batch-semantic live changes and injury decisions",
+      "owner": "iOS developer",
+      "milestone": "M3",
+      "dependencies": [
+        "TASK-019",
+        "TASK-021",
+        "TASK-027"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a77"
+        ],
+        [
+          "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
+          "\u00a711"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "The match viewer; Substitutions"
+        ]
+      ],
+      "criteria": [
+        "Opening tactics/substitutions pauses; formation, all seven tactics and active-role swaps update replay/managed saved state using current contract, with honest text that neither generated past nor future result is rerolled.",
+        "Managed injury pauses and identifies outgoing injured player; opponent injury stays commentary-only; after three changes notify and expose tactical reorganization; fourth substitution is rejected and only named bench players enter.",
+        "Match has at most three injury events; interrupted managed decision remains pending after return; close/resume respects pre-panel playback state without duplicate command/reveal."
+      ],
+      "fixture": "",
+      "method": "managed/opponent/exhausted-sub fixtures + fault interruption",
+      "status": "Planned",
+      "qa_case": "TEST-028",
+      "evidence": []
+    },
+    {
+      "id": "TASK-029",
+      "requirement": "REQ-PLAT-005",
+      "title": "Deliver sound, lifecycle checkpoints and preferences",
+      "owner": "iOS developer",
+      "milestone": "M3",
+      "dependencies": [
+        "TASK-013",
+        "TASK-025",
+        "TASK-026",
+        "TASK-028"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
+          "\u00a7\u00a710\u201311"
+        ],
+        [
+          "../../native-macos-ios-packaging-migration-plan.md",
+          "N6.1,N6.3\u2013N6.4"
+        ]
+      ],
+      "criteria": [
+        "Effects/Crowd/Music start off and toggle independently, using source-original synth/crowd/chiptune behavior; mute/background/audio interruption/route change stop sound without overlapping contexts across three matches.",
+        "Background/lock/process-death recovery retains coherent report/cursor/reveal/progress/panel as supported by agreed checkpoint contract and reconciles unknown writes before further mutations; no resubmit/duplicate goal/ledger settlement.",
+        "Persist deliberately documented preferences for speed/camera/filter/text-only/style/audio/large text/reduced motion; reduced mode removes sprite/crowd/camera decorative motion and rapid flashing while preserving readable event results."
+      ],
+      "fixture": "",
+      "method": "physical-device interruption/audio suite + checkpoint assertions",
+      "status": "Planned",
+      "qa_case": "TEST-029",
+      "evidence": []
+    },
+    {
+      "id": "TASK-030",
+      "requirement": "REQ-GAME-009",
+      "title": "Deliver compact full-time summaries and safe Continue",
+      "owner": "iOS developer",
+      "milestone": "M3",
+      "dependencies": [
+        "TASK-013",
+        "TASK-021",
+        "TASK-027",
+        "TASK-028"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a75"
+        ],
+        [
+          "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
+          "\u00a7\u00a74,10"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "Full time"
+        ]
+      ],
+      "criteria": [
+        "Routine Full Text and Instant show Full Time/Instant Result respectively with newspaper expanded and statistics/ratings/assistant/relevant standings optional; pale text/gold score remain readable.",
+        "One Continue performs real weekly account settlement exactly once. For the first journey, reuse/integrate actual expired-contract renewal/release and academy offer/release/retain handlers on the combined Club Decisions screen, preserve pending/rejected cases, and require explicit resolution before Office; a route or placeholder is insufficient. Later TASK-041/TASK-047 extend full contracts/appointments coverage.",
+        "Assistant stays in Report and transfers in Finance. Season1/Week1 stays on first-friendly reports, Office advances afterward. Final/neutral/season branches retain separate guided flow and eligible15-second timer without autoaccepting decisions or skipping watched playback."
+      ],
+      "fixture": "",
+      "method": "routine/final/season branch + duplicate-Continue integration",
+      "status": "In progress",
+      "qa_case": "TEST-030",
+      "evidence": [],
+      "progress": {
+        "checkpoint024": {
+          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+          "evidence": [
+            "../qa/native-gui024-journey.md"
+          ],
+          "whole_task_accepted": false
+        },
+        "checkpoint026": {
+          "source": "609d5fb63ffd5b6e26cf0f32bae9d8147999fd63",
+          "verified_scope": "ThirdHTTP133calls independentlyaudited; nativefixture-backed50+135 andclient88+10/reprofixture independentQA integrated. ActualthirdnativeFoundationHTTP/watchedUI and fullvariant/device/provider/widerfamily gates remain open.",
+          "evidence": [
+            "../qa/third-friendly020-http-independent-review.md",
+            "../qa/third-friendly020-native-independent-review.md",
+            "../qa/third-friendly020-client-independent-review.md"
+          ],
+          "whole_task_accepted": false
+        }
+      }
+    },
+    {
+      "id": "TASK-031",
+      "requirement": "REQ-PLAN-004",
+      "title": "Verify the first complete saved-career journey",
+      "owner": "QA engineer",
+      "milestone": "M3",
+      "dependencies": [
+        "TASK-011",
+        "TASK-014",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018",
+        "TASK-020",
+        "TASK-021",
+        "TASK-022",
+        "TASK-023",
+        "TASK-024",
+        "TASK-025",
+        "TASK-026",
+        "TASK-027",
+        "TASK-028",
+        "TASK-029",
+        "TASK-030"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Delivery_Plan.md",
+          "P3/P4/P7; \u00a7\u00a73\u20135"
+        ],
+        [
+          "../The_Gaffer_Agentic_Development_Team.md",
+          "\u00a7\u00a75\u20136"
+        ]
+      ],
+      "criteria": [
+        "Execute JOURNEY-001 happy path and its required decision/unknown-outcome variants from first-journey-and-qa.md against the exact integrated revision; record each TEST-001\u2013TEST-030 criterion result relevant to the journey.",
+        "Complete on the agreed iPhone/iPad/Mac matrix with matched imagery/motion, VoiceOver/keyboard alternatives and real device interruption evidence; no mocked app/API substitute counts as integrated closure.",
+        "QA issues pass/fail/blocked with defect/evidence IDs; delivery manager can accept the milestone only after all blocking criteria pass. Current planning review is not this runtime acceptance."
+      ],
+      "fixture": "",
+      "method": "independent end-to-end/device verification",
+      "status": "In progress",
+      "qa_case": "TEST-031",
+      "evidence": [],
+      "progress": {
+        "checkpoint024": {
+          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+          "evidence": [
+            "../qa/native-gui024-journey.md"
+          ],
+          "whole_task_accepted": false
+        },
+        "checkpoint025": {
+          "verified_scope": "Actual Foundation pending-match proof003:6executables3SIGKILL100relaycalls,onephysicalattempt each/0-or-1forward,samekey/no retry,latestexplicitack/freecompact499. Independent source/evidence audit, not installed-app pending/Keychainfault/device/fullvariant acceptance.",
+          "evidence": [
+            "../qa/pending-match021-http-proof.md",
+            "../qa/pending-match021-actual-independent-review.md"
+          ],
+          "whole_task_accepted": false
+        },
+        "checkpoint026": {
+          "source": "609d5fb63ffd5b6e26cf0f32bae9d8147999fd63",
+          "verified_scope": "ThirdHTTP133calls independentlyaudited; nativefixture-backed50+135 andclient88+10/reprofixture independentQA integrated. ActualthirdnativeFoundationHTTP/watchedUI and fullvariant/device/provider/widerfamily gates remain open.",
+          "evidence": [
+            "../qa/third-friendly020-http-independent-review.md",
+            "../qa/third-friendly020-native-independent-review.md",
+            "../qa/third-friendly020-client-independent-review.md"
+          ],
+          "whole_task_accepted": false
+        }
+      }
+    },
+    {
+      "id": "TASK-032",
+      "requirement": "REQ-GAME-010",
+      "title": "Deliver main/reserve registration and capacity transitions",
+      "owner": "iOS developer",
+      "milestone": "M4",
+      "dependencies": [
+        "TASK-017",
+        "TASK-018",
+        "TASK-031"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a76"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "Main and reserve squads"
+        ]
+      ],
+      "criteria": [
+        "25 main and 35 total contracted limits hold at boundary; a signing at main=25 joins reserves, total=35 blocks another contracted signing, and trialists do not consume contracted slots until signed.",
+        "Reserve players are unavailable to manual XI/bench, saved selections and assistant; promoting to a full main squad is handled explicitly without exceeding capacity.",
+        "Leaving/dismissal restores old-club reserves to normal AI main squad once; moving squads preserves contracts/player identity and refreshes selection eligibility."
+      ],
+      "fixture": "",
+      "method": "capacity boundary API + app interaction",
+      "status": "Planned",
+      "qa_case": "TEST-032",
+      "evidence": []
+    },
+    {
+      "id": "TASK-033",
+      "requirement": "REQ-GAME-011",
+      "title": "Deliver calendar, friendly and authoritative league views",
+      "owner": "iOS developer",
+      "milestone": "M4",
+      "dependencies": [
+        "TASK-015",
+        "TASK-030"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a74"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "League football; Pre-season"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
+          "\u00a7\u00a73,16.10"
+        ]
+      ],
+      "criteria": [
+        "Chronological fixture view starts with four friendlies then actual managed fixtures; reserved cup slots state Bye/Draw pending/Eliminated as appropriate and do not list unrelated ties as club fixtures.",
+        "Friendly resolution changes readiness/form/confidence/injury as allowed but neither table nor unrelated league fixtures; competitive matchday resolves other league fixtures before authoritative table/board display.",
+        "Tables default to managed division, rank points/GD/GF/stable name exactly as server and remain identical in board/report views; fixture navigation never advances calendar."
+      ],
+      "fixture": "",
+      "method": "calendar/table fixtures + integration",
+      "status": "In progress",
+      "qa_case": "TEST-033",
+      "evidence": [],
+      "progress": {
+        "checkpoint024": {
+          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+          "evidence": [
+            "../qa/native-gui024-journey.md"
+          ],
+          "whole_task_accepted": false
+        },
+        "checkpoint026": {
+          "source": "609d5fb63ffd5b6e26cf0f32bae9d8147999fd63",
+          "verified_scope": "ThirdHTTP133calls independentlyaudited; nativefixture-backed50+135 andclient88+10/reprofixture independentQA integrated. ActualthirdnativeFoundationHTTP/watchedUI and fullvariant/device/provider/widerfamily gates remain open.",
+          "evidence": [
+            "../qa/third-friendly020-http-independent-review.md",
+            "../qa/third-friendly020-native-independent-review.md",
+            "../qa/third-friendly020-client-independent-review.md"
+          ],
+          "whole_task_accepted": false
+        }
+      }
+    },
+    {
+      "id": "TASK-034",
+      "requirement": "REQ-GAME-012",
+      "title": "Deliver domestic cups, playoffs and honours",
+      "owner": "Backend developer",
+      "milestone": "M4",
+      "dependencies": [
+        "TASK-021",
+        "TASK-033"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a74"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "Cup football"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
+          "\u00a7\u00a73.1\u20133.2,16.10"
+        ]
+      ],
+      "criteria": [
+        "FA/League Cup retain initial and progressive draws, named Quarter-finals/Semi-finals/Final, single ties/no replays, ET/penalties and neutral finals on source dates 15 May/1 March.",
+        "For a16-club-per-division fixture with no Euro exchange, source movement swaps bottom3 from each of Premier/Championship/LeagueOne with top2 plus 3rd\u20136th play-off winner from Championship/LeagueOne/LeagueTwo; LeagueTwo swaps bottom1 with one seeded English non-league club. Additional fixtures with English Euro promotion/relegation match current SeasonMovement count adjustments and retain target sizes/valid unique membership. Historical20/24 and different EFL movement counts are superseded by DEC-012.",
+        "Final win updates holder, club honours, manager trophies/reputation exactly once across reload and settlement; other-club finals allow Watch/Simulate, simulation advances directly and watched replay persists until Continue."
+      ],
+      "fixture": "",
+      "method": "competition boundary/golden + final flow tests",
+      "status": "In progress",
+      "qa_case": "TEST-034",
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "DEC012 corrects captured16-club world; isolatedBUG002fix67c6370 independently passes23 cases / 2112 assertions and boundary probes. Othercup/playoff/actualseason/native criteria remain open; original web checkout unchanged.",
+        "evidence": [
+          "../qa/defects.md",
+          "../qa/evidence/bug002-fixed-candidate.json"
+        ],
+        "whole_task_accepted": false
+      }
+    },
+    {
+      "id": "TASK-035",
+      "requirement": "REQ-GAME-013",
+      "title": "Deliver European legs, groups, draws and progression",
+      "owner": "Backend developer",
+      "milestone": "M4",
+      "dependencies": [
+        "TASK-021",
+        "TASK-033"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a74"
+        ],
+        [
+          "../reference/web-2026-12-07/docs/euro/EUROPEAN_COMPETITIONS_SPEC.md",
+          "\u00a7\u00a71\u201310 (implementation precedence)"
+        ],
+        [
+          "../reference/web-2026-12-07/web/backend/app/Domain/Football/EuropeanCompetitionScheduler.php",
+          "current schedule/qualification"
+        ]
+      ],
+      "criteria": [
+        "European Cup/Cup Winners' Cup/UEFA Cup and Euro Super League show current public labels, source entrant/holder qualification and seed/season/round reproducible draws; legacy modern-renaming proposals do not leak into UI.",
+        "Leg scores/aggregate/away goals/ET/penalties and European Cup group standings/final resolve using captured scheduler/TwoLegTie behavior with concrete tie/group fixtures; unknown legacy details are not invented as new rules.",
+        "Current reserved dates/group/neutral final paths reconcile to scheduler including European Cup final 13 March; whole season does not settle until all required competition completion checks pass."
+      ],
+      "fixture": "",
+      "method": "two-leg/group/qualification/schedule golden fixtures",
+      "status": "Planned",
+      "qa_case": "TEST-035",
+      "evidence": []
+    },
+    {
+      "id": "TASK-036",
+      "requirement": "REQ-GAME-014",
+      "title": "Deliver scouting, listed/free-agent filtering and eligibility",
+      "owner": "iOS developer",
+      "milestone": "M5",
+      "dependencies": [
+        "TASK-017",
+        "TASK-032"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a78"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "Finding players; Bids and sales; Contract negotiations"
+        ]
+      ],
+      "criteria": [
+        "Scouting/Listed/Free Agents share dossier identity, broad/exact filters and canonical position order; available transfer/wage funds and pending commitments appear before action.",
+        "Age 17 versus 18 transfer/list/incoming boundaries are enforced in UI and server; hard rival refusal and direct-competition restrictions are distinguished from negotiable reputation concerns and same-division-only cases.",
+        "Free agent age27 stronger-than-best refuses talks; equal-to-best at27 and age28 stronger cases do not trigger that restriction; financial/reputation tests still apply and preview conditions revalidate on submission."
+      ],
+      "fixture": "",
+      "method": "boundary restriction API + app dossiers",
+      "status": "Planned",
+      "qa_case": "TEST-036",
+      "evidence": []
+    },
+    {
+      "id": "TASK-037",
+      "requirement": "REQ-GAME-015",
+      "title": "Deliver bids, reservations and acceptance-to-contract flow",
+      "owner": "Backend developer",
+      "milestone": "M5",
+      "dependencies": [
+        "TASK-013",
+        "TASK-036"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a78"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "Bids and sales"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
+          "\u00a75.6"
+        ]
+      ],
+      "criteria": [
+        "Accessible bid slider offers chosen amount with numeric accessible output; exactly 175% valuation is allowed subject to normal rules and above cap rejected for both player and AI bids.",
+        "Accepted club bid reserves appropriate funds and opens personal terms without premature registration; rejected/pending/cancelled states preserve ownership and correct commitments.",
+        "Identical rejected commands cannot reroll outcomes; too little cash/budget, stale version and lost response cannot partially move squad/ledger or duplicate reservation."
+      ],
+      "fixture": "",
+      "method": "money/bid API boundaries + integration",
+      "status": "Planned",
+      "qa_case": "TEST-037",
+      "evidence": []
+    },
+    {
+      "id": "TASK-038",
+      "requirement": "REQ-GAME-016",
+      "title": "Deliver personal terms, role advice, rebid and cancellation",
+      "owner": "iOS developer",
+      "milestone": "M5",
+      "dependencies": [
+        "TASK-037"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a78"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "Contract negotiations"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
+          "\u00a75.6"
+        ]
+      ],
+      "criteria": [
+        "Wage/term/signing/agent-fee/role controls show all known costs before submit, use accessible sliders where current UI does, and suggest role from position coverage while allowing override.",
+        "Accept/refuse/rebid fixtures preserve reputation/division/age demands, higher reopened demands and exceptional-agent persuasion without exposing hidden multipliers; wage colour also has text.",
+        "Cancel pending/rejected talks removes negotiation/releases reservation atomically; success signs to eligible main/reserve squad and updates cash/fees/wages/history once; current-cycle confirmation cleanup retains pending talks."
+      ],
+      "fixture": "",
+      "method": "negotiation API + accessibility/atomicity integration",
+      "status": "Planned",
+      "qa_case": "TEST-038",
+      "evidence": []
+    },
+    {
+      "id": "TASK-039",
+      "requirement": "REQ-GAME-017",
+      "title": "Deliver incoming inbox, cooldown and completed-offer cleanup",
+      "owner": "iOS developer",
+      "milestone": "M5",
+      "dependencies": [
+        "TASK-016",
+        "TASK-037"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a7\u00a75,8"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "Bids and sales"
+        ]
+      ],
+      "criteria": [
+        "Incoming cards show age/position/remaining term; Keep offers open & return to office preserves pending offers and permits progression without a sale.",
+        "Reject player: similar bids across buyers remain suppressed before five managed matches; at least10% improved offer may bypass; after five eligible matches ordinary generation resumes, with legacy tick-record compatibility tested.",
+        "Accepted sale removes player/updates fee and ledger once; accepted/rejected confirmations disappear after two market cycles while pending offers never expire from this cleanup; screen visits alone change neither clock."
+      ],
+      "fixture": "",
+      "method": "cooldown clock/boundary tests + inbox interaction",
+      "status": "Planned",
+      "qa_case": "TEST-039",
+      "evidence": []
+    },
+    {
+      "id": "TASK-040",
+      "requirement": "REQ-GAME-018",
+      "title": "Deliver persistent six-target shortlist and honest forecasts",
+      "owner": "iOS developer",
+      "milestone": "M5",
+      "dependencies": [
+        "TASK-036",
+        "TASK-038"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a78"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "Finding players"
+        ]
+      ],
+      "criteria": [
+        "Add/remove persists across career reload from all three search sources; sixth target succeeds and seventh is refused until removal, including unavailable-target cleanup.",
+        "Each comparison shows fit, assessed/unassessed fitness, upfront fees, weekly and full commitment, reservations and post-fee cash/transfer balances; estimates are visibly separate from known terms.",
+        "Forecast handles cash-limited and budget-limited cases one player at a time, includes free-agent compensation/cash rules, and never claims the six separate forecasts guarantee simultaneous affordability."
+      ],
+      "fixture": "",
+      "method": "shortlist capacity/forecast fixtures + saved-state integration",
+      "status": "Planned",
+      "qa_case": "TEST-040",
+      "evidence": []
+    },
+    {
+      "id": "TASK-041",
+      "requirement": "REQ-GAME-019",
+      "title": "Deliver match-count contracts, renewals and releases",
+      "owner": "iOS developer",
+      "milestone": "M5",
+      "dependencies": [
+        "TASK-030",
+        "TASK-038"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a78"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "Existing contracts"
+        ]
+      ],
+      "criteria": [
+        "Contracts table has canonical order, age/value/wage/remaining games/role; every match advances countdown so expiry can occur midseason, not only at rollover.",
+        "Zero-game player routes to explicit renewal/release in Club Decisions; renewal may fail or change wage allowance, and combined academy review never bulk-accepts.",
+        "Release confirmation shows all remaining weekly-wage compensation plus remaining cash/budget; insufficient funds blocks, success moves player to free agents with one ledger/squad change."
+      ],
+      "fixture": "",
+      "method": "contract-expiry/release money boundaries + decisions UI",
+      "status": "In progress",
+      "qa_case": "TEST-041",
+      "evidence": [],
+      "progress": {
+        "checkpoint024": {
+          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+          "evidence": [
+            "../qa/native-gui024-journey.md"
+          ],
+          "whole_task_accepted": false
+        }
+      }
+    },
+    {
+      "id": "TASK-042",
+      "requirement": "REQ-GAME-020",
+      "title": "Deliver Spending Power and weekly ledger",
+      "owner": "iOS developer",
+      "milestone": "M6",
+      "dependencies": [
+        "TASK-013",
+        "TASK-040",
+        "TASK-041"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a79"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "Club finances; Finding players"
+        ]
+      ],
+      "criteria": [
+        "Cash, transfer allocation, reserved bids and available spending appear together in Market/talks/Finance; amounts use integer minor units with GBP formatting and limiting balance explicitly labelled.",
+        "Cash pays all upfront fees including free-agent compensation; ordinary transfers also debit transfer budget. Known cash-limited/budget-limited/reserved-fund renewal/signing examples show exact post-fee balances.",
+        "Weekly cashflow lists income/wages/operating/transaction effects/new balance and wage ceiling/payroll/signed variance; no duplicate income/fee after refresh or repeated Continue."
+      ],
+      "fixture": "",
+      "method": "integer-money/ledger fixtures + screen reconciliation",
+      "status": "In progress",
+      "qa_case": "TEST-042",
+      "evidence": [],
+      "progress": {
+        "checkpoint024": {
+          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+          "evidence": [
+            "../qa/native-gui024-journey.md"
+          ],
+          "whole_task_accepted": false
+        }
+      }
+    },
+    {
+      "id": "TASK-043",
+      "requirement": "REQ-GAME-021",
+      "title": "Deliver allocation transfer and seasonal wage-shortfall funding",
+      "owner": "Backend developer",
+      "milestone": "M6",
+      "dependencies": [
+        "TASK-042"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a79"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
+          "\u00a716.11"
+        ]
+      ],
+      "criteria": [
+        "Allocation changes use remaining-season weeks, cannot lower ceiling below payroll or move reserved transfers, and atomically reconcile exact cash/budget figures.",
+        "Exact payroll shortfall\u00d7remainingweeks funding raises ceiling to payroll and debits uncommitted transfer budget once; equal funds succeeds, one minor unit short fails without partial change.",
+        "Weekly overspend confidence loss reflects amount/patience, listing mitigates rather than erases it and stops when payroll fits; season reset/forced-sale path remains source-authoritative."
+      ],
+      "fixture": "",
+      "method": "boundary finance/domain tests + integrated budget view",
+      "status": "Planned",
+      "qa_case": "TEST-043",
+      "evidence": []
+    },
+    {
+      "id": "TASK-044",
+      "requirement": "REQ-GAME-022",
+      "title": "Deliver opening revaluation, valuations, overdraft and embargo",
+      "owner": "Backend developer",
+      "milestone": "M6",
+      "dependencies": [
+        "TASK-042"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a79"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "Age and value; Club finances"
+        ]
+      ],
+      "criteria": [
+        "Opening budgets and elite valuation tiers follow source; legacy positive cash/budget revaluation applies once per migrated career, never repeatedly on load/refresh.",
+        "Reputation-linked overdraft and1.5% monthly interest use source checkpoint/rounding; below/at/above facility fixtures agree with displayed balance/limit.",
+        "Beyond facility embargo lists senior players and accepts corrective offers until balance recovers; under18s are never listed/sold through intervention and repeated recovery cannot duplicate fees or sales."
+      ],
+      "fixture": "",
+      "method": "migration/valuation/interest/embargo golden fixtures",
+      "status": "Planned",
+      "qa_case": "TEST-044",
+      "evidence": []
+    },
+    {
+      "id": "TASK-045",
+      "requirement": "REQ-GAME-023",
+      "title": "Deliver chairman profile and board evidence",
+      "owner": "iOS developer",
+      "milestone": "M6",
+      "dependencies": [
+        "TASK-033",
+        "TASK-043",
+        "TASK-044"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a79"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "The chairman and board"
+        ]
+      ],
+      "criteria": [
+        "Chairman has persistent distinct name/profile and board confidence is separate from player confidence; current objective/table/recent league points/support change and scheduled review date are visible.",
+        "Dismissal and causal explanation persist atomically with result and survive changing clubs; win/vote-of-confidence fixtures do not falsely guarantee safety or erase wider evidence.",
+        "Unstable-finance review uses source four-to-eight-week interval and profile-dependent support ledger; contribution is labelled possible support rather than guaranteed rescue."
+      ],
+      "fixture": "",
+      "method": "board/review/dismissal fixtures + evidence UI",
+      "status": "Planned",
+      "qa_case": "TEST-045",
+      "evidence": []
+    },
+    {
+      "id": "TASK-046",
+      "requirement": "REQ-GAME-024",
+      "title": "Deliver manager jobs, preferences and reputation",
+      "owner": "iOS developer",
+      "milestone": "M7",
+      "dependencies": [
+        "TASK-016",
+        "TASK-032",
+        "TASK-045"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a79"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "Manager career; Season completion"
+        ]
+      ],
+      "criteria": [
+        "Persistent AI managers enter unemployed pool/replacement jobs at appropriate club level; human can apply even at occupied playable club and explicitly accept/decline actual offer.",
+        "Considering Moves This Season suppresses new employed approaches until next season without deleting old messages; unemployment reopens recovery and Continue priorities remain correct.",
+        "Results/transfers/development/infrastructure reputation and dismissal/jobs/history persist across seasons and clubs; use current job flow, not mandatory old interview stages unless implementation inventory confirms them."
+      ],
+      "fixture": "",
+      "method": "job/club-change/reputation fixtures + app journey",
+      "status": "Planned",
+      "qa_case": "TEST-046",
+      "evidence": []
+    },
+    {
+      "id": "TASK-047",
+      "requirement": "REQ-GAME-025",
+      "title": "Deliver appointment recovery plans and combined Club Decisions",
+      "owner": "iOS developer",
+      "milestone": "M7",
+      "dependencies": [
+        "TASK-020",
+        "TASK-041",
+        "TASK-046"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a7\u00a75,9\u201310"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "Continue; Manager career"
+        ]
+      ],
+      "criteria": [
+        "Appointment offers Stabilise First/Take the Initiative with formation/instructions/core/fitness-fit warnings; applying saves draft and clears personal overrides, with review before match.",
+        "Briefing remains accessible during appointment season and adapts to changed squad without promising wins; stale job/club decisions cannot modify former club.",
+        "Renewals and academy reviews appear together; each offer/release/sign/retain is explicit, queues survive reopen and Continue/timers cannot auto-accept or skip a pending choice."
+      ],
+      "fixture": "",
+      "method": "appointment/decision-queue interaction + saved-state tests",
+      "status": "In progress",
+      "qa_case": "TEST-047",
+      "evidence": [],
+      "progress": {
+        "checkpoint024": {
+          "source": "7db183ccd9006a4b1c9a21a061eb29471332c9e9",
+          "verified_scope": "Controlled simulator source7db183c passed actual two-cycle happy path and completed-outcome normal Keychain restart: first3\u20131, secondaway0\u20131, real weekly4/9 and explicit renewal/academy5/6/7/10, Office0/0/499/head10. Existing paid-load failure recovered free after serialized-status correction. Coordinator observation plus separate independent evidence audit; pending faults/provider/device/wider-family criteria remain open.",
+          "evidence": [
+            "../qa/native-gui024-journey.md"
+          ],
+          "whole_task_accepted": false
+        }
+      }
+    },
+    {
+      "id": "TASK-048",
+      "requirement": "REQ-GAME-026",
+      "title": "Deliver youth trials, registration and development limits",
+      "owner": "iOS developer",
+      "milestone": "M7",
+      "dependencies": [
+        "TASK-032",
+        "TASK-047"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a710"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "Youth and stadium"
+        ]
+      ],
+      "criteria": [
+        "Invite ages14\u201317 only, up to10 simultaneous trialists, chosen position and one-to-four-match term; boundary cases13/18,11th trialist,0/5 length reject appropriately.",
+        "At most10 contracted under18s, trialists do not occupy25/35 until signing, and after-match/finance review explicitly retain/release/offer; dossier shows skill bars without overall/potential.",
+        "Under18 involvement boosts development within hidden potential and cannot exceed Very good before18; reserves stay unselected automatically and release frees youth capacity."
+      ],
+      "fixture": "",
+      "method": "youth boundary/golden + review integration",
+      "status": "Planned",
+      "qa_case": "TEST-048",
+      "evidence": []
+    },
+    {
+      "id": "TASK-049",
+      "requirement": "REQ-GAME-027",
+      "title": "Deliver prospect plans and correct competitive-minute clock",
+      "owner": "iOS developer",
+      "milestone": "M7",
+      "dependencies": [
+        "TASK-048"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a710"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "Youth and stadium"
+        ]
+      ],
+      "criteria": [
+        "Owned players age23 or less can set role/minute target; age24 not eligible; minutes start at plan creation and include substitute/extra-time competitive minutes, excluding friendly minutes.",
+        "Review occurs every four competitive club matches; same-season edit retains earned progress and completed-season plan stays visible while player remains owned.",
+        "No plan grants automatic retraining or skill bonus; transfer/club-change/season transitions retain only applicable progress and labelled history."
+      ],
+      "fixture": "",
+      "method": "minute-counter boundaries + plan persistence",
+      "status": "Planned",
+      "qa_case": "TEST-049",
+      "evidence": []
+    },
+    {
+      "id": "TASK-050",
+      "requirement": "REQ-GAME-028",
+      "title": "Deliver career curves, retirement and summer training",
+      "owner": "Backend developer",
+      "milestone": "M7",
+      "dependencies": [
+        "TASK-033",
+        "TASK-048"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a7\u00a74,10"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "Youth and stadium; Season completion"
+        ]
+      ],
+      "criteria": [
+        "Source age/position/potential/involvement development/decline and later keeper peak remain seeded; retirements and AI replacements preserve population/position availability.",
+        "Summer training names weekN, saves before next command, shows saving/completion, free-refreshes state and cannot consume load credit; client/server block friendly while close-season/preseason-weeks.",
+        "After training week1 grouped retirement announcements and contract/wage flags identify retiring players; new-season fitness/confidence vary deterministically with assessment recalculated, rather than all returning fit or preserving prior extremes."
+      ],
+      "fixture": "",
+      "method": "development/training clock + concurrency/migration tests",
+      "status": "Planned",
+      "qa_case": "TEST-050",
+      "evidence": []
+    },
+    {
+      "id": "TASK-051",
+      "requirement": "REQ-GAME-029",
+      "title": "Deliver stadium construction and infrastructure consequences",
+      "owner": "iOS developer",
+      "milestone": "M7",
+      "dependencies": [
+        "TASK-042",
+        "TASK-045"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a710"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
+          "\u00a75.9"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "Youth and stadium"
+        ]
+      ],
+      "criteria": [
+        "Expansion requests use source1000-seat blocks, demand/finance/board/commitment validation and clear cost/time/temporary capacity effects before confirmation.",
+        "Construction progresses under current service clock (historical target10\u201315 home matches must be checked in inventory), opens at the appropriate home fixture and updates capacity/revenue/expectations once.",
+        "Infrastructure reputation/history, current project and remaining commitments survive reload; insufficient/reserved money prevents duplicate or unaffordable project."
+      ],
+      "fixture": "",
+      "method": "request/construction/opening fixtures + ledger/history",
+      "status": "Planned",
+      "qa_case": "TEST-051",
+      "evidence": []
+    },
+    {
+      "id": "TASK-052",
+      "requirement": "REQ-GAME-030",
+      "title": "Deliver full-season settlement, movement and roster history",
+      "owner": "Backend developer",
+      "milestone": "M7",
+      "dependencies": [
+        "TASK-034",
+        "TASK-035",
+        "TASK-046",
+        "TASK-049",
+        "TASK-050",
+        "TASK-051"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a710"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "Season completion"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
+          "\u00a7\u00a75.8,11.2"
+        ]
+      ],
+      "criteria": [
+        "All required league/cup/European/playoff completion checks precede settlement; repeated final/refresh cannot duplicate movement, development/ageing, reset budgets/reputation or next calendar.",
+        "Review lists every promoted/relegated club and destination including current Euro rules; manager season roster shows position/age/skill/apps/goals/assists/average rating with older-stat fallback and Return to Season.",
+        "Contracts remain match-counted, retained rosters/development/plans/honours remain valid, and new season leads into saved summer training rather than early friendly. Historical bounded-history/counter policies are verified against current services, with mismatches resolved before closure."
+      ],
+      "fixture": "",
+      "method": "complete-season golden + history/reload integration",
+      "status": "Planned",
+      "qa_case": "TEST-052",
+      "evidence": []
+    },
+    {
+      "id": "TASK-053",
+      "requirement": "REQ-COM-002",
+      "title": "Define Apple product catalogue, account entitlement and policy",
+      "owner": "Delivery manager",
+      "milestone": "M8",
+      "dependencies": [
+        "TASK-004",
+        "TASK-009",
+        "TASK-014"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a711"
+        ],
+        [
+          "../../native-macos-ios-packaging-migration-plan.md",
+          "N7.3"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "Store and Account"
+        ],
+        [
+          "apple-sign-in-contract.md",
+          "DEC-013; APPLE-AUTH-014"
+        ]
+      ],
+      "criteria": [
+        "Confirm store territories, product types/IDs, current policy and account association before implementation; record iOS/Mac universal entitlement and Mac distribution decisions with actual costs/limitations. Associate entitlements with the verified app account, not Apple relay/email; distinguish the free once-only500 registration grant from paid products and retain existing balances.",
+        "Catalogue preserves50/100 load packs, unlimited loads and reusable chairman unlock identity/cash semantics, with actual store-localized prices/terms rather than hardcoded old Stripe prices.",
+        "Classify restore behavior per consumable/permanent product, account-switch/refund/revoke rules and compatibility with web entitlements; no client callback alone grants goods and no web Stripe redirect is embedded as the native purchase path."
+      ],
+      "fixture": "",
+      "method": "owned product/policy/contract decision review",
+      "status": "Planned",
+      "qa_case": "TEST-053",
+      "evidence": []
+    },
+    {
+      "id": "TASK-054",
+      "requirement": "REQ-COM-003",
+      "title": "Deliver verified Apple transactions and durable entitlement ledger",
+      "owner": "Backend developer",
+      "milestone": "M8",
+      "dependencies": [
+        "TASK-010",
+        "TASK-013",
+        "TASK-053"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a711"
+        ],
+        [
+          "../../native-macos-ios-packaging-migration-plan.md",
+          "N7.3"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
+          "\u00a7\u00a79.10\u20139.11 (Apple adapter replaces Stripe)"
+        ],
+        [
+          "apple-sign-in-contract.md",
+          "DEC-013; APPLE-AUTH-014"
+        ]
+      ],
+      "criteria": [
+        "Native purchase pending/cancel/failure/completion and interrupted delivery are verified by server transaction contract before one durable ledger/entitlement grant; duplicate/replayed/out-of-order notifications cannot double-grant.",
+        "Refund/revoke/reconcile and correct product-type restore behavior preserve auditable history and account association across restart/account switch; consumable credits are not promised automatic store restoration. Store restore, refund or a returning Apple sign-in must never repeat the500 registration grant or relink another account by email.",
+        "Store test and production environments remain separated; configured actual product/receipt fixtures test wrong product/account/environment and no secret/receipt leaks to diagnostics."
+      ],
+      "fixture": "",
+      "method": "store test environment + transaction/ledger fault matrix",
+      "status": "Planned",
+      "qa_case": "TEST-054",
+      "evidence": []
+    },
+    {
+      "id": "TASK-055",
+      "requirement": "REQ-COM-004",
+      "title": "Deliver storefront, load entitlements and chairman installation",
+      "owner": "iOS developer",
+      "milestone": "M8",
+      "dependencies": [
+        "TASK-053",
+        "TASK-054"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a711"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "Chairman options; Save-credit packages; Payments"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
+          "\u00a79.10"
+        ],
+        [
+          "apple-sign-in-contract.md",
+          "DEC-013; APPLE-AUTH-014"
+        ]
+      ],
+      "criteria": [
+        "Native store displays actual current terms/price, loading/unavailable/pending/cancel/recovery outcomes and wallet refresh;50/100 pack and unlimited behavior reconcile to ledger/load semantics. New eligible Apple players begin with500 credits without purchase; show fresh authoritative wallet and do not present the registration grant as a store purchase or top up existing balances.",
+        "Chairman unlock is explicitly installed into a chosen eligible career; identity/injection/optional paid nature shown first, no silent career selection or purchase-triggered cash application.",
+        "Installation changes chairman/cash/history atomically once per permitted tier/career rule; repeated install cannot farm cash, unlock is reusable across eligible careers and installation is blocked during match/settlement."
+      ],
+      "fixture": "",
+      "method": "storefront/purchase/installation integrated cases",
+      "status": "Planned",
+      "qa_case": "TEST-055",
+      "evidence": []
+    },
+    {
+      "id": "TASK-056",
+      "requirement": "REQ-GAME-031",
+      "title": "Publish searchable Apple manual and complete preferences",
+      "owner": "iOS developer",
+      "milestone": "M8",
+      "dependencies": [
+        "TASK-030",
+        "TASK-035",
+        "TASK-041",
+        "TASK-047",
+        "TASK-052",
+        "TASK-055"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a711"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md",
+          "entire manual"
+        ],
+        [
+          "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
+          "\u00a7\u00a75,10\u201311"
+        ],
+        [
+          "apple-sign-in-contract.md",
+          "DEC-013; APPLE-AUTH-014"
+        ]
+      ],
+      "criteria": [
+        "Searchable manual covers every current imported section, adapts click/touch/keyboard/orientation/interruption/account/store wording and honestly states live controls' batch semantics; original copied manual stays byte-identical. Current Apple account/help text states native Apple-only registration, automatic activation,500 starting credits once/no purchase needed, returning-account balance preservation and actual revocation/deletion behavior; imported web approval/password guidance is explicitly platform-superseded.",
+        "Displayed guidance matches tested credits, compact results, Club Decisions, youth clocks, spending restrictions and Apple purchase path; no hidden multipliers/IDs/flags/admin secrets are published.",
+        "Large text/reduced motion/audio/style preferences and help remain reachable; search/clear/no-results and relevant text-only accessibility paths work."
+      ],
+      "fixture": "",
+      "method": "manual coverage/content checks + accessibility interaction",
+      "status": "In progress",
+      "qa_case": "TEST-056",
+      "evidence": [],
+      "progress": {
+        "checkpoint_base": "97c140829a090dc3e4a141d36322abf54cfbcb68",
+        "verified_scope": "Complete captured manual copied and availableoffline with reference labels; final Apple session/commerce/control adaptations and actualfull client search/accessibility remain pending.",
+        "evidence": [
+          "../qa/full-game-port-review.md"
+        ],
+        "whole_task_accepted": false
+      }
+    },
+    {
+      "id": "TASK-057",
+      "requirement": "REQ-PLAT-006",
+      "title": "Verify full-game accessibility, visual and performance matrix",
+      "owner": "QA engineer",
+      "milestone": "M9",
+      "dependencies": [
+        "TASK-031",
+        "TASK-032",
+        "TASK-035",
+        "TASK-040",
+        "TASK-045",
+        "TASK-049",
+        "TASK-052",
+        "TASK-055",
+        "TASK-056"
+      ],
+      "sources": [
+        [
+          "../The_Gaffer_iOS_Visual_and_Highlight_Spec.md",
+          "\u00a712"
+        ],
+        [
+          "../The_Gaffer_iOS_Delivery_Plan.md",
+          "\u00a7\u00a73\u20135"
+        ],
+        [
+          "../../native-macos-ios-packaging-migration-plan.md",
+          "N8.1"
+        ]
+      ],
+      "criteria": [
+        "All visual gallery cases in visual\u00a712 and full functional checklist in delivery\u00a73 execute on the agreed matrix, including smallest phone both orientations, iPad/Mac, keyboard/pointer/VoiceOver, large text and reduced motion.",
+        "Exact token/state/kit/score parity and agreed geometry/timing budgets pass documented comparisons; full match and three consecutive matches meet measured minimum30fps target without progressive leak/thermal failure under agreed protocol.",
+        "No inaccessible critical action/clipped command/page overflow remains; defects are reproduced/retested against actual build and no missing hardware run is marked passed."
+      ],
+      "fixture": "",
+      "method": "independent full matrix + galleries/clips/metrics",
+      "status": "Planned",
+      "qa_case": "TEST-057",
+      "evidence": []
+    },
+    {
+      "id": "TASK-058",
+      "requirement": "REQ-API-007",
+      "title": "Verify long-career, migration and corruption recovery",
+      "owner": "QA engineer",
+      "milestone": "M9",
+      "dependencies": [
+        "TASK-052",
+        "TASK-055"
+      ],
+      "sources": [
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
+          "\u00a7\u00a711.1\u201311.2,11.4"
+        ],
+        [
+          "../../native-macos-ios-packaging-migration-plan.md",
+          "\u00a718"
+        ],
+        [
+          "../The_Gaffer_iOS_Game_Spec.md",
+          "\u00a712"
+        ]
+      ],
+      "criteria": [
+        "Run fixed-seed long-career cases at20/50/100/200 seasons with bounded histories/save size/load time, no dead calendar/jobs/cups, money/population/role invariants and no wrapping counters.",
+        "At least three deterministic20-season runs meet inherited launch gate; any proposed exclusion/change to historical50/100/200 targets is recorded with rationale and product-owner decision where scope changes.",
+        "Old schema/partial/corrupted-newest fixtures preserve previous good state or explicit supported recovery; migration/reload never repeat financial revaluation, credit grant or season settlement."
+      ],
+      "fixture": "",
+      "method": "long-run/property/golden + corruption injection",
+      "status": "Planned",
+      "qa_case": "TEST-058",
+      "evidence": []
+    },
+    {
+      "id": "TASK-059",
+      "requirement": "REQ-PLAT-007",
+      "title": "Complete security, privacy and support operations",
+      "owner": "Backend developer",
+      "milestone": "M9",
+      "dependencies": [
+        "TASK-011",
+        "TASK-012",
+        "TASK-054",
+        "TASK-057"
+      ],
+      "sources": [
+        [
+          "../../native-macos-ios-packaging-migration-plan.md",
+          "N8.2\u2013N8.3,N7.1"
+        ],
+        [
+          "../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md",
+          "\u00a7\u00a79.13\u20139.14,11.4"
+        ]
+      ],
+      "criteria": [
+        "Account/native-auth/commerce/plugin/dependency review has no unresolved critical/high findings; permissions/privacy declarations, data retention/deletion/export and redacted logs match actual behavior.",
+        "Documented backup restore into clean environment, API/store outage/unknown-write support, signing/certificate/reviewer accounts, feature kill/version rollback and diagnostic request IDs are exercised without exposing secrets.",
+        "Existing web admin approval/invite/suspension/audit and user ownership remain regression-safe; native admin UI is out of scope. No production migration or deployment is run merely to complete planning."
+      ],
+      "fixture": "",
+      "method": "security/privacy review + operational drills in safe environment",
+      "status": "Planned",
+      "qa_case": "TEST-059",
+      "evidence": []
+    },
+    {
+      "id": "TASK-060",
+      "requirement": "REQ-PLAN-005",
+      "title": "Run beta, regression and release recommendation",
+      "owner": "QA engineer",
+      "milestone": "M9",
+      "dependencies": [
+        "TASK-057",
+        "TASK-058",
+        "TASK-059"
+      ],
+      "sources": [
+        [
+          "../../native-macos-ios-packaging-migration-plan.md",
+          "N8.4,N9.1"
+        ],
+        [
+          "../The_Gaffer_Agentic_Development_Team.md",
+          "\u00a7\u00a75\u20137"
+        ]
+      ],
+      "criteria": [
+        "TestFlight/Mac beta candidates use versioned integrated builds and complete realistic full-season/new-club journeys; triage feedback and rerun affected regression after fixes without expanding scope during stabilization.",
+        "Release package has correct signing/entitlements/privacy/age rating/screenshots/review account/products/notes; direct-Mac notarization/update route is tested only if selected.",
+        "QA issues documented pass/fail/release-blocked recommendation naming unverified cases and remaining defect impact; no unresolved data-loss or intended-use blocker is accepted as closed."
+      ],
+      "fixture": "",
+      "method": "beta/regression + release dossier review",
+      "status": "Planned",
+      "qa_case": "TEST-060",
+      "evidence": []
+    },
+    {
+      "id": "TASK-061",
+      "requirement": "REQ-PLAN-006",
+      "title": "Coordinate product-owner-authorized staged release and rollback monitoring",
+      "owner": "Delivery manager",
+      "milestone": "M9",
+      "dependencies": [
+        "TASK-060"
+      ],
+      "sources": [
+        [
+          "../../native-macos-ios-packaging-migration-plan.md",
+          "N9.2\u2013N9.3"
+        ],
+        [
+          "../The_Gaffer_Agentic_Development_Team.md",
+          "\u00a75 stage6"
+        ]
+      ],
+      "criteria": [
+        "Product owner reviews exact build, known limitations, QA recommendation and evidence and explicitly authorizes submission/launch; no earlier planning/development acceptance substitutes for this decision.",
+        "Approved release follows chosen distribution/cohort rollout, with crash/auth/commands/purchases/support signals and rollback/feature-disable drill before expansion.",
+        "Record observed launch status and actual artifact/release versions; failed/withheld authorization leaves release pending rather than marked complete."
+      ],
+      "fixture": "",
+      "method": "documented owner decision + release/rollback evidence",
+      "status": "Planned",
+      "qa_case": "TEST-061",
+      "evidence": []
+    }
+  ],
+  "criteria_amendments": [
+    {
+      "decision": "DEC-012",
+      "tasks": [
+        "TASK-015.AC3",
+        "TASK-034.AC2"
+      ],
+      "reason": "Correct historical English league counts/movement to captured16-club source parity",
+      "status": "source-derived correction; independent follow-on criteria review pending; no runtime acceptance"
+    },
+    {
+      "decision": "DEC-013",
+      "tasks": [
+        "TASK-010.AC1",
+        "TASK-010.AC2",
+        "TASK-010.AC3",
+        "TASK-011.AC1",
+        "TASK-011.AC2",
+        "TASK-011.AC3",
+        "TASK-014.AC2",
+        "TASK-014.AC3",
+        "TASK-053.AC1",
+        "TASK-054.AC2",
+        "TASK-055.AC1",
+        "TASK-056.AC1"
+      ],
+      "reason": "Explicit product-owner override: native Apple-only signin, verified new app accounts autoactive and500 once-only server-ledger signup allocation; original web/existing balances unchanged",
+      "status": "Product decision settled; revised criteria and Apple implementation require independent follow-on QA; historical fingerprints/results preserved"
+    }
+  ],
+  "progress_checkpoint": {
+    "baseline": "3bfcb9999c6f1ca657965cbf80d71dc8c276702d",
+    "decision": "DEC-013",
+    "note": "Apple sign-in/500-grant requirements supersede prior password/approval task acceptance. Prior bounded transport proofs remain historical evidence only. No whole implementation task accepted."
+  }
+}

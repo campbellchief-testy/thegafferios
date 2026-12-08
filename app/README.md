@@ -1,3 +1,5 @@
+> **DEC-014 CURRENT ARCHITECTURE:** the complete game is being ported to local Swift. PHP is a parity oracle only; gameplay/save/load/credit APIs and the hybrid setup/assessment below are historical, not the selected production engine. See [local architecture](../docs/contracts/local-swift-game-engine.md) and the revised local backlog. Existing reference coverage/business rules remain in force; old hybrid evidence is not local-engine completion.
+
 # Apple player client and WebKit packaging spike
 
 The complete captured `PlayerGame` client is now included behind a fail-closed platform boundary. This is source reuse and a real-player-client build, not a connected career or a selected production shell.

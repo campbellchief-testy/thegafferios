@@ -3451,5 +3451,8 @@
       "scope_and_remaining": "No launch artifact/version observation; release remains pending."
     }
   ],
-  "independent_review": "../qa/criterion-scorecard-independent-review.md"
+  "independent_review": "../qa/criterion-scorecard-independent-review.md",
+  "architecture_status": "Historical hybrid v1 only; not a local Swift completion score",
+  "superseded_for_current_scope_by": "DEC-014",
+  "original_bytes_archive": "history/hybrid-v1/manifest.json"
 }

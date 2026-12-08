@@ -1,0 +1,120 @@
+{
+  "source_revision": "ffaf3fed1622e4e26d3f0f2cfa270bbd74f4a957",
+  "scope": "Verbatim authored pre-DEC-014 hybrid baseline, historical only. Original relative links are interpreted at original_path. Immutable reference snapshot is not changed.",
+  "files": [
+    {
+      "original_path": "AGENTS.md",
+      "archive_path": "docs/delivery/history/hybrid-v1/AGENTS.md.txt",
+      "sha256": "5bfaf973c9055db846b4f45f1bc39dc44ad430282fc010e6c1cbf5cd832eb780",
+      "bytes": 3677
+    },
+    {
+      "original_path": "docs/README.md",
+      "archive_path": "docs/delivery/history/hybrid-v1/docs__README.md.txt",
+      "sha256": "9ac657d399dce5c2c8aeedccc14d7c696f4befb185225d61f2767c5e1175ff93",
+      "bytes": 4611
+    },
+    {
+      "original_path": "docs/The_Gaffer_iOS_Game_Spec.md",
+      "archive_path": "docs/delivery/history/hybrid-v1/docs__The_Gaffer_iOS_Game_Spec.md.txt",
+      "sha256": "eb9d8a59f846dcc713e80fd8a1d05932c40650c558ad2f4d6ba434ca44d03dcb",
+      "bytes": 30433
+    },
+    {
+      "original_path": "docs/The_Gaffer_iOS_Delivery_Plan.md",
+      "archive_path": "docs/delivery/history/hybrid-v1/docs__The_Gaffer_iOS_Delivery_Plan.md.txt",
+      "sha256": "5488eaf6d1dfe99b8de0ef395eefb692bb54d0421c6d64c38977c83b72c6acf7",
+      "bytes": 12255
+    },
+    {
+      "original_path": "docs/delivery/backlog.json",
+      "archive_path": "docs/delivery/history/hybrid-v1/docs__delivery__backlog.json.txt",
+      "sha256": "ab9a8b56833108a41e2d9e437ac4ef61aa03b086ced772b6beaffe2e65e46543",
+      "bytes": 116049
+    },
+    {
+      "original_path": "docs/delivery/backlog.md",
+      "archive_path": "docs/delivery/history/hybrid-v1/docs__delivery__backlog.md.txt",
+      "sha256": "bb27a5fee188b249ea38d52695d2759f36818ae8f5f7946cc6100238fbb49de1",
+      "bytes": 109935
+    },
+    {
+      "original_path": "docs/delivery/assignments.md",
+      "archive_path": "docs/delivery/history/hybrid-v1/docs__delivery__assignments.md.txt",
+      "sha256": "a43c51510de14c40376392e75e3ccebdb3b8973141f359ddb79f5a10610494b4",
+      "bytes": 9978
+    },
+    {
+      "original_path": "docs/delivery/milestones.md",
+      "archive_path": "docs/delivery/history/hybrid-v1/docs__delivery__milestones.md.txt",
+      "sha256": "00a8f71f36fed3687b189297c65345cf438f0d4f673a0414a7273f2c9f5182c2",
+      "bytes": 10517
+    },
+    {
+      "original_path": "docs/delivery/coordination.md",
+      "archive_path": "docs/delivery/history/hybrid-v1/docs__delivery__coordination.md.txt",
+      "sha256": "88a7c206d6528f406f3a7ac0068b37af6ecf0fdcedab14e3fab32b1c7fb8d3cd",
+      "bytes": 15074
+    },
+    {
+      "original_path": "docs/delivery/first-journey-and-qa.md",
+      "archive_path": "docs/delivery/history/hybrid-v1/docs__delivery__first-journey-and-qa.md.txt",
+      "sha256": "01edb2cb4884d192da27d50211955277339a2e1c17ba27cb51c49623a750b34a",
+      "bytes": 10489
+    },
+    {
+      "original_path": "docs/delivery/criterion-scorecard.md",
+      "archive_path": "docs/delivery/history/hybrid-v1/docs__delivery__criterion-scorecard.md.txt",
+      "sha256": "ef24c2787aeedbc5708133680c48421fa7ae72cfbf301c4a387f7746486436aa",
+      "bytes": 32237
+    },
+    {
+      "original_path": "docs/delivery/criterion-scorecard.json",
+      "archive_path": "docs/delivery/history/hybrid-v1/docs__delivery__criterion-scorecard.json.txt",
+      "sha256": "447a3cdc380c2a7d7b2af687505b77fac8fe701c487ab71a2ad09fff1275d61c",
+      "bytes": 180820
+    },
+    {
+      "original_path": "docs/delivery/requirements.md",
+      "archive_path": "docs/delivery/history/hybrid-v1/docs__delivery__requirements.md.txt",
+      "sha256": "95e33ab32413f83c82183b89822b17ff11f0d5708fab54281da987d74fdb54c2",
+      "bytes": 146161
+    },
+    {
+      "original_path": "app/README.md",
+      "archive_path": "docs/delivery/history/hybrid-v1/app__README.md.txt",
+      "sha256": "682b3e169c1d5600a50e43d39934cafe7eaed446d7dfe2faae02c97468afa7d9",
+      "bytes": 17497
+    },
+    {
+      "original_path": "native-macos-ios-packaging-migration-plan.md",
+      "archive_path": "docs/delivery/history/hybrid-v1/native-macos-ios-packaging-migration-plan.md.txt",
+      "sha256": "9a3ac5e82ba95a42cc693010b82c546d5bf88d7bdaf99f1225592a789f284961",
+      "bytes": 53857
+    },
+    {
+      "original_path": "docs/delivery/decisions-and-risks.md",
+      "archive_path": "docs/delivery/history/hybrid-v1/docs__delivery__decisions-and-risks.md.txt",
+      "sha256": "d5c17fcb0b3282ca3d3207cbaac3d1a280b63d20826f86294ef823f7a9ec5288",
+      "bytes": 14038
+    },
+    {
+      "original_path": "docs/delivery/README.md",
+      "archive_path": "docs/delivery/history/hybrid-v1/docs__delivery__README.md.txt",
+      "sha256": "b1aa8035c31ca258c74e37321879b6201757fc61fc1ecab86bf7b7ed3e38addd",
+      "bytes": 4063
+    },
+    {
+      "original_path": "docs/delivery/registers.md",
+      "archive_path": "docs/delivery/history/hybrid-v1/docs__delivery__registers.md.txt",
+      "sha256": "5ad62c09f56bd8cb5d23d308ae516e22ff8371659f76af5682c052abec947d6d",
+      "bytes": 32364
+    },
+    {
+      "original_path": "docs/The_Gaffer_Agentic_Development_Team.md",
+      "archive_path": "docs/delivery/history/hybrid-v1/docs__The_Gaffer_Agentic_Development_Team.md.txt",
+      "sha256": "9e1f8fdd86853abe481ea66e03cfc0ccafcc3e73acdd83bd50ec9ba36f318925",
+      "bytes": 17989
+    }
+  ]
+}

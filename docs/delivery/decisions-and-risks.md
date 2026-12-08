@@ -1,24 +1,27 @@
-# Decisions, assumptions and initial risks
+# Decisions, assumptions and risks
+
+**DEC-014 is current user authority:** all game logic runs locally in Swift. The [architecture contract](../contracts/local-swift-game-engine.md) supersedes the prior Laravel-authoritative option, remote gameplay receipts and remote credit-debit policy. The original register is preserved in the history manifest.
+
 
 **Revision:** 1.0, 7 December 2026. This register separates settled baseline from future evidence-dependent choices. None of the open choices prevents production of this backlog. No question is being treated as a reason to abandon independent planning work.
 
-## Recorded baseline decisions
+## Recorded decisions
 
-| ID | Decision / evidence | Owner / status |
+| ID | Decision | Current disposition |
 |---|---|---|
-| DEC-001 | Full iPhone/iPad/Mac player client, current web gameplay and green Retro sprite parity, authoritative Laravel/reuse-first architecture; current game/visual overrides take precedence over historical documents | Product-owner scope recorded in supplied/current spec; retain |
-| DEC-010 | Canonical captured source is manifest HEAD `3b755533297da1ef0e521a8fcea5e05cf6e9a49c`, clean status and empty local patch. Earlier prose used pre-capture `2584fe4…` plus dirty changes; root verified199hashes and corrected stale labels without replacing archived source. This is a provenance-label correction, not a new source refresh | Delivery manager/root; evidence recorded during planning; retain immutable snapshot |
-| DEC-011 | First journey includes real weekly settlement and combined renewal/academy actions in TASK-030; later tasks extend full features. No placeholders or future-task dependency cycle | Delivery manager sequencing choice within scope; reflected in tasks/milestones/QA plan |
-
-| DEC-013 | Explicit product-owner decision7December2026: app Sign in with Apple only; server-verified genuinely new app identities autoactive without manual approval and500 load-game credits once in the atomic account/wallet/ledger transaction. Existing balances are not reset/no retroactive grant, no blocked/deleted identity resurrection or email-only linking. Original web approval/password policy remains unchanged. [Contract/dispatch](apple-sign-in-contract.md) supersedes native approval/password signup deliverables. | Product owner settled product policy; backend/iOS implement, independent QA validates. No live Apple/auth/grant acceptance claimed. |
+| DEC-001 | Complete iPhone/iPad/Mac game, actual current rules and green Retro feel | Game/target scope retained; former Laravel authority superseded by DEC-014 |
+| DEC-010 | Captured reference `3b755533297da1ef0e521a8fcea5e05cf6e9a49c` and all 199 immutable hashes | Preserve original snapshot; current PHP parity oracle is separately pinned `3bb0dc5` |
+| DEC-011 | Real weekly and explicit contract/academy choices belong in the first complete journey | Retained, now implemented locally in Swift; no placeholder or queue bypass |
+| DEC-013 | Initial native Apple-only identity, automatic eligible account activation and 500 starting credits once | Identity/product policy retained; local wallet/runtime and recovery terms now governed by DEC-014 |
+| DEC-014 | Explicit user clarification: translate underlying PHP game logic to Swift; all gameplay, AI, finances, progression, saves/loads and credits run on-device without gameplay APIs | Selected architecture; PHP is oracle only, old hybrid proofs historical, optional cloud sync not selected |
 
 ## Open decisions with owners and closure gates
 
 | ID | Question / current assumption | Owner / due gate | Evidence needed; affected tasks |
 |---|---|---|---|
 | DEC-002 | Shell choice: reuse-first candidate versus fallback; no chosen production shell yet | Delivery manager; M1 exit, product owner for rewrite/material cost | Matched real-device renderer/auth/lifecycle/accessibility/plugin/build evidence; TASK-008/009 |
-| DEC-003 | Minimum supported OS/devices, actual device/signing/staging access and measured startup/memory/payload/API budgets | Delivery manager with QA/iOS; before corresponding spike/quality closure | Inventory and measured protocol including open hardware gaps; TASK-003 |
-| DEC-004 | Native session/refresh/deep-link and command outcome/idempotency gaps against actual API | Backend+iOS; before dependent integration | Captured route/schema inventory and explicit proposed live changes/compatibility; TASK-004/010–013 |
+| DEC-003 | Minimum supported OS/devices, actual signing access and measured local startup/memory/simulation/save budgets | Delivery manager with QA/iOS; before corresponding spike/quality closure | Inventory and measured protocol including open hardware gaps; TASK-003 |
+| DEC-004 | Local domain protocols, atomic save/wallet recovery and initial identity boundary | Swift/domain owners and QA; before dependent local integration | PHP-to-Swift rule inventory, local transaction/parity fixtures and offline tests; no gameplay API expansion; TASK-004/010–014 |
 | DEC-005 | Store territories, product IDs/types/prices/terms, account association, refund/revoke/restore semantics | Product owner with backend/iOS; before M8 implementation/enabling commerce | Current official policy/product configuration reviewed at that stage, test environment and verified ledger contract; TASK-053–055 |
 | DEC-006 | Mac App Store/direct/both, universal entitlements, update/coexistence/support policy | Product owner with delivery manager; before related packaging/commerce/release closure | Distribution/cost and signing/notarization/update evidence; TASK-003/008/053/060 |
 | DEC-007 | Initial baseline/isolated ownership resolved: planning 27cd7e2 and separate role branches / worktrees are recorded, scopedintegrationcommits verified | Delivery manager; initial decision closed | Later baseline refresh/rollback/reproduction checks remain tracked under TASK-002; current source is no longer an uncommitted-only planning tree |
@@ -27,9 +30,9 @@
 
 ## Working assumptions
 
-Approved-account/server-authoritative current architecture is the baseline; fully local/account-free engine, Android, multiplayer, user database uploads, leaderboards and a result-changing live engine are not included. Offline handling means clear connection/uncertainty recovery, not offline career authority. Existing backend behavior is reused and verified; only demonstrated Apple gaps become live changes. Prices/platform policy/framework support and historical estimates are not revalidated by planning. QA and real devices remain independently required; no evidence availability is assumed. The user authorized commit-then-team delivery; routine scoped implementation follows that authorization rather than a new approval loop. No production deployment or purchase is needed to deliver this planning assignment.
+Local Swift authority and offline game/save/load are now selected, not a deferred alternative. PHP remains a read-only development oracle. Preserve the actual game, five sixteen-club playable divisions, complete feature scope and Retro feel. Optional cloud sync is not selected. Initial Apple identity and purchases are separate from gameplay; global reinstall/cross-device balance recovery, store policy, actual hardware and release remain owned open gates. The user authorizes scoped implementation, independent QA and local commits without repeated blanket approval.
 
-## Current environment observation
+## Historical environment observations
 
 Root located Xcode at `/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer`: Xcode27.0 build27A5218g. `xcodebuild -version` and `-showsdks` succeed with an explicit `DEVELOPER_DIR`, including iOS27/macOS27 and simulator SDKs. The global selected developer directory remains `/Library/Developer/CommandLineTools`; a global switch is not required for per-command builds. Native compiler/SDK availability is confirmed. Coordinator later built the foundation Xcodeproject onMac (success38.1s) and ran its bundledWebKitreplay; this proof predates the full PlayerGame port and doesnot prove that newerclient runtime or anyiOS/device gate.
 
@@ -76,3 +79,11 @@ See [current delivery registers](registers.md), [queue](dispatch-queue.json) and
 - Backend: unique subject/transactional grant/challenge replay and stored-secret protection;500 must be once-only across callbacks/devices and rollback atomically. Minimal deletion deny-record/privacy retention must prevent resurrection without retaining deleted career data.
 - iOS/root: real team/AppID capability/audience grouping, server Apple key and real provider/Keychain/device access are evidence/resource gates, not a repeat request for product approval. No invented TeamID, signing material or live acceptance.
 - QA: prior password/fixture/native-wire passes are transport evidence only; test amended TASK010/011/014 and distinguish stub vs actual Apple. Preserve historical reviews/fingerprints.
+
+
+## Local-engine risks requiring explicit closure
+
+- Faithful port size: the pinned inventory covers 136 source files/21,512 whole-file lines; static dependency counts are upper bounds, not effort or minimum scope. Port the actual compatibility and spatial engines plus weekly/AI consequences.
+- Numeric/RNG/report parity: preserve draw order, safe integer money, source date/rounding rules and report identity; independent fixtures compare real Swift execution.
+- Durable local account/wallet/save atomicity: process interruption must not duplicate an initial grant, load debit, match or weekly settlement. Reinstall/cross-device recovery remains open without an approved protocol.
+- Historical progress risk: prototype transport/UI tests and the old 44/183 or 9/183 counts are not local-native engine completion. Current criteria require reassessment.

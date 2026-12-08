@@ -1,16 +1,18 @@
+> Current local-native acceptance supersedes older checkpoint descriptions below; they remain historical, not a shipped Swift engine.
+
 # Milestones and first delivery sequence
 
-**Current product override DEC-013:** native Sign in with Apple only; verified new app accounts are active automatically and receive500 load-game credits once from an atomic server ledger grant. No manual approval or app password flow; existing blocked/deleted identities and balances are preserved. See [Apple sign-in contract and dispatch](apple-sign-in-contract.md). Historical password/approval evidence is reusable infrastructure, not final Apple sign-in acceptance.
+**DEC-014 current authority:** all game rules and persistence run locally in Swift; PHP is a parity oracle only. [The local first playable](local-first-playable-assignment.md) and revised backlog replace old API-delivery promotion gates.
 
 
-**Revision:** 1.0, 7 December 2026. Milestones are now in continuous delivery; none has full milestone acceptance. No dates or staffing estimates are invented; the support/environment inventory and shell spike establish realistic effort. Dependencies in [backlog.json](backlog.json) are authoritative.
+**Revision:** 2.0-local-swift, 8 December 2026. Milestones are now in continuous delivery; none has full milestone acceptance. No dates or staffing estimates are invented; the support/environment inventory and shell spike establish realistic effort. Dependencies in [backlog.json](backlog.json) are authoritative.
 
 | Milestone | Player/delivery outcome | Tasks | Existing slices/phases | Completion gate |
 |---|---|---|---|---|
 | M0 — Make the first work executable | Shared requirement/criteria baseline, isolated source, environments/contracts/fixtures defined | TASK-001–005 | P0 / N0; N1.3 preparation | QA reviews criteria; exact integration baseline/ownership exists; device/staging/signing gaps are named; agreed contracts and resettable fixtures allow M1 without invented assumptions |
 | M1 — Prove the Apple presentation approach | Green interface and actual retro match run in candidate shell with evidence | TASK-006–009 | P1–P2 / N1–N2 | Device spike covers actual sprites/goals/penalties/sound/accessibility/lifecycle; clean build and comparison choose shell only when gates pass |
-| M2 — Connect a real career | Private account/library, safe commands, Office, squad/selection and authoritative reports work | TASK-010–021 | Core P3–P4 / N3–N5; report contracts N6 | Approved player reaches a valid confirmed team/report through real API, with correct credits/ownership/stale-write recovery and no separate client simulation |
-| M3 — Complete the first real journey | Watch retro match, settle accounts, explicitly resolve required decisions and resume saved Office | TASK-022–031 | Core P7 + minimal P5/P6 vertical behavior / N6 | Independent JOURNEY-001 and variants pass on agreed targets, with genuine weekly ledger and renewal/academy actions; no placeholders. See first-journey-and-qa.md |
+| M2 — Run a real local Swift career | Private account/library, safe commands, Office, squad/selection and authoritative reports work | TASK-010–021 | Core P3–P4 / N3–N5; report contracts N6 | Local Swift world, selection and real simulation produce the authoritative report; local credits/save transactions are correct with networking disabled, and PHP parity fixtures agree |
+| M3 — Complete the first offline local journey | Watch retro match, settle accounts, explicitly resolve required decisions and resume saved Office | TASK-022–031 | Core P7 + minimal P5/P6 vertical behavior / N6 | Independent LOCAL-JOURNEY-001 and variants pass on agreed targets, with genuine weekly ledger and renewal/academy actions; no placeholders. See first-journey-and-qa.md |
 | M4 — Complete the football world | Reserves, league/calendar, domestic cups/playoffs/Europe are usable | TASK-032–035 | Remaining P3/P4/P7 and competition P9 / N4–N6 | Boundary fixtures and competition flows reconcile tables, draw/leg/group results and idempotent honours |
 | M5 — Complete squad recruitment | Scout/shortlist/bid/negotiate/sell/renew/release with exact eligibility and reservations | TASK-036–041 | P5 / N5 | Capacity/age/fee/cooldown/contract boundaries, atomic money/squad effects and persistent offers pass |
 | M6 — Complete club finances and board evidence | Full money views, allocation choices, overdraft/embargo/chairman/board consequences | TASK-042–045 | P5–P6 / N5 | Money/review fixtures agree across Office, market, contracts, ledger and saved career; youth remains protected |
@@ -18,7 +20,7 @@
 | M8 — Complete Apple account commerce and help | Verified load/entitlement/chairman experience and accurate searchable Apple manual | TASK-053–056 | P8 / N7 | Product/policy decisions recorded, actual store test cases and account association/restore/refund paths pass, manual matches shipping behavior |
 | M9 — Verify and prepare release | Entire game passes supported-target/regression/security/long-career gates, followed by owner-authorized launch | TASK-057–061 | P9 / N8–N9 | QA recommendation names exact build/evidence/limitations. TASK-061 remains blocked until product owner authorizes submission/launch |
 
-## Current checkpoint, 7 December 2026
+## Historical checkpoint, 7 December 2026
 
 **Pinned iOS status:** `66759563accec425d8d3e924bdfd18eadb26e171`. Completed slices and independent QA are committed; no full milestone is accepted. Results below describe bounded evidence, not a completion percentage.
 

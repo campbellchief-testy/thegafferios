@@ -1,9 +1,12 @@
 # The Gaffer Apple game specification
 
-**Current account requirement:** [DEC-013 Apple sign-in](delivery/apple-sign-in-contract.md) overrides older native approval/password wording: Sign in with Apple only, new verified app accounts active automatically and500 server-ledger load-game credits once; no purchase needed to begin. Existing balances/web approval policy are unchanged. Team implementation is active; [checkpoint028](delivery/connected-career028-checkpoint.md) records the latest controlled inbox/fourth-friendly and restart evidence. Full acceptance and release gates remain in [delivery status](delivery/registers.md).
+**Current user architecture DEC-014:** [all game logic runs on-device in Swift](contracts/local-swift-game-engine.md), including simulation/AI, progression, local 500-credit wallet and local saves/loads. No gameplay API or required cloud sync. Start with [the current local assignment](delivery/local-first-playable-assignment.md) and [PHP-to-Swift inventory](delivery/php-to-swift-port-inventory.md). Existing hybrid checkpoints are historical prototype evidence, not a native game engine.
 
 
-**Baseline:** 7 December 2026. **Target:** complete iPhone, iPad and Mac player experience with close parity to the current web game. **Status:** continuous implementation with bounded committed evidence; final Apple authentication, full game and release acceptance remain open.
+**Earlier account amendment (read under DEC-014 local authority):** [DEC-013 Apple sign-in](delivery/apple-sign-in-contract.md) overrides older native approval/password wording: Sign in with Apple only, new verified app accounts active automatically and500 server-ledger load-game credits once; no purchase needed to begin. Existing balances/web approval policy are unchanged. Team implementation is active; [checkpoint028](delivery/connected-career028-checkpoint.md) records the latest controlled inbox/fourth-friendly and restart evidence. Full acceptance and release gates remain in [delivery status](delivery/registers.md).
+
+
+**Baseline:** 7 December 2026. **Target:** complete iPhone, iPad and Mac player experience with close parity to the current web game. **Status:** local Swift architecture rebaseline and real port implementation; prior prototype evidence is retained, with local-engine and full-game acceptance open.
 
 Start with the [full game specification](The_Gaffer_iOS_Game_Spec.md), then the [visual and match presentation specification](The_Gaffer_iOS_Visual_and_Highlight_Spec.md) and [delivery and acceptance plan](The_Gaffer_iOS_Delivery_Plan.md). The existing [migration assessment](../native-macos-ios-packaging-migration-plan.md) now links this pack and records which older assumptions it supersedes.
 

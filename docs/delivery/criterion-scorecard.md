@@ -1,3 +1,5 @@
+> **HISTORICAL HYBRID v1 SCORECARD.** DEC-014 selects an on-device Swift engine. The frozen rows/counts below assess the earlier external-PHP prototype, not current local-native completion. Do not use its percentages as the new app completion figure. Original bytes are preserved in [the baseline archive](history/hybrid-v1/README.md); revised local criteria require new evidence reassessment.
+
 # Criterion progress scorecard
 
 Independent classification review PASS. Evidence frozen at `6f17603b622795fa49a9436fa78bd992aad8ca92` on 8 December 2026. This report does not change the [61-task backlog](backlog.json), its 183 criteria, task statuses or release gates.

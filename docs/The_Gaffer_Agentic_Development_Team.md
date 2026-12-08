@@ -1,3 +1,5 @@
+> **DEC-014 current architecture:** preserve the four roles, but deliver the full game locally in Swift. The backend/domain developer now inventories PHP rules, produces parity fixtures and helps port domain algorithms; no new gameplay API/private-port/wire work. The iOS owner implements the local engine/platform/store, the manager coordinates exact slices/commits, and independent QA verifies real Swift parity, offline transactions and actual UI. Historical remote-authority role packets below are superseded by the [current assignments](delivery/assignments.md).
+
 # The Gaffer — agentic development team and working agreement
 
 **Revision:** 1.1, 7 December 2026. **Status:** delivery manager started on the first planning assignment, with independent QA planning review. Developer implementation has not been started.

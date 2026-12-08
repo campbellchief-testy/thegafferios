@@ -1,3 +1,9 @@
+# Local Swift delivery plan
+
+Current authority is [DEC-014](../contracts/local-swift-game-engine.md): the full game runs on-device in Swift, with no gameplay/save/load API dependency. Start with [the first local playable assignment](local-first-playable-assignment.md), [PHP-to-Swift module inventory](php-to-swift-port-inventory.md), [Swift source plan](local-swift-source-plan.md), [revised 61-task/183-criterion backlog](backlog.md), [current roles](assignments.md), [local journey](first-journey-and-qa.md) and [decisions/risks](decisions-and-risks.md).
+
+The original game/visual scope and immutable reference remain unchanged. [Verbatim old authored documents](history/hybrid-v1/README.md) and existing prototype QA records remain historical. The old criterion scorecard does not measure the new local engine; no new completion percentage has been assigned. Independent QA must verify actual Swift simulation, local transactions, offline execution and device behavior before acceptance.
+
 # Delivery manager's first assignment — The Gaffer Apple game
 
 **Current product override DEC-013:** native Sign in with Apple only; verified new app accounts are active automatically and receive500 load-game credits once from an atomic server ledger grant. No manual approval or app password flow; existing blocked/deleted identities and balances are preserved. See [Apple sign-in contract and dispatch](apple-sign-in-contract.md). Historical password/approval evidence is reusable infrastructure, not final Apple sign-in acceptance.

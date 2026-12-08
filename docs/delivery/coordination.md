@@ -1,6 +1,13 @@
 # Continuous delivery coordination and slice commits
 
-**Current product override DEC-013:** native Sign in with Apple only; verified new app accounts are active automatically and receive500 load-game credits once from an atomic server ledger grant. No manual approval or app password flow; existing blocked/deleted identities and balances are preserved. See [Apple sign-in contract and dispatch](apple-sign-in-contract.md). Historical password/approval evidence is reusable infrastructure, not final Apple sign-in acceptance.
+## Current architecture — DEC-014 local Swift
+
+The user requires the complete game to execute locally in Swift. PHP is a read-only parity oracle; stop new gameplay API/private-port/wire expansion. [Architecture](../contracts/local-swift-game-engine.md), [module inventory](php-to-swift-port-inventory.md) and [LOCAL-SWIFT001 assignment](local-first-playable-assignment.md) govern current work. Local world/simulation/weekly rules and local 500-credit wallet/save/load transactions must run offline. Initial Apple identity and optional purchases are separate.
+
+All checkpoint/remote-transport descriptions below are historical prototype evidence, not acceptance of the selected local engine. The revised backlog preserves IDs with explicit architecture amendments; historical scorecard percentages do not measure native completion. The four roles continue implementation, independent parity/offline QA and local commits. Existing branches, reference snapshots and all retained fixtures/saves remain preserved.
+
+
+**Historical account amendment DEC-013 (local-ledger/runtime terms superseded by DEC-014):** native Sign in with Apple only; verified new app accounts are active automatically and receive500 load-game credits once from an atomic server ledger grant. No manual approval or app password flow; existing blocked/deleted identities and balances are preserved. See [Apple sign-in contract and dispatch](apple-sign-in-contract.md). Historical password/approval evidence is reusable infrastructure, not final Apple sign-in acceptance.
 
 
 **Standing instruction:** the product owner has authorized the team to keep developing the game through the agreed delivery slices. The delivery manager coordinates all M0–M9 work, queues the next ready bounded packet, and keeps implementation, verification, acceptance and launch authority distinct. Routine work within the agreed scope does not need repeated blanket approval.
@@ -16,7 +23,7 @@
 
 Each commit uses a concrete subject and descriptive body stating the changed behavior, requirement/task IDs, validation and material limitations. Before every commit confirm the repository/worktree and intended diff. Verify commit creation and clean intended file state; distinguish a local commit from a remote push. The user's standing instruction requires commits; it does not itself require publishing or deployment.
 
-## Current integrated status — checkpoint028
+## Historical hybrid integrated status — checkpoint028
 
 [Checkpoint028](connected-career028-checkpoint.md) records the completed controlled native inbox/fourth-friendly journey and normal Keychain restart: watched source fc4abc6, copy-corrected installed source 7bc8d9d, backend 1a49933. Final latest review 15, 499 credits and one 500-credit grant; all 74 journals and seven server hashes/effects remained unchanged across restoration. The copy defect was separately committed, rebuilt and retested. [Public native observations](../qa/offer-review028-native-ui/native-qa.md) and [independent audit](../qa/offer-review028-native-ui-independent-review.md) preserve source and scope distinctions.
 

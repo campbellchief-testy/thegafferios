@@ -1,3 +1,5 @@
+> **DEC-014 CURRENT ARCHITECTURE:** the complete game is being ported to local Swift. PHP is a parity oracle only; gameplay/save/load/credit APIs and the hybrid setup/assessment below are historical, not the selected production engine. See [local architecture](docs/contracts/local-swift-game-engine.md) and the revised local backlog. Existing reference coverage/business rules remain in force; old hybrid evidence is not local-engine completion.
+
 # The Gaffer Web native macOS and iOS packaging migration plan
 
 **Current product override DEC-013:** native Sign in with Apple only; new server-verified app accounts activate automatically with500 load-game credits once in the account-creation ledger transaction. Native password/approval/invitation/reset/reviewer-approval wording below is superseded for the app; existing web policy is unchanged. Existing accounts/balances are not reset or migrated implicitly. See [current Apple account contract](docs/delivery/apple-sign-in-contract.md). Historical device/session lists and alternatives remain proposals until scoped implementation proves them.
