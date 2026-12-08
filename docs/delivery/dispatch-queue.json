@@ -1,6 +1,6 @@
 {
   "standing_authorization": "Commit every delivery slice and keep coordinating/developing across M0-M9; final launch remains separately authorized.",
-  "integration_baseline": "f8ccd24ff54b56f466938dbe0977d508794e087a",
+  "integration_baseline": "edadceb690a64af95735a54ba461e11e9cd990a0",
   "packets": [
     {
       "id": "FOUNDATION-001",
@@ -557,7 +557,7 @@
     {
       "id": "NATIVE-WEEKLY-DECISIONS-018-HANDOFF",
       "owner": "root temporaryDTOowner,iOS,client developer,match_developer weeklycore,backend,QA",
-      "state": "Pureweeklysource active inweekly018worktree only; native/client handshake candidate for exactschemafreeze. Financialenablement blocked on durablepercareer due-source writeahead binding and hostfences, not on GUI/sourcepreparation.",
+      "state": "Weeklyhost2c45d24/QA0a37ebf pairedwithclient797357e/QAb5758c1 and recoverytest31ac7e1 committed. PureDecision8b44e77/QAa04b086 independently243checks+5goldens+3actualdecodes;clientDecisionda57ade/QAee3b4c2 BRANCHONLY awaitingnativehost finalSDK/tests/QA. NativeHTTP39withbackend41e1095 passedthroughweekly3;noKeychain/UI/watchednative/fulljourneyacceptance.",
       "tasks": [
         "TASK-007",
         "TASK-013",
@@ -569,6 +569,21 @@
       ],
       "scope": "Actualsource-boundweeklyledger\u2192explicitrequiredrenewalacademy\u2192savedOffice;exact5+5typedactions/fixed12weekly+17decisioneffects;percareer matchsource+weeklyackdurability/crossfamilyadmission and stage-aware versionrecovery;no autoPOST/newkey/legacy retry.",
       "contract": "weekly-and-decisions-native-handshake.md",
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "FOLLOWON-FOOTBALL-019",
+      "owner": "delivery manager,backend then iOS/client/QA",
+      "state": "Queued read-only contract inspection AFTER activefinaljourney source/QA handoffs; do not distract decisionhost/financialfault/fullFIXJ02wire/build. No implementation activated by this checkpoint.",
+      "tasks": [
+        "TASK-004",
+        "TASK-013",
+        "TASK-021",
+        "TASK-030",
+        "TASK-033"
+      ],
+      "scope": "Review smallest nextfriendly-3 extension of attributedmatch/sourceboundweekly/decision/nativebinding tocontinueafterfirstplayable; preservefirstfriendly/legacyrules, explicitpendingqueues and no reroll. Produce exactfiles/fixtures/receiptversion/intervalguards and tests beforeboundedimplementation; league/cup/season families later.",
       "commit_required": true,
       "whole_tasks_accepted": false
     }
@@ -662,14 +677,28 @@
     "weekly_A_backend": "590b882",
     "weekly_A_qa": "ef29ded",
     "compact_summary_backend": "2730873",
-    "compact_summary_qa": "85224b7"
+    "compact_summary_qa": "85224b7",
+    "weekly_native_host": "2c45d24",
+    "weekly_native_host_qa": "0a37ebf",
+    "weekly_client": "797357e",
+    "weekly_client_qa": "b5758c1",
+    "weekly_recovery_tests": "31ac7e1",
+    "decision_core": "8b44e77",
+    "decision_core_qa": "a04b086",
+    "backend_decision_runtime": "313281f",
+    "backend_decision_runtime_qa": "1222c73",
+    "signed_FIXJ02_backend": "41e1095",
+    "signed_FIXJ02_qa": "ac69626",
+    "decision_client_branch_only": "da57ade",
+    "decision_client_qa_branch_only": "ee3b4c2"
   },
   "environment_gates": [
     "Root serializes heavy checks and one simulator/device on the8GB host; no unrelated large suite repetition.",
     "Simulator26.5 recovered and existing Preview0.1.0 launched; the observed binary is the older19:54 bridge build, not current load-target integration. Manual/replay subset only, no full match/final result.",
     "Actual current-target Keychain/WK privileged-frame/navigation/custom-scheme crypto, connected career, physical device, accessibility/performance and productionTLS gates remain open.",
     "Actual corrected manual focus/geometry subset passed on pinned current candidate; actual full Keychain/WK/Apple provider/physical-device/connected-journey gates remain open.",
-    "Current native Debug build/install on sourceeed0aac21hashes passed, actualUIinteraction held bylockedMac/userunlockpending. Independentcode/sourcecheckscontinue; no signup/Keychain/Officepass inferred."
+    "Current native Debug build/install on sourceeed0aac21hashes passed, actualUIinteraction held bylockedMac/userunlockpending. Independentcode/sourcecheckscontinue; no signup/Keychain/Officepass inferred.",
+    "Pinnededadceb XcodeBetaDebug BUILD SUCCEEDED with21asset hashes; notinstalled/UIobserved. UserexplicitlyMaclocked,noCUA. Current-targetKeychain/watchednative/provider/processfault/fullFIXJ02remainopen."
   ],
   "gating_decisions": [
     "All create/match/economy/season/manualsave/commerce command families remain disabled in native app.",

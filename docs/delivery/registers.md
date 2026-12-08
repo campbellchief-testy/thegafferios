@@ -182,3 +182,11 @@ NativeDEBUGSecuritysigner/privateenv+badge is under development with noRelease s
 Pinnedmain `f8ccd24ff54b56f466938dbe0977d508794e087a` records native/clientmatch/admission source checkpoints:27b5670/512bc23(123independent,14browserdeveloper),c776830/f8ccd24(65match+105load),2ed9ca8/620ad08(34+90+150). Signednativewirec170bf9/161a65c root13HTTP500→499 is notGUI/liveApple/Keychain. Maclocked/noUIcalls; rootfullmatchwire/buildnext.
 
 WeeklyA590b882/rootQAef29ded19/176+2tsc and compact2730873/QA85224b7 actual33actions+74assertions are committed boundedserver/readproof. DecisionB17effect isunderdevelopment; no nativeweekly/decision/financialPOSTpassyet. [Handshakecandidate](weekly-and-decisions-native-handshake.md) rootowns exactDTOuntiliOS/clientreview. Percareerduesourcewriteahead atmatchack is mandatory beforeweeklyenablement; weeklyackthenmarksettled and stage-awareversionresume preventlostsource/doublefinance oroldmatchresumedeadend. Pureweeklycore ownershipisolated, actualledger/explicitchoices/savedOffice fulljourneygatesunchanged.
+
+## Checkpoint019 — integrated weekly, pending decision pair and final wire
+
+Pinnedmain `edadceb690a64af95735a54ba461e11e9cd990a0`: weeklyhost2c45d24/QA0a37ebf+client797357e/QAb5758c1+recovery31ac7e1 integrated; pureDecision8b44e77/QAa04b086243checks/5goldens/3actualdecodes. ClientDecisionda57ade/QAee3b4c2 BRANCHONLY awaits nativehost finaltests/SDK/QA/pair. Initial51nativechecks notfinalacceptance.
+
+RootnativeHTTP39withbackend41e1095 proves controlledsigned500→499→match2/fullframes+compact→weekly3/actualledger+witness/freerecovery usingmemorysecrets. RootDebugbuildedadceb/21assets passed, notinstalled/UIobserved; Macexplicitlylocked/noCUA. PythonFIXJ02backend49/QAac69626 proves open2→match3→weekly4→reject5→agree6→retain7/savedOffice499/onegrant/returnnoreseed, notnativefulljourney.
+
+Financiallossproof8helperscorrected5pureoraclecases pass; actualfinalhostrunpending. No production/runtimebug classification or fabricatedHTTPpass. NativefullFIXJ02wire/buildnextafterpairedDecision. [Currentcoordination](coordination.md) keeps realKeychain/watchednative/provider/processfault/device/fullJOURNEY gatesopen and queues onlynextfriendly-3 read-onlyreview afteractivehandoffs.61/183 and199immutable refsunchanged.
