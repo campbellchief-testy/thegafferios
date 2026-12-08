@@ -1,0 +1,33 @@
+{
+  "reviewer": "Coordinator independent of native source author",
+  "status": "PASS standalone two-family admission foundation",
+  "source_sha256": {
+    "app/apple/NativeJournal/LoadJournal.swift": "c28be95803cdfd943548fefa46177a77db94a3ed2948cd14739b3799aef14a6d",
+    "app/apple/NativeFirstFriendly/MatchJournal.swift": "02553073a171058f2b216f7c4715701332c2daab283c99c62a3753f63672eb34",
+    "app/apple/NativeCommandAdmission/NativeCommandAdmission.swift": "c947be200227944597e3f9ee51707f4291e685d41bef563e9c5c0bb599c1035b",
+    "app/apple/NativeCommandAdmissionTests/AdmissionTests.swift": "0428d8f88bfa7050d21477f7df94759b50e92c6a56819dd2367c805ac124fb8d",
+    "app/apple/test-native-command-admission.sh": "8b88e4a7a8e20f1a4150c319308c849d6f5c67e9888634923ec35673c3db2006"
+  },
+  "executed": [
+    "34 focused admission checks including four actual two-process load-vs-match races",
+    "90 unchanged load journal regression checks including actual SIGKILL process boundaries",
+    "150 first-friendly core checks including18intent/fourreport goldens"
+  ],
+  "review": [
+    "Shared private per-origin/account file lock is acquired before either real durable journal",
+    "Load prepare checks real match pending state and writes prepared within the shared critical section",
+    "Match begin checks validated real load state and writes original intent under the same lock",
+    "Last durable checks expose synchronous consume/ack closures; no lock across await",
+    "Defaulted hooks preserve standalone existing callers; old decode validation extracted without semantic change"
+  ],
+  "required_before_app_enablement": [
+    "Both real app command families must use shared admission",
+    "Load final structured hook must consume actual one-use permit inside the shared lock",
+    "Broker identity/epoch and trusted view fences must be held/rechecked at dispatch and acknowledgement"
+  ],
+  "limits": [
+    "No actual app constructor/port/broker/WebKit enablement in this foundation",
+    "No network or current-target UI proof",
+    "Weekly/decision families require separately integrated admission extension"
+  ]
+}

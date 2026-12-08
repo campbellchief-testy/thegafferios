@@ -1,0 +1,4 @@
+Native command admission: 34 checks PASS
+Journal durable, receipt, crash and corruption checks passed; testing inaccessible store.
+PASS native load journal: 90 checks; real temporary atomic files and SIGKILL subprocess boundaries. No network dispatch, device protection or physical-power-loss claim.
+PASS 150 checks, 18 intent goldens, 4 report/action goldens; pure 016A only
