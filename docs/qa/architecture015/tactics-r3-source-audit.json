@@ -1,0 +1,40 @@
+{
+  "mode": "read-only source audit; no engine/compiler/PHP/Node",
+  "resource_path": "app/apple/LocalGameEngine/Resources/next-world-v1.json",
+  "resource_sha256": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d",
+  "clubs": 176,
+  "all_seven_observed_sets": {
+    "positioning": {
+      "push-forward": 100,
+      "stay-back": 76
+    },
+    "possession": {
+      "pass-quickly": 100,
+      "keep-ball": 76
+    },
+    "passing": {
+      "short-passes": 101,
+      "long-passes": 75
+    },
+    "aggression": {
+      "go-in-hard": 125,
+      "avoid-injury": 51
+    },
+    "defence": {
+      "full-pitch": 100,
+      "half-pitch": 76
+    },
+    "offside": {
+      "offside-trap": 75,
+      "play-safe": 101
+    },
+    "marking": {
+      "zonal": 125,
+      "man-to-man": 51
+    }
+  },
+  "UI_teamTactics_sha256": "78f83eeb70f85a7831b587eba74cc21f572314b5d663c2202eb5d01e221cef00",
+  "architect_source_verdict_sha256": "1edb2261c11be6fc8564717fffb8a16685bbf7954c95799a26ff98b3b7ada56a",
+  "strict_behavior": "go-in-hard accepted as actualuserinput; get-stuck-in unsupported, never mapped",
+  "observed_red": "Nativecontroller session43896 rejected actual source advice before kickoff due wrongjointguard. No retest claimed byclient."
+}

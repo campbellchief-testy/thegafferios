@@ -1,0 +1,1021 @@
+{
+  "contract": "LOCAL-CONTROLLER010-JOINT-BRIDGE-F1",
+  "schemaVersion": 1,
+  "status": "JOINT OWNER AGREED exact F1 field/action contract; frozen for Architect signoff. No dependent client/host source activation.",
+  "authority": "Swift local state/engine/store/ledger only. Only native Apple AuthenticationServices and optional explicit StoreKit external services. No HTTP/localhost/SessionBroker/account endpoint/old remote receipt or CheckConfirm family.",
+  "transport": {
+    "javascriptObject": "window.gafferLocal",
+    "method": "request",
+    "nativeInjectedTransportKeys": {
+      "version": {
+        "const": 1
+      },
+      "binding": "private per-document native-injected binding"
+    },
+    "callerCannotOverrideInjectedKeys": true,
+    "semanticRequestKeys": "action + action.requiredArgs + exact applicable conditionalArgs only. Unknown keys reject.",
+    "postBootstrapRequiredEchoes": {
+      "expectedNativeAccountEpoch": "OpaqueNativeEpoch",
+      "expectedViewEpoch": "OpaqueNativeEpoch"
+    },
+    "security": "Actual trusted main frame/view/local resource/document + native current identity + synchronized context authority validate independently; echoes are originating stale-call guards, never account or source selectors.",
+    "requestBudgetUTF8Bytes": 32768,
+    "budgetRule": "Reject before native acceptance; full native store/preflight64KiB original-input and candidate/head budgets remain independently authoritative, never clamp. No raw JSON world/report argument accepted."
+  },
+  "bootstrap": {
+    "literal": "localLibrary",
+    "firstRequestArgs": {},
+    "nativeRule": "Allowed before first successful library binding ONLY on newly trusted native document already associated with its immutable originating native identity/context; any retry before success remains pinned to that exact original context. Never attach currently active epochs on arrival.",
+    "afterSuccess": "All subsequent reads/actions/recovery require both exact originating epoch echoes; omission rejects. Old closure cannot rebootstrap, switch identity or discover new profile.",
+    "identityReplacement": "Native destroys/recreates bound document/platform. Old binding/context invalidates synchronously and old replies are suppressed.",
+    "noIdentity": "unavailableRead/contextInvalid/nativeIdentityRequired, no account/library/500 fabrication; host-owned official Sign in with Apple UI available."
+  },
+  "actions": [
+    {
+      "literal": "localLibrary",
+      "requiredArgs": {
+        "expectedNativeAccountEpoch": "OpaqueNativeEpoch",
+        "expectedViewEpoch": "OpaqueNativeEpoch"
+      },
+      "optionalArgs": {},
+      "successReply": "library",
+      "mutates": false,
+      "notes": "Every post-bootstrap refresh echoes both original epochs; free coherent capture, never grant fallback."
+    },
+    {
+      "literal": "createLocalCareer",
+      "requiredArgs": {
+        "expectedNativeAccountEpoch": "OpaqueNativeEpoch",
+        "expectedViewEpoch": "OpaqueNativeEpoch",
+        "expectedAccountRevision": "AccountRevision",
+        "careerName": "UTF8Name128",
+        "clubOptionID": "SetupOptionID",
+        "countryOptionID": "SetupOptionID"
+      },
+      "optionalArgs": {},
+      "successReply": "snapshot",
+      "mutates": true,
+      "notes": "customClubName required ONLY for approved customName option; forbidden otherwise. Native seed/handle/resource resolution.",
+      "conditionalArgs": {
+        "when": "setup.clubOptions[clubOptionID].kind == customName",
+        "required": {
+          "customClubName": "UTF8Name128"
+        },
+        "otherwise": "customClubName key must be absent"
+      }
+    },
+    {
+      "literal": "loadLocalCareer",
+      "requiredArgs": {
+        "expectedNativeAccountEpoch": "OpaqueNativeEpoch",
+        "expectedViewEpoch": "OpaqueNativeEpoch",
+        "expectedAccountRevision": "AccountRevision",
+        "ownedCareerID": "CareerID"
+      },
+      "optionalArgs": {},
+      "successReply": "snapshot",
+      "mutates": true,
+      "notes": "Only ordinary paid Load; exact one local credit debit, no refreshed-revision retry."
+    },
+    {
+      "literal": "resumeLocalCareer",
+      "requiredArgs": {
+        "expectedNativeAccountEpoch": "OpaqueNativeEpoch",
+        "expectedViewEpoch": "OpaqueNativeEpoch"
+      },
+      "optionalArgs": {},
+      "successReply": "snapshot",
+      "mutates": false,
+      "notes": "No career/account selector. Free current ref only; returns pending summary without processing."
+    },
+    {
+      "literal": "localTeamAdvice",
+      "requiredArgs": {
+        "expectedNativeAccountEpoch": "OpaqueNativeEpoch",
+        "expectedViewEpoch": "OpaqueNativeEpoch",
+        "careerID": "CareerID",
+        "expectedAccountRevision": "AccountRevision",
+        "formation": "SupportedFormation"
+      },
+      "optionalArgs": {},
+      "successReply": "advice",
+      "mutates": false,
+      "notes": "Actual native human selector on immutable captured copy; no save/debit. BOUNDED firstslice: requested supported formation must exactly equal actual current club.default_formation; otherwise rejectedBeforeAcceptance/unsupportedProgression, never ignored. UI guards same boundary. Manual legal XI using another supported formation remains legal for play."
+    },
+    {
+      "literal": "playLocalFirstFriendly",
+      "requiredArgs": {
+        "expectedNativeAccountEpoch": "OpaqueNativeEpoch",
+        "expectedViewEpoch": "OpaqueNativeEpoch",
+        "careerID": "CareerID",
+        "expectedAccountRevision": "AccountRevision",
+        "selection": "LocalSelection",
+        "playbackMode": "PlaybackMode"
+      },
+      "optionalArgs": {},
+      "successReply": "snapshot",
+      "mutates": true,
+      "notes": "Only currently supported first fixture; no fixture/seed/world/report selector."
+    },
+    {
+      "literal": "processLocalWeekly",
+      "requiredArgs": {
+        "expectedNativeAccountEpoch": "OpaqueNativeEpoch",
+        "expectedViewEpoch": "OpaqueNativeEpoch",
+        "careerID": "CareerID",
+        "expectedAccountRevision": "AccountRevision"
+      },
+      "optionalArgs": {},
+      "successReply": "snapshot",
+      "mutates": true,
+      "notes": "Explicit report Continue; real guarded weekly exactly once."
+    },
+    {
+      "literal": "acknowledgeLocalWeekly",
+      "requiredArgs": {
+        "expectedNativeAccountEpoch": "OpaqueNativeEpoch",
+        "expectedViewEpoch": "OpaqueNativeEpoch",
+        "careerID": "CareerID",
+        "expectedAccountRevision": "AccountRevision"
+      },
+      "optionalArgs": {},
+      "successReply": "snapshot",
+      "mutates": true,
+      "notes": "Explicit Cash-flow Continue once; no financial tick. Then optional actual transfer roundup is presentation only."
+    },
+    {
+      "literal": "renewLocalExpiredPlayer",
+      "requiredArgs": {
+        "expectedNativeAccountEpoch": "OpaqueNativeEpoch",
+        "expectedViewEpoch": "OpaqueNativeEpoch",
+        "careerID": "CareerID",
+        "expectedAccountRevision": "AccountRevision",
+        "selectionKey": "PlayerKey",
+        "weeklyWageMinorUnits": "PositiveMoney",
+        "years": "ContractYears",
+        "signingFeeMinorUnits": "NonnegativeMoney"
+      },
+      "optionalArgs": {},
+      "successReply": "snapshot",
+      "mutates": true,
+      "notes": "Only explicit actual owned adult expired player. Returned business rejection is a saved successful snapshot, never a thrown retry signal."
+    },
+    {
+      "literal": "releaseLocalExpiredPlayer",
+      "requiredArgs": {
+        "expectedNativeAccountEpoch": "OpaqueNativeEpoch",
+        "expectedViewEpoch": "OpaqueNativeEpoch",
+        "careerID": "CareerID",
+        "expectedAccountRevision": "AccountRevision",
+        "selectionKey": "PlayerKey"
+      },
+      "optionalArgs": {},
+      "successReply": "snapshot",
+      "mutates": true,
+      "notes": ""
+    },
+    {
+      "literal": "signLocalTrialist",
+      "requiredArgs": {
+        "expectedNativeAccountEpoch": "OpaqueNativeEpoch",
+        "expectedViewEpoch": "OpaqueNativeEpoch",
+        "careerID": "CareerID",
+        "expectedAccountRevision": "AccountRevision",
+        "trialistKey": "TrialistKey"
+      },
+      "optionalArgs": {},
+      "successReply": "snapshot",
+      "mutates": true,
+      "notes": "One exact current owned displayed target; actual rule/fee/queue, no automatic acceptance."
+    },
+    {
+      "literal": "retainLocalTrialist",
+      "requiredArgs": {
+        "expectedNativeAccountEpoch": "OpaqueNativeEpoch",
+        "expectedViewEpoch": "OpaqueNativeEpoch",
+        "careerID": "CareerID",
+        "expectedAccountRevision": "AccountRevision",
+        "trialistKey": "TrialistKey"
+      },
+      "optionalArgs": {},
+      "successReply": "snapshot",
+      "mutates": true,
+      "notes": "One exact current owned displayed target; actual rule/fee/queue, no automatic acceptance."
+    },
+    {
+      "literal": "releaseLocalTrialist",
+      "requiredArgs": {
+        "expectedNativeAccountEpoch": "OpaqueNativeEpoch",
+        "expectedViewEpoch": "OpaqueNativeEpoch",
+        "careerID": "CareerID",
+        "expectedAccountRevision": "AccountRevision",
+        "trialistKey": "TrialistKey"
+      },
+      "optionalArgs": {},
+      "successReply": "snapshot",
+      "mutates": true,
+      "notes": "One exact current owned displayed target; actual rule/fee/queue, no automatic acceptance."
+    },
+    {
+      "literal": "keepLocalOffersOpen",
+      "requiredArgs": {
+        "expectedNativeAccountEpoch": "OpaqueNativeEpoch",
+        "expectedViewEpoch": "OpaqueNativeEpoch",
+        "careerID": "CareerID",
+        "expectedAccountRevision": "AccountRevision"
+      },
+      "optionalArgs": {},
+      "successReply": "snapshot",
+      "mutates": true,
+      "notes": "Native derives complete actual1..10 unreviewed pending batch and persists it privately. No JS offer keys/descriptors/source/weekly IDs."
+    },
+    {
+      "literal": "saveLocalCareer",
+      "requiredArgs": {
+        "expectedNativeAccountEpoch": "OpaqueNativeEpoch",
+        "expectedViewEpoch": "OpaqueNativeEpoch",
+        "careerID": "CareerID",
+        "expectedAccountRevision": "AccountRevision"
+      },
+      "optionalArgs": {},
+      "successReply": "snapshot",
+      "mutates": true,
+      "notes": "Current-save-only/free. manualName and all extra keys reject before acceptance; no timestamp/slot claim."
+    },
+    {
+      "literal": "finishLocalPendingAction",
+      "requiredArgs": {
+        "expectedNativeAccountEpoch": "OpaqueNativeEpoch",
+        "expectedViewEpoch": "OpaqueNativeEpoch",
+        "expectedAccountRevision": "AccountRevision"
+      },
+      "optionalArgs": {},
+      "successReply": "snapshot",
+      "mutates": true,
+      "notes": "Explicit original accepted work only; no new career/action/selection/seed/input. Compatible staged result reused or original deterministic input recomputed."
+    }
+  ],
+  "identityActions": [
+    {
+      "literal": "nativeSignIn",
+      "requiredArgs": {},
+      "onlyWhen": "unbound trusted native sign-in document",
+      "reply": "identityTransition",
+      "behavior": "Native official AuthenticationServices state/nonce/provider handling only; successful identity establishes new trusted document/binding. No email/password/registration/approval/custom token or server call."
+    },
+    {
+      "literal": "nativeSignOut",
+      "requiredArgs": {
+        "expectedNativeAccountEpoch": "OpaqueNativeEpoch",
+        "expectedViewEpoch": "OpaqueNativeEpoch"
+      },
+      "onlyWhen": "bound current native context",
+      "reply": "identityTransition",
+      "behavior": "Synchronously invalidate active native/UI context, preserve career/account claim/draft namespaces and credits; update native current identity safely and recreate unbound document. No /auth/logout or new500 grant."
+    }
+  ],
+  "replyEnvelope": {
+    "library": {
+      "exactKeys": [
+        "kind",
+        "value"
+      ],
+      "kind": "library",
+      "value": "LocalLibraryReply"
+    },
+    "snapshot": {
+      "exactKeys": [
+        "kind",
+        "value"
+      ],
+      "kind": "snapshot",
+      "value": "LocalCareerSnapshot"
+    },
+    "advice": {
+      "exactKeys": [
+        "kind",
+        "value"
+      ],
+      "kind": "advice",
+      "value": "LocalTeamAdviceReply"
+    },
+    "identityTransition": {
+      "exactKeys": [
+        "kind"
+      ],
+      "kind": "identityTransition",
+      "behavior": "No old-document account data; native document replacement owns new bootstrap."
+    },
+    "failure": {
+      "exactKeys": [
+        "kind",
+        "error"
+      ],
+      "kind": [
+        "rejectedBeforeAcceptance",
+        "outcomeUnknown",
+        "unavailableRead"
+      ],
+      "error": {
+        "exactKeys": [
+          "code",
+          "disposition"
+        ],
+        "code": "FixedErrorCode",
+        "disposition": [
+          "rejectedBeforeAcceptance",
+          "outcomeUnknown",
+          "readUnavailable",
+          "snapshotUnavailable",
+          "recoveryUnavailable",
+          "contextInvalid"
+        ]
+      },
+      "extraPayloadsForbidden": true
+    }
+  },
+  "models": {
+    "LocalLibraryReply": {
+      "exactFields": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "accountRevision": "AccountRevision",
+        "nativeAccountEpoch": "OpaqueNativeEpoch",
+        "viewEpoch": "OpaqueNativeEpoch",
+        "draftScope": "DraftScope",
+        "credits": "FiniteCredits",
+        "careers": {
+          "type": "array",
+          "items": "LocalCareerSummary",
+          "order": "native captured library order; no JS sort implying recency"
+        },
+        "currentCareerID": {
+          "type": [
+            "CareerID",
+            "null"
+          ]
+        },
+        "pendingAction": {
+          "type": [
+            "PendingActionSummary",
+            "null"
+          ]
+        },
+        "setup": "LocalSetup",
+        "capabilities": "LibraryCapabilities"
+      },
+      "fieldCount": 11
+    },
+    "LocalCareerSnapshot": {
+      "exactFields": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "accountRevision": "AccountRevision",
+        "careerBlobRevision": "BlobRevision",
+        "nativeAccountEpoch": "OpaqueNativeEpoch",
+        "viewEpoch": "OpaqueNativeEpoch",
+        "draftScope": "DraftScope",
+        "career": "LocalCareerMetadata",
+        "credits": "FiniteCredits",
+        "football": "PlayerGameFootball",
+        "economy": "ActualEconomyView",
+        "living": "ActualLivingView",
+        "selection": {
+          "type": [
+            "LocalSelection",
+            "null"
+          ]
+        },
+        "presentation": "LocalPresentation",
+        "weekly": {
+          "type": [
+            "ActualLocalWeeklyResult",
+            "null"
+          ]
+        },
+        "continuation": {
+          "enum": [
+            "office",
+            "matchPresentation",
+            "weeklyDue",
+            "weeklyPresentation",
+            "requiredChoices"
+          ]
+        },
+        "capabilities": "CareerCapabilities",
+        "pendingAction": {
+          "type": [
+            "PendingActionSummary",
+            "null"
+          ]
+        }
+      },
+      "fieldCount": 17
+    },
+    "LocalCareerSummary": {
+      "exactFields": {
+        "id": "CareerID",
+        "name": "UTF8Name128",
+        "clubName": "UTF8Text4096",
+        "season": "PositiveInteger",
+        "displayedWeek": "PositiveInteger",
+        "careerBlobRevision": "BlobRevision"
+      },
+      "clockRule": "CURRENT row displayedWeek comes from actual projected next-date calendar; NONCURRENT row displayedWeek is exact stored raw reference week and UI MUST label it Saved calendar week (not next fixture week). No expensive noncurrent open/free load/JS guessed date."
+    },
+    "LocalCareerMetadata": {
+      "exactFields": {
+        "id": "CareerID",
+        "name": "UTF8Name128",
+        "club_name": "UTF8Text4096",
+        "season": "PositiveInteger",
+        "game_week": "PositiveInteger",
+        "last_saved_at": {
+          "const": null
+        },
+        "save_mode": {
+          "const": "current-only"
+        }
+      },
+      "forbidden": [
+        "version alias",
+        "manual_saves",
+        "recovery_status fabricated health"
+      ],
+      "game_week": "actual projected next-date calendar for coherent current record only"
+    },
+    "FiniteCredits": {
+      "exactFields": {
+        "balance": "NonnegativeMoney",
+        "unlimited": {
+          "const": false
+        }
+      },
+      "rule": "coherent account head finite ledger only; never football cash; missing/locked/corrupt is unavailable, never empty or500 fallback"
+    },
+    "LibraryCapabilities": {
+      "exactBooleanKeys": [
+        "createCareer",
+        "loadCareer",
+        "resumeCurrent",
+        "finishPending",
+        "currentSave",
+        "namedSaveSlots",
+        "deleteCareer"
+      ],
+      "alwaysFalse": [
+        "namedSaveSlots",
+        "deleteCareer"
+      ],
+      "rules": "Current captured native eligibility. currentSave only actual current ref. No mutation capability while pending/unknown; finishPending may be true exactly when summary.canFinish."
+    },
+    "CareerCapabilities": {
+      "exactBooleanKeys": [
+        "teamAdvice",
+        "playFirstFriendly",
+        "processWeekly",
+        "acknowledgeWeekly",
+        "renewExpiredPlayer",
+        "releaseExpiredPlayer",
+        "signTrialist",
+        "retainTrialist",
+        "releaseTrialist",
+        "keepOffersOpen",
+        "currentSave",
+        "finishPending",
+        "namedSaveSlots",
+        "deleteCareer"
+      ],
+      "alwaysFalse": [
+        "namedSaveSlots",
+        "deleteCareer"
+      ],
+      "rules": "All independently enforced native eligibility/phase/source/owned target/revision; pending/unknown disables every mutation except explicit compatible finish. UI row guards use actual projections, not stale news."
+    },
+    "PendingActionSummary": {
+      "exactFields": {
+        "action": {
+          "enum": [
+            "createLocalCareer",
+            "playLocalFirstFriendly",
+            "processLocalWeekly",
+            "acknowledgeLocalWeekly",
+            "renewLocalExpiredPlayer",
+            "releaseLocalExpiredPlayer",
+            "signLocalTrialist",
+            "retainLocalTrialist",
+            "releaseLocalTrialist",
+            "keepLocalOffersOpen",
+            "saveLocalCareer"
+          ]
+        },
+        "compatibility": {
+          "enum": [
+            "compatible",
+            "incompatible",
+            "unavailable"
+          ]
+        },
+        "canFinish": "boolean"
+      },
+      "rules": "canFinish requires compatible and actual original pending. Summary overrides continuation. No rawinput/terms/seed/operationUUID/source/hash/path. Pending create can exist without any current career; show in Library."
+    },
+    "LocalSetup": {
+      "exactFields": {
+        "countryOptions": {
+          "type": "array",
+          "items": "CountryOption"
+        },
+        "clubOptions": {
+          "type": "array",
+          "items": "ClubOption"
+        }
+      },
+      "rule": "Actual pinned native source/catalogue option order/labels/playability; stable resource-version-bound opaque option IDs. No invented network catalogue; fixture before positiveUI."
+    },
+    "CountryOption": {
+      "exactFields": {
+        "optionID": "SetupOptionID",
+        "label": "UTF8Text4096",
+        "code": "UTF8Text128",
+        "playable": "boolean"
+      }
+    },
+    "ClubOption": {
+      "exactFields": {
+        "optionID": "SetupOptionID",
+        "label": "UTF8Text4096",
+        "division": "UTF8Text4096",
+        "countryOptionID": {
+          "type": [
+            "SetupOptionID",
+            "null"
+          ]
+        },
+        "playable": "boolean",
+        "kind": {
+          "enum": [
+            "club",
+            "customName"
+          ]
+        }
+      }
+    },
+    "LocalTeamAdviceReply": {
+      "exactFields": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "accountRevision": "AccountRevision",
+        "careerBlobRevision": "BlobRevision",
+        "nativeAccountEpoch": "OpaqueNativeEpoch",
+        "viewEpoch": "OpaqueNativeEpoch",
+        "draftScope": "DraftScope",
+        "careerID": "CareerID",
+        "selection": "LocalSelection"
+      },
+      "rule": "No world mutation/revision increment. Actual source six-field advice explicitly assembled into canonical LocalSelection: source empty individual_tactics array becomes empty object and absent planned_substitutions becomes empty array ONLY in public view, never saved/rule output mutation. Initial null selection is not an implicit advice execution."
+    },
+    "LocalSelection": {
+      "exactFields": {
+        "starting": {
+          "type": "array",
+          "items": "PlayerKey",
+          "length": 11
+        },
+        "bench": {
+          "type": "array",
+          "items": "PlayerKey",
+          "length": [
+            0,
+            5
+          ]
+        },
+        "formation": "SupportedFormation",
+        "mentality": {
+          "enum": [
+            "defensive",
+            "cautious",
+            "balanced",
+            "attacking",
+            "all-out"
+          ]
+        },
+        "tactics": "ActualSevenTeamTactics",
+        "individual_tactics": "canonical decimal PlayerKey-keyed sparse ActualSevenTeamTactics object",
+        "planned_substitutions": {
+          "type": "array",
+          "items": "PlannedSubstitution",
+          "length": [
+            0,
+            3
+          ]
+        }
+      },
+      "rules": "unique XI+bench; native current ownership/registration/fitness/injury/suspension/call-up/goalkeeper legality. No userControlled/compactFrames/source fields. Native sets actual flags and applies existing tactic semantics.",
+      "individualTacticsRule": "Canonical nonnegative decimal integer keys, sparse exact seven known tactic keys/values only; no unknown override fields. Native participant/owned-squad semantics apply; no JS normalization of rule results."
+    },
+    "PlannedSubstitution": {
+      "exactRequiredFields": {
+        "outgoing_player_key": "PlayerKey",
+        "incoming_player_key": "PlayerKey",
+        "earliest_minute": {
+          "type": "integer",
+          "range": [
+            1,
+            120
+          ]
+        }
+      },
+      "allowedOptionalFields": {
+        "new_formation": "SupportedFormation",
+        "new_slot_index": {
+          "type": "integer",
+          "range": [
+            0,
+            10
+          ]
+        }
+      },
+      "rules": "no same player, duplicate outgoing/incoming or unknown fields; native validates actual participant/timing legality"
+    },
+    "LocalPresentation": {
+      "variants": [
+        null,
+        {
+          "exactKeys": [
+            "kind",
+            "report"
+          ],
+          "kind": "full",
+          "report": "actual public report from coherent saved record, complete source frames/identity/lineups/tactics/statistics"
+        },
+        {
+          "exactKeys": [
+            "kind",
+            "summary"
+          ],
+          "kind": "compact",
+          "summary": "CompactSummary"
+        }
+      ]
+    },
+    "CompactSummary": {
+      "exactFields": {
+        "fixture_index": "safe signed integer",
+        "fixture_date": "canonical YYYY-MM-DD",
+        "competition": "UTF8Text4096",
+        "competition_round": "PositiveInteger",
+        "home_club": "UTF8Text4096",
+        "away_club": "UTF8Text4096",
+        "home_goals": "NonnegativeInteger",
+        "away_goals": "NonnegativeInteger",
+        "penalties": {
+          "variants": [
+            null,
+            {
+              "exactFields": {
+                "home": "NonnegativeInteger",
+                "away": "NonnegativeInteger",
+                "winner": {
+                  "enum": [
+                    "home",
+                    "away"
+                  ]
+                }
+              },
+              "rule": "unequalactualtotals and winner matcheslarger; firstfriendlynormallynull"
+            }
+          ]
+        },
+        "timeline": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": {
+            "exactFields": {
+              "action_id": "canonical A001..A999/A1000 orderedidentity",
+              "minute": {
+                "type": "integer",
+                "range": [
+                  0,
+                  180
+                ]
+              },
+              "commentary": "UTF8Text4096"
+            }
+          }
+        }
+      }
+    },
+    "PlayerGameFootball": {
+      "exactRootKeys": [
+        "club",
+        "squad",
+        "divisions",
+        "fixtures",
+        "calendar"
+      ],
+      "assembly": {
+        "club": "projection.football.club.club",
+        "squad": "projection.football.squad",
+        "divisions": "projection.football.divisions.divisions",
+        "fixtures": "projection.football.fixtures.fixtures",
+        "calendar": "projection.football.calendar"
+      }
+    },
+    "ActualEconomyView": "Complete actual projection009 Economy service object, never an incomplete cast or normalized savedworld",
+    "ActualLivingView": "Complete actual projection009 Living service object, actual queues/outcomes",
+    "ActualLocalWeeklyResult": "Exact ten source finance fields from actual LocalWeeklyEconomy; no invented remote UUID/receipt wrapper"
+  },
+  "types": {
+    "CareerID": {
+      "type": "string",
+      "regex": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "rule": "native-owned opaque handle, never numeric alias/generated byJS"
+    },
+    "OpaqueNativeEpoch": {
+      "type": "string",
+      "utf8Bytes": [
+        1,
+        128
+      ],
+      "rule": "native issued immutable runtime context token; not account identity, revision, durable namespace or selector"
+    },
+    "DraftScope": {
+      "type": "string",
+      "regex": "^[0-9a-f]{64}$",
+      "derivation": "Lowercase SHA256 hex of UTF8(\"local-ui-drafts:v1|\" + native durable random genesisID), no newline. Fixed canonical prefix agreed by both owners; never email/Apple userID/account-key selector."
+    },
+    "SetupOptionID": {
+      "type": "string",
+      "regex": "^[A-Za-z0-9._:-]{1,128}$"
+    },
+    "AccountRevision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "BlobRevision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "PositiveInteger": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "NonnegativeInteger": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "PlayerKey": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "PositiveMoney": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "NonnegativeMoney": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "ContractYears": {
+      "type": "integer",
+      "range": [
+        1,
+        5
+      ]
+    },
+    "UTF8Name128": {
+      "type": "string",
+      "utf8Bytes": [
+        1,
+        128
+      ],
+      "trimmedNonempty": true
+    },
+    "UTF8Text128": {
+      "type": "string",
+      "utf8Bytes": [
+        1,
+        128
+      ]
+    },
+    "UTF8Text4096": {
+      "type": "string",
+      "utf8Bytes": [
+        1,
+        4096
+      ]
+    },
+    "TrialistKey": {
+      "type": "string",
+      "regex": "^[A-Za-z0-9._-]{1,50}$",
+      "source": "actual LocalAcademyDecisions.validKey; no UTF8-200 permissive variant"
+    },
+    "PlaybackMode": {
+      "enum": [
+        "full",
+        "key-actions",
+        "critical-only",
+        "instant"
+      ]
+    },
+    "SupportedFormation": {
+      "enum": [
+        "4-4-2",
+        "4-4-2-standard",
+        "4-4-2-diamond",
+        "4-4-2-wingers",
+        "4-4-2-cf",
+        "4-4-2-dm",
+        "4-4-2-am",
+        "4-3-3",
+        "3-4-3-standard",
+        "3-4-3-diamond",
+        "3-5-2",
+        "3-5-2-cf",
+        "4-5-1",
+        "4-2-3-1",
+        "4-2-3-1-cf",
+        "4-3-2-1",
+        "4-3-2-1-cf",
+        "5-3-2",
+        "5-4-1"
+      ],
+      "source": "same actual LocalMatchRules supported formation spellings; source-backed list frozen, not remote protocol authority"
+    },
+    "ActualSevenTeamTactics": {
+      "exactKeys": {
+        "positioning": [
+          "stay-back",
+          "push-forward"
+        ],
+        "possession": [
+          "keep-ball",
+          "pass-quickly"
+        ],
+        "passing": [
+          "short-passes",
+          "long-passes"
+        ],
+        "aggression": [
+          "avoid-injury",
+          "get-stuck-in"
+        ],
+        "defence": [
+          "half-pitch",
+          "full-pitch"
+        ],
+        "offside": [
+          "play-safe",
+          "offside-trap"
+        ],
+        "marking": [
+          "zonal",
+          "man-to-man"
+        ]
+      }
+    },
+    "FixedErrorCode": {
+      "enum": [
+        "appleSignInCancelled",
+        "appleSignInUnavailable",
+        "busy",
+        "claimUnavailable",
+        "contextInvalid",
+        "corruptStore",
+        "domainRejected",
+        "incompatibleRecovery",
+        "insufficientCredits",
+        "invalidRequest",
+        "invalidSelection",
+        "invalidSetupOption",
+        "invalidTerms",
+        "nativeIdentityRequired",
+        "noCurrentCareer",
+        "pendingAction",
+        "persistenceUnknown",
+        "projectionUnavailable",
+        "protectedDataUnavailable",
+        "recoveryFailed",
+        "staleRevision",
+        "uninitializedStore",
+        "unknownCareer",
+        "unsupportedAction",
+        "unsupportedProgression",
+        "unsupportedSchema",
+        "unsupportedSize"
+      ],
+      "rule": "Only exact disposition/code combinations in failureMapping. Unknown codes reject, no rawerror/paths/provider details."
+    }
+  },
+  "numericPolicy": "JS integer contracts use Number.isSafeInteger, no bool/string/float coercion. Expected public floating source statistics remain finite floats, not globally forced tointeger. Native Int64 private; unsupported public numeric range rejects presentation before exposure, no clamp/round/world change.",
+  "failureMapping": {
+    "rejectedBeforeAcceptance": {
+      "disposition": "rejectedBeforeAcceptance",
+      "codes": [
+        "invalidRequest",
+        "unsupportedSchema",
+        "unsupportedAction",
+        "invalidSetupOption",
+        "invalidSelection",
+        "invalidTerms",
+        "unsupportedProgression",
+        "staleRevision",
+        "busy",
+        "insufficientCredits",
+        "unknownCareer",
+        "noCurrentCareer",
+        "pendingAction",
+        "unsupportedSize",
+        "domainRejected",
+        "appleSignInCancelled",
+        "appleSignInUnavailable"
+      ],
+      "ui": "No accepted mutation; retain safe drafts/old snapshot, explicit correction only, never automatic new revision retry."
+    },
+    "outcomeUnknown": {
+      "disposition": "outcomeUnknown",
+      "codes": [
+        "persistenceUnknown"
+      ],
+      "ui": "Possibly accepted write. Suppress prepared output and all newmutations. Explicit FREE coherent localLibrary/resume identifies old/pending/committed/unavailable; no Load/Create resend/rekey/newterms."
+    },
+    "unavailableRead": {
+      "readUnavailable": [
+        "protectedDataUnavailable",
+        "claimUnavailable",
+        "corruptStore",
+        "uninitializedStore",
+        "busy",
+        "staleRevision",
+        "noCurrentCareer",
+        "projectionUnavailable",
+        "incompatibleRecovery",
+        "recoveryFailed"
+      ],
+      "snapshotUnavailable": [
+        "projectionUnavailable",
+        "protectedDataUnavailable",
+        "staleRevision"
+      ],
+      "recoveryUnavailable": [
+        "incompatibleRecovery",
+        "recoveryFailed",
+        "corruptStore",
+        "protectedDataUnavailable",
+        "claimUnavailable"
+      ],
+      "contextInvalid": [
+        "contextInvalid",
+        "nativeIdentityRequired"
+      ]
+    },
+    "rules": "Disposition comes from native actual acceptance/read context, never inferred from text or generic storeerror. snapshotUnavailable means known savedcommit/presentationfailed. readUnavailable makes NO acceptance/rollback/grant claim. contextInvalid clears visibleaccountdata/drafts/reports and recreates platform; nativeSignIn onlyofficial host.",
+    "contextRule": "contextInvalid/nativeIdentityRequired pair only with contextInvalid disposition and expose no new-account data. ProtectedDataUnavailable may describe read/knowncommit/pending contexts; disposition must state actual one rather than UI inference."
+  },
+  "F2_UI": "No email/password/register/custom auth URL/approvalfooter; no fabricated verified/recovered badges or health fields. Native SignIn/SignOut only. Missing context/account is not new500.",
+  "F3_UI": "Keep exact durable revisions/credits on freerestart whileepochsrenew. Stable draftScope survives. Current displayedWeek actualprojection; noncurrent raw saved calendar week labelledhonestly, no fake timestamp. No namedSaveSlots/manual_saves array/count/manualName.",
+  "F4_UI": "Every game/weekly/ack/choice/save/load/create/finish action explicituserbutton only, not timer/replayend/effect/mount/hash/keyboard shortcut. Initial/free reads may occur without mutation. CashflowContinue acknowledge once; actualtransferrundown thereafter presentationonly follows alreadyreturned nativecontinuation. Killafterack resumesOffice/requiredChoices, never repeatack/weekly. Pending outrankscontinuation. Keyboard shortcut means implicit global continuation hotkey; ordinary accessible keyboard/VoiceOver activation of the focused explicit button remains an explicit user action.",
+  "fixtureGate": "Source-backed native setup option list + genuine assembled flatLibrary/currentSnapshot/advice/full/compact/pending/failure captures required before positiveUI acceptance; projection49d...85MB is actualmodel fixture but no controllerwrapper yet. No fabricated positive wrappers.",
+  "ownerAgreement": {
+    "client": {
+      "owner": "client_developer",
+      "agreement": "AGREED exact corrected joint contract, workspace-only before dependent source",
+      "constraints": [
+        "flat Library11/Snapshot17 exactsets",
+        "no selectors/HTTP/remote framework",
+        "all postbinding calls echo originating epochs",
+        "source-backed setup/assembledfixture gate",
+        "currentSaveOnly and F2\u20134"
+      ]
+    },
+    "native": {
+      "owner": "ios_developer",
+      "agreement": "AGREED corrected exact field contract after quick review; nativecore proceeds independently",
+      "explicitCorrections": [
+        "TrialistKey actualASCII50 regex",
+        "canonical local-ui-drafts:v1| draftScopeprefix",
+        "default-formation-only advice rejects otherrequests explicitly",
+        "source-six-field advice canonical view assembly only"
+      ]
+    },
+    "architect": "F1 FINAL CHECK PENDING; no client implementation activated"
+  },
+  "hashAndLifecyleFences": "Hash navigation is presentation only and does not renew native viewEpoch. Capture original mounted/currentCareerID/hash/JSactionGeneration before dispatch and verify after everyawait before UI commit. No new native hash activation protocol selected. A previously accepted action may complete durably after hashleave; free coherent resume shows saved result, never reruns. Native account/document/background/protected-data invalidation still usesC4 authority immediately.",
+  "sourceContractInputs": {
+    "core_addendum_sha256": "be3c46f6b4c3ee59a1233c8b5ba7bcacbb15f0cb4fdfd10ce2e30a336a4e3709",
+    "frontend_verdict_sha256": "ae44ed8253f2e1863a007efd4f720bd8da943a3c03329fc3ee17247495f219c5",
+    "freeze_notes_sha256": "de9be62e333b2f40f1f772ccc8ccf3e2f2940fab2a3d441fae99da2d76114750"
+  },
+  "identityUI": "Native host owns actual official Apple control/provider sheet. Local UI has no email/password/registration/approval footer or HTML imitation of account verification; nativeSignIn/nativeSignOut delegate to host identity boundary, never custom account service."
+}

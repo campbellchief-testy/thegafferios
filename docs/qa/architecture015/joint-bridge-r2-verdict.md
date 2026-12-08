@@ -1,0 +1,11 @@
+# ARCHITECT015 — resume reply R2 approved
+
+8 December 2026. **APPROVED narrow contract clarification.** Reviewed `work/local-controller010/joint-bridge-contract-r2.json`, SHA-256 `f5690b26e2e60c57a0d2e2db0ca50ddbc0471adecd7964f34bbd73c37155c0a3`, against approved R1 `84c4726ef47d1c0a9d12345115ecd53ebf562e2ec28315e0e24ee262e1130cdb`. Independently verified R2 hash and parsed full structural diff. R1 remains preserved. No source/runtime execution by Architect.
+
+The only behavioral change is `resumeLocalCareer.successReply = snapshot | library`, using existing exact DTOs and reply discriminants. Snapshot requires actual current career and no accepted pending work. Canonical flat Library is permitted when actual accepted pending exists or no current career exists, including pending creation before any current career. It reveals the real pending summary without running or finishing the action, inventing a partial current snapshot or selecting an arbitrary saved career. This aligns free no-handle inspection with the original pending-overrides-continuation rule.
+
+Approval does not permit a generic Library fallback: a healthy current career without pending must return its complete coherent Snapshot; corrupt, locked, stale, projection-failed or context-invalid state must retain the appropriate fixed failure disposition. A Library must itself be a successful coherent authorized read, never evidence that an unreadable store is empty. Bootstrap/origin epochs, ownership, zero debit, immutable source recovery, no auto finish and no current-career selector are unchanged. Client clears/replaces incompatible active snapshot presentation when applying the actual Library/pending result; it cannot retain old career data as a partial success or infer a lost operation should be reissued.
+
+Both owners may implement this exact bounded union and tests without waiting for documentation publication. Add genuine tests for healthy current, no current, pending create, pending existing career and unavailable/context-invalid reads; no runtime acceptance is granted here. Other statuses/owner-ack/revision-provenance changes are descriptive only. Remaining R1 design obligations and device/offline/QA gates stay open.
+
+No compiler, Node, PHP, browser or UI execution. Remaining risk is enforcing these state predicates and failure handling in the real implementation.

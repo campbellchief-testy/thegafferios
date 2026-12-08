@@ -1,0 +1,11 @@
+# ARCHITECT015 — remaining joint native/client freeze notes
+
+8 December 2026. Applies to `client010-verdict.md` F1 and the approved controller core addendum. No source/runtime work.
+
+Every post-binding action, recovery and read must carry the originating `expectedNativeAccountEpoch` and `expectedViewEpoch`, obtained with its actual displayed/captured native snapshot. Native compares them through the shared context authority and trusted document binding; it must not accept a request by attaching whatever epochs are current when it arrives. These echoes are stale-context guards, never account/source selectors or a replacement for account revision/phase/ownership CAS.
+
+Initial localLibrary binding is available only on the newly trusted native document/platform associated with the active native identity, not through an old closure re-handshaking into a new account. Identity replacement destroys/recreates that binding. Reject old-epoch actions without exposing the new account's data.
+
+Ordinary PlayerGame hash navigation currently does not renew the native document/view epoch. Echoes therefore do not by themselves prove freshness across same-document route leave/reenter. JS must retain operation-start generation/mounted/current-career/hash guards both before dispatch and after every await. If the chosen product flow requires native enforcement of logical view activation/deactivation, define a small explicit ephemeral activation/invalidation signal with its native epoch semantics before wiring; do not pretend document epoch echoes already cover it or allow a hash to select native account/source. Native phase/revision/current-career validation remains mandatory regardless.
+
+The joint manifest must also select one exact Library envelope (native flat or client wrapper), metadata and source-backed displayed-week semantics, Setup option keys/order, capabilities, pending summary, error code/disposition mapping and native Apple sign-in/signout UI ownership. Choose the native canonical type and update the client proposal directly; avoid compatibility aliases/casts or fabricated health/manual-save fields. These are dependent-wiring gates, not a reason to stop the separately approved bounded native core implementation.
