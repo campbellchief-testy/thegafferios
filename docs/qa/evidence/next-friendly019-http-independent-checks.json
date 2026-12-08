@@ -1,0 +1,93 @@
+{
+  "result": "PASS bounded actual normal signedHTTP evidence review",
+  "attribution": {
+    "execution": "Coordinator actual loopbackHTTP/realCSRF/cookies; synthetic Apple+FIX-J02 and controlled selection. Not independently executed by QA.",
+    "independent": "Read-only wrapper/lifecycle/oracle/pin review, raw-to-compact comparison, cryptographic/arithmetic/binding audit; no rerun."
+  },
+  "hash_checks": {
+    "candidate_files": 3,
+    "backend_runtime_fingerprints": 128,
+    "fixture_source_fingerprints": 40,
+    "clean_pinned_backend": true,
+    "raw_artifact_hashes": 3,
+    "large_object_hashes": 3,
+    "object_encoding": "sorted-key compact ASCII JSON; prefixed canonical/action/report hashes separately recomputed"
+  },
+  "checked_http": {
+    "total": 98,
+    "first": 49,
+    "next": 49,
+    "statuses": {
+      "200": 86,
+      "201": 2,
+      "409": 6,
+      "419": 4
+    },
+    "note": "Four unfinished-stage denials and two deliberate original completed-nonce probes. Checked responses, not relay-forward counts."
+  },
+  "outcomes": {
+    "first_cycle_version": 7,
+    "second_match": {
+      "expected": 7,
+      "result": 8,
+      "fixture_index": -3,
+      "round": 2,
+      "human": "away My Club",
+      "opponent": "Anderlecht",
+      "score": [
+        0,
+        2
+      ],
+      "actions": 31,
+      "frames": 482,
+      "hashes_recomputed": true,
+      "summary_exact": true
+    },
+    "weekly": {
+      "expected": 8,
+      "result": 9,
+      "tick": [
+        1,
+        2
+      ],
+      "cash": [
+        412632406,
+        381099702
+      ],
+      "balanced": true
+    },
+    "decision": {
+      "expected": 9,
+      "result": 10,
+      "action": "sign-trialist",
+      "outcome": "signed",
+      "review_count": [
+        1,
+        0
+      ],
+      "expired_final": 0
+    },
+    "credits": {
+      "balance": 499,
+      "grant_count": 1,
+      "grant_amount": 500,
+      "public_history_entries": 2,
+      "load_count": 1,
+      "load_amount": -1
+    }
+  },
+  "oracle_review": [
+    "Clean detached13be5b8; reflection pins actual admission class;128 runtime and40 fixture hashes checked before/after by wrapper and independently against current source.",
+    "Private fixture/selection controls are labelled setup, not native selection or a public reconciliation predicate. POST uses real session client and CSRF.",
+    "Canonical and report/action identities bind original second response; exact compact timeline and weekly/Decision source IDs/versions checked.",
+    "Named explicit new commands only, no automatic domainretry. Known-completed original nonce submissions are deliberate duplicate safety probes.",
+    "History equality and private row-projection read/duplicate purity are asserted during coordinator runtime. QA audited assertions and PASS, not a second live DB observation.",
+    "Guarded local fixture owns temporary DB/server; finally stops/waits server. Wrapper failure emits only exception type/file/line, no credentials/body."
+  ],
+  "limits": [
+    "No socket-loss/unknown/native journal/process-recovery acceptance.",
+    "No nativeUI/renderer/Keychain/liveApple/physicaldevice/MySQL/reinstall/wider-game claim.",
+    "Full73136341-byte public artifact stays local; compact review excludes large reports/world/credentials.",
+    "Earlier001/002 assertion-development attempts are not backendbugs or extra successful runs."
+  ]
+}
