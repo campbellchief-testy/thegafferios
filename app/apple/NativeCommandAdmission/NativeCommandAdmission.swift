@@ -1,6 +1,6 @@
 import Foundation
 
-// Load, first friendly and its weekly settlement. Every writer takes this lock before a journal lock.
+// Load, first friendly, weekly settlement and Club Decisions share this admission before journal locks.
 // No async operation or network request is permitted inside these synchronous closures.
 public final class NativeCommandAdmission: LoadJournalAdmission {
     private let file: AtomicJournalFile
@@ -8,6 +8,7 @@ public final class NativeCommandAdmission: LoadJournalAdmission {
     public let scope: JournalScope
     private let match: MatchJournal
     private let weekly: WeeklyJournal
+    private let decision: DecisionJournal
 
     public init(directory: URL, scope: JournalScope) throws {
         self.directory = directory; self.scope = scope
@@ -15,11 +16,13 @@ public final class NativeCommandAdmission: LoadJournalAdmission {
         file = shared
         match = try shared.locked { try MatchJournal(root: directory, scope: scope) }
         weekly = try shared.locked { try WeeklyJournal(root:directory,scope:scope) }
+        decision = try shared.locked { try DecisionJournal(root:directory,scope:scope) }
     }
     public func locked<T>(_ action: () throws -> T) throws -> T { try file.locked(action) }
 
     // Called by LoadJournal.prepare while shared admission and its own load-file lock are held.
     public func validateNewLoad() throws {
+        try requireDecisionCompleted()
         try requireWeeklyCompleted()
         let current = try match.snapshot()
         guard current?.acknowledged != false else { throw JournalFailure.pendingOutcome }
@@ -33,6 +36,7 @@ public final class NativeCommandAdmission: LoadJournalAdmission {
             guard intent.scope == scope else { throw JournalFailure.mismatchedIntent }
             try requireLoadCompleted()
             try requireWeeklyCompleted()
+            try requireDecisionCompleted()
             if let old = try match.snapshot(),old.acknowledged { _ = try witnessedSource(old) }
             // Keep a career's due source until its explicit downstream settlement can retire it.
             guard try continuation(intent.careerID).snapshot() == nil else { throw JournalFailure.pendingOutcome }
@@ -66,15 +70,16 @@ public final class NativeCommandAdmission: LoadJournalAdmission {
         }
     }
     public func beginMatchObservation() throws -> MatchLookup {
-        try locked { try requireLoadCompleted(); try requireWeeklyCompleted(); return try match.beginObservation() }
+        try locked { try requireLoadCompleted(); try requireWeeklyCompleted();try requireDecisionCompleted(); return try match.beginObservation() }
     }
     public func observeMatch(_ lookup: MatchLookup, data: Data?) throws -> MatchObservation {
-        try locked { try requireLoadCompleted(); try requireWeeklyCompleted(); return try match.observe(lookup, receiptData: data) }
+        try locked { try requireLoadCompleted(); try requireWeeklyCompleted();try requireDecisionCompleted(); return try match.observe(lookup, receiptData: data) }
     }
     public func acknowledgeMatch(_ observation: MatchObservation, authorize: @escaping () throws -> Void) throws {
         try locked {
             try requireLoadCompleted()
             try requireWeeklyCompleted()
+            try requireDecisionCompleted()
             guard let pending = try match.snapshot(),!pending.acknowledged else { throw JournalFailure.mismatchedIntent }
             let source = try continuation(pending.intent.careerID)
             try match.acknowledge(observation) {
@@ -101,6 +106,7 @@ public final class NativeCommandAdmission: LoadJournalAdmission {
         try locked {
             try requireLoadCompleted()
             try requireWeeklyCompleted()
+            try requireDecisionCompleted()
             guard let current = try match.snapshot(), current.intent == intent, current.revision == revision,
                   !current.acknowledged else { throw JournalFailure.mismatchedIntent }
             try consume()
@@ -134,7 +140,7 @@ public final class NativeCommandAdmission: LoadJournalAdmission {
         }
     }
     public func requireWeeklyStageAvailable() throws {
-        try locked { try requireLoadCompleted();try requireMatchCompleted() }
+        try locked { try requireLoadCompleted();try requireMatchCompleted();try requireDecisionCompleted() }
     }
     public func weeklySource(careerID:Int) throws -> NativeWeeklySource? {
         try locked {
@@ -147,7 +153,7 @@ public final class NativeCommandAdmission: LoadJournalAdmission {
     }
     public func beginWeekly(_ intent:WeeklyIntent) throws -> WeeklyJournalSnapshot {
         try locked {
-            try requireLoadCompleted();try requireMatchCompleted();try requireWeeklyCompleted()
+            try requireLoadCompleted();try requireMatchCompleted();try requireWeeklyCompleted();try requireDecisionCompleted()
             guard intent.scope == scope,let source = try continuation(intent.careerID).snapshot(),source.phase == .due,
                   source.acknowledgementRevision != nil,source.intent.operationID == intent.sourceMatchOperationID,
                   intent.expectedVersion >= source.intent.expectedVersion + 1,
@@ -159,6 +165,7 @@ public final class NativeCommandAdmission: LoadJournalAdmission {
     public func authorizeWeeklyDispatch(intent:WeeklyIntent,revision:Int,consume:()throws->Void) throws {
         try locked {
             try requireLoadCompleted();try requireMatchCompleted()
+            try requireDecisionCompleted()
             guard let current = try weekly.snapshot(),!current.acknowledged,current.intent == intent,current.revision == revision,
                   let source = try continuation(intent.careerID).snapshot(),source.phase == .due,
                   source.intent.operationID == intent.sourceMatchOperationID else { throw JournalFailure.mismatchedIntent }
@@ -166,14 +173,15 @@ public final class NativeCommandAdmission: LoadJournalAdmission {
         }
     }
     public func beginWeeklyObservation() throws -> WeeklyLookup {
-        try locked { try requireLoadCompleted();try requireMatchCompleted();return try weekly.beginObservation() }
+        try locked { try requireLoadCompleted();try requireMatchCompleted();try requireDecisionCompleted();return try weekly.beginObservation() }
     }
     public func observeWeekly(_ lookup:WeeklyLookup,data:Data?) throws -> WeeklyObservation {
-        try locked { try requireLoadCompleted();try requireMatchCompleted();return try weekly.observe(lookup,receiptData:data) }
+        try locked { try requireLoadCompleted();try requireMatchCompleted();try requireDecisionCompleted();return try weekly.observe(lookup,receiptData:data) }
     }
     public func acknowledgeWeekly(_ observation:WeeklyObservation,authorize:@escaping ()throws->Void) throws {
         try locked {
             try requireLoadCompleted();try requireMatchCompleted()
+            try requireDecisionCompleted()
             guard let pending = try weekly.snapshot(),!pending.acknowledged,
                   let source = try continuation(pending.intent.careerID).snapshot(),source.phase == .due,
                   source.intent.operationID == pending.intent.sourceMatchOperationID else { throw JournalFailure.mismatchedIntent }
@@ -184,6 +192,71 @@ public final class NativeCommandAdmission: LoadJournalAdmission {
             guard let acknowledged = try weekly.snapshot(),acknowledged.acknowledged,acknowledged.intent == pending.intent,
                   acknowledged.revision == observation.revision + 1 else { throw JournalFailure.mismatchedIntent }
             _ = try witnessedWeekly(acknowledged)
+        }
+    }
+    private func decisionStore(_ careerID:Int)throws->NativeDecisionContinuation{
+        try NativeDecisionContinuation(directory:directory,scope:scope,careerID:careerID)
+    }
+    private func witnessedDecision(_ current:DecisionJournalSnapshot)throws->NativeDecisionSource{
+        let store=try decisionStore(current.intent.careerID)
+        let source=try store.witness(current)
+        return try store.publish(source)
+    }
+    private func requireDecisionCompleted()throws{
+        if let current=try decision.snapshot(){
+            guard current.acknowledged else{throw JournalFailure.pendingOutcome};_=try witnessedDecision(current)
+        }
+    }
+    private func requireDecisionSources(_ intent:DecisionIntent)throws{
+        guard intent.scope==scope,let source=try weeklyStore(intent.careerID).snapshot(),source.phase == .acknowledged,
+              source.intent.sourceMatchOperationID==intent.sourceMatchOperationID,source.intent.operationID==intent.weeklyOperationID,
+              intent.expectedVersion>=source.intent.expectedVersion+1,
+              let matchSource=try continuation(intent.careerID).snapshot(),matchSource.phase == .settled,
+              matchSource.weekly?.operationID==source.intent.operationID else{throw JournalFailure.mismatchedIntent}
+        if let prior=try decisionStore(intent.careerID).latest(){
+            guard intent.expectedVersion>=prior.intent.expectedVersion+1 else{throw JournalFailure.mismatchedIntent}
+        }
+    }
+    public func decisionSnapshot()throws->DecisionJournalSnapshot?{
+        try locked{let current=try decision.snapshot();if let current,current.acknowledged{_=try witnessedDecision(current)};return current}
+    }
+    public func decisionSource(careerID:Int)throws->NativeDecisionSource?{
+        try locked{
+            if let current=try decision.snapshot(),current.acknowledged,current.intent.careerID==careerID{_=try witnessedDecision(current)}
+            return try decisionStore(careerID).latest()
+        }
+    }
+    public func requireDecisionStageAvailable()throws{
+        try locked{try requireLoadCompleted();try requireMatchCompleted();try requireWeeklyCompleted()}
+    }
+    public func beginDecision(_ intent:DecisionIntent)throws->DecisionJournalSnapshot{
+        try locked{
+            try requireLoadCompleted();try requireMatchCompleted();try requireWeeklyCompleted();try requireDecisionCompleted();try requireDecisionSources(intent)
+            guard try decisionStore(intent.careerID).operation(intent.operationID)==nil else{throw JournalFailure.pendingOutcome}
+            try decision.begin(intent)
+            guard let current=try decision.snapshot(),!current.acknowledged,current.intent==intent else{throw JournalFailure.persistenceFailed};return current
+        }
+    }
+    public func authorizeDecisionDispatch(intent:DecisionIntent,revision:Int,consume:()throws->Void)throws{
+        try locked{
+            try requireLoadCompleted();try requireMatchCompleted();try requireWeeklyCompleted();try requireDecisionSources(intent)
+            guard let current=try decision.snapshot(),!current.acknowledged,current.intent==intent,current.revision==revision else{throw JournalFailure.mismatchedIntent};try consume()
+        }
+    }
+    public func beginDecisionObservation()throws->DecisionLookup{
+        try locked{try requireLoadCompleted();try requireMatchCompleted();try requireWeeklyCompleted();return try decision.beginObservation()}
+    }
+    public func observeDecision(_ lookup:DecisionLookup,data:Data?)throws->DecisionObservation{
+        try locked{try requireLoadCompleted();try requireMatchCompleted();try requireWeeklyCompleted();return try decision.observe(lookup,receiptData:data)}
+    }
+    public func acknowledgeDecision(_ observation:DecisionObservation,authorize:@escaping ()throws->Void)throws{
+        try locked{
+            try requireLoadCompleted();try requireMatchCompleted();try requireWeeklyCompleted()
+            guard let pending=try decision.snapshot(),!pending.acknowledged else{throw JournalFailure.mismatchedIntent};try requireDecisionSources(pending.intent)
+            let store=try decisionStore(pending.intent.careerID)
+            try decision.acknowledge(observation){try authorize();try store.stage(intent:pending.intent,observation:observation);try authorize()}
+            guard let current=try decision.snapshot(),current.acknowledged,current.intent==pending.intent,current.revision==observation.revision+1 else{throw JournalFailure.mismatchedIntent}
+            _=try witnessedDecision(current)
         }
     }
 }

@@ -1,0 +1,1047 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "kind": "actual controlled signed-Apple FIX-J02 public receipts/projection subsets; no credentials/private save",
+    "artifact": "FIXJ02-client-public-stages.json",
+    "artifact_sha256": "4523571447ccb9be1ad9f2c25cca9c14010f2893741e39520d90a3649eb41852",
+    "match_command": "Original public XI/name-to-key mapping and source SeasonEngine bench ordering, verified exact actual CORE010 digest; no match rerun"
+  },
+  "account_id": 8,
+  "career_id": 1,
+  "match_input": {
+    "operation_id": "00000000-0000-4000-8000-000000018002",
+    "expected_version": 2,
+    "fixture_index": -4,
+    "playback_mode": "full",
+    "formation": "4-4-2-standard",
+    "starting": [
+      1,
+      12,
+      3,
+      4,
+      5,
+      6,
+      8,
+      7,
+      9,
+      10,
+      11
+    ],
+    "bench": [
+      0,
+      2,
+      13,
+      14,
+      15
+    ]
+  },
+  "match_receipt": {
+    "schema_version": 1,
+    "family": "career-match",
+    "account_id": 8,
+    "career_id": 1,
+    "operation_id": "00000000-0000-4000-8000-000000018002",
+    "intent_sha256": "fccea609e4f682d67b9482f7bc047610c28fe4fa90e4b795d4d3afb99b4b3713",
+    "expected_version": 2,
+    "result_version": 3,
+    "status": "completed",
+    "effect": {
+      "fixture_index": -4,
+      "fixture_date": "2026-07-11",
+      "competition": "Pre-season friendly",
+      "competition_round": 1,
+      "home_club_key": 0,
+      "away_club_key": 162,
+      "home_club": "My Club",
+      "away_club": "Hibernians",
+      "home_goals": 2,
+      "away_goals": 2,
+      "penalties": null,
+      "engine_version": "spatial_v1",
+      "final_seed": 28395,
+      "report_version": 2,
+      "action_count": 31,
+      "action_ids_sha256": "cbda0bf981e31832851fba04a09e34bd367f3ae2a30e194fe09193b89501083e",
+      "report_identity_sha256": "3590b5959523a2f45d62f488ca586dce3d9366f7da0d0f13a198910901e91c9b"
+    },
+    "completed_at": "2026-12-08T08:19:10.298787Z"
+  },
+  "stages": {
+    "4": {
+      "version": 4,
+      "economy": {
+        "finance": {
+          "cash_minor_units": 471355837
+        },
+        "squad_contracts": [
+          {
+            "selection_key": 0,
+            "age": 28,
+            "is_owned": true,
+            "renewal": {
+              "expired": true
+            }
+          },
+          {
+            "selection_key": 1,
+            "age": 25,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 2,
+            "age": 27,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 3,
+            "age": 23,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 4,
+            "age": 31,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 5,
+            "age": 29,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 6,
+            "age": 28,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 7,
+            "age": 23,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 8,
+            "age": 28,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 9,
+            "age": 27,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 10,
+            "age": 27,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 11,
+            "age": 22,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 12,
+            "age": 20,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 13,
+            "age": 22,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 14,
+            "age": 18,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 15,
+            "age": 18,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 16,
+            "age": 18,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 17,
+            "age": 32,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 18,
+            "age": 25,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 19,
+            "age": 26,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          }
+        ]
+      },
+      "living": {
+        "youth": {
+          "pending_review_count": 1,
+          "trialists": [
+            {
+              "trialist_key": "open-trial-1-0",
+              "trial_matches_remaining": 1,
+              "trial_matches_completed": 1,
+              "review_pending": true
+            }
+          ]
+        }
+      },
+      "receipt": {
+        "schema_version": 1,
+        "family": "career-weekly-accounts",
+        "account_id": 8,
+        "career_id": 1,
+        "operation_id": "00000000-0000-4000-8000-000000018003",
+        "intent_sha256": "374d14c9a7847cdff92263f5773fda6508665c50f7b3b45d6a7cc7a7e4628054",
+        "expected_version": 3,
+        "result_version": 4,
+        "status": "completed",
+        "effect": {
+          "source_match_operation_id": "00000000-0000-4000-8000-000000018002",
+          "opening_market_tick": 0,
+          "closing_market_tick": 1,
+          "opening_balance_minor_units": 500000000,
+          "closing_balance_minor_units": 471355837,
+          "entries": [
+            {
+              "amount_minor_units": -125679163,
+              "balance_minor_units": 374320837,
+              "category": "wages",
+              "description": "Weekly player wages",
+              "tick": 1
+            },
+            {
+              "amount_minor_units": 25035000,
+              "balance_minor_units": 399355837,
+              "category": "gate-and-commercial",
+              "description": "Matchday and commercial income",
+              "tick": 1
+            },
+            {
+              "amount_minor_units": 90000000,
+              "balance_minor_units": 489355837,
+              "category": "television-income",
+              "description": "Premier League television distribution",
+              "tick": 1
+            },
+            {
+              "amount_minor_units": -18000000,
+              "balance_minor_units": 471355837,
+              "category": "operating-costs",
+              "description": "Weekly operating costs",
+              "tick": 1
+            }
+          ],
+          "transfer_budget_minor_units": 500000000,
+          "wage_budget_minor_units": 1000000000,
+          "weekly_payroll_minor_units": 125679163,
+          "wage_variance_minor_units": 874320837,
+          "chairman_warning": null,
+          "computer_transfers": [
+            {
+              "from_club": "Sunderland",
+              "player_name": "Richard Russell",
+              "position": "Defensive midfield",
+              "to_club": "Celtic"
+            },
+            {
+              "from_club": "Hibernian",
+              "player_name": "Alan Millen",
+              "position": "Striker",
+              "to_club": "Spartak Moscow"
+            },
+            {
+              "from_club": "Eendracht Aalst",
+              "player_name": "Dennis V D Hoorn",
+              "position": "Left back",
+              "to_club": "Lazio"
+            }
+          ]
+        },
+        "completed_at": "2026-12-08T08:19:11.358801Z"
+      },
+      "credits_balance": 499
+    },
+    "5": {
+      "version": 5,
+      "economy": {
+        "finance": {
+          "cash_minor_units": 471355837
+        },
+        "squad_contracts": [
+          {
+            "selection_key": 0,
+            "age": 28,
+            "is_owned": true,
+            "renewal": {
+              "expired": true
+            }
+          },
+          {
+            "selection_key": 1,
+            "age": 25,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 2,
+            "age": 27,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 3,
+            "age": 23,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 4,
+            "age": 31,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 5,
+            "age": 29,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 6,
+            "age": 28,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 7,
+            "age": 23,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 8,
+            "age": 28,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 9,
+            "age": 27,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 10,
+            "age": 27,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 11,
+            "age": 22,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 12,
+            "age": 20,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 13,
+            "age": 22,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 14,
+            "age": 18,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 15,
+            "age": 18,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 16,
+            "age": 18,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 17,
+            "age": 32,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 18,
+            "age": 25,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 19,
+            "age": 26,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          }
+        ]
+      },
+      "living": {
+        "youth": {
+          "pending_review_count": 1,
+          "trialists": [
+            {
+              "trialist_key": "open-trial-1-0",
+              "trial_matches_remaining": 1,
+              "trial_matches_completed": 1,
+              "review_pending": true
+            }
+          ]
+        }
+      },
+      "receipt": {
+        "schema_version": 1,
+        "family": "career-club-decision",
+        "account_id": 8,
+        "career_id": 1,
+        "operation_id": "00000000-0000-4000-8000-000000018004",
+        "intent_sha256": "ee8e051a83a4d27fd1cf0ddaf2d442bb96f96a69a264d484b75998bf34283493",
+        "expected_version": 4,
+        "result_version": 5,
+        "status": "completed",
+        "effect": {
+          "source_match_operation_id": "00000000-0000-4000-8000-000000018002",
+          "weekly_operation_id": "00000000-0000-4000-8000-000000018003",
+          "action": "renew",
+          "cash_before_minor_units": 471355837,
+          "cash_after_minor_units": 471355837,
+          "ledger_entries": [],
+          "expired_contract_count": 1,
+          "pending_academy_review_count": 1,
+          "player_key": 0,
+          "player_present": true,
+          "contract": {
+            "weekly_wage_minor_units": 6145833,
+            "expires_tick": 1,
+            "renewal_status": "rejected",
+            "renewal_attempts": 1,
+            "youth_contract": false
+          },
+          "contract_outcome": {
+            "status": "rejected",
+            "attempts": 1,
+            "attempts_remaining": 2,
+            "minimum_weekly_wage_minor_units": 9034374,
+            "minimum_signing_fee_minor_units": 58723431,
+            "agreed_weekly_wage_minor_units": null,
+            "agreed_contract_years": null,
+            "agreed_contract_games": null,
+            "message": "The player rejected the offer and has increased their demands.",
+            "player_name": "David Cech"
+          },
+          "trialist_key": null,
+          "trialist_present": null,
+          "trialist": null,
+          "new_player_key": null,
+          "academy_outcome": null
+        },
+        "completed_at": "2026-12-08T08:19:12.149589Z"
+      },
+      "credits_balance": 499,
+      "command": {
+        "operation_id": "00000000-0000-4000-8000-000000018004",
+        "expected_version": 4,
+        "weekly_operation_id": "00000000-0000-4000-8000-000000018003",
+        "action": "renew",
+        "player_key": 0,
+        "weekly_wage_minor_units": 1,
+        "years": 3,
+        "signing_fee_minor_units": 0
+      }
+    },
+    "6": {
+      "version": 6,
+      "economy": {
+        "finance": {
+          "cash_minor_units": 412632406
+        },
+        "squad_contracts": [
+          {
+            "selection_key": 0,
+            "age": 28,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 1,
+            "age": 25,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 2,
+            "age": 27,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 3,
+            "age": 23,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 4,
+            "age": 31,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 5,
+            "age": 29,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 6,
+            "age": 28,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 7,
+            "age": 23,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 8,
+            "age": 28,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 9,
+            "age": 27,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 10,
+            "age": 27,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 11,
+            "age": 22,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 12,
+            "age": 20,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 13,
+            "age": 22,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 14,
+            "age": 18,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 15,
+            "age": 18,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 16,
+            "age": 18,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 17,
+            "age": 32,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 18,
+            "age": 25,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 19,
+            "age": 26,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          }
+        ]
+      },
+      "living": {
+        "youth": {
+          "pending_review_count": 1,
+          "trialists": [
+            {
+              "trialist_key": "open-trial-1-0",
+              "trial_matches_remaining": 1,
+              "trial_matches_completed": 1,
+              "review_pending": true
+            }
+          ]
+        }
+      },
+      "receipt": {
+        "schema_version": 1,
+        "family": "career-club-decision",
+        "account_id": 8,
+        "career_id": 1,
+        "operation_id": "00000000-0000-4000-8000-000000018005",
+        "intent_sha256": "7340a23291af93a23be5207a54f6f2370a3d0a401baa7ee771983f0356c70278",
+        "expected_version": 5,
+        "result_version": 6,
+        "status": "completed",
+        "effect": {
+          "source_match_operation_id": "00000000-0000-4000-8000-000000018002",
+          "weekly_operation_id": "00000000-0000-4000-8000-000000018003",
+          "action": "renew",
+          "cash_before_minor_units": 471355837,
+          "cash_after_minor_units": 412632406,
+          "ledger_entries": [
+            {
+              "amount_minor_units": -58723431,
+              "balance_minor_units": 412632406,
+              "category": "signing-on-fee",
+              "description": "Renewal signing-on fee for David Cech",
+              "tick": 1
+            }
+          ],
+          "expired_contract_count": 0,
+          "pending_academy_review_count": 1,
+          "player_key": 0,
+          "player_present": true,
+          "contract": {
+            "weekly_wage_minor_units": 9034374,
+            "expires_tick": 157,
+            "renewal_status": "agreed",
+            "renewal_attempts": 0,
+            "youth_contract": false
+          },
+          "contract_outcome": {
+            "status": "agreed",
+            "attempts": 2,
+            "attempts_remaining": 0,
+            "minimum_weekly_wage_minor_units": 9034374,
+            "minimum_signing_fee_minor_units": 58723431,
+            "agreed_weekly_wage_minor_units": 9034374,
+            "agreed_contract_years": 3,
+            "agreed_contract_games": 156,
+            "message": "The player has agreed a new contract.",
+            "player_name": "David Cech"
+          },
+          "trialist_key": null,
+          "trialist_present": null,
+          "trialist": null,
+          "new_player_key": null,
+          "academy_outcome": null
+        },
+        "completed_at": "2026-12-08T08:19:13.228824Z"
+      },
+      "credits_balance": 499,
+      "command": {
+        "operation_id": "00000000-0000-4000-8000-000000018005",
+        "expected_version": 5,
+        "weekly_operation_id": "00000000-0000-4000-8000-000000018003",
+        "action": "renew",
+        "player_key": 0,
+        "weekly_wage_minor_units": 9034374,
+        "years": 3,
+        "signing_fee_minor_units": 58723431
+      }
+    },
+    "7": {
+      "version": 7,
+      "economy": {
+        "finance": {
+          "cash_minor_units": 412632406
+        },
+        "squad_contracts": [
+          {
+            "selection_key": 0,
+            "age": 28,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 1,
+            "age": 25,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 2,
+            "age": 27,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 3,
+            "age": 23,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 4,
+            "age": 31,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 5,
+            "age": 29,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 6,
+            "age": 28,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 7,
+            "age": 23,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 8,
+            "age": 28,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 9,
+            "age": 27,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 10,
+            "age": 27,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 11,
+            "age": 22,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 12,
+            "age": 20,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 13,
+            "age": 22,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 14,
+            "age": 18,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 15,
+            "age": 18,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 16,
+            "age": 18,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 17,
+            "age": 32,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 18,
+            "age": 25,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          },
+          {
+            "selection_key": 19,
+            "age": 26,
+            "is_owned": true,
+            "renewal": {
+              "expired": false
+            }
+          }
+        ]
+      },
+      "living": {
+        "youth": {
+          "pending_review_count": 0,
+          "trialists": [
+            {
+              "trialist_key": "open-trial-1-0",
+              "trial_matches_remaining": 1,
+              "trial_matches_completed": 1,
+              "review_pending": false
+            }
+          ]
+        }
+      },
+      "receipt": {
+        "schema_version": 1,
+        "family": "career-club-decision",
+        "account_id": 8,
+        "career_id": 1,
+        "operation_id": "00000000-0000-4000-8000-000000018006",
+        "intent_sha256": "44715991c3bebc24b4ef5081acd805986037075ceb2e55250fca0e2478b9bbcc",
+        "expected_version": 6,
+        "result_version": 7,
+        "status": "completed",
+        "effect": {
+          "source_match_operation_id": "00000000-0000-4000-8000-000000018002",
+          "weekly_operation_id": "00000000-0000-4000-8000-000000018003",
+          "action": "retain-trialist",
+          "cash_before_minor_units": 412632406,
+          "cash_after_minor_units": 412632406,
+          "ledger_entries": [],
+          "expired_contract_count": 0,
+          "pending_academy_review_count": 0,
+          "player_key": null,
+          "player_present": null,
+          "contract": null,
+          "contract_outcome": null,
+          "trialist_key": "open-trial-1-0",
+          "trialist_present": true,
+          "trialist": {
+            "trial_matches_remaining": 1,
+            "trial_matches_completed": 1,
+            "review_pending": false
+          },
+          "new_player_key": null,
+          "academy_outcome": "retained"
+        },
+        "completed_at": "2026-12-08T08:19:14.083418Z"
+      },
+      "credits_balance": 499,
+      "command": {
+        "operation_id": "00000000-0000-4000-8000-000000018006",
+        "expected_version": 6,
+        "weekly_operation_id": "00000000-0000-4000-8000-000000018003",
+        "action": "retain-trialist",
+        "trialist_key": "open-trial-1-0"
+      }
+    }
+  }
+}

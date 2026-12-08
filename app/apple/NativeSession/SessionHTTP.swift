@@ -4,7 +4,7 @@ public struct SessionHTTPResponse {
     public let response: HTTPURLResponse
     public let data: Data
 }
-public enum SessionReplyBudget { case configured, nativeWeeklyAccounts }
+public enum SessionReplyBudget { case configured, nativeWeeklyAccounts, nativeClubDecision }
 public final class SessionHTTPClient: NSObject, URLSessionTaskDelegate {
     private var session: URLSession!
     private let maximumReplyBytes: Int
@@ -33,7 +33,12 @@ public final class SessionHTTPClient: NSObject, URLSessionTaskDelegate {
         completionHandler(challenge.protectionSpace.authenticationMethod == NSURLAuthenticationMethodServerTrust ? .performDefaultHandling : .cancelAuthenticationChallenge, nil)
     }
     public func send(_ request: URLRequest, budget: SessionReplyBudget = .configured) async throws -> SessionHTTPResponse {
-        let limit = budget == .nativeWeeklyAccounts ? 16 * 1024 * 1024 : maximumReplyBytes
+        let limit:Int
+        switch budget{
+        case .configured:limit=maximumReplyBytes
+        case .nativeWeeklyAccounts:limit=16*1024*1024
+        case .nativeClubDecision:limit=128*1024
+        }
         let (bytes, response) = try await session.bytes(for: request)
         defer { bytes.task.cancel() }
         guard let http = response as? HTTPURLResponse, http.url == request.url else { throw SessionFailure.unreadableResponse }

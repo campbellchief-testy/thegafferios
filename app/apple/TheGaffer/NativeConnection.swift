@@ -17,6 +17,7 @@ final class NativeConnection: ObservableObject {
     private var careerLoads: NativeCareerLoadController?
     private var careerMatches: NativeFirstFriendlyController?
     private var careerWeekly: NativeWeeklyController?
+    private var careerDecisions:NativeDecisionController?
     private var presentation = UUID()
     private var flow: AppleAuthCoordinator?
     private var authorizer: NativeAppleAuthorizing?
@@ -158,8 +159,20 @@ final class NativeConnection: ObservableObject {
         }
     }
     func invalidateWeeklyConfirmation() async { await careerWeekly?.invalidateConfirmation() }
+    func performClubDecision(_ request:CareerDecisionBridgeRequest,access:NativeLoadAccess)async throws->CareerDecisionBridgeReply{
+        guard let broker else{throw CareerDecisionFailure.unavailable}
+        if careerDecisions==nil{careerDecisions=NativeDecisionController(broker:broker,directory:try commandDirectory())}
+        guard let careerDecisions else{throw CareerDecisionFailure.unavailable}
+        do{
+            let reply=try await careerDecisions.perform(request,access:access)
+            if clearAfterPending{await clearLocalAfterRevocation()};try access.requireValid();return reply
+        }catch{
+            if clearAfterPending{await clearLocalAfterRevocation()};throw(error as? CareerDecisionFailure) ?? .unavailable
+        }
+    }
+    func invalidateDecisionConfirmation()async{await careerDecisions?.invalidateConfirmation()}
     func invalidateLoadConfirmation() async {
-        await careerLoads?.invalidateConfirmation(); await careerMatches?.invalidateConfirmation();await careerWeekly?.invalidateConfirmation()
+        await careerLoads?.invalidateConfirmation(); await careerMatches?.invalidateConfirmation();await careerWeekly?.invalidateConfirmation();await careerDecisions?.invalidateConfirmation()
     }
     func updateWalletRead(_ reply: BrokerReply, accountID: Int, epoch: Int) async {
         guard await permitsGameRead(accountID: accountID, epoch: epoch), reply.epoch == epoch else { return }
