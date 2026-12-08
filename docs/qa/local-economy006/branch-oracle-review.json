@@ -1,0 +1,72 @@
+{
+  "verdict": "PASS",
+  "reviewer": "delivery_manager independent of backend_developer",
+  "scope": "Seven-branch actual PHP development oracle, not native parity or app acceptance",
+  "source_commit": "9cf841bb4280459b1d9e2a5097fa21f2b42915dc",
+  "main_source_commit": "2b09ee3f036f53fdde8688ff21fc0ae66028c255",
+  "files": [
+    {
+      "path": "app/tools/capture_local_weekly_branch_oracles.php",
+      "sha256": "252f35d0e9b84b17bdb3481825ced53699a0ba566fb022fed2493e787f6de928",
+      "bytes": 13784
+    },
+    {
+      "path": "fixtures/local-economy006/weekly-branches-v1.json",
+      "sha256": "a1705c610fd604780d8dc350e6caf5c289d87fbc747fa2cb3a423fe00e198657",
+      "bytes": 41878904
+    },
+    {
+      "path": "fixtures/local-economy006/README.md",
+      "sha256": "1c8ae22c3346ae527449e432216fb6bca16a5af02c64adb97ba76b1b3e84db61",
+      "bytes": 4282
+    }
+  ],
+  "replay": {
+    "pass": true,
+    "fixture_sha256": "a1705c610fd604780d8dc350e6caf5c289d87fbc747fa2cb3a423fe00e198657",
+    "runs": [
+      {
+        "check": "verify",
+        "exit_code": 0,
+        "seconds": 8.109,
+        "stdout": "{\"result\":\"verified\",\"sha256\":\"a1705c610fd604780d8dc350e6caf5c289d87fbc747fa2cb3a423fe00e198657\",\"bytes\":41878904,\"cases\":7,\"source_pins\":88,\"peak_memory_bytes\":199180288}\n",
+        "stderr": ""
+      },
+      {
+        "check": "fresh",
+        "exit_code": 0,
+        "seconds": 8.075,
+        "stdout": "{\"result\":\"captured\",\"sha256\":\"a1705c610fd604780d8dc350e6caf5c289d87fbc747fa2cb3a423fe00e198657\",\"bytes\":41878904,\"cases\":7,\"source_pins\":88,\"peak_memory_bytes\":199180288}\n",
+        "stderr": ""
+      },
+      {
+        "check": "mismatch",
+        "exit_code": 1,
+        "seconds": 8.447,
+        "stdout": "",
+        "stderr": "RuntimeException: Weekly branch fixture mismatch.\n"
+      },
+      {
+        "check": "wrong-memory-rejected",
+        "exit_code": 1,
+        "stderr": "RuntimeException: Requires64-bit PHP512M.\n"
+      }
+    ],
+    "posthashes_stable": true
+  },
+  "static": {
+    "verdict": "PASS",
+    "source_pins": 88,
+    "cases": 7,
+    "all_input_output_finance_hashes": true,
+    "ten_finance_fields": true,
+    "float_counts_zero": true
+  },
+  "source_review": "Entire capture tool and README reviewed. Fresh pinned D subprocess, actual source normalization and weekly method; explicit derived input patches; no parent DB/account/network, snapshot dependency uninitialized. Complete source ledger proves funding at old tick before returned current-tick entries.",
+  "history": "Firstsession22575 exit1 proof-oracle tested allocation category in currenttick returned entries; source funding occurs previous tick. Safe failure metadata retained branch-capture-initial-failure.json, no partialfixture written. Corrected full-ledger newcategorycount check; source/inputs/outputs never changed. Finalcapture33984,verify18428,fresh51234 all exit0 identical.",
+  "limits": [
+    "Swift comparison of these seven branches remains open.",
+    "No local store, wallet, choices, app or offline restart acceptance.",
+    "All observed float counts zero; no general floating formatting claim."
+  ]
+}
