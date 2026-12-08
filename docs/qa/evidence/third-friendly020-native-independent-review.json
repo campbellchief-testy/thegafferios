@@ -1,0 +1,394 @@
+{
+  "status": "PASS: bounded native third source and fixture-backed Foundation/file/process checks",
+  "base_production": "f901452eeb2f7ad285e563216e16a48480da3b03",
+  "checkout": "/Users/lukecampbell/.codex/worktrees/gaffer-thirdnative020/thegafferios",
+  "five_file_delta": [
+    {
+      "path": "app/apple/NativeThirdFriendlyTests/ThirdFriendlyActualTests.swift",
+      "sha256": "63eeb0505d2cf3021610c1fd6e6929f2f097276f042c5cb25037cbb6f4537c0c",
+      "bytes": 21611
+    },
+    {
+      "path": "app/apple/NativeThirdFriendlyTests/actual-third-public.json",
+      "sha256": "5df454731eae24b7f11419c7b9fe4f4b7c6e6aa0858c9f72fef05cca6b664761",
+      "bytes": 1731197
+    },
+    {
+      "path": "app/apple/NativeThirdFriendlyTests/ThirdFriendlyTests.swift",
+      "sha256": "7bca84d7d6cc2997bc5d92d5a9cc66305ef4aa72a45feadd4cd69fbe4c51d52a",
+      "bytes": 14219
+    },
+    {
+      "path": "app/apple/NativeThirdFriendlyTests/README.md",
+      "sha256": "fa7de793553d2f827952afc14d66d1b256349627b7a3d458c4b36b5fba43bccf",
+      "bytes": 3276
+    },
+    {
+      "path": "app/apple/test-native-third-friendly.sh",
+      "sha256": "a7e8692e1beff7313258fbe4e31e7c92221824b1ad94098bb4516e8924ca6b6f",
+      "bytes": 1190
+    }
+  ],
+  "combined15_before_and_after": [
+    {
+      "path": "app/apple/NativeCommandAdmission/NativeCommandAdmission.swift",
+      "sha256": "24692e4165d69511d41fdfb498a5a0489a81866dc9f1f456d56b6180f4781cfc",
+      "bytes": 23877
+    },
+    {
+      "path": "app/apple/NativeFirstFriendly/MatchIntent.swift",
+      "sha256": "2ad87f37e4efdcced9e6e03e4d47b92e67a1cd8d63cc6e93d59a9305ddccf83f",
+      "bytes": 12191
+    },
+    {
+      "path": "app/apple/NativeFirstFriendlyBridge/MatchBridgeTypes.swift",
+      "sha256": "61d0a56d391ad86ce82a21cc5bdeed571ee8ba8cba43dc1e641ae8094a0fe24e",
+      "bytes": 6052
+    },
+    {
+      "path": "app/apple/NativeFirstFriendlyBridge/NativeFirstFriendlyController.swift",
+      "sha256": "664d21e317770c4b3f1eb72fbfb2061886e6f80c9b0da3d7c63d50fcf934afdb",
+      "bytes": 11427
+    },
+    {
+      "path": "app/apple/NativeFirstFriendlyBridge/NativeFirstFriendlyPort.swift",
+      "sha256": "454b4d20d6158ee83c4ca7f65aaa4321b4a0687b3fdbfdb7e0af6ec63176807b",
+      "bytes": 6494
+    },
+    {
+      "path": "app/apple/NativeFirstFriendlyBridge/NativeNextFriendlyPreflight.swift",
+      "sha256": "39eb0e05612f5ab8595a21bced0349bf5a702ecd0002e9f056cbfb901edcd373",
+      "bytes": 6823
+    },
+    {
+      "path": "app/apple/NativeFirstFriendlyBridgeTests/MatchBridgeTests.swift",
+      "sha256": "c2706888e1c9231a6b6b2072b15706f3e42da05787d355a8608dc7ed4965e5bd",
+      "bytes": 20788
+    },
+    {
+      "path": "app/apple/NativeJourneyContinuation/NativeCareerCycle.swift",
+      "sha256": "0d72efdb2806ef7a9b5d226158ee4cbd547c0092659ea58cb12274383f911fbc",
+      "bytes": 17887
+    },
+    {
+      "path": "app/apple/NativeSession/NativeMatchTarget.swift",
+      "sha256": "48d3e598429300420339c1c9548f1bea80da52adea928adea491241eddfb705d",
+      "bytes": 2219
+    },
+    {
+      "path": "app/apple/NativeThirdFriendlyTests/README.md",
+      "sha256": "fa7de793553d2f827952afc14d66d1b256349627b7a3d458c4b36b5fba43bccf",
+      "bytes": 3276
+    },
+    {
+      "path": "app/apple/NativeThirdFriendlyTests/ThirdFriendlyTests.swift",
+      "sha256": "7bca84d7d6cc2997bc5d92d5a9cc66305ef4aa72a45feadd4cd69fbe4c51d52a",
+      "bytes": 14219
+    },
+    {
+      "path": "app/apple/NativeThirdFriendlyTests/third-intent-vectors.json",
+      "sha256": "7d6bf5a064fe5aaae1e0c4ad682f78b9fd671eb0b5787f1dba32527ba09ccee8",
+      "bytes": 1626
+    },
+    {
+      "path": "app/apple/test-native-third-friendly.sh",
+      "sha256": "a7e8692e1beff7313258fbe4e31e7c92221824b1ad94098bb4516e8924ca6b6f",
+      "bytes": 1190
+    },
+    {
+      "path": "app/apple/NativeThirdFriendlyTests/ThirdFriendlyActualTests.swift",
+      "sha256": "63eeb0505d2cf3021610c1fd6e6929f2f097276f042c5cb25037cbb6f4537c0c",
+      "bytes": 21611
+    },
+    {
+      "path": "app/apple/NativeThirdFriendlyTests/actual-third-public.json",
+      "sha256": "5df454731eae24b7f11419c7b9fe4f4b7c6e6aa0858c9f72fef05cca6b664761",
+      "bytes": 1731197
+    }
+  ],
+  "compiled47_before_and_after": [
+    {
+      "path": "app/apple/NativeSession/NativeDecisionTarget.swift",
+      "sha256": "f8bd11cbacbb3220e88cb17a4ae737220a2ec32de1b5616c7c81f8db9a8dacfd",
+      "bytes": 2904
+    },
+    {
+      "path": "app/apple/NativeSession/NativeMatchTarget.swift",
+      "sha256": "48d3e598429300420339c1c9548f1bea80da52adea928adea491241eddfb705d",
+      "bytes": 2219
+    },
+    {
+      "path": "app/apple/NativeSession/NativeWeeklyTarget.swift",
+      "sha256": "8bd43dd48291f426f2f4810a0b266139dbf05669f787a60ae63d8f9415bd4337",
+      "bytes": 1768
+    },
+    {
+      "path": "app/apple/NativeSession/PrivateCookies.swift",
+      "sha256": "49766c1161ac787034673721a46763041a5716c47f0ab3724623a2a5ce0cadca",
+      "bytes": 5124
+    },
+    {
+      "path": "app/apple/NativeSession/ReadBridgeRequest.swift",
+      "sha256": "2c7417f5b6c7cc4bc3931777843f6a8e76bd2245a0435e1a538284b70b9deb94",
+      "bytes": 1867
+    },
+    {
+      "path": "app/apple/NativeSession/SessionBroker.swift",
+      "sha256": "f34308239582953acd3ee9c5b4833ee6930565ffc569c8e019856530663aa559",
+      "bytes": 33329
+    },
+    {
+      "path": "app/apple/NativeSession/SessionHTTP.swift",
+      "sha256": "e5e6edbdd4e00769e4f5d3ea8a88f2b5dd05d4cf2a4050fcb385f0013e3cfdde",
+      "bytes": 2901
+    },
+    {
+      "path": "app/apple/NativeSession/SessionPolicy.swift",
+      "sha256": "be4b7d029046be9296f91378341e04bb4d22127768ba2e87cb4b710a5071aa72",
+      "bytes": 7050
+    },
+    {
+      "path": "app/apple/NativeSession/SessionSecretStore.swift",
+      "sha256": "32199d195fc9957e9e838f5cecde8a4750bb0f16f03595b5c2f191646de7b647",
+      "bytes": 3129
+    },
+    {
+      "path": "app/apple/NativeAppleAuth/AppleAuthCoordinator.swift",
+      "sha256": "f91b2f291020b15e74c946aab95b22ac3045ecd38cd90e7219b0bcb53381792a",
+      "bytes": 7786
+    },
+    {
+      "path": "app/apple/NativeAppleAuth/AppleAuthModels.swift",
+      "sha256": "4f515bb43ea98a73c23b9d6d15ee01104f21cff5b739523a1b8d5a04f41afe43",
+      "bytes": 10111
+    },
+    {
+      "path": "app/apple/NativeAppleAuth/AppleAuthWire.swift",
+      "sha256": "85ffc96bcd3a65574f001b838ef49ad6d6d06e94dc96afa2f8f90ed7683e2d7d",
+      "bytes": 4925
+    },
+    {
+      "path": "app/apple/NativeJournal/AtomicJournalFile.swift",
+      "sha256": "8d035c90a9f8068f17a73ba00204983581ac58f0626a64309cecc5b339daebb0",
+      "bytes": 3446
+    },
+    {
+      "path": "app/apple/NativeJournal/LoadIntent.swift",
+      "sha256": "028e75ec8f118bdbb90befcae6fdd62acb5a05ebac3b068dfa11a5100c360c68",
+      "bytes": 3367
+    },
+    {
+      "path": "app/apple/NativeJournal/LoadJournal.swift",
+      "sha256": "c28be95803cdfd943548fefa46177a77db94a3ed2948cd14739b3799aef14a6d",
+      "bytes": 10088
+    },
+    {
+      "path": "app/apple/NativeJournal/LoadReceipt.swift",
+      "sha256": "41c3ed00c6821807b3995d057351652ac103414947c645445a73a599ac731aa1",
+      "bytes": 4414
+    },
+    {
+      "path": "app/apple/NativeFirstFriendly/MatchIntent.swift",
+      "sha256": "2ad87f37e4efdcced9e6e03e4d47b92e67a1cd8d63cc6e93d59a9305ddccf83f",
+      "bytes": 12191
+    },
+    {
+      "path": "app/apple/NativeFirstFriendly/MatchJournal.swift",
+      "sha256": "28a14979e4d81520b5ae1a56d04b61b3c12db51d620374075ee7d83b3ae668ef",
+      "bytes": 6889
+    },
+    {
+      "path": "app/apple/NativeFirstFriendly/MatchReceipt.swift",
+      "sha256": "f736612e0da4750c3ff576436efa86a7dd9a90b77c76c528cfb99351c116c48e",
+      "bytes": 7482
+    },
+    {
+      "path": "app/apple/NativeWeeklyAccounts/WeeklyIntent.swift",
+      "sha256": "04213c99677648b2f9af945d2645c4f78e66a6f7883b65ac2470b4baf908430e",
+      "bytes": 2434
+    },
+    {
+      "path": "app/apple/NativeWeeklyAccounts/WeeklyJournal.swift",
+      "sha256": "7de07b562a7b157366433ba5b78fbe948b4c6be8abbe637dc7288bfeb3f55385",
+      "bytes": 7075
+    },
+    {
+      "path": "app/apple/NativeWeeklyAccounts/WeeklyReceipt.swift",
+      "sha256": "782c134cf1e4282d7e0f8bdbbe9fa095bab62ae0042de2cf543e22975746f9f4",
+      "bytes": 7292
+    },
+    {
+      "path": "app/apple/NativeClubDecisions/DecisionIntent.swift",
+      "sha256": "76bddfd6c98084d722f2a904eaeb49a32201ca6b900cec3f3448bd32c76ef18e",
+      "bytes": 4871
+    },
+    {
+      "path": "app/apple/NativeClubDecisions/DecisionJournal.swift",
+      "sha256": "bb2f1e336c0f1c6bc1aa55d5d6d7cee72dc10c002cf581e2c449d5be58e0f424",
+      "bytes": 7144
+    },
+    {
+      "path": "app/apple/NativeClubDecisions/DecisionReceipt.swift",
+      "sha256": "5417b8c927e14c40eb9c9e1c435c52e0f77c29c1749e58ba2ebb10160ea7b5e6",
+      "bytes": 13806
+    },
+    {
+      "path": "app/apple/NativeCommandAdmission/NativeCommandAdmission.swift",
+      "sha256": "24692e4165d69511d41fdfb498a5a0489a81866dc9f1f456d56b6180f4781cfc",
+      "bytes": 23877
+    },
+    {
+      "path": "app/apple/NativeJourneyContinuation/NativeCareerCycle.swift",
+      "sha256": "0d72efdb2806ef7a9b5d226158ee4cbd547c0092659ea58cb12274383f911fbc",
+      "bytes": 17887
+    },
+    {
+      "path": "app/apple/NativeJourneyContinuation/NativeDecisionContinuation.swift",
+      "sha256": "1fe0bfdb418a9d89390a0ade64040f0c1334fa71f4209f9f8b04c4aea8872a5d",
+      "bytes": 10134
+    },
+    {
+      "path": "app/apple/NativeJourneyContinuation/NativeJourneyContinuation.swift",
+      "sha256": "b15c719e91796cb5815ca24a9146345f2c80b8aac20b0f565b0558f250042622",
+      "bytes": 11519
+    },
+    {
+      "path": "app/apple/NativeJourneyContinuation/NativeWeeklyContinuation.swift",
+      "sha256": "1542c76d6adb69605e70f1c8f4f78ccb40c96a0c785462ab0275e7ef40c59f26",
+      "bytes": 8704
+    },
+    {
+      "path": "app/apple/NativeLoadFlow/LoadFlow.swift",
+      "sha256": "9407337a388ee9c32aff51e310d11f5a1b9f5a1544f886bd64497e1fc07b108c",
+      "bytes": 9177
+    },
+    {
+      "path": "app/apple/NativeLoadPort/NativeCareerLoadPort.swift",
+      "sha256": "75dd07885cbab590017fb8c51aa815241dcbce03dc40fcbabe03caa582b5c1f6",
+      "bytes": 4842
+    },
+    {
+      "path": "app/apple/NativeCareerLoadBridge/LoadBridgeTypes.swift",
+      "sha256": "63d3a500d901384e56ca6b959120a4de12eccda07fdcdece7f6e63d0ed06692e",
+      "bytes": 6033
+    },
+    {
+      "path": "app/apple/NativeCareerLoadBridge/NativeCareerLoadController.swift",
+      "sha256": "7b73cdda0a9abb1f89c85babba23ffe7309f13c9d41f040aceb4f4f239e0ecc0",
+      "bytes": 17276
+    },
+    {
+      "path": "app/apple/NativeFirstFriendlyBridge/MatchBridgeTypes.swift",
+      "sha256": "61d0a56d391ad86ce82a21cc5bdeed571ee8ba8cba43dc1e641ae8094a0fe24e",
+      "bytes": 6052
+    },
+    {
+      "path": "app/apple/NativeFirstFriendlyBridge/MatchPresentation.swift",
+      "sha256": "8550208058f485f5e6855e2ae04096347840b386e51b1a5b100ae6590d9a8708",
+      "bytes": 7962
+    },
+    {
+      "path": "app/apple/NativeFirstFriendlyBridge/NativeFirstFriendlyController.swift",
+      "sha256": "664d21e317770c4b3f1eb72fbfb2061886e6f80c9b0da3d7c63d50fcf934afdb",
+      "bytes": 11427
+    },
+    {
+      "path": "app/apple/NativeFirstFriendlyBridge/NativeFirstFriendlyPort.swift",
+      "sha256": "454b4d20d6158ee83c4ca7f65aaa4321b4a0687b3fdbfdb7e0af6ec63176807b",
+      "bytes": 6494
+    },
+    {
+      "path": "app/apple/NativeFirstFriendlyBridge/NativeNextFriendlyPreflight.swift",
+      "sha256": "39eb0e05612f5ab8595a21bced0349bf5a702ecd0002e9f056cbfb901edcd373",
+      "bytes": 6823
+    },
+    {
+      "path": "app/apple/NativeWeeklyBridge/NativeWeeklyController.swift",
+      "sha256": "15e91d55d68669166c0e3daaccd8d051654689a0c88b19a5e37a98709362fbba",
+      "bytes": 11383
+    },
+    {
+      "path": "app/apple/NativeWeeklyBridge/NativeWeeklyPort.swift",
+      "sha256": "959178cd1985cc452267f1e750824d7c9885bd1ebb1224f75ae8fed32df08e81",
+      "bytes": 3221
+    },
+    {
+      "path": "app/apple/NativeWeeklyBridge/WeeklyBridgeTypes.swift",
+      "sha256": "550c481d004ec62b68ff19b904b905291c02a082bd7fd8a0c979bb5afd796894",
+      "bytes": 3190
+    },
+    {
+      "path": "app/apple/NativeDecisionBridge/DecisionBridgeTypes.swift",
+      "sha256": "f839595086885d26c38c2fe36d5a2c6d5316278fe36caf1b85cb215f96a659f2",
+      "bytes": 4696
+    },
+    {
+      "path": "app/apple/NativeDecisionBridge/NativeDecisionController.swift",
+      "sha256": "6a03a385031ca3b447de47357c963c4cc4cc9459e2a7b89265accf0f1aebf226",
+      "bytes": 11301
+    },
+    {
+      "path": "app/apple/NativeDecisionBridge/NativeDecisionPort.swift",
+      "sha256": "9f1630640700394c7a364abde5544937950b12f823b7a480e996aeeba4f5b005",
+      "bytes": 6679
+    },
+    {
+      "path": "app/apple/NativeThirdFriendlyTests/ThirdFriendlyActualTests.swift",
+      "sha256": "63eeb0505d2cf3021610c1fd6e6929f2f097276f042c5cb25037cbb6f4537c0c",
+      "bytes": 21611
+    },
+    {
+      "path": "app/apple/NativeThirdFriendlyTests/ThirdFriendlyTests.swift",
+      "sha256": "7bca84d7d6cc2997bc5d92d5a9cc66305ef4aa72a45feadd4cd69fbe4c51d52a",
+      "bytes": 14219
+    }
+  ],
+  "independent_execution": {
+    "command": "DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer sh app/apple/test-native-third-friendly.sh",
+    "qa_copy": "/var/folders/q5/kp5zdvh94c1by1q99n654kp80000gn/T/qa-thirdnative020-sjmr96ky",
+    "exit": 0,
+    "preparation_checks": 50,
+    "genuine_capture_checks": 135,
+    "actual_SIGKILLs": 3,
+    "scope": "Actual SDK-compiled Foundation/URLProtocol/memory-secret/file/journal code. Fixed genuine public003 responses, not actual live network/backend."
+  },
+  "old_golden_sha256": {
+    "app/apple/NativeFirstFriendlyTests/match-intent-vectors.json": "e5d3069950c131f2ff87cdb1c4422c88d58ca0ad644a7857e95aa303113502e5",
+    "app/apple/NativeFirstFriendlyTests/match-report-identity-vectors.json": "a75fb530e04cdf33274b6e0094fe527448d93f9924cf56dd1d8e784093acf05c"
+  },
+  "source_review": [
+    "Explicit beginThird fixes-2/round3; exact pair map preserves first/second and rejects fourth/mixed/unsolicited selectors",
+    "Prior financially witnessedSECOND plus durable cycle-plan predecessorFIRST validated through current pointerCAS/immutable source/result/ack identities and exact earlier weekly witnesses",
+    "Both retained raw report/result/action identities and actual senior/academy/raw clocks validated before UUID; no historical clocks invented from current receipts",
+    "All-family pending and finaldispatch one-use permit +ack shared admission recheck exact previoussource and pointer; no lock across await",
+    "Stage\u2192actualack\u2192witness\u2192predecessorCAS preserved; direct freshResume first repairs ack/witness crash windows; staged-only source remains pending",
+    "Original valid full captured495frames2\u20131 result vs fresh compact11 stays truthful; explicitweekly12 actualqueueempty, earlier outcomes byte-preserved"
+  ],
+  "independent_fixture_audit": {
+    "fixture_sha256": "5df454731eae24b7f11419c7b9fe4f4b7c6e6aa0858c9f72fef05cca6b664761",
+    "raw003_sha256": "333d78e2466915e6192e8ccc9c67cd878134e2e708e904396a99459351971917",
+    "result": "Native raw10 preflight equals exact recursive saved-state subset including full player/prior-report list cardinality; first/second/third receipts/commands/canonicals/release10/fullreport and selected10/11/12publicmodels exact",
+    "report_identity_sha256": "732359724b32c611e9d39ad58788d71361f6cc6098b9c8475ba0befd5bab4d2e"
+  },
+  "developer_attribution_only": {
+    "old_bridge": 65,
+    "old_cycle_integration": 68,
+    "old_core": 150,
+    "intent_goldens": 18,
+    "report_goldens": 4,
+    "full_target_swift_sources": 53,
+    "Mac14_Release_typecheck_exit": 0,
+    "iOS17_sim_Debug_typecheck_exit": 0,
+    "plutil": "PASS",
+    "attribution": "developer executed on unchanged f901452 production before genuine-test delta; no repeat"
+  },
+  "production_unchanged_since_preparation": true,
+  "limits": [
+    "Genuine captured outcomes replayed by URLProtocol; no new actual PHP/network verification",
+    "Memory store/synthetic auth, not Keychain/provider/UI/device",
+    "Three real process kills prove selected file/crash boundaries, not power-loss/reinstall protection",
+    "Earlier18intent/4report bytes independently unchanged; old150 checks and SDK/compatibility owner-attributed only",
+    "Paired client source passed separately; whole task/fulljourney/third watchednative acceptance remains open"
+  ],
+  "findings": []
+}

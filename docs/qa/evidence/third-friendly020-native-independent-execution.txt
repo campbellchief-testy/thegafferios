@@ -1,0 +1,5 @@
+Independent exact isolated snapshot
+DEVELOPER_DIR=/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer sh app/apple/test-native-third-friendly.sh
+Native third preparation:50 checks PASS; synthetic request/raw-state negatives and actual prior public history only; no third result/HTTP claim
+Native third actual fixture:135 checks PASS; genuine public003, URLProtocol faults and real file/SIGKILL recovery; no live HTTP/UI claim
+Exit0. All15combined+47compiled inputs unchanged owner/copy before/after. Old18intent/4report golden JSON exact pre-f901 bytes.
