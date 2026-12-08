@@ -1,0 +1,25 @@
+{
+  "checkout": "/Users/lukecampbell/.codex/worktrees/gaffer-nextclient019-c3/thegafferios",
+  "branch": "delivery/next-friendly019-client-c3",
+  "base": "4775f7b4c96182c6ac0cbc8accb90ea48b5b26eb",
+  "files": {
+    "app/README.md": "d9d8bd2f564c3440e6908c56d7a259ea9c61a5eb8d3235c0ea42ab524cacf132",
+    "app/client/src/game/PlayerGame.tsx": "1f17257a32b927c7a28a6db2db6ad2ee50cf446775b8395dd2117c42327f009b",
+    "app/client/upstream.json": "6f82021fa7d26a64cf970a586cf4fa7e83a728b6846d65768b7b9b97faf726ce",
+    "app/client/e2e/native-next-friendly.html": "46e414d8dd332a158bf2acbd48963fe656f76c018c8b2206354a6e594e5c7e46",
+    "app/client/e2e/native-next-friendly.fixture.tsx": "9248452541b674db3c731e01ac8cb19dd12e3ed4c48dea239c16416661bfa650",
+    "app/client/e2e/native-next-friendly.spec.ts": "b94af4ee479908819b75a174727ff3443305f6ea3621db9a732ad0193842948e",
+    "app/client/e2e/fixtures/native-next-friendly-public.json": "7ff97048682c17bb5478b0ad0b9838ff57b0cbb9b4e0ded0c46cc039af198e89",
+    "app/client/e2e/fixtures/native-next-friendly-public.provenance.json": "62304120f0ce4775bf4717f20f1af8e929f27c6dfe64259abcc13d14e75ff378",
+    "app/client/src/platform/nativeNextFriendlyFlow.test.ts": "07ba6e8f2fd84a5e766d2098aedef519141ad7fcd72f1ba218538759bb3369c6",
+    "app/client/e2e/native-load.fixture.tsx": "8db976c00a52acc7ff74c4074c7ce096e49a7e3392342f6b7f7946578a1bd0f8",
+    "app/client/e2e/native-load.spec.ts": "265dba1a85b27bdfc2a5839bef6057b0637c9d0305dbd67a7f868482f9c8e24f",
+    "app/client/e2e/native-decision.fixture.tsx": "552f78e85cd2a780994a757da1096de2a0f9acdd4deebc9a2e905b0113c88537"
+  },
+  "independent_snapshot": {
+    "copy": "/var/folders/q5/kp5zdvh94c1by1q99n654kp80000gn/T/qa-c3-xmh398ol",
+    "lock_sha256": "72ba84a443ac958c19e458ec14115dfe59cf7f1b230c2aba655423a33b59d59f"
+  },
+  "hashes_stable_after_execution": true,
+  "fixture_audit": "16 model hashes and28 projection mappings exact to HTTP003 except4documented3500market removals. Full report, compact, weekly and first/latest Decision effects exact. Stage7 uses unchanged actual wallet from8, not separate newgrant/creditresponse."
+}

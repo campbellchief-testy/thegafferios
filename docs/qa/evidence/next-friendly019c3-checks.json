@@ -1,0 +1,48 @@
+{
+  "result": "PASS clientC3 bounded mocked integration",
+  "attribution": "Independent exact-copy unit/provenance/browser execution; native bridge/actions mocked",
+  "unit": {
+    "command": "./app/client/node_modules/.bin/vitest run app/client/src/platform/nativeNextFriendlyFlow.test.ts app/client/src/platform/nativeFirstFriendly.test.ts app/client/src/platform/upstreamProvenance.test.ts --maxWorkers=1",
+    "passed": 75,
+    "files": 3,
+    "duration_ms": 677,
+    "exit_code": 0,
+    "primary_oracle": "Actual adapter/fixture/provenance assertions, no final lexical source-only acceptance."
+  },
+  "browser": {
+    "command": "playwright test --config=playwright.config.mjs native-next-friendly.spec.ts --max-failures=1",
+    "passed": 14,
+    "seconds": 22.8,
+    "exit_code": 0,
+    "server": "owned127.0.0.1:4198 exact copy, stopped",
+    "coverage": [
+      "Captured7\u2192away full8\u2192explicitweekly9\u2192explicitacademy10",
+      "Pendingmatch outranks oldfinancial outcomes",
+      "Compact without fabricated fullreplay",
+      "Expiredminor/stalenews do not create requiredsenior blockers",
+      "Genuine expiredcount mismatch blocks",
+      "Direct mixed-3/round1 no beginNext",
+      "Unknown/receiptfail no borrowedconfirmation or resend",
+      "Confirmed freereadfailure only freeresume",
+      "Deferred hash/epoch and outerresume samecareer/hash replacement",
+      "16s postmatch time causes zero weeklybegins until explicit Continue"
+    ]
+  },
+  "corrections": [
+    "Exactpaired directkickoff guard",
+    "Original operation generation across outer/inner awaits",
+    "Current report/summary reset on explicit careeropen/newkickoff",
+    "Exact allowned contract.games_remaining0 receiptcount, requiredsenior>=18 separately; actualacademy rows",
+    "Unsettlednativeweekly disables sourceAUTO countdown/label"
+  ],
+  "rendering_limit": "Actual482frames/31actions unchanged; final-action playback cursor shortens path. Renderer reachability/postmatchflow, not completewatched/performance proof.",
+  "developer_only": [
+    "12 affected existing browser cases",
+    "TypeScript/Vite97module productionbuild"
+  ],
+  "limits": [
+    "No actualnative dispatch/journal/receipt/currenttargetUI claim from mockbridge",
+    "No socketloss/Keychain/liveApple/device/reinstall/MySQL/widergame claim",
+    "No redundant prior12/browser/build rerun"
+  ]
+}
