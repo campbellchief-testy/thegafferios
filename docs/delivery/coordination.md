@@ -16,7 +16,13 @@
 
 Each commit uses a concrete subject and descriptive body stating the changed behavior, requirement/task IDs, validation and material limitations. Before every commit confirm the repository/worktree and intended diff. Verify commit creation and clean intended file state; distinguish a local commit from a remote push. The user's standing instruction requires commits; it does not itself require publishing or deployment.
 
-## Current integrated status — checkpoint026
+## Current integrated status — checkpoint028
+
+[Checkpoint028](connected-career028-checkpoint.md) records the completed controlled native inbox/fourth-friendly journey and normal Keychain restart: watched source fc4abc6, copy-corrected installed source 7bc8d9d, backend 1a49933. Final latest review 15, 499 credits and one 500-credit grant; all 74 journals and seven server hashes/effects remained unchanged across restoration. The copy defect was separately committed, rebuilt and retested. [Public native observations](../qa/offer-review028-native-ui/native-qa.md) and [independent audit](../qa/offer-review028-native-ui-independent-review.md) preserve source and scope distinctions.
+
+Initial-human-league backend/native source preparation and validation continue in isolated packets. Actual league HTTP, paired native/client verification and installed league screens remain separate gates. No whole-game or release acceptance is inferred; frozen scorecard classifications are unchanged.
+
+## Historical integrated status — checkpoint026
 
 **Controlled two-cycle simulator GUI and normal completed-outcome restart PASS** on actual installed source7db183c, immutable backend13be5b8. [Coordinator observations/screenshots](../qa/native-gui024-journey.md), [independent audit](../qa/native-gui024-independent-review.md) and sanitized evidence distinguish initial9faa fresh-load UI500/weekly-unverified (server correctly499/head2) from corrected7db free recovery. Serialization fix ce0189b→9d50fd4 and [independent review](../qa/native-status-serialization-review.md) precede the observed native retest; no repeated paid Load.
 

@@ -1,6 +1,6 @@
 # The Gaffer Apple game specification
 
-**Current account requirement:** [DEC-013 Apple sign-in](delivery/apple-sign-in-contract.md) overrides older native approval/password wording: Sign in with Apple only, new verified app accounts active automatically and500 server-ledger load-game credits once; no purchase needed to begin. Existing balances/web approval policy are unchanged. Team implementation is active; current bounded evidence is in [delivery status](delivery/registers.md), with full game gates open.
+**Current account requirement:** [DEC-013 Apple sign-in](delivery/apple-sign-in-contract.md) overrides older native approval/password wording: Sign in with Apple only, new verified app accounts active automatically and500 server-ledger load-game credits once; no purchase needed to begin. Existing balances/web approval policy are unchanged. Team implementation is active; [checkpoint028](delivery/connected-career028-checkpoint.md) records the latest controlled inbox/fourth-friendly and restart evidence. Full acceptance and release gates remain in [delivery status](delivery/registers.md).
 
 
 **Baseline:** 7 December 2026. **Target:** complete iPhone, iPad and Mac player experience with close parity to the current web game. **Status:** continuous implementation with bounded committed evidence; final Apple authentication, full game and release acceptance remain open.
