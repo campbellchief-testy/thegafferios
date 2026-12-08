@@ -1,0 +1,37 @@
+{
+  "status": "PASS: exact additive unwired pure helper only",
+  "checkout": "/Users/lukecampbell/.codex/worktrees/gaffer-fourthfriendly022/thegafferweb",
+  "base": "0317b7c74a33a9122daab969e173130aba3d3707",
+  "four_files_before_and_after": {
+    "web/backend/app/Domain/Football/Match/FriendlyReportIdentity.php": "d379d9dab193d733c4d41e952530de68924a5cb666f09d25fe2f76694d85a136",
+    "web/backend/tests/Unit/Domain/Football/Match/FriendlyReportIdentityTest.php": "a6500f258b7605db1d1dc1990e6233f5cb25eb917c038de35547cf4ad926bdd4",
+    "web/contracts/friendly-report-identity-vectors.json": "15eacdfb53c550aa38e4aced8df45d233f6cda095cdce44983cd2618924effd4",
+    "web/docs/runbooks/fourth-friendly-report-identity.md": "61b65d494c128255dba125c27d992fbd15203ed3235569fa871cfad42164149e"
+  },
+  "independent_execution": {
+    "command": "php vendor/bin/phpunit --do-not-cache-result tests/Unit/Domain/Football/Match/FriendlyReportIdentityTest.php tests/Unit/Domain/Football/Match/MatchReportIdentityTest.php",
+    "tests": 70,
+    "assertions": 152,
+    "duration_ms": 19,
+    "exit": 0,
+    "Reflection": "Loads exact new fourthfriendly022 checkout helper"
+  },
+  "independent_golden_audit": {
+    "old_three_complete_case_objects": "Exact baseline0317 objects; no changes",
+    "action_and_report_preimage_pairs": 4,
+    "fourth": "Synthetic -1/slot3/round4/opponent67home-human0away/date2026-08-08 from syntheticAug15anchor/0\u20132/seed7070/A001..A004"
+  },
+  "source_review": [
+    "Only additive projectFourth strictinteger-1 invokesexistingprivate slot3 projection",
+    "Production project remains-4/-3; projectThird remains-2; both reject fullyvalidfourth via actual tests",
+    "No app production caller except declaration; no writer/schema/route/engine/dependency/native/client changes",
+    "Tests meaningful wrong/coerced/moved/sparse/side/date/report/result correlations, earlier history/nonmutation and provenance/sequence limitations",
+    "All4 candidatehashes stable and gitdiffcheck clean"
+  ],
+  "limits": [
+    "Supplied-state consistency cannot prove original owned row/account/UUID/header/canonical/sequence/native acknowledgement",
+    "Self-consistent replacement may pass under changedfingerprint; priornullslots notpreviouscompletionproof",
+    "No controller/DB/engine/HTTP/Swift/native/UI/MySQL or fourthgame authorization acceptance"
+  ],
+  "findings": []
+}
