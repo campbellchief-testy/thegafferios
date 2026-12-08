@@ -315,7 +315,7 @@ struct NativeConnectionPanel: View {
             if connection.broker != nil {
                 Button(connection.status?.uncertainAuthentication == true ? "Reset sign-in" : "Clear local sign-in") { Task { await connection.run(.clearLocal) } }.disabled(connection.busy)
             }
-            Text("Career changes and purchases remain unavailable.").font(.caption)
+            Text(connection.account == nil ? "Sign in with Apple to access your saved careers. Purchases remain unavailable." : "Connected career actions use verified recovery. Purchases remain unavailable.").font(.caption)
             Button("Close") { connection.panelClosed(); connection.showPanel = false }
         }
         .padding().frame(maxWidth: 560)
