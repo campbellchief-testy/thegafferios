@@ -1,6 +1,6 @@
 {
   "standing_authorization": "Commit every delivery slice and keep coordinating/developing across M0-M9; final launch remains separately authorized.",
-  "integration_baseline": "4775f7b4c96182c6ac0cbc8accb90ea48b5b26eb",
+  "integration_baseline": "5b40a923f8d96d99e5e712fd3cc3e2a65170fba4",
   "packets": [
     {
       "id": "FOUNDATION-001",
@@ -661,6 +661,35 @@
       "contract": "next-friendly019-delivery-checkpoint.md",
       "commit_required": true,
       "whole_tasks_accepted": false
+    },
+    {
+      "id": "THIRD-FRIENDLY-020A",
+      "owner": "backend,QA,DM",
+      "state": "Contract reviewed; exact four-path additive unwired helper implementation active",
+      "tasks": [
+        "TASK-004",
+        "TASK-005",
+        "TASK-021",
+        "TASK-033"
+      ],
+      "scope": "projectThird only, strict-2/round3/slot2/human home; production project rejects-2; no caller widening",
+      "commit_required": true,
+      "whole_tasks_accepted": false
+    },
+    {
+      "id": "NATIVE-PENDING-MATCH-021",
+      "owner": "iOS test owner,root execution,independentQA",
+      "state": "Contract/test preparation next; no implementation activated",
+      "tasks": [
+        "TASK-007",
+        "TASK-013",
+        "TASK-021",
+        "TASK-030",
+        "TASK-031"
+      ],
+      "contract": "native-pending-match-proof-packet.md",
+      "commit_required": true,
+      "whole_tasks_accepted": false
     }
   ],
   "latest_integrated_commits": {
@@ -819,11 +848,10 @@
   },
   "current_checkpoint": "next-friendly019-delivery-checkpoint.md",
   "current_delivery_status": {
-    "backend019B": "Committed13be5b8 and independent QA integrated473156b",
-    "normal_HTTP": "98 coordinator responses/independent audit integrated4775f7b; no native claim",
-    "native_C1": "Committed/integrated1f6adab +QAc88cf55,103 storage checks",
-    "native_C2": "Active isolated native-cycle019-c2; fixed beginNextFriendly and durable active-source admission, QA pending",
-    "client_C3": "Active isolated nextclient019-c3; actual PlayerGame and provenance/browser fixtures, QA pending",
-    "root_wire_UI": "Prepared opt-in source; awaits committed C2/QA, default39/FIX59 and actual native second-cycle gates open"
+    "C2_C3": "Committed/independently reviewed paired source9faa741",
+    "native_wire": "87 actual root checks and final audit committed804f7f5; synthetic/memory store; no UI/pending response loss",
+    "paired_build": "9faa741 build/install/source/log/executable21asset match audited root4e77e6d/QA5b40a92; screen blocked Mac lock, no actions",
+    "backend020A": "Active additive UNWIRED third helper after contract QA; current production project still rejects-2",
+    "pending_match021": "Active test-only contract preparation in new attached checkout9faa741, QA before implementation"
   }
 }
