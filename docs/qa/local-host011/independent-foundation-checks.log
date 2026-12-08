@@ -1,0 +1,44 @@
+CHECK host-complete
+PASS Host011 build-rule generator 8 controls; synthetic build topology, actual pinned resources
+<isolated-initial-copy>/app/apple/LocalHostTests/LocalHostPolicyTests.swift:45:61: warning: instance method 'wait' is unavailable from asynchronous contexts; Await a Task handle instead; this is an error in the Swift 6 language mode
+43 |         let oldRecord = try LocalNativeIdentityRecord(mode:.active,userID:"provider-user-001",transitionID:first.id)
+44 |         let oldWrite = Task.detached { try await worker.write(oldRecord,expected:nil,ticket:first) }
+45 |         guard await Task.detached(operation: { gate.started.wait(timeout:.now()+5) == .success }).value else { throw Failed(reason:"worker did not admit first IO") }
+   |                                                             `- warning: instance method 'wait' is unavailable from asynchronous contexts; Await a Task handle instead; this is an error in the Swift 6 language mode
+46 |         let signout = authority.begin()
+47 |         let close = Task {
+
+Dispatch.DispatchSemaphore.wait:2:13: note: 'wait(timeout:)' declared here
+1 | class DispatchSemaphore {
+2 | public func wait(timeout: DispatchTime) -> DispatchTimeoutResult}
+  |             `- note: 'wait(timeout:)' declared here
+3 |
+PASS Host011 identity/rule policy 23 checks; injected marker store, not real Apple/Keychain/device protection
+PASS Host011 iOS DEBUG simulator + Release device source/C ABI typechecks; no protection runtime claim
+
+CHECK affected-Store
+MEASURE real world=2897572 report=262185 compact=25507 blob=3185928
+MEASURE maximum supported record blob=29491844 limit=33554432
+PASS 180 local store checks; 12 actual SIGKILL windows; 3 two-process CAS races; actual Swift world/full report roundtrip. Injected durable claims, not real Keychain/device acceptance.
+
+CHECK final-host-complete
+PASS Host011 build-rule generator 8 controls; synthetic build topology, actual pinned resources
+<isolated-final-copy>/app/apple/LocalHostTests/LocalHostPolicyTests.swift:45:61: warning: instance method 'wait' is unavailable from asynchronous contexts; Await a Task handle instead; this is an error in the Swift 6 language mode
+43 |         let oldRecord = try LocalNativeIdentityRecord(mode:.active,userID:"provider-user-001",transitionID:first.id)
+44 |         let oldWrite = Task.detached { try await worker.write(oldRecord,expected:nil,ticket:first) }
+45 |         guard await Task.detached(operation: { gate.started.wait(timeout:.now()+5) == .success }).value else { throw Failed(reason:"worker did not admit first IO") }
+   |                                                             `- warning: instance method 'wait' is unavailable from asynchronous contexts; Await a Task handle instead; this is an error in the Swift 6 language mode
+46 |         let signout = authority.begin()
+47 |         let close = Task {
+
+Dispatch.DispatchSemaphore.wait:2:13: note: 'wait(timeout:)' declared here
+1 | class DispatchSemaphore {
+2 | public func wait(timeout: DispatchTime) -> DispatchTimeoutResult}
+  |             `- note: 'wait(timeout:)' declared here
+3 |
+PASS Host011 identity/rule policy 23 checks; injected marker store, not real Apple/Keychain/device protection
+PASS Host011 iOS DEBUG simulator + Release device source/C ABI typechecks; no protection runtime claim
+
+CHECK final-pure-debug-simulator
+<temporary-build>/development-identity-tests: replacing existing signature
+PASS actual DEBUG simulator fixed subject, wrong subject rejection, namespace separation and official vector
