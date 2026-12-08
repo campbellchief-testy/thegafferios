@@ -1,0 +1,17 @@
+# Local first-friendly coordinator
+
+`LocalFirstFriendly.play(world:selection:mode:catalogue:)` derives the first owned friendly, date and seed locally, runs the real Swift spatial/compatibility engines and applies the source-ordered aftermath. Omitting selection asks the real local selector for the human XI; supplying a selection validates the owned XI/bench. Both source compact-frame flags are forced true independently of playback mode.
+
+The result has the complete postmatch `world`, full public `report`, actual private saved `compact` report, derived `fixture` and `matchSeed`. `compact` is not a full replay or an input for the Retro renderer. Public packed frames replace private player keys with ordered identity indices; public ratings/lineups and timeline remove the source private fields. The public full report preserves all genuine frames. Commentary and playback filtering follow the actual source projector.
+
+This slice supports only the first friendly of an already-initialized newly generated world. It preserves current cup/Europe state and rejects missing/unprepared competition structures; it does not use a factory initializer to reset an existing career. Later friendly/competitive scheduling and legacy competition repairs are separate ports. A completed first friendly is rejected. No fixture/seed/outcome is supplied by a caller or an expected-results file.
+
+Run `app/apple/test-native-local-first-friendly.sh`. Tests generate the three actual D input worlds themselves, apply labelled expiry-input mutations, and compare every postmatch field and actual public report against independent PHP capture. The earlier C actual full/compact projections additionally cover personal tactics/planned substitutions and packed/unpacked frames. Only tests read oracle outputs. No gameplay HTTP, PHP subprocess, host/project or renderer changes are part of this code.
+
+Weekly processing, explicit player choices, atomic save/load/wallet and app/offline restart acceptance follow this checkpoint.
+
+Developer evidence: corrected full run passed **762,476 checks**, comparing all three complete actual D postmatch worlds and public reports plus both actual C public/compact projections. Fresh seed 48115 was computed twice and checked for determinism and unknown-field preservation. The first compile passed, but the first execution rejected the actual fresh world because the native guard incorrectly required `friendly_match_reports` to be present. The PHP factory omits it until the first match. The production correction accepts absent/null/empty reports while preserving real prior-result/report rejection and season1/tick0/initialized-competition bounds. No oracle or football outcome was changed.
+
+A subsequent focused `app/apple/test-native-local-first-friendly.sh --guards-only` run passed eight tests for that exact guard correction. The final default runner includes these eight checks; developer execution attribution is the full 762,476 run followed by the focused eight, not a claimed final combined rerun. Independent QA is pending.
+
+The actual source fixtures report no floating-point paths here. Full match/public parity does not imply every restored competition repair or every commentary branch has a direct oracle case. Public full frames are genuine; a private compact saved report cannot reconstruct them. No app or offline restart acceptance is inferred from this standalone suite.
