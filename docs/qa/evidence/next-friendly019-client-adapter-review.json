@@ -1,0 +1,39 @@
+{
+  "result": "PASS client adapter only",
+  "attribution": "Independent source review and isolated exact-copy focused tests",
+  "revision": "91c61f546eb7ce5a611ecd3d91ac67dfdf51300f",
+  "base": "c9118c52730301c3cb33ded5ed75ee3f786970fe",
+  "checkout": "/Users/lukecampbell/.codex/worktrees/gaffer-nextclient019/thegafferios",
+  "files": {
+    "app/client/src/platform/nativeFirstFriendly.ts": "4d372fde622659b18aedc4afe8346dd9280a317fad6f40e22c91141869d9015f",
+    "app/client/src/platform/nativeFirstFriendly.test.ts": "cd1a4ad990930d1a90743f304ef1faf4640e605af035d52141f1b6859bf0cfdc",
+    "docs/contracts/native-first-friendly-bridge.md": "6b7621158a14efca3121fde94e1d1d62b1c6795755289349bc696e99514281e6"
+  },
+  "dependencies": {
+    "app/client/package-lock.json": "72ba84a443ac958c19e458ec14115dfe59cf7f1b230c2aba655423a33b59d59f",
+    "app/client/e2e/fixtures/native-match-public.json": "45958e07c2f43e202e9f85c3479b782917a20240b8a5e5200c6bc9311b702eff"
+  },
+  "source_hashes_before_after_identical": true,
+  "execution": {
+    "copy": "/var/folders/q5/kp5zdvh94c1by1q99n654kp80000gn/T/qa-next-adapter-xsesh30p",
+    "command": "vitest run app/client/src/platform/nativeFirstFriendly.test.ts --maxWorkers=1",
+    "passed": 65,
+    "duration_ms": 326,
+    "exit_code": 0,
+    "serial_slot_released": true
+  },
+  "review": [
+    "beginNextFriendly uses same exact selection keys, captured account/epoch, shared pending gate and16KiB begin budget; no JS fixture/source/operation UUID input",
+    "Original beginFirstFriendly remains unchanged; both reject malformed/oversize selection before native dispatch",
+    "After-dispatch changed epoch rejects; private native errors sanitize and never imply empty/success/retry",
+    "Full and compact presentations allow only correlated(-4,1) or(-3,2); reject mixed pairs/other families/coerced booleans",
+    "Full report object preserved, compact remains summary only, no fabricated replay",
+    "No PlayerGame/renderer/nativehost/backend/runtime enablement"
+  ],
+  "limits": [
+    "Second-pair tests are explicitly synthetic codec values, not actual second match output",
+    "Native identity/receipt/admission remains authoritative; adapter alone cannot enable second-friendly UI",
+    "Production build is coordinator-attributed65tests/build, not independently repeated",
+    "No HTTP/browser/native/device/Keychain/live Apple or wider-game acceptance"
+  ]
+}
