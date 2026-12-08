@@ -1,0 +1,345 @@
+{
+  "result": "PASS bounded guarded capability and normal coordinator HTTP smoke",
+  "candidate": {
+    "packet": "Explicit signed-native FIX-J02 fixture capability/normal smoke",
+    "base": "313281fb5bce4e3b9a3242e782f02f56ed04aa7f",
+    "files": [
+      {
+        "path": "web/backend/tests/Feature/Application/Identity/NativeJourneyFixtureTest.php",
+        "sha256": "eb283f75f92c93f2c7e7e2cb608495ab96dce9b9ca08803ca34c25c964253693"
+      },
+      {
+        "path": "web/backend/tests/Support/NativeJourneyFixture.php",
+        "sha256": "b209b8e45850e122b2bfc7a7635ccba1c3dea72f9735a955e0f4c679773accfa"
+      },
+      {
+        "path": "web/docs/runbooks/native-FIX-J02-fixture.md",
+        "sha256": "3da233c62d83dbf12dcd71aea6e6f5f3e2e9f808490f71d4834fb77053f34cd6"
+      },
+      {
+        "path": "web/tools/native_apple_fixture.py",
+        "sha256": "9fa7521f82b8819f9feb1805a27be4b0e49a71165165d412d0186842db4c53a5"
+      },
+      {
+        "path": "web/tools/native_journey_fixture.py",
+        "sha256": "05a6b6e6d4b6a51394b8587fe3a94bde512c71679faf589a9bf9838afe4c042a"
+      },
+      {
+        "path": "web/tools/session_probe.php",
+        "sha256": "ce37c571ca5b87019612c2b0a10b73c1c19a40a515f72b6f74cc65f6de4537da"
+      },
+      {
+        "path": "web/tools/test_real_session.py",
+        "sha256": "c1a2f65b6ba57b3a4592039dc44a469b16331c63b846508c524b416e837d67e4"
+      }
+    ],
+    "checks": "2 PHP cases/14 assertions PASS; scoped Pint/PHP/Python syntax/diff PASS; actual HTTP pending",
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 web/tools/test_real_session.py --apple-native-smoke --journey-fixture FIX-J02-v1 --fixture-config work/native-FIX-J02-config.json --fixture-evidence work/native-FIX-J02-smoke.json",
+    "scope": "Guarded test prestate only, real account500/load499, default native fixture unchanged. No socket-loss/nativeUI/liveApple/MySQL acceptance."
+  },
+  "independent_php": {
+    "tests": 2,
+    "assertions": 14,
+    "exit_code": 0,
+    "duration_ms": 436
+  },
+  "http_execution_attribution": "Coordinator /root; independent source/hash/evidence review only",
+  "http_check_count": 49,
+  "checks": [
+    {
+      "name": "journey bootstrap",
+      "status": 200
+    },
+    {
+      "name": "journey actual challenge CSRF",
+      "status": 419
+    },
+    {
+      "name": "journey challenge",
+      "status": 201
+    },
+    {
+      "name": "journey real signed provider registration",
+      "status": 200
+    },
+    {
+      "name": "journey active account",
+      "status": 200
+    },
+    {
+      "name": "journey real registration500",
+      "status": 200
+    },
+    {
+      "name": "journey controlled career initial version2",
+      "status": 200
+    },
+    {
+      "name": "journey initial real contracts",
+      "status": 200
+    },
+    {
+      "name": "journey initial real academy",
+      "status": 200
+    },
+    {
+      "name": "journey initial public club",
+      "status": 200
+    },
+    {
+      "name": "journey initial public squad",
+      "status": 200
+    },
+    {
+      "name": "journey initial public calendar",
+      "status": 200
+    },
+    {
+      "name": "journey initial public fixtures",
+      "status": 200
+    },
+    {
+      "name": "journey initial public divisions",
+      "status": 200
+    },
+    {
+      "name": "journey actual paid load499",
+      "status": 200
+    },
+    {
+      "name": "journey actual firstfriendly",
+      "status": 200
+    },
+    {
+      "name": "journey exact original match receipt",
+      "status": 200
+    },
+    {
+      "name": "journey expired contract pending",
+      "status": 200
+    },
+    {
+      "name": "journey academy review pending",
+      "status": 200
+    },
+    {
+      "name": "journey post-match public club",
+      "status": 200
+    },
+    {
+      "name": "journey post-match public squad",
+      "status": 200
+    },
+    {
+      "name": "journey post-match public calendar",
+      "status": 200
+    },
+    {
+      "name": "journey post-match public fixtures",
+      "status": 200
+    },
+    {
+      "name": "journey post-match public divisions",
+      "status": 200
+    },
+    {
+      "name": "journey actual saved match version3",
+      "status": 200
+    },
+    {
+      "name": "journey original compact summary",
+      "status": 200
+    },
+    {
+      "name": "journey weekly actual CSRF",
+      "status": 419
+    },
+    {
+      "name": "journey real weekly accounts",
+      "status": 200
+    },
+    {
+      "name": "journey explicit renew",
+      "status": 200
+    },
+    {
+      "name": "journey real increased renewal terms",
+      "status": 200
+    },
+    {
+      "name": "journey explicit renew",
+      "status": 200
+    },
+    {
+      "name": "journey explicit retain-trialist",
+      "status": 200
+    },
+    {
+      "name": "journey immutable weekly receipt after decisions",
+      "status": 200
+    },
+    {
+      "name": "journey immutable decision receipt after later choices",
+      "status": 200
+    },
+    {
+      "name": "journey immutable decision receipt after later choices",
+      "status": 200
+    },
+    {
+      "name": "journey immutable decision receipt after later choices",
+      "status": 200
+    },
+    {
+      "name": "journey free saved Office version7",
+      "status": 200
+    },
+    {
+      "name": "journey no expired contract queue",
+      "status": 200
+    },
+    {
+      "name": "journey no academy review queue",
+      "status": 200
+    },
+    {
+      "name": "journey final public club",
+      "status": 200
+    },
+    {
+      "name": "journey final public squad",
+      "status": 200
+    },
+    {
+      "name": "journey final public calendar",
+      "status": 200
+    },
+    {
+      "name": "journey final public fixtures",
+      "status": 200
+    },
+    {
+      "name": "journey final public divisions",
+      "status": 200
+    },
+    {
+      "name": "journey app credits remain499",
+      "status": 200
+    },
+    {
+      "name": "journey logout",
+      "status": 200
+    },
+    {
+      "name": "journey returning challenge",
+      "status": 201
+    },
+    {
+      "name": "journey returning same account",
+      "status": 200
+    },
+    {
+      "name": "journey returning no reseed",
+      "status": 200
+    }
+  ],
+  "source": {
+    "revision": "313281fb5bce4e3b9a3242e782f02f56ed04aa7f",
+    "sha256": {
+      "tools/session_probe.php": "ce37c571ca5b87019612c2b0a10b73c1c19a40a515f72b6f74cc65f6de4537da",
+      "tools/test_real_session.py": "c1a2f65b6ba57b3a4592039dc44a469b16331c63b846508c524b416e837d67e4",
+      "backend/routes/web.php": "ecd3a4e4e1c765e2878997bff5d3ae3634dce5946686458916c06a31a3893ed9",
+      "backend/app/Http/Controllers/Api/V1/Auth/LoginController.php": "2a8ce6da8fc096350f77bb3d9eaa194a3523bf60d1bdb95edc18df920ba5be4a",
+      "backend/app/Http/Controllers/Api/V1/Auth/LogoutController.php": "461f8d7c9fcddb3d4957ec7c5df170a987397389194920cb7c017d83150afa90",
+      "backend/app/Http/Middleware/EnsureActiveAccount.php": "c91ee32c9215703d7b79c26476f377c4fe14cd5e6caceca05d883f807e24158b",
+      "backend/app/Application/Identity/SessionRevoker.php": "83ce466d0e792f22ae0353a029b56667eaa777a026db84b9c50edc360eea506a",
+      "backend/config/session.php": "64272cfbef6f47c65bf857f1c5b1e853700c0d0278de46b86663fd83ef4aeed8",
+      "backend/bootstrap/app.php": "de886cc1e8e09d9d3d81ca43c292eb32a8fda2472690edd2bbd5a2c4db9f21ba",
+      "backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestForgery.php": "d636885af0f2c06d244a2dfb9ae754af89694c8e9f099ca94946cf5e37bbf04d",
+      "tools/apple_sign_in_proof.py": "df668d61263bd755288b6db01f15a6192be58ad6a9ce8c1db74224ae28b7af59",
+      "backend/tests/Support/SignedAppleProvider.php": "e5f30de22468058105a931c95762c7fad1fe69ea2594e9ddb145d567667183d4",
+      "backend/app/Application/Identity/AppleSignInService.php": "481cfb800c00bdbe06986948f2ce6db19e53563d9e61fbfd34b8b389c6def180",
+      "backend/app/Application/Identity/AppleProvider.php": "03140018284e44344033eb0695adc06dda244f482a7b9d6241ffaab8a2ae0a57",
+      "backend/app/Application/Identity/AppleTokenVerifier.php": "fe19f87c0e1178025c223d1d69ab2d35d400290d296e966733b78c757dcee5fc",
+      "backend/app/Application/Identity/AppleClientSecret.php": "9376ee50fdb0904f39711eff5d355189a93e88712d0809a6eda6b2fe0f4553d7",
+      "backend/app/Http/Controllers/Api/V1/Auth/AppleChallengeController.php": "8b82a2f4007dd420a40b0c560ca25b5be8038b1c19aa6394be0d40049b9f031e",
+      "backend/app/Http/Controllers/Api/V1/Auth/AppleExchangeController.php": "86f67fc359bc128ad8c1ef215b1c1aa76437ea5d57171c84bab3205fa3263b88",
+      "backend/app/Http/Requests/Api/V1/Auth/AppleAuthRequest.php": "7783fb8a65552012f70611bd724c7770e4db61be3f2e2bf420ca8de8d417afde",
+      "backend/app/Http/Requests/Api/V1/Auth/AppleChallengeRequest.php": "efa9bdd0bb8cb798798b59ad8a0cd7e939b9476852c08d7acbc50b13d1ca3da6",
+      "backend/app/Http/Requests/Api/V1/Auth/AppleExchangeRequest.php": "97a063a5b0fb2bdbd8e2ec2cc888fc9ad96c8cb8a994fd8fc04eef3afaa534f4",
+      "backend/database/migrations/2026_12_07_000001_add_verified_apple_accounts.php": "15c4663de938938419226ca00060e5be48107db89fc8ad7d4d09c044d3c8b92e",
+      "backend/app/Application/Credits/CreditService.php": "2a527af5ca03b58d259d18fdd406046b262350842e8235f6d04dc30b12c1d6a9",
+      "backend/app/Models/User.php": "46b45eb6f9ea9a3a152fe9d12b6668535ffe234161c8328c5de5216ecbf5fc72",
+      "backend/app/Models/AppleIdentity.php": "588e8ca4fddb68b8c41ed640a9b025edb10725d9042d0ede5c794e31510afcd6",
+      "backend/app/Models/AppleAuthChallenge.php": "24d2f038c4a932196f08e88bcaf860bdfed60784a577ba6b0031810772608565",
+      "backend/app/Http/Controllers/Api/V1/CareerController.php": "63daa122634586c2fd8282dbca24e68e3b9aac22cbf2d3ffb341c0a01fc5c05d",
+      "backend/app/Http/Controllers/Api/V1/CareerLoadController.php": "3af3165e0159ccbc1ea1c7b0d97d803269e39d6d3f3bb4ec611a5acb51414364",
+      "tools/native_apple_fixture.py": "9fa7521f82b8819f9feb1805a27be4b0e49a71165165d412d0186842db4c53a5",
+      "backend/tests/Support/NativeAppleFixture.php": "3962f5346ed118b40c14d82310c157a95d197aa78eec61af0fff7fbd683a0419",
+      "tools/native_journey_fixture.py": "05a6b6e6d4b6a51394b8587fe3a94bde512c71679faf589a9bf9838afe4c042a",
+      "backend/tests/Support/NativeJourneyFixture.php": "b209b8e45850e122b2bfc7a7635ccba1c3dea72f9735a955e0f4c679773accfa",
+      "backend/app/Application/Careers/WeeklyAccountsService.php": "ccaafe624a296d0ac29bc71bc7840d31bf5b90178a4a462468c4e945b26d7848",
+      "backend/app/Application/Careers/WeeklyAccountsReceiptService.php": "36f7c6eefdcc49626656ecbbf5fb601811dbc2707c747ee75873536ff8e05aea",
+      "backend/app/Application/Careers/ClubDecisionService.php": "243d3808fad9623103f1e6f7372cb44b0c531743f3af1f1d8a868ec5caa34b1a",
+      "backend/app/Application/Careers/ClubDecisionReceiptService.php": "b879c569592b2aa770079f31f0107d000a4bc926fe8d472608a556016797a7ff",
+      "backend/app/Domain/Football/ClubDecisionProjection.php": "7b6441cfa30aff32c812c7be1c74d0d462d8dbcc9facfe8705700e63ddd8aef9",
+      "backend/app/Application/Careers/SnapshotService.php": "d5a4b1b4059c45c7b08367f0e3cb633cb3e3186b768b80d4f5e2bbce1ddf178b",
+      "backend/app/Application/Careers/EconomyService.php": "4f9c3ba76c71d268f1ef83112a935c348c3bb6bcaa611b9e48a186ca5fc64414",
+      "backend/app/Domain/Football/LivingCareerEngine.php": "133975d561ae83bc030224a6fd812192bb133783a0c682e4d0152f9efbb3642f"
+    }
+  },
+  "raw_coordinator_evidence_sha256": "62852b75bce15afc3c47542c98bce033c4b844494f3caf23aa18517444891d7d",
+  "public_export_sha256": "50bc8a4bf14915f2896f4ca5a0ad2ac01af569c4eb581e0ddd62d6ac15b2ae73",
+  "public_export_field_hashes": {
+    "account_id": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+    "career": "69db3c192cf7bc1f68bbf30f03fa2da9bb7a2bb9c282b038fede65470e335a8b",
+    "original_report": "2bbc85ae5e3ebe70156be114cce9a55bca840008ed9cd9504eed4f5141fbf7a8",
+    "match_receipt": "07582705f8031771193590c98a0c6343fec3612d5c490d55fce0828a88217a10",
+    "initial_career": "c67dd01c308dbfb91546401a072d174c7caa67880933c7f1853d2d7b9cb8853e",
+    "initial_models": "648f1472bc4a2dc72f8d526d3a318f9c73ceb397521d1d29b1d549fbf9d3fc2c",
+    "post_match_career": "287a9ef9ce4080d57c93f0a8372be882359c16c0076ae064a34d2a92040e1acf",
+    "post_match_models": "04272b3a3daf682f9749339eb8a3d0b1fc7e60d8232de6202f606af3f222fad2",
+    "compact_summary": "9390dae7e8b5bcc995914d3b8c9b4f3ad123da7c16da039ac2ca5beafb3a211a",
+    "final_models": "037d8759febcca33ac73aa8e5d527be9c97d29964358bd619fea5f3ece0b68b4"
+  },
+  "versions": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "final_effects": {
+    "account_state": "active",
+    "email_null": true,
+    "password_null": true,
+    "identity_count": 1,
+    "balance": 499,
+    "careers": [
+      {
+        "id": 1,
+        "version": 7
+      }
+    ],
+    "grants": [
+      {
+        "amount": 500,
+        "balance_after": 500
+      }
+    ]
+  },
+  "explicit_outcomes": [
+    "renewal rejected remains expired",
+    "renewal agreed clears expired queue",
+    "retain-trialist clears pending review"
+  ],
+  "free_read_rows_unchanged": true,
+  "no_acceptance": [
+    "native dispatch/UI/Keychain",
+    "live Apple provider",
+    "socket loss or process kill",
+    "MySQL concurrency",
+    "complete native journey"
+  ]
+}
