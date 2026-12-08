@@ -3080,6 +3080,10 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
       setStatus("There is no unplayed club fixture.");
       return;
     }
+    if (matchCapability && next.fixture_index === -1 && (!economy || economy.incoming_offers.some((offer) => offer.status === "pending" && offer.reviewed !== true))) {
+      setStatus("Transfer inbox review is unavailable in this build. Review all pending offers before preparing the fourth friendly.");
+      return;
+    }
     const neutralFinal =
       next.watchable_final === true &&
       ![next.home_club, next.away_club].includes(football.club.name);
@@ -3118,7 +3122,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
     setProcessingMatchSubmission(true);
     setStatus("Confirming the teams and preparing the match…");
     try {
-      if (!matchCapability || !(next.fixture_index === -4 && next.round === 1 || next.fixture_index === -3 && next.round === 2 || next.fixture_index === -2 && next.round === 3) || simulateNeutral || nativeMatch?.phase !== "empty" || matchBusy.current) throw new ApiRequestError(403, "Only the first three friendlies are available through native match recovery. Resolve any saved match before starting another.");
+      if (!matchCapability || !(next.fixture_index === -4 && next.round === 1 || next.fixture_index === -3 && next.round === 2 || next.fixture_index === -2 && next.round === 3 || next.fixture_index === -1 && next.round === 4) || simulateNeutral || nativeMatch?.phase !== "empty" || matchBusy.current) throw new ApiRequestError(403, "Only the first four friendlies are available through native match recovery. Resolve any saved match before starting another.");
       matchBusy.current = true;
       setNativeMatch(null);
       setReport(null);
@@ -3126,7 +3130,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
       selectRecoveryFamily("match");
       setDecisionResult(null);
       setWeeklyFinanceReport(null);
-      const begin = next.fixture_index === -2 ? matchCapability.beginThird : next.fixture_index === -3 ? matchCapability.beginNext : matchCapability.begin;
+      const begin = next.fixture_index === -1 ? matchCapability.beginFourth : next.fixture_index === -2 ? matchCapability.beginThird : next.fixture_index === -3 ? matchCapability.beginNext : matchCapability.begin;
       const state = await begin(career.id, {
         expected_version: career.version, starting: submittedStarting, bench: submittedBench, formation,
         mentality, tactics: teamTactics, individual_tactics: individualTactics,
@@ -3167,12 +3171,13 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
         && !summerTraining && living?.manager.status !== "unemployed"
         && economy?.squad_contracts.every((p) => !p.is_owned || p.age < 18 || !p.renewal.expired)
         && living?.youth.trialists.every((p) => p.review_pending !== true)
-        && (nextFixture?.fixture_index === -4 && nextFixture.round === 1 || nextFixture?.fixture_index === -3 && nextFixture.round === 2 || nextFixture?.fixture_index === -2 && nextFixture.round === 3)
+        && (nextFixture?.fixture_index !== -1 || !economy?.incoming_offers.some((offer) => offer.status === "pending" && offer.reviewed !== true))
+        && (nextFixture?.fixture_index === -4 && nextFixture.round === 1 || nextFixture?.fixture_index === -3 && nextFixture.round === 2 || nextFixture?.fixture_index === -2 && nextFixture.round === 3 || nextFixture?.fixture_index === -1 && nextFixture.round === 4)
         ? "next-match"
         : nextCareerStep({
         pendingOffers:
           economy?.incoming_offers.filter(
-            (offer) => offer.status === "pending" && !offer.reviewed,
+            (offer) => offer.status === "pending" && (nextFixture?.fixture_index === -1 ? offer.reviewed !== true : !offer.reviewed),
           ).length ?? 0,
         pendingContracts:
           economy?.finance.pending_bids.filter(

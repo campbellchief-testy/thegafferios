@@ -271,7 +271,7 @@ test("mixed -2/round2 direct PLAY MATCH rejects before beginThird", async ({
     .getByRole("button", { name: "NEXT >> LINE UPS >>", exact: true })
     .click();
   await expect(
-    page.getByText(/Only the first three friendlies are available/),
+    page.getByText(/Only the first four friendlies are available/),
   ).toBeVisible();
   expect(
     (await calls(page)).some((m) => String(m.action).startsWith("begin")),

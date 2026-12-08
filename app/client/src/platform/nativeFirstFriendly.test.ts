@@ -128,6 +128,7 @@ describe("native first friendly exact action boundary", () => {
   it.each([
     ["beginNext", "beginNextFriendly"],
     ["beginThird", "beginThirdFriendly"],
+    ["beginFourth", "beginFourthFriendly"],
   ] as const)(
     "sends the explicit %s literal with the same exact selection boundary",
     async (method, literal) => {
@@ -145,7 +146,7 @@ describe("native first friendly exact action boundary", () => {
       ]);
     },
   );
-  it.each(["begin", "beginNext", "beginThird"] as const)(
+  it.each(["begin", "beginNext", "beginThird", "beginFourth"] as const)(
     "shares pending admission when %s starts first",
     async (method) => {
       const f = fixture();
@@ -158,7 +159,7 @@ describe("native first friendly exact action boundary", () => {
       expect(f.request).toHaveBeenCalledTimes(1);
     },
   );
-  it.each(["beginNext", "beginThird"] as const)(
+  it.each(["beginNext", "beginThird", "beginFourth"] as const)(
     "gives %s selection the existing begin budget rather than a status budget",
     async (method) => {
       const f = fixture();
@@ -179,7 +180,7 @@ describe("native first friendly exact action boundary", () => {
       expect(f.request).toHaveBeenCalledTimes(1);
     },
   );
-  it.each(["beginNext", "beginThird"] as const)(
+  it.each(["beginNext", "beginThird", "beginFourth"] as const)(
     "rejects an oversized %s message before dispatch",
     async (method) => {
       const f = fixture();
@@ -242,6 +243,9 @@ describe("native first friendly exact action boundary", () => {
     await expect(
       f.port.beginThird(7, bad as FirstFriendlySelection),
     ).rejects.toMatchObject({ status: 502 });
+    await expect(
+      f.port.beginFourth(7, bad as FirstFriendlySelection),
+    ).rejects.toMatchObject({ status: 502 });
     expect(f.request).not.toHaveBeenCalled();
   });
   it("preserves personal and planned order without JS normalization", async () => {
@@ -297,7 +301,7 @@ describe("native first friendly exact action boundary", () => {
     f.reply(reply);
     await expect(f.port.status(7)).rejects.toMatchObject({ status: 502 });
   });
-  it.each(["begin", "beginNext", "beginThird"] as const)(
+  it.each(["begin", "beginNext", "beginThird", "beginFourth"] as const)(
     "discards same-account epoch changes after %s dispatch and before later action",
     async (method) => {
       const f = fixture();
@@ -312,7 +316,7 @@ describe("native first friendly exact action boundary", () => {
       expect(f.request).toHaveBeenCalledTimes(1);
     },
   );
-  it.each(["begin", "beginNext", "beginThird"] as const)(
+  it.each(["begin", "beginNext", "beginThird", "beginFourth"] as const)(
     "does not translate %s native errors into empty/success or retry",
     async (method) => {
       const f = fixture();
@@ -329,6 +333,7 @@ describe("full original report versus compact saved summary", () => {
   it.each([
     [-3, 2],
     [-2, 3],
+    [-1, 4],
   ])(
     "accepts a correlated %s/round%s full presentation without changing its report object (synthetic codec case)",
     async (fixture_index, competition_round) => {
@@ -350,6 +355,7 @@ describe("full original report versus compact saved summary", () => {
   it.each([
     [-3, 2],
     [-2, 3],
+    [-1, 4],
   ])(
     "accepts a correlated %s/round%s compact presentation without fabricating a replay (synthetic codec case)",
     async (fixture_index, competition_round) => {
@@ -403,7 +409,10 @@ describe("full original report versus compact saved summary", () => {
     { ...summary, fixture_index: -2, competition_round: 1 },
     { ...summary, fixture_index: -2, competition_round: 2 },
     { ...summary, fixture_index: -2, competition_round: true },
-    { ...summary, fixture_index: -1, competition_round: 4 },
+    { ...summary, fixture_index: -1, competition_round: 1 },
+    { ...summary, fixture_index: -1, competition_round: 2 },
+    { ...summary, fixture_index: -1, competition_round: 3 },
+    { ...summary, fixture_index: -1, competition_round: true },
     { ...summary, fixture_index: 0, competition_round: 1 },
     { ...summary, fixture_index: -3, competition_round: true },
     { ...summary, fixture_date: "2026-02-30" },
@@ -469,7 +478,7 @@ describe("full original report versus compact saved summary", () => {
     {
       presentation: "full",
       resultingVersion: 8,
-      match: { ...originalReport, fixture_index: -1, competition_round: 4 },
+      match: { ...originalReport, fixture_index: -1, competition_round: 3 },
     },
     {
       presentation: "full",

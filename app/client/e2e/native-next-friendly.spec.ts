@@ -235,7 +235,7 @@ test("mixed -3/round1 direct team kickoff never calls beginNext", async ({
     .getByRole("button", { name: "NEXT >> LINE UPS >>", exact: true })
     .click();
   await expect(
-    page.getByText(/Only the first three friendlies are available/),
+    page.getByText(/Only the first four friendlies are available/),
   ).toBeVisible();
   expect(
     (await calls(page)).some((m) => String(m.action).startsWith("begin")),
