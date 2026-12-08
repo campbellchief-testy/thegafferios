@@ -1,6 +1,6 @@
 {
   "standing_authorization": "Commit every delivery slice and keep coordinating/developing across M0-M9; final launch remains separately authorized.",
-  "integration_baseline": "edadceb690a64af95735a54ba461e11e9cd990a0",
+  "integration_baseline": "669a52f0dddbc00dfb53fe58b942b599f7dda25a",
   "packets": [
     {
       "id": "FOUNDATION-001",
@@ -557,7 +557,7 @@
     {
       "id": "NATIVE-WEEKLY-DECISIONS-018-HANDOFF",
       "owner": "root temporaryDTOowner,iOS,client developer,match_developer weeklycore,backend,QA",
-      "state": "Weeklyhost2c45d24/QA0a37ebf pairedwithclient797357e/QAb5758c1 and recoverytest31ac7e1 committed. PureDecision8b44e77/QAa04b086 independently243checks+5goldens+3actualdecodes;clientDecisionda57ade/QAee3b4c2 BRANCHONLY awaitingnativehost finalSDK/tests/QA. NativeHTTP39withbackend41e1095 passedthroughweekly3;noKeychain/UI/watchednative/fulljourneyacceptance.",
+      "state": "Decisionpaired/nativeFIXJ02sourcebff734a+review29a269f actualHTTP59/default39PASS. Newcurrent733c262Debugbuild+install7assets verified; currentGUIblockedMaclockedagain, nofullJOURNEYacceptance.",
       "tasks": [
         "TASK-007",
         "TASK-013",
@@ -575,7 +575,7 @@
     {
       "id": "FOLLOWON-FOOTBALL-019",
       "owner": "delivery manager,backend then iOS/client/QA",
-      "state": "Queued read-only contract inspection AFTER activefinaljourney source/QA handoffs; do not distract decisionhost/financialfault/fullFIXJ02wire/build. No implementation activated by this checkpoint.",
+      "state": "Read-onlynextfriendly-3contractreview nowauthorized; currentGUIgatehighestpriority. Concreteproposalonly, no backend/native/clientimplementationuntilseparateboundeddispatch.",
       "tasks": [
         "TASK-004",
         "TASK-013",
@@ -690,15 +690,27 @@
     "signed_FIXJ02_backend": "41e1095",
     "signed_FIXJ02_qa": "ac69626",
     "decision_client_branch_only": "da57ade",
-    "decision_client_qa_branch_only": "ee3b4c2"
+    "decision_client_qa_branch_only": "ee3b4c2",
+    "native_decision_host": "d39cdd3",
+    "native_decision_host_qa_main": "00c6ae7",
+    "native_decision_client_paired": "33986c5",
+    "native_decision_client_paired_qa": "483f05b",
+    "financial_loss_backend": "065f79e",
+    "financial_loss_qa": "9b30884",
+    "actual_native_partial_GUI": "7820777",
+    "native_FIXJ02_wire": "bff734a",
+    "native_FIXJ02_wire_review": "29a269f",
+    "native_continue_navigation_fix": "bad0167",
+    "native_continue_navigation_qa": "153b463",
+    "native_footer_compile_fix": "733c262",
+    "current_build_install_record": "669a52f"
   },
   "environment_gates": [
     "Root serializes heavy checks and one simulator/device on the8GB host; no unrelated large suite repetition.",
     "Simulator26.5 recovered and existing Preview0.1.0 launched; the observed binary is the older19:54 bridge build, not current load-target integration. Manual/replay subset only, no full match/final result.",
     "Actual current-target Keychain/WK privileged-frame/navigation/custom-scheme crypto, connected career, physical device, accessibility/performance and productionTLS gates remain open.",
     "Actual corrected manual focus/geometry subset passed on pinned current candidate; actual full Keychain/WK/Apple provider/physical-device/connected-journey gates remain open.",
-    "Current native Debug build/install on sourceeed0aac21hashes passed, actualUIinteraction held bylockedMac/userunlockpending. Independentcode/sourcecheckscontinue; no signup/Keychain/Officepass inferred.",
-    "Pinnededadceb XcodeBetaDebug BUILD SUCCEEDED with21asset hashes; notinstalled/UIobserved. UserexplicitlyMaclocked,noCUA. Current-targetKeychain/watchednative/provider/processfault/fullFIXJ02remainopen."
+    "Current733c262Debugbuild+installation executable83af4c0d/7assetsverified; CUAgetAppreportsMaclockedagain, no currenttargetinteraction. EarlieredadcebGUI500\u2192499/WKMyClub/freeRefresh remainsvalidpartial. GlobalCSS44b4a8e/MatchViewerCSS4342bd19 unchangedbytes, no visualparitypasswithoutwatch."
   ],
   "gating_decisions": [
     "All create/match/economy/season/manualsave/commerce command families remain disabled in native app.",
@@ -711,5 +723,17 @@
     "Composer audit reports23 existing advisories across4 preexisting packages; JWT7.2.2 has none in that exact audit. Backend+QA own prerelease triage/remediation proposal and release disposition underTASK057/060; this does not claim auditclear or authorize unrelated upgrades.",
     "Controlled signed synthetic Apple provider can prove labelled runtime gameflow through real handlers; actual Apple provider/team/signing/Keychain/device remain release gates. Do not block independent load/match source on external credentials.",
     "Beforeweeklyenablement persist perorigin/account/career sourcebinding at fencedmatchack BEFOREreplaceableaccountMatchJournalcanoverwrite;crash-safeorderedwrites,weeklyackbeforecleardue,nostoredclock/head/JSinference. Rootowns018DTOcandidateuntilreview."
-  ]
+  ],
+  "checkpoint020": {
+    "state": "Measuredsource/HTTP/build/installcheckpoint; currentGUIheldMaclockedagain",
+    "native_http_FIXJ02_checks": 59,
+    "native_http_default_checks": 39,
+    "build_source": "733c2626795c6ee2d883e531736e30e296098d12",
+    "build": "BUILD SUCCEEDED",
+    "installed": true,
+    "verified_assets_current": 7,
+    "verified_assets_previous": 21,
+    "current_executable_sha256": "83af4c0dbcbacf11bfb951fc020e1ada2e385dc33969202d590e113317ba8d62",
+    "whole_journey_accepted": false
+  }
 }

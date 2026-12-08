@@ -190,3 +190,11 @@ Pinnedmain `edadceb690a64af95735a54ba461e11e9cd990a0`: weeklyhost2c45d24/QA0a37e
 RootnativeHTTP39withbackend41e1095 proves controlledsigned500→499→match2/fullframes+compact→weekly3/actualledger+witness/freerecovery usingmemorysecrets. RootDebugbuildedadceb/21assets passed, notinstalled/UIobserved; Macexplicitlylocked/noCUA. PythonFIXJ02backend49/QAac69626 proves open2→match3→weekly4→reject5→agree6→retain7/savedOffice499/onegrant/returnnoreseed, notnativefulljourney.
 
 Financiallossproof8helperscorrected5pureoraclecases pass; actualfinalhostrunpending. No production/runtimebug classification or fabricatedHTTPpass. NativefullFIXJ02wire/buildnextafterpairedDecision. [Currentcoordination](coordination.md) keeps realKeychain/watchednative/provider/processfault/device/fullJOURNEY gatesopen and queues onlynextfriendly-3 read-onlyreview afteractivehandoffs.61/183 and199immutable refsunchanged.
+
+## Checkpoint020 — nativeHTTP59, correctedcurrentbuild installed, GUI still open
+
+Nativebff734a/review29a269f actualFIX-J02 FoundationHTTP59/default39 passed:500→499/open2→match3full+compact→weekly4→reject5→publicquoteagreement6/onefee→explicitretain7/queues0/freshownerlatest7/all7projections/logout. Memorycredentials/syntheticprovider/oneprocess; [exact review](../qa/native-FIX-J02-http-review.md). No actualKeychain/watchednative/processloss/liveApple/fulljourneyclaim.
+
+Navbad0167/QA153b46354unit+5browser committed, actualtwopendingoffersretained/noautoapproval/backendmutation. First153b463build failed/notinstalled; footeraccesscompilefix733c262 thenDebugBUILD SUCCEEDED and installedexecutable83af4c0d../7verifiedassets (21previous, no causeinferred). GlobalCSS44b4a8e../MatchViewerCSS4342bd19.. unchanged; no visualacceptancewithoutwatch. [Current build/install record](../qa/connected020-simulator-build.md) is committed669a52f. CUAgetAppMaclockedagain, no currenttargetinteraction; earlieredadcebGUI500/load499/WKMyClub/freeRefresh isseparatevalidpartial.
+
+Financial065f79e/QA9b30884 committed103HTTP/6socketdrops/5pureoracle; earlier0196pure shorthandcorrected. CurrentGUIhighestpriority; nextfriendly-3read-onlyreviewauthorizedwithoutimplementation.61/183/199unchanged; fullJOURNEY001notaccepted.
