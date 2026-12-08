@@ -125,21 +125,27 @@ describe("native first friendly exact action boundary", () => {
     await expect(f.port.begin(7, selection)).resolves.toEqual(confirmed);
     expect(f.request).toHaveBeenCalledTimes(1);
   });
-  it("sends the explicit next-friendly literal with the same exact selection boundary", async () => {
-    const f = fixture();
-    f.reply(confirmed);
-    await expect(f.port.beginNext(7, selection)).resolves.toEqual(confirmed);
-    expect(f.request.mock.calls.map(([message]) => message)).toEqual([
-      {
-        action: "beginNextFriendly",
-        accountID: 1,
-        epoch: 3,
-        careerID: 7,
-        ...selection,
-      },
-    ]);
-  });
-  it.each(["begin", "beginNext"] as const)(
+  it.each([
+    ["beginNext", "beginNextFriendly"],
+    ["beginThird", "beginThirdFriendly"],
+  ] as const)(
+    "sends the explicit %s literal with the same exact selection boundary",
+    async (method, literal) => {
+      const f = fixture();
+      f.reply(confirmed);
+      await expect(f.port[method](7, selection)).resolves.toEqual(confirmed);
+      expect(f.request.mock.calls.map(([message]) => message)).toEqual([
+        {
+          action: literal,
+          accountID: 1,
+          epoch: 3,
+          careerID: 7,
+          ...selection,
+        },
+      ]);
+    },
+  );
+  it.each(["begin", "beginNext", "beginThird"] as const)(
     "shares pending admission when %s starts first",
     async (method) => {
       const f = fixture();
@@ -152,40 +158,46 @@ describe("native first friendly exact action boundary", () => {
       expect(f.request).toHaveBeenCalledTimes(1);
     },
   );
-  it("gives next-friendly selection the existing begin budget rather than a status budget", async () => {
-    const f = fixture();
-    f.reply(confirmed);
-    const value = {
-      ...selection,
-      individual_tactics: Object.fromEntries(
-        [...selection.starting, ...selection.bench].map((key) => [
-          key,
-          { ...defaultTeamTactics },
-        ]),
-      ),
-    };
-    expect(
-      new TextEncoder().encode(JSON.stringify(value)).length,
-    ).toBeGreaterThan(2048);
-    await f.port.beginNext(7, value);
-    expect(f.request).toHaveBeenCalledTimes(1);
-  });
-  it("rejects an oversized next-friendly message before dispatch", async () => {
-    const f = fixture();
-    const value = {
-      ...selection,
-      individual_tactics: Object.fromEntries(
-        Array.from({ length: 200 }, (_, key) => [
-          key,
-          { ...defaultTeamTactics },
-        ]),
-      ),
-    };
-    await expect(f.port.beginNext(7, value)).rejects.toMatchObject({
-      status: 502,
-    });
-    expect(f.request).not.toHaveBeenCalled();
-  });
+  it.each(["beginNext", "beginThird"] as const)(
+    "gives %s selection the existing begin budget rather than a status budget",
+    async (method) => {
+      const f = fixture();
+      f.reply(confirmed);
+      const value = {
+        ...selection,
+        individual_tactics: Object.fromEntries(
+          [...selection.starting, ...selection.bench].map((key) => [
+            key,
+            { ...defaultTeamTactics },
+          ]),
+        ),
+      };
+      expect(
+        new TextEncoder().encode(JSON.stringify(value)).length,
+      ).toBeGreaterThan(2048);
+      await f.port[method](7, value);
+      expect(f.request).toHaveBeenCalledTimes(1);
+    },
+  );
+  it.each(["beginNext", "beginThird"] as const)(
+    "rejects an oversized %s message before dispatch",
+    async (method) => {
+      const f = fixture();
+      const value = {
+        ...selection,
+        individual_tactics: Object.fromEntries(
+          Array.from({ length: 200 }, (_, key) => [
+            key,
+            { ...defaultTeamTactics },
+          ]),
+        ),
+      };
+      await expect(f.port[method](7, value)).rejects.toMatchObject({
+        status: 502,
+      });
+      expect(f.request).not.toHaveBeenCalled();
+    },
+  );
   it("prevents double begin dispatch", async () => {
     const f = fixture();
     f.reply(pending);
@@ -225,6 +237,10 @@ describe("native first friendly exact action boundary", () => {
     expect(f.request).not.toHaveBeenCalled();
     await expect(
       f.port.beginNext(7, bad as FirstFriendlySelection),
+    ).rejects.toMatchObject({ status: 502 });
+    expect(f.request).not.toHaveBeenCalled();
+    await expect(
+      f.port.beginThird(7, bad as FirstFriendlySelection),
     ).rejects.toMatchObject({ status: 502 });
     expect(f.request).not.toHaveBeenCalled();
   });
@@ -281,7 +297,7 @@ describe("native first friendly exact action boundary", () => {
     f.reply(reply);
     await expect(f.port.status(7)).rejects.toMatchObject({ status: 502 });
   });
-  it.each(["begin", "beginNext"] as const)(
+  it.each(["begin", "beginNext", "beginThird"] as const)(
     "discards same-account epoch changes after %s dispatch and before later action",
     async (method) => {
       const f = fixture();
@@ -296,7 +312,7 @@ describe("native first friendly exact action boundary", () => {
       expect(f.request).toHaveBeenCalledTimes(1);
     },
   );
-  it.each(["begin", "beginNext"] as const)(
+  it.each(["begin", "beginNext", "beginThird"] as const)(
     "does not translate %s native errors into empty/success or retry",
     async (method) => {
       const f = fixture();
@@ -310,34 +326,50 @@ describe("native first friendly exact action boundary", () => {
 });
 
 describe("full original report versus compact saved summary", () => {
-  it("accepts a correlated second-friendly full presentation without changing its report object (synthetic codec case)", async () => {
-    const f = fixture();
-    const match = {
-      ...originalReport,
-      fixture_index: -3,
-      competition_round: 2,
-    };
-    f.reply({
-      ...confirmed,
-      result: { presentation: "full", resultingVersion: 8, match },
-    });
-    const value = await f.port.resume(7);
-    expect(value.presentation).toBe("full");
-    if (value.presentation === "full") expect(value.match).toBe(match);
-  });
-  it("accepts a correlated second-friendly compact presentation without fabricating a replay (synthetic codec case)", async () => {
-    const f = fixture();
-    const value = { ...summary, fixture_index: -3, competition_round: 2 };
-    f.reply({
-      ...confirmed,
-      result: { presentation: "compact", resultingVersion: 8, summary: value },
-    });
-    await expect(f.port.resume(7)).resolves.toEqual({
-      presentation: "compact",
-      resultingVersion: 8,
-      summary: value,
-    });
-  });
+  it.each([
+    [-3, 2],
+    [-2, 3],
+  ])(
+    "accepts a correlated %s/round%s full presentation without changing its report object (synthetic codec case)",
+    async (fixture_index, competition_round) => {
+      const f = fixture();
+      const match = {
+        ...originalReport,
+        fixture_index,
+        competition_round,
+      };
+      f.reply({
+        ...confirmed,
+        result: { presentation: "full", resultingVersion: 8, match },
+      });
+      const value = await f.port.resume(7);
+      expect(value.presentation).toBe("full");
+      if (value.presentation === "full") expect(value.match).toBe(match);
+    },
+  );
+  it.each([
+    [-3, 2],
+    [-2, 3],
+  ])(
+    "accepts a correlated %s/round%s compact presentation without fabricating a replay (synthetic codec case)",
+    async (fixture_index, competition_round) => {
+      const f = fixture();
+      const value = { ...summary, fixture_index, competition_round };
+      f.reply({
+        ...confirmed,
+        result: {
+          presentation: "compact",
+          resultingVersion: 8,
+          summary: value,
+        },
+      });
+      await expect(f.port.resume(7)).resolves.toEqual({
+        presentation: "compact",
+        resultingVersion: 8,
+        summary: value,
+      });
+    },
+  );
   it("returns the existing original report data without rebuilding its renderer input", async () => {
     const f = fixture();
     const match = { ...originalReport, fixture_index: -4 };
@@ -368,7 +400,9 @@ describe("full original report versus compact saved summary", () => {
   it.each([
     { ...summary, fixture_index: -3 },
     { ...summary, competition_round: 2 },
-    { ...summary, fixture_index: -2, competition_round: 3 },
+    { ...summary, fixture_index: -2, competition_round: 1 },
+    { ...summary, fixture_index: -2, competition_round: 2 },
+    { ...summary, fixture_index: -2, competition_round: true },
     { ...summary, fixture_index: -1, competition_round: 4 },
     { ...summary, fixture_index: 0, competition_round: 1 },
     { ...summary, fixture_index: -3, competition_round: true },
@@ -425,7 +459,17 @@ describe("full original report versus compact saved summary", () => {
     {
       presentation: "full",
       resultingVersion: 8,
-      match: { ...originalReport, fixture_index: -2, competition_round: 3 },
+      match: { ...originalReport, fixture_index: -2, competition_round: 1 },
+    },
+    {
+      presentation: "full",
+      resultingVersion: 8,
+      match: { ...originalReport, fixture_index: -2, competition_round: 2 },
+    },
+    {
+      presentation: "full",
+      resultingVersion: 8,
+      match: { ...originalReport, fixture_index: -1, competition_round: 4 },
     },
     {
       presentation: "full",

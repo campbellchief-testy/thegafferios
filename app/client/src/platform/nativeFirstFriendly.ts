@@ -34,6 +34,7 @@ export type NativeMatchStatus = {
 export type CompactMatchSummary = (
   | { fixture_index: -4; competition_round: 1 }
   | { fixture_index: -3; competition_round: 2 }
+  | { fixture_index: -2; competition_round: 3 }
 ) & {
   fixture_date: string;
   competition: string;
@@ -71,7 +72,8 @@ const text = (x: unknown): x is string =>
   new TextEncoder().encode(x).length <= 4096;
 const supportedFriendly = (x: Record<string, unknown>) =>
   (x.fixture_index === -4 && x.competition_round === 1) ||
-  (x.fixture_index === -3 && x.competition_round === 2);
+  (x.fixture_index === -3 && x.competition_round === 2) ||
+  (x.fixture_index === -2 && x.competition_round === 3);
 const invalid = () =>
   new ApiRequestError(
     502,
@@ -323,7 +325,9 @@ export function createNativeFirstFriendly(
       const message = { action, accountID, epoch, careerID, ...extra };
       if (
         bytes(message) >
-        (action === "beginFirstFriendly" || action === "beginNextFriendly"
+        (action === "beginFirstFriendly" ||
+        action === "beginNextFriendly" ||
+        action === "beginThirdFriendly"
           ? 16 * 1024
           : 2 * 1024)
       )
@@ -404,6 +408,11 @@ export function createNativeFirstFriendly(
       confirmation = undefined;
       validateFirstFriendlySelection(selection);
       return action("beginNextFriendly", careerID, selection);
+    },
+    async beginThird(careerID: number, selection: FirstFriendlySelection) {
+      confirmation = undefined;
+      validateFirstFriendlySelection(selection);
+      return action("beginThirdFriendly", careerID, selection);
     },
     async check(careerID: number) {
       confirmation = undefined;

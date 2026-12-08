@@ -30,7 +30,7 @@
     {
       "path": "PlayerGame.tsx",
       "sha256": "c650687fed7d1d5e9c4933efabb0028c1a61dfd09a2ba6788ab4f02ed49d86d1",
-      "runtime_sha256": "420c41e39978bb3caa8c45392b9ccbd3fd2c86d9c69d789a97fb5599e1fd619e",
+      "runtime_sha256": "8ee9778d0e1a6dd2228c33b6e936b43561b530bf2c0dc69295fb77b04960ba3f",
       "status": "adapted",
       "adaptations": [
         "Replace module-local fetch/CSRF/document.cookie with an injected request boundary and enforce read-only routing inside the actual component even for a raw provider.",
@@ -44,7 +44,8 @@
         "NATIVE-DECISION-018C: intercept only owned expired senior renew/release and three explicit academy reviews through strict native five-action Decision capability. Reuse source offer/fee/counteroffer/queue controls; actual fixed17 outcome and coherent seven-projection/current wallet resume updates queues and final Office. No retry/version substitution or generic POST unlock; latest Decision checkpoints precede older weekly/match/load stages. Explicit career opens clear Decision presentation; canceled/stale replies retain safe explicit recovery.",
         "Native firstfriendly navigation: when that capability is empty, load is confirmed/consumed, later-family stages are empty and actual next fixture is -4, source Continue prepares the real team/match instead of requiring unsupported transfer-inbox review. Pending Decision/weekly/match recovery remains first. Disable/remove generic offer-review handler without marking any offer reviewed or accepted. Outside that supported path, native Continue labels unavailable transfer review rather than forcing the disabled review screen.",
         "NEXT-FRIENDLY-019C3: explicit native beginNext for exact -3/round2 alongside unchanged -4/round1. Read all family statuses and prioritize any unresolved current command before historical confirmed stages, retaining their records. Operation-start generation/hash/owner guards discard deferred status/resume and ABA replies before state writes. Required queues use owned senior contracts and actual review flags; receipt expiry coherence uses all owned zero-game contracts. Clear stale current report/summary on open/kickoff, preserve full/compact renderer, and require explicit weekly Continue rather than countdown submission.",
-        "Native stage status reads are serialized because all three actors share nonblocking journal admission; original view/identity fences are checked between awaits before any next action or atomic UI stage commit. No retry or submission added."
+        "Native stage status reads are serialized because all three actors share nonblocking journal admission; original view/identity fences are checked between awaits before any next action or atomic UI stage commit. No retry or submission added.",
+        "THIRD-FRIENDLY-020D: extend actual Continue/kickoff correlated-pair checks with only(-2,3), choosing explicit beginThird; existing first/second dispatches, real renderer, serialized stage status reads and all recovery/view/financial guards remain unchanged."
       ]
     },
     {
