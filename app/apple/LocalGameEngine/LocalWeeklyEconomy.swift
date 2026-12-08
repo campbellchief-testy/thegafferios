@@ -74,7 +74,7 @@ public enum LocalWeeklyEconomy {
         let result: LocalJSONValue = .object(["opening_balance":.integer(Int64(opening)),"closing_balance":.integer(Int64(economy.matchInt("cash_minor_units"))),"market_tick":.integer(Int64(state.tick)),"entries":.array((economy["ledger"]?.array ?? []).filter { $0["tick"]?.integer == Int64(state.tick) }),"transfer_budget_minor_units":.integer(Int64(economy.matchInt("transfer_budget_minor_units"))),"wage_budget_minor_units":.integer(Int64(economy.matchInt("wage_budget_minor_units"))),"weekly_payroll_minor_units":.integer(Int64(review.matchInt("weekly_payroll_minor_units"))),"wage_variance_minor_units":.integer(Int64(economy.matchInt("wage_budget_minor_units")-review.matchInt("weekly_payroll_minor_units"))),"chairman_warning":warning,"computer_transfers":economy["computer_transfers"]!])
         world = try LocalWorldState(state:.object(state.root)); return result
     }
-    private static func ensure(_ state: inout LocalEconomyState) throws {
+    internal static func ensure(_ state: inout LocalEconomyState) throws {
         let ensured = try LocalContractClock.ensure(LocalWorldState(state:.object(state.root))); state.root = ensured.state.object!
         for index in state.players.indices {
             var p = state.players[index], c = p["contract"]?.object ?? [:]
