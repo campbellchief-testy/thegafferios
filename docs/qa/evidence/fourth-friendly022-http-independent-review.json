@@ -1,0 +1,49 @@
+{
+  "status": "PASS: corrected actual002 audit and portable evidence",
+  "source_candidate": {
+    "app/tools/test_fourth_friendly_http.py": "84cf64d51affc56256f4ca16870acb94ac845c9ddb620215ac5df2b5c383e481",
+    "app/tools/test_fourth_friendly_http_oracles.py": "5cc78a7edd789dca27795892549cda90e611c998f943c9f7c06478f309a3bf5b",
+    "app/apple/NativeAppleWireTests/FOURTH_FRIENDLY_HTTP.md": "390a6128305e3804a4a13cce055810deced217af081b5c511d6f24a75521b000"
+  },
+  "portable_proof_sha256": "bb48109e1a54acc9a4504f4b811e5353d1b803c794ca519e50bb74f3cfdc6f3d",
+  "raw_backend_sha256": "f091fc916a92d49eaba630a614c7eb310d7d308593d3c41744494d51432eb5a6",
+  "independent_checks": [
+    "Fresh002recordedsecond/third/fourth match+weekly+release canonicaldigests recomputed",
+    "Every28fourth orderedaction and compactminute/commentary/fullidentity/reportdigest recomputed from002 (not001/thirdfixture)",
+    "7positiveextension originaloperations have exactly1 labelledlogicalcall each;178 statuses153\u00d7200,2\u00d7201,9\u00d7419,9\u00d7409,5\u00d7404",
+    "Actual fourth away result Sparta Prague 3\u20132 My Club/date/opponent3/round4,479frames/28actions/result13,weekly14/market3\u21924/allrowbalance/categories verified",
+    "All3earlier histories/noeffects are correctedrecursive typed executedsource comparisons; independent rawbefore/afterpairs notclaimed",
+    "159runtime+5proof+40fixture currenthashes match clean detachedd59; originalserver/GUI untouched",
+    "Allpublicstagemetadata/histories/source/execution extraction matches raw002; structuralprivacy scan excludesrawsavedworlds/secret/privatepaths"
+  ],
+  "counts": {
+    "result": "PASS",
+    "first_cycle_http_checks": 49,
+    "fourth_extension_http_checks": 129,
+    "final_version": 14,
+    "balance": 499,
+    "registration_grants": 1,
+    "evidence_scope": "Actual HTTP/CSRF/engine, controlled signed provider; no native/UI/socket loss"
+  },
+  "no_additional_renewal_in_this_run": true,
+  "incoming_offer_boundary": [
+    {
+      "offer_key": "opening-offer",
+      "status": "pending",
+      "reviewed": null
+    },
+    {
+      "offer_key": "market-1-3",
+      "status": "pending",
+      "reviewed": null
+    },
+    {
+      "offer_key": "market-2-3",
+      "status": "pending",
+      "reviewed": null
+    }
+  ],
+  "former_oracle_gap": "Actual001 retainednormalshapePASS; pure nestedbool/int/float alias reproduced then fixed,6purecontrols independentlypassed. No backend/product defect.",
+  "formal_scope": "No task/release/fulljourney acceptance; transferinbox/native/client fourth progression separate",
+  "findings": []
+}
