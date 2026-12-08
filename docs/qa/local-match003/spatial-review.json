@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "packet": "LOCAL-MATCH003-C3 spatial simulator",
+  "verdict": "PASS bounded complete-output spatial parity",
+  "reviewer": "delivery_manager, independent of source author",
+  "source_commit": "cd9bf5b19446493e524023162fdab44a554a6e3a",
+  "main_source_commit": "1948c85f0ad6ac51f5f46491e661237b951df8d3",
+  "scope": [
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialState.swift",
+      "bytes": 4330,
+      "sha256": "ced37a8fe961205342d4795350d1bdc7ad65a6106b289e5b97ba10c4601e423f"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialPositioning.swift",
+      "bytes": 6469,
+      "sha256": "1639bc1c00e0241e1052aab0d67128fdfac6d8236b9a6d1ba67a9e77ad70c1bb"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialPossession.swift",
+      "bytes": 5436,
+      "sha256": "ec16bd01b3a4de28e2fecccb8c6029469c817c5303a4817cb4aa1f3ffe05aa42"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialGoals.swift",
+      "bytes": 8483,
+      "sha256": "86db3257a1d6e2e7ae0f25e8018e740b5fd49793726e7f07c0cabc85208dcd3e"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialMatch.swift",
+      "bytes": 15998,
+      "sha256": "46af674cde59ee0b72da023b460f13a061b67fc296dcbddf8cb223c7119c904e"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialTimeline.swift",
+      "bytes": 9209,
+      "sha256": "388708fef567f4fde19e4865d3ed27e9916a241d228a9ebad0699e11163d9aa1"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialFrames.swift",
+      "bytes": 5331,
+      "sha256": "f60a488b6158af3f84fdc3b9c39802c7c566479b3bea8856afab55d8f5cc3cfc"
+    },
+    {
+      "path": "app/apple/LocalGameEngineTests/SpatialMatchTests.swift",
+      "bytes": 6289,
+      "sha256": "0724f09dceb5eafdd1d91cffba8c5bcd4dd7e429f710394a9fde1a3141177b38"
+    },
+    {
+      "path": "app/apple/test-native-local-spatial.sh",
+      "bytes": 963,
+      "sha256": "55d9314c6ffc29b58c23d472b332abda53193b0a0a4b7e91d972807085a88adc"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial-README.md",
+      "bytes": 2627,
+      "sha256": "7f4642626d363f52e61053504325bea4fac56404115c0cedbbdf4f1564bcb0fe"
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "app/apple/LocalGameEngine/Compatibility/LocalClubColours.swift",
+      "bytes": 49797,
+      "sha256": "20ed558f2d3bf0893d0e6572876cf5e35fcb6705ec7d8f0e5c18b9b965d2f360"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityActions.swift",
+      "bytes": 11370,
+      "sha256": "5e27685a939d111cd8928fe3186ec60f3ea67c865abf44ec599e0293e8f569e4"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityMatch.swift",
+      "bytes": 15455,
+      "sha256": "0692511c101d869cd4805f75ecd20acc916df0d97f1713dea4b80447af763a3c"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityPresentation.swift",
+      "bytes": 7790,
+      "sha256": "f0ffb18cb7be92abb18fcbebd347c9292e2c7e46bd7d270c4b151cb560163da7"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityShootout.swift",
+      "bytes": 7144,
+      "sha256": "a00e5cd17a90575e07e27a7ae3b78aba5380d8dce1ac5fb894fc22463264f445"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/GameDataBundle.swift",
+      "bytes": 1534,
+      "sha256": "93d2f47bf8b682c4f948bd4804d5e080b2c18fde5e9403cecc77a5a236c8c3b3"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalAttemptResolver.swift",
+      "bytes": 1647,
+      "sha256": "cce354adecd1c4675d6caf75c1d0fe2270ec9a4ff86dab8f9cbc90fb4b87521f"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalGoalPatterns.swift",
+      "bytes": 3488,
+      "sha256": "1e0d03d7a71c9faa85e136b422efb16ff924f91b8184b1d882592e882cb53522"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalJSONValue.swift",
+      "bytes": 7327,
+      "sha256": "6f642abb1a5713064163c798821cb39da1a4ac303eac793b5a37847148eef7e5"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalLineupValidator.swift",
+      "bytes": 6290,
+      "sha256": "c7e3ddbdf9c4200c19488a003bf6d3657bf65c299ea407c7986cf289542559ff"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalMatchRules.swift",
+      "bytes": 6968,
+      "sha256": "dcc2ed46872515c46f8f8845394ad8dbfc77e70d70e5c95abb920701dae7b246"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalMatchSkills.swift",
+      "bytes": 5857,
+      "sha256": "35d8d347bf318e2c5b86ec208f01fe38683e05e940daccff8231e54bccf70f4c"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalPHPNumber.swift",
+      "bytes": 2976,
+      "sha256": "77e1cdd6381679851ae85dfb6676cc93ab754abff2b466fdb6371f5a987f9af7"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalTeamStrength.swift",
+      "bytes": 5013,
+      "sha256": "64e2200215367e0129a6ad9fc2070fc11f1335788b72632cc7aefe431f49df92"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalTeamTactics.swift",
+      "bytes": 5783,
+      "sha256": "6d2751cef672ef8554cf81e967a6126d94ee2e41ec31da74ff08c4e57c3f9ebb"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldClubRules.swift",
+      "bytes": 6051,
+      "sha256": "a6d0ddc1b39ba204fd29aa2eaa464396aa8520de3585813e85e8e30ca71dad1a"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldCompetitions.swift",
+      "bytes": 7829,
+      "sha256": "1515ce8d6d15205f136c883a4dcc646858f43023b7d56c583bbe7e3b5a13060d"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldFactory.swift",
+      "bytes": 12747,
+      "sha256": "d010f9377a98d6602de5de6f1a7ad197315fd02105f5f392f7e5b6b02b566da1"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldPlayers.swift",
+      "bytes": 8615,
+      "sha256": "36b053272d4549bb70744cd85ea21a67da49a8fcbbed9f065a4e83357d568831"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldState.swift",
+      "bytes": 1002,
+      "sha256": "723934b1358293e1eeaadbc50836bc1e066e20ae86e50dd84dc72413ea5b3207"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Resources/next-world-v1.json",
+      "bytes": 1287434,
+      "sha256": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Resources/resource-manifest.json",
+      "bytes": 350,
+      "sha256": "31253d9c96963ecc331ca894fff3938b4b81506ba094c29a95f697f158b3019b"
+    },
+    {
+      "path": "app/apple/LocalGameEngine/SeededRandom.swift",
+      "bytes": 1230,
+      "sha256": "4476ae9698dd4a1c963397676b1f49a6b81ea852cc06677cbda9ad199b2bd9fc"
+    }
+  ],
+  "oracle_sha256": "df2bd09e710a30eb44897cc2508e394c98ed44190f440ccd712df1c2310c0928",
+  "independent_run": {
+    "exit_code": 0,
+    "stdout": "PASS complete PHP spatial first-friendly-custom-packed\nPASS complete PHP spatial first-friendly-nonzero-planned-individual-unpacked\nPASS complete PHP spatial kernel-seed1-knockout-packed\nPASS complete PHP spatial kernel-seed2-knockout-packed\nPASS complete PHP spatial kernel-seed16-knockout-packed\nPASS 415709 spatial checks; host/aftermath/offline playable remain next\n",
+    "stderr": "",
+    "elapsed_seconds": 34.078,
+    "isolated_copy": true
+  },
+  "posthashes": "All ten scope and23 dependency/resource files unchanged in owner and isolated copy",
+  "source_review": [
+    "Production computes compatibility then starts spatial RNG from its final seed; no expected-report or PHP runtime inputs.",
+    "Reviewed insertion-ordered roster/substitutions, integer movement/ball state, possession/chance decisions, goal choreography, formation/marking/offside targets, tick loop, frame and timeline projection.",
+    "Full comparator checks all object keys, array order/scalar types and canonical hashes for five complete spatial reports; packed/unpacked frame and link bounds plus fresh-seed controls passed."
+  ],
+  "history": [
+    "Developer first spatial compile/parity run passed all415709 checks without source or oracle correction.",
+    "Independent copied run passed415709 checks with no source change."
+  ],
+  "limits": [
+    "Five bounded cases and unseen-seed controls do not exhaust all formations, two-leg contexts or kit combinations.",
+    "These are pure engine outputs; no installed Retro rendering, app-project or offline device acceptance.",
+    "AI emergency squad selection, complete service orchestration/aftermath, weekly finance, local wallet/save/load/restart and full game remain open."
+  ]
+}
