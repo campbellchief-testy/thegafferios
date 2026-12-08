@@ -1,5 +1,15 @@
 # Native first-friendly bridge v1 — frozen client interface
 
+## NEXT-FRIENDLY-019 client adapter extension
+
+The reviewed extension adds `beginNextFriendly` with exactly the same selection and expected-version keys and 16KiB begin budget as `beginFirstFriendly`. Native fixes its fixture to -3; the original action remains fixed to -4. The client adapter exposes this as `beginNext`, sharing the existing pending-action lock, epoch checks and error handling. Neither action accepts a JS fixture selector, source ID or operation UUID. Neither implicitly retries, resumes or posts on status/mount.
+
+Full and compact presentations accept only correlated index/round pairs `(-4,1)` and `(-3,2)`. Mixed pairs, later friendlies and league fixtures remain invalid. Actual native receipt/identity validation remains authoritative before this projection reaches the adapter. The synthetic second-pair codec tests are not a second engine/report fixture or runtime proof; the actual captured first-friendly fixture and its provenance remain unchanged.
+
+This adapter extension alone does not enable the second-friendly screen. Native cycle retention, host integration, backend sequencing, client Continue/kickoff wiring and actual HTTP/native UI verification are separately coordinated delivery slices. The original v1 description below remains the first-friendly baseline; its first-only projection restriction is extended only by the exact pair above in the reviewed adapter.
+
+## Original first-friendly baseline
+
 016B/016C, 2026-12-08. Reuses the trusted bundled-mainframe envelope and existing load reply conventions. These are domain-specific messages, not a URL/body proxy. Native creates exactly one operation UUID and fixes fixture_index=-4. No mount/hash/status action submits a match.
 
 ## Requests

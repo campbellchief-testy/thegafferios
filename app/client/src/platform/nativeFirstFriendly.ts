@@ -31,11 +31,12 @@ export type NativeMatchStatus = {
   canResume: boolean;
   confirmationID?: string;
 };
-export type CompactMatchSummary = {
-  fixture_index: -4;
+export type CompactMatchSummary = (
+  | { fixture_index: -4; competition_round: 1 }
+  | { fixture_index: -3; competition_round: 2 }
+) & {
   fixture_date: string;
   competition: string;
-  competition_round: 1;
   home_club: string;
   away_club: string;
   home_goals: number;
@@ -68,6 +69,9 @@ const text = (x: unknown): x is string =>
   typeof x === "string" &&
   x.trim().length > 0 &&
   new TextEncoder().encode(x).length <= 4096;
+const supportedFriendly = (x: Record<string, unknown>) =>
+  (x.fixture_index === -4 && x.competition_round === 1) ||
+  (x.fixture_index === -3 && x.competition_round === 2);
 const invalid = () =>
   new ApiRequestError(
     502,
@@ -194,8 +198,7 @@ function result(x: unknown): NativeMatchResult {
       !record(x.match) ||
       bytes(x.match) > 8 * 1024 * 1024 ||
       !isPlayableMatchReport(x.match) ||
-      x.match.fixture_index !== -4 ||
-      x.match.competition_round !== 1 ||
+      !supportedFriendly(x.match) ||
       !["full", "key-actions", "critical-only", "instant"].includes(
         String(x.match.playback_mode),
       )
@@ -242,8 +245,7 @@ function result(x: unknown): NativeMatchResult {
     throw invalid();
   const s = x.summary;
   if (
-    s.fixture_index !== -4 ||
-    s.competition_round !== 1 ||
+    !supportedFriendly(s) ||
     typeof s.fixture_date !== "string" ||
     !/^\d{4}-\d{2}-\d{2}$/.test(s.fixture_date) ||
     !Number.isFinite(Date.parse(`${s.fixture_date}T00:00:00Z`)) ||
@@ -321,7 +323,9 @@ export function createNativeFirstFriendly(
       const message = { action, accountID, epoch, careerID, ...extra };
       if (
         bytes(message) >
-        (action === "beginFirstFriendly" ? 16 * 1024 : 2 * 1024)
+        (action === "beginFirstFriendly" || action === "beginNextFriendly"
+          ? 16 * 1024
+          : 2 * 1024)
       )
         throw invalid();
       const raw = await bridge.request(message);
@@ -395,6 +399,11 @@ export function createNativeFirstFriendly(
       confirmation = undefined;
       validateFirstFriendlySelection(selection);
       return action("beginFirstFriendly", careerID, selection);
+    },
+    async beginNext(careerID: number, selection: FirstFriendlySelection) {
+      confirmation = undefined;
+      validateFirstFriendlySelection(selection);
+      return action("beginNextFriendly", careerID, selection);
     },
     async check(careerID: number) {
       confirmation = undefined;
