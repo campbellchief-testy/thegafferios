@@ -1,0 +1,62 @@
+{
+  "result": "PASS bounded backend runtime; all82 selected cases verified across initial and focused rerun",
+  "attribution": "Independent QA source review and actual SQLite/Laravel feature+engine/PHP pure/compiler execution",
+  "initial_php": {
+    "command": "cd web/backend && php vendor/bin/phpunit tests/Feature/Api/V1/NextFriendlyControllerTest.php tests/Feature/Api/V1/MatchReceiptControllerTest.php tests/Feature/Api/V1/MatchSummaryControllerTest.php tests/Feature/Api/V1/WeeklyAccountsControllerTest.php tests/Feature/Api/V1/ClubDecisionControllerTest.php tests/Unit/Domain/Football/Match/FriendlyReportIdentityTest.php tests/Unit/Domain/Football/Match/MatchReportIdentityTest.php --do-not-cache-result",
+    "cases": 82,
+    "passed": 78,
+    "errors": 4,
+    "assertions": 848,
+    "duration_ms": 65005,
+    "exit_code": 2,
+    "failure_category": "Sandbox environment: intentional injected exceptions tried to append owner storage/logs/laravel.log; Monolog append denied. Not product assertion failures.",
+    "failed_cases": [
+      "NextFriendlyControllerTest::test_second_engine_commit_failure_rolls_back_and_does_not_become_a_receipt",
+      "MatchReceiptControllerTest::test_snapshot_failure_rolls_back_result_head_and_receipt_atomically",
+      "WeeklyAccountsControllerTest::test_failed_snapshot_insert_rolls_back_the_real_ledger_head_and_receipt",
+      "ClubDecisionControllerTest::test_failed_snapshot_insert_rolls_back_agreed_fee_contract_ledger_and_receipt"
+    ],
+    "raw_diagnostic": "Tool trace retains original failed environment result; repetitive exception text and synthetic private save blobs deliberately not copied into QA artifacts."
+  },
+  "focused_rerun": {
+    "environment": "LOG_CHANNEL=null (existing channel), --do-not-cache-result; source unchanged",
+    "selection": "Only the four failed intentional rollback cases above",
+    "passed": 4,
+    "assertions": 30,
+    "duration_ms": 5820,
+    "exit_code": 0,
+    "claim": "All82 selected case identities now successful; not a single all-green82/870 rerun or sum of overlapping assertion counts."
+  },
+  "legacy": {
+    "command": "cd web/backend && php vendor/bin/phpunit tests/Feature/Api/V1/MatchControllerTest.php --filter 'test_owner_plays_match_autosaves_and_receives_named_timeline_without_internal_diagnostics|test_friendly_is_saved_without_updating_tables_or_other_fixtures' --do-not-cache-result with LOG_CHANNEL=null",
+    "passed": 2,
+    "assertions": 151,
+    "duration_ms": 2216,
+    "exit_code": 0
+  },
+  "compiler": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 web/tools/test_generate_openapi_types.py NullableApiTypesTest.test_keyed_second_friendly_inputs_preserve_canonical_shape_and_exclude_later_families NullableApiTypesTest.test_keyed_tactics_reject_arrays_while_legacy_tactics_keep_existing_shape NullableApiTypesTest.test_actual_match_receipt_vectors_and_nonterminal_response_compile NullableApiTypesTest.test_current_friendly_and_optional_tactical_payloads_compile",
+    "passed": 4,
+    "tsc_invocations": 6,
+    "seconds": 1.14,
+    "exit_code": 0
+  },
+  "source_review": [
+    "Existing nonce before current-version/admission; exact original metadata and historical reads remain independent of new-head eligibility.",
+    "Fresh second requires exact healthy owned current financial row. Untrusted routing IDs enter full validation of that row, then indexed original match and weekly; no history scan/unbound source field.",
+    "Manual/legacy unattributed409; malformed/dual/corrupt/missing claimed references503. Raw queues/clock validated before normalization; Decision fee delta allowed, pending rejected5/agreed6 blocked.",
+    "Receipt/summary/weekly select same exact original slot; first history byte/identity-equivalent after later operations and source-bound weekly uniqueness retained.",
+    "Owner Gate before parse, unsupported other families deny, insertion after engine rolls back report/head/ledger, free reads/credits unchanged.",
+    "Actual two-source and FIX-J02 engine paths exercised; retained trialist develops new pending review after second, no auto-choice."
+  ],
+  "developer_attribution_only": [
+    "Single all-green82/870 run",
+    "Deterministic formatted generation and scoped Pint"
+  ],
+  "limitations": [
+    "Feature requests do not prove real CSRF/socket transport",
+    "No native source-cycle/host/client/UI/Keychain/live Apple acceptance",
+    "No MySQL concurrency, physical-device, full-game, push/deployment claim",
+    "Synthetic user real CreditService grant/load tests are not live Apple registration proof"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "scope": "NEXT-FRIENDLY-019B backend runtime only",
+  "checkout": "/Users/lukecampbell/.codex/worktrees/gaffer-nextfriendly019/thegafferweb",
+  "branch": "delivery/next-friendly019-core",
+  "base": "9661ece22c53b3520b5dbc0427a6038a11583702",
+  "files": {
+    "web/backend/app/Application/Careers/NextFriendlyAdmission.php": "2525bd183dd28095b75895d77b8cce9863b04c531c539011bc3161a0427a21bb",
+    "web/backend/app/Application/Careers/PlayMatchService.php": "87c0e824e4158f806e34a37a586a41b1d91e9768a575a4d6a30612f893957c40",
+    "web/backend/app/Application/Careers/MatchReceiptService.php": "058d19eb2a435b4428f19aa8bb20e201fe4bd6ecb0b2d48c74269b72b0fe182f",
+    "web/backend/app/Application/Careers/MatchSummaryService.php": "8e99408a3eb3d476fd519c40f0ad644c3a155a6ecb6e097b1185855f75e13b8c",
+    "web/backend/app/Application/Careers/WeeklyAccountsReceiptService.php": "f38c44541f4b111fcaca106aee6d43a0bb2a298ec07eef2d27683f6f67ac2112",
+    "web/backend/app/Http/Requests/PlayMatchRequest.php": "ef33766a95f33de3598ef85da0f6f392fdae17e23384cfe83592f3326598aab0",
+    "web/backend/app/Http/Controllers/Api/V1/MatchController.php": "9854b69bf7eacc133457beab56ac8050aa8d9608b192b38c73a95c8ef7d86503",
+    "web/contracts/openapi.json": "264dee5dce83c91cb0b39f7395d63bceac9ce4d084928d893e1a5fd95f18e343",
+    "web/frontend/src/api/generated.ts": "06ec46bb2b3a71715780f627863e5b18751822a28b9aaab36040ed0b892fadf2",
+    "web/backend/tests/Feature/Api/V1/NextFriendlyControllerTest.php": "693200a0b92fbff71b4c18b1fc8496895fb7730debb507ac022e8826b0c0d2bb",
+    "web/tools/test_generate_openapi_types.py": "6a55ffeefb4c77996e02b834ee037bd1fa34f13327d44e6edb8319388d733aae",
+    "web/docs/runbooks/next-friendly-runtime.md": "223b782b99cf086b6ea7ec8a67a41fd518efd695acd4003157b2b924d7a231c3"
+  },
+  "source_hashes_identical_before_after": true,
+  "reviewed_contract_sha256": "5c16cc6470de05bfb886d20499c1d37271a83174ecc5dad1910f35f3033ec502",
+  "canonical_and_historical_goldens_unchanged": true,
+  "schema_review": "Same path inventory. Only KeyedPlayMatchInput schema enum/description changed; operation adds narrow503 and admission description. Generated type -4|-3, no new accepted source fields.",
+  "candidate_manifest_sha256": "ed23cdfa39e60ad9e5ccbaa9407710c6537455cabd7e51d62f6773ffd4a260a7"
+}
