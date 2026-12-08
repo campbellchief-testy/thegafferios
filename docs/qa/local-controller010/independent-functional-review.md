@@ -1,0 +1,37 @@
+# Controller010 independent functional QA
+
+FINAL PASS for the exact eight-file core candidate and affected Store regression. No new source finding or correction was required by this independent run. Both requested test suites completed once; no post-pass rerun.
+
+Candidate identity: frozen final-eight manifest SHA256 `65496f4fe1d602e9f8338250fd41e3c497efb9f7159891f6bd53f9f13974fa65`, actor branch delivery/local-controller010-core at based891511da427d47a4b6b1e8899a3703c20d0f5d0. This identifier is a candidate manifest hash, not a source commit. The earlier9b4e candidate and its Architect findings remain preserved separately.
+
+## Source and input verification
+
+Verified all8 scope files,67 combined compiled inputs,63 dependencies,55 affected-Store compiled inputs,2 resources and2 oracle files against the frozen manifest before executing. The65 previously prepared unchanged dependency/resource/oracle files were independently checked against both actor and destination. Copied final changed sources and remaining Store regression inputs into the owned independent tree. Asserted that every Swift file in that tree is a declared input and every declared Swift input exists. The tests execute only that copied graph. No production source, fixture, schema, cap or Git mutation was made by QA.
+
+Reviewed the four controller files and additive Store delta against C1–C4/F1. Shared preflight invokes actual Store codecs/reference/transition validation, including prospective reservation/completion heads, before reservation. Atomic capture binds account/ref/record/pending; projections run on that capture outside its lock, then freshness/context are rechecked. Short synchronized authority issues finite ordered admission steps; preadmission invalidation rejects while an already-admitted original-account sequence can finish without delivering to stale context. No authority mutex is held across IO/computation/await.
+
+The corrected uncertainty mechanism retains the exact native original opening, mutation or Load witness. It recognizes old state, original pending/staged work and exact committed successor. Unrelated advanced state does not clear uncertainty or permit hidden paid retries. Free inspect never executes/finishes game work; explicit compatible pending recovery recomputes only original accepted input or validates its staged result. Load is the sole debit; free resume/reconciliation retains the wallet. Fixed failure categories preserve protected/unavailable/corrupt/uninitialized read state and actual malformed-world variants, distinct from user selection/terms errors and business rejection. Possibly mutating exceptions retain outcomeUnknown. Raw errors/provider paths are not returned.
+
+Snapshot assembly uses actual public projections and unwraps exactly club.club/divisions.divisions/fixtures.fixtures, retaining squad/calendar. It exposes coherent account and career revisions with native runtime epochs and durable genesis-derived draft scope. Current-only saves retain null unknown timestamps and false named-slot/deletion capabilities. Native setup now maps actual80 playable clubs from source metadata to existing country options (64England/16Europe); the custom option remains country-independent. Host-native option resolution is not implemented or accepted here.
+
+## Executed commands and attribution
+
+Delivery manager explicitly granted the sole heavy execution window after all previous Swift/PHP owners released it. QA session7594 runs the unchanged `bash app/apple/test-native-local-game-controller.sh` once in default mode, then unchanged `bash app/apple/test-native-local-game-store.sh` once sequentially, from the isolated copied source tree. The runner itself, compiler command, source list and executable arguments are unchanged.
+
+Harness environment sets CLANG_MODULE_CACHE_PATH and SWIFT_MODULECACHE_PATH to the owned QA module-cache directory, avoiding the sandbox-denied default user cache encountered in earlier work. GAFFER_CONTROLLER_CAPTURE points to actual-native-public-capture.json in this QA directory; GAFFER_CONTROLLER_SOURCE_REVISION is the exact candidate manifest SHA above. The source runner uses Xcode-beta's swiftc, explicit macOS SDK and arm64-apple-macosx14.0 target with Swift5 language mode. Elapsed measurements include compilation and test execution, not phone/device performance. No peak RSS is measured.
+
+Prior developer results retain their original scope:90 base-default,29 focused actual-source,41 original-attempt conformance,17 classifier and105 mapping/setup checks. Earlier test/guard/source corrections and Store180 are historical developer-attributed evidence; none is relabelled as the final independent combined pass. The final combined executed output is authoritative for its actual count.
+
+## Limits
+
+Claims and compatibility rule-manifest identity are explicitly injected test infrastructure. Captures are actual test-executable controller publications through production success/failure serialization, not fabricated wrappers or raw world exports. Restart exercises a fresh controller against persisted local files with injected claims; this does not prove process death/real Keychain or installed UI restart. Existing Store tests exercise their own separate process/fault scope.
+
+No installed app, real Keychain, Apple identity/StoreKit, host/document/main-frame/CSP binding, JavaScript option resolver, actual file-protection policy, phone memory/latency/accessibility or network-disabled installed journey is accepted. Trusted production build-generated rule identity and subsequent progression beyond the first-friendly loop remain open. No push, deployment or release is implied.
+
+## Observed final results
+
+Session7594: default-combined controller exited0 with242 checks in1128.948 seconds including compilation; affected corrected Store exited0 with180 checks in136.420 seconds including compilation. Store output records12 actual SIGKILL windows and3 two-process CAS races. All75 unique frozen source/dependency/resource/oracle/runner inputs matched actor and isolated copy after both runs. Exact runner inventory was independently asserted as67 combined and55 Store compiled files. The heavy window was explicitly released after completion.
+
+Actual controlled public capture:99,080,088 bytes; SHA256fb1cd2851fe0e9e47bb21c1d24ef2c5c264db5a2388d3f8561a06479d6b86241;25 labelled stages (7library,15snapshot,1advice,2outcomeUnknown). Producer mode/source-manifest identity/all8 source pins and both resource/oracle pairs match. Exact public model root fields, safe/finite numbers, pending summaries and two actual persistenceUnknown envelopes passed independent audit.560 club-country associations across the7 library publications are correct (64England/16Europe each;customnull). Free restart renews epochs and preserves profile draft scope; paid-Load reconciliation reports499 after500 initial credits. No raw world, private pending input, claim, account key or machine path is exported. Observed context groups are recorded without exporting opaque epoch values.
+
+The99MB artifact is a controlled multi-stage public test corpus; it is not a production reply-size, memory or phone-latency claim. Raw capture remains in the workspace for the client extractor; only its hash, stage/context metadata and validation results belong in portable committed QA evidence. Point samples used solely for liveness are not peak measurements.

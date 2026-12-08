@@ -1,0 +1,10 @@
+STEP create
+STEP play
+STEP weekly
+STEP actual captured derived-expiry choice context
+STEP C2/F1 original-attempt conformance
+PASS LocalController010 242 checks; actual generated first match/weekly/choices/restart, admission/CAS/preflight/unknown recovery
+
+MEASURE real world=2897572 report=262185 compact=25507 blob=3185928
+MEASURE maximum supported record blob=29491844 limit=33554432
+PASS 180 local store checks; 12 actual SIGKILL windows; 3 two-process CAS races; actual Swift world/full report roundtrip. Injected durable claims, not real Keychain/device acceptance.
