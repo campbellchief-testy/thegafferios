@@ -1,6 +1,6 @@
 {
   "standing_authorization": "Commit every delivery slice and keep coordinating/developing across M0-M9; final launch remains separately authorized.",
-  "integration_baseline": "65754ae16d6f9419e90804fde8bf769ea4c77db1",
+  "integration_baseline": "609d5fb63ffd5b6e26cf0f32bae9d8147999fd63",
   "packets": [
     {
       "id": "FOUNDATION-001",
@@ -855,6 +855,9 @@
     "pending_match021": "COMMITTED actual003 proof5b6fe63/independentQA65754ae:6process3SIGKILL100calls0/1forwards/samekey/no retry/latestexplicitackfreecompact,499. Foundation/freshauth not installedappKeychainfault.",
     "native_GUI": "Controlled actual7db183c two-cycle GUI+normalcompletedKeychainrestart PASS, sourceevidence/auditpackaging; head10/499/0queues,7rowhashes/28journals/16retainedfiles unchanged; no fullvariant/release acceptance",
     "backend020B": "Runtime0317b7c/independentQA78408f5 committed, thirdactualHTTPcontractactive; no actualthirdnative/UI pass",
-    "third_native": "020C read-only contractactive, implementation waits thirdHTTPQAcommit"
+    "third_native": "Pairednativeprep/delta/QA integratedbdcba4b/5cd4be1/f0c9322, independent50+135fixtures/processes. ActualFoundationHTTP/UIremainopen.",
+    "third_HTTP": "Actual003133calls5mutations/RELEASE10\u2192third11\u2192weekly12/499/onegrant, sourceproof+independentauditcommitted165c048/6864d41",
+    "third_client": "Pairedsource/delta/QA integrated23c92f2/e73b77a/609d5fb, independent88+10/reprofixturePASS; mockednative browserboundary.",
+    "third_native_wire": "Actuallyactive isolatedthirdwire020, additive--third-friendly rootowned3files, sourceQA\u2192actualnetworkproof\u2192QAcommit thennewpinnedGUI. Currentinstalledgameunchanged."
   }
 }

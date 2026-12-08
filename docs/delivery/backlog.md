@@ -224,6 +224,8 @@ Acceptance criteria:
 
 **Checkpoint025 bounded evidence:** [Actual pending-match process proof](../qa/pending-match021-http-proof.md) and [independent audit](../qa/pending-match021-actual-independent-review.md) pass6executables/3SIGKILL/same-intent receipt-gated recovery with499/no retry. Foundation/fresh authentication evidence does not close installed-app pending, Keychain-fault, device or full variant criteria.
 
+**Checkpoint026 bounded evidence:** Third [HTTP](../qa/third-friendly020-http-independent-review.md), [native actual-fixture](../qa/third-friendly020-native-independent-review.md) and [client browser/fixture](../qa/third-friendly020-client-independent-review.md) independent QA are committed on609d5fb. Real third-native network and watched UI are distinct next gates; no whole-task/device/provider acceptance.
+
 Acceptance criteria:
 
 1. **AC1:** Repeated taps and retries cannot duplicate match settlement, transfer/contract/finance/training changes, debit or entitlement; controls show operation-specific pending/completed feedback.
@@ -354,6 +356,8 @@ Acceptance criteria:
 
 **Checkpoint025 bounded evidence:** [Actual pending-match process proof](../qa/pending-match021-http-proof.md) and [independent audit](../qa/pending-match021-actual-independent-review.md) pass6executables/3SIGKILL/same-intent receipt-gated recovery with499/no retry. Foundation/fresh authentication evidence does not close installed-app pending, Keychain-fault, device or full variant criteria.
 
+**Checkpoint026 bounded evidence:** Third [HTTP](../qa/third-friendly020-http-independent-review.md), [native actual-fixture](../qa/third-friendly020-native-independent-review.md) and [client browser/fixture](../qa/third-friendly020-client-independent-review.md) independent QA are committed on609d5fb. Real third-native network and watched UI are distinct next gates; no whole-task/device/provider acceptance.
+
 Acceptance criteria:
 
 1. **AC1:** Same seed/version/pre-match command yields the same result and final seed for Full Text and Instant; outcome is committed before replay and cannot be supplied by client.
@@ -458,6 +462,8 @@ Acceptance criteria:
 
 **Checkpoint024 bounded evidence:** [Actual native two-cycle GUI and completed-outcome restart](../qa/native-gui024-journey.md) passed on controlled source7db183c; existing paid load recovered free, final Office0/0/499/head10. Synthetic Apple; full task/device/pending-fault/provider/wider-family gates remain open.
 
+**Checkpoint026 bounded evidence:** Third [HTTP](../qa/third-friendly020-http-independent-review.md), [native actual-fixture](../qa/third-friendly020-native-independent-review.md) and [client browser/fixture](../qa/third-friendly020-client-independent-review.md) independent QA are committed on609d5fb. Real third-native network and watched UI are distinct next gates; no whole-task/device/provider acceptance.
+
 Acceptance criteria:
 
 1. **AC1:** Preview newspaper shows teams/form/expectation/fractional odds as assessment; Full Text displays confirmed XI/roles/qualitative ratings and competition/stage before explicit Start Match; Instant skips replay only by choice.
@@ -507,6 +513,8 @@ Acceptance criteria:
 
 **Checkpoint024 bounded evidence:** [Actual native two-cycle GUI and completed-outcome restart](../qa/native-gui024-journey.md) passed on controlled source7db183c; existing paid load recovered free, final Office0/0/499/head10. Synthetic Apple; full task/device/pending-fault/provider/wider-family gates remain open.
 
+**Checkpoint026 bounded evidence:** Third [HTTP](../qa/third-friendly020-http-independent-review.md), [native actual-fixture](../qa/third-friendly020-native-independent-review.md) and [client browser/fixture](../qa/third-friendly020-client-independent-review.md) independent QA are committed on609d5fb. Real third-native network and watched UI are distinct next gates; no whole-task/device/provider acceptance.
+
 Acceptance criteria:
 
 1. **AC1:** Routine Full Text and Instant show Full Time/Instant Result respectively with newspaper expanded and statistics/ratings/assistant/relevant standings optional; pale text/gold score remain readable.
@@ -525,6 +533,8 @@ Acceptance criteria:
 **Checkpoint024 bounded evidence:** [Actual native two-cycle GUI and completed-outcome restart](../qa/native-gui024-journey.md) passed on controlled source7db183c; existing paid load recovered free, final Office0/0/499/head10. Synthetic Apple; full task/device/pending-fault/provider/wider-family gates remain open.
 
 **Checkpoint025 bounded evidence:** [Actual pending-match process proof](../qa/pending-match021-http-proof.md) and [independent audit](../qa/pending-match021-actual-independent-review.md) pass6executables/3SIGKILL/same-intent receipt-gated recovery with499/no retry. Foundation/fresh authentication evidence does not close installed-app pending, Keychain-fault, device or full variant criteria.
+
+**Checkpoint026 bounded evidence:** Third [HTTP](../qa/third-friendly020-http-independent-review.md), [native actual-fixture](../qa/third-friendly020-native-independent-review.md) and [client browser/fixture](../qa/third-friendly020-client-independent-review.md) independent QA are committed on609d5fb. Real third-native network and watched UI are distinct next gates; no whole-task/device/provider acceptance.
 
 Acceptance criteria:
 
@@ -557,6 +567,8 @@ Acceptance criteria:
 **Sources:** [The_Gaffer_iOS_Game_Spec.md](../The_Gaffer_iOS_Game_Spec.md) §4; [The_Gaffer_User_Manual.md](../reference/web-2026-12-07/web/docs/The_Gaffer_User_Manual.md) League football; Pre-season; [The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md](../reference/web-2026-12-07/web/docs/The_Gaffer_Web_Product_and_Technical_Spec_v1.1.md) §§3,16.10
 
 **Checkpoint024 bounded evidence:** [Actual native two-cycle GUI and completed-outcome restart](../qa/native-gui024-journey.md) passed on controlled source7db183c; existing paid load recovered free, final Office0/0/499/head10. Synthetic Apple; full task/device/pending-fault/provider/wider-family gates remain open.
+
+**Checkpoint026 bounded evidence:** Third [HTTP](../qa/third-friendly020-http-independent-review.md), [native actual-fixture](../qa/third-friendly020-native-independent-review.md) and [client browser/fixture](../qa/third-friendly020-client-independent-review.md) independent QA are committed on609d5fb. Real third-native network and watched UI are distinct next gates; no whole-task/device/provider acceptance.
 
 Acceptance criteria:
 
