@@ -94,6 +94,16 @@ protocol LocalNativeIdentityStoring {
     func read() throws -> LocalNativeIdentityRecord?
     func write(_ next:LocalNativeIdentityRecord,expected:LocalNativeIdentityRecord?) throws
 }
+/// From the actual SecItem attempt onward, failed status/readback can never claim known no-write.
+/// Prewrite read, validation and encoding stay outside this boundary.
+enum LocalIdentityWriteVerification {
+    static func perform(next:LocalNativeIdentityRecord,attempt:()->OSStatus,readBack:()throws->LocalNativeIdentityRecord?)throws {
+        let status = attempt()
+        do {
+            guard status == errSecSuccess,try readBack() == next else {throw LocalHostFailure.identityOutcomeUnknown}
+        } catch {throw LocalHostFailure.identityOutcomeUnknown}
+    }
+}
 /// Single app-owned serialized worker is the only writer. Device-only current marker, never a game/wallet anchor.
 final class LocalKeychainNativeIdentity:LocalNativeIdentityStoring {
     private let service:String
@@ -111,12 +121,13 @@ final class LocalKeychainNativeIdentity:LocalNativeIdentityStoring {
     func write(_ next:LocalNativeIdentityRecord,expected:LocalNativeIdentityRecord?) throws {
         guard try read() == expected else { throw LocalHostFailure.identityOutcomeUnknown }
         let bytes = try next.json.encoded(maximumBytes:4096)
-        let status:OSStatus
-        if expected == nil {
-            var q = query;q[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly;q[kSecValueData as String] = bytes
-            status = SecItemAdd(q as CFDictionary,nil)
-        } else { status = SecItemUpdate(query as CFDictionary,[kSecValueData as String:bytes] as CFDictionary) }
-        guard status == errSecSuccess, try read() == next else { throw LocalHostFailure.identityOutcomeUnknown }
+        try LocalIdentityWriteVerification.perform(next:next,attempt:{
+            if expected == nil {
+                var q = query;q[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly;q[kSecValueData as String] = bytes
+                return SecItemAdd(q as CFDictionary,nil)
+            }
+            return SecItemUpdate(query as CFDictionary,[kSecValueData as String:bytes] as CFDictionary)
+        },readBack:{try self.read()})
     }
 }
 /// Immediate native transition invalidation; UI never waits on the marker worker's IO.

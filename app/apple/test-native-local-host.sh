@@ -18,6 +18,34 @@ if [[ "${1:-}" == --development-identity ]]; then
  SIMCTL_CHILD_GAFFER_LOCAL_SIMULATOR_DEVELOPMENT=1 "$DEVELOPER_DIR/usr/bin/simctl" spawn "$2" "$output/development-identity-tests"
  exit 0
 fi
+if [[ "${1:-}" == --bridge || "${1:-}" == --bridge-mapping || "${1:-}" == --bridge-marker ]]; then
+ [[ "$#" == 1 ]] || exit 2
+ core=("$apple_dir"/LocalGameEngine/*.swift "$apple_dir"/LocalGameEngine/{Compatibility,Spatial,FirstFriendly,Projection,LocalStore}/*.swift "$apple_dir"/LocalController/*.swift)
+ host=(); for name in LocalNativeIdentity LocalAppleAuthorization LocalGameStoragePolicy LocalRuleManifest LocalBridgeRequest LocalGameWebBridge LocalNativeConnection; do host+=("$apple_dir/TheGaffer/$name.swift"); done
+ "$clang" -c -target arm64-apple-macosx14.0 -isysroot "$sdk" "$apple_dir/TheGaffer/LocalProtectedOpen.c" -o "$output/protected.o"
+ "$swift" -swift-version 5 -parse-as-library -sdk "$sdk" -target arm64-apple-macosx14.0 -module-cache-path "$output/module-cache" -import-objc-header "$apple_dir/TheGaffer/LocalProtectedOpen.h" "${core[@]}" "${host[@]}" "$apple_dir/LocalHostTests/LocalBridgeTests.swift" "$output/protected.o" -o "$output/bridge-tests"
+ python3 - "$repo_dir/app/client/e2e/fixtures/local-controller-public.json" "$output/mapping-views.json" <<'PY_CAPTURE'
+import json,hashlib,sys
+raw=open(sys.argv[1],'rb').read();sha=hashlib.sha256(raw).hexdigest()
+assert sha=='f1c29931334f1873153fad52e02072ca0ea12e35e88861ece929622977e5b879'
+captured=json.loads(raw);views={}
+for case in captured['cases']:
+ kind=case['reply']['kind']
+ if kind in ('library','snapshot','advice') and kind not in views:views[kind]=case
+assert set(views)=={'library','snapshot','advice'}
+with open(sys.argv[2],'w') as target:json.dump({'source_sha256':sha,'views':views},target,separators=(',',':'),ensure_ascii=False)
+PY_CAPTURE
+ mode=all; if [[ "$1" == --bridge-mapping ]]; then mode=mapping; elif [[ "$1" == --bridge-marker ]]; then mode=marker; fi
+ "$output/bridge-tests" "$apple_dir/LocalGameEngine/Resources/next-world-v1.json" "$apple_dir/LocalGameEngine/Resources/countries-v1.json" "$repo_dir/docs/contracts/local-controller010/joint-bridge-contract.json" "$output/mapping-views.json" "$mode"
+ for destination in 'iPhoneSimulator arm64-apple-ios17.0-simulator' 'iPhoneOS arm64-apple-ios17.0'; do
+  read -r platform target <<< "$destination"
+  ios_sdk="$DEVELOPER_DIR/Platforms/$platform.platform/Developer/SDKs/$platform.sdk"
+  flags=(); if [[ "$platform" == iPhoneSimulator ]]; then flags=(-D DEBUG); fi
+  "$swift" -typecheck -swift-version 5 ${flags[@]+"${flags[@]}"} -sdk "$ios_sdk" -target "$target" -module-cache-path "$output/module-cache-$platform" -import-objc-header "$apple_dir/TheGaffer/LocalProtectedOpen.h" "${core[@]}" "${host[@]}"
+ done
+ printf '%s\n' 'PASS bridge full core/seven-host Mac14 + iOS17 DEBUGsim/Release-device SDK graph; no app/runtime acceptance'
+ exit 0
+fi
 [[ "$#" == 0 ]] || exit 2
 python3 - "$repo_dir" "$output" <<'PY'
 from pathlib import Path
