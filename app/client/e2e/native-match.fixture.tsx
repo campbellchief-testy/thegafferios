@@ -1,6 +1,7 @@
 import { createRoot } from "react-dom/client";
 import NativeApp from "../src/NativeApp";
 import fixtureData from "./fixtures/native-match-public.json";
+import navigation from "./fixtures/native-navigation-public.json";
 import "../src/game/index.css";
 import "../src/game/PlayerGame.css";
 import "../src/foundation.css";
@@ -12,11 +13,14 @@ let epoch = 3;
 let committed = ["restored", "restored-unknown"].includes(mode);
 let phase =
   mode === "restored-unknown" ? "unknown" : committed ? "confirmed" : "empty";
-const { report: match, summary, accountID } = fixtureData;
-window.localStorage.setItem(
-  `native-${accountID}-3:gaffer-lineup-1`,
-  JSON.stringify({ ...fixtureData.selection, mentality: "balanced" }),
-);
+const { report: match, summary } = fixtureData;
+const accountID =
+  mode === "navigation" ? navigation.accountID : fixtureData.accountID;
+if (mode !== "navigation")
+  window.localStorage.setItem(
+    `native-${accountID}-3:gaffer-lineup-1`,
+    JSON.stringify({ ...fixtureData.selection, mentality: "balanced" }),
+  );
 window.localStorage.setItem(
   `native-${accountID}-3:gaffer-playback-mode`,
   "full",
@@ -86,14 +90,19 @@ Object.assign(window, {
         case "resumeCareerWithoutCharge":
           return {
             ...loadStatus(),
-            career: { id: 1, version: committed ? 2 : 1 },
+            career: {
+              id: 1,
+              version: mode === "navigation" ? 2 : committed ? 2 : 1,
+            },
           };
         case "careerMatchStatus":
           return common();
         case "beginFirstFriendly": {
           if (phase !== "empty") throw new Error("existing match");
-          committed = true;
-          phase = ["unknown", "receiptfail", "compact"].includes(mode)
+          committed = mode !== "navigation";
+          phase = ["unknown", "receiptfail", "compact", "navigation"].includes(
+            mode,
+          )
             ? "unknown"
             : "confirmed";
           if (mode === "epoch") epoch = 4;
@@ -122,7 +131,11 @@ Object.assign(window, {
         case "read": {
           const path = message.path as string;
           const reads = (
-            committed ? fixtureData.after : fixtureData.before
+            mode === "navigation"
+              ? navigation.before
+              : committed
+                ? fixtureData.after
+                : fixtureData.before
           ) as Record<string, unknown>;
           let data: unknown = reads[path];
           if (path === "/commerce/catalogue")

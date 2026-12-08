@@ -3101,7 +3101,9 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
   );
   const continueStep = useMemo<ContinueStep>(
     () =>
-      nextCareerStep({
+      matchCapability && nativeMatch?.phase === "empty" && (!loadCapability || nativeLoad !== null && nativeLoad.careerID === career?.id && ["confirmed", "consumed"].includes(nativeLoad.phase)) && (!weeklyCapability || nativeWeekly?.phase === "empty") && (!decisionCapability || nativeDecision?.phase === "empty") && !summerTraining && living?.manager.status !== "unemployed" && nextFixture?.fixture_index === -4
+        ? "next-match"
+        : nextCareerStep({
         pendingOffers:
           economy?.incoming_offers.filter(
             (offer) => offer.status === "pending" && !offer.reviewed,
@@ -3123,7 +3125,7 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
         unemployed: living?.manager.status === "unemployed",
         closeSeason: summerTraining,
       }),
-    [economy, living, nextFixture, summerTraining],
+    [economy, living, nextFixture, summerTraining, matchCapability, nativeMatch?.phase, loadCapability, nativeLoad, career?.id, weeklyCapability, nativeWeekly?.phase, decisionCapability, nativeDecision?.phase],
   );
 
   function continueCareer() {
@@ -3716,6 +3718,14 @@ export default function PlayerGame({ platform }: { platform: PlayerGamePlatform 
           onContinue: () => { if (nativeWeekly.phase === "due") void processWeeklyFinances(); else void recoverNativeWeekly(nativeWeekly.canResume ? "resume" : nativeWeekly.canContinue ? "continue" : nativeWeekly.canCheckReceipt ? "check" : "status"); },
           disabled: processingWeeklyFinances,
         }
+      : matchCapability && nativeMatch && nativeMatch.phase !== "empty" && !report && !savedMatchSummary
+      ? {
+          label: nativeMatch.canResume ? "RESUME SAVED MATCH →" : nativeMatch.canContinue ? "VIEW SAVED RESULT →" : nativeMatch.canCheckReceipt ? "CHECK SAVED MATCH →" : "REFRESH SAVED MATCH STATUS →",
+          onContinue: () => void recoverNativeMatch(nativeMatch.canResume ? "resume" : nativeMatch.canContinue ? "continue" : nativeMatch.canCheckReceipt ? "check" : "status"),
+          disabled: processingMatchSubmission,
+        }
+      : matchDayStage === "none" && matchCapability && continueStep === "transfer-offers"
+      ? { label: "TRANSFER INBOX REVIEW UNAVAILABLE", onContinue: () => setStatus("Transfer inbox review is unavailable in this build."), disabled: true }
       : matchDayStage === "none"
       ? {
           label: processingPreseasonWeek
@@ -10859,7 +10869,6 @@ function Market({
   pendingCommand,
   section,
   setSection,
-  returnToOffice,
   formation,
 }: {
   decisionsOnly?: boolean;
@@ -10901,24 +10910,6 @@ function Market({
         {saving ? "Saving…" : "Shortlist"}
       </button>
     );
-  }
-  const [reviewingOffers, setReviewingOffers] = useState(false);
-  async function keepOffersOpen() {
-    if (reviewingOffers) return;
-    const offerKeys = economy.incoming_offers
-      .filter((offer) => offer.status === "pending" && !offer.reviewed)
-      .map((offer) => offer.offer_key);
-    if (offerKeys.length === 0) {
-      returnToOffice();
-      return;
-    }
-    setReviewingOffers(true);
-    const updated = await command({
-      operation: "review-offers",
-      offer_keys: offerKeys,
-    });
-    setReviewingOffers(false);
-    if (updated) returnToOffice();
   }
   const [amount, setAmount] = useState(2000000);
   const [renewalYears, setRenewalYears] = useState(3);
@@ -13083,14 +13074,8 @@ function Market({
             Review your bids together. Keeping an offer open does not approve a
             sale. Return to Offers whenever you want to decide.
           </p>
-          <button
-            disabled={reviewingOffers}
-            onClick={() => void keepOffersOpen()}
-          >
-            {reviewingOffers
-              ? "SAVING REVIEW…"
-              : "KEEP OFFERS OPEN & RETURN TO OFFICE"}
-          </button>
+          <button disabled>OFFER REVIEW UNAVAILABLE</button>
+          <p>Transfer inbox review is unavailable in this build. No offer has been accepted or reviewed.</p>
           <div className="market-grid">
             {economy.incoming_offers.map((offer) => (
               <article key={offer.offer_key}>

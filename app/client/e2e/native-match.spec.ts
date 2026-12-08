@@ -1,3 +1,10 @@
+import { readFileSync } from "node:fs";
+const navigation = JSON.parse(
+  readFileSync(
+    new URL("./fixtures/native-navigation-public.json", import.meta.url),
+    "utf8",
+  ),
+);
 import { expect, test, type Page } from "@playwright/test";
 const actions = (page: Page) =>
   page.evaluate(() =>
@@ -209,6 +216,9 @@ test("restored unknown match with empty weekly stage reaches explicit Check and 
   page,
 }) => {
   await office(page, "restored-unknown");
+  await expect(page.locator("#next-required-step-button-top")).toHaveText(
+    "CHECK SAVED MATCH →",
+  );
   await expect(
     page.getByRole("button", { name: "Check saved match", exact: true }),
   ).toBeVisible();
@@ -223,4 +233,75 @@ test("restored unknown match with empty weekly stage reaches explicit Check and 
   expect(await actions(page)).not.toContain("confirmMatchReceipt");
   expect(await actions(page)).not.toContain("beginFirstFriendly");
   expect(await actions(page)).not.toContain("beginWeeklyAccounts");
+});
+
+test("actual FIX-J02 pending offer cannot block Continue to supported firstfriendly kickoff", async ({
+  page,
+}) => {
+  expect(navigation.before["/careers/1"].career.version).toBe(2);
+  expect(
+    navigation.before["/careers/1/economy"].incoming_offers.filter(
+      (offer) =>
+        offer.status === "pending" && !("reviewed" in offer && offer.reviewed),
+    ).length,
+  ).toBeGreaterThan(0);
+  await office(page, "navigation");
+  await expect(page.locator("#next-required-step-button-top")).toHaveText(
+    "CONTINUE · PREPARE NEXT MATCH →",
+  );
+  await page.locator("#next-required-step-button-top").click();
+  await expect(
+    page.getByRole("heading", {
+      name: "Team selection & tactics",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(page.locator("#next-required-step-button-top")).toBeEnabled();
+  await expect(page.locator("#next-required-step-button-top")).toHaveText(
+    "CONTINUE · PLAY NEXT MATCH →",
+  );
+  await page.locator("#next-required-step-button-top").click();
+  await page
+    .getByRole("button", { name: "NEXT → MATCH PREVIEW", exact: true })
+    .click();
+  expect(await actions(page)).not.toContain("beginFirstFriendly");
+  await page
+    .getByRole("button", { name: "NEXT >> LINE UPS >>", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Check saved match", exact: true }),
+  ).toBeVisible();
+  expect(
+    (await actions(page)).filter((action) => action === "beginFirstFriendly"),
+  ).toHaveLength(1);
+  expect(
+    (await actions(page)).some((action) =>
+      ["beginWeeklyAccounts", "beginClubDecision", "beginCareerLoad"].includes(
+        action,
+      ),
+    ),
+  ).toBe(false);
+});
+
+test("unsupported transfer offer review stays disabled without changing pending offers", async ({
+  page,
+}) => {
+  await office(page, "navigation");
+  await page.getByRole("button", { name: "9 Market", exact: true }).click();
+  await page.getByRole("button", { name: "OFFERS", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "OFFER REVIEW UNAVAILABLE", exact: true }),
+  ).toBeDisabled();
+  await expect(
+    page.getByText(
+      "Transfer inbox review is unavailable in this build. No offer has been accepted or reviewed.",
+      { exact: true },
+    ),
+  ).toBeVisible();
+  await expect(page.locator("#next-required-step-button-top")).toHaveText(
+    "CONTINUE · PREPARE NEXT MATCH →",
+  );
+  expect(
+    (await actions(page)).some((action) => action.startsWith("begin")),
+  ).toBe(false);
 });

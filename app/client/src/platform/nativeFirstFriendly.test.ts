@@ -1,3 +1,5 @@
+import navigation from "../../e2e/fixtures/native-navigation-public.json";
+import navigationProvenance from "../../e2e/fixtures/native-navigation-public.provenance.json";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
@@ -354,5 +356,28 @@ describe("controlled public match fixture provenance", () => {
     );
     expect(publicFixture.selection).not.toHaveProperty("operation_id");
     expect(publicFixture.selection).not.toHaveProperty("fixture_index");
+  });
+});
+
+describe("actual FIX-J02 supported navigation fixture", () => {
+  it("pins initial version2 and preserves the unreviewed transfer inbox while testing kickoff only", () => {
+    const data = readFileSync(
+      new URL(
+        "../../e2e/fixtures/native-navigation-public.json",
+        import.meta.url,
+      ),
+    );
+    expect(createHash("sha256").update(data).digest("hex")).toBe(
+      navigationProvenance.fixture_sha256,
+    );
+    expect(navigation.before["/careers/1"].career.version).toBe(2);
+    expect(
+      navigation.before["/careers/1/economy"].incoming_offers.some(
+        (offer) =>
+          offer.status === "pending" &&
+          !("reviewed" in offer && offer.reviewed),
+      ),
+    ).toBe(true);
+    expect(navigation.before["/me/credits"].balance).toBe(499);
   });
 });

@@ -148,11 +148,17 @@ for (const mode of ["restored5", "restored7"]) {
     await page
       .getByRole("button", { name: "Resume saved decision", exact: true })
       .click();
-    if (mode === "restored7")
+    if (mode === "restored7") {
       await expect(
         page.getByRole("heading", { name: "Manager's office", exact: true }),
       ).toBeVisible();
-    else
+      await expect(page.locator("#next-required-step-button-top")).toHaveText(
+        "TRANSFER INBOX REVIEW UNAVAILABLE",
+      );
+      await expect(
+        page.locator("#next-required-step-button-top"),
+      ).toBeDisabled();
+    } else
       await expect(
         page.getByRole("region", { name: "Club decisions", exact: true }),
       ).toBeVisible();

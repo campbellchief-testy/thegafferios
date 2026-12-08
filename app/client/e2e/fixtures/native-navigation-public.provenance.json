@@ -1,0 +1,14 @@
+{
+  "source": "Actual signed synthetic FIX-J02 initial version2 public read models; browser bridge mocked. Tests only explicit firstfriendly intent dispatch, never server result/native admission.",
+  "source_capture": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/FIXJ02-client-public-stages.json",
+  "source_sha256": "4523571447ccb9be1ad9f2c25cca9c14010f2893741e39520d90a3649eb41852",
+  "backend_evidence": "/Users/lukecampbell/Documents/Codex/2026-12-07/using-the-work-in-the-gafferios-3/work/FIXJ02-client-stage-http-evidence.json",
+  "backend_evidence_sha256": "b3520448bea7194d8b910e275a07005e2d69f240406b63d4606550e99ce97cc1",
+  "adaptations": [
+    "Remove unrelated market catalogue of 3500 players only.",
+    "Map actual initial career/seven public models to GET routes. Pending incoming offer and reviewed flag are preserved.",
+    "Use same-capture actual499wallet; server match/weekly do not debit load credits.",
+    "Navigation variant uses actual source auto-selection and a mocked unknown begin reply; no report is generated or exposed."
+  ],
+  "fixture_sha256": "366e8dbf3ac19f468abf3c86559c5aeca11fe4629e2a0a30f9db68e323455d12"
+}

@@ -30,7 +30,7 @@
     {
       "path": "PlayerGame.tsx",
       "sha256": "c650687fed7d1d5e9c4933efabb0028c1a61dfd09a2ba6788ab4f02ed49d86d1",
-      "runtime_sha256": "9d28023fac2c04f39ac76640c04acaf8a073c014d65a391670b3ccf99a00eb15",
+      "runtime_sha256": "aaabc5f81fb900f4a65b6079bd33735b6eca86a7ad6699717094b4e2a24600bc",
       "status": "adapted",
       "adaptations": [
         "Replace module-local fetch/CSRF/document.cookie with an injected request boundary and enforce read-only routing inside the actual component even for a raw provider.",
@@ -41,7 +41,8 @@
         "NATIVE-SUCCESS-FLOW-017: only the original live explicit begin reply phase confirmed/canResume sequences one free hydration; status/check/restored journal never opens automatically and read failure offers explicit free Resume.",
         "NATIVE-FIRST-FRIENDLY-016C: only firstfriendly -4 deliberate kickoff uses typed native begin/check/confirm/free resume. Remove generic match POST and obsolete unbracketed postmatch fixture/living refreshes. Reuse source previews, LineupPreview and full report renderer after shared coherent seven-projection/current wallet hydration; recovered compact score/commentary has separate labelled UI and never becomes MatchReport. Account/epoch/mounted/hash guards discard stale completions; local report cache cannot authorize native restore.",
         "NATIVE-WEEKLY-018C: replace legacy market-tick/JavaScript UUID/409-version retry with five exact native weekly actions. Explicit postmatch Continue or restored due action only; confirmed begin has one free resume. Exact twelve-field actual weekly ledger maps to existing WeeklyFinanceResult after version-bracketed seven projections/current wallet. Weekly recovery and latest version take precedence over old match/load continuation; queue refresh is coherent/fail-closed, historical ledger is retained, decisions remain disabled. Explicit career opens clear ledger presentation/recovery selection before status so retained same-flow historical state cannot hide Save Room recovery.",
-        "NATIVE-DECISION-018C: intercept only owned expired senior renew/release and three explicit academy reviews through strict native five-action Decision capability. Reuse source offer/fee/counteroffer/queue controls; actual fixed17 outcome and coherent seven-projection/current wallet resume updates queues and final Office. No retry/version substitution or generic POST unlock; latest Decision checkpoints precede older weekly/match/load stages. Explicit career opens clear Decision presentation; canceled/stale replies retain safe explicit recovery."
+        "NATIVE-DECISION-018C: intercept only owned expired senior renew/release and three explicit academy reviews through strict native five-action Decision capability. Reuse source offer/fee/counteroffer/queue controls; actual fixed17 outcome and coherent seven-projection/current wallet resume updates queues and final Office. No retry/version substitution or generic POST unlock; latest Decision checkpoints precede older weekly/match/load stages. Explicit career opens clear Decision presentation; canceled/stale replies retain safe explicit recovery.",
+        "Native firstfriendly navigation: when that capability is empty, load is confirmed/consumed, later-family stages are empty and actual next fixture is -4, source Continue prepares the real team/match instead of requiring unsupported transfer-inbox review. Pending Decision/weekly/match recovery remains first. Disable/remove generic offer-review handler without marking any offer reviewed or accepted. Outside that supported path, native Continue labels unavailable transfer review rather than forcing the disabled review screen."
       ]
     },
     {
