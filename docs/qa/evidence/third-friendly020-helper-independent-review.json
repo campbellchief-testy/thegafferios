@@ -1,0 +1,33 @@
+{
+  "status": "PASS: unwired pure helper only",
+  "candidate_base": "13be5b88c68508971955ac5f4587f9fe91d30168",
+  "checkout": "/Users/lukecampbell/.codex/worktrees/gaffer-thirdfriendly020/thegafferweb",
+  "files_before_and_after": {
+    "web/backend/app/Domain/Football/Match/FriendlyReportIdentity.php": "a5042dba14b9e062f8e31dce8a4cd850612c9b96ad715ddd1217d9dd05747331",
+    "web/backend/tests/Unit/Domain/Football/Match/FriendlyReportIdentityTest.php": "60d3e95b3ff2d9491232c1aa2be5eb3c73d4c248f352b8912991058609072ff6",
+    "web/contracts/friendly-report-identity-vectors.json": "b6611bd2400531ab82d255025713ec00cb5b417300faea18fd729dae90a8809a",
+    "web/docs/runbooks/third-friendly-report-identity.md": "f59ea712b60ea661e6ff7afe6b2939cbf01c1c0675442c9e1145dd0a04466184"
+  },
+  "independent_execution": {
+    "command": "php vendor/bin/phpunit --do-not-cache-result tests/Unit/Domain/Football/Match/FriendlyReportIdentityTest.php tests/Unit/Domain/Football/Match/MatchReportIdentityTest.php",
+    "cwd": "/Users/lukecampbell/.codex/worktrees/gaffer-thirdfriendly020/thegafferweb/web/backend",
+    "tests": 55,
+    "assertions": 102,
+    "exit_code": 0,
+    "duration_ms": 11
+  },
+  "independent_preimages": [
+    "first-friendly",
+    "second-friendly",
+    "third-friendly"
+  ],
+  "old_two_case_objects": "exactly preserved against baseline",
+  "production_usage": "rg app finds projectThird declaration only; actual valid third rejection tested for existing project",
+  "limits": [
+    "Synthetic golden, no simulation",
+    "Supplied-state consistency only; replacement state may produce another valid identity",
+    "No ownership, original-row, sequencing or native acknowledgement proof",
+    "No route/writer/schema/client/native integration or runtime acceptance"
+  ],
+  "incidental_search_correction": "First app callsite search used repository-relative path from backend cwd and failed; corrected rg app completed with declaration only; focused tests unaffected"
+}
