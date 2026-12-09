@@ -1,0 +1,41 @@
+$ /opt/homebrew/bin/php -d memory_limit=512M <independent-copy>/app/apple/LocalCPUCompetition020/capture-cpu-competition-days.php --oracle-root=<php-reference> --verify
+exit=0; seconds=10.865
+stdout:
+{"result":"verified","sha256":"df127eacc082736be50036cfce2553b690ab3955d88c9416cfca732fb0bb8e8b","bytes":60279799,"cases":[{"id":"fresh-no-played-ensure-repeat","steps":2},{"id":"genuine-home-full-managed-cutoff","steps":1},{"id":"genuine-away-declared-shuffled-subset-repeat","steps":2},{"id":"explicit-parameter-differs-world-human","steps":1},{"id":"played-zero-eligible-retains-active-and-ranks","steps":1},{"id":"watchable-finals-vs-unwatchable-knockouts","steps":1},{"id":"managed-emergency-eligibility-fitness","steps":1},{"id":"unmanaged-human-insufficient-source-partial-native-rollback","steps":1},{"id":"unmanaged-actual-full-two-matchdays","steps":2},{"id":"unmanaged-original-order-and-source-absences","steps":2},{"id":"unmanaged-no-league-nil-no-ranking","steps":1},{"id":"managed-advance-after-fixed-candidate-loop","steps":2}],"steps":17,"actual_human_errors":1,"observed_played_matches":176,"admission":{"bytes":60279799,"captured_frame_helper":{"helper_sha256":"4da12b9e3330a27b55a897976dac3bcf76a3d4279844a513cfa6b5fc67f5aa1f","python_executable":"\/opt\/homebrew\/Cellar\/python@3.14\/3.14.7\/Frameworks\/Python.framework\/Versions\/3.14\/bin\/python3.14","python_sha256":"87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634","python_version":"3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]"},"case_frames":[{"bytes":8457079,"file":"case-000.json","id":"fresh-no-played-ensure-repeat"},{"bytes":6357521,"file":"case-001.json","id":"genuine-home-full-managed-cutoff"},{"bytes":8783833,"file":"case-002.json","id":"genuine-away-declared-shuffled-subset-repeat"},{"bytes":5308978,"file":"case-003.json","id":"explicit-parameter-differs-world-human"},{"bytes":5244631,"file":"case-004.json","id":"played-zero-eligible-retains-active-and-ranks"},{"bytes":5308048,"file":"case-005.json","id":"watchable-finals-vs-unwatchable-knockouts"},{"bytes":5345830,"file":"case-006.json","id":"managed-emergency-eligibility-fitness"},{"bytes":5245824,"file":"case-007.json","id":"unmanaged-human-insufficient-source-partial-native-rollback"},{"bytes":8824984,"file":"case-008.json","id":"unmanaged-actual-full-two-matchdays"},{"bytes":8163080,"file":"case-009.json","id":"unmanaged-original-order-and-source-absences"},{"bytes":5229053,"file":"case-010.json","id":"unmanaged-no-league-nil-no-ranking"},{"bytes":8867333,"file":"case-011.json","id":"managed-advance-after-fixed-candidate-loop"}],"cases":12,"contexts_bytes":11879058,"fixture_sha256":"df127eacc082736be50036cfce2553b690ab3955d88c9416cfca732fb0bb8e8b","frame_helper":{"helper_sha256":"4da12b9e3330a27b55a897976dac3bcf76a3d4279844a513cfa6b5fc67f5aa1f","python_executable":"\/opt\/homebrew\/Cellar\/python@3.14\/3.14.7\/Frameworks\/Python.framework\/Versions\/3.14\/bin\/python3.14","python_sha256":"87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634","python_version":"3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]"},"max_case_bytes":8867333,"steps":17},"peak_memory_bytes":157122560}
+
+stderr:
+
+$ /opt/homebrew/bin/php -d memory_limit=512M <independent-copy>/app/apple/LocalCPUCompetition020/capture-cpu-competition-days.php --oracle-root=<php-reference> --output=<qa-workspace>/fresh.json
+exit=0; seconds=10.805
+stdout:
+{"result":"captured","sha256":"df127eacc082736be50036cfce2553b690ab3955d88c9416cfca732fb0bb8e8b","bytes":60279799,"cases":[{"id":"fresh-no-played-ensure-repeat","steps":2},{"id":"genuine-home-full-managed-cutoff","steps":1},{"id":"genuine-away-declared-shuffled-subset-repeat","steps":2},{"id":"explicit-parameter-differs-world-human","steps":1},{"id":"played-zero-eligible-retains-active-and-ranks","steps":1},{"id":"watchable-finals-vs-unwatchable-knockouts","steps":1},{"id":"managed-emergency-eligibility-fitness","steps":1},{"id":"unmanaged-human-insufficient-source-partial-native-rollback","steps":1},{"id":"unmanaged-actual-full-two-matchdays","steps":2},{"id":"unmanaged-original-order-and-source-absences","steps":2},{"id":"unmanaged-no-league-nil-no-ranking","steps":1},{"id":"managed-advance-after-fixed-candidate-loop","steps":2}],"steps":17,"actual_human_errors":1,"observed_played_matches":176,"admission":{"bytes":60279799,"captured_frame_helper":{"helper_sha256":"4da12b9e3330a27b55a897976dac3bcf76a3d4279844a513cfa6b5fc67f5aa1f","python_executable":"\/opt\/homebrew\/Cellar\/python@3.14\/3.14.7\/Frameworks\/Python.framework\/Versions\/3.14\/bin\/python3.14","python_sha256":"87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634","python_version":"3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]"},"case_frames":[{"bytes":8457079,"file":"case-000.json","id":"fresh-no-played-ensure-repeat"},{"bytes":6357521,"file":"case-001.json","id":"genuine-home-full-managed-cutoff"},{"bytes":8783833,"file":"case-002.json","id":"genuine-away-declared-shuffled-subset-repeat"},{"bytes":5308978,"file":"case-003.json","id":"explicit-parameter-differs-world-human"},{"bytes":5244631,"file":"case-004.json","id":"played-zero-eligible-retains-active-and-ranks"},{"bytes":5308048,"file":"case-005.json","id":"watchable-finals-vs-unwatchable-knockouts"},{"bytes":5345830,"file":"case-006.json","id":"managed-emergency-eligibility-fitness"},{"bytes":5245824,"file":"case-007.json","id":"unmanaged-human-insufficient-source-partial-native-rollback"},{"bytes":8824984,"file":"case-008.json","id":"unmanaged-actual-full-two-matchdays"},{"bytes":8163080,"file":"case-009.json","id":"unmanaged-original-order-and-source-absences"},{"bytes":5229053,"file":"case-010.json","id":"unmanaged-no-league-nil-no-ranking"},{"bytes":8867333,"file":"case-011.json","id":"managed-advance-after-fixed-candidate-loop"}],"cases":12,"contexts_bytes":11879058,"fixture_sha256":"df127eacc082736be50036cfce2553b690ab3955d88c9416cfca732fb0bb8e8b","frame_helper":{"helper_sha256":"4da12b9e3330a27b55a897976dac3bcf76a3d4279844a513cfa6b5fc67f5aa1f","python_executable":"\/opt\/homebrew\/Cellar\/python@3.14\/3.14.7\/Frameworks\/Python.framework\/Versions\/3.14\/bin\/python3.14","python_sha256":"87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634","python_version":"3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]"},"max_case_bytes":8867333,"steps":17},"peak_memory_bytes":157122560}
+
+stderr:
+
+$ /opt/homebrew/bin/php -d memory_limit=512M <independent-copy>/app/apple/LocalCPUCompetition020/capture-cpu-competition-days.php --oracle-root=<php-reference> --verify --output=<qa-workspace>/unchanged.json
+exit=1; seconds=11.137
+stdout:
+
+stderr:
+RuntimeException: Actual CPU oracle mismatch; original nonwriting.
+
+$ /opt/homebrew/bin/php -d memory_limit=256M <independent-copy>/app/apple/LocalCPUCompetition020/capture-cpu-competition-days.php --oracle-root=<php-reference> --output=<qa-workspace>/unchanged.json
+exit=1; seconds=0.055
+stdout:
+
+stderr:
+RuntimeException: Requires64bit PHP512M.
+
+$ /opt/homebrew/bin/php -d memory_limit=512M <independent-copy>/app/apple/LocalCPUCompetition020/capture-cpu-competition-days.php --oracle-root=<php-reference> --output=<qa-workspace>/unchanged.json
+exit=1; seconds=2.117
+stdout:
+
+stderr:
+RuntimeException: Protected selected input changed: fixtures/local-world002/worldfactory-v1.json
+
+$ /opt/homebrew/bin/php -d memory_limit=512M <independent-copy>/app/apple/LocalCPUCompetition020/capture-cpu-competition-days.php --oracle-root=<qa-workspace>/wrong-root --output=<qa-workspace>/unchanged.json
+exit=1; seconds=0.043
+stdout:
+
+stderr:
+RuntimeException: Immutable source inspection failed.

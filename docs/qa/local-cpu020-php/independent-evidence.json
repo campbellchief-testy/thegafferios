@@ -1,0 +1,398 @@
+{
+  "verdict": "PASS independent PHP oracle/tool/helper slice; Swift parity remains separate",
+  "candidate_sha256": "c683c6e0dc59d76c8513967398b1a2c6954fd6430d998c235ae5194ba7205e04",
+  "source_commits": {
+    "actor": "9650c1d7a9f47e1fd298d590e318302035a7069f",
+    "main": "622c2a6d6a9d8610a9ceeca6e6c925bbdd0e5699"
+  },
+  "static_source_files7": {
+    "app/apple/LocalCPUCompetition020/LocalCPUCompetitionDays.swift": {
+      "sha256": "ff9294125d3da4466792fc197369754f718f522df91e4245b5ca8f11c012a8cc",
+      "bytes": 10102
+    },
+    "app/apple/LocalCPUCompetition020/CPUCompetitionDayTests.swift": {
+      "sha256": "0579ada12187165cd7df4f9119b80b9d1af361fab350da1a4a827fd85d72a475",
+      "bytes": 19135
+    },
+    "app/apple/LocalCPUCompetition020/README.md": {
+      "sha256": "9cfe2c4d195f58cc4c112ee762fe18e438bdcd831588ac45e1ed322e4c1452f8",
+      "bytes": 10339
+    },
+    "app/apple/LocalCPUCompetition020/capture-cpu-competition-days.php": {
+      "sha256": "bb4154b2e0fcb8c075d8584c44e30552eb2b16d7cfb7aac4a9acee60c15fbc3f",
+      "bytes": 100602
+    },
+    "app/apple/LocalCPUCompetition020/cpu-competition-days-oracle.json": {
+      "sha256": "df127eacc082736be50036cfce2553b690ab3955d88c9416cfca732fb0bb8e8b",
+      "bytes": 60279799
+    },
+    "app/apple/LocalCPUCompetition020/cpu-competition-frames.py": {
+      "sha256": "4da12b9e3330a27b55a897976dac3bcf76a3d4279844a513cfa6b5fc67f5aa1f",
+      "bytes": 8159
+    },
+    "app/apple/test-native-local-cpu-competition-days.sh": {
+      "sha256": "057194f16f751e9c1178a40b049bf774cdd83f06435f44c82b9f0fc788d975a1",
+      "bytes": 1392
+    }
+  },
+  "accepted_PHP_scope4": [
+    "app/apple/LocalCPUCompetition020/capture-cpu-competition-days.php",
+    "app/apple/LocalCPUCompetition020/cpu-competition-frames.py",
+    "app/apple/LocalCPUCompetition020/cpu-competition-days-oracle.json",
+    "app/apple/LocalCPUCompetition020/README.md"
+  ],
+  "copied_unique_inputs": 545,
+  "protected_inputs": 538,
+  "total_declared_Swift_graph": 45,
+  "actual_php_source_pins": {
+    "web/backend/app/Domain/Football/ClubColourResolver.php": "4ea745dd31c919d62cc036eae1d0212761e701f7cb5f59078ca490d98d64a1da",
+    "web/backend/app/Domain/Football/ClubRecords.php": "6fd1c23d14bd038f4d06287cd6323ac3942ce7d5a541ffdf3fbd9d9903ff534f",
+    "web/backend/app/Domain/Football/ContractClock.php": "8d416e7e82957a89454689c5222ecfc1ee494f2b0c535a67c197cebf29fa6551",
+    "web/backend/app/Domain/Football/CupScheduler.php": "abaaa63d45d634bd2dfe97e1942fb5378e5efb1b52f39f7150a508ef4d156b68",
+    "web/backend/app/Domain/Football/EuropeanCompetitionScheduler.php": "e2205f20ebe99ad556fa6434516eba667ab6dbcd5f3360661c374df66bac740d",
+    "web/backend/app/Domain/Football/FormationRoles.php": "69376ffefde50c8fb9d6fce60429b9cc85c6f98e36c9d7d160a544392d68a037",
+    "web/backend/app/Domain/Football/HumanSquad.php": "fce0c6d55f8d90e9feffea06896d0096e7f1ba937299af15ba540397ab816668",
+    "web/backend/app/Domain/Football/InternationalDuty.php": "2a333bab3c7d0b17b4d310a75a374787d1271982126a4afc706a3a2e806fa127",
+    "web/backend/app/Domain/Football/Journeyman.php": "7604097ed09819bfa892647823de43a0714b3d62ddd88233bfe8f42a8307401c",
+    "web/backend/app/Domain/Football/LeagueTableRanking.php": "a83ce50c651d7d993a8b294409535a964a5c33c8ba1696b70a5dfee44a04df6f",
+    "web/backend/app/Domain/Football/LineupValidator.php": "4a657d646319b7fb91b4e33f38afba3d08414ccba27a39ce399ce922a0943574",
+    "web/backend/app/Domain/Football/Match/AttemptOutcome.php": "96ce1933e4b01f8c07a4a28370610b77942e0b514635daa101b5e97c3167b552",
+    "web/backend/app/Domain/Football/Match/AttemptResolver.php": "a7c0a99e15b1e73a47d1259abf7c103a82ab55eede36317f19a18379d51490cc",
+    "web/backend/app/Domain/Football/Match/ContestResolver.php": "e4392fd440ff7a42d87c7520c7dd6944370bdb9efd809013313d4c5cee631c44",
+    "web/backend/app/Domain/Football/Match/GoalPatternResolver.php": "9adf6f9cfe8178f323b8c7cb9ec1624f8a11ae428a43c2c81819b8939c4fabd7",
+    "web/backend/app/Domain/Football/Match/GoalType.php": "6ae325932200583edbc295bb7a7300a9c7f09ae122c2cc39a3c78a4cc63f231f",
+    "web/backend/app/Domain/Football/Match/MatchSimulator.php": "b87b9d7a376d9bcd08dc714f4dd16e255a1e1fa2cb409ae80405dbea5692e930",
+    "web/backend/app/Domain/Football/MatchEngine.php": "95b82ddc362a0282f28f8bbac3ed5284261bd71b73677b53279c360eb137cf4c",
+    "web/backend/app/Domain/Football/PlayerAttributes.php": "5fd45fdeec1aed3dd98be13692923ffc1fb15e8b711d58c540646ffe63f3235c",
+    "web/backend/app/Domain/Football/PlayerInfluence.php": "c1b85c23936755579184606e8e91f1a2841a23f74a1b8d9a87475de52cfcb35c",
+    "web/backend/app/Domain/Football/PlayerMatchRating.php": "7e1404e8d7baaeea4e98d250f06b16aca6cb5c988988946327e2c6395dc24e91",
+    "web/backend/app/Domain/Football/PlayerProficiency.php": "09cd170236d95eb42c53671cc6c6b82192096fcd585c7f725572c9240cbd590d",
+    "web/backend/app/Domain/Football/PlayerSkill.php": "0f2ada1362b30e894a849360e5cf9e56ef87a3d4e9a5e0c1e148e30a42eb5c2c",
+    "web/backend/app/Domain/Football/PlayerSkillProfile.php": "35a84d84a660905a67e084049eb19b82ff409f961436137f78a2f204e70ade08",
+    "web/backend/app/Domain/Football/PlayerWage.php": "61ad1f8ee5773fc08d3d9d8dc7fb05e3fd33e4a5009d848fb9a0f1ca94203a23",
+    "web/backend/app/Domain/Football/Position.php": "8d48907bd7c379c37fa915f37fece98855698b9382bf506dedeeec2073601444",
+    "web/backend/app/Domain/Football/PositionSuitability.php": "416e9a4f3c072a77daf9297f2dec5e3e7c7c4cf49fc5bd110754748b0de56321",
+    "web/backend/app/Domain/Football/PreferredFoot.php": "76f6ca946f5cc1fb1446ef012cd5cf045fb2a635fd13468529d987ba8f73141f",
+    "web/backend/app/Domain/Football/SeasonEngine.php": "e52cffff0ed3fcd1c3fc215048c725f6978a81409918fda67bac5beccdadfbd8",
+    "web/backend/app/Domain/Football/SeededRandom.php": "077744ccf94c7574e382305506dde2de770b3e01eb5cb3c72c591d59302cb6b8",
+    "web/backend/app/Domain/Football/SquadConfidence.php": "0b509e4fc7dfeef461b63d6680d6b9884b6c061f531620ced29ee385627b1137",
+    "web/backend/app/Domain/Football/TeamStrengthCalculator.php": "1e4d23b941eb54901d0748a574183cce46e80f75037807b8f1dfeaba2c424355",
+    "web/backend/app/Domain/Football/TeamTactics.php": "03bb693c3eb02e665928a9c590f64293bdb8cf9693edc22fe1d99de81c0ab7a3",
+    "web/backend/app/Domain/Football/TwoLegTie.php": "f156d27092ce9b8b3dc7f2b28aed7eb7ba85beafa23c69a4f11a7b34c9c6ae65",
+    "web/backend/app/Domain/Football/WunderKid.php": "a0c9ee8b77a70aab58644a650d66ddb4c0f29d12f7c98f527f6a6c7101e95485",
+    "web/backend/app/Infrastructure/Persistence/SnapshotCodec.php": "7a2caa705e848f9a62ea4e74d66dd456af69d81dff34660d64ca89ae25d53d99",
+    "web/backend/resources/game-data/next-world-v1.json": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d"
+  },
+  "actual_included_php_pins": {
+    "web/backend/app/Domain/Football/ClubColourResolver.php": "4ea745dd31c919d62cc036eae1d0212761e701f7cb5f59078ca490d98d64a1da",
+    "web/backend/app/Domain/Football/ClubRecords.php": "6fd1c23d14bd038f4d06287cd6323ac3942ce7d5a541ffdf3fbd9d9903ff534f",
+    "web/backend/app/Domain/Football/ContractClock.php": "8d416e7e82957a89454689c5222ecfc1ee494f2b0c535a67c197cebf29fa6551",
+    "web/backend/app/Domain/Football/CupScheduler.php": "abaaa63d45d634bd2dfe97e1942fb5378e5efb1b52f39f7150a508ef4d156b68",
+    "web/backend/app/Domain/Football/EuropeanCompetitionScheduler.php": "e2205f20ebe99ad556fa6434516eba667ab6dbcd5f3360661c374df66bac740d",
+    "web/backend/app/Domain/Football/FormationRoles.php": "69376ffefde50c8fb9d6fce60429b9cc85c6f98e36c9d7d160a544392d68a037",
+    "web/backend/app/Domain/Football/HumanSquad.php": "fce0c6d55f8d90e9feffea06896d0096e7f1ba937299af15ba540397ab816668",
+    "web/backend/app/Domain/Football/InternationalDuty.php": "2a333bab3c7d0b17b4d310a75a374787d1271982126a4afc706a3a2e806fa127",
+    "web/backend/app/Domain/Football/Journeyman.php": "7604097ed09819bfa892647823de43a0714b3d62ddd88233bfe8f42a8307401c",
+    "web/backend/app/Domain/Football/LeagueTableRanking.php": "a83ce50c651d7d993a8b294409535a964a5c33c8ba1696b70a5dfee44a04df6f",
+    "web/backend/app/Domain/Football/LineupValidator.php": "4a657d646319b7fb91b4e33f38afba3d08414ccba27a39ce399ce922a0943574",
+    "web/backend/app/Domain/Football/Match/AttemptOutcome.php": "96ce1933e4b01f8c07a4a28370610b77942e0b514635daa101b5e97c3167b552",
+    "web/backend/app/Domain/Football/Match/AttemptResolver.php": "a7c0a99e15b1e73a47d1259abf7c103a82ab55eede36317f19a18379d51490cc",
+    "web/backend/app/Domain/Football/Match/ContestResolver.php": "e4392fd440ff7a42d87c7520c7dd6944370bdb9efd809013313d4c5cee631c44",
+    "web/backend/app/Domain/Football/Match/GoalPatternResolver.php": "9adf6f9cfe8178f323b8c7cb9ec1624f8a11ae428a43c2c81819b8939c4fabd7",
+    "web/backend/app/Domain/Football/Match/GoalType.php": "6ae325932200583edbc295bb7a7300a9c7f09ae122c2cc39a3c78a4cc63f231f",
+    "web/backend/app/Domain/Football/Match/MatchSimulator.php": "b87b9d7a376d9bcd08dc714f4dd16e255a1e1fa2cb409ae80405dbea5692e930",
+    "web/backend/app/Domain/Football/MatchEngine.php": "95b82ddc362a0282f28f8bbac3ed5284261bd71b73677b53279c360eb137cf4c",
+    "web/backend/app/Domain/Football/PlayerAttributes.php": "5fd45fdeec1aed3dd98be13692923ffc1fb15e8b711d58c540646ffe63f3235c",
+    "web/backend/app/Domain/Football/PlayerInfluence.php": "c1b85c23936755579184606e8e91f1a2841a23f74a1b8d9a87475de52cfcb35c",
+    "web/backend/app/Domain/Football/PlayerMatchRating.php": "7e1404e8d7baaeea4e98d250f06b16aca6cb5c988988946327e2c6395dc24e91",
+    "web/backend/app/Domain/Football/PlayerProficiency.php": "09cd170236d95eb42c53671cc6c6b82192096fcd585c7f725572c9240cbd590d",
+    "web/backend/app/Domain/Football/PlayerSkill.php": "0f2ada1362b30e894a849360e5cf9e56ef87a3d4e9a5e0c1e148e30a42eb5c2c",
+    "web/backend/app/Domain/Football/PlayerSkillProfile.php": "35a84d84a660905a67e084049eb19b82ff409f961436137f78a2f204e70ade08",
+    "web/backend/app/Domain/Football/PlayerWage.php": "61ad1f8ee5773fc08d3d9d8dc7fb05e3fd33e4a5009d848fb9a0f1ca94203a23",
+    "web/backend/app/Domain/Football/Position.php": "8d48907bd7c379c37fa915f37fece98855698b9382bf506dedeeec2073601444",
+    "web/backend/app/Domain/Football/PositionSuitability.php": "416e9a4f3c072a77daf9297f2dec5e3e7c7c4cf49fc5bd110754748b0de56321",
+    "web/backend/app/Domain/Football/PreferredFoot.php": "76f6ca946f5cc1fb1446ef012cd5cf045fb2a635fd13468529d987ba8f73141f",
+    "web/backend/app/Domain/Football/SeasonEngine.php": "e52cffff0ed3fcd1c3fc215048c725f6978a81409918fda67bac5beccdadfbd8",
+    "web/backend/app/Domain/Football/SeededRandom.php": "077744ccf94c7574e382305506dde2de770b3e01eb5cb3c72c591d59302cb6b8",
+    "web/backend/app/Domain/Football/SquadConfidence.php": "0b509e4fc7dfeef461b63d6680d6b9884b6c061f531620ced29ee385627b1137",
+    "web/backend/app/Domain/Football/TeamStrengthCalculator.php": "1e4d23b941eb54901d0748a574183cce46e80f75037807b8f1dfeaba2c424355",
+    "web/backend/app/Domain/Football/TeamTactics.php": "03bb693c3eb02e665928a9c590f64293bdb8cf9693edc22fe1d99de81c0ab7a3",
+    "web/backend/app/Domain/Football/WunderKid.php": "a0c9ee8b77a70aab58644a650d66ddb4c0f29d12f7c98f527f6a6c7101e95485",
+    "web/backend/app/Infrastructure/Persistence/SnapshotCodec.php": "7a2caa705e848f9a62ea4e74d66dd456af69d81dff34660d64ca89ae25d53d99",
+    "web/backend/vendor/autoload.php": "a820b0d81dc923ed8bc8e500313823dfc58de7b299a301a5109a59eab3249092",
+    "web/backend/vendor/composer/ClassLoader.php": "d4b2313e562edf942838ec316d983c1a3459ca67da3e5658e861200b0b3693c2",
+    "web/backend/vendor/composer/autoload_real.php": "b8ef647e3d64a1b9771333f47ae36781ebd82cd8bd56723206536d6efaffab1b",
+    "web/backend/vendor/composer/autoload_static.php": "c418d4be726d4edc9dc546352e47aa480a779888a01e7188a389036f55980e53",
+    "web/backend/vendor/composer/platform_check.php": "e27d0448a8c585a967dae8446998752d3402949c13373163b72c2fcfe8a0dc26",
+    "web/backend/vendor/fakerphp/faker/src/Faker/Factory.php": "fed3e4ca2896ea96325d52b956a49894b982618d091dba4dd8761b9b5fa9cb7f",
+    "web/backend/vendor/laravel/agent-detector/src/AgentDetector.php": "819a91bb326b0016949c8d52ea287b6c24c768ccf6750b83a6bf6a559b73ed6f",
+    "web/backend/vendor/laravel/agent-detector/src/AgentResult.php": "b794d5fff74f377267e6bd837dca658171d8a213065e48df46c54989793eb18f",
+    "web/backend/vendor/laravel/agent-detector/src/KnownAgent.php": "9bd8754408ddf3e2f1b18e2a35382e6be13c76d0dcc2f484b74144e0a9ab801f",
+    "web/backend/vendor/laravel/agent-detector/src/functions.php": "06010f8a2e899b15dd9de998d7d663752c92ae8af35dc363a0c82ff4f98d8ef5",
+    "web/backend/vendor/laravel/framework/src/Illuminate/Collections/functions.php": "8308c0ddc8e20ec2fd6c362632aa4548612135932e255de6837cf30749ee55a8",
+    "web/backend/vendor/laravel/framework/src/Illuminate/Collections/helpers.php": "0ab3c32b59702c826377fa2af8246cc11c803f7f69f86c41bfe84ab8fb86a8df",
+    "web/backend/vendor/laravel/framework/src/Illuminate/Events/functions.php": "a92f9ce9127248e29cb81564de57d9ca664a7fd7beecd460d04dbe9ec32c604f",
+    "web/backend/vendor/laravel/framework/src/Illuminate/Filesystem/functions.php": "b73728cc75efbf6254ae79b77ecead9722b85f11abf07b33c5886e6169aec282",
+    "web/backend/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php": "84a94be4f68fd0f749a87f05a7cb1b78ddc07c7d2121b56c6f05ff6ef80d34c6",
+    "web/backend/vendor/laravel/framework/src/Illuminate/Log/functions.php": "9e7bd52e145e686ab716fceea81534f81528e339b48c498c8212006779c286da",
+    "web/backend/vendor/laravel/framework/src/Illuminate/Reflection/helpers.php": "8d043507570c8113b9f890bcb7ecb3573958d7a6083e48138e7b137bd8a41702",
+    "web/backend/vendor/laravel/framework/src/Illuminate/Support/functions.php": "b6a47fc9a456de45868b5dc445706b438c1b98a0620b7bbd57e103b96e28b165",
+    "web/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php": "cf16ec9f74ecbde2bb64a7c4a93e87372f72c9c58daa117998eff4dc42c77fe6",
+    "web/backend/vendor/laravel/pao/src/Autoload.php": "d78f34ff32e5ec3eaedacc22f5dec976d3333f264f48a84bae1d591394cc8af8",
+    "web/backend/vendor/laravel/pao/src/Execution.php": "59cc6d800bd468d1ff3e3a48b9430a696c899bb401854433439daecbe34f2cc6",
+    "web/backend/vendor/laravel/prompts/src/helpers.php": "7ccc2f3fa7d8d3f8504785839a762028768775a492612a1c88a2f2a72e422e08",
+    "web/backend/vendor/mockery/mockery/library/Mockery.php": "a415a7ab010bfdbf5947ff168724d5bc13b6dd38c0ed78162af56090928630b1",
+    "web/backend/vendor/mockery/mockery/library/helpers.php": "382257db35ce97e1b135a056e790e8ca68feb98710b15984479a47a2d961c929",
+    "web/backend/vendor/myclabs/deep-copy/src/DeepCopy/deep_copy.php": "83a2f8c4b6e65d0c6c658a60614859a62faccc0f11f014c5ad609ba7d1fcebc2",
+    "web/backend/vendor/nunomaduro/collision/src/Adapters/Phpunit/Autoload.php": "2b94063d75f6b7e4f0e46319d6a0d478df2be33ee3567c69fb91f17f15d802df",
+    "web/backend/vendor/nunomaduro/collision/src/Adapters/Phpunit/Subscribers/EnsurePrinterIsRegisteredSubscriber.php": "b6043a98311f39778ed6ccb29c24a3dc0f8c2a5a1f0d824e5ddceeb99c0b7044",
+    "web/backend/vendor/nunomaduro/termwind/src/Functions.php": "211730f0c2316e6eed107a9523efcf48da5b3413431899947c7c22bfbc3b538f",
+    "web/backend/vendor/phpstan/phpstan/bootstrap.php": "7e685476f4b179a3b113e8dc5e1f72456f65ec7b770514128eb3d06008e772b7",
+    "web/backend/vendor/phpunit/phpunit/src/Event/Events/Application/StartedSubscriber.php": "706acf4dd0d16ae48af8954fa76bcea611810c6c4640439667fa4096ffcbbf22",
+    "web/backend/vendor/phpunit/phpunit/src/Event/Subscriber.php": "27bd32ca16646631410a83d8f3225580fe58b10e2fd372d44d68fb9813ba7144",
+    "web/backend/vendor/phpunit/phpunit/src/Framework/Assert/Functions.php": "146c817cdf50160211c84a0c37e0d2ee920eafe6a79148c460cfeecda1aabd94",
+    "web/backend/vendor/phpunit/phpunit/src/Runner/Version.php": "0214ff90a32a8f10acb5b6b721d901124ffdca92de8635b9c59585a78e613e20",
+    "web/backend/vendor/psy/psysh/src/functions.php": "832ef9e9db50daea72597825b6b59327dd72b63da6e0146a2346a48915dbdab6",
+    "web/backend/vendor/ramsey/uuid/src/functions.php": "ca402a0577a7b3235e22fbc2bd6d6d5282900b039debb13a9f9400390668f45e",
+    "web/backend/vendor/sebastian/version/src/Version.php": "baab7ea761972d78fde6fbe1a42220c812fa55b7784a81b10edbca8a8ed8ffc5",
+    "web/backend/vendor/stripe/stripe-php/lib/version_check.php": "f4db2f7e7835705771226824f406248b48fd5a4c4604867c741ef7ead799a792",
+    "web/backend/vendor/symfony/clock/Resources/now.php": "26423cefde6ed92b0e0d5476a890f91c199546fc23b7c07f6c252c8c8f74934a",
+    "web/backend/vendor/symfony/deprecation-contracts/function.php": "7b613b9e9473ab25c57052225446644319d4cfc18fb757921d827c278feadeb1",
+    "web/backend/vendor/symfony/polyfill-ctype/bootstrap.php": "df3a3ec4b85eb857e59297b6dd6b95245bc30bdb725bf947b20a819256abe052",
+    "web/backend/vendor/symfony/polyfill-ctype/bootstrap80.php": "70d2aefe3acf588d9bb58fe5935272a486a0fbcdd8d2a443fe82a453703aba7c",
+    "web/backend/vendor/symfony/polyfill-intl-grapheme/bootstrap.php": "0ac063f8cb8b106853b2019d0c68b0f1a0b8375c70c30bf30fa84a58c1baf7dc",
+    "web/backend/vendor/symfony/polyfill-intl-grapheme/bootstrap80.php": "43545654fa702221600261758f0190b8476a94bfdb4c11dfa6902b309b589714",
+    "web/backend/vendor/symfony/polyfill-intl-idn/bootstrap.php": "d1c848be8e40cd932b4c417062a06e344aebe6beefebaf627f4990a05e651653",
+    "web/backend/vendor/symfony/polyfill-intl-normalizer/bootstrap.php": "22d58e117d75904b90c22c692c908d2f1f1cd54f1bcfaf94168a8bcb7a7f6996",
+    "web/backend/vendor/symfony/polyfill-intl-normalizer/bootstrap80.php": "94fdd20bc0e35705fec054797d1a7f3f0f13cde9832782033eb2508fac7d6a0d",
+    "web/backend/vendor/symfony/polyfill-mbstring/bootstrap.php": "0449da72338523c51270ddfe84447cd16fc110b7d4fae2bee1c2790d9f113fb0",
+    "web/backend/vendor/symfony/polyfill-mbstring/bootstrap80.php": "e998cba06760c8e191f47c70b7017164e7434ab93eaabbb8bdfe94943c450c6b",
+    "web/backend/vendor/symfony/polyfill-php80/bootstrap.php": "b4d02a09f7ff5a3bda455bcba0db48e110bcc0cb3aae554f9b1635aa792c757a",
+    "web/backend/vendor/symfony/polyfill-php82/bootstrap.php": "f4a5641764aaa41b558a156a334c49ad6aaf94b15462323dfe64ff461b89516a",
+    "web/backend/vendor/symfony/polyfill-php84/bootstrap.php": "494225cfe35653d40daac39fff87b019ecbfcbb22333580e60b389363290b9c3",
+    "web/backend/vendor/symfony/polyfill-php85/bootstrap.php": "953fc79cbcd5a35b6dcdbbd7323b67aed3d9c09dc96feefd53ff2d08fe2a058c",
+    "web/backend/vendor/symfony/polyfill-php86/bootstrap.php": "893827e84ece8bd5c4ee5d9441ce02b454baf4816210201858d2847b848a2d1f",
+    "web/backend/vendor/symfony/polyfill-php86/bootstrap80.php": "56595fa66e0b674984ccce4be14c4c7e0d2ed7f5ec183495b7789df05847fc03",
+    "web/backend/vendor/symfony/polyfill-uuid/bootstrap.php": "0545cb99524b7d29220ba7e2142e98bf1e595e16833dbf36ef8ba15663b20446",
+    "web/backend/vendor/symfony/polyfill-uuid/bootstrap80.php": "f5fb564b3680b4c79c14697e2e92053b620b90207fe30684ce4b809bd309f07e",
+    "web/backend/vendor/symfony/polyfill-uuid/bootstrap85.php": "ac3e2f020892721841f0083ef34c6794992e6db06b6379969a245f51066e5a85",
+    "web/backend/vendor/symfony/string/Resources/functions.php": "974e6a19bccfc71615061207a08243311152b4759ce416b8f2bc3390790b1644",
+    "web/backend/vendor/symfony/translation/Resources/functions.php": "d3d21d3abab120c2488eaf5850182d2a6c64e42c27723500a58c980d658da8b6",
+    "web/backend/vendor/symfony/var-dumper/Resources/functions/dump.php": "b56854286c54a7e648bbb8b5126deb36f673bde888085c4cc0130cb1afbf27eb"
+  },
+  "autoload8": {
+    "web/backend/composer.lock": "e40d4cf75187c14a223b83d0ae9daaa23c883104b9bb4419b92cda969cd86589",
+    "web/backend/vendor/autoload.php": "a820b0d81dc923ed8bc8e500313823dfc58de7b299a301a5109a59eab3249092",
+    "web/backend/vendor/composer/installed.json": "0a2ec25f1a4634e0de2016f6e41c2fa92d555bff31349b0ab959344350ca0b14",
+    "web/backend/vendor/composer/installed.php": "9f52be09b1dde2426204f2d81cc00aea30f0dde69b834c131e4ab67d9146e82a",
+    "web/backend/vendor/composer/autoload_real.php": "b8ef647e3d64a1b9771333f47ae36781ebd82cd8bd56723206536d6efaffab1b",
+    "web/backend/vendor/composer/autoload_static.php": "c418d4be726d4edc9dc546352e47aa480a779888a01e7188a389036f55980e53",
+    "web/backend/vendor/composer/autoload_classmap.php": "1f8726fcefc068098c398f16ac50fd9113052668d3a08c196f0c25ffdb04ffba",
+    "web/backend/vendor/composer/autoload_psr4.php": "e7cee044a440916a8bc8606acdf41debc9848e2962b39d5caddcfb6fba277d6e"
+  },
+  "functional_result": {
+    "status": "PASS_PHP_ONLY_NO_SWIFT",
+    "files_exact": true,
+    "results": [
+      {
+        "label": "verify",
+        "command": [
+          "/opt/homebrew/bin/php",
+          "-d",
+          "memory_limit=512M",
+          "<independent-copy>/app/apple/LocalCPUCompetition020/capture-cpu-competition-days.php",
+          "--oracle-root=<php-reference>",
+          "--verify"
+        ],
+        "pid": 68888,
+        "exit": 0,
+        "seconds": 10.865
+      },
+      {
+        "label": "fresh",
+        "command": [
+          "/opt/homebrew/bin/php",
+          "-d",
+          "memory_limit=512M",
+          "<independent-copy>/app/apple/LocalCPUCompetition020/capture-cpu-competition-days.php",
+          "--oracle-root=<php-reference>",
+          "--output=<qa-workspace>/fresh.json"
+        ],
+        "pid": 68920,
+        "exit": 0,
+        "seconds": 10.805
+      },
+      {
+        "label": "mismatch",
+        "command": [
+          "/opt/homebrew/bin/php",
+          "-d",
+          "memory_limit=512M",
+          "<independent-copy>/app/apple/LocalCPUCompetition020/capture-cpu-competition-days.php",
+          "--oracle-root=<php-reference>",
+          "--verify",
+          "--output=<qa-workspace>/unchanged.json"
+        ],
+        "pid": 68951,
+        "exit": 1,
+        "seconds": 11.137
+      },
+      {
+        "label": "memory256",
+        "command": [
+          "/opt/homebrew/bin/php",
+          "-d",
+          "memory_limit=256M",
+          "<independent-copy>/app/apple/LocalCPUCompetition020/capture-cpu-competition-days.php",
+          "--oracle-root=<php-reference>",
+          "--output=<qa-workspace>/unchanged.json"
+        ],
+        "pid": 68991,
+        "exit": 1,
+        "seconds": 0.055
+      },
+      {
+        "label": "wrong-world-fixed-integrity",
+        "command": [
+          "/opt/homebrew/bin/php",
+          "-d",
+          "memory_limit=512M",
+          "<independent-copy>/app/apple/LocalCPUCompetition020/capture-cpu-competition-days.php",
+          "--oracle-root=<php-reference>",
+          "--output=<qa-workspace>/unchanged.json"
+        ],
+        "pid": 68992,
+        "exit": 1,
+        "seconds": 2.117
+      },
+      {
+        "label": "wrong-root",
+        "command": [
+          "/opt/homebrew/bin/php",
+          "-d",
+          "memory_limit=512M",
+          "<independent-copy>/app/apple/LocalCPUCompetition020/capture-cpu-competition-days.php",
+          "--oracle-root=<qa-workspace>/wrong-root",
+          "--output=<qa-workspace>/unchanged.json"
+        ],
+        "pid": 69000,
+        "exit": 1,
+        "seconds": 0.043
+      }
+    ],
+    "fixture": "df127eacc082736be50036cfce2553b690ab3955d88c9416cfca732fb0bb8e8b",
+    "fixture_bytes": 60279799,
+    "end": "2026-12-09T19:41:47.770706+00:00"
+  },
+  "capture_measurements": {
+    "bytes": 60279799,
+    "sha256": "df127eacc082736be50036cfce2553b690ab3955d88c9416cfca732fb0bb8e8b",
+    "scenarios": 12,
+    "anchors": 17,
+    "observed_scored_fixture_mutations": 176,
+    "eligible_appended_first_unplayed_then_next_scored": 47,
+    "context_frame_bytes": 11879058,
+    "max_complete_case_bytes": 8867333,
+    "PHP_developer_peak_bytes": 157122560,
+    "artifact_limit": 100000000,
+    "frame_limit": 16777216
+  },
+  "history": {
+    "capture001": "9758 failed root patch harness; no publication. Executed bytes/logs retained.",
+    "capture002": "12110 exited0 and admitted93101185 bytes but append coverage was vacuous; complete corpus retained as historical incomplete evidence.",
+    "capture003": "70417 passed nonvacuous append probe after explicit derived cutoff/tool/test correction; no production rule/helper/cap changes."
+  },
+  "raw_evidence": {
+    "work/local-cpu020/dm-independent-php/fresh.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "work/local-cpu020/dm-independent-php/run.py": {
+      "sha256": "70841b0d55b76583f874dbb64ccc22b45b068dbee96a89e0f26032b4e88b7957",
+      "bytes": 3921
+    },
+    "work/local-cpu020/dm-independent-php/wrong-root.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "work/local-cpu020/dm-independent-php/active-command.json": {
+      "sha256": "1a0d4e0a278931e0c97c637642f1bb1f84498bc42e529bfb89414555930df0cc",
+      "bytes": 669
+    },
+    "work/local-cpu020/dm-independent-php/mismatch.stderr.log": {
+      "sha256": "c1c8bcb6c57336535b731a078823ce2e919313c93680b576c90f49660cf794f0",
+      "bytes": 67
+    },
+    "work/local-cpu020/dm-independent-php/runtime-preflight.json": {
+      "sha256": "1913922169a97a3deea6feb885472166ac7e565a64391d051dc6ec53897f6b74",
+      "bytes": 81379
+    },
+    "work/local-cpu020/dm-independent-php/memory256.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "work/local-cpu020/dm-independent-php/wrong-world-fixed-integrity.stderr.log": {
+      "sha256": "a8f1a64859729bad103ddd0db9861734dda58bf136fe9252a359760015e8af9f",
+      "bytes": 97
+    },
+    "work/local-cpu020/dm-independent-php/copy-preflight.json": {
+      "sha256": "817847dddf45b44f3d084c67a4c7bad2d0a6908a28c4d3a23d18957eeed296d5",
+      "bytes": 68019
+    },
+    "work/local-cpu020/dm-independent-php/verify.stdout.log": {
+      "sha256": "cb953dd541af0120fd96e297be3b366d31620afe0cf018ca35b6a674f4bb0e7a",
+      "bytes": 3031
+    },
+    "work/local-cpu020/dm-independent-php/fresh.stdout.log": {
+      "sha256": "d5e6f6a9bc0f30ee961a0832a86738702c3d996acd3f15f629a79e8d85f515fc",
+      "bytes": 3031
+    },
+    "work/local-cpu020/dm-independent-php/wrong-root.stderr.log": {
+      "sha256": "d533add6d6de05193e884124b31c04319ea1e9be607bcaff94afd5eedfcae9a5",
+      "bytes": 54
+    },
+    "work/local-cpu020/dm-independent-php/fresh.json": {
+      "sha256": "df127eacc082736be50036cfce2553b690ab3955d88c9416cfca732fb0bb8e8b",
+      "bytes": 60279799
+    },
+    "work/local-cpu020/dm-independent-php/mismatch.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "work/local-cpu020/dm-independent-php/memory256.stderr.log": {
+      "sha256": "d888e2bc1445d3d5751e182c2d1188d9b72a46ed02f7e16af7601a8819481b53",
+      "bytes": 41
+    },
+    "work/local-cpu020/dm-independent-php/wrong-world-fixed-integrity.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "work/local-cpu020/dm-independent-php/execution.json": {
+      "sha256": "1673fee718a12a0bf67ba67ea99144010ca44637bb93cbf856a0e62ca0c4032f",
+      "bytes": 4028
+    },
+    "work/local-cpu020/dm-independent-php/functional-result.json": {
+      "sha256": "b4631f038b05f491185f099f100e13a77cd89039485e4a56818e1455e4687572",
+      "bytes": 4176
+    },
+    "work/local-cpu020/dm-independent-php/exit.txt": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "work/local-cpu020/dm-independent-php/verify.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "portable_log": {
+    "sha256": "e1468d462f7c31bfee25fd1e254e055cf14749dbc1d271c19179d4810ad90cc9",
+    "display_path_aliases_only": true
+  },
+  "limits": [
+    "PHP replay only; no Swift/compiler/device/app capability acceptance.",
+    "129 then176 are observed scored fixture mutations, not separately instrumented kernel execution traces.",
+    "PHP insufficient-human partial world is captured; later native pure rollback is an explicit boundary, not PHP error-world equivalence.",
+    "Actual tied-knockout winner branch was observed, but private penalties objects were not separately captured; no blanket shootout/malformed-fallback coverage.",
+    "No selected source, app/profile operations, SQLite adoption, frontend or season-completion acceptance."
+  ]
+}
