@@ -1,0 +1,156 @@
+=== PRECORRECTION S2 all / session52570 / exit0 ===
+command: bash app/apple/test-native-local-sqlite-store.sh --all
+started: 2026-12-09T17:20:54.558964+00:00
+ended: 2026-12-09T17:38:25.814720+00:00
+STDOUT:
+STEP compile actual S2 semantic/test graph
+STEP same-module different-file proof construction MUST fail (all four constructors/factories)
+PASS negative access constructor : all four proofs rejected for required access reason
+PASS negative access factory : all four proofs rejected for required access reason
+STEP normal non-test backend/probe compilation and seam exclusion
+STEP affected iOS device / DEBUG Simulator SDK typechecks (no execution)
+PASS temporary macOS POSIX DB/live-journal permissions; no iOS protection or before-sensitive-bytes claim.
+STEP nil-claim/grant/free reads/preflight/current/ABA/original candidate recovery
+STEP authoritative POSIX root and namespace symlink rejection
+STEP fixed packed public metadata parser/identity negatives; no synthetic iOS protection positive
+STEP actual native authority admission and finite already-admitted steps; application publication remains separate
+STEP exact file/SQLite differential trace with actual generated world
+PASS differential canonical trace; actual generated world +real rejected-renewal result; no selected controller/backend switch
+STEP SQL transaction rollback/postcommit/witness/candidate uncertainty
+STEP same-instance namespace ownership spans DB commit through witness
+STEP actual separate-process SQLite writer remains blocked throughout VFS/directory recovery READ lock
+STEP actual two-process CAS and namespace commit-to-witness barrier
+STEP actual helper SIGKILL at named armed/postcommit windows (not hardware/power-loss proof)
+STEP 500 actual ordinary Load transactions and unchanged shared encoding limits
+STEP actual S2 preflight field/reference/compound/revision bounds (separate from shared codec caps)
+MEASURE actual S2 maximum-field compound candidate=29491943 world=16777216 report=8388608 compact=4194304 eachDetail=65536
+STEP bounded actual S2 reference growth until shared prospective head admission rejects; no synthetic invalid profile
+MEASURE actual S2 head admission stopped at existingCareers=238 wrappedCurrentBytes=1045293; new actual record preflight unsupportedSize
+PASS S2 --all 1169 checks; only this mode executed. Injected disposable claims/unselected backend; no selected integration, device protection or power-loss proof.
+
+STDERR:
+
+=== FIRST affected S1 failure / session57182 / exit1 ===
+command: bash app/apple/test-native-local-sqlite-primitives.sh
+started: 2026-12-09T17:38:43.255886+00:00
+ended: 2026-12-09T17:38:48.130107+00:00
+STDOUT:
+Apple Swift version 6.4 (swiftlang-6.4.0.25.4 clang-2100.3.25.1)
+Target: arm64-apple-macosx26.0
+27.0
+27.0
+27.0
+8b164b262ec3a91a13edb13ea2cfefbad250c98fa69bfff22f5e8cfc64a8e9c1  <XCODE>/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc
+08e576e228c73762fe31d6db3aa9fb445be8a4cd7ad9ba7d872c3df984bdcdaa  <XCODE>/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sqlite3.h
+08e576e228c73762fe31d6db3aa9fb445be8a4cd7ad9ba7d872c3df984bdcdaa  <XCODE>/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/usr/include/sqlite3.h
+08e576e228c73762fe31d6db3aa9fb445be8a4cd7ad9ba7d872c3df984bdcdaa  <XCODE>/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk/usr/include/sqlite3.h
+SQLite 3.51.0; DELETE/EXTRA/fullfsync/FK/MEMORY; temporary macOS POSIX only
+
+STDERR:
+swift-driver version: 1.168.4 FAIL SQLite S1: Error Domain=SQLiteS1 Code=1 "Unexpected typed error: cannotOpen" UserInfo={NSLocalizedDescription=Unexpected typed error: cannotOpen}
+
+=== CORRECTED S1 full / session13985 / exit0 ===
+command: bash app/apple/test-native-local-sqlite-primitives.sh
+started: 2026-12-09T17:45:11.791222+00:00
+ended: 2026-12-09T17:45:20.362292+00:00
+STDOUT:
+Apple Swift version 6.4 (swiftlang-6.4.0.25.4 clang-2100.3.25.1)
+Target: arm64-apple-macosx26.0
+27.0
+27.0
+27.0
+8b164b262ec3a91a13edb13ea2cfefbad250c98fa69bfff22f5e8cfc64a8e9c1  <XCODE>/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc
+08e576e228c73762fe31d6db3aa9fb445be8a4cd7ad9ba7d872c3df984bdcdaa  <XCODE>/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sqlite3.h
+08e576e228c73762fe31d6db3aa9fb445be8a4cd7ad9ba7d872c3df984bdcdaa  <XCODE>/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/usr/include/sqlite3.h
+08e576e228c73762fe31d6db3aa9fb445be8a4cd7ad9ba7d872c3df984bdcdaa  <XCODE>/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk/usr/include/sqlite3.h
+SQLite 3.51.0; DELETE/EXTRA/fullfsync/FK/MEMORY; temporary macOS POSIX only
+PASS real SQLITE_FULL with fixed synthetic32-page capacity; not physical disk exhaustion
+PASS actual SIGKILL boundary: before-commit
+PASS actual SIGKILL boundary: armed-write
+PASS actual SIGKILL boundary: after-commit
+PASS SQLite S1: 72 checks; real temporary databases, three SIGKILL windows and two-process CAS. No game-store/migration/device protection acceptance.
+d1b700ad176f9d3bdc7d1426b6378e95ee60e8a221229755fceeac0af4c14565  <TEMP_BUILD>/sqlite-tests
+751359ee1c5abe60d49e1096e78fb946001bfdb3180c63e8b4ea827db33039dd  <TEMP_BUILD>/sqlite-probe
+f1c741a75d480dfa3902f13aeb5f3116035498448676de59ef94ec630f5e83f2  <TEMP_BUILD>/test-symbols.txt
+21c16e7a17aa178f12de3685096806f4328b7a81874baf1793ec829a8c1f8c83  <TEMP_BUILD>/probe-symbols.txt
+PASS temporary macOS POSIX DB/live-journal permissions; no iOS protection or before-sensitive-bytes claim.
+PASS SQLite S1 macOS semantics / probe-seam exclusion / iOS device and Debug Simulator SDK typechecks. No iOS executable installed or run.
+
+STDERR:
+swift-driver version: 1.168.4
+=== CORRECTED S2 basic / session37302 / exit0 ===
+command: bash app/apple/test-native-local-sqlite-store.sh --basic
+started: 2026-12-09T17:45:37.605909+00:00
+ended: 2026-12-09T17:46:51.389364+00:00
+STDOUT:
+STEP compile actual S2 semantic/test graph
+STEP same-module different-file proof construction MUST fail (all four constructors/factories)
+PASS negative access constructor : all four proofs rejected for required access reason
+PASS negative access factory : all four proofs rejected for required access reason
+STEP normal non-test backend/probe compilation and seam exclusion
+STEP affected iOS device / DEBUG Simulator SDK typechecks (no execution)
+PASS temporary macOS POSIX DB/live-journal permissions; no iOS protection or before-sensitive-bytes claim.
+STEP nil-claim/grant/free reads/preflight/current/ABA/original candidate recovery
+STEP authoritative POSIX root and namespace symlink rejection
+STEP final DB live/dangling symlinks: typed primitive and Store classification
+STEP fixed packed public metadata parser/identity negatives; no synthetic iOS protection positive
+STEP actual native authority admission and finite already-admitted steps; application publication remains separate
+STEP SQL transaction rollback/postcommit/witness/candidate uncertainty
+PASS S2 --basic 114 checks; only this mode executed. Injected disposable claims/unselected backend; no selected integration, device protection or power-loss proof.
+
+STDERR:
+
+=== INDEPENDENT persisted corruption QA / session5425 / exit0 ===
+command: bash qa-harness/run-corruption-qa.sh
+started: 2026-12-09T17:47:15.811148+00:00
+ended: 2026-12-09T17:47:37.738909+00:00
+STDOUT:
+Independent QA compile: 67 core + 2 SQLite + 3 Store +1 QA Swift, normal production flags/no test seams
+563f4ccf9c1f0efdad99c9d4c180aff6a5d7b2b4439973553f09d426a3324eea  <TEMP_BUILD>/corruption-qa
+PASS healthy exact witness: no row/claim writes
+PASS genuine direct successor: actual barrier, witness-only advancement
+PASS initializing exact genesis: one grant, witness-only repair
+PASS missing UNSTAGED pending candidate: valid nil, pending/input/wallet retained
+PASS negative head row hash versus bytes: corrupt, logical rows+oldclaim unchanged
+PASS negative head inner envelope checksum: corrupt, logical rows+oldclaim unchanged
+PASS negative SQL revision versus canonical: corrupt, logical rows+oldclaim unchanged
+PASS negative matching-hash semantic balance: corrupt, logical rows+oldclaim unchanged
+PASS negative matching-hash semantic ledger: corrupt, logical rows+oldclaim unchanged
+PASS negative matching-hash semantic pending: corrupt, logical rows+oldclaim unchanged
+PASS negative foreign metadata account: corrupt, logical rows+oldclaim unchanged
+PASS negative foreign metadata genesis: corrupt, logical rows+oldclaim unchanged
+PASS negative forbidden import pair: corrupt, logical rows+oldclaim unchanged
+PASS negative forbidden migration flag: corrupt, logical rows+oldclaim unchanged
+PASS negative missing metadata FK corruption: corrupt, logical rows+oldclaim unchanged
+PASS negative claimed ready missing head: corrupt, logical rows+oldclaim unchanged
+PASS negative nonempty DB absent claim: claimUnavailable, logical rows+oldclaim unchanged
+PASS negative ready witness mismatch offset0: corrupt, logical rows+oldclaim unchanged
+PASS negative ready witness mismatch offset1: corrupt, logical rows+oldclaim unchanged
+PASS negative ready witness mismatch offset-2: corrupt, logical rows+oldclaim unchanged
+PASS negative lagging successor missing predecessor: corrupt, logical rows+oldclaim unchanged
+PASS negative lagging successor malformed predecessor: corrupt, logical rows+oldclaim unchanged
+PASS negative lagging successor invalid transition: corrupt, logical rows+oldclaim unchanged
+PASS negative initializing cannot bless non-genesis: corrupt, logical rows+oldclaim unchanged
+PASS negative FINISHED missing referenced blob: corrupt, logical rows+oldclaim unchanged
+PASS negative FINISHED blob row hash versus bytes: corrupt, logical rows+oldclaim unchanged
+PASS negative FINISHED matching-hash candidate account_key: corrupt, logical rows+oldclaim unchanged
+PASS negative FINISHED matching-hash candidate genesis_id: corrupt, logical rows+oldclaim unchanged
+PASS negative FINISHED matching-hash candidate reserved_revision: corrupt, logical rows+oldclaim unchanged
+PASS negative FINISHED matching-hash candidate record: corrupt, logical rows+oldclaim unchanged
+PASS negative PENDING present matching-hash candidate command_digest: corrupt, logical rows+oldclaim unchanged
+PASS negative PENDING present matching-hash candidate source_hash: corrupt, logical rows+oldclaim unchanged
+PASS negative PENDING present matching-hash candidate account_key: corrupt, logical rows+oldclaim unchanged
+PASS negative PENDING present matching-hash candidate genesis_id: corrupt, logical rows+oldclaim unchanged
+PASS negative PENDING present matching-hash candidate reserved_revision: corrupt, logical rows+oldclaim unchanged
+PASS negative PENDING present matching-hash candidate record: corrupt, logical rows+oldclaim unchanged
+PASS independent persisted-corruption QA: 36 cases / 104 assertions; injected claims, disposable SQLite rows only; no app/Keychain/device claims
+
+STDERR:
+
+=== DEVELOPER diagnostic98404 (separate authorship), runtime1 ===
+STDOUT:
+SQLite 3.51.0; DELETE/EXTRA/fullfsync/FK/MEMORY; temporary macOS POSIX only
+BOUNDARY final-component symlink BEGIN expects invalidInput
+
+STDERR:
+FAIL SQLite S1: Error Domain=SQLiteS1 Code=1 "Unexpected typed error: cannotOpen" UserInfo={NSLocalizedDescription=Unexpected typed error: cannotOpen}
