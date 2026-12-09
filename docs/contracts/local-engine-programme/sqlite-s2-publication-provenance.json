@@ -1,0 +1,56 @@
+{
+  "status": "Reviewed S2 source-only scope and corrective protocols; no backend runtime/migration acceptance",
+  "source_artifacts": [
+    {
+      "target": "sqlite-s2-semantic-backend-plan.md",
+      "source_sha256": "98d2afcf27fe0d0e0ae1d036bfb495bf2f852297591c4af9b7a363215cfb3ca0",
+      "transform": "none"
+    },
+    {
+      "target": "sqlite-s2-owner-preparation.json",
+      "source_sha256": "7d699f6f9d0826d28937690b0d214a4ba5baa698d4509aa8ef6bc23e117ee7e4",
+      "transform": "none"
+    },
+    {
+      "target": "sqlite-s2-opacity-correction-verdict.md",
+      "source_sha256": "872d59cb5ad677737c300f651762238a88c0a967fe8ac8748b14abc3c05c55e5",
+      "transform": "none"
+    },
+    {
+      "target": "sqlite-s2-recovery-barrier-verdict.md",
+      "source_sha256": "f6bd67eae775946aa125297f9a3e5fe9271025f817d992cdce4e921f15504367",
+      "transform": "none"
+    },
+    {
+      "target": "sqlite-s2-recovery-barrier-source-pins.json",
+      "source_sha256": "90c1090d135792dee6b6b74fc0a4e4e0276da14b6539940e4a2053c47c45ead5",
+      "transform": "Selected Xcode checkout root aliased only"
+    },
+    {
+      "target": "sqlite-s2-safe-protection-verdict.md",
+      "source_sha256": "1d123666aeb23455c1ec2f4ff61adcc2d69563f92d0e5ac49eb24ceeead63009",
+      "transform": "none"
+    },
+    {
+      "target": "sqlite-s2-safe-protection-source-pins.json",
+      "source_sha256": "523cd407ec7e1f1c797891c8ae2f66bc67219eaa22266097e72eb7fc8340413e",
+      "transform": "Selected Xcode checkout root aliased only"
+    },
+    {
+      "target": "sqlite-s2-source-owner.json",
+      "source_sha256": "9eb230b237165c5edcc30c413daba858e7c53db9591be742b667f22694573bdf",
+      "transform": "Only private actor and preamendment workspace roots aliased; every source digest/relativepath unchanged"
+    }
+  ],
+  "accepted_s1_source_commit": "5e3ddc358d63a5220b952b9d1ddd52b6f87015d4",
+  "accepted_s1_QA_commit": "e688fc1aa60c662d55991bc079f0a613143600af",
+  "current_owner": "iOS/Swift developer sole implementation owner, attached S2 actor/branch/base in source-owner JSON",
+  "scope": "Seven new unselected files plus two reached unselected S1 source/probe amendments;85 remaining protected paths. Original8/86 f899 and earlier plan/prep snapshots retained locally.",
+  "existing_doc_changes": "Correct docs/README current pointer; replace descriptor-based wording in governing SQLite priority with reviewed lock-safe metadata/VFS and recovery barrier protocols.",
+  "publication_policy": "Machine-specific Xcode/actor roots only aliased; semantic fields, source/resource digests and actual captured producer metadata unchanged.",
+  "limits": [
+    "No selected app/store/controller/frontend/Keychain/profile migration or adoption.",
+    "S1 historical Mac72 and SDK imports remain as observed; new iOS source concern was not an observed device corruption event.",
+    "S2 must execute reached metadata/identity/lock/witness/failure/parser tests and S1 probe/iOS SDK graph before independent acceptance; no physical protection/powerloss claim."
+  ]
+}

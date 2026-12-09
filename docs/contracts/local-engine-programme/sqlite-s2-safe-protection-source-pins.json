@@ -1,0 +1,30 @@
+{
+  "status": "READ_ONLY_PUBLIC_API_DESIGN_NOT_DEVICE_EXECUTED",
+  "sdkHeaders": {
+    "<selected-xcode-developer>/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/usr/include/sys/attr.h": "5118b9245bc932bc32dcc60084b1e40d70bb5479a360b31cdbf188ef866deefe",
+    "<selected-xcode-developer>/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/usr/include/unistd.h": "8d535079658f063bcef358ef4c1c1b52b8e88dacfc22cbf4db0f6bf8abe40637",
+    "<selected-xcode-developer>/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/usr/include/sys/stat.h": "1546ce7485287bec0d15a643ef5d5f882d21272f2f089fed71c36457e609b92a",
+    "<selected-xcode-developer>/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/usr/include/sys/fcntl.h": "9aca8ca87031ab7b670617e5af8b15a0cad8f34f7ab3bdb5dd799eb153b3ad0e",
+    "<selected-xcode-developer>/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/usr/include/sqlite3.h": "08e576e228c73762fe31d6db3aa9fb445be8a4cd7ad9ba7d872c3df984bdcdaa"
+  },
+  "publicSymbols": [
+    "getattrlist",
+    "attrlist",
+    "attribute_set_t",
+    "ATTR_BIT_MAP_COUNT",
+    "ATTR_CMN_RETURNED_ATTRS",
+    "ATTR_CMN_DEVID",
+    "ATTR_CMN_FILEID",
+    "ATTR_CMN_DATA_PROTECT_FLAGS",
+    "FSOPT_NOFOLLOW",
+    "lstat/fstat",
+    "F_GETPROTECTIONCLASS for DIRECTORY only"
+  ],
+  "primaryReferences": [
+    "https://github.com/apple-oss-distributions/xnu/blob/xnu-12377.1.9/bsd/man/man2/getattrlist.2",
+    "https://github.com/apple-oss-distributions/xnu/blob/xnu-12377.1.9/bsd/vfs/vfs_attrlist.c",
+    "https://www.sqlite.org/howtocorrupt.html"
+  ],
+  "sourceProof": "Apple OSS documents data-protection attribute as uint32 class; XNU map uses va_dataprotect_class/sizeof(uint32_t). SDK says returned_attrs first; standard packed attr result, no private unixFile layout.",
+  "scopeAmendment": "Add existing unselected app/apple/LocalSQLitePersistence016/SQLiteProtectionProbe.swift to S2 reached files; total9, no new source path/C shim/selected change."
+}

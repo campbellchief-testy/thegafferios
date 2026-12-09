@@ -1,0 +1,26 @@
+{
+  "status": "READ_ONLY_PUBLIC_API_DESIGN_NOT_EXECUTED",
+  "sdkHeaders": {
+    "<selected-xcode-developer>/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/usr/include/sqlite3.h": "08e576e228c73762fe31d6db3aa9fb445be8a4cd7ad9ba7d872c3df984bdcdaa",
+    "<selected-xcode-developer>/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/usr/include/sys/fcntl.h": "9aca8ca87031ab7b670617e5af8b15a0cad8f34f7ab3bdb5dd799eb153b3ad0e",
+    "<selected-xcode-developer>/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/usr/include/unistd.h": "8d535079658f063bcef358ef4c1c1b52b8e88dacfc22cbf4db0f6bf8abe40637"
+  },
+  "publicAPIs": [
+    "sqlite3_file_control(main,SQLITE_FCNTL_FILE_POINTER,typed-out-pointer)",
+    "sqlite3_io_methods.xSync(sqlite3_file*,SQLITE_SYNC_FULL)",
+    "SQLITE_FCNTL_HAS_MOVED typed-int check",
+    "sqlite3_txn_state(main) / SQLITE_TXN_READ",
+    "Darwin.open directory O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC",
+    "fstat/lstat/fsync directory; Complete/no-backup path checks"
+  ],
+  "officialReferences": [
+    "https://www.sqlite.org/c3ref/file_control.html",
+    "https://www.sqlite.org/c3ref/io_methods.html",
+    "https://www.sqlite.org/c3ref/c_fcntl_begin_atomic_write.html",
+    "https://www.sqlite.org/howtocorrupt.html",
+    "https://www.sqlite.org/atomiccommit.html",
+    "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/fsync.2.html"
+  ],
+  "legacyFloor": "LocalGameFiles.synchronize fsync(current file)+fsync(account directory) before lagging claim replace; no raw DB fd may be opened/closed under SQLite lock.",
+  "gates": "Actual active SDK typechecks/default VFS supported outputs/real tempDB barrier call and failure injection/lock test still required. No power loss/device-before-bytes proof."
+}
