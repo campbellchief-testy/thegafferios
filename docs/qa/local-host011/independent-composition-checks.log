@@ -1,0 +1,115 @@
+CHECK actual independent unsigned simulator target build
+DISPLAY COMMAND DEVELOPER_DIR=<Xcode-beta>/Contents/Developer xcodebuild -project app/apple/TheGaffer.xcodeproj -scheme TheGaffer -configuration Debug -sdk iphonesimulator -destination generic/platform=iOS Simulator -derivedDataPath <owned-derived-data> CODE_SIGNING_ALLOWED=NO build
+EXIT0; elapsed34.355s; no install/launch
+RAW build.log SHA256 1b2e6d3beb181e64c955758fb4429c5493f5411ae3ad8d9aa49da7d6c949cf03
+DISPLAY EXCERPT: module/build outcome and all warning/error/always-run phase note lines
+✓ 92 modules transformed.
+✓ built in 239ms
+2026-12-09 00:03:14.335 appintentsmetadataprocessor[94157:1836525] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+note: Run script build phase 'Prepare local client and invalidate stale rule identity' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'TheGaffer' from project 'TheGaffer')
+note: Run script build phase 'Generate complete native rule identity' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'TheGaffer' from project 'TheGaffer')
+** BUILD SUCCEEDED **
+
+CHECK unchanged --composition audit
+{
+  "result": "PASS",
+  "compiled_local_sources": 75,
+  "source_header_pins": 76,
+  "resources": {
+    "countries": "4ef4425fdc1ffe09860135f4ffc0eb0a3cb9e51c684ae8a65be1d585cf644ad2",
+    "world": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d"
+  },
+  "rule_manifest_sha256": "fce91941cd77948eea7f0ee18792b7ea598becb1fe27a30275caba5c8e7f451a",
+  "rule_binding": "1d856f6dade20dd432d0ded51c514be2211d6df48cda45b19d807ddb02c920d4",
+  "web_file_count": 21,
+  "web_sha256": {
+    "assets/DevelopmentPreview-qAeDYIKw.js": "49634fbf44e24ecf966fc7d3e0b2ab88395b1760a78d08191dd1e1a35b9feeae",
+    "assets/MatchViewer-BQX_Yfab.css": "4342bd1943bf530379367f614d88b6366f37b72487354ca82f8935f8078508a3",
+    "assets/MatchViewer-g9kSP3jj.js": "8a1cf54f38be794776286a55c778761551de288fe702e350efe377023839a196",
+    "assets/PlayerGame-u4JiAEOq.js": "432a961fff72f2e45c76914171b6c8d22e48632d96aff1a1e878038b4faeddcf",
+    "assets/compact-legacy-CvZUgVJT.js": "716c792b18771a79fd3c823244fa8461434e1d6541af5637f2953999000c4e49",
+    "assets/generated-kit-fallback-DyVk4gxn.js": "124e4ce8f99d01b9d292a309264b4a59012395c7118145feb63bc82467fbb5d9",
+    "assets/index-UNl0YqNc.css": "44b4a8e66a054c86e2ada7b028ba715de850ff7539621588bbe6f300a137dd31",
+    "assets/index-opCpOwdR.js": "df01d6bb23382cbcfdb349001e1776c04ec0c09fab46f08399cb8a15a418f653",
+    "assets/large-day-clash-C0dcdi8o.js": "3b1806b918c477f4e4510259ee92710a0e3bdad3315800e0dec0d91d6fec9328",
+    "assets/medium-day-BORZLesx.js": "53f6a92ac927bad7a70979578c52ea243eea01600228cc60c2f2d5d3809edad4",
+    "assets/medium-night-B87UfJqO.js": "402ec5b9a46628e68ec9319a61ce2a0f57a23b8dd291432a06b916d66927e4ca",
+    "assets/seed-1-CNoEzukv.js": "824cf78ed6f9d3a250c447bce2a270b2e3f56d7c3f8a5bfdaaa724a23602dff7",
+    "assets/seed-2-Czinbofx.js": "18bfdd20d081439ff33e823cc7584dce78cd0a4de5d5b75bac9fb266561dd4ce",
+    "assets/seed-21-AAIm4L0h.js": "4625057c59a94d124a010adba360faa5f48a5f11abb6673f8ceccc58b7c1baea",
+    "assets/seed-33-kONqYT-2.js": "25064fa94aa850e971db58200b185868a387fa675b053d1ca5f17f2c7fd32c8b",
+    "assets/seed-36896-CSLg4q8J.js": "39811a432033fab366b0448b787de78fd53e1d42dd4981071fe33f2f8ad35162",
+    "assets/seed-43-DtOzSCqj.js": "75fee4cb509b1e0c1b670a592b10a15c4735d824f7327a808772db84efa3d545",
+    "assets/seed-5-D4JoX0RY.js": "fa517a5109f0dcc3f8779945cff9b27e71a8fe5415d05d74cf58f451c812a38a",
+    "assets/small-day-yBB_i-Hf.js": "5e4ac4c6920f7e6f3555e7406bee09c9bd73b424f2a46b59f0eadfb10dba0bd0",
+    "assets/small-night-D5KvqrIn.js": "197781011cbbaca0484a77c5ce0e1bd187b54f29f708fb2480b4c3363626240f",
+    "index.html": "e03b912443b65998a2066e63e6f629df324a991ecc279aaa46fc87cfa68f6a26"
+  },
+  "native_sha256": {
+    "TheGaffer": "6eabfa6721f7c126b56ddc10f76763681660e3cd4e6b8852a017388b70b1f158",
+    "TheGaffer.debug.dylib": "0b48c5d3e19fe38de24942cc897681dc04016aa7cec2bd16e867e89b7c7565b4",
+    "__preview.dylib": "689c6eaa2a8c7ebccdf061f21dd81a83f2be27d25855c1b71034bcfd4e35efa1"
+  },
+  "info_sha256": "61f490822485fd884ab35903ee55f69aa0d2ed879ae7d55f904f9089dd4c3a9c",
+  "limits": "Unsigned build/source/bundle audit only; no install/WK/Apple/Keychain/phone protection/runtime proof"
+}
+
+CHECK independent whole-bundle/manifest/symbol audit
+{
+  "result": "PASS",
+  "source_commit_after_execution": "ae0c70465dd4a34bc2db215ce21e01f10fcba188",
+  "candidate_manifest_sha256": "3b9cda606968dd1f49d4caf3464fbd1a3b644510e163afc655e36e9661b89e47",
+  "file_count": 29,
+  "exact_expected_bundle_whitelist": true,
+  "no_99MB_capture_private_accounts_journals_node_modules_or_extra_payload": true,
+  "actual_source_header76_hashes_match_copy": true,
+  "manifest_payload_digest_independently_verified": true,
+  "retired61_not_manifest_or_selected": true,
+  "named13_legacy_symbol_candidates_absent": [
+    "NativeConnection",
+    "ReadOnlyWebBridge",
+    "AppleSystemAuthorization",
+    "SignedAppleSimulatorFixture",
+    "NativeSessionBroker",
+    "SessionHTTPClient",
+    "SessionPolicy",
+    "SessionSecretStore",
+    "PrivateCookies",
+    "ReadBridgeRequest",
+    "AppleAuthCoordinator",
+    "AppleAuthWire",
+    "AppleSessionDriver"
+  ],
+  "required_local_native_symbols_present": [
+    "LocalNativeConnection",
+    "LocalGameWebBridge",
+    "LocalGameController",
+    "TheGafferApp",
+    "gaffer_open_protected"
+  ],
+  "native_types": {
+    "TheGaffer": "Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64:Mach-O 64-bit executable arm64]\nwork/local-host011/composition-functional-qa/derived-data/Build/Products/Debug-iphonesimulator/TheGaffer.app/TheGaffer (for architecture x86_64):\tMach-O 64-bit executable x86_64\nwork/local-host011/composition-functional-qa/derived-data/Build/Products/Debug-iphonesimulator/TheGaffer.app/TheGaffer (for architecture arm64):\tMach-O 64-bit executable arm64",
+    "TheGaffer.debug.dylib": "Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit dynamically linked shared library x86_64] [arm64]\nwork/local-host011/composition-functional-qa/derived-data/Build/Products/Debug-iphonesimulator/TheGaffer.app/TheGaffer.debug.dylib (for architecture x86_64):\tMach-O 64-bit dynamically linked shared library x86_64\nwork/local-host011/composition-functional-qa/derived-data/Build/Products/Debug-iphonesimulator/TheGaffer.app/TheGaffer.debug.dylib (for architecture arm64):\tMach-O 64-bit dynamically linked shared library arm64",
+    "__preview.dylib": "Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit dynamically linked shared library x86_64] [arm64:Mach-O 64-bit dynamically linked shared library arm64]\nwork/local-host011/composition-functional-qa/derived-data/Build/Products/Debug-iphonesimulator/TheGaffer.app/__preview.dylib (for architecture x86_64):\tMach-O 64-bit dynamically linked shared library x86_64\nwork/local-host011/composition-functional-qa/derived-data/Build/Products/Debug-iphonesimulator/TheGaffer.app/__preview.dylib (for architecture arm64):\tMach-O 64-bit dynamically linked shared library arm64"
+  },
+  "unsigned_build_settings": "CODE_SIGNING_ALLOWED=NO",
+  "Info": {
+    "CFBundleIdentifier": "uk.co.thegafferfootballgame.preview",
+    "CFBundleExecutable": "TheGaffer",
+    "DTPlatformName": "iphonesimulator",
+    "DTPlatformVersion": "27.0",
+    "DTSDKName": "iphonesimulator27.0",
+    "MinimumOSVersion": "17.0",
+    "UIDeviceFamily": [
+      1,
+      2
+    ]
+  },
+  "artifact_location": "derived-data/Build/Products/Debug-iphonesimulator/TheGaffer.app",
+  "limits": "read-only source/bundle/symbol audit; no install/launch or actual network/WK/lifecycle proof"
+}
+
+CHECK actual compiler inputs
+PASS actual SwiftFileList74 equals selected Swift sources; actual iOSSimulator C object compiled; no retired source selected
+PASS323source/auxiliary inputs, client16,52physicalpackage metadata/installedlock/repolock posthash unchanged
+DISPLAY NOTE: full raw logs remain workspace; selected display excerpt only, no source/value/command semantics/outcome normalization.

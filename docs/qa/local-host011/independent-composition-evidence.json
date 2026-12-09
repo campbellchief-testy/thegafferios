@@ -1,0 +1,2426 @@
+{
+  "packet": "Host011-C actual paired app composition independent QA",
+  "result": "PASS actual unsigned simulator source/build/bundle scope",
+  "candidate_manifest_sha256": "3b9cda606968dd1f49d4caf3464fbd1a3b644510e163afc655e36e9661b89e47",
+  "source_actor_branch": "delivery/local-host011-composition",
+  "source_base_during_execution": "6201a367aef4ab93a0b58d591b45b17046c77569",
+  "source_commit_after_execution": "ae0c70465dd4a34bc2db215ce21e01f10fcba188",
+  "commit_binding": "four committed blobs independently verified equal frozen built candidate; no claim of a new postcommit rebuild",
+  "source4": [
+    {
+      "path": "app/apple/TheGaffer/TheGafferApp.swift",
+      "sha256": "1707184257fccbc4343b20472d0d1cd64dab622abc003e74d67048b99608328c",
+      "bytes": 9395
+    },
+    {
+      "path": "app/apple/TheGaffer.xcodeproj/project.pbxproj",
+      "sha256": "e6c9500079e6c4c92c8c2ee9d0d25e9d69d9325ede4eafe4fbc078718f388c61",
+      "bytes": 50290
+    },
+    {
+      "path": "app/apple/test-native-local-host.sh",
+      "sha256": "6101c3804dfb1eb60d0e19b4576b027430b20ca1b1b49d6a5ae1fb06882ee71f",
+      "bytes": 13985
+    },
+    {
+      "path": "app/apple/LocalHost-README.md",
+      "sha256": "845d14098a30f197d5f7f5c71ccbdca3859a02974d5ee201d0c28cdecb94de45",
+      "bytes": 10967
+    }
+  ],
+  "all323_copied_source_auxiliary_inputs": [
+    {
+      "path": "app/apple/TheGaffer/TheGafferApp.swift",
+      "sha256": "1707184257fccbc4343b20472d0d1cd64dab622abc003e74d67048b99608328c",
+      "bytes": 9395
+    },
+    {
+      "path": "app/apple/TheGaffer.xcodeproj/project.pbxproj",
+      "sha256": "e6c9500079e6c4c92c8c2ee9d0d25e9d69d9325ede4eafe4fbc078718f388c61",
+      "bytes": 50290
+    },
+    {
+      "path": "app/apple/test-native-local-host.sh",
+      "sha256": "6101c3804dfb1eb60d0e19b4576b027430b20ca1b1b49d6a5ae1fb06882ee71f",
+      "bytes": 13985
+    },
+    {
+      "path": "app/apple/LocalHost-README.md",
+      "sha256": "845d14098a30f197d5f7f5c71ccbdca3859a02974d5ee201d0c28cdecb94de45",
+      "bytes": 10967
+    },
+    {
+      "path": "app/apple/LocalController/LocalActionPlan.swift",
+      "sha256": "2901007a05d8721ef99c8aa96b92a8eea4959d8891d0f847341212de670e9c60",
+      "bytes": 9590
+    },
+    {
+      "path": "app/apple/LocalController/LocalContinuationRules.swift",
+      "sha256": "4cb075481a45a5693a02884e6ca0408a7b9ddbba87d8223d4a1d56ceebbe17d2",
+      "bytes": 11120
+    },
+    {
+      "path": "app/apple/LocalController/LocalGameController.swift",
+      "sha256": "78cdf595fb780fa1bc9f811f34da308f380cc1197a1028089d38962a1aed77e4",
+      "bytes": 24934
+    },
+    {
+      "path": "app/apple/LocalController/LocalSnapshotAssembler.swift",
+      "sha256": "219c601be33b8551d9fede5d5ff5aaf08e4011cb21d0fd45023f38efa8fd8f72",
+      "bytes": 9668
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Compatibility/LocalClubColours.swift",
+      "sha256": "20ed558f2d3bf0893d0e6572876cf5e35fcb6705ec7d8f0e5c18b9b965d2f360",
+      "bytes": 49797
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityActions.swift",
+      "sha256": "5e27685a939d111cd8928fe3186ec60f3ea67c865abf44ec599e0293e8f569e4",
+      "bytes": 11370
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityMatch.swift",
+      "sha256": "0692511c101d869cd4805f75ecd20acc916df0d97f1713dea4b80447af763a3c",
+      "bytes": 15455
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityPresentation.swift",
+      "sha256": "f0ffb18cb7be92abb18fcbebd347c9292e2c7e46bd7d270c4b151cb560163da7",
+      "bytes": 7790
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityShootout.swift",
+      "sha256": "a00e5cd17a90575e07e27a7ae3b78aba5380d8dce1ac5fb894fc22463264f445",
+      "bytes": 7144
+    },
+    {
+      "path": "app/apple/LocalGameEngine/FirstFriendly/LocalFirstFriendly.swift",
+      "sha256": "0945c8315e3a4d0c9a0f0f5341f78d796487b91446cd15d9913a59f26869f458",
+      "bytes": 14710
+    },
+    {
+      "path": "app/apple/LocalGameEngine/FirstFriendly/LocalMatchReportProjection.swift",
+      "sha256": "5bffc7278947834d977193ef92a04b60488a914319df23ab149bc7c02c6be520",
+      "bytes": 6021
+    },
+    {
+      "path": "app/apple/LocalGameEngine/FirstFriendly/LocalStadiumPresentation.swift",
+      "sha256": "143e77b86a1c3fbf205ca8095d5d2acc984c5b35e77ca171f66173cfa8bd8e6b",
+      "bytes": 937
+    },
+    {
+      "path": "app/apple/LocalGameEngine/FirstFriendly/LocalTimelineProjector.swift",
+      "sha256": "847bcc6c7b42065069e40ef4b790252c09567fedf5bae67a91760b6c9dbba897",
+      "bytes": 4099
+    },
+    {
+      "path": "app/apple/LocalGameEngine/GameDataBundle.swift",
+      "sha256": "93d2f47bf8b682c4f948bd4804d5e080b2c18fde5e9403cecc77a5a236c8c3b3",
+      "bytes": 1534
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalAcademyDecisions.swift",
+      "sha256": "aef888ca8112be4a01d39ac58ed002f87991ba3ae239531833e76eace5691c16",
+      "bytes": 5673
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalAttemptResolver.swift",
+      "sha256": "cce354adecd1c4675d6caf75c1d0fe2270ec9a4ff86dab8f9cbc90fb4b87521f",
+      "bytes": 1647
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalClubFinance.swift",
+      "sha256": "cb1dcbca6f431e05204003bf946b9f1c59d4ed5abe5d4c36cb19a3065614a66f",
+      "bytes": 8257
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalComputerTransferMarket.swift",
+      "sha256": "13b0bba3053e35ac7b006997e5ba2130331e3c4d8e1916ee4277fbdf2ddebeef",
+      "bytes": 3752
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalContractClock.swift",
+      "sha256": "6636febb861a1c18d3961adf0b57dae6a6024878ed84e67ba0c7a8759ff09447",
+      "bytes": 3773
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalContractDecisions.swift",
+      "sha256": "c95c8aeef3c6c731e7bceae635812b40983c4c742e5233b57e70714f061290de",
+      "bytes": 12291
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalCountryCatalogue.swift",
+      "sha256": "181190ff7d64d26d2dc53c1b4638060829da6f0eba9c5d2d2d59c446680baa0f",
+      "bytes": 1934
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalGoalPatterns.swift",
+      "sha256": "1e0d03d7a71c9faa85e136b422efb16ff924f91b8184b1d882592e882cb53522",
+      "bytes": 3488
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalIncomingTransferInterest.swift",
+      "sha256": "0112400016464f6869c5a4d15a1ea4e0eff316348afe076e9d6a736ba76559d7",
+      "bytes": 7382
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalJSONValue.swift",
+      "sha256": "6f642abb1a5713064163c798821cb39da1a4ac303eac793b5a37847148eef7e5",
+      "bytes": 7327
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalLineupValidator.swift",
+      "sha256": "c7e3ddbdf9c4200c19488a003bf6d3657bf65c299ea407c7986cf289542559ff",
+      "bytes": 6290
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalLivingCareer.swift",
+      "sha256": "98ea922bd90395b60aa6ba0c448115340aa9c76eb4c7cd11dad9e95b4e906815",
+      "bytes": 29208
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalLivingYouth.swift",
+      "sha256": "50f575ad4d9dab4addc135657800e88c4200c30c7538c1fc4d8c6a7751ec720a",
+      "bytes": 18407
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalManagerProfiles.swift",
+      "sha256": "4f08630daa6d6892356428be6b1ddf31573b388f120867847f690d3c6bfe56f3",
+      "bytes": 13499
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalMatchRules.swift",
+      "sha256": "dcc2ed46872515c46f8f8845394ad8dbfc77e70d70e5c95abb920701dae7b246",
+      "bytes": 6968
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalMatchSkills.swift",
+      "sha256": "35d8d347bf318e2c5b86ec208f01fe38683e05e940daccff8231e54bccf70f4c",
+      "bytes": 5857
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalOfferReview.swift",
+      "sha256": "6fb799365b0c060b043910c2a7eee1049b7ee379d42b881ecdbef80dcf95650c",
+      "bytes": 2741
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalPHPNumber.swift",
+      "sha256": "77e1cdd6381679851ae85dfb6676cc93ab754abff2b466fdb6371f5a987f9af7",
+      "bytes": 2976
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalPlayerCountries.swift",
+      "sha256": "65ea72ad9b1232325e50d26ea9cb4a024051c48b9b6c9854baf215438fd74f9e",
+      "bytes": 1546
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalPlayerFitness.swift",
+      "sha256": "0374ffd78805939fa2e1b7927cc69ac10c2ab5f76b79c8e71016a4b4e73df000",
+      "bytes": 2321
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalPostMatchDevelopment.swift",
+      "sha256": "8931b2828f50b8a5bd7b64432a2ca726e4a7c54e381e37e3270a446bbf675b2b",
+      "bytes": 3314
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalSeasonNarrative.swift",
+      "sha256": "f895898703c05f73f22dd6130cb3d74483da9ef25ac9635ce5d219ce83c00cf2",
+      "bytes": 12338
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalSeasonSelection.swift",
+      "sha256": "16d154d9f66669c2f861f391927eadcda0fc4b64605abe3481bee64cb96528a5",
+      "bytes": 7869
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalStore/LocalAccountClaim.swift",
+      "sha256": "ac886d2139102d364e7ffd6e9fb9479b615b7c7f9c93efa48ce558d4cea5c8da",
+      "bytes": 4687
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalStore/LocalCareerRecord.swift",
+      "sha256": "f5d758f768debb57f2116394c9b210ada350f1f5cc9649f9a994cc53ae2ac9b8",
+      "bytes": 4711
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalStore/LocalGameFiles.swift",
+      "sha256": "785c28cf710b93a76d217727cd1bee2fc3c47a176b4fdb078502ca2a96e2b71b",
+      "bytes": 9486
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalStore/LocalGameStore.swift",
+      "sha256": "937e1e057fbf45e8d0bf9f0df66683e545728f7efc6d330de929aea2b3881974",
+      "bytes": 35272
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalTeamStrength.swift",
+      "sha256": "64e2200215367e0129a6ad9fc2070fc11f1335788b72632cc7aefe431f49df92",
+      "bytes": 5013
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalTeamTactics.swift",
+      "sha256": "6d2751cef672ef8554cf81e967a6126d94ee2e41ec31da74ff08c4e57c3f9ebb",
+      "bytes": 5783
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalTransferPricing.swift",
+      "sha256": "ec094d718b74ad1a98a5775725fe80e6d5024ba0624419a92c8016e6a16aea71",
+      "bytes": 2791
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWeeklyEconomy.swift",
+      "sha256": "6a68848caff91a0e265d7b8ccefe213c30cce9a579a03c666f1a30c786f5d1d0",
+      "bytes": 23897
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldClubRules.swift",
+      "sha256": "a6d0ddc1b39ba204fd29aa2eaa464396aa8520de3585813e85e8e30ca71dad1a",
+      "bytes": 6051
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldCompetitions.swift",
+      "sha256": "1515ce8d6d15205f136c883a4dcc646858f43023b7d56c583bbe7e3b5a13060d",
+      "bytes": 7829
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldFactory.swift",
+      "sha256": "d010f9377a98d6602de5de6f1a7ad197315fd02105f5f392f7e5b6b02b566da1",
+      "bytes": 12747
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldPlayers.swift",
+      "sha256": "36b053272d4549bb70744cd85ea21a67da49a8fcbbed9f065a4e83357d568831",
+      "bytes": 8615
+    },
+    {
+      "path": "app/apple/LocalGameEngine/LocalWorldState.swift",
+      "sha256": "723934b1358293e1eeaadbc50836bc1e066e20ae86e50dd84dc72413ea5b3207",
+      "bytes": 1002
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Projection/LocalCalendarViews.swift",
+      "sha256": "712f57922d518aa0ae5e6263dc362e92756bf934ac92e4e812e75e5cc4e3dd82",
+      "bytes": 12790
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Projection/LocalClubRecordViews.swift",
+      "sha256": "0e4f832aa742cac8ee6c412be4d194fd569cf43b577efb24f4175beac0c28c21",
+      "bytes": 1543
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Projection/LocalEconomyViews.swift",
+      "sha256": "edd24abf5228d36dd1b67c3c58525a8e6756fd2c1b38a3e88f0eb3930833406e",
+      "bytes": 8795
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Projection/LocalFootballViews.swift",
+      "sha256": "88ef3bce6516227c1125f334f316e19443c5677efc7846c0a906141ebe7768dd",
+      "bytes": 4559
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Projection/LocalLivingViews.swift",
+      "sha256": "a31150d137b7f9d83aaf52450f6295591e91a22aebf6818841b244ae8e564add",
+      "bytes": 8360
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Projection/LocalMarketViewRules.swift",
+      "sha256": "8ad575bf9c079a8b6018c041e0e5322263e28895ddf15836ac137e3a4dfff68f",
+      "bytes": 8805
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Projection/LocalPlayerViews.swift",
+      "sha256": "22af646f288691fb55afbce9b26221ecd080f6aeab792dd0416816e1f5fc2f1a",
+      "bytes": 4710
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Projection/LocalPublicViews.swift",
+      "sha256": "b1a52942da5615c6ea58171057109c9efc9cfd9882e223c9ad65ec5ccbbe0ba7",
+      "bytes": 2239
+    },
+    {
+      "path": "app/apple/LocalGameEngine/SeededRandom.swift",
+      "sha256": "4476ae9698dd4a1c963397676b1f49a6b81ea852cc06677cbda9ad199b2bd9fc",
+      "bytes": 1230
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialFrames.swift",
+      "sha256": "f60a488b6158af3f84fdc3b9c39802c7c566479b3bea8856afab55d8f5cc3cfc",
+      "bytes": 5331
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialGoals.swift",
+      "sha256": "86db3257a1d6e2e7ae0f25e8018e740b5fd49793726e7f07c0cabc85208dcd3e",
+      "bytes": 8483
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialMatch.swift",
+      "sha256": "46af674cde59ee0b72da023b460f13a061b67fc296dcbddf8cb223c7119c904e",
+      "bytes": 15998
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialPositioning.swift",
+      "sha256": "1639bc1c00e0241e1052aab0d67128fdfac6d8236b9a6d1ba67a9e77ad70c1bb",
+      "bytes": 6469
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialPossession.swift",
+      "sha256": "ec16bd01b3a4de28e2fecccb8c6029469c817c5303a4817cb4aa1f3ffe05aa42",
+      "bytes": 5436
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialState.swift",
+      "sha256": "ced37a8fe961205342d4795350d1bdc7ad65a6106b289e5b97ba10c4601e423f",
+      "bytes": 4330
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Spatial/LocalSpatialTimeline.swift",
+      "sha256": "388708fef567f4fde19e4865d3ed27e9916a241d228a9ebad0699e11163d9aa1",
+      "bytes": 9209
+    },
+    {
+      "path": "app/apple/LocalRulesInputs.xcfilelist",
+      "sha256": "4baea3b280ea5e60f841f10e416bbc7bfd65aabea878fc7762be204f0d499033",
+      "bytes": 4494
+    },
+    {
+      "path": "app/apple/TheGaffer/LocalAppleAuthorization.swift",
+      "sha256": "fb7238a7dfae87dd9a8c7ad3e471b2fe16182afa97ec34072c8c12d64321fde7",
+      "bytes": 6774
+    },
+    {
+      "path": "app/apple/TheGaffer/LocalBridgeRequest.swift",
+      "sha256": "54ea19ee693a62e148b5c0d3fae08ec7be3c47759a806ecdb35a04718ca563c2",
+      "bytes": 10942
+    },
+    {
+      "path": "app/apple/TheGaffer/LocalGameStoragePolicy.swift",
+      "sha256": "e265379f096aa39209e6258ba4ff6da9bbf9f41c7792901776141e6d03e535e3",
+      "bytes": 3589
+    },
+    {
+      "path": "app/apple/TheGaffer/LocalGameWebBridge.swift",
+      "sha256": "81ce4584c1cf08f3ce6986894638b2f96f0f7039a3e936b58519393bce62c86f",
+      "bytes": 15370
+    },
+    {
+      "path": "app/apple/TheGaffer/LocalNativeConnection.swift",
+      "sha256": "23e416dd830a8b8ad45bc8a455a3887a6719119da83da1a1273dd8ac0852cad8",
+      "bytes": 17179
+    },
+    {
+      "path": "app/apple/TheGaffer/LocalNativeIdentity.swift",
+      "sha256": "ecf6e9fff05032aa34783f7979ff88c51d238b9e3743b5e7e9a48b6a9111c7cb",
+      "bytes": 9959
+    },
+    {
+      "path": "app/apple/TheGaffer/LocalProtectedOpen.c",
+      "sha256": "9e31ec9d0ffd6c70935b7fcdb8031bf130e9f5c05842d4aae803495ffff59297",
+      "bytes": 399
+    },
+    {
+      "path": "app/apple/TheGaffer/LocalProtectedOpen.h",
+      "sha256": "26a4ad405b072f317412f4ae6101cfcf70f15ffae8b6db629dafbc1f93226c22",
+      "bytes": 290
+    },
+    {
+      "path": "app/apple/TheGaffer/LocalRuleManifest.swift",
+      "sha256": "09eea6563d2e6a66425f86949190a6b16e12fe1163123d3ed729b174cc71a7b7",
+      "bytes": 1915
+    },
+    {
+      "path": "app/apple/TheGaffer/TheGaffer.entitlements",
+      "sha256": "6053c58f57ac44fdbf91e077f37285b6268f5bafe79266a774c009ec8252bf11",
+      "bytes": 266
+    },
+    {
+      "path": "app/prepare-apple.sh",
+      "sha256": "59ec2698ee4fc2e4083316e9433b1bd39a6fe88b3909d2085220fba2732c8a27",
+      "bytes": 332
+    },
+    {
+      "path": "app/tools/generate_local_rule_manifest.py",
+      "sha256": "b00a8648daea05c3b41e152e08a6c36a1fb94641716114387121906e93f34d39",
+      "bytes": 5772
+    },
+    {
+      "path": "app/client/e2e/fixtures/extract-local-controller.py",
+      "sha256": "e724c39da22c7548b8482b30882934bef709ba1a273372a5fbfb201b86f3959f",
+      "bytes": 9386
+    },
+    {
+      "path": "app/client/e2e/fixtures/extract-native-fourth-friendly.py",
+      "sha256": "1555f4a1caed27be59680299e017ec69b491b2692e836e403d2db673abb3da1a",
+      "bytes": 6966
+    },
+    {
+      "path": "app/client/e2e/fixtures/extract-native-offer-review.py",
+      "sha256": "02d942978216e4fde322381a811f926f5b42f2b1c48b40575de31974852ca54b",
+      "bytes": 8095
+    },
+    {
+      "path": "app/client/e2e/fixtures/extract-native-third-friendly.py",
+      "sha256": "827ee14d4025276fbec24e4427e04c81d1939c8643b31a9554555b081d950268",
+      "bytes": 7172
+    },
+    {
+      "path": "app/client/e2e/fixtures/local-controller-public.json",
+      "sha256": "f1c29931334f1873153fad52e02072ca0ea12e35e88861ece929622977e5b879",
+      "bytes": 99082391
+    },
+    {
+      "path": "app/client/e2e/fixtures/local-controller-public.provenance.json",
+      "sha256": "205dd457c830b42753bec018654e871065a4c471696e84edfe1d26c9e997bf99",
+      "bytes": 4958
+    },
+    {
+      "path": "app/client/e2e/fixtures/native-decision-public.json",
+      "sha256": "d395e04ea8854bb52dd3994461ae84608b13ba1ee8f809b15e3b48b88e45933b",
+      "bytes": 1060679
+    },
+    {
+      "path": "app/client/e2e/fixtures/native-decision-public.provenance.json",
+      "sha256": "d19ba5ca71b2c9edf66b2e3c1c44f333c4caaf9fb386f6289e06ff5d69d9ba0f",
+      "bytes": 1402
+    },
+    {
+      "path": "app/client/e2e/fixtures/native-fourth-friendly-public.json",
+      "sha256": "324da76d289198d1f81db65bbe35cac5a73a393545c2f07401983e5745ce3709",
+      "bytes": 1792366
+    },
+    {
+      "path": "app/client/e2e/fixtures/native-fourth-friendly-public.provenance.json",
+      "sha256": "804f116059688dfe74fa357afba7253cbd1a4b0df7ca8bb4242838d3f34a3fc3",
+      "bytes": 7973
+    },
+    {
+      "path": "app/client/e2e/fixtures/native-match-public.json",
+      "sha256": "45958e07c2f43e202e9f85c3479b782917a20240b8a5e5200c6bc9311b702eff",
+      "bytes": 1530410
+    },
+    {
+      "path": "app/client/e2e/fixtures/native-match-public.provenance.json",
+      "sha256": "0f805728ddea7e553f410de064b13ba706853dcab8ca46b69115610ac28406e6",
+      "bytes": 1572
+    },
+    {
+      "path": "app/client/e2e/fixtures/native-navigation-public.json",
+      "sha256": "366e8dbf3ac19f468abf3c86559c5aeca11fe4629e2a0a30f9db68e323455d12",
+      "bytes": 608219
+    },
+    {
+      "path": "app/client/e2e/fixtures/native-navigation-public.provenance.json",
+      "sha256": "735197bb879d6328a3d64b4547daafc4c807e9a9d8bac1d36df10de9f5e7c5cf",
+      "bytes": 1190
+    },
+    {
+      "path": "app/client/e2e/fixtures/native-next-friendly-public.json",
+      "sha256": "7ff97048682c17bb5478b0ad0b9838ff57b0cbb9b4e0ded0c46cc039af198e89",
+      "bytes": 1885776
+    },
+    {
+      "path": "app/client/e2e/fixtures/native-next-friendly-public.provenance.json",
+      "sha256": "62304120f0ce4775bf4717f20f1af8e929f27c6dfe64259abcc13d14e75ff378",
+      "bytes": 8182
+    },
+    {
+      "path": "app/client/e2e/fixtures/native-offer-review-public.json",
+      "sha256": "eba919ecfd2f6838f507009b6964294bfe42460bcf7ab526ddaadc8eb108974d",
+      "bytes": 1944227
+    },
+    {
+      "path": "app/client/e2e/fixtures/native-offer-review-public.provenance.json",
+      "sha256": "dcbc2d65f9311de967b65a36e35a815c798f8df9b8c3a5389944318b3f1a6f9d",
+      "bytes": 8530
+    },
+    {
+      "path": "app/client/e2e/fixtures/native-third-friendly-public.json",
+      "sha256": "8c5c1713da7b9633f6e380ccda46350c7d9715b97e7981846e3397312c95ec00",
+      "bytes": 1754852
+    },
+    {
+      "path": "app/client/e2e/fixtures/native-third-friendly-public.provenance.json",
+      "sha256": "f1fe0428aced05a1da0200246d3ba07ceffab48267bc61f5c584878ed7720a1c",
+      "bytes": 7911
+    },
+    {
+      "path": "app/client/e2e/fixtures/native-weekly-public.json",
+      "sha256": "9d1f926f3ef142605181b7b2f615154ea630ac6330563e9e378b5b6a2369592b",
+      "bytes": 1548339
+    },
+    {
+      "path": "app/client/e2e/fixtures/native-weekly-public.provenance.json",
+      "sha256": "e51750bdca6a545cafec3bca46eca144b0a51744ecf90760b501ee90be77f99a",
+      "bytes": 1446
+    },
+    {
+      "path": "app/client/e2e/foundation.spec.ts",
+      "sha256": "556b7b7bcfbd3b20647814e3506e911801cdafc8c47427aba945a680926dcad1",
+      "bytes": 2318
+    },
+    {
+      "path": "app/client/e2e/full-game.spec.ts",
+      "sha256": "46602f4543733439961081a8ceda77aa75bdd3a80754da4004eb782efd34695c",
+      "bytes": 2755
+    },
+    {
+      "path": "app/client/e2e/local-game.fixture.tsx",
+      "sha256": "0fb05815265beabe56bc858138f5a63db6517ff38f7fc49144090ebecff40b5c",
+      "bytes": 7233
+    },
+    {
+      "path": "app/client/e2e/local-game.html",
+      "sha256": "cf13838c15e3be034baf096e0e0de4c8ac4f34f2d0fdd4be39c1ebee462e080b",
+      "bytes": 284
+    },
+    {
+      "path": "app/client/e2e/local-game.playwright.config.ts",
+      "sha256": "1fe0a5f2f92d4b4e85c4d7b38bd3d28857c7011da0a7506f2b1c493e4ce717f8",
+      "bytes": 496
+    },
+    {
+      "path": "app/client/e2e/local-game.spec.ts",
+      "sha256": "c0036e918fef9e079f6d50f1a82862182657746054225a0faefd5e01519e7d1f",
+      "bytes": 15653
+    },
+    {
+      "path": "app/client/e2e/manual-focus.spec.ts",
+      "sha256": "68645c75d0d1910eb8716d18e5aeb363ddbf0489fc18ef83a61ad3b646529964",
+      "bytes": 1765
+    },
+    {
+      "path": "app/client/e2e/native-decision.fixture.tsx",
+      "sha256": "402f55f66f5ce4fb60ac4a658408f3f48e9842f57f06371f973e6f2406aa42d9",
+      "bytes": 6535
+    },
+    {
+      "path": "app/client/e2e/native-decision.html",
+      "sha256": "55be039a90b63cd4b894daf52686f005bcfc8ea2df6220527af52a4f55cb116d",
+      "bytes": 294
+    },
+    {
+      "path": "app/client/e2e/native-decision.spec.ts",
+      "sha256": "e1089898d0ca1330ee81b248914acfa996606a2862810bb42326fab6f28b6895",
+      "bytes": 9731
+    },
+    {
+      "path": "app/client/e2e/native-fourth-friendly.fixture.tsx",
+      "sha256": "17da86396b5c271d3b35c0cd36fcc79d0e78bbe65d456149e2fc1a904262b9ab",
+      "bytes": 4736
+    },
+    {
+      "path": "app/client/e2e/native-fourth-friendly.html",
+      "sha256": "835ce4290dc0a30a5e932e90a56ac2bf0c559d1a590540d1ebd65ba5c808f8e8",
+      "bytes": 304
+    },
+    {
+      "path": "app/client/e2e/native-fourth-friendly.spec.ts",
+      "sha256": "590916d9575dd793d5d2849ebf21dcb696d95318a2e634ec934f1a28237041b2",
+      "bytes": 3688
+    },
+    {
+      "path": "app/client/e2e/native-load.fixture.tsx",
+      "sha256": "1684a74cfba91db93029e5b48178b5eda81e95024f8ac4273d3bb8cc83f09e4b",
+      "bytes": 5237
+    },
+    {
+      "path": "app/client/e2e/native-load.html",
+      "sha256": "abed856f3f7ced9947d6f099c3b4477b4285bbeadab1c9be488e3bcf7a09e0bd",
+      "bytes": 280
+    },
+    {
+      "path": "app/client/e2e/native-load.spec.ts",
+      "sha256": "28a53c529262389a253558400fc956a78bf3c035974e32d394b1738dda21fb3c",
+      "bytes": 5592
+    },
+    {
+      "path": "app/client/e2e/native-match.fixture.tsx",
+      "sha256": "e68a4385f029e6af9e0abcf24b4d8c963e219ed86081d8faa82d72567e5df358",
+      "bytes": 5903
+    },
+    {
+      "path": "app/client/e2e/native-match.html",
+      "sha256": "db70026478eaca9ebbffd5a758cc40d850c6eff1d76c9ec0bd07a8208ed4326f",
+      "bytes": 291
+    },
+    {
+      "path": "app/client/e2e/native-match.spec.ts",
+      "sha256": "7318b427b616e9b21b9d5ad75de074211163c9066b3aec197612d9987c0cdcc9",
+      "bytes": 10354
+    },
+    {
+      "path": "app/client/e2e/native-next-friendly.fixture.tsx",
+      "sha256": "b612afd3fb71a377ba93c4d13dcc45261177699f08f1f350d4b54324d3aee59f",
+      "bytes": 11686
+    },
+    {
+      "path": "app/client/e2e/native-next-friendly.html",
+      "sha256": "46e414d8dd332a158bf2acbd48963fe656f76c018c8b2206354a6e594e5c7e46",
+      "bytes": 292
+    },
+    {
+      "path": "app/client/e2e/native-next-friendly.spec.ts",
+      "sha256": "4330d4ff13601bfb3484381ca120f6fa4fd7e0f621491ecf4e0114a0844c9125",
+      "bytes": 15192
+    },
+    {
+      "path": "app/client/e2e/native-offer-review.fixture.tsx",
+      "sha256": "d0a5d212771406061215239efe0cae6d5cc5c37fbd939f087920c2e2faf6af9c",
+      "bytes": 11347
+    },
+    {
+      "path": "app/client/e2e/native-offer-review.html",
+      "sha256": "6cb9124372c7dc8551d61f3ebf908644ec72260d8a312e1e526ab22f449716dd",
+      "bytes": 288
+    },
+    {
+      "path": "app/client/e2e/native-offer-review.spec.ts",
+      "sha256": "fa4742a8a26bf84e7654650d80c9d7a44d50bb645a19c04e7b650f3efc8bdaab",
+      "bytes": 16883
+    },
+    {
+      "path": "app/client/e2e/native-third-friendly.fixture.tsx",
+      "sha256": "9c03c047c7b70a9b1d21a2620d88bf22f7b32a1829e9b0b7e5f96223894f4e14",
+      "bytes": 8070
+    },
+    {
+      "path": "app/client/e2e/native-third-friendly.html",
+      "sha256": "8a35ddc942ae8f67f183d6a340733f49c577ab83d474c4363a0cb9d6bdabc831",
+      "bytes": 292
+    },
+    {
+      "path": "app/client/e2e/native-third-friendly.spec.ts",
+      "sha256": "17c8cf4b7b70b77c80f33f561505a5987597310970fa8fc957ed193aa362a290",
+      "bytes": 10272
+    },
+    {
+      "path": "app/client/e2e/native-weekly.fixture.tsx",
+      "sha256": "f5e09c0433efb709a832a499118236dd64746d9c739593e9fca2493779c549a7",
+      "bytes": 5375
+    },
+    {
+      "path": "app/client/e2e/native-weekly.html",
+      "sha256": "9a7ab1e3ee68d98eff99f8f367f6158b67492a73fb2a6735c045a2bd9a73daa7",
+      "bytes": 293
+    },
+    {
+      "path": "app/client/e2e/native-weekly.spec.ts",
+      "sha256": "0c73ea5ef71b749dc6f59f67536b7e8d12c9d1982796110beb62feb8ca8214a8",
+      "bytes": 9823
+    },
+    {
+      "path": "app/client/e2e/player-game.fixture.tsx",
+      "sha256": "b3ef4a2ece0f225bcec4a2c22982418e977cc7877fed1a47b5be4d77ef9e68fb",
+      "bytes": 3380
+    },
+    {
+      "path": "app/client/e2e/player-game.html",
+      "sha256": "42d0e1e0cd502ef8c9c8c84b61583cb2d838e40acd76912bc4ec7b012a0d8da3",
+      "bytes": 288
+    },
+    {
+      "path": "app/client/index.html",
+      "sha256": "458f385187d5221d2abf19498d623290628c1abfb884491d939a65c290d3500b",
+      "bytes": 370
+    },
+    {
+      "path": "app/client/package-lock.json",
+      "sha256": "72ba84a443ac958c19e458ec14115dfe59cf7f1b230c2aba655423a33b59d59f",
+      "bytes": 54186
+    },
+    {
+      "path": "app/client/package.json",
+      "sha256": "7a9af766df1d43691d22b493cd1080db1d85f82f7bf7ad41124eec6faa54acbf",
+      "bytes": 706
+    },
+    {
+      "path": "app/client/playwright.config.ts",
+      "sha256": "6e955b365cb8d000a29b6829d5b2f5497be82ef0984be7d658c970d58b164306",
+      "bytes": 311
+    },
+    {
+      "path": "app/client/src/App.tsx",
+      "sha256": "9295c09ff81f5597fb8115c1c7cc132cc3b28231382e60b77222fe04e6c41a56",
+      "bytes": 3208
+    },
+    {
+      "path": "app/client/src/DevelopmentPreview.tsx",
+      "sha256": "1dd0e7f003e8ae3ad2aa04a016da6251ab1a295efe9cd244c795ea47dd438127",
+      "bytes": 7520
+    },
+    {
+      "path": "app/client/src/NativeApp.tsx",
+      "sha256": "35fdcae9a592758134210146a1021602023849126cd276c666d5c46347a4f6e2",
+      "bytes": 988
+    },
+    {
+      "path": "app/client/src/foundation.css",
+      "sha256": "597f9ee6cd896fce923058d390f0d1c9297ec0f37265d68e1a1177c5ccf6a615",
+      "bytes": 3285
+    },
+    {
+      "path": "app/client/src/game/MatchReportBoundary.tsx",
+      "sha256": "af248de07549f51132d4ca4012b735fdce848a0ffeae9666cf6bf04636ead699",
+      "bytes": 726
+    },
+    {
+      "path": "app/client/src/game/MatchViewer.css",
+      "sha256": "d1523a491639498ee29195eb462945632c7cf57bfc9e23761e6241ff66a8f6c1",
+      "bytes": 25472
+    },
+    {
+      "path": "app/client/src/game/MatchViewer.tsx",
+      "sha256": "c738f97e9bf7f1264e90e684d0af64acddfa7dbaa6d87e0c8e988e34103aaffa",
+      "bytes": 65706
+    },
+    {
+      "path": "app/client/src/game/PlayerGame.css",
+      "sha256": "dd4d0a4afd7fd14746a75a5658153972b530b79d9d6f633bf97ef258b0418ce1",
+      "bytes": 102181
+    },
+    {
+      "path": "app/client/src/game/PlayerGame.tsx",
+      "sha256": "88cbe7f7cf692179f96ce87bcc771f6f2b5ea4e2241ea8eddcf41ccc9a4d83d3",
+      "bytes": 448799
+    },
+    {
+      "path": "app/client/src/game/RetroGoalCelebration.css",
+      "sha256": "ba504059af4d287c341b51b2655d66990aee1d7d80781b5f388d73fb73aab8d1",
+      "bytes": 13396
+    },
+    {
+      "path": "app/client/src/game/RetroGoalCelebration.tsx",
+      "sha256": "5e07fe9ba47b95a511a15e875863307d2212da23f730cef8663422d0043d6e13",
+      "bytes": 6827
+    },
+    {
+      "path": "app/client/src/game/RetroMatchPlayer.css",
+      "sha256": "ce220a56f029f8d446ff80291c6a444454c4c147684aba1e6753f4d0f2bc90ec",
+      "bytes": 10554
+    },
+    {
+      "path": "app/client/src/game/RetroMatchPlayer.test.ts",
+      "sha256": "d3f2889470014865156dec3931718634daf91f01e1934946afe54af66f9e8bdb",
+      "bytes": 4555
+    },
+    {
+      "path": "app/client/src/game/RetroMatchPlayer.tsx",
+      "sha256": "26424a3aa6e7469429a14ecef8fc6ea0740e6ed9461e8a71ca4ad7f4510c9f3f",
+      "bytes": 3534
+    },
+    {
+      "path": "app/client/src/game/RetroPenaltyCutaway.css",
+      "sha256": "78c37fd0fd3d3f9edba24e9a114fe2fe9a3595bb5e4a38384d61db4cec432436",
+      "bytes": 3896
+    },
+    {
+      "path": "app/client/src/game/RetroPenaltyCutaway.tsx",
+      "sha256": "3e69758fe552d836057bcbf2b6f315abccb60fb43b3f002fc90b4912aaa87596",
+      "bytes": 4569
+    },
+    {
+      "path": "app/client/src/game/RetroStadium.css",
+      "sha256": "316cf6386d8103c18cdde32edd5ad4cbbbea3fd7d7584a01b73661bf3e7abb19",
+      "bytes": 10632
+    },
+    {
+      "path": "app/client/src/game/RetroStadium.test.ts",
+      "sha256": "d113055db109449a17fc2628795aab86595d4b2ea916e51a0663d2e9521849a8",
+      "bytes": 842
+    },
+    {
+      "path": "app/client/src/game/RetroStadium.tsx",
+      "sha256": "c81acc23172d33b281c8d4ebc1d3a65b866a26cfe3ba7a602f15ded02700debc",
+      "bytes": 2372
+    },
+    {
+      "path": "app/client/src/game/api/generated.ts",
+      "sha256": "7aa4736a1ab3fc73126c42bd9d8ea73d053a831ab87d752467de2b13d0801de4",
+      "bytes": 18394
+    },
+    {
+      "path": "app/client/src/game/apiRequestError.ts",
+      "sha256": "17202b56e25f59cf897b8147957de9b81b4055c0198758b5188a6bbf81f61c2b",
+      "bytes": 395
+    },
+    {
+      "path": "app/client/src/game/assistantReport.ts",
+      "sha256": "8722069e56529abbf71a9f67b562aaca47908da7ecffdaa8fede81e1bd1ad456",
+      "bytes": 12221
+    },
+    {
+      "path": "app/client/src/game/boardConfidence.ts",
+      "sha256": "ddd46a53a716042405a0eeb10f98578087bed54ec9da1172e6748ee3efd6a39a",
+      "bytes": 301
+    },
+    {
+      "path": "app/client/src/game/careerClubChange.ts",
+      "sha256": "3d0e3df6bbb89c857665b8cf7c74f67fde41d185067ce318923bceb9a2ed8615",
+      "bytes": 354
+    },
+    {
+      "path": "app/client/src/game/careerContinue.test.ts",
+      "sha256": "a294027045372ddeabbcd00272d4f8eb4eb7b52cc2cd16a6faf7f72817bafd0d",
+      "bytes": 3591
+    },
+    {
+      "path": "app/client/src/game/careerContinue.ts",
+      "sha256": "51bcfed573aea794e21e920e477a95e0ca0652d980f170c256654f9bdb2ce781",
+      "bytes": 1682
+    },
+    {
+      "path": "app/client/src/game/careerPresentation.ts",
+      "sha256": "099d9a6cdc44a77406b73991c2c6db214b6d30fbe797b4bcae9415432fe5f0d9",
+      "bytes": 942
+    },
+    {
+      "path": "app/client/src/game/clubDirectory.ts",
+      "sha256": "57617e0c0c09579f865452a5d83ce64cca1fd650df744603b383c90e2816cfb5",
+      "bytes": 695
+    },
+    {
+      "path": "app/client/src/game/competitionResults.ts",
+      "sha256": "28dce25dc6a565d627811d49eeeaf2c21be7694392b239dd86b600b557e50415",
+      "bytes": 3850
+    },
+    {
+      "path": "app/client/src/game/competitionStandings.ts",
+      "sha256": "b360e32c80ccfca7847278e67697e3862c0a4bffa656e0ccc3f20788e5b64054",
+      "bytes": 2342
+    },
+    {
+      "path": "app/client/src/game/divisionPresentation.ts",
+      "sha256": "c0e57fdb21cb64b1f264bc3b8d60b3a8cbeaa8f047b7c89103569ef83985da3c",
+      "bytes": 698
+    },
+    {
+      "path": "app/client/src/game/divisionStatistics.ts",
+      "sha256": "2294a3b47207dac2c65563cc314e4fe848a86a5f18ae5d2996bef47bc656369d",
+      "bytes": 5257
+    },
+    {
+      "path": "app/client/src/game/financePresentation.ts",
+      "sha256": "9484591f1282b9126bd414a025aa90d899e5d67b44dd9b2a4095957841bc3c9f",
+      "bytes": 1361
+    },
+    {
+      "path": "app/client/src/game/fixturePresentation.ts",
+      "sha256": "df08720d3355cfb61f0d16e71b04838e255af639fd8f8b59dfdeaa4443791dc8",
+      "bytes": 807
+    },
+    {
+      "path": "app/client/src/game/fixtureSchedule.ts",
+      "sha256": "4cb96091a5beb8a0b595913532399ad1917feb9a6be8af468369936720377b48",
+      "bytes": 1813
+    },
+    {
+      "path": "app/client/src/game/formationLayout.ts",
+      "sha256": "185187b7b9dd231febd6145e2440315fffe67423a4ffacb5fbc2e3d9e5c96a53",
+      "bytes": 8751
+    },
+    {
+      "path": "app/client/src/game/goalCelebration.test.ts",
+      "sha256": "e5268b737dc9503eb4a42cb02cde159d46d78e7aba87b8213a71667568a3d3b1",
+      "bytes": 1995
+    },
+    {
+      "path": "app/client/src/game/goalCelebration.ts",
+      "sha256": "f11d4c411408209df567b385e9701d0ecd47249e926da05acb0654a4ba946486",
+      "bytes": 1796
+    },
+    {
+      "path": "app/client/src/game/guidedPostMatchFlow.test.ts",
+      "sha256": "1dbd2c34456ead002bf65375224610d14e0f58a48a65dbf341e891f9047c7b05",
+      "bytes": 2074
+    },
+    {
+      "path": "app/client/src/game/guidedPostMatchFlow.ts",
+      "sha256": "f0604b990015e9d1d4e638b5832b051fa34814f89e596f4cb92cd95fa68fcd16",
+      "bytes": 1382
+    },
+    {
+      "path": "app/client/src/game/index.css",
+      "sha256": "a1d8dcafaca13d33da544604086b5390058556753479406bdcace2bbe976d121",
+      "bytes": 2169
+    },
+    {
+      "path": "app/client/src/game/lineupSelection.test.ts",
+      "sha256": "075021f6552321cacbb946abab69a82e68065e498ad0560e92e0a3401a6bad18",
+      "bytes": 16568
+    },
+    {
+      "path": "app/client/src/game/lineupSelection.ts",
+      "sha256": "bf282c5cb46077cc49411756b1a19bc4c326307f96b3bec6eb28105003d84414",
+      "bytes": 16034
+    },
+    {
+      "path": "app/client/src/game/manualContent.test.ts",
+      "sha256": "80df7c14401b5132afb4d56fc3fdb670da7bc63949a82b8465b520824ef3d075",
+      "bytes": 1480
+    },
+    {
+      "path": "app/client/src/game/manualContent.ts",
+      "sha256": "ff2e541d429b878a4c97aeef835efb80d5e22c55cfacf4aaf6a44368048ab8dd",
+      "bytes": 36884
+    },
+    {
+      "path": "app/client/src/game/marketPagination.ts",
+      "sha256": "a9953fe4327d3da0f56252341f26d564cb4d661e052e684f061148dcd1f3026b",
+      "bytes": 767
+    },
+    {
+      "path": "app/client/src/game/matchPlayback.test.ts",
+      "sha256": "b330dcefd0af95ef16b4a401db25ac59b1077c7750c698057698bcf2b17bc8fc",
+      "bytes": 23469
+    },
+    {
+      "path": "app/client/src/game/matchPlayback.ts",
+      "sha256": "404e67d84074c3512c318df5d2cf8873f589af70421c80c6f52c04d9e2f76b48",
+      "bytes": 27680
+    },
+    {
+      "path": "app/client/src/game/matchPreview.ts",
+      "sha256": "b4674d3f6eba95a3e03b06b91de512c65050319ac2453091ca348b3ed9a322a5",
+      "bytes": 11130
+    },
+    {
+      "path": "app/client/src/game/matchReportRecovery.test.ts",
+      "sha256": "6666322820613d2bd98c747212d91b2403612b9be5b7ff14cb880ed488a1bde7",
+      "bytes": 2878
+    },
+    {
+      "path": "app/client/src/game/matchReportRecovery.ts",
+      "sha256": "b26ade9167150da16abc6997948882bae850ca3f778cc475950272213c39df89",
+      "bytes": 3999
+    },
+    {
+      "path": "app/client/src/game/matchScore.ts",
+      "sha256": "347bcbe15e47f21c9221c1e2f3a98f69845c6ad2e69aced5cce880099998c7c9",
+      "bytes": 551
+    },
+    {
+      "path": "app/client/src/game/matchStatistics.ts",
+      "sha256": "3835de294e1e0ff9ec41b276ed67474a0f7f5fa517de767974d702e6a30c6e6b",
+      "bytes": 2159
+    },
+    {
+      "path": "app/client/src/game/newspaper.ts",
+      "sha256": "47e4c98bda427d7ca0d10aced9a254d17f2d2a11b3fb4778d7da04e995cfae1b",
+      "bytes": 81356
+    },
+    {
+      "path": "app/client/src/game/newspaperBrand.ts",
+      "sha256": "b1358969ea4e67a5ce56394752540b2b7617beef812cd655bb21dc52535d76df",
+      "bytes": 2342
+    },
+    {
+      "path": "app/client/src/game/playbackPreference.ts",
+      "sha256": "703bd5b6429dea0a91882a40e9e61ab30fef853f320491e5d628b621d30f52a8",
+      "bytes": 131
+    },
+    {
+      "path": "app/client/src/game/playerConfidence.ts",
+      "sha256": "0bb97fa4dfc3ae188ab048fbdb4b8184ae58d82cd597241ea47cd83b48bb97a5",
+      "bytes": 1944
+    },
+    {
+      "path": "app/client/src/game/playerFitness.ts",
+      "sha256": "fc001151e841665111be66a2cdaf0534e69aafce3c23160ad2f7b3f7d4d26d48",
+      "bytes": 1079
+    },
+    {
+      "path": "app/client/src/game/positionSuitability.ts",
+      "sha256": "d4d9b985d2cc8fa8ebb9ba7072e2b58a79dbb2d6cf7511a3db20dc4be683c8d7",
+      "bytes": 2487
+    },
+    {
+      "path": "app/client/src/game/qualitativeSkills.ts",
+      "sha256": "ea39b22588417b7902d47ebda076c828c85c14a290324ab8924361307bf34fc6",
+      "bytes": 380
+    },
+    {
+      "path": "app/client/src/game/recoveryBriefing.ts",
+      "sha256": "cc5646a3c38b952e867d67bbc06f2f932fafa0ea48402d5bd016e90e23f9dc9d",
+      "bytes": 4816
+    },
+    {
+      "path": "app/client/src/game/retroMatchAnimation.ts",
+      "sha256": "cdef69483a6520eb256b7a0810a2e04c7e3d4f96d808b0ebde63cf6d4822744b",
+      "bytes": 3076
+    },
+    {
+      "path": "app/client/src/game/retroStadiumPresentation.ts",
+      "sha256": "e884f865e0df8fdf8b8c937bff36458ca1196d94646d6fa3c05df3d789357aeb",
+      "bytes": 934
+    },
+    {
+      "path": "app/client/src/game/scoutingFilters.ts",
+      "sha256": "68326f46eb167c495af4e5cf472ad581d151d6c5bb6e6e3ad2f649cb11f3b542",
+      "bytes": 1423
+    },
+    {
+      "path": "app/client/src/game/seasonHistory.ts",
+      "sha256": "b02ac23f2e0169a373c8afa870a49b9d608540908ca748ed68063fd2b3973a15",
+      "bytes": 612
+    },
+    {
+      "path": "app/client/src/game/seasonLaunch.ts",
+      "sha256": "10a5d0fac8f4a69c698cb8393810276cd59e6fc0ea4fd12ee46da1688b1a0d12",
+      "bytes": 4835
+    },
+    {
+      "path": "app/client/src/game/seasonTransition.ts",
+      "sha256": "7239f13723ffebbf4eed06400cc90b28aa41b10a0aefa3c40131fee44d12c1e1",
+      "bytes": 1215
+    },
+    {
+      "path": "app/client/src/game/squadAdvice.ts",
+      "sha256": "81436d49b084f04eb530b4406928737ab1eaeb294fa34f5cde8bbfe3a4381587",
+      "bytes": 3577
+    },
+    {
+      "path": "app/client/src/game/squadPresentation.ts",
+      "sha256": "3acee0f04f9013e2035248237d9579f99098eac148aeb3bb008a50d715894f69",
+      "bytes": 4284
+    },
+    {
+      "path": "app/client/src/game/teamTactics.ts",
+      "sha256": "78f83eeb70f85a7831b587eba74cc21f572314b5d663c2202eb5d01e221cef00",
+      "bytes": 1787
+    },
+    {
+      "path": "app/client/src/game/transferBid.ts",
+      "sha256": "ac06365872acff79911705c56b3c909607d9ee667ace4b71e15105c447e0bb1c",
+      "bytes": 1480
+    },
+    {
+      "path": "app/client/src/game/transferShortlist.ts",
+      "sha256": "8ec0be0348b78b1efb79b5ffac5c63d6b9806cdb089d93dd7c8e19bd241ddeb5",
+      "bytes": 1141
+    },
+    {
+      "path": "app/client/src/game/weeklyFinanceRecovery.ts",
+      "sha256": "70de4b44eb45ca2481c73d1c4a53edc37c54c3c9a697c55e8be7025256b8e986",
+      "bytes": 285
+    },
+    {
+      "path": "app/client/src/main.tsx",
+      "sha256": "293bf4a8b3a657585b994a72dcc642f95cf43549da781d74bba7c0a0b3400749",
+      "bytes": 300
+    },
+    {
+      "path": "app/client/src/platform/README.md",
+      "sha256": "f8a3d1fe25c5ac431c964089685115973b37d6595e0160d630c1789acf905b44",
+      "bytes": 4714
+    },
+    {
+      "path": "app/client/src/platform/careerTransport.test.ts",
+      "sha256": "f65df528989d84c5ebca552f04cb6f8622ed255c2abc958d36c759bd04f1b4b5",
+      "bytes": 14659
+    },
+    {
+      "path": "app/client/src/platform/careerTransport.ts",
+      "sha256": "c861e1bae9ee05852c82ec80fca04b422214e240af2759fbf0773e2f7eefa474",
+      "bytes": 11732
+    },
+    {
+      "path": "app/client/src/platform/localGameCapture.test.ts",
+      "sha256": "3143310d3869be166a9e184f09a691f8f419d2245d5a9720f28ad84c74f2824a",
+      "bytes": 11421
+    },
+    {
+      "path": "app/client/src/platform/localGamePlatform.test.ts",
+      "sha256": "204a63bd82c60ce6a83f1a67875618549935676abb38e80e20b7ca22205c8cea",
+      "bytes": 8748
+    },
+    {
+      "path": "app/client/src/platform/localGamePlatform.ts",
+      "sha256": "0fa0dffd8e8f11a77a32e5305900551683b2bd656473771af24fb32115b9e903",
+      "bytes": 40784
+    },
+    {
+      "path": "app/client/src/platform/nativeCareerLoad.test.ts",
+      "sha256": "b7b8ba1586e919a906b03428160730187da4df74e96bbdf039dcaf1e9bd4111a",
+      "bytes": 10151
+    },
+    {
+      "path": "app/client/src/platform/nativeCareerLoad.ts",
+      "sha256": "0becd911e5c76e12ea9853278fab2ab258f310c163bfc81e97fc02fb6f29f227",
+      "bytes": 8215
+    },
+    {
+      "path": "app/client/src/platform/nativeClubDecisions.test.ts",
+      "sha256": "7044c487c64040c28ea3030e6c1ca793aad306a44a51c7045671d11fe898f638",
+      "bytes": 11564
+    },
+    {
+      "path": "app/client/src/platform/nativeClubDecisions.ts",
+      "sha256": "0dbc2b47337fdfd84db9544be07f9858e94325ffde3befe9e5dbdaaab3263854",
+      "bytes": 16099
+    },
+    {
+      "path": "app/client/src/platform/nativeFirstFriendly.test.ts",
+      "sha256": "ce903749451a837362fcf9806adb53fbefab62b92ef423583c8a746dfc0763ad",
+      "bytes": 18081
+    },
+    {
+      "path": "app/client/src/platform/nativeFirstFriendly.ts",
+      "sha256": "66b51d48dad8cedbfe9747406f4665f580ca5d56d98b6a4c1b46b64fd3e3a438",
+      "bytes": 14217
+    },
+    {
+      "path": "app/client/src/platform/nativeFourthFriendlyFlow.test.ts",
+      "sha256": "61cf67549a187e54ef105e63f763232f7405b45c8704bd6b22b0acd1a6c3fb24",
+      "bytes": 5511
+    },
+    {
+      "path": "app/client/src/platform/nativeNextFriendlyFlow.test.ts",
+      "sha256": "07ba6e8f2fd84a5e766d2098aedef519141ad7fcd72f1ba218538759bb3369c6",
+      "bytes": 4050
+    },
+    {
+      "path": "app/client/src/platform/nativeOfferReview.test.ts",
+      "sha256": "f46a4f1e26056536340d281e152f1383991e39123053cfa5a0e10672164f66b9",
+      "bytes": 11035
+    },
+    {
+      "path": "app/client/src/platform/nativeOfferReview.ts",
+      "sha256": "f94022bed5b24412b02b09f4efee4b45af2c57cb7a0dadfa2a9aa57491a9e254",
+      "bytes": 8606
+    },
+    {
+      "path": "app/client/src/platform/nativeReadSession.test.ts",
+      "sha256": "9e111e5325e95a5455d21dcca28ffc6d4bd9a31ad13a54448a8a9bc5fe2f2956",
+      "bytes": 7745
+    },
+    {
+      "path": "app/client/src/platform/nativeReadSession.ts",
+      "sha256": "cac27c036483d74ea8beec227aa1c0994ff25b87e9f19ca669a7ea5b42098628",
+      "bytes": 6079
+    },
+    {
+      "path": "app/client/src/platform/nativeThirdFriendlyFlow.test.ts",
+      "sha256": "0dc9fa8db741602de9c6226d63657e4379c6d1c5d76d9034f89bd466bc07fc30",
+      "bytes": 5215
+    },
+    {
+      "path": "app/client/src/platform/nativeWeeklyAccounts.test.ts",
+      "sha256": "d7f6631f57b7455c0c7e8b87d996b3cb0d575bc4daa7f7d3e024dad5126620d2",
+      "bytes": 8320
+    },
+    {
+      "path": "app/client/src/platform/nativeWeeklyAccounts.ts",
+      "sha256": "d8297a3ad7e43319dddd75c7a33a90915ef38c05b522ab1d4072693b4043cf7a",
+      "bytes": 10345
+    },
+    {
+      "path": "app/client/src/platform/playerGamePlatform.test.ts",
+      "sha256": "3ae3f3b1b2fdb3ed244dbbf9330bf6f330972dbb7bb368d2f10364baa1978909",
+      "bytes": 4957
+    },
+    {
+      "path": "app/client/src/platform/playerGamePlatform.ts",
+      "sha256": "a765c844b2d01427ec9af0a3ac59fef93e542210ab2e6126034ca7d7324254ee",
+      "bytes": 2832
+    },
+    {
+      "path": "app/client/src/platform/upstreamProvenance.test.ts",
+      "sha256": "e3287371281d85ccc964b0bf9c969d49ae140969e085951ae70b36aeaeb3f1bf",
+      "bytes": 1872
+    },
+    {
+      "path": "app/client/tsconfig.app.json",
+      "sha256": "8db4f38115727fd8194a6663a150f8b2b381c243b78ce9ca9e3212d629acf075",
+      "bytes": 683
+    },
+    {
+      "path": "app/client/tsconfig.json",
+      "sha256": "57fd7d3b4e628246cd4cf793b3ce3ad6cd707a0e36192e41891005fc7e1fcee2",
+      "bytes": 89
+    },
+    {
+      "path": "app/client/upstream.json",
+      "sha256": "65e4d8cf9064b72e188cc08ea1a6e7848d4b4e2435751fbb653dfed59400eae7",
+      "bytes": 24443
+    },
+    {
+      "path": "app/client/vite.config.ts",
+      "sha256": "556a0b944229b147c165b3cff35713a92834d2e6b2db7ae9d1d7260da2b8782e",
+      "bytes": 144
+    },
+    {
+      "path": "fixtures/reports/compact-legacy.json",
+      "sha256": "0696c7ae135ad905a58518719278e8e2c7e9c0f0e6f05cc1d036065873a33e68",
+      "bytes": 29558
+    },
+    {
+      "path": "fixtures/reports/generated-kit-fallback.json",
+      "sha256": "5d823f45d1c81882e5ad5c2c39ab36ef16175fcfe2dc5d66f59592566cf158fc",
+      "bytes": 274051
+    },
+    {
+      "path": "fixtures/reports/large-day-clash.json",
+      "sha256": "32567c917ee97c10a6399eb10b1d8a489d8e796ae62a3562bad367506fe43be1",
+      "bytes": 261790
+    },
+    {
+      "path": "fixtures/reports/medium-day.json",
+      "sha256": "2890835033f27172a62ba78cea18277bc88e567ff18e2411f04c8c137b281f57",
+      "bytes": 260370
+    },
+    {
+      "path": "fixtures/reports/medium-night.json",
+      "sha256": "bfb9cfe60cff26bdaf1b0d77a1cd5b211330df1ae2d36b2254f1dcde0c78e61d",
+      "bytes": 260369
+    },
+    {
+      "path": "fixtures/reports/seed-1.json",
+      "sha256": "c05973da6b149e005552373acd019991e83a80c6def7877eb3a5556403b788c2",
+      "bytes": 360798
+    },
+    {
+      "path": "fixtures/reports/seed-2.json",
+      "sha256": "db3340af97c8ff716fa79437b4d4a250880651b693f973a4aa9cca014d6366c4",
+      "bytes": 261007
+    },
+    {
+      "path": "fixtures/reports/seed-21.json",
+      "sha256": "85114ec7e0900ec0b9ea91dae62385fd992537457f5ec591be276999d204e862",
+      "bytes": 361576
+    },
+    {
+      "path": "fixtures/reports/seed-33.json",
+      "sha256": "a6f28195e66584df64f9f1b953160602bbc565df8203b34f36d17fc9998d7d5a",
+      "bytes": 344621
+    },
+    {
+      "path": "fixtures/reports/seed-36896.json",
+      "sha256": "947dcb41258607d520432472c676accae16daa1a8b57a417c532553526bf8bdd",
+      "bytes": 274042
+    },
+    {
+      "path": "fixtures/reports/seed-43.json",
+      "sha256": "695bf8b8309ac4a9d8f73f90996dbabf9d09b43655202810e0a47e9beaa3a67f",
+      "bytes": 431726
+    },
+    {
+      "path": "fixtures/reports/seed-5.json",
+      "sha256": "629a9caf10b8f801477d9ff090af036cebf5d4dce46cf8c67eb61af34ccfb2e8",
+      "bytes": 258637
+    },
+    {
+      "path": "fixtures/reports/small-day.json",
+      "sha256": "7ab7dce77303ee2be95bebf8d46d925901c8fcd3d2a00ce5e868201d49615f3a",
+      "bytes": 262009
+    },
+    {
+      "path": "fixtures/reports/small-night.json",
+      "sha256": "f715a7af72158241ce1d6434f9ec92c3e9bda53a1fdf2e9207f778b50e345164",
+      "bytes": 262008
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Resources/next-world-v1.json",
+      "sha256": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d",
+      "bytes": 1287434
+    },
+    {
+      "path": "app/apple/LocalGameEngine/Resources/countries-v1.json",
+      "sha256": "4ef4425fdc1ffe09860135f4ffc0eb0a3cb9e51c684ae8a65be1d585cf644ad2",
+      "bytes": 13634
+    },
+    {
+      "path": "app/apple/NativeAppleAuth/AppleAuthCoordinator.swift",
+      "sha256": "f91b2f291020b15e74c946aab95b22ac3045ecd38cd90e7219b0bcb53381792a",
+      "bytes": 7786,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeAppleAuth/AppleAuthModels.swift",
+      "sha256": "4f515bb43ea98a73c23b9d6d15ee01104f21cff5b739523a1b8d5a04f41afe43",
+      "bytes": 10111,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeAppleAuth/AppleAuthWire.swift",
+      "sha256": "85ffc96bcd3a65574f001b838ef49ad6d6d06e94dc96afa2f8f90ed7683e2d7d",
+      "bytes": 4925,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeAppleFixture/FixtureRSASigner.swift",
+      "sha256": "331e8abd0f4716fd04013aa094518383a7404abec74496843ed2d6ce69a7a0b7",
+      "bytes": 4912,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeAppleSession/AppleReadiness.swift",
+      "sha256": "950bd1a91685ac3038c42464e32ece9b0d567c7dca703d3cd601c76715a4ccf1",
+      "bytes": 652,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeAppleSession/AppleSessionDriver.swift",
+      "sha256": "2fd53c258acc0b5ca4c3c346df377dbabca8265f4d7c123abb3efd8e93ee8d1c",
+      "bytes": 8880,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeCareerLoadBridge/LoadBridgeTypes.swift",
+      "sha256": "63d3a500d901384e56ca6b959120a4de12eccda07fdcdece7f6e63d0ed06692e",
+      "bytes": 6033,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeCareerLoadBridge/NativeCareerLoadController.swift",
+      "sha256": "7b73cdda0a9abb1f89c85babba23ffe7309f13c9d41f040aceb4f4f239e0ecc0",
+      "bytes": 17276,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeClubDecisions/DecisionIntent.swift",
+      "sha256": "76bddfd6c98084d722f2a904eaeb49a32201ca6b900cec3f3448bd32c76ef18e",
+      "bytes": 4871,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeClubDecisions/DecisionJournal.swift",
+      "sha256": "bb2f1e336c0f1c6bc1aa55d5d6d7cee72dc10c002cf581e2c449d5be58e0f424",
+      "bytes": 7144,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeClubDecisions/DecisionReceipt.swift",
+      "sha256": "5417b8c927e14c40eb9c9e1c435c52e0f77c29c1749e58ba2ebb10160ea7b5e6",
+      "bytes": 13806,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeCommandAdmission/NativeCommandAdmission.swift",
+      "sha256": "749edb7b39d46a13ffec0f390fa7e08c82cc9d86b6f4595fc7c14ddbe28ad05b",
+      "bytes": 36984,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeDecisionBridge/DecisionBridgeTypes.swift",
+      "sha256": "f839595086885d26c38c2fe36d5a2c6d5316278fe36caf1b85cb215f96a659f2",
+      "bytes": 4696,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeDecisionBridge/NativeDecisionController.swift",
+      "sha256": "fee3d863dfc306c4b34abe10e0d3cde20923b3867ce5038f1997f01b71dfd4b4",
+      "bytes": 11439,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeDecisionBridge/NativeDecisionPort.swift",
+      "sha256": "9f1630640700394c7a364abde5544937950b12f823b7a480e996aeeba4f5b005",
+      "bytes": 6679,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeFirstFriendly/MatchIntent.swift",
+      "sha256": "30c2e5e8427f6d59652d3f5d229d3d0654c8e4746b0304fbabb37651e81d31ae",
+      "bytes": 12208,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeFirstFriendly/MatchJournal.swift",
+      "sha256": "28a14979e4d81520b5ae1a56d04b61b3c12db51d620374075ee7d83b3ae668ef",
+      "bytes": 6889,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeFirstFriendly/MatchReceipt.swift",
+      "sha256": "f736612e0da4750c3ff576436efa86a7dd9a90b77c76c528cfb99351c116c48e",
+      "bytes": 7482,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeFirstFriendlyBridge/MatchBridgeTypes.swift",
+      "sha256": "4c76c13132d9374ff5590c020fe51d2a2359caf258d92112218e423c66bef242",
+      "bytes": 6149,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeFirstFriendlyBridge/MatchPresentation.swift",
+      "sha256": "8550208058f485f5e6855e2ae04096347840b386e51b1a5b100ae6590d9a8708",
+      "bytes": 7962,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeFirstFriendlyBridge/NativeFirstFriendlyController.swift",
+      "sha256": "7580a2c67f1db7301ea7cf0837f74c0328ac91fe079cda511b3befdca5430941",
+      "bytes": 11474,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeFirstFriendlyBridge/NativeFirstFriendlyPort.swift",
+      "sha256": "454b4d20d6158ee83c4ca7f65aaa4321b4a0687b3fdbfdb7e0af6ec63176807b",
+      "bytes": 6494,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeFirstFriendlyBridge/NativeNextFriendlyPreflight.swift",
+      "sha256": "ec32709d488c1d3052ef4c5b99a830909669da1d22a648cddf10bfd11c593fa5",
+      "bytes": 6875,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeJournal/AtomicJournalFile.swift",
+      "sha256": "8d035c90a9f8068f17a73ba00204983581ac58f0626a64309cecc5b339daebb0",
+      "bytes": 3446,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeJournal/LoadIntent.swift",
+      "sha256": "028e75ec8f118bdbb90befcae6fdd62acb5a05ebac3b068dfa11a5100c360c68",
+      "bytes": 3367,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeJournal/LoadJournal.swift",
+      "sha256": "c28be95803cdfd943548fefa46177a77db94a3ed2948cd14739b3799aef14a6d",
+      "bytes": 10088,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeJournal/LoadReceipt.swift",
+      "sha256": "41c3ed00c6821807b3995d057351652ac103414947c645445a73a599ac731aa1",
+      "bytes": 4414,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeJourneyContinuation/NativeCareerCycle.swift",
+      "sha256": "527483fbf429b6b7c83e2d1d1c4599cc6c459a41f8e6acab2aa32f82af1e4908",
+      "bytes": 19213,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeJourneyContinuation/NativeDecisionContinuation.swift",
+      "sha256": "1fe0bfdb418a9d89390a0ade64040f0c1334fa71f4209f9f8b04c4aea8872a5d",
+      "bytes": 10134,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeJourneyContinuation/NativeJourneyContinuation.swift",
+      "sha256": "b15c719e91796cb5815ca24a9146345f2c80b8aac20b0f565b0558f250042622",
+      "bytes": 11519,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeJourneyContinuation/NativeOfferReviewContinuation.swift",
+      "sha256": "380e6f33191ac01740e0b9ed512429dd27730a3900034cc8f8ad8114e6cdb3c5",
+      "bytes": 11651,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeJourneyContinuation/NativeWeeklyContinuation.swift",
+      "sha256": "1542c76d6adb69605e70f1c8f4f78ccb40c96a0c785462ab0275e7ef40c59f26",
+      "bytes": 8704,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeLoadFlow/LoadFlow.swift",
+      "sha256": "9407337a388ee9c32aff51e310d11f5a1b9f5a1544f886bd64497e1fc07b108c",
+      "bytes": 9177,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeLoadPort/NativeCareerLoadPort.swift",
+      "sha256": "75dd07885cbab590017fb8c51aa815241dcbce03dc40fcbabe03caa582b5c1f6",
+      "bytes": 4842,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeOfferReview/OfferReviewIntent.swift",
+      "sha256": "3fbfbb0da586b1404e95e8976dc911060487d5f09a0f84879f5d240a2f0252c1",
+      "bytes": 4483,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeOfferReview/OfferReviewJournal.swift",
+      "sha256": "e75c3be6b3f282b19248e222bac00b335a2645efdd88564ed42376ed6ac60915",
+      "bytes": 7780,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeOfferReview/OfferReviewReceipt.swift",
+      "sha256": "b803920d746c2caa8799fbb7273f49f159dae3a43e1e1c3391d1df87314c87ff",
+      "bytes": 4106,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeOfferReviewBridge/NativeOfferReviewBatch.swift",
+      "sha256": "e41136e2a4dc189e762ad5ecb932072934802b8f56277eaabcd22ffd5a5562ce",
+      "bytes": 3903,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeOfferReviewBridge/NativeOfferReviewController.swift",
+      "sha256": "384c7b739d03729f293d61b05f0170e30978b78d9d17dfe7817e993e45e4f07e",
+      "bytes": 11305,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeOfferReviewBridge/NativeOfferReviewPort.swift",
+      "sha256": "82495003a89cd5ee4ff87c2f631d408309fb2a01a736b199ab107b9154439e50",
+      "bytes": 5216,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeOfferReviewBridge/OfferReviewBridgeTypes.swift",
+      "sha256": "a07f814eccd8332cc1ac74a40f21d8341b83c8d5fcb2856611896ea9e7f33f9e",
+      "bytes": 3131,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeSession/NativeDecisionTarget.swift",
+      "sha256": "f8bd11cbacbb3220e88cb17a4ae737220a2ec32de1b5616c7c81f8db9a8dacfd",
+      "bytes": 2904,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeSession/NativeMatchTarget.swift",
+      "sha256": "67ffb93c5b5ecbb67eea9066519e093c6c8989819850f249cd9ca432733dc705",
+      "bytes": 2224,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeSession/NativeOfferReviewTarget.swift",
+      "sha256": "e92b262c78f9a77903d4c8e181ef4e792eeea0c7370a083a8fdf954c5f357922",
+      "bytes": 2206,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeSession/NativeWeeklyTarget.swift",
+      "sha256": "8bd43dd48291f426f2f4810a0b266139dbf05669f787a60ae63d8f9415bd4337",
+      "bytes": 1768,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeSession/PrivateCookies.swift",
+      "sha256": "49766c1161ac787034673721a46763041a5716c47f0ab3724623a2a5ce0cadca",
+      "bytes": 5124,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeSession/ReadBridgeRequest.swift",
+      "sha256": "2c7417f5b6c7cc4bc3931777843f6a8e76bd2245a0435e1a538284b70b9deb94",
+      "bytes": 1867,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeSession/SessionBroker.swift",
+      "sha256": "c249393fd7fd59961ef1008fa2a9f09d78699a66bc4e21e551e223b40aa7379e",
+      "bytes": 35441,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeSession/SessionHTTP.swift",
+      "sha256": "607354b7493baec6ba17f4832cb4b89e56fc09a061dc4e0b0bc54ff4dc5d36ae",
+      "bytes": 2967,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeSession/SessionPolicy.swift",
+      "sha256": "be4b7d029046be9296f91378341e04bb4d22127768ba2e87cb4b710a5071aa72",
+      "bytes": 7050,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeSession/SessionSecretStore.swift",
+      "sha256": "32199d195fc9957e9e838f5cecde8a4750bb0f16f03595b5c2f191646de7b647",
+      "bytes": 3129,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeWeeklyAccounts/WeeklyIntent.swift",
+      "sha256": "04213c99677648b2f9af945d2645c4f78e66a6f7883b65ac2470b4baf908430e",
+      "bytes": 2434,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeWeeklyAccounts/WeeklyJournal.swift",
+      "sha256": "7de07b562a7b157366433ba5b78fbe948b4c6be8abbe637dc7288bfeb3f55385",
+      "bytes": 7075,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeWeeklyAccounts/WeeklyReceipt.swift",
+      "sha256": "782c134cf1e4282d7e0f8bdbbe9fa095bab62ae0042de2cf543e22975746f9f4",
+      "bytes": 7292,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeWeeklyBridge/NativeWeeklyController.swift",
+      "sha256": "951891c38ca17a5cf92a182c425b9aa2806b4d32fe8f6e487c949d144dd2c4f0",
+      "bytes": 11391,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeWeeklyBridge/NativeWeeklyPort.swift",
+      "sha256": "959178cd1985cc452267f1e750824d7c9885bd1ebb1224f75ae8fed32df08e81",
+      "bytes": 3221,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/NativeWeeklyBridge/WeeklyBridgeTypes.swift",
+      "sha256": "550c481d004ec62b68ff19b904b905291c02a082bd7fd8a0c979bb5afd796894",
+      "bytes": 3190,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/TheGaffer/AppleSystemAuthorization.swift",
+      "sha256": "404fe6330d09bc0e1272e037291ef28126020996c354e1dbafd91fee2a679b11",
+      "bytes": 7094,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/TheGaffer/NativeConnection.swift",
+      "sha256": "ac05ecf0ecc1d05ebf06716f39b56eccf26ecf1d45c2f6826cdc806b005c8c12",
+      "bytes": 20886,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/TheGaffer/ReadOnlyWebBridge.swift",
+      "sha256": "b8684c3ac7ad19188f7605ac6831031eb7026911f3e17813485c0577f2ea423a",
+      "bytes": 10168,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/apple/TheGaffer/SignedAppleSimulatorFixture.swift",
+      "sha256": "42346bbd34dd4036f0cb5af6acc8ff9c2a0cdc4a4fa1de2a0b8ad1ab448e15f5",
+      "bytes": 1561,
+      "role": "retained historical unselected source"
+    },
+    {
+      "path": "app/README.md",
+      "sha256": "46b747c5f427c6d42c35dbf37f9ba8f6346c1ca19ba3450f3461949ea63c846f",
+      "bytes": 20895,
+      "role": "unchanged scheme/client provenance auxiliary"
+    },
+    {
+      "path": "app/apple/TheGaffer.xcodeproj/xcshareddata/xcschemes/TheGaffer.xcscheme",
+      "sha256": "7236e936afab4ac8b7dc078186cf9f2fb1821393ed56e933f5fb1b804d19c7ea",
+      "bytes": 1824,
+      "role": "unchanged scheme/client provenance auxiliary"
+    }
+  ],
+  "manifest_input_counts": {
+    "source": 4,
+    "native_build_dependencies": 79,
+    "frontend": 161,
+    "reference_assets": 14,
+    "resources": 2
+  },
+  "selected75": [
+    "app/apple/LocalController/LocalActionPlan.swift",
+    "app/apple/LocalController/LocalContinuationRules.swift",
+    "app/apple/LocalController/LocalGameController.swift",
+    "app/apple/LocalController/LocalSnapshotAssembler.swift",
+    "app/apple/LocalGameEngine/Compatibility/LocalClubColours.swift",
+    "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityActions.swift",
+    "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityMatch.swift",
+    "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityPresentation.swift",
+    "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityShootout.swift",
+    "app/apple/LocalGameEngine/FirstFriendly/LocalFirstFriendly.swift",
+    "app/apple/LocalGameEngine/FirstFriendly/LocalMatchReportProjection.swift",
+    "app/apple/LocalGameEngine/FirstFriendly/LocalStadiumPresentation.swift",
+    "app/apple/LocalGameEngine/FirstFriendly/LocalTimelineProjector.swift",
+    "app/apple/LocalGameEngine/GameDataBundle.swift",
+    "app/apple/LocalGameEngine/LocalAcademyDecisions.swift",
+    "app/apple/LocalGameEngine/LocalAttemptResolver.swift",
+    "app/apple/LocalGameEngine/LocalClubFinance.swift",
+    "app/apple/LocalGameEngine/LocalComputerTransferMarket.swift",
+    "app/apple/LocalGameEngine/LocalContractClock.swift",
+    "app/apple/LocalGameEngine/LocalContractDecisions.swift",
+    "app/apple/LocalGameEngine/LocalCountryCatalogue.swift",
+    "app/apple/LocalGameEngine/LocalGoalPatterns.swift",
+    "app/apple/LocalGameEngine/LocalIncomingTransferInterest.swift",
+    "app/apple/LocalGameEngine/LocalJSONValue.swift",
+    "app/apple/LocalGameEngine/LocalLineupValidator.swift",
+    "app/apple/LocalGameEngine/LocalLivingCareer.swift",
+    "app/apple/LocalGameEngine/LocalLivingYouth.swift",
+    "app/apple/LocalGameEngine/LocalManagerProfiles.swift",
+    "app/apple/LocalGameEngine/LocalMatchRules.swift",
+    "app/apple/LocalGameEngine/LocalMatchSkills.swift",
+    "app/apple/LocalGameEngine/LocalOfferReview.swift",
+    "app/apple/LocalGameEngine/LocalPHPNumber.swift",
+    "app/apple/LocalGameEngine/LocalPlayerCountries.swift",
+    "app/apple/LocalGameEngine/LocalPlayerFitness.swift",
+    "app/apple/LocalGameEngine/LocalPostMatchDevelopment.swift",
+    "app/apple/LocalGameEngine/LocalSeasonNarrative.swift",
+    "app/apple/LocalGameEngine/LocalSeasonSelection.swift",
+    "app/apple/LocalGameEngine/LocalStore/LocalAccountClaim.swift",
+    "app/apple/LocalGameEngine/LocalStore/LocalCareerRecord.swift",
+    "app/apple/LocalGameEngine/LocalStore/LocalGameFiles.swift",
+    "app/apple/LocalGameEngine/LocalStore/LocalGameStore.swift",
+    "app/apple/LocalGameEngine/LocalTeamStrength.swift",
+    "app/apple/LocalGameEngine/LocalTeamTactics.swift",
+    "app/apple/LocalGameEngine/LocalTransferPricing.swift",
+    "app/apple/LocalGameEngine/LocalWeeklyEconomy.swift",
+    "app/apple/LocalGameEngine/LocalWorldClubRules.swift",
+    "app/apple/LocalGameEngine/LocalWorldCompetitions.swift",
+    "app/apple/LocalGameEngine/LocalWorldFactory.swift",
+    "app/apple/LocalGameEngine/LocalWorldPlayers.swift",
+    "app/apple/LocalGameEngine/LocalWorldState.swift",
+    "app/apple/LocalGameEngine/Projection/LocalCalendarViews.swift",
+    "app/apple/LocalGameEngine/Projection/LocalClubRecordViews.swift",
+    "app/apple/LocalGameEngine/Projection/LocalEconomyViews.swift",
+    "app/apple/LocalGameEngine/Projection/LocalFootballViews.swift",
+    "app/apple/LocalGameEngine/Projection/LocalLivingViews.swift",
+    "app/apple/LocalGameEngine/Projection/LocalMarketViewRules.swift",
+    "app/apple/LocalGameEngine/Projection/LocalPlayerViews.swift",
+    "app/apple/LocalGameEngine/Projection/LocalPublicViews.swift",
+    "app/apple/LocalGameEngine/SeededRandom.swift",
+    "app/apple/LocalGameEngine/Spatial/LocalSpatialFrames.swift",
+    "app/apple/LocalGameEngine/Spatial/LocalSpatialGoals.swift",
+    "app/apple/LocalGameEngine/Spatial/LocalSpatialMatch.swift",
+    "app/apple/LocalGameEngine/Spatial/LocalSpatialPositioning.swift",
+    "app/apple/LocalGameEngine/Spatial/LocalSpatialPossession.swift",
+    "app/apple/LocalGameEngine/Spatial/LocalSpatialState.swift",
+    "app/apple/LocalGameEngine/Spatial/LocalSpatialTimeline.swift",
+    "app/apple/TheGaffer/LocalAppleAuthorization.swift",
+    "app/apple/TheGaffer/LocalBridgeRequest.swift",
+    "app/apple/TheGaffer/LocalGameStoragePolicy.swift",
+    "app/apple/TheGaffer/LocalGameWebBridge.swift",
+    "app/apple/TheGaffer/LocalNativeConnection.swift",
+    "app/apple/TheGaffer/LocalNativeIdentity.swift",
+    "app/apple/TheGaffer/LocalProtectedOpen.c",
+    "app/apple/TheGaffer/LocalRuleManifest.swift",
+    "app/apple/TheGaffer/TheGafferApp.swift"
+  ],
+  "retired61_unselected_preserved": [
+    "app/apple/NativeAppleAuth/AppleAuthCoordinator.swift",
+    "app/apple/NativeAppleAuth/AppleAuthModels.swift",
+    "app/apple/NativeAppleAuth/AppleAuthWire.swift",
+    "app/apple/NativeAppleFixture/FixtureRSASigner.swift",
+    "app/apple/NativeAppleSession/AppleReadiness.swift",
+    "app/apple/NativeAppleSession/AppleSessionDriver.swift",
+    "app/apple/NativeCareerLoadBridge/LoadBridgeTypes.swift",
+    "app/apple/NativeCareerLoadBridge/NativeCareerLoadController.swift",
+    "app/apple/NativeClubDecisions/DecisionIntent.swift",
+    "app/apple/NativeClubDecisions/DecisionJournal.swift",
+    "app/apple/NativeClubDecisions/DecisionReceipt.swift",
+    "app/apple/NativeCommandAdmission/NativeCommandAdmission.swift",
+    "app/apple/NativeDecisionBridge/DecisionBridgeTypes.swift",
+    "app/apple/NativeDecisionBridge/NativeDecisionController.swift",
+    "app/apple/NativeDecisionBridge/NativeDecisionPort.swift",
+    "app/apple/NativeFirstFriendly/MatchIntent.swift",
+    "app/apple/NativeFirstFriendly/MatchJournal.swift",
+    "app/apple/NativeFirstFriendly/MatchReceipt.swift",
+    "app/apple/NativeFirstFriendlyBridge/MatchBridgeTypes.swift",
+    "app/apple/NativeFirstFriendlyBridge/MatchPresentation.swift",
+    "app/apple/NativeFirstFriendlyBridge/NativeFirstFriendlyController.swift",
+    "app/apple/NativeFirstFriendlyBridge/NativeFirstFriendlyPort.swift",
+    "app/apple/NativeFirstFriendlyBridge/NativeNextFriendlyPreflight.swift",
+    "app/apple/NativeJournal/AtomicJournalFile.swift",
+    "app/apple/NativeJournal/LoadIntent.swift",
+    "app/apple/NativeJournal/LoadJournal.swift",
+    "app/apple/NativeJournal/LoadReceipt.swift",
+    "app/apple/NativeJourneyContinuation/NativeCareerCycle.swift",
+    "app/apple/NativeJourneyContinuation/NativeDecisionContinuation.swift",
+    "app/apple/NativeJourneyContinuation/NativeJourneyContinuation.swift",
+    "app/apple/NativeJourneyContinuation/NativeOfferReviewContinuation.swift",
+    "app/apple/NativeJourneyContinuation/NativeWeeklyContinuation.swift",
+    "app/apple/NativeLoadFlow/LoadFlow.swift",
+    "app/apple/NativeLoadPort/NativeCareerLoadPort.swift",
+    "app/apple/NativeOfferReview/OfferReviewIntent.swift",
+    "app/apple/NativeOfferReview/OfferReviewJournal.swift",
+    "app/apple/NativeOfferReview/OfferReviewReceipt.swift",
+    "app/apple/NativeOfferReviewBridge/NativeOfferReviewBatch.swift",
+    "app/apple/NativeOfferReviewBridge/NativeOfferReviewController.swift",
+    "app/apple/NativeOfferReviewBridge/NativeOfferReviewPort.swift",
+    "app/apple/NativeOfferReviewBridge/OfferReviewBridgeTypes.swift",
+    "app/apple/NativeSession/NativeDecisionTarget.swift",
+    "app/apple/NativeSession/NativeMatchTarget.swift",
+    "app/apple/NativeSession/NativeOfferReviewTarget.swift",
+    "app/apple/NativeSession/NativeWeeklyTarget.swift",
+    "app/apple/NativeSession/PrivateCookies.swift",
+    "app/apple/NativeSession/ReadBridgeRequest.swift",
+    "app/apple/NativeSession/SessionBroker.swift",
+    "app/apple/NativeSession/SessionHTTP.swift",
+    "app/apple/NativeSession/SessionPolicy.swift",
+    "app/apple/NativeSession/SessionSecretStore.swift",
+    "app/apple/NativeWeeklyAccounts/WeeklyIntent.swift",
+    "app/apple/NativeWeeklyAccounts/WeeklyJournal.swift",
+    "app/apple/NativeWeeklyAccounts/WeeklyReceipt.swift",
+    "app/apple/NativeWeeklyBridge/NativeWeeklyController.swift",
+    "app/apple/NativeWeeklyBridge/NativeWeeklyPort.swift",
+    "app/apple/NativeWeeklyBridge/WeeklyBridgeTypes.swift",
+    "app/apple/TheGaffer/AppleSystemAuthorization.swift",
+    "app/apple/TheGaffer/NativeConnection.swift",
+    "app/apple/TheGaffer/ReadOnlyWebBridge.swift",
+    "app/apple/TheGaffer/SignedAppleSimulatorFixture.swift"
+  ],
+  "rule_source_header76": {
+    "app/apple/LocalController/LocalActionPlan.swift": "2901007a05d8721ef99c8aa96b92a8eea4959d8891d0f847341212de670e9c60",
+    "app/apple/LocalController/LocalContinuationRules.swift": "4cb075481a45a5693a02884e6ca0408a7b9ddbba87d8223d4a1d56ceebbe17d2",
+    "app/apple/LocalController/LocalGameController.swift": "78cdf595fb780fa1bc9f811f34da308f380cc1197a1028089d38962a1aed77e4",
+    "app/apple/LocalController/LocalSnapshotAssembler.swift": "219c601be33b8551d9fede5d5ff5aaf08e4011cb21d0fd45023f38efa8fd8f72",
+    "app/apple/LocalGameEngine/Compatibility/LocalClubColours.swift": "20ed558f2d3bf0893d0e6572876cf5e35fcb6705ec7d8f0e5c18b9b965d2f360",
+    "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityActions.swift": "5e27685a939d111cd8928fe3186ec60f3ea67c865abf44ec599e0293e8f569e4",
+    "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityMatch.swift": "0692511c101d869cd4805f75ecd20acc916df0d97f1713dea4b80447af763a3c",
+    "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityPresentation.swift": "f0ffb18cb7be92abb18fcbebd347c9292e2c7e46bd7d270c4b151cb560163da7",
+    "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityShootout.swift": "a00e5cd17a90575e07e27a7ae3b78aba5380d8dce1ac5fb894fc22463264f445",
+    "app/apple/LocalGameEngine/FirstFriendly/LocalFirstFriendly.swift": "0945c8315e3a4d0c9a0f0f5341f78d796487b91446cd15d9913a59f26869f458",
+    "app/apple/LocalGameEngine/FirstFriendly/LocalMatchReportProjection.swift": "5bffc7278947834d977193ef92a04b60488a914319df23ab149bc7c02c6be520",
+    "app/apple/LocalGameEngine/FirstFriendly/LocalStadiumPresentation.swift": "143e77b86a1c3fbf205ca8095d5d2acc984c5b35e77ca171f66173cfa8bd8e6b",
+    "app/apple/LocalGameEngine/FirstFriendly/LocalTimelineProjector.swift": "847bcc6c7b42065069e40ef4b790252c09567fedf5bae67a91760b6c9dbba897",
+    "app/apple/LocalGameEngine/GameDataBundle.swift": "93d2f47bf8b682c4f948bd4804d5e080b2c18fde5e9403cecc77a5a236c8c3b3",
+    "app/apple/LocalGameEngine/LocalAcademyDecisions.swift": "aef888ca8112be4a01d39ac58ed002f87991ba3ae239531833e76eace5691c16",
+    "app/apple/LocalGameEngine/LocalAttemptResolver.swift": "cce354adecd1c4675d6caf75c1d0fe2270ec9a4ff86dab8f9cbc90fb4b87521f",
+    "app/apple/LocalGameEngine/LocalClubFinance.swift": "cb1dcbca6f431e05204003bf946b9f1c59d4ed5abe5d4c36cb19a3065614a66f",
+    "app/apple/LocalGameEngine/LocalComputerTransferMarket.swift": "13b0bba3053e35ac7b006997e5ba2130331e3c4d8e1916ee4277fbdf2ddebeef",
+    "app/apple/LocalGameEngine/LocalContractClock.swift": "6636febb861a1c18d3961adf0b57dae6a6024878ed84e67ba0c7a8759ff09447",
+    "app/apple/LocalGameEngine/LocalContractDecisions.swift": "c95c8aeef3c6c731e7bceae635812b40983c4c742e5233b57e70714f061290de",
+    "app/apple/LocalGameEngine/LocalCountryCatalogue.swift": "181190ff7d64d26d2dc53c1b4638060829da6f0eba9c5d2d2d59c446680baa0f",
+    "app/apple/LocalGameEngine/LocalGoalPatterns.swift": "1e0d03d7a71c9faa85e136b422efb16ff924f91b8184b1d882592e882cb53522",
+    "app/apple/LocalGameEngine/LocalIncomingTransferInterest.swift": "0112400016464f6869c5a4d15a1ea4e0eff316348afe076e9d6a736ba76559d7",
+    "app/apple/LocalGameEngine/LocalJSONValue.swift": "6f642abb1a5713064163c798821cb39da1a4ac303eac793b5a37847148eef7e5",
+    "app/apple/LocalGameEngine/LocalLineupValidator.swift": "c7e3ddbdf9c4200c19488a003bf6d3657bf65c299ea407c7986cf289542559ff",
+    "app/apple/LocalGameEngine/LocalLivingCareer.swift": "98ea922bd90395b60aa6ba0c448115340aa9c76eb4c7cd11dad9e95b4e906815",
+    "app/apple/LocalGameEngine/LocalLivingYouth.swift": "50f575ad4d9dab4addc135657800e88c4200c30c7538c1fc4d8c6a7751ec720a",
+    "app/apple/LocalGameEngine/LocalManagerProfiles.swift": "4f08630daa6d6892356428be6b1ddf31573b388f120867847f690d3c6bfe56f3",
+    "app/apple/LocalGameEngine/LocalMatchRules.swift": "dcc2ed46872515c46f8f8845394ad8dbfc77e70d70e5c95abb920701dae7b246",
+    "app/apple/LocalGameEngine/LocalMatchSkills.swift": "35d8d347bf318e2c5b86ec208f01fe38683e05e940daccff8231e54bccf70f4c",
+    "app/apple/LocalGameEngine/LocalOfferReview.swift": "6fb799365b0c060b043910c2a7eee1049b7ee379d42b881ecdbef80dcf95650c",
+    "app/apple/LocalGameEngine/LocalPHPNumber.swift": "77e1cdd6381679851ae85dfb6676cc93ab754abff2b466fdb6371f5a987f9af7",
+    "app/apple/LocalGameEngine/LocalPlayerCountries.swift": "65ea72ad9b1232325e50d26ea9cb4a024051c48b9b6c9854baf215438fd74f9e",
+    "app/apple/LocalGameEngine/LocalPlayerFitness.swift": "0374ffd78805939fa2e1b7927cc69ac10c2ab5f76b79c8e71016a4b4e73df000",
+    "app/apple/LocalGameEngine/LocalPostMatchDevelopment.swift": "8931b2828f50b8a5bd7b64432a2ca726e4a7c54e381e37e3270a446bbf675b2b",
+    "app/apple/LocalGameEngine/LocalSeasonNarrative.swift": "f895898703c05f73f22dd6130cb3d74483da9ef25ac9635ce5d219ce83c00cf2",
+    "app/apple/LocalGameEngine/LocalSeasonSelection.swift": "16d154d9f66669c2f861f391927eadcda0fc4b64605abe3481bee64cb96528a5",
+    "app/apple/LocalGameEngine/LocalStore/LocalAccountClaim.swift": "ac886d2139102d364e7ffd6e9fb9479b615b7c7f9c93efa48ce558d4cea5c8da",
+    "app/apple/LocalGameEngine/LocalStore/LocalCareerRecord.swift": "f5d758f768debb57f2116394c9b210ada350f1f5cc9649f9a994cc53ae2ac9b8",
+    "app/apple/LocalGameEngine/LocalStore/LocalGameFiles.swift": "785c28cf710b93a76d217727cd1bee2fc3c47a176b4fdb078502ca2a96e2b71b",
+    "app/apple/LocalGameEngine/LocalStore/LocalGameStore.swift": "937e1e057fbf45e8d0bf9f0df66683e545728f7efc6d330de929aea2b3881974",
+    "app/apple/LocalGameEngine/LocalTeamStrength.swift": "64e2200215367e0129a6ad9fc2070fc11f1335788b72632cc7aefe431f49df92",
+    "app/apple/LocalGameEngine/LocalTeamTactics.swift": "6d2751cef672ef8554cf81e967a6126d94ee2e41ec31da74ff08c4e57c3f9ebb",
+    "app/apple/LocalGameEngine/LocalTransferPricing.swift": "ec094d718b74ad1a98a5775725fe80e6d5024ba0624419a92c8016e6a16aea71",
+    "app/apple/LocalGameEngine/LocalWeeklyEconomy.swift": "6a68848caff91a0e265d7b8ccefe213c30cce9a579a03c666f1a30c786f5d1d0",
+    "app/apple/LocalGameEngine/LocalWorldClubRules.swift": "a6d0ddc1b39ba204fd29aa2eaa464396aa8520de3585813e85e8e30ca71dad1a",
+    "app/apple/LocalGameEngine/LocalWorldCompetitions.swift": "1515ce8d6d15205f136c883a4dcc646858f43023b7d56c583bbe7e3b5a13060d",
+    "app/apple/LocalGameEngine/LocalWorldFactory.swift": "d010f9377a98d6602de5de6f1a7ad197315fd02105f5f392f7e5b6b02b566da1",
+    "app/apple/LocalGameEngine/LocalWorldPlayers.swift": "36b053272d4549bb70744cd85ea21a67da49a8fcbbed9f065a4e83357d568831",
+    "app/apple/LocalGameEngine/LocalWorldState.swift": "723934b1358293e1eeaadbc50836bc1e066e20ae86e50dd84dc72413ea5b3207",
+    "app/apple/LocalGameEngine/Projection/LocalCalendarViews.swift": "712f57922d518aa0ae5e6263dc362e92756bf934ac92e4e812e75e5cc4e3dd82",
+    "app/apple/LocalGameEngine/Projection/LocalClubRecordViews.swift": "0e4f832aa742cac8ee6c412be4d194fd569cf43b577efb24f4175beac0c28c21",
+    "app/apple/LocalGameEngine/Projection/LocalEconomyViews.swift": "edd24abf5228d36dd1b67c3c58525a8e6756fd2c1b38a3e88f0eb3930833406e",
+    "app/apple/LocalGameEngine/Projection/LocalFootballViews.swift": "88ef3bce6516227c1125f334f316e19443c5677efc7846c0a906141ebe7768dd",
+    "app/apple/LocalGameEngine/Projection/LocalLivingViews.swift": "a31150d137b7f9d83aaf52450f6295591e91a22aebf6818841b244ae8e564add",
+    "app/apple/LocalGameEngine/Projection/LocalMarketViewRules.swift": "8ad575bf9c079a8b6018c041e0e5322263e28895ddf15836ac137e3a4dfff68f",
+    "app/apple/LocalGameEngine/Projection/LocalPlayerViews.swift": "22af646f288691fb55afbce9b26221ecd080f6aeab792dd0416816e1f5fc2f1a",
+    "app/apple/LocalGameEngine/Projection/LocalPublicViews.swift": "b1a52942da5615c6ea58171057109c9efc9cfd9882e223c9ad65ec5ccbbe0ba7",
+    "app/apple/LocalGameEngine/SeededRandom.swift": "4476ae9698dd4a1c963397676b1f49a6b81ea852cc06677cbda9ad199b2bd9fc",
+    "app/apple/LocalGameEngine/Spatial/LocalSpatialFrames.swift": "f60a488b6158af3f84fdc3b9c39802c7c566479b3bea8856afab55d8f5cc3cfc",
+    "app/apple/LocalGameEngine/Spatial/LocalSpatialGoals.swift": "86db3257a1d6e2e7ae0f25e8018e740b5fd49793726e7f07c0cabc85208dcd3e",
+    "app/apple/LocalGameEngine/Spatial/LocalSpatialMatch.swift": "46af674cde59ee0b72da023b460f13a061b67fc296dcbddf8cb223c7119c904e",
+    "app/apple/LocalGameEngine/Spatial/LocalSpatialPositioning.swift": "1639bc1c00e0241e1052aab0d67128fdfac6d8236b9a6d1ba67a9e77ad70c1bb",
+    "app/apple/LocalGameEngine/Spatial/LocalSpatialPossession.swift": "ec16bd01b3a4de28e2fecccb8c6029469c817c5303a4817cb4aa1f3ffe05aa42",
+    "app/apple/LocalGameEngine/Spatial/LocalSpatialState.swift": "ced37a8fe961205342d4795350d1bdc7ad65a6106b289e5b97ba10c4601e423f",
+    "app/apple/LocalGameEngine/Spatial/LocalSpatialTimeline.swift": "388708fef567f4fde19e4865d3ed27e9916a241d228a9ebad0699e11163d9aa1",
+    "app/apple/TheGaffer/LocalAppleAuthorization.swift": "fb7238a7dfae87dd9a8c7ad3e471b2fe16182afa97ec34072c8c12d64321fde7",
+    "app/apple/TheGaffer/LocalBridgeRequest.swift": "54ea19ee693a62e148b5c0d3fae08ec7be3c47759a806ecdb35a04718ca563c2",
+    "app/apple/TheGaffer/LocalGameStoragePolicy.swift": "e265379f096aa39209e6258ba4ff6da9bbf9f41c7792901776141e6d03e535e3",
+    "app/apple/TheGaffer/LocalGameWebBridge.swift": "81ce4584c1cf08f3ce6986894638b2f96f0f7039a3e936b58519393bce62c86f",
+    "app/apple/TheGaffer/LocalNativeConnection.swift": "23e416dd830a8b8ad45bc8a455a3887a6719119da83da1a1273dd8ac0852cad8",
+    "app/apple/TheGaffer/LocalNativeIdentity.swift": "ecf6e9fff05032aa34783f7979ff88c51d238b9e3743b5e7e9a48b6a9111c7cb",
+    "app/apple/TheGaffer/LocalProtectedOpen.c": "9e31ec9d0ffd6c70935b7fcdb8031bf130e9f5c05842d4aae803495ffff59297",
+    "app/apple/TheGaffer/LocalProtectedOpen.h": "26a4ad405b072f317412f4ae6101cfcf70f15ffae8b6db629dafbc1f93226c22",
+    "app/apple/TheGaffer/LocalRuleManifest.swift": "09eea6563d2e6a66425f86949190a6b16e12fe1163123d3ed729b174cc71a7b7",
+    "app/apple/TheGaffer/TheGafferApp.swift": "1707184257fccbc4343b20472d0d1cd64dab622abc003e74d67048b99608328c"
+  },
+  "physical_dependencies": {
+    "client_commit": "2d0031ad5d610703806c48fa69c7ff779db4c28d",
+    "client16_exact": {
+      "app/README.md": "46b747c5f427c6d42c35dbf37f9ba8f6346c1ca19ba3450f3461949ea63c846f",
+      "app/client/e2e/fixtures/extract-local-controller.py": "e724c39da22c7548b8482b30882934bef709ba1a273372a5fbfb201b86f3959f",
+      "app/client/e2e/fixtures/local-controller-public.json": "f1c29931334f1873153fad52e02072ca0ea12e35e88861ece929622977e5b879",
+      "app/client/e2e/fixtures/local-controller-public.provenance.json": "205dd457c830b42753bec018654e871065a4c471696e84edfe1d26c9e997bf99",
+      "app/client/e2e/local-game.fixture.tsx": "0fb05815265beabe56bc858138f5a63db6517ff38f7fc49144090ebecff40b5c",
+      "app/client/e2e/local-game.html": "cf13838c15e3be034baf096e0e0de4c8ac4f34f2d0fdd4be39c1ebee462e080b",
+      "app/client/e2e/local-game.playwright.config.ts": "1fe0a5f2f92d4b4e85c4d7b38bd3d28857c7011da0a7506f2b1c493e4ce717f8",
+      "app/client/e2e/local-game.spec.ts": "c0036e918fef9e079f6d50f1a82862182657746054225a0faefd5e01519e7d1f",
+      "app/client/src/App.tsx": "9295c09ff81f5597fb8115c1c7cc132cc3b28231382e60b77222fe04e6c41a56",
+      "app/client/src/NativeApp.tsx": "35fdcae9a592758134210146a1021602023849126cd276c666d5c46347a4f6e2",
+      "app/client/src/game/PlayerGame.tsx": "88cbe7f7cf692179f96ce87bcc771f6f2b5ea4e2241ea8eddcf41ccc9a4d83d3",
+      "app/client/src/platform/localGameCapture.test.ts": "3143310d3869be166a9e184f09a691f8f419d2245d5a9720f28ad84c74f2824a",
+      "app/client/src/platform/localGamePlatform.test.ts": "204a63bd82c60ce6a83f1a67875618549935676abb38e80e20b7ca22205c8cea",
+      "app/client/src/platform/localGamePlatform.ts": "0fa0dffd8e8f11a77a32e5305900551683b2bd656473771af24fb32115b9e903",
+      "app/client/src/platform/playerGamePlatform.ts": "a765c844b2d01427ec9af0a3ac59fef93e542210ab2e6126034ca7d7324254ee",
+      "app/client/upstream.json": "65e4d8cf9064b72e188cc08ea1a6e7848d4b4e2435751fbb653dfed59400eae7"
+    },
+    "lock_sha256": "72ba84a443ac958c19e458ec14115dfe59cf7f1b230c2aba655423a33b59d59f",
+    "installed_lock_sha256": "00dd832b870148b4b4d0c7f6acde89b983fd7a151884374aa3eb9280c579a346",
+    "installed_entries_matching_lock": 52,
+    "package_metadata_pins": {
+      "node_modules/@jridgewell/resolve-uri": "0793e722ffe08f3b4f1862c4dc96d920a62d6811a3648b4feb02f06c63227e8b",
+      "node_modules/@jridgewell/sourcemap-codec": "ac7afd57294dbee1f891ca797e19e405340f2cd6031808e6d3845fec60a5b43f",
+      "node_modules/@jridgewell/trace-mapping": "7f5eacc669d36013f9b792ab15721a97d48b26b093100122aa6c8691ebe656be",
+      "node_modules/@oxc-project/types": "c34d50b664964ca1086306220a78c1bcf4b2ec61ade2df149cc290e46dff2395",
+      "node_modules/@oxlint/binding-darwin-arm64": "dd77c9fa651c3f1479804d2c00b518df05501faafb2590ef79b472d4ff64ebb7",
+      "node_modules/@playwright/test": "6b1c8bb530059f2555530e8dcc1b3803565237e17598683b3766c0fa313b3fd6",
+      "node_modules/@rolldown/binding-darwin-arm64": "b453dd4db5ea29e4a14fdfeada50b19aff59e64286dbc8b28fd219bf9be63d27",
+      "node_modules/@rolldown/pluginutils": "c3d2bfe0ff94de71fd5b82e6f3a01b12ee4d99b8f1b34cc00b984b9acde61cfa",
+      "node_modules/@types/chai": "273a3159a592826cc068b22356e9a3e968dffe88a0f99892032a889f28c567a7",
+      "node_modules/@types/deep-eql": "a2e45f386b2fbaed8a8fe333502f97e59061ed738ddd0437437fde05acfa5484",
+      "node_modules/@types/estree": "3537a6a503f57901111d8a29df81962887653deb199b9a795c7fb50bbfdd1bdc",
+      "node_modules/@types/node": "13aa15b08ff549f7b79033f33940aae287f1d47098991ddc6b92d9800f55a695",
+      "node_modules/@types/react": "505c0df4cd73d6a02c946bd9b81451584bd9c83ea72d75cff9b826efceaa19c2",
+      "node_modules/@types/react-dom": "4a2052bb362c34f1d39cfe0818b6fe01a9f988b609e8b7e4832aff7dbf2f7180",
+      "node_modules/@vitejs/plugin-react": "b40248af3bd75adf396d903d042c09ca4f585dcdd9460d51eeeeb83c01a48643",
+      "node_modules/@vitest/mocker": "77c85c8d14a468662cb232f15fd816c8c92f15b9a3eb6ac2c560192367440896",
+      "node_modules/@vitest/spy": "495d981bcba94e26a649cf38bd96a24cdf7cdd2995920b3b9394284274edae9f",
+      "node_modules/assertion-error": "7a77fe7be32038e40aab9a3fc6180a6fbe3fdbb68b006b78a47401f7026e96e7",
+      "node_modules/chai": "1cfe6961e9484f378c906b58303884f71f591aa53a55fb58acfe9f48585d050e",
+      "node_modules/csstype": "c818b74a9bc1556488b7ec2a65399224738f6619228f9a6491c5c02ca91f849e",
+      "node_modules/detect-libc": "ee88e5b954fdf3a8480b1d01ef767d68d8ca2c6da269f58c5cf1c5550e9aa2a7",
+      "node_modules/es-module-lexer": "6ac33aba7ed35abf79f1bfa12f39563369cb2b5ffa25bd7b7982e9554c7de4af",
+      "node_modules/estree-walker": "c459668153035def85be26dbeb40caf315191da06ac8a092cd8024b677c2fc21",
+      "node_modules/expect-type": "0e7a8ee8b23ae57ee5a3a98daba3ce476786ca5675f7f60b6a8ac320b83501a0",
+      "node_modules/fdir": "aca49395d61ef383a09f74555c66ed45817ca2b5724e710a4dc9e0471b83d8f5",
+      "node_modules/fsevents": "500839fcc76f6c5efcb454e6614b23c26775e75e1140619fff9ca64c291aec2b",
+      "node_modules/lightningcss": "b26fa1b188f90ec672206326e9a1de793f0403a263be9c3797c2e2d56aa48b3c",
+      "node_modules/lightningcss-darwin-arm64": "1f50679ba283d8cc6c883b516a6b4689bb017d67a4dc35bf64af2f31ea6bbb7d",
+      "node_modules/magic-string": "e5ab5677a00cf4c8028067b38fb7cee9de17c2662a9a1030bd90c4eadbcc090b",
+      "node_modules/nanoid": "e2a77185ded1c006171e4e2f8b316d0e3b4c51a135a190851cfc888ea428f6bf",
+      "node_modules/obug": "31bb2a8e3932f0ace954597962281193ffd2f1831647a6f3c685c71322f2762f",
+      "node_modules/oxlint": "4c5aa33f77a6a18bee88bad13f140f31d23e3f61e21c82a4a2f2e2f7367d7248",
+      "node_modules/picocolors": "ef2ac226c4811d312e12c64214c453878653e834482125ae475f27cea60de737",
+      "node_modules/picomatch": "479b70b87aa7b44344d62c8a459ae7e53dd2bca6c61f1396bd55e63e9de73fc6",
+      "node_modules/playwright": "313d23ce667d93962d3a1ab4be80908cefe840e4d9e48f1cd5863b91f65e8e39",
+      "node_modules/playwright-core": "8aa1c9863fa8dea324e674254158cdc79440f4124ef2d84d38053013541cb7d6",
+      "node_modules/postcss": "d75ef939bab5428fe03930321824c136d66b7b559908650fe8426a8871169cf3",
+      "node_modules/prettier": "8cb38508278b3e618eb0fc3df5425c48db1f66202b58cfd430f84bb9dc6a9903",
+      "node_modules/react": "9cc9c3de5441a2eea7f41f52f3f2a15a4fc51f90c0b72741f0d7638643a85e67",
+      "node_modules/react-dom": "89d54f11575c9b0f7819962d9d72a31970dfb4d103f07e8b1d1b37e6d1fc3258",
+      "node_modules/rolldown": "f46fa23bccbb2a1ee76a763b02a55853cdfea4aaf8b0f3b82e8d16bad8778020",
+      "node_modules/scheduler": "06290718f22bcd93f29eaa1ac8d2ec9a7592ba4fec12bf1230e7cdd9a871b324",
+      "node_modules/source-map-js": "9f1ea63b1661d0f6e5fcd50b625d86cddd77de870a0019b23262360987b487f5",
+      "node_modules/std-env": "ae22cda0dcbc1c7e2c76a52274dc876ff28fae3141aeefdbec24493eb380ac43",
+      "node_modules/tinybench": "60f43b621422308631a36f54b07b340318adbac5cd150950dd752bb62cdf90b1",
+      "node_modules/tinyexec": "f6d914909fee06059ce78f6f3390e12b163d900eb109cbbe6482cfddcbca8be7",
+      "node_modules/tinyglobby": "bd2b2af3c9ba0580f1acfb22c55d0b6d29abf683af5cac8a2efe82fa7c943f23",
+      "node_modules/typescript": "9332e97c30d3e53ed54910b89207ed657fb444066484df6e5b6965bf130865e9",
+      "node_modules/undici-types": "541adf5ec10733ecbf9278ec706914c76b1e5b25cccebdadb7ade8f3066ae052",
+      "node_modules/vite": "260a0a7a96a35e1b657480014c0f3b592b70061e42099edefc8fe97972f05fd4",
+      "node_modules/vitest": "d00333f3a13ed44fedc77184c8675bae45246534f06684d94cff5e4f8a9f7c10",
+      "node_modules/why-is-node-running": "633933504ca3b51ffa51daace47a6a0b9a6543107168f40d09748cfc6481b097"
+    }
+  },
+  "physical_dependency_limit": "package.json and installed-lock metadata/version/resolved/integrity checked; not exhaustive hashes of every dependency file",
+  "fixed_modules_link": "direct existing pinned physical install, no mutable actor alias or dependency install",
+  "session": 27095,
+  "build": {
+    "command": [
+      "xcodebuild (Xcode-beta via DEVELOPER_DIR)",
+      "-project",
+      "app/apple/TheGaffer.xcodeproj",
+      "-scheme",
+      "TheGaffer",
+      "-configuration",
+      "Debug",
+      "-sdk",
+      "iphonesimulator",
+      "-destination",
+      "generic/platform=iOS Simulator",
+      "-derivedDataPath",
+      "<owned-derived-data>",
+      "CODE_SIGNING_ALLOWED=NO",
+      "build"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 34.355,
+    "scope": "actual unsigned Debug simulator target build; no install/launch"
+  },
+  "audit_execution": {
+    "command": "bash app/apple/test-native-local-host.sh --composition <independently built TheGaffer.app>",
+    "exit_code": 0,
+    "elapsed_seconds": 0.15
+  },
+  "actual_compiler_inputs": {
+    "result": "PASS",
+    "actual_compiler_SwiftFileList74_matches_selected_sources": [
+      "app/apple/LocalController/LocalActionPlan.swift",
+      "app/apple/LocalController/LocalContinuationRules.swift",
+      "app/apple/LocalController/LocalGameController.swift",
+      "app/apple/LocalController/LocalSnapshotAssembler.swift",
+      "app/apple/LocalGameEngine/Compatibility/LocalClubColours.swift",
+      "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityActions.swift",
+      "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityMatch.swift",
+      "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityPresentation.swift",
+      "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityShootout.swift",
+      "app/apple/LocalGameEngine/FirstFriendly/LocalFirstFriendly.swift",
+      "app/apple/LocalGameEngine/FirstFriendly/LocalMatchReportProjection.swift",
+      "app/apple/LocalGameEngine/FirstFriendly/LocalStadiumPresentation.swift",
+      "app/apple/LocalGameEngine/FirstFriendly/LocalTimelineProjector.swift",
+      "app/apple/LocalGameEngine/GameDataBundle.swift",
+      "app/apple/LocalGameEngine/LocalAcademyDecisions.swift",
+      "app/apple/LocalGameEngine/LocalAttemptResolver.swift",
+      "app/apple/LocalGameEngine/LocalClubFinance.swift",
+      "app/apple/LocalGameEngine/LocalComputerTransferMarket.swift",
+      "app/apple/LocalGameEngine/LocalContractClock.swift",
+      "app/apple/LocalGameEngine/LocalContractDecisions.swift",
+      "app/apple/LocalGameEngine/LocalCountryCatalogue.swift",
+      "app/apple/LocalGameEngine/LocalGoalPatterns.swift",
+      "app/apple/LocalGameEngine/LocalIncomingTransferInterest.swift",
+      "app/apple/LocalGameEngine/LocalJSONValue.swift",
+      "app/apple/LocalGameEngine/LocalLineupValidator.swift",
+      "app/apple/LocalGameEngine/LocalLivingCareer.swift",
+      "app/apple/LocalGameEngine/LocalLivingYouth.swift",
+      "app/apple/LocalGameEngine/LocalManagerProfiles.swift",
+      "app/apple/LocalGameEngine/LocalMatchRules.swift",
+      "app/apple/LocalGameEngine/LocalMatchSkills.swift",
+      "app/apple/LocalGameEngine/LocalOfferReview.swift",
+      "app/apple/LocalGameEngine/LocalPHPNumber.swift",
+      "app/apple/LocalGameEngine/LocalPlayerCountries.swift",
+      "app/apple/LocalGameEngine/LocalPlayerFitness.swift",
+      "app/apple/LocalGameEngine/LocalPostMatchDevelopment.swift",
+      "app/apple/LocalGameEngine/LocalSeasonNarrative.swift",
+      "app/apple/LocalGameEngine/LocalSeasonSelection.swift",
+      "app/apple/LocalGameEngine/LocalStore/LocalAccountClaim.swift",
+      "app/apple/LocalGameEngine/LocalStore/LocalCareerRecord.swift",
+      "app/apple/LocalGameEngine/LocalStore/LocalGameFiles.swift",
+      "app/apple/LocalGameEngine/LocalStore/LocalGameStore.swift",
+      "app/apple/LocalGameEngine/LocalTeamStrength.swift",
+      "app/apple/LocalGameEngine/LocalTeamTactics.swift",
+      "app/apple/LocalGameEngine/LocalTransferPricing.swift",
+      "app/apple/LocalGameEngine/LocalWeeklyEconomy.swift",
+      "app/apple/LocalGameEngine/LocalWorldClubRules.swift",
+      "app/apple/LocalGameEngine/LocalWorldCompetitions.swift",
+      "app/apple/LocalGameEngine/LocalWorldFactory.swift",
+      "app/apple/LocalGameEngine/LocalWorldPlayers.swift",
+      "app/apple/LocalGameEngine/LocalWorldState.swift",
+      "app/apple/LocalGameEngine/Projection/LocalCalendarViews.swift",
+      "app/apple/LocalGameEngine/Projection/LocalClubRecordViews.swift",
+      "app/apple/LocalGameEngine/Projection/LocalEconomyViews.swift",
+      "app/apple/LocalGameEngine/Projection/LocalFootballViews.swift",
+      "app/apple/LocalGameEngine/Projection/LocalLivingViews.swift",
+      "app/apple/LocalGameEngine/Projection/LocalMarketViewRules.swift",
+      "app/apple/LocalGameEngine/Projection/LocalPlayerViews.swift",
+      "app/apple/LocalGameEngine/Projection/LocalPublicViews.swift",
+      "app/apple/LocalGameEngine/SeededRandom.swift",
+      "app/apple/LocalGameEngine/Spatial/LocalSpatialFrames.swift",
+      "app/apple/LocalGameEngine/Spatial/LocalSpatialGoals.swift",
+      "app/apple/LocalGameEngine/Spatial/LocalSpatialMatch.swift",
+      "app/apple/LocalGameEngine/Spatial/LocalSpatialPositioning.swift",
+      "app/apple/LocalGameEngine/Spatial/LocalSpatialPossession.swift",
+      "app/apple/LocalGameEngine/Spatial/LocalSpatialState.swift",
+      "app/apple/LocalGameEngine/Spatial/LocalSpatialTimeline.swift",
+      "app/apple/TheGaffer/LocalAppleAuthorization.swift",
+      "app/apple/TheGaffer/LocalBridgeRequest.swift",
+      "app/apple/TheGaffer/LocalGameStoragePolicy.swift",
+      "app/apple/TheGaffer/LocalGameWebBridge.swift",
+      "app/apple/TheGaffer/LocalNativeConnection.swift",
+      "app/apple/TheGaffer/LocalNativeIdentity.swift",
+      "app/apple/TheGaffer/LocalRuleManifest.swift",
+      "app/apple/TheGaffer/TheGafferApp.swift"
+    ],
+    "actual_iOSSimulator_C_object": {
+      "path": "Objects-normal/arm64/LocalProtectedOpen.o",
+      "sha256": "0a0b84ce8fd567f9e161ecd3bca9dc3b3056544ac5289f3ff887f5d3d5594167",
+      "bytes": 5152
+    },
+    "note": "74actual Swift inputs plus actual iOSSimulator C object; generated build-version/preview objects are separate build artifacts"
+  },
+  "bundle_audit": {
+    "result": "PASS",
+    "compiled_local_sources": 75,
+    "source_header_pins": 76,
+    "resources": {
+      "countries": "4ef4425fdc1ffe09860135f4ffc0eb0a3cb9e51c684ae8a65be1d585cf644ad2",
+      "world": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d"
+    },
+    "rule_manifest_sha256": "fce91941cd77948eea7f0ee18792b7ea598becb1fe27a30275caba5c8e7f451a",
+    "rule_binding": "1d856f6dade20dd432d0ded51c514be2211d6df48cda45b19d807ddb02c920d4",
+    "web_file_count": 21,
+    "web_sha256": {
+      "assets/DevelopmentPreview-qAeDYIKw.js": "49634fbf44e24ecf966fc7d3e0b2ab88395b1760a78d08191dd1e1a35b9feeae",
+      "assets/MatchViewer-BQX_Yfab.css": "4342bd1943bf530379367f614d88b6366f37b72487354ca82f8935f8078508a3",
+      "assets/MatchViewer-g9kSP3jj.js": "8a1cf54f38be794776286a55c778761551de288fe702e350efe377023839a196",
+      "assets/PlayerGame-u4JiAEOq.js": "432a961fff72f2e45c76914171b6c8d22e48632d96aff1a1e878038b4faeddcf",
+      "assets/compact-legacy-CvZUgVJT.js": "716c792b18771a79fd3c823244fa8461434e1d6541af5637f2953999000c4e49",
+      "assets/generated-kit-fallback-DyVk4gxn.js": "124e4ce8f99d01b9d292a309264b4a59012395c7118145feb63bc82467fbb5d9",
+      "assets/index-UNl0YqNc.css": "44b4a8e66a054c86e2ada7b028ba715de850ff7539621588bbe6f300a137dd31",
+      "assets/index-opCpOwdR.js": "df01d6bb23382cbcfdb349001e1776c04ec0c09fab46f08399cb8a15a418f653",
+      "assets/large-day-clash-C0dcdi8o.js": "3b1806b918c477f4e4510259ee92710a0e3bdad3315800e0dec0d91d6fec9328",
+      "assets/medium-day-BORZLesx.js": "53f6a92ac927bad7a70979578c52ea243eea01600228cc60c2f2d5d3809edad4",
+      "assets/medium-night-B87UfJqO.js": "402ec5b9a46628e68ec9319a61ce2a0f57a23b8dd291432a06b916d66927e4ca",
+      "assets/seed-1-CNoEzukv.js": "824cf78ed6f9d3a250c447bce2a270b2e3f56d7c3f8a5bfdaaa724a23602dff7",
+      "assets/seed-2-Czinbofx.js": "18bfdd20d081439ff33e823cc7584dce78cd0a4de5d5b75bac9fb266561dd4ce",
+      "assets/seed-21-AAIm4L0h.js": "4625057c59a94d124a010adba360faa5f48a5f11abb6673f8ceccc58b7c1baea",
+      "assets/seed-33-kONqYT-2.js": "25064fa94aa850e971db58200b185868a387fa675b053d1ca5f17f2c7fd32c8b",
+      "assets/seed-36896-CSLg4q8J.js": "39811a432033fab366b0448b787de78fd53e1d42dd4981071fe33f2f8ad35162",
+      "assets/seed-43-DtOzSCqj.js": "75fee4cb509b1e0c1b670a592b10a15c4735d824f7327a808772db84efa3d545",
+      "assets/seed-5-D4JoX0RY.js": "fa517a5109f0dcc3f8779945cff9b27e71a8fe5415d05d74cf58f451c812a38a",
+      "assets/small-day-yBB_i-Hf.js": "5e4ac4c6920f7e6f3555e7406bee09c9bd73b424f2a46b59f0eadfb10dba0bd0",
+      "assets/small-night-D5KvqrIn.js": "197781011cbbaca0484a77c5ce0e1bd187b54f29f708fb2480b4c3363626240f",
+      "index.html": "e03b912443b65998a2066e63e6f629df324a991ecc279aaa46fc87cfa68f6a26"
+    },
+    "native_sha256": {
+      "TheGaffer": "6eabfa6721f7c126b56ddc10f76763681660e3cd4e6b8852a017388b70b1f158",
+      "TheGaffer.debug.dylib": "0b48c5d3e19fe38de24942cc897681dc04016aa7cec2bd16e867e89b7c7565b4",
+      "__preview.dylib": "689c6eaa2a8c7ebccdf061f21dd81a83f2be27d25855c1b71034bcfd4e35efa1"
+    },
+    "info_sha256": "61f490822485fd884ab35903ee55f69aa0d2ed879ae7d55f904f9089dd4c3a9c",
+    "limits": "Unsigned build/source/bundle audit only; no install/WK/Apple/Keychain/phone protection/runtime proof"
+  },
+  "independent_bundle_audit": {
+    "result": "PASS",
+    "source_commit_after_execution": "ae0c70465dd4a34bc2db215ce21e01f10fcba188",
+    "candidate_manifest_sha256": "3b9cda606968dd1f49d4caf3464fbd1a3b644510e163afc655e36e9661b89e47",
+    "file_count": 29,
+    "all_bundle_files": {
+      "Info.plist": {
+        "sha256": "61f490822485fd884ab35903ee55f69aa0d2ed879ae7d55f904f9089dd4c3a9c",
+        "bytes": 964
+      },
+      "LocalRules-v1.json": {
+        "sha256": "fce91941cd77948eea7f0ee18792b7ea598becb1fe27a30275caba5c8e7f451a",
+        "bytes": 9752
+      },
+      "PkgInfo": {
+        "sha256": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0",
+        "bytes": 8
+      },
+      "TheGaffer": {
+        "sha256": "6eabfa6721f7c126b56ddc10f76763681660e3cd4e6b8852a017388b70b1f158",
+        "bytes": 72984
+      },
+      "TheGaffer.debug.dylib": {
+        "sha256": "0b48c5d3e19fe38de24942cc897681dc04016aa7cec2bd16e867e89b7c7565b4",
+        "bytes": 9392552
+      },
+      "Web/assets/DevelopmentPreview-qAeDYIKw.js": {
+        "sha256": "49634fbf44e24ecf966fc7d3e0b2ab88395b1760a78d08191dd1e1a35b9feeae",
+        "bytes": 8840
+      },
+      "Web/assets/MatchViewer-BQX_Yfab.css": {
+        "sha256": "4342bd1943bf530379367f614d88b6366f37b72487354ca82f8935f8078508a3",
+        "bytes": 51064
+      },
+      "Web/assets/MatchViewer-g9kSP3jj.js": {
+        "sha256": "8a1cf54f38be794776286a55c778761551de288fe702e350efe377023839a196",
+        "bytes": 63616
+      },
+      "Web/assets/PlayerGame-u4JiAEOq.js": {
+        "sha256": "432a961fff72f2e45c76914171b6c8d22e48632d96aff1a1e878038b4faeddcf",
+        "bytes": 329937
+      },
+      "Web/assets/compact-legacy-CvZUgVJT.js": {
+        "sha256": "716c792b18771a79fd3c823244fa8461434e1d6541af5637f2953999000c4e49",
+        "bytes": 27742
+      },
+      "Web/assets/generated-kit-fallback-DyVk4gxn.js": {
+        "sha256": "124e4ce8f99d01b9d292a309264b4a59012395c7118145feb63bc82467fbb5d9",
+        "bytes": 256351
+      },
+      "Web/assets/index-UNl0YqNc.css": {
+        "sha256": "44b4a8e66a054c86e2ada7b028ba715de850ff7539621588bbe6f300a137dd31",
+        "bytes": 87530
+      },
+      "Web/assets/index-opCpOwdR.js": {
+        "sha256": "df01d6bb23382cbcfdb349001e1776c04ec0c09fab46f08399cb8a15a418f653",
+        "bytes": 245035
+      },
+      "Web/assets/large-day-clash-C0dcdi8o.js": {
+        "sha256": "3b1806b918c477f4e4510259ee92710a0e3bdad3315800e0dec0d91d6fec9328",
+        "bytes": 244852
+      },
+      "Web/assets/medium-day-BORZLesx.js": {
+        "sha256": "53f6a92ac927bad7a70979578c52ea243eea01600228cc60c2f2d5d3809edad4",
+        "bytes": 243694
+      },
+      "Web/assets/medium-night-B87UfJqO.js": {
+        "sha256": "402ec5b9a46628e68ec9319a61ce2a0f57a23b8dd291432a06b916d66927e4ca",
+        "bytes": 243694
+      },
+      "Web/assets/seed-1-CNoEzukv.js": {
+        "sha256": "824cf78ed6f9d3a250c447bce2a270b2e3f56d7c3f8a5bfdaaa724a23602dff7",
+        "bytes": 335001
+      },
+      "Web/assets/seed-2-Czinbofx.js": {
+        "sha256": "18bfdd20d081439ff33e823cc7584dce78cd0a4de5d5b75bac9fb266561dd4ce",
+        "bytes": 244190
+      },
+      "Web/assets/seed-21-AAIm4L0h.js": {
+        "sha256": "4625057c59a94d124a010adba360faa5f48a5f11abb6673f8ceccc58b7c1baea",
+        "bytes": 335981
+      },
+      "Web/assets/seed-33-kONqYT-2.js": {
+        "sha256": "25064fa94aa850e971db58200b185868a387fa675b053d1ca5f17f2c7fd32c8b",
+        "bytes": 319848
+      },
+      "Web/assets/seed-36896-CSLg4q8J.js": {
+        "sha256": "39811a432033fab366b0448b787de78fd53e1d42dd4981071fe33f2f8ad35162",
+        "bytes": 256342
+      },
+      "Web/assets/seed-43-DtOzSCqj.js": {
+        "sha256": "75fee4cb509b1e0c1b670a592b10a15c4735d824f7327a808772db84efa3d545",
+        "bytes": 395847
+      },
+      "Web/assets/seed-5-D4JoX0RY.js": {
+        "sha256": "fa517a5109f0dcc3f8779945cff9b27e71a8fe5415d05d74cf58f451c812a38a",
+        "bytes": 242067
+      },
+      "Web/assets/small-day-yBB_i-Hf.js": {
+        "sha256": "5e4ac4c6920f7e6f3555e7406bee09c9bd73b424f2a46b59f0eadfb10dba0bd0",
+        "bytes": 245109
+      },
+      "Web/assets/small-night-D5KvqrIn.js": {
+        "sha256": "197781011cbbaca0484a77c5ce0e1bd187b54f29f708fb2480b4c3363626240f",
+        "bytes": 245109
+      },
+      "Web/index.html": {
+        "sha256": "e03b912443b65998a2066e63e6f629df324a991ecc279aaa46fc87cfa68f6a26",
+        "bytes": 475
+      },
+      "__preview.dylib": {
+        "sha256": "689c6eaa2a8c7ebccdf061f21dd81a83f2be27d25855c1b71034bcfd4e35efa1",
+        "bytes": 33144
+      },
+      "countries-v1.json": {
+        "sha256": "4ef4425fdc1ffe09860135f4ffc0eb0a3cb9e51c684ae8a65be1d585cf644ad2",
+        "bytes": 13634
+      },
+      "next-world-v1.json": {
+        "sha256": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d",
+        "bytes": 1287434
+      }
+    },
+    "exact_expected_bundle_whitelist": true,
+    "no_99MB_capture_private_accounts_journals_node_modules_or_extra_payload": true,
+    "actual_source_header76_hashes_match_copy": true,
+    "manifest_payload_digest_independently_verified": true,
+    "retired61_not_manifest_or_selected": true,
+    "named13_legacy_symbol_candidates_absent": [
+      "NativeConnection",
+      "ReadOnlyWebBridge",
+      "AppleSystemAuthorization",
+      "SignedAppleSimulatorFixture",
+      "NativeSessionBroker",
+      "SessionHTTPClient",
+      "SessionPolicy",
+      "SessionSecretStore",
+      "PrivateCookies",
+      "ReadBridgeRequest",
+      "AppleAuthCoordinator",
+      "AppleAuthWire",
+      "AppleSessionDriver"
+    ],
+    "required_local_native_symbols_present": [
+      "LocalNativeConnection",
+      "LocalGameWebBridge",
+      "LocalGameController",
+      "TheGafferApp",
+      "gaffer_open_protected"
+    ],
+    "native_types": {
+      "TheGaffer": "Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64:Mach-O 64-bit executable arm64]\nwork/local-host011/composition-functional-qa/derived-data/Build/Products/Debug-iphonesimulator/TheGaffer.app/TheGaffer (for architecture x86_64):\tMach-O 64-bit executable x86_64\nwork/local-host011/composition-functional-qa/derived-data/Build/Products/Debug-iphonesimulator/TheGaffer.app/TheGaffer (for architecture arm64):\tMach-O 64-bit executable arm64",
+      "TheGaffer.debug.dylib": "Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit dynamically linked shared library x86_64] [arm64]\nwork/local-host011/composition-functional-qa/derived-data/Build/Products/Debug-iphonesimulator/TheGaffer.app/TheGaffer.debug.dylib (for architecture x86_64):\tMach-O 64-bit dynamically linked shared library x86_64\nwork/local-host011/composition-functional-qa/derived-data/Build/Products/Debug-iphonesimulator/TheGaffer.app/TheGaffer.debug.dylib (for architecture arm64):\tMach-O 64-bit dynamically linked shared library arm64",
+      "__preview.dylib": "Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit dynamically linked shared library x86_64] [arm64:Mach-O 64-bit dynamically linked shared library arm64]\nwork/local-host011/composition-functional-qa/derived-data/Build/Products/Debug-iphonesimulator/TheGaffer.app/__preview.dylib (for architecture x86_64):\tMach-O 64-bit dynamically linked shared library x86_64\nwork/local-host011/composition-functional-qa/derived-data/Build/Products/Debug-iphonesimulator/TheGaffer.app/__preview.dylib (for architecture arm64):\tMach-O 64-bit dynamically linked shared library arm64"
+    },
+    "unsigned_build_settings": "CODE_SIGNING_ALLOWED=NO",
+    "Info": {
+      "CFBundleIdentifier": "uk.co.thegafferfootballgame.preview",
+      "CFBundleExecutable": "TheGaffer",
+      "DTPlatformName": "iphonesimulator",
+      "DTPlatformVersion": "27.0",
+      "DTSDKName": "iphonesimulator27.0",
+      "MinimumOSVersion": "17.0",
+      "UIDeviceFamily": [
+        1,
+        2
+      ]
+    },
+    "artifact_location": "derived-data/Build/Products/Debug-iphonesimulator/TheGaffer.app",
+    "limits": "read-only source/bundle/symbol audit; no install/launch or actual network/WK/lifecycle proof"
+  },
+  "posthash": {
+    "result": "PASS",
+    "candidate_manifest_sha256": "3b9cda606968dd1f49d4caf3464fbd1a3b644510e163afc655e36e9661b89e47",
+    "total_source_auxiliary_inputs": 323,
+    "manifest260_before_after": "unchanged actor/copy",
+    "client16": "unchanged actor/copy",
+    "physical52_package_metadata_versions_installedlock": "unchanged",
+    "package_lock": "unchanged",
+    "historical61_source_files": "unchanged actor/copy, unselected",
+    "scheme": "unchanged",
+    "no_install_launch": true
+  },
+  "developer_artifact_comparison": {
+    "Web21": "all bytes/hashes exactly equal",
+    "LocalRules_manifest_and_binding": "exactly equal",
+    "launcher_preview_Info": "exactly equal",
+    "debug_dylib": "independently pinned own build; not byte-normalized or assumed equal"
+  },
+  "raw_workspace_log_hashes": {
+    "build.log": "1b2e6d3beb181e64c955758fb4429c5493f5411ae3ad8d9aa49da7d6c949cf03",
+    "composition-audit.json": "d6a309692be103d7949b77713d232b0055f12364b1626d0d896fa324288fd191",
+    "composition-audit.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "portable_log_display": {
+    "scope": "explicit command/outcome/module/warning/error/always-run note excerpt plus actual audit results",
+    "machine_paths": "aliased only in display command",
+    "trailing_horizontal_whitespace": "stripped display-only",
+    "raw_logs_unchanged": true,
+    "source_test_value_assertion_command_semantic_outcome_normalization": false
+  },
+  "extra_audit_harness_history": {
+    "status": "source/bundle extra audit harness assertion failed",
+    "point": "assumed TheGaffer. demangled module prefix on nm -gj output",
+    "build_and_composition_audit": "alreadyPASS; no product failure attributed",
+    "raw_artifacts_unchanged": true,
+    "resolution": "Module prefix was correct. nm -g excludes internal/private symbols; use nm -j allsymbols for internal host/root/C presence. Same exact built artifact then passed. No product source/build/test/fixture changed or rerun.",
+    "evidence_kind": "recorded tool-output summary, not an original raw terminal log"
+  },
+  "developer_history": [
+    {
+      "session": 7973,
+      "result": "PASS exit0",
+      "scope": "first actual paired unsigned Debug iOSSimulator target; reviewedclient92modules/native75source closure",
+      "log": "first-simulator-build.log",
+      "log_sha256": "f476de61c6adf7c6b777c4677bca99a6e4041a0e225ff493fb6e78270e4dd220"
+    },
+    {
+      "session": 48642,
+      "result": "PASS exit0",
+      "scope": "corrected final Root active-scene guard/native dev explanation; same actual target",
+      "log": "final-simulator-build.log",
+      "log_sha256": "0baae0a9352409d1f783c42edacf1627ef8aa1f608e529f63a61d6a589a5bea0"
+    }
+  ],
+  "source_correction": "Architect a9157034 source review: guard actual scenePhase.active at activation entry, explicit native dev mode notApple/notphone-protection note; no observed old runtime red. First build pins/source retained.",
+  "toolchain_scope": {
+    "Xcode": "selected Xcode-beta",
+    "SDK": "iphonesimulator27.0",
+    "minimum_iOS": "17.0",
+    "actual_MachO": {
+      "TheGaffer": "Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64:Mach-O 64-bit executable arm64]\nwork/local-host011/composition-functional-qa/derived-data/Build/Products/Debug-iphonesimulator/TheGaffer.app/TheGaffer (for architecture x86_64):\tMach-O 64-bit executable x86_64\nwork/local-host011/composition-functional-qa/derived-data/Build/Products/Debug-iphonesimulator/TheGaffer.app/TheGaffer (for architecture arm64):\tMach-O 64-bit executable arm64",
+      "TheGaffer.debug.dylib": "Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit dynamically linked shared library x86_64] [arm64]\nwork/local-host011/composition-functional-qa/derived-data/Build/Products/Debug-iphonesimulator/TheGaffer.app/TheGaffer.debug.dylib (for architecture x86_64):\tMach-O 64-bit dynamically linked shared library x86_64\nwork/local-host011/composition-functional-qa/derived-data/Build/Products/Debug-iphonesimulator/TheGaffer.app/TheGaffer.debug.dylib (for architecture arm64):\tMach-O 64-bit dynamically linked shared library arm64",
+      "__preview.dylib": "Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit dynamically linked shared library x86_64] [arm64:Mach-O 64-bit dynamically linked shared library arm64]\nwork/local-host011/composition-functional-qa/derived-data/Build/Products/Debug-iphonesimulator/TheGaffer.app/__preview.dylib (for architecture x86_64):\tMach-O 64-bit dynamically linked shared library x86_64\nwork/local-host011/composition-functional-qa/derived-data/Build/Products/Debug-iphonesimulator/TheGaffer.app/__preview.dylib (for architecture arm64):\tMach-O 64-bit dynamically linked shared library arm64"
+    },
+    "configuration": "Debug",
+    "destination": "generic iOS Simulator",
+    "code_signing_allowed": "NO",
+    "module_caches": "owned QA cache/DerivedData",
+    "npm": "offline/noaudit/nofund/update-notifier off; no package install"
+  },
+  "retained_future_artifact": {
+    "workspace_path": "work/local-host011/composition-functional-qa/derived-data/Build/Products/Debug-iphonesimulator/TheGaffer.app",
+    "full29_file_pins": "independent-bundle-audit.json in same workspace QA folder",
+    "no_install_launch_authorized_by_this_QA": true
+  },
+  "serial_execution": "explicit sole grant; one actual build and unchanged composition audit; immediate release after posthash; follow-up source/bundle/symbol reads only",
+  "limits": [
+    "No install/launch or actual live WK/mainframe/CSP/network/lifecycle proof",
+    "No Apple/provider/Keychain/phone Complete-protection runtime",
+    "No actual native option-to-create/offline match-Retro-weekly-choices-Load499-restart journey",
+    "Unsigned simulator build does not prove signing/team/device/AppStore/reinstall/crossdevice/performance/accessibility",
+    "Mac game runtime explicitly unavailable in current root policy",
+    "No Store/bridge/PHP/browser repetition; no push/deploy/release"
+  ]
+}
