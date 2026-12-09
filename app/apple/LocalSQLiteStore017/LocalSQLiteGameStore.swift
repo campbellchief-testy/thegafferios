@@ -1,0 +1,489 @@
+import Foundation
+import Darwin
+
+/// One locked capture. The binding is native-only, not a client revision substitute.
+struct SQLiteStoreCapture {
+    fileprivate init(account:LocalAccountSnapshot,currentReference:LocalCareerReference?,currentRecord:LocalCareerRecord?,stagedRecord:LocalCareerRecord?,draftScope:String,accountKey:String,genesisID:String,headHash:String) { self.account=account;self.currentReference=currentReference;self.currentRecord=currentRecord;self.stagedRecord=stagedRecord;self.draftScope=draftScope;self.accountKey=accountKey;self.genesisID=genesisID;self.headHash=headHash }
+
+    let account: LocalAccountSnapshot
+    let currentReference: LocalCareerReference?
+    let currentRecord: LocalCareerRecord?
+    let stagedRecord: LocalCareerRecord?
+    let draftScope: String
+    fileprivate let accountKey: String, genesisID: String, headHash: String
+    func sameHead(as other:SQLiteStoreCapture) -> Bool { accountKey == other.accountKey && genesisID == other.genesisID && headHash == other.headHash && account.revision == other.account.revision }
+    func sameNamespace(as other:SQLiteStoreCapture) -> Bool { accountKey == other.accountKey && genesisID == other.genesisID }
+}
+/// Recorded under the account lock before any opening claim/grant/witness write.
+struct SQLiteOpeningWitness {
+    fileprivate init(accountKey:String,genesisID:String,headHash:String,revision:Int64) {self.accountKey=accountKey;self.genesisID=genesisID;self.headHash=headHash;self.revision=revision}
+
+    fileprivate let accountKey:String, genesisID:String, headHash:String
+    fileprivate let revision:Int64
+    func matches(_ capture:SQLiteStoreCapture) -> Bool {
+        accountKey == capture.accountKey && genesisID == capture.genesisID && revision == capture.account.revision && headHash == capture.headHash
+    }
+}
+/// Constructed only after the exact writer/reader encodings and both successor heads pass.
+struct SQLitePreparedCommit {
+    fileprivate init(command:LocalPendingCommand,result:LocalCareerRecord,capture:SQLiteStoreCapture,candidateBytes:Data,recovery:Bool) {self.command=command;self.result=result;self.capture=capture;self.candidateBytes=candidateBytes;self.recovery=recovery}
+
+    let command: LocalPendingCommand
+    let result: LocalCareerRecord
+    fileprivate let capture: SQLiteStoreCapture
+    fileprivate let candidateBytes: Data
+    fileprivate let recovery: Bool
+    var proofSource:SQLiteStoreCapture { capture }
+    var candidateByteCount:Int {candidateBytes.count}
+    func expectedReference() throws -> LocalCareerReference { try LocalCareerReference(record:result,revision:command.reservedRevision,blobHash:GameDataBundle.hash(candidateBytes)) }
+}
+
+struct SQLitePreparedLoad {
+    fileprivate init(capture:SQLiteStoreCapture,careerID:String) {self.capture=capture;self.careerID=careerID}
+
+    fileprivate let capture: SQLiteStoreCapture
+    fileprivate let careerID: String
+    var requestedCareerID:String {careerID}
+}
+
+
+
+/// Unselected S2 semantic backend. No importer, fallback, gameplay or selected controller wiring.
+final class LocalSQLiteGameStore {
+    static let headLimit = 1*1024*1024, blobLimit = 32*1024*1024
+    private let accountKey:String,claims:LocalAccountClaimStore,namespace:URL,protection:SQLiteProtectionPolicy
+    private let fault:(SQLiteStoreFaultPoint)throws->Void
+    private var connection:LocalSQLiteConnection?
+    // Positive evidence only from THIS instance observing a successful normal EXTRA commit return.
+    // A reopened/read-only successor is NOT evidence the rollback-journal/directory barrier completed.
+    private var confirmedDurableHead:(genesis:String,revision:Int64,hash:String)?
+    var databaseURL:URL { namespace.appendingPathComponent("game.sqlite") }
+    #if GAFFER_SQLITE_S2_TESTING && GAFFER_SQLITE_S1_TESTING
+    private var temporaryCapacityLimitForTesting=false
+    // Fixed native-only disposable-root seam; absent from normal/device compilation.
+    func constrainTemporaryCapacityForTesting() throws {
+        guard protection == .temporaryTestPOSIX else{throw LocalStoreFailure.invalidInput}
+        temporaryCapacityLimitForTesting=true
+    }
+    #endif
+    init(root:URL,accountKey:String,claims:LocalAccountClaimStore,protection:SQLiteProtectionPolicy,fault:@escaping(SQLiteStoreFaultPoint)throws->Void = {_ in}) throws {
+        guard root.isFileURL,LocalStoreCodec.isHash(accountKey),root.path == (try Self.physicalPath(root.path)) else{throw LocalStoreFailure.invalidInput}
+        self.accountKey=accountKey;self.claims=claims;self.protection=protection;self.fault=fault
+        namespace=root.appendingPathComponent("gaffer-sqlite-"+accountKey,isDirectory:true)
+    }
+    /// Called only for the initial native account step, never as a fallback from Load/resume.
+    func openAccount(authorize: () throws -> Void = {}, recordOpening: ((SQLiteOpeningWitness) -> Void)? = nil) throws -> LocalAccountSnapshot {
+        try locked(allowCreate:true) { try authorize(); return try ready(allowInitialize:true,recordOpening:recordOpening).head.snapshot }
+    }
+    func library() throws -> LocalAccountSnapshot { try locked { try coherent { $0.head.snapshot } } }
+    func resumeCurrent() throws -> LocalCareerRecord {
+        try locked { try coherent { state in guard let id = state.head.current, let ref = state.head.careers[id] else { throw LocalStoreFailure.noCurrentCareer }; return try read(ref,genesis:state.head.genesisID) } }
+    }
+    func reserve(action: LocalStoredAction, careerID: String, expectedRevision: Int64, input: LocalJSONValue, authorize: () throws -> Void = {}) throws -> LocalPendingCommand {
+        try locked {
+            let state = try ready(); try admit(state.head,expected:expectedRevision)
+            let source: LocalCareerReference?
+            if action == .createCareer { guard state.head.careers[careerID] == nil else { throw LocalStoreFailure.invalidInput }; source = nil }
+            else { guard state.head.current == careerID, let ref = state.head.careers[careerID] else { throw LocalStoreFailure.unknownCareer }; _ = try read(ref,genesis:state.head.genesisID); source = ref }
+            guard state.head.revision <= LocalStoreCodec.maximumRevision-2 else { throw LocalStoreFailure.revisionExhausted }
+            let p = try LocalPendingCommand(accountKey:accountKey,careerID:careerID,action:action,input:input,source:source,reservedRevision:state.head.revision+1)
+            var next = state.head; next.pending = p; try authorize(); _ = try commit(next,after:state); return p
+        }
+    }
+    func pendingWork() throws -> (command: LocalPendingCommand, source: LocalCareerRecord?)? {
+        try locked { try coherent { state in guard let p = state.head.pending else { return nil }; return (p,try p.source.map{try read($0,genesis:state.head.genesisID)}) } }
+    }
+    func stage(_ record: LocalCareerRecord, for command: LocalPendingCommand, authorize: () throws -> Void = {}) throws {
+        try locked {
+            let state = try ready(); try require(command,state:state.head); guard record.careerID == command.careerID else { throw LocalStoreFailure.invalidInput }
+            // Reject every reference-reader constraint before an immutable result can trap this pending command.
+            _ = try LocalCareerReference(record:record,revision:command.reservedRevision,blobHash:String(repeating:"0",count:64))
+            let data = try LocalStoreCodec.wrap(candidate(record,command:command,genesis:state.head.genesisID),maximumBytes:Self.blobLimit)
+            try authorize(); try stageBlob(command.candidateKey,data:data)
+        }
+    }
+    func stagedResult(for command: LocalPendingCommand) throws -> LocalCareerRecord? {
+        try locked { try coherent { state in try require(command,state:state.head); guard let data = try blob(command.candidateKey) else { return nil }; return try decodeCandidate(data,command:command,genesis:state.head.genesisID) } }
+    }
+    func finish(_ command: LocalPendingCommand, authorize: () throws -> Void = {}) throws -> LocalAccountSnapshot {
+        try locked {
+            let state = try ready(); try require(command,state:state.head)
+            guard let data = try blob(command.candidateKey) else { throw LocalStoreFailure.pendingCommand }
+            let record = try decodeCandidate(data,command:command,genesis:state.head.genesisID), ref = try LocalCareerReference(record:record,revision:command.reservedRevision,blobHash:GameDataBundle.hash(data))
+            var next = state.head; next.careers[record.careerID] = ref; next.current = record.careerID; next.pending = nil
+            try authorize(); return try commit(next,after:state).snapshot
+        }
+    }
+    func loadCareer(_ id: String, expectedRevision: Int64, authorize: () throws -> Void = {}) throws -> LocalAccountSnapshot {
+        try locked {
+            let state = try ready(); try admit(state.head,expected:expectedRevision)
+            let next = try loadHead(id,state:state)
+            _ = try successor(next,after:state)
+            try authorize(); return try commit(next,after:state).snapshot
+        }
+    }
+    func captureCurrent(expectedAccountRevision: Int64? = nil) throws -> SQLiteStoreCapture {
+        try locked { try coherent { state in
+            if let expected = expectedAccountRevision { guard expected == state.head.revision else { throw LocalStoreFailure.staleRevision } }
+            return try capture(state)
+        } }
+    }
+    func readForAction(careerID: String, expectedAccountRevision: Int64) throws -> SQLiteStoreCapture {
+        try locked { try coherent { state in
+            try admit(state.head,expected:expectedAccountRevision)
+            guard state.head.current == careerID else { throw LocalStoreFailure.unknownCareer }
+            return try capture(state)
+        } }
+    }
+    func requireCurrent(_ capture: SQLiteStoreCapture) throws {
+        try locked { try match(capture,state:ready()) }
+    }
+    func preflight(capture: SQLiteStoreCapture, action: LocalStoredAction, careerID: String, input: LocalJSONValue, result: LocalCareerRecord) throws -> SQLitePreparedCommit {
+        try locked {
+            let state = try ready(); try match(capture,state:state); try admit(state.head,expected:capture.account.revision)
+            guard result.careerID == careerID, state.head.revision <= LocalStoreCodec.maximumRevision-2 else { throw LocalStoreFailure.invalidInput }
+            let source: LocalCareerReference?
+            if action == .createCareer { guard state.head.careers[careerID] == nil else { throw LocalStoreFailure.invalidInput }; source = nil }
+            else { guard state.head.current == careerID, let ref = state.head.careers[careerID] else { throw LocalStoreFailure.unknownCareer }; source = ref }
+            let command = try LocalPendingCommand(accountKey:accountKey,careerID:careerID,action:action,input:input,source:source,reservedRevision:state.head.revision+1)
+            var reserved = state.head; reserved.pending = command
+            let reservedBytes = try successor(reserved,after:state).bytes
+            let reservedHead = try SQLiteAccountHead(json:LocalStoreCodec.unwrap(reservedBytes,maximumBytes:Self.headLimit))
+            let prospective = State(head:reservedHead,hash:GameDataBundle.hash(reservedBytes),claim:state.claim,bytes:reservedBytes)
+            let data = try preflightCompletion(result,command:command,state:prospective)
+            return SQLitePreparedCommit(command:command,result:result,capture:capture,candidateBytes:data,recovery:false)
+        }
+    }
+    /// No replacement inputs/reservation: validates the original pending completion with the same codecs.
+    func preflightRecovery(capture: SQLiteStoreCapture, result: LocalCareerRecord) throws -> SQLitePreparedCommit {
+        try locked {
+            let state = try ready(); try match(capture,state:state)
+            guard let command = state.head.pending else { throw LocalStoreFailure.pendingCommand }
+            let data = try preflightCompletion(result,command:command,state:state)
+            if let existing = try blob(command.candidateKey) { guard existing == data else { throw LocalStoreFailure.corrupt } }
+            return SQLitePreparedCommit(command:command,result:result,capture:capture,candidateBytes:data,recovery:true)
+        }
+    }
+    func reservePrepared(_ prepared: SQLitePreparedCommit, authorize: () throws -> Void) throws -> LocalPendingCommand {
+        try locked {
+            let state = try ready(); try match(prepared.capture,state:state)
+            guard !prepared.recovery else { throw LocalStoreFailure.invalidInput }
+            try admit(state.head,expected:prepared.capture.account.revision)
+            var next = state.head; next.pending = prepared.command
+            // Recheck the shared writer before the authorization linearization point.
+            _ = try successor(next,after:state)
+            try authorize(); _ = try commit(next,after:state); return prepared.command
+        }
+    }
+    func stagePrepared(_ prepared: SQLitePreparedCommit, authorize: () throws -> Void) throws {
+        try locked {
+            let state = try ready(); try require(prepared.command,state:state.head)
+            guard state.head.genesisID == prepared.capture.genesisID else { throw LocalStoreFailure.staleRevision }
+            // The exact immutable bytes passed both codecs/reference/completion-head validation before admission.
+            try authorize()
+            try stageBlob(prepared.command.candidateKey,data:prepared.candidateBytes)
+        }
+    }
+    func preflightLoad(capture: SQLiteStoreCapture, careerID: String) throws -> SQLitePreparedLoad {
+        try locked {
+            let state = try ready(); try match(capture,state:state); try admit(state.head,expected:capture.account.revision)
+            _ = try successor(loadHead(careerID,state:state),after:state)
+            return SQLitePreparedLoad(capture:capture,careerID:careerID)
+        }
+    }
+    func loadPrepared(_ prepared: SQLitePreparedLoad, authorize: () throws -> Void) throws -> LocalAccountSnapshot {
+        try locked {
+            let state = try ready(); try match(prepared.capture,state:state); try admit(state.head,expected:prepared.capture.account.revision)
+            let next = try loadHead(prepared.careerID,state:state)
+            _ = try successor(next,after:state)
+            try authorize(); return try commit(next,after:state).snapshot
+        }
+    }
+    private func loadHead(_ id: String, state: State) throws -> SQLiteAccountHead {
+        guard let ref = state.head.careers[id] else { throw LocalStoreFailure.unknownCareer }
+        _ = try read(ref,genesis:state.head.genesisID)
+        guard state.head.balance > 0 else { throw LocalStoreFailure.insufficientCredits }
+        var next = state.head; let revision = try following(state.head.revision)
+        next.balance -= 1; next.current = id
+        next.ledger.append(.object(["id":.string("load-\(revision)"),"revision":.integer(revision),"kind":.string("load"),"career_id":.string(id),"delta":.integer(-1),"balance":.integer(next.balance)]))
+        return next
+    }
+    private func capture(_ state: State) throws -> SQLiteStoreCapture {
+        let ref = state.head.current.flatMap{state.head.careers[$0]}
+        let record = try ref.map{try read($0,genesis:state.head.genesisID)}
+        let staged: LocalCareerRecord?
+        if let p = state.head.pending, let data = try blob(p.candidateKey) { staged = try decodeCandidate(data,command:p,genesis:state.head.genesisID) } else { staged = nil }
+        return SQLiteStoreCapture(account:state.head.snapshot,currentReference:ref,currentRecord:record,stagedRecord:staged,draftScope:GameDataBundle.hash(Data(("local-ui-drafts:v1|"+state.head.genesisID).utf8)),accountKey:accountKey,genesisID:state.head.genesisID,headHash:state.hash)
+    }
+    private func match(_ capture: SQLiteStoreCapture, state: State) throws {
+        guard capture.accountKey == accountKey, capture.genesisID == state.head.genesisID, capture.headHash == state.hash, capture.account.revision == state.head.revision else { throw LocalStoreFailure.staleRevision }
+    }
+    private func preflightCompletion(_ result: LocalCareerRecord, command: LocalPendingCommand, state: State) throws -> Data {
+        guard result.careerID == command.careerID else { throw LocalStoreFailure.invalidInput }
+        let data = try LocalStoreCodec.wrap(candidate(result,command:command,genesis:state.head.genesisID),maximumBytes:Self.blobLimit)
+        _ = try decodeCandidate(data,command:command,genesis:state.head.genesisID)
+        let ref = try LocalCareerReference(record:result,revision:command.reservedRevision,blobHash:GameDataBundle.hash(data))
+        var completed = state.head; completed.pending = nil; completed.current = result.careerID; completed.careers[result.careerID] = ref
+        _ = try successor(completed,after:state,candidateData:data)
+        return data
+    }
+    private struct State { let head: SQLiteAccountHead, hash: String, claim: LocalAccountClaim, bytes: Data }
+    private struct DatabaseSnapshot {
+        let empty:Bool,metadata:SQLiteMetadata?,current:SQLiteHead?,predecessor:SQLiteHead?
+    }
+    private func database(create:Bool = false) throws -> LocalSQLiteConnection {
+        if let connection{return connection}
+        let opened=try LocalSQLiteConnection(atTrustedURL:databaseURL,creationPolicy:create ? .createNew : .openExisting,protection:protection)
+        #if GAFFER_SQLITE_S2_TESTING && GAFFER_SQLITE_S1_TESTING
+        if temporaryCapacityLimitForTesting {try opened.constrainTemporaryDatabaseForFullTest()}
+        #endif
+        #if GAFFER_SQLITE_S2_TESTING
+        opened.recoveryFaultForTesting={ point in
+            switch point {
+            case .beforeMainSync:try self.fault(.beforeRecoveryMainSync)
+            case .afterMainSync:try self.fault(.afterRecoveryMainSync)
+            case .afterDirectorySync:try self.fault(.afterRecoveryDirectorySync)
+            }
+        }
+        #endif
+        connection=opened;return opened
+    }
+    private func databaseSnapshot() throws -> DatabaseSnapshot? {
+        var info=stat()
+        if lstat(databaseURL.path,&info) != 0{guard errno==ENOENT else{throw LocalStoreFailure.inaccessible};return nil}
+        let db=try database()
+        return try db.withReadTransaction {
+            let empty=try db.isLogicallyEmptyAndForeignKeysValid()
+            return try DatabaseSnapshot(empty:empty,metadata:db.metadata(),current:db.head(.current),predecessor:db.head(.predecessor))
+        }
+    }
+    private func validateMetadata(_ metadata:SQLiteMetadata?,genesis:String) throws {
+        guard let m=metadata,LocalStoreCodec.isHash(m.accountKey),LocalStoreCodec.isID(m.genesisID),m.accountKey==accountKey,m.genesisID==genesis,
+              m.importRevision==nil,m.importHash==nil,!m.migrationComplete else{throw LocalStoreFailure.corrupt}
+    }
+    private func ready(allowInitialize:Bool = false,recordOpening:((SQLiteOpeningWitness)->Void)? = nil) throws -> State {
+        var claim=try claims.load(accountKey:accountKey),snapshot=try databaseSnapshot()
+        if claim==nil {
+            guard snapshot==nil || snapshot!.empty else{throw LocalStoreFailure.claimUnavailable}
+            guard allowInitialize else{throw LocalStoreFailure.uninitialized}
+            let added=try LocalAccountClaim(accountKey:accountKey,genesisID:UUID().uuidString.lowercased(),phase:.initializing,revision:0,headHash:nil)
+            let row=try LocalSQLiteHeadCodec.row(SQLiteAccountHead.genesis(added))
+            recordOpening?(SQLiteOpeningWitness(accountKey:accountKey,genesisID:added.genesisID,headHash:row.hash,revision:1))
+            try claims.addInitializing(added);claim=added;try fault(.afterClaimAdd)
+        }
+        let old=claim!;guard old.accountKey==accountKey else{throw LocalStoreFailure.claimUnavailable}
+        if old.phase == .initializing && snapshot?.current==nil {
+            guard snapshot==nil || snapshot!.empty else{throw LocalStoreFailure.corrupt}
+            let row=try LocalSQLiteHeadCodec.row(SQLiteAccountHead.genesis(old))
+            recordOpening?(SQLiteOpeningWitness(accountKey:accountKey,genesisID:old.genesisID,headHash:row.hash,revision:1))
+            let db=try database(create:snapshot==nil)
+            try fault(.beforeGenesisCommit)
+            try db.withImmediateTransaction {
+                guard try db.isLogicallyEmptyAndForeignKeysValid() else{throw LocalStoreFailure.corrupt}
+                try db.insertMetadata(accountKey:accountKey,genesisID:old.genesisID)
+                try db.insertHead(row);try fault(.genesisWriteArmed)
+            }
+            confirmedDurableHead=(old.genesisID,row.revision,row.hash)
+            try fault(.afterGenesisCommit);snapshot=try databaseSnapshot()
+        }
+        guard let actual=snapshot,let row=actual.current else{throw LocalStoreFailure.corrupt}
+        try validateMetadata(actual.metadata,genesis:old.genesisID)
+        let head=try LocalSQLiteHeadCodec.decode(row),bytes=row.canonical,hash=row.hash
+        guard head.accountKey==accountKey,head.genesisID==old.genesisID else{throw LocalStoreFailure.corrupt}
+        if old.phase == .initializing {
+            guard head.json==SQLiteAccountHead.genesis(old).json,actual.predecessor==nil else{throw LocalStoreFailure.corrupt}
+        } else if head.revision==old.revision && hash==old.headHash {
+            recordOpening?(SQLiteOpeningWitness(accountKey:accountKey,genesisID:head.genesisID,headHash:hash,revision:head.revision))
+            return State(head:head,hash:hash,claim:old,bytes:bytes)
+        } else {
+            guard head.revision==old.revision+1,head.previousRevision==old.revision,head.previousHash==old.headHash,
+                  let prior=actual.predecessor,prior.hash==old.headHash else{throw LocalStoreFailure.corrupt}
+            let previous=try LocalSQLiteHeadCodec.decode(prior)
+            guard previous.accountKey==accountKey,previous.genesisID==old.genesisID,previous.revision==old.revision else{throw LocalStoreFailure.corrupt}
+            try validateTransition(previous,next:head)
+        }
+        recordOpening?(SQLiteOpeningWitness(accountKey:accountKey,genesisID:head.genesisID,headHash:hash,revision:head.revision))
+        let confirmed=confirmedDurableHead.map{$0.genesis==head.genesisID && $0.revision==head.revision && $0.hash==hash} ?? false
+        if !confirmed {
+            let db=try database()
+            // Revalidate the whole proof in the SAME SQL read transaction retained through actual VFS+directory sync.
+            try db.withReadTransaction {
+                _ = try db.isLogicallyEmptyAndForeignKeysValid()
+                try validateMetadata(db.metadata(),genesis:old.genesisID)
+                guard let current=try db.head(.current),current==row else{throw LocalStoreFailure.staleRevision}
+                if old.phase == .initializing {
+                    guard head.json==SQLiteAccountHead.genesis(old).json,try db.head(.predecessor)==nil else{throw LocalStoreFailure.corrupt}
+                } else {
+                    guard let prior=try db.head(.predecessor),prior.hash==old.headHash else{throw LocalStoreFailure.corrupt}
+                    let previous=try LocalSQLiteHeadCodec.decode(prior)
+                    guard previous.accountKey==accountKey,previous.genesisID==old.genesisID,previous.revision==old.revision else{throw LocalStoreFailure.corrupt}
+                    try validateTransition(previous,next:head)
+                }
+                try db.synchronizeRecoveryHead(expected:current)
+            }
+        }
+        let next=try LocalAccountClaim(accountKey:accountKey,genesisID:old.genesisID,phase:.ready,revision:head.revision,headHash:hash)
+        try fault(.beforeWitnessUpdate);try claims.replace(expected:old,with:next);try fault(.afterWitnessUpdate)
+        return State(head:head,hash:hash,claim:next,bytes:bytes)
+    }
+    /// One read snapshot for head, metadata, current ref/blob and optional staged blob.
+    private func coherent<T>(_ work:(State)throws->T) throws -> T {
+        let state=try ready(),db=try database()
+        return try db.withReadTransaction {
+            _ = try db.isLogicallyEmptyAndForeignKeysValid()
+            try validateMetadata(db.metadata(),genesis:state.head.genesisID)
+            guard let current=try db.head(.current),current.canonical==state.bytes,current.hash==state.hash,current.revision==state.head.revision else{throw LocalStoreFailure.staleRevision}
+            return try work(state)
+        }
+    }
+    private func following(_ revision: Int64) throws -> Int64 { guard revision < LocalStoreCodec.maximumRevision else { throw LocalStoreFailure.revisionExhausted }; return revision+1 }
+    private func commit(_ changed:SQLiteAccountHead,after state:State) throws -> SQLiteAccountHead {
+        let encoded=try successor(changed,after:state),next=encoded.head,data=encoded.bytes,db=try database()
+        try fault(.beforeHeadTransaction)
+        try db.withImmediateTransaction {
+            try validateMetadata(db.metadata(),genesis:state.head.genesisID)
+            _ = try db.isLogicallyEmptyAndForeignKeysValid()
+            try db.advanceHead(expectedRevision:state.head.revision,expectedHash:state.hash,expectedCanonical:state.bytes,next:SQLiteHead(role:.current,revision:next.revision,hash:GameDataBundle.hash(data),canonical:data))
+            try fault(.headWriteArmed)
+        }
+        confirmedDurableHead=(next.genesisID,next.revision,GameDataBundle.hash(data))
+        try fault(.afterHeadCommit)
+        let claim=try LocalAccountClaim(accountKey:accountKey,genesisID:state.head.genesisID,phase:.ready,revision:next.revision,headHash:GameDataBundle.hash(data))
+        try fault(.beforeWitnessUpdate);try claims.replace(expected:state.claim,with:claim);try fault(.afterWitnessUpdate);return next
+    }
+    private func successor(_ changed: SQLiteAccountHead, after state: State, candidateData: Data? = nil) throws -> (head:SQLiteAccountHead,bytes:Data) {
+        var next = changed; next.revision = try following(state.head.revision); next.previousRevision = state.head.revision; next.previousHash = state.hash
+        _ = try SQLiteAccountHead(json:next.json); try validateTransition(state.head,next:next,candidateData:candidateData)
+        return (next,try LocalStoreCodec.wrap(next.json))
+    }
+    private func validateTransition(_ old: SQLiteAccountHead, next: SQLiteAccountHead, candidateData: Data? = nil) throws {
+        guard old.accountKey == next.accountKey, old.genesisID == next.genesisID, next.revision == old.revision+1 else { throw LocalStoreFailure.corrupt }
+        if old.pending == nil, let pending = next.pending {
+            guard next.balance == old.balance, next.ledger == old.ledger, next.careers == old.careers, next.current == old.current,
+                  pending.action == .createCareer ? old.careers[pending.careerID] == nil : (old.current == pending.careerID && pending.source == old.careers[pending.careerID]) else { throw LocalStoreFailure.corrupt }
+        } else if let pending = old.pending, next.pending == nil {
+            guard next.balance == old.balance, next.ledger == old.ledger, next.current == pending.careerID,
+                  let ref = next.careers[pending.careerID], ref.revision == pending.reservedRevision else { throw LocalStoreFailure.corrupt }
+            var others = next.careers; others.removeValue(forKey:pending.careerID)
+            var previous = old.careers; previous.removeValue(forKey:pending.careerID)
+            guard others == previous else { throw LocalStoreFailure.corrupt }
+            guard let data = try candidateData ?? blob(ref.blobKey), GameDataBundle.hash(data) == ref.blobHash else { throw LocalStoreFailure.corrupt }
+            let record = try decodeCandidate(data,command:pending,genesis:old.genesisID)
+            guard try LocalCareerReference(record:record,revision:ref.revision,blobHash:ref.blobHash) == ref else { throw LocalStoreFailure.corrupt }
+        } else if old.pending == nil && next.pending == nil {
+            guard old.balance > 0, next.balance == old.balance-1, next.careers == old.careers, let current = next.current, old.careers[current] != nil,
+                  next.ledger.count == old.ledger.count+1, Array(next.ledger.dropLast()) == old.ledger else { throw LocalStoreFailure.corrupt }
+            let expected = LocalJSONValue.object(["id":.string("load-\(next.revision)"),"revision":.integer(next.revision),"kind":.string("load"),"career_id":.string(current),"delta":.integer(-1),"balance":.integer(next.balance)])
+            guard next.ledger.last == expected else { throw LocalStoreFailure.corrupt }; _ = try read(old.careers[current]!,genesis:old.genesisID)
+        } else { throw LocalStoreFailure.corrupt }
+    }
+    private func admit(_ head: SQLiteAccountHead, expected: Int64) throws { guard head.pending == nil else { throw LocalStoreFailure.pendingCommand }; guard head.revision == expected else { throw LocalStoreFailure.staleRevision } }
+    private func require(_ p: LocalPendingCommand, state: SQLiteAccountHead) throws { guard state.pending == p, p.accountKey == accountKey, p.reservedRevision == state.revision else { throw LocalStoreFailure.staleRevision } }
+    private func candidate(_ record: LocalCareerRecord, command: LocalPendingCommand, genesis: String) throws -> LocalJSONValue { .object(["schema_version":.integer(1),"account_key":.string(accountKey),"genesis_id":.string(genesis),"command_digest":.string(try command.digest),"source_hash":command.source.map{.string($0.blobHash)} ?? .null,"reserved_revision":.integer(command.reservedRevision),"record":record.json]) }
+    private func decodeCandidate(_ data: Data, command: LocalPendingCommand, genesis: String) throws -> LocalCareerRecord {
+        let d = try candidateFields(data)
+        guard d["account_key"] == .string(accountKey), d["genesis_id"] == .string(genesis), d["command_digest"] == .string(try command.digest), d["source_hash"] == (command.source.map{.string($0.blobHash)} ?? .null), d["reserved_revision"] == .integer(command.reservedRevision) else { throw LocalStoreFailure.corrupt }
+        let record = try LocalCareerRecord(json:d["record"]!); guard record.careerID == command.careerID else { throw LocalStoreFailure.corrupt }; return record
+    }
+    private func candidateFields(_ data: Data) throws -> [String:LocalJSONValue] {
+        let d = try LocalStoreCodec.object(LocalStoreCodec.unwrap(data,maximumBytes:Self.blobLimit),keys:["schema_version","account_key","genesis_id","command_digest","source_hash","reserved_revision","record"])
+        guard d["schema_version"] == .integer(1), LocalStoreCodec.isHash(try LocalStoreCodec.string(d,"command_digest")), d["source_hash"] == .null || d["source_hash"]?.string.map(LocalStoreCodec.isHash) == true else { throw LocalStoreFailure.corrupt }; return d
+    }
+    private func read(_ ref: LocalCareerReference, genesis: String) throws -> LocalCareerRecord {
+        guard let data = try blob(ref.blobKey), GameDataBundle.hash(data) == ref.blobHash else { throw LocalStoreFailure.corrupt }
+        let d = try candidateFields(data)
+        guard d["account_key"] == .string(accountKey), d["genesis_id"] == .string(genesis), d["reserved_revision"] == .integer(ref.revision) else { throw LocalStoreFailure.corrupt }
+        let record = try LocalCareerRecord(json:d["record"]!), verified = try LocalCareerReference(record:record,revision:ref.revision,blobHash:ref.blobHash)
+        guard verified == ref else { throw LocalStoreFailure.corrupt }; return record
+    }
+    private func blob(_ key:String) throws -> Data? {
+        guard let row=try database().career(key) else{return nil}
+        guard GameDataBundle.hash(row.canonical)==row.hash else{throw LocalStoreFailure.corrupt}
+        return row.canonical
+    }
+    private func stageBlob(_ key:String,data:Data) throws {
+        let db=try database();try fault(.beforeCandidateTransaction)
+        try db.withImmediateTransaction {
+            try db.storeImmutable(SQLiteBlob(key:key,hash:GameDataBundle.hash(data),canonical:data))
+            try fault(.candidateWriteArmed)
+        }
+        try fault(.afterCandidateCommit)
+    }
+    /// Namespace flock spans each SQL commit AND monotonic claim acknowledgement; never domain computation/await.
+    private func locked<T>(allowCreate:Bool = false,_ body:()throws->T) throws -> T {
+        do {
+            try ensureNamespace(allowCreate:allowCreate)
+            let lockURL=namespace.appendingPathComponent("account.lock")
+            let fd=try openNamespaceLock(lockURL)
+            defer{Darwin.close(fd)}
+            guard flock(fd,LOCK_EX|LOCK_NB)==0 else{throw LocalStoreFailure.busy}
+            defer{flock(fd,LOCK_UN)}
+            // Only this acquired namespace operation may use its own confirmed normal COMMIT return.
+            confirmedDurableHead=nil
+            defer{confirmedDurableHead=nil}
+            defer{try? connection?.close();connection=nil}
+            return try body()
+        } catch let error as LocalSQLiteFailure {throw Self.classify(error)}
+    }
+    private func ensureNamespace(allowCreate:Bool) throws {
+        let parent=namespace.deletingLastPathComponent()
+        var p=stat();guard lstat(parent.path,&p)==0,p.st_uid==getuid(),p.st_mode&S_IFMT==S_IFDIR,p.st_mode&0o077==0,parent.path == (try Self.physicalPath(parent.path)) else{throw LocalStoreFailure.inaccessible}
+        if protection == .temporaryTestPOSIX {
+            #if os(iOS) && !(DEBUG && targetEnvironment(simulator))
+            throw LocalStoreFailure.inaccessible
+            #endif
+            let tmp=try Self.physicalPath(NSTemporaryDirectory())
+            guard namespace.path.hasPrefix(tmp+"/"),namespace.lastPathComponent.hasPrefix("gaffer-sqlite-") else{throw LocalStoreFailure.invalidInput}
+        }
+        if !FileManager.default.fileExists(atPath:namespace.path) {
+            guard allowCreate else{
+                if try claims.load(accountKey:accountKey) != nil{throw LocalStoreFailure.corrupt};throw LocalStoreFailure.uninitialized
+            }
+            var attributes:[FileAttributeKey:Any]=[.posixPermissions:0o700]
+            #if os(iOS)
+            if protection == .complete{attributes[.protectionKey]=FileProtectionType.complete}
+            #else
+            if protection == .complete{throw LocalStoreFailure.inaccessible}
+            #endif
+            do{try FileManager.default.createDirectory(at:namespace,withIntermediateDirectories:false,attributes:attributes)}catch{throw LocalStoreFailure.inaccessible}
+            if protection == .complete{var url=namespace,values=URLResourceValues();values.isExcludedFromBackup=true;try url.setResourceValues(values)}
+        }
+        var d=stat();guard lstat(namespace.path,&d)==0,d.st_uid==getuid(),d.st_mode&S_IFMT==S_IFDIR,d.st_mode&0o077==0,namespace.path == (try Self.physicalPath(namespace.path)) else{throw LocalStoreFailure.inaccessible}
+    }
+    private func openNamespaceLock(_ url:URL) throws -> Int32 {
+        let fd:Int32
+        #if os(iOS)
+        if protection == .complete {
+            let directory=Darwin.open(namespace.path,O_RDONLY|O_DIRECTORY|O_NOFOLLOW)
+            guard directory>=0 else{throw LocalStoreFailure.inaccessible};defer{Darwin.close(directory)}
+            let actual=fcntl(directory,F_GETPROTECTIONCLASS);guard actual>=0 else{throw LocalStoreFailure.inaccessible}
+            let candidate=gaffer_open_protected(url.path,O_RDWR|O_CREAT|O_EXCL|O_NOFOLLOW,actual,S_IRUSR|S_IWUSR)
+            if candidate<0 && errno==EEXIST{fd=Darwin.open(url.path,O_RDWR|O_NOFOLLOW)}else{fd=candidate}
+            guard fd>=0,fcntl(fd,F_GETPROTECTIONCLASS)==actual else{if fd>=0{Darwin.close(fd)};throw LocalStoreFailure.inaccessible}
+        } else {fd=Darwin.open(url.path,O_RDWR|O_CREAT|O_NOFOLLOW,S_IRUSR|S_IWUSR)}
+        #else
+        guard protection == .temporaryTestPOSIX else{throw LocalStoreFailure.inaccessible}
+        fd=Darwin.open(url.path,O_RDWR|O_CREAT|O_NOFOLLOW,S_IRUSR|S_IWUSR)
+        #endif
+        guard fd>=0 else{throw LocalStoreFailure.inaccessible}
+        var info=stat();guard fstat(fd,&info)==0,info.st_uid==getuid(),info.st_mode&S_IFMT==S_IFREG,info.st_mode&0o077==0 else{Darwin.close(fd);throw LocalStoreFailure.inaccessible}
+        return fd
+    }
+    private static func physicalPath(_ path:String) throws -> String {
+        guard let pointer=Darwin.realpath(path,nil) else{throw LocalStoreFailure.inaccessible}
+        defer{free(pointer)};return String(cString:pointer)
+    }
+    private static func classify(_ error:LocalSQLiteFailure) -> LocalStoreFailure {
+        switch error {
+        case .busy,.locked:return .busy
+        case .cannotOpen,.protection,.readOnly,.closed:return .inaccessible
+        case .corrupt,.incompatibleSchema,.constraint,.immutableCollision:return .corrupt
+        case .staleRevision:return .staleRevision
+        // Native public input validation already occurred; primitive invalid row/key/hash is storage corruption.
+        case .invalidInput:return .corrupt
+        case .transactionState:return .persistenceFailed
+        case .full,.io,.sqlite:return .persistenceFailed
+        }
+    }
+
+}

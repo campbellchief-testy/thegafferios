@@ -7,6 +7,9 @@ enum LocalSQLiteFailure: Error, Equatable {
     case readOnly, constraint, staleRevision, immutableCollision, closed, transactionState
     case sqlite(Int32)
 }
+#if GAFFER_SQLITE_S2_TESTING
+enum SQLiteRecoverySyncPoint {case beforeMainSync,afterMainSync,afterDirectorySync}
+#endif
 enum SQLiteCreationPolicy: Equatable { case createNew, openExisting, readOnlyExisting }
 enum SQLiteProtectionPolicy: Equatable { case complete, temporaryTestPOSIX }
 enum SQLiteHeadRole: String { case current, predecessor }
@@ -30,6 +33,10 @@ final class LocalSQLiteConnection {
     private let lock = NSRecursiveLock()
     private var transactionIsWrite: Bool?
     private var poisoned = false
+    #if GAFFER_SQLITE_S2_TESTING
+    // Native test-only phase injection; no alternate VFS/opcode/path/result and no normal build seam.
+    var recoveryFaultForTesting:((SQLiteRecoverySyncPoint)throws->Void)?
+    #endif
     private let readOnly: Bool
     private let protection: SQLiteProtectionPolicy
     let url: URL
@@ -37,15 +44,20 @@ final class LocalSQLiteConnection {
     private enum Value: Equatable { case integer(Int64), text(String), blob(Data), null }
 
     init(atTrustedURL url: URL, creationPolicy: SQLiteCreationPolicy, protection: SQLiteProtectionPolicy) throws {
-        guard url.isFileURL, url.lastPathComponent == "game.sqlite",
-              url.standardizedFileURL.path == url.resolvingSymlinksInPath().standardizedFileURL.path else { throw LocalSQLiteFailure.invalidInput }
+        guard url.isFileURL, url.lastPathComponent == "game.sqlite" else { throw LocalSQLiteFailure.invalidInput }
+        // Preserve the caller's actual physical path: Foundation standardization can abbreviate /private/var.
+        // The POSIX-realpath parent + lstat final component + OPEN_NOFOLLOW below are authoritative.
         self.url = url
         self.protection = protection
         readOnly = creationPolicy == .readOnlyExisting
         let parent = url.deletingLastPathComponent()
         guard parent.path == (try Self.physicalPath(parent.path)) else { throw LocalSQLiteFailure.invalidInput }
         try Self.validatePath(parent, directory: true)
-        let exists = FileManager.default.fileExists(atPath: url.path)
+        var existingInfo=stat()
+        let existingStatus=lstat(url.path,&existingInfo)
+        guard existingStatus==0 || errno==ENOENT else{throw LocalSQLiteFailure.cannotOpen}
+        let exists=existingStatus==0
+        if exists && existingInfo.st_mode & S_IFMT == S_IFLNK { throw LocalSQLiteFailure.invalidInput }
         if creationPolicy == .createNew { guard !exists else { throw LocalSQLiteFailure.cannotOpen } }
         else { guard exists else { throw LocalSQLiteFailure.cannotOpen }; try Self.validatePath(url, directory: false) }
         var flags = SQLITE_OPEN_FULLMUTEX | SQLITE_OPEN_PRIVATECACHE | SQLITE_OPEN_NOFOLLOW
@@ -55,9 +67,9 @@ final class LocalSQLiteConnection {
         case .complete:
             #if os(iOS)
             flags |= SQLITE_OPEN_FILEPROTECTION_COMPLETE
-            _ = try Self.requireComplete(parent)
+            let expectedClass = try Self.requireCompleteDirectory(parent)
             guard try parent.resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup == true else { throw LocalSQLiteFailure.protection }
-            if exists { _ = try Self.requireComplete(url) }
+            if exists { _ = try Self.pathProtectionMetadata(atTrustedFile:url,expectedDirectoryClass:expectedClass) }
             #else
             throw LocalSQLiteFailure.protection
             #endif
@@ -76,7 +88,11 @@ final class LocalSQLiteConnection {
             if creationPolicy == .createNew { guard chmod(url.path, 0o600) == 0 else { throw LocalSQLiteFailure.cannotOpen } }
             try Self.validatePath(url, directory: false)
             #if os(iOS)
-            if protection == .complete { guard try Self.requireComplete(url) == Self.requireComplete(parent) else { throw LocalSQLiteFailure.protection } }
+            if protection == .complete {
+                try requireUnmovedMain()
+                _ = try Self.pathProtectionMetadata(atTrustedFile:url,expectedDirectoryClass:Self.requireCompleteDirectory(parent))
+                try requireUnmovedMain()
+            }
             #endif
             guard sqlite3_extended_result_codes(db, 1) == SQLITE_OK,
                   sqlite3_busy_timeout(db, 100) == SQLITE_OK else { throw LocalSQLiteFailure.cannotOpen }
@@ -173,6 +189,66 @@ final class LocalSQLiteConnection {
         }
     }
     #endif
+    /// Fixed public VFS identity query only; also used by the test probe around path metadata.
+    func requireUnmovedMain() throws {
+        try locked {
+            var moved:Int32=0
+            let code=sqlite3_file_control(try usable(),"main",SQLITE_FCNTL_HAS_MOVED,&moved)
+            guard code==SQLITE_OK else{throw Self.failure(code)}
+            guard moved==0 else{throw LocalSQLiteFailure.corrupt}
+        }
+    }
+    /// Fixed interrupted-commit durability barrier. Caller holds namespace flock and actual SQL read snapshot.
+    func synchronizeRecoveryHead(expected:SQLiteHead) throws {
+        try locked {
+            guard transactionIsWrite == false,!readOnly,policy.journalMode=="delete",policy.synchronous==3,policy.fullfsync==1 else{throw LocalSQLiteFailure.transactionState}
+            guard expected.role == .current,try head(.current)==expected else{throw LocalSQLiteFailure.staleRevision}
+            let parent=url.deletingLastPathComponent()
+            guard parent.path == (try Self.physicalPath(parent.path)) else{throw LocalSQLiteFailure.protection}
+            try Self.validatePath(parent,directory:true);try Self.validatePath(url,directory:false)
+            #if os(iOS)
+            if protection == .complete {
+                // Direct public getattrlist path metadata; only directory descriptors may be opened.
+                _ = try Self.pathProtectionMetadata(atTrustedFile:url,expectedDirectoryClass:Self.requireCompleteDirectory(parent))
+                guard try parent.resourceValues(forKeys:[.isExcludedFromBackupKey]).isExcludedFromBackup==true else{throw LocalSQLiteFailure.protection}
+            }
+            #endif
+            for suffix in ["-journal","-wal","-shm"] {
+                var info=stat()
+                if lstat((url.path+suffix),&info)==0{throw LocalSQLiteFailure.io}
+                guard errno==ENOENT else{throw LocalSQLiteFailure.protection}
+            }
+            var pathInfo=stat();guard lstat(parent.path,&pathInfo)==0 else{throw LocalSQLiteFailure.protection}
+            let directory=Darwin.open(parent.path,O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC)
+            guard directory>=0 else{throw LocalSQLiteFailure.io};defer{Darwin.close(directory)}
+            var actual=stat();guard fstat(directory,&actual)==0,actual.st_dev==pathInfo.st_dev,actual.st_ino==pathInfo.st_ino,actual.st_uid==getuid(),actual.st_mode&S_IFMT==S_IFDIR,actual.st_mode&0o077==0 else{throw LocalSQLiteFailure.protection}
+            let handle=try usable(),mutex=sqlite3_db_mutex(handle)
+            sqlite3_mutex_enter(mutex);defer{sqlite3_mutex_leave(mutex)}
+            try requireUnmovedMain()
+            var mainFile:UnsafeMutablePointer<sqlite3_file>?
+            let code=withUnsafeMutablePointer(to:&mainFile){sqlite3_file_control(handle,"main",SQLITE_FCNTL_FILE_POINTER,UnsafeMutableRawPointer($0))}
+            guard code==SQLITE_OK else{throw Self.failure(code)}
+            guard let file=mainFile,let methods=file.pointee.pMethods,let sync=methods.pointee.xSync else{throw LocalSQLiteFailure.io}
+            #if GAFFER_SQLITE_S2_TESTING
+            try recoveryFaultForTesting?(.beforeMainSync)
+            #endif
+            let synced=sync(file,SQLITE_SYNC_FULL)
+            guard synced==SQLITE_OK else{throw Self.failure(synced)}
+            #if GAFFER_SQLITE_S2_TESTING
+            try recoveryFaultForTesting?(.afterMainSync)
+            #endif
+            guard fsync(directory)==0 else{throw LocalSQLiteFailure.io}
+            #if GAFFER_SQLITE_S2_TESTING
+            try recoveryFaultForTesting?(.afterDirectorySync)
+            #endif
+            var after=stat();guard lstat(parent.path,&after)==0,after.st_dev==actual.st_dev,after.st_ino==actual.st_ino else{throw LocalSQLiteFailure.protection}
+            try requireUnmovedMain()
+            #if os(iOS)
+            if protection == .complete{_ = try Self.pathProtectionMetadata(atTrustedFile:url,expectedDirectoryClass:Self.requireCompleteDirectory(parent))}
+            #endif
+            guard try head(.current)==expected else{throw LocalSQLiteFailure.staleRevision}
+        }
+    }
     func insertHead(_ head: SQLiteHead) throws {
         try locked { try requireWrite(); try validate(head); _ = try run("INSERT INTO account_heads(role,revision,hash,canonical) VALUES(?,?,?,?)", [.text(head.role.rawValue), .integer(head.revision), .text(head.hash), .blob(head.canonical)]) }
     }
@@ -182,6 +258,29 @@ final class LocalSQLiteConnection {
             guard head.role == .current, expectedRevision > 0, expectedRevision < 9_007_199_254_740_991, Self.hash(expectedHash), head.revision == expectedRevision + 1 else { throw LocalSQLiteFailure.invalidInput }
             _ = try run("UPDATE account_heads SET revision=?,hash=?,canonical=? WHERE role='current' AND revision=? AND hash=?", [.integer(head.revision), .text(head.hash), .blob(head.canonical), .integer(expectedRevision), .text(expectedHash)])
             guard sqlite3_changes(try usable()) == 1 else { throw LocalSQLiteFailure.staleRevision }
+        }
+    }
+    /// S2 fixed operation: actual predecessor rotation and exact current CAS are one transaction.
+    func advanceHead(expectedRevision:Int64,expectedHash:String,expectedCanonical:Data,next:SQLiteHead) throws {
+        try locked {
+            try requireWrite();try validate(next)
+            guard next.role == .current,expectedRevision>0,expectedRevision<9_007_199_254_740_991,next.revision==expectedRevision+1,Self.hash(expectedHash),!expectedCanonical.isEmpty,expectedCanonical.count<=LocalSQLiteSchema.headLimit else{throw LocalSQLiteFailure.invalidInput}
+            guard let old=try head(.current),old.revision==expectedRevision,old.hash==expectedHash,old.canonical==expectedCanonical else{throw LocalSQLiteFailure.staleRevision}
+            _ = try run("INSERT INTO account_heads(role,revision,hash,canonical) VALUES('predecessor',?,?,?) ON CONFLICT(role) DO UPDATE SET revision=excluded.revision,hash=excluded.hash,canonical=excluded.canonical",[.integer(old.revision),.text(old.hash),.blob(old.canonical)])
+            _ = try run("UPDATE account_heads SET revision=?,hash=?,canonical=? WHERE role='current' AND revision=? AND hash=? AND canonical=?",[.integer(next.revision),.text(next.hash),.blob(next.canonical),.integer(expectedRevision),.text(expectedHash),.blob(expectedCanonical)])
+            guard sqlite3_changes(try usable())==1 else{throw LocalSQLiteFailure.staleRevision}
+        }
+    }
+    /// No generic query surface: validate FK consistency and count all three fixed semantic tables.
+    func isLogicallyEmptyAndForeignKeysValid() throws -> Bool {
+        try locked {
+            guard transactionIsWrite != nil else{throw LocalSQLiteFailure.transactionState}
+            guard try run("PRAGMA foreign_key_check").isEmpty else{throw LocalSQLiteFailure.corrupt}
+            let rows=try run("SELECT (SELECT COUNT(*) FROM store_meta),(SELECT COUNT(*) FROM account_heads),(SELECT COUNT(*) FROM career_blobs)")
+            guard rows.count==1,rows[0].count==3 else{throw LocalSQLiteFailure.corrupt}
+            var empty=true
+            for value in rows[0]{guard case let .integer(n)=value,n>=0 else{throw LocalSQLiteFailure.corrupt};if n != 0{empty=false}}
+            return empty
         }
     }
     func head(_ role: SQLiteHeadRole) throws -> SQLiteHead? {
@@ -274,15 +373,65 @@ final class LocalSQLiteConnection {
         guard lstat(url.path, &info) == 0, info.st_uid == getuid(), info.st_mode & 0o077 == 0,
               info.st_mode & S_IFMT == (directory ? S_IFDIR : S_IFREG) else { throw LocalSQLiteFailure.cannotOpen }
     }
+    struct PathProtectionMetadata:Equatable {let device:dev_t;let fileID:UInt64;let protectionClass:UInt32}
+    static var protectionAttributeMask:UInt32 {UInt32(ATTR_CMN_RETURNED_ATTRS)|UInt32(ATTR_CMN_DEVID)|UInt32(ATTR_CMN_FILEID)|UInt32(ATTR_CMN_DATA_PROTECT_FLAGS)}
+    static var protectionAttributeBufferSize:Int {MemoryLayout<UInt32>.size+MemoryLayout<attribute_set_t>.size+MemoryLayout<dev_t>.size+MemoryLayout<UInt64>.size+MemoryLayout<UInt32>.size}
+    /// Fixed documented four-byte-packed public getattrlist result, not native Swift struct alignment.
+    static func decodeProtectionMetadata(_ data:Data) throws -> PathProtectionMetadata {
+        let size=protectionAttributeBufferSize
+        guard size<=128,MemoryLayout<attribute_set_t>.size==5*MemoryLayout<attrgroup_t>.size,data.count==size else{throw LocalSQLiteFailure.protection}
+        guard MemoryLayout<dev_t>.size==MemoryLayout<UInt32>.size else{throw LocalSQLiteFailure.protection}
+        var offset=0
+        func read32() throws -> UInt32 {
+            let width=MemoryLayout<UInt32>.size;guard offset<=data.count-width else{throw LocalSQLiteFailure.protection}
+            let value=data.withUnsafeBytes{$0.loadUnaligned(fromByteOffset:offset,as:UInt32.self)};offset += width;return value
+        }
+        func read64() throws -> UInt64 {
+            let width=MemoryLayout<UInt64>.size;guard offset<=data.count-width else{throw LocalSQLiteFailure.protection}
+            let value=data.withUnsafeBytes{$0.loadUnaligned(fromByteOffset:offset,as:UInt64.self)};offset += width;return value
+        }
+        guard try read32()==UInt32(size),try read32()==protectionAttributeMask else{throw LocalSQLiteFailure.protection}
+        for _ in 0..<4 {guard try read32()==0 else{throw LocalSQLiteFailure.protection}}
+        let device=dev_t(bitPattern:try read32()),fileID=try read64(),protectionClass=try read32()
+        guard offset==size,protectionClass != 0 else{throw LocalSQLiteFailure.protection}
+        return PathProtectionMetadata(device:device,fileID:fileID,protectionClass:protectionClass)
+    }
+    /// Only the two fixed SQLite files; never opens/closes a DB/journal descriptor, even at connection init.
+    static func pathProtectionMetadata(atTrustedFile url:URL,expectedDirectoryClass:Int32) throws -> PathProtectionMetadata {
+        guard url.isFileURL,["game.sqlite","game.sqlite-journal"].contains(url.lastPathComponent),expectedDirectoryClass>0 else{throw LocalSQLiteFailure.protection}
+        let parent=url.deletingLastPathComponent()
+        guard parent.path == (try physicalPath(parent.path)) else{throw LocalSQLiteFailure.protection}
+        try validatePath(parent,directory:true)
+        var before=stat();guard lstat(url.path,&before)==0,before.st_uid==getuid(),before.st_mode&S_IFMT==S_IFREG,before.st_mode&0o077==0 else{throw LocalSQLiteFailure.protection}
+        var request=attrlist();request.bitmapcount=UInt16(ATTR_BIT_MAP_COUNT);request.commonattr=protectionAttributeMask
+        var bytes=Data(count:protectionAttributeBufferSize)
+        let result=bytes.withUnsafeMutableBytes{buffer in getattrlist(url.path,&request,buffer.baseAddress,buffer.count,UInt32(FSOPT_NOFOLLOW))}
+        guard result==0 else{throw LocalSQLiteFailure.protection}
+        let metadata=try decodeProtectionMetadata(bytes)
+        var after=stat();guard lstat(url.path,&after)==0 else{throw LocalSQLiteFailure.protection}
+        try requireProtectionIdentity(metadata,before:before,after:after,expectedDirectoryClass:expectedDirectoryClass)
+        return metadata
+    }
+    /// Pure fixed validation used by the real syscall helper; returns no authority/capture/factory token.
+    static func requireProtectionIdentity(_ metadata:PathProtectionMetadata,before:stat,after:stat,expectedDirectoryClass:Int32) throws {
+        guard expectedDirectoryClass>0,before.st_uid==getuid(),before.st_mode&S_IFMT==S_IFREG,before.st_mode&0o077==0,
+              after.st_uid==before.st_uid,after.st_mode==before.st_mode,after.st_dev==before.st_dev,after.st_ino==before.st_ino,
+              metadata.device==before.st_dev,metadata.fileID==UInt64(before.st_ino),metadata.protectionClass==UInt32(expectedDirectoryClass) else{throw LocalSQLiteFailure.protection}
+    }
     #if os(iOS)
-    private static func requireComplete(_ url: URL) throws -> Int32 {
-        let attributes = try FileManager.default.attributesOfItem(atPath: url.path)
-        let actual = (attributes[.protectionKey] as? FileProtectionType)?.rawValue ?? attributes[.protectionKey] as? String
-        guard actual == FileProtectionType.complete.rawValue else { throw LocalSQLiteFailure.protection }
-        let fd = Darwin.open(url.path, O_RDONLY | O_NOFOLLOW)
-        guard fd >= 0 else { throw LocalSQLiteFailure.protection }; defer { Darwin.close(fd) }
-        let protection = fcntl(fd, F_GETPROTECTIONCLASS)
-        guard protection >= 0 else { throw LocalSQLiteFailure.protection }; return protection
+    /// Named Complete policy is verified using ONLY a directory FD (a different inode from SQLite files).
+    static func requireCompleteDirectory(_ url:URL) throws -> Int32 {
+        try validatePath(url,directory:true)
+        guard url.path == (try physicalPath(url.path)) else{throw LocalSQLiteFailure.protection}
+        let attributes=try FileManager.default.attributesOfItem(atPath:url.path)
+        let actual=(attributes[.protectionKey] as? FileProtectionType)?.rawValue ?? attributes[.protectionKey] as? String
+        guard actual==FileProtectionType.complete.rawValue else{throw LocalSQLiteFailure.protection}
+        var before=stat();guard lstat(url.path,&before)==0 else{throw LocalSQLiteFailure.protection}
+        let fd=Darwin.open(url.path,O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC)
+        guard fd>=0 else{throw LocalSQLiteFailure.protection};defer{Darwin.close(fd)}
+        var opened=stat();guard fstat(fd,&opened)==0,opened.st_mode&S_IFMT==S_IFDIR,opened.st_dev==before.st_dev,opened.st_ino==before.st_ino else{throw LocalSQLiteFailure.protection}
+        let protection=fcntl(fd,F_GETPROTECTIONCLASS)
+        guard protection>0 else{throw LocalSQLiteFailure.protection};return protection
     }
     #endif
     private static func failure(_ code: Int32) -> LocalSQLiteFailure {

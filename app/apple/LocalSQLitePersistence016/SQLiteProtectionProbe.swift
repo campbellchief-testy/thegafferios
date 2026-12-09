@@ -28,24 +28,24 @@ import Darwin
         }
         try connection.withImmediateTransaction {
             try connection.replaceCurrent(expectedRevision: 1, expectedHash: hash, with: SQLiteHead(role: .current, revision: 2, hash: hash, canonical: Data([1,0])))
-            var classes: [Int32] = []
+            #if os(iOS)
+            try connection.requireUnmovedMain()
+            let expected=try LocalSQLiteConnection.requireCompleteDirectory(root)
+            var classes:[UInt32]=[]
+            #endif
             for name in ["game.sqlite", "game.sqlite-journal"] {
-                let file = root.appendingPathComponent(name)
-                var info = stat()
-                guard lstat(file.path, &info) == 0, info.st_mode & S_IFMT == S_IFREG, info.st_uid == getuid(), info.st_mode & 0o077 == 0 else { throw LocalSQLiteFailure.protection }
+                let file=root.appendingPathComponent(name)
+                var info=stat()
+                guard lstat(file.path,&info)==0,info.st_mode&S_IFMT==S_IFREG,info.st_uid==getuid(),info.st_mode&0o077==0 else{throw LocalSQLiteFailure.protection}
                 #if os(iOS)
-                let value = try FileManager.default.attributesOfItem(atPath: file.path)[.protectionKey]
-                let actual = (value as? FileProtectionType)?.rawValue ?? value as? String
-                guard actual == FileProtectionType.complete.rawValue else { throw LocalSQLiteFailure.protection }
-                let fd = Darwin.open(file.path, O_RDONLY | O_NOFOLLOW)
-                guard fd >= 0 else { throw LocalSQLiteFailure.protection }
-                let protection = fcntl(fd, F_GETPROTECTIONCLASS); Darwin.close(fd)
-                guard protection >= 0 else { throw LocalSQLiteFailure.protection }; classes.append(protection)
+                let metadata=try LocalSQLiteConnection.pathProtectionMetadata(atTrustedFile:file,expectedDirectoryClass:expected)
+                classes.append(metadata.protectionClass)
                 #endif
             }
             #if os(iOS)
-            guard classes.count == 2, classes[0] == classes[1] else { throw LocalSQLiteFailure.protection }
-            print("Observed Complete DB/live-journal attributes and matching descriptor classes after fixture write; creation-before-bytes and locked-device guarantees remain separate.")
+            try connection.requireUnmovedMain()
+            guard classes.count==2,classes[0]==classes[1] else{throw LocalSQLiteFailure.protection}
+            print("Observed checked public path metadata for synthetic DB/live journal matching verified Complete DIRECTORY class. No DB/journal FD opened; before-bytes and real device/lock guarantees remain separate.")
             #else
             print("PASS temporary macOS POSIX DB/live-journal permissions; no iOS protection or before-sensitive-bytes claim.")
             #endif
