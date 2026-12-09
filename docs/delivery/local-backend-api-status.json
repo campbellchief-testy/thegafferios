@@ -1,6 +1,6 @@
 {
   "status": "Bounded backend/API progress snapshot, not full-game completion score",
-  "baseline_main": "33d8fad6aea256b03cd9d24af4651bd2830eb4d2",
+  "baseline_main": "126872d7b4d837ecb9f3a7459f2e59af485c2f92",
   "priority": [
     "Continue native backend/API implementation and meaningful unit tests",
     "Independent unit QA and per-slice commits",
@@ -120,6 +120,21 @@
       "copied_source_resource_inputs": 42,
       "protected_actor_readonly_inputs": 542,
       "scope": "Complete declared AI assessment method; no whole Living/human-board/season/controller/frontend/storage adoption claim."
+    },
+    {
+      "id": "matchNarrative022",
+      "state": "integrated_unselected_Architect_reviewed_and_native_unit_QA",
+      "ported_unit_tested_status": "accepted bounded source/native-unit slice",
+      "PHP_equivalence_status": "NOT_MEASURED_pending_explicit_user_approval",
+      "commits": [
+        "e614c5365357d38ac6d8c881bcab82db4c09b3c9",
+        "126872d7b4d837ecb9f3a7459f2e59af485c2f92"
+      ],
+      "independent_native_checks": 166,
+      "total_compiled_Swift": 36,
+      "copied_source_resource_inputs": 39,
+      "protected_actor_readonly_inputs": 549,
+      "scope": "Returned narrative only; no simulation, human-board score/dismissal or app/storage adoption."
     }
   ],
   "limits": [
@@ -127,25 +142,26 @@
     "Current app remains the tested legacy file-store harness; no SQLite adoption, live migration, frontend expansion or new installed competition capability follows.",
     "Full lower-level families, CPU/season orchestration, copied migration, durability/protection/device and final frontend acceptance remain open."
   ],
-  "updated_utc": "2026-12-09T20:49:14.166760+00:00",
-  "current_execution": "AI021 source and independent native77-unit QA committed; match narrative022 source/unit-test authoring active. No fresh PHP testing. Frontend progression has no PHP-parity prerequisite; live adoption remains separate.",
+  "updated_utc": "2026-12-09T21:06:22.545990+00:00",
+  "current_execution": "AI021 and narrative022 source/independent native unit QA committed. Human023 full review/dismissal/finance/replacement/recovery source/unit-test authoring active. No fresh PHP testing; explicit user approval only, no frontend blocker.",
   "sqliteS3_preparation": {
     "state": "read_only_design_proposal_no_code_or_runtime_GO",
     "design_sha256": "ab6899856d63e309affc4123ff6b2dfd2e05cb3e8300a8f493a636ec344497b1",
     "scope": "Controlled copied-importer/pointer proposal only; no live migration, old-writer fence, selected adoption or profile operations."
   },
   "next_leaf_preparation": {
-    "id": "matchNarrative022",
+    "id": "humanBoardAssessment023",
     "state": "CURRENT_SOURCE_UNIT_TEST_OWNER_ACTIVE",
-    "actor": "gaffer-localnarrative022",
-    "branch": "delivery/local-match-narrative022-pure",
-    "base": "782fa9b2e4403b5e24b3a22bf60f61289a304470",
+    "actor": "gaffer-localhuman023",
+    "branch": "delivery/local-human-assessment023-pure",
+    "base": "e614c5365357d38ac6d8c881bcab82db4c09b3c9",
     "current_paths": 4,
-    "protected_actor_inputs": 549,
-    "owner_manifest_sha256": "7c53c1bea8ebb89b1c9006cef84701913e673fb5b5336060357ad967c9378ec1",
-    "API": "LocalMatchNarrative.recordMatch(world:clubKey:narrative:boardConfidence:boardChange:) throws -> LocalJSONValue",
+    "protected_actor_inputs": 553,
+    "owner_manifest_sha256": "4c3e959205e5d03e6b138ffa3a858a7e335b19e7465b7df2f6d1b3da3b4dc337",
+    "API": "LocalHumanBoardAssessment.assessAfterMatch(world:catalogue:matchWeek:) throws -> Result(world,review?)",
+    "accepted_narrative_hash": "c32ca36fbb3eb8102d29ec91dacadbabd6c4be94bae19f35cf343ed4fee133ec",
     "native_unit_execution": "not yet run",
-    "PHP_equivalence": "pending explicit user approval; no current PHP tooling"
+    "PHP_equivalence": "pending explicit user approval; no current PHP tools"
   },
   "acceptance_policy": {
     "current": "Architect-reviewed implementation plus meaningful Swift unit tests and independent unit QA; source equivalence provisional for delivery",
