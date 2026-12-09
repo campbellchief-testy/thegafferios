@@ -1,0 +1,78 @@
+=== port-probe-denial.txt ===
+Sandbox Python socket.bind(127.0.0.1,4198) returned PermissionError EPERM before QA config creation. Subsequent browser command failed missing QA config before starting any server/browser/test. Source/tests/fixtures were unchanged. Unit/tsc/Vite passed and are retained without repeats.
+
+=== first-browser-config-missing.log ===
+Error: <workspace>/work/local-client-ux013/independent-qa/copy/app/client/e2e/qa-ux013.config.ts does not exist
+    at resolveConfigFile2 (<workspace>/work/agents/ios/app/client/node_modules/playwright/lib/common/index.js:1498:11)
+    at resolveConfigLocation (<workspace>/work/agents/ios/app/client/node_modules/playwright/lib/common/index.js:1479:30)
+    at Object.loadConfigFromFile (<workspace>/work/agents/ios/app/client/node_modules/playwright/lib/common/index.js:1508:27)
+    at runTests (<workspace>/work/agents/ios/app/client/node_modules/playwright/lib/cli/testActions.js:44:51)
+    at _Command.<anonymous> (<workspace>/work/agents/ios/app/client/node_modules/playwright/lib/program.js:55:45)
+    at _Command.listener [as _actionHandler] (<workspace>/work/agents/ios/app/client/node_modules/playwright-core/lib/utilsBundle.js:54088:17)
+    at <workspace>/work/agents/ios/app/client/node_modules/playwright-core/lib/utilsBundle.js:54946:20
+    at _Command._chainOrCall (<workspace>/work/agents/ios/app/client/node_modules/playwright-core/lib/utilsBundle.js:54854:12)
+    at _Command._parseCommand (<workspace>/work/agents/ios/app/client/node_modules/playwright-core/lib/utilsBundle.js:54944:27)
+    at <workspace>/work/agents/ios/app/client/node_modules/playwright-core/lib/utilsBundle.js:54755:27
+
+=== provenance.log ===
+
+ RUN  v5.0.5 <workspace>/work/local-client-ux013/independent-qa/copy/app/client
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  10:57:29
+   Duration  109ms (transform 41%, tests 38%, import 17%, worker 3%)
+
+
+=== typescript.log ===
+
+
+=== vite.log ===
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 92 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                   0.47 kB │ gzip:  0.31 kB
+dist/assets/MatchViewer-BQX_Yfab.css             51.06 kB │ gzip: 10.56 kB
+dist/assets/index-BhfkyRt0.css                   87.59 kB │ gzip: 18.05 kB
+dist/assets/DevelopmentPreview-DGjtPTPg.js        8.84 kB │ gzip:  2.61 kB
+dist/assets/compact-legacy-CvZUgVJT.js           27.74 kB │ gzip:  4.30 kB
+dist/assets/MatchViewer-B44h3bXp.js              63.61 kB │ gzip: 19.57 kB
+dist/assets/seed-5-D4JoX0RY.js                  242.06 kB │ gzip: 23.42 kB
+dist/assets/medium-day-BORZLesx.js              243.69 kB │ gzip: 23.69 kB
+dist/assets/medium-night-B87UfJqO.js            243.69 kB │ gzip: 23.69 kB
+dist/assets/seed-2-Czinbofx.js                  244.19 kB │ gzip: 24.35 kB
+dist/assets/large-day-clash-C0dcdi8o.js         244.85 kB │ gzip: 23.38 kB
+dist/assets/index-DXH1sgGT.js                   245.03 kB │ gzip: 76.74 kB
+dist/assets/small-day-yBB_i-Hf.js               245.10 kB │ gzip: 24.16 kB
+dist/assets/small-night-D5KvqrIn.js             245.10 kB │ gzip: 24.16 kB
+dist/assets/seed-36896-CSLg4q8J.js              256.34 kB │ gzip: 26.00 kB
+dist/assets/generated-kit-fallback-DyVk4gxn.js  256.35 kB │ gzip: 25.99 kB
+dist/assets/seed-33-kONqYT-2.js                 319.84 kB │ gzip: 28.86 kB
+dist/assets/PlayerGame-DSzszI5g.js              330.03 kB │ gzip: 92.39 kB
+dist/assets/seed-1-CNoEzukv.js                  335.00 kB │ gzip: 30.87 kB
+dist/assets/seed-21-AAIm4L0h.js                 335.98 kB │ gzip: 29.36 kB
+dist/assets/seed-43-DtOzSCqj.js                 395.84 kB │ gzip: 33.48 kB
+
+✓ built in 250ms
+
+=== browser.log ===
+[WebServer] npm notice run the-gaffer-apple-client@0.0.0 dev
+
+[WebServer] npm notice run vite --host 127.0.0.1 --port 4198 --strictPort
+
+[WebServer] (node:23786) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 2 tests using 1 worker
+
+(node:23808) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/2] e2e/local-game.spec.ts:477:1 › career form controls use a mobile font floor without restricting zoom
+[2/2] e2e/local-game.spec.ts:527:1 › deferred real native action exposes waiting feedback until its reply
+  2 passed (7.0s)
