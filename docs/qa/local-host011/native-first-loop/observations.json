@@ -1,0 +1,143 @@
+{
+  "scope": "Actual installed local app UI and same-install restart; controlled DEBUG fixed simulator identity, not live Apple",
+  "source_main": "b86fb809fb678c36c522e53408f264185d290816 (selected runtime source plus unchanged subsequent docs; UI fixes not installed)",
+  "simulator": "79293331-1330-4E22-B237-2F1BDE7312C5",
+  "ui_owner": "root exclusive CUA",
+  "observations": [
+    {
+      "step": "fresh CUA inventory",
+      "result": "Mac accessible; DeviceHub selected Gaffer iOS26.5 simulator"
+    },
+    {
+      "step": "initial screen before signed reinstall",
+      "result": "Native development badge, Continue with development identity, generic local-game-unavailable; no UI action"
+    },
+    {
+      "step": "signed reinstall reported by native installer",
+      "result": "Signed30 pinned installed; author PID18243 still securityd-34018; no sign-in/grant/gameaction; preserved157 oldfiles andDocuments",
+      "attribution": "ios_developer/DM, separate actual root screen observation to follow once ready"
+    },
+    {
+      "step": "Xcode-produced signed startup (root CUA)",
+      "result": "Normal signed-out native prompt observed; previous unavailable banner absent."
+    },
+    {
+      "step": "Continue with development identity clicked once (root CUA)",
+      "result": "Opening local profile indicator, then native on-device Account sheet works; no career/match/weekly/load actions."
+    },
+    {
+      "step": "Real WK frontend initialization (root CUA screenshot)",
+      "result": "Green game client renders GAME CONNECTION unavailable fallback; no credits/library/create controls. No manual/gallery shortcut used."
+    },
+    {
+      "step": "Bootstrap regression observed from developer artifacts (root read-only review)",
+      "result": "Actual compiled WKUserScript through production TypeScript localBridge fails without version1, passes with version1; 8 actual JavaScriptCore controls reported. Runtime change is frozen global version only. Installed correction and full UI journey remain pending.",
+      "artifacts": [
+        "work/local-host011/bootstrap-fix/old-red.log",
+        "work/local-host011/bootstrap-fix/new-green.log"
+      ]
+    },
+    {
+      "step": "Corrected installed app cached startup (root CUA)",
+      "result": "Actual green career library, Local careers ready,500 load credits,native development badge. No sign-in repeated."
+    },
+    {
+      "step": "Real native career form (root CUA)",
+      "result": "Entered Offline Native QA; QuickStart selected Liverpool/Premier League; clicked START CAREER once. Waiting native generation; no match/weekly/load actions."
+    },
+    {
+      "step": "Actual UI career creation completed",
+      "result": "Liverpool/PremierLeague/Season1Preseason; Local career ready; required transfer inbox. Native read-only corroboration revision3/career1/current/500/grant1/no pending; earlier latency unmeasured."
+    },
+    {
+      "step": "Genuine opening inbox review",
+      "result": "Chelsea offer \u00a33.6m for Richard Holloway, value\u00a33.8m/ST34/180games/\u00a318k weekly. Explicit KeepOpen UI submission succeeded, returned Office with next PrepareMatch. Inertial-scroll misaligned earlier click had no observed command; final stable control used."
+    },
+    {
+      "step": "Native team selection and preview",
+      "result": "AssistantTeamAdvice supplied legalXI, PlayMatch enabled; SavedDraft explicitly. Preview Liverpool v Debrecen/Friendly1, home6/5 draw5/2. NextLineups clicked once; actual control CONFIRMING. Awaiting result; no subsequentmatch/weekly/load."
+    },
+    {
+      "step": "Genuine match confirmation and Retro playback",
+      "result": "Confirmed actual11 Liverpool/Debrecen teamsheets; StartMatch explicitly clicked; nativeRetro automatically shows moving pixelplayers/kits/pitch/named events. Observed0-0 at9/24,1-0 at33. Paused actualRetro control; PLAY and lowerRESUME visible, frame33/1-0. Exactfinalscoreunknown; no weeklyaction yet."
+    },
+    {
+      "step": "Actual friendly fulltime",
+      "result": "Liverpool2\u20131Debrecen, PlayerMatchJavierMascherano; result saved, NextWeekly explicit. Observed2x progress48/1-0 and halftimepitchswitch. Inner PLAY vs outer PAUSE during advancingplayback is UXdefect, not cleancontrolsacceptance."
+    },
+    {
+      "step": "Actual local weekly/cashflow and acknowledgement",
+      "result": "ClickedWeekly once; balancingbooks\u2192cashflow \u00a359.5M/\u2212\u00a3314K/\u00a359.2M; wagebudget\u00a31.5M/week transfer\u00a339.7M. ClickedContinueRoundup once toack. Viewonly actual2moves: PiotrCzajkowskiZaglebieLubin\u2192SportingLisbon;NikolayBormirovLevskiSofia\u2192Manchester...(clipped). ContinueClubDecisions viewonly."
+    },
+    {
+      "step": "Genuine academy reviews",
+      "result": "NoExpiredContracts,4actualtrialists. TaylorReedGK17England skills opened/closed only. No trialistdecision yet. Focuszoomclipsdecisioncontrols; controlledsamebinarynormalrestartrequested afterdurablestate/hashcheck, to verify freeinterrupted-decisionresume andrestoreviewport."
+    },
+    {
+      "step": "Normal restart and free resume at outstanding decisions",
+      "result": "Nativeinstaller single normalterminate/cachedlaunch PID23830; pre/post rev11/500/grant1/career1/nopending/allnativefiles+world/report byteexact/installed30+historical157+Docs unchanged. Root actualLibrary500/OfflineNativeQA/Liverpool/Season1Week2/Unknown timestamp, explicitFREEresume\u2192Office stillrequiresdecisions. Baseviewportrestored."
+    },
+    {
+      "step": "Actual academy action outcomes",
+      "result": "TaylorReedSignYouth succeeded\u21923reviews; MorganPriceContinueTrial succeeded\u21922reviews. Graeme intendedRelease tap misaligned duringmodalinertia; ACTUALsignTrialist trial-1-2 committedrev17/500/nopending androsterplayer3521. ReleaseNOTpassed. Native read-only evidence confirmsaction; no undo/retry. Luke reviewremaining."
+    },
+    {
+      "step": "Native access interrupted",
+      "result": "Fresh CUA reportsMaclocked; askeduserunlock asynchronously. No furtherUIcalls untilreply. No fakechoice/save/load outcome. Maclockdoesnotinvalidateearlieractual500normalrestart."
+    },
+    {
+      "step": "Final academy review afterunlock",
+      "result": "ActualLukeCampbellST16Poland skillsreviewed; RELEASE controlposition confirmedtwice aftersettle, clickedonce11:09. NativeUIreply\u2192Office500 andnextWatfordvLiverpool2026-07-18/friendly2disabled. ActualTaylorSign/MorganContinue/GraemeSign/LukeRelease; no fakequeueclears."
+    },
+    {
+      "step": "Postweekly offers",
+      "result": "ActualWeeklyInbox1offerChelseaRichardHolloway PENDING REVIEWED. Reviewunavailableforthisstage; no offeraccepted/rejected, no newunreviewedoffer, no manufacturedsecondKeep."
+    },
+    {
+      "step": "SaveRoom defect and explicitcurrentSave",
+      "result": "Returningfromcareer initiallyemptieslist; twoactualreproductions. ExplicitfreeRefreshrecoversactualcareer/500. Sourcegeneration/hashchangeraceunderreview, notlostsave. SAVE CURRENTclickedonce\u2192Office; secondSaveRoomraceagainrecoveredfreeRefresh."
+    },
+    {
+      "step": "ActualpaidLoad",
+      "result": "ClickedLoadCareer1LocalCreditONCE11:13; actualUI\u2192LiverpoolOffice499. Nativepre-restarthead22/499/grant1/ledgerinitial_grant+exactly1load/career1/nopending."
+    },
+    {
+      "step": "Normal499restart andfreeResume",
+      "result": "Single normalterminate/cachedlaunchPID25793. Nativepre/posthead22/499/grant1/exactly1load, everylocalfile/world/report/weekly/choices byteexact,installed30/157historical/Docs exact. RootactualLibrary499/currentOfflineNativeQA/Week2; clickedFREEresumeONCE\u2192LiverpoolOffice499. Noothergameaction. 8ReportviewshowedAssistantReportNoReportYet, notmatcharchive; returnedOffice."
+    },
+    {
+      "step": "Final post-freeResume native audit",
+      "result": "Head22/499/grant1/exactly1load/nopending/alllocalfilesbyteexact vs499restartbefore; installed30/historical157/Docs exact. Taylor+Graeme rosterconfirmed/Morganretainedreview_pendingfalse remaining3/LukeabsentcurrentrosterandtrialsconsistentwatchedRelease. SavedLiverpool2\u20131Debrecen retained; nextWatfordvLiverpool2026-07-18/index-3. No UIarchiveReplayclaim."
+    }
+  ],
+  "state": "Functionalfirstlocaljourney observed withfreeRefreshworkaround;500/499normalrestart+freeResume andfinalhashaudit verified. CleanUI/nativefixretet,strictattemptcounter/device/Apple/fullgamegates remain.",
+  "open_gates": [
+    "Actual installed verification of UX013 font/busy, UX014 playback controls, UX015 SaveRoom correction",
+    "Runtime blocked-attempt counter not observable; measured zero-attempt gate open",
+    "Live Apple authorization and physical-device Keychain/Complete protection",
+    "Broader gameplay/seasons/commerce/reinstall/cross-device/accessibility/performance/interrupted accepted-write recovery"
+  ],
+  "runtime_defect": {
+    "cause": "Native injected frozen bridge omits version required by unchanged client localBridge guard",
+    "source": "LocalGameWebBridge.injection vs localGamePlatform.localBridge",
+    "fix_boundary": "Version1 field and actual exported-script interop regression approved/committed/independently passed; no guard weakening",
+    "status": "Historical bootstrap mismatch corrected in installed b86fb80/3c264 candidate; actual Library/create/match/week/save/load/restarts subsequently observed"
+  },
+  "ui_defects": [
+    {
+      "trigger": "Focus career name field and dismiss keyboard Done",
+      "result": "WK content remains autozoomed and right-side content is clipped; observed in actual simulator. Drag scroll works; wheel not forwarded."
+    },
+    {
+      "trigger": "PausedRetrothen2x",
+      "result": "Outerclock resumes/playersandframesadvance/lowerPAUSE, butinnerRetrobuttonstillPLAY; separate client source investigation."
+    },
+    {
+      "trigger": "ReturnToSaveRoom fromactualcareer",
+      "result": "Ownqueuedhashchange incrementsgeneration afterloadLibrary capturesit, discardingreply andemptylisting. ActualfreeRefreshrestorescareer, reproducedtwice; boundedfixinprogress, no lostsave."
+    }
+  ],
+  "runtime_main_commit": "b86fb809fb678c36c522e53408f264185d290816",
+  "later_ui_fixes_installed": false,
+  "publication_aliases": "Native development account namespace and career UUID replaced consistently by semantic aliases; original byte/component SHA256 values retained. Author raw evidence remains in local workspace."
+}

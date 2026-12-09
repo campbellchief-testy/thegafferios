@@ -1,0 +1,35 @@
+{
+  "before": [
+    {
+      "revision": 11,
+      "balance": 500,
+      "grant_count": 1,
+      "ledger_count": 1,
+      "ledger_kinds": [
+        "initial_grant"
+      ],
+      "career_count": 1,
+      "pending": false
+    }
+  ],
+  "after": [
+    {
+      "revision": 11,
+      "balance": 500,
+      "grant_count": 1,
+      "ledger_count": 1,
+      "ledger_kinds": [
+        "initial_grant"
+      ],
+      "career_count": 1,
+      "pending": false
+    }
+  ],
+  "local_files_byte_exact": true,
+  "documents_byte_exact": true,
+  "installed30_exact": true,
+  "historical157_exact": true,
+  "launch": "uk.co.thegafferfootballgame.preview: 23830",
+  "no_game_actions": true,
+  "publication_aliases": "Native development account namespace and career UUID replaced consistently by semantic aliases; original byte/component SHA256 values retained. Author raw evidence remains in local workspace."
+}

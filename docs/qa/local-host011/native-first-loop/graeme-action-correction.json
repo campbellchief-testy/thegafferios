@@ -1,0 +1,38 @@
+{
+  "at_utc": "2026-12-09T11:04:30.881494+00:00",
+  "account_revision": 17,
+  "balance": 500,
+  "pending": false,
+  "recorded_action": "signTrialist",
+  "target_trialist_key": "trial-1-2",
+  "reserved_revision": 16,
+  "target_evidence": [
+    {
+      "blob_revision": 14,
+      "section": "living",
+      "fields": {
+        "age": 16,
+        "country": "England",
+        "name": "Graeme Smith",
+        "position": "Left back",
+        "review_pending": true,
+        "trialist_key": "trial-1-2"
+      }
+    },
+    {
+      "blob_revision": 16,
+      "section": "players",
+      "fields": {
+        "age": 16,
+        "club_key": 3,
+        "country": "England",
+        "name": "Graeme Smith",
+        "player_key": 3521,
+        "position": "Left back"
+      }
+    }
+  ],
+  "interpretation": "Recorded signTrialist committed; not a passed release action",
+  "predecessor_sha256": "e47499210f33c5bb5d4c0e8a9ea19363c2c5caa08cfa284d762b1e7fab35f214",
+  "publication_aliases": "Native development account namespace and career UUID replaced consistently by semantic aliases; original byte/component SHA256 values retained. Author raw evidence remains in local workspace."
+}

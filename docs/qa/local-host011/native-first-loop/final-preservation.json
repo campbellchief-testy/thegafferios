@@ -1,0 +1,78 @@
+{
+  "at_utc": "2026-12-09T11:17:20.160540+00:00",
+  "head": [
+    {
+      "revision": 22,
+      "balance": 499,
+      "grant_count": 1,
+      "ledger_count": 2,
+      "ledger_kinds": [
+        "initial_grant",
+        "load"
+      ],
+      "career_count": 1,
+      "pending": false
+    }
+  ],
+  "local_files_byte_exact": true,
+  "documents_byte_exact": true,
+  "installed30_exact": true,
+  "historical157_exact": true,
+  "current_files": {
+    "Library/Application Support/TheGaffer/LocalGame/SimulatorDevelopment/v1/<development-account>/predecessor.json": {
+      "sha256": "9c357cea9aad3cd728ad92b129687b347bcf09af86ff41869550ee4a5b4ae2e6",
+      "bytes": 928
+    },
+    "Library/Application Support/TheGaffer/LocalGame/SimulatorDevelopment/v1/<development-account>/career-<career-id>-10.json": {
+      "sha256": "6087f9b8e4653265a57717942fe36785b310647dd457eff351cf3d49934dc0c9",
+      "bytes": 3263780
+    },
+    "Library/Application Support/TheGaffer/LocalGame/SimulatorDevelopment/v1/<development-account>/career-<career-id>-2.json": {
+      "sha256": "df158d4b92adc91938c58bb5fc825818d17f0db5441e8703ab52567296e82902",
+      "bytes": 2818955
+    },
+    "Library/Application Support/TheGaffer/LocalGame/SimulatorDevelopment/v1/<development-account>/career-<career-id>-16.json": {
+      "sha256": "a1d9c90c6514b565c48699b686ba8f513fd62ab2ad1af27650c05121a8ae64d6",
+      "bytes": 3264322
+    },
+    "Library/Application Support/TheGaffer/LocalGame/SimulatorDevelopment/v1/<development-account>/career-<career-id>-4.json": {
+      "sha256": "0f1c289722c7a94b7d1c9d554654e4a226171923de483bce37e92eea77f149bb",
+      "bytes": 2819033
+    },
+    "Library/Application Support/TheGaffer/LocalGame/SimulatorDevelopment/v1/<development-account>/account.lock": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "Library/Application Support/TheGaffer/LocalGame/SimulatorDevelopment/v1/<development-account>/career-<career-id>-20.json": {
+      "sha256": "c056f752aae0698fab0e85ef3eb3adef3acf4a028efcd85c00c7d0098c482e67",
+      "bytes": 3263932
+    },
+    "Library/Application Support/TheGaffer/LocalGame/SimulatorDevelopment/v1/<development-account>/career-<career-id>-8.json": {
+      "sha256": "3c460f13b2d58fa050b4bcb7894092830cf0842a6b3477495ae4c67a56416835",
+      "bytes": 3263782
+    },
+    "Library/Application Support/TheGaffer/LocalGame/SimulatorDevelopment/v1/<development-account>/account.json": {
+      "sha256": "2052f332be0143d78fb379ee621a6be2adeaa8b5cb93147f65293779d7a6a1f2",
+      "bytes": 1049
+    },
+    "Library/Application Support/TheGaffer/LocalGame/SimulatorDevelopment/v1/<development-account>/career-<career-id>-6.json": {
+      "sha256": "1a6b5e95ca1c423ff31db73a7444fe5193f6e5bf0bd7ecb76cb80001016a27e5",
+      "bytes": 3183487
+    },
+    "Library/Application Support/TheGaffer/LocalGame/SimulatorDevelopment/v1/<development-account>/career-<career-id>-14.json": {
+      "sha256": "843ea97ec7df9d0c24df3e4962365d943c1208e0be8f4d83e3cec99f266edc3b",
+      "bytes": 3264052
+    },
+    "Library/Application Support/TheGaffer/LocalGame/SimulatorDevelopment/v1/<development-account>/career-<career-id>-18.json": {
+      "sha256": "9b0e70e552e84094720eb007e8eee451930fdb8d536e13b80a43244cc62b3394",
+      "bytes": 3263932
+    },
+    "Library/Application Support/TheGaffer/LocalGame/SimulatorDevelopment/v1/<development-account>/career-<career-id>-12.json": {
+      "sha256": "058c913dbaf17eb6e2fdf5e4774b291cee469d434615fa363f63b8f5257154c0",
+      "bytes": 3264051
+    }
+  },
+  "no_extra_debit": true,
+  "read_only": true,
+  "publication_aliases": "Native development account namespace and career UUID replaced consistently by semantic aliases; original byte/component SHA256 values retained. Author raw evidence remains in local workspace."
+}
