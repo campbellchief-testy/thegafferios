@@ -1,0 +1,39 @@
+{
+  "status": "Reviewed source-only design publication, not runtime acceptance",
+  "baseline_main": "15364e20206fc3430a3b26f905c33767a472b574",
+  "copies": [
+    {
+      "source_artifact": "cpu-competition020-owner-proposal.md",
+      "published_path": "docs/contracts/local-engine-programme/cpu-competition020-owner-proposal.md",
+      "sha256": "8a230d2e68644fd1ad66e7cf76f7b017687e4686ec689da2a695ee878c7e4220",
+      "byte_identical": true
+    },
+    {
+      "source_artifact": "cpu-competition020-owner-proposal.json",
+      "published_path": "docs/contracts/local-engine-programme/cpu-competition020-owner-proposal.json",
+      "sha256": "2469312d6a4348cd8a18ab24eb17c6e0a67141cb602b14c24f10ddce76126c11",
+      "byte_identical": true
+    },
+    {
+      "source_artifact": "cpu020-owner-freeze-verdict.md",
+      "published_path": "docs/contracts/local-engine-programme/cpu020-owner-freeze-verdict.md",
+      "sha256": "a6769ced37f4cac701eeb689159e1894bcceea807ab7892ac51e8f9fafa9ddb1",
+      "byte_identical": true
+    },
+    {
+      "source_artifact": "cpu020-coordinator-early-source-verdict.md",
+      "published_path": "docs/contracts/local-engine-programme/cpu020-coordinator-early-source-verdict.md",
+      "sha256": "176091b0fd1f0ab3187549165ca92d150bd4ae38888ad4d43001599bc022670c",
+      "byte_identical": true
+    },
+    {
+      "source_artifact": "cpu020-derived-cup-boundary-verdict.md",
+      "published_path": "docs/contracts/local-engine-programme/cpu020-derived-cup-boundary-verdict.md",
+      "sha256": "4d2d501625269d14f3be5f44324e1b7e034de11fe4d4e4e8a1df253a111a47b4",
+      "byte_identical": true
+    }
+  ],
+  "source_implementation_authorized_by": "cpu020-owner-freeze-verdict.md",
+  "runtime_status": "No PHP or Swift execution for CPU020 at this snapshot",
+  "preservation": "No selected source, app, profile, SQLite adoption or frontend change"
+}

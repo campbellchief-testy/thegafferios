@@ -1,0 +1,5 @@
+# CPU020 owner freeze verified
+
+APPROVED source-only ownership: manifest291239596e56d847afdf15a2816d1204c04a7c9160d270f0c206985e0320b1c0 equals governing seven-path proposal2469312d/design8a230d2e. Actor gaffer-localcpu020 branchdelivery/local-cpucompetition020-pure at15364e20206fc3430a3b26f905c33767a472b574 is clean at review; all seven destinations absent. Independently verified538 protected actor inputs,34 immutable PHP baseline pins and24 native reuse pins with zero mismatches. Exact API signatures/source boundaries preserved.
+
+Owner may write the seven NEW unselected files; actual coordinator/capture/frame/dependency conformance precedes separate serialized runtime. Preserve managed-cutoff versus unmanaged order/seeds/fitness/winner/cups asymmetry and actual reused helper closure; no first-friendly wrapper or invented Europe/LivingAI/clock/weekly/development effects. No existing selected/storage/controller/frontend/profile changes. SQLite S3 remains read-only proposal, not implementation. This is not runtime/competitive-game acceptance; Architect ran no compiler/domain/app actions or actor edits.

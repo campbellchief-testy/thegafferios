@@ -1,11 +1,11 @@
 {
   "status": "Bounded backend/API progress snapshot, not full-game completion score",
-  "baseline_main": "3b36d19efd3a29af5fa15717647dfc21b68f37de",
+  "baseline_main": "15364e20206fc3430a3b26f905c33767a472b574",
   "priority": [
-    "SQLite S2 semantic save/credit-ledger validation",
-    "European015 ties/stages/qualification parity",
-    "Next reviewed league/calendar dependencies",
-    "Final frontend contracts/work only after full lower-level engine/API and SQLite gates"
+    "Complete active CPUCompetition020 backend PHP-to-Swift parity and independent QA",
+    "Next reviewed backend dependency: full AI-manager assessment closure",
+    "Continue full lower-level engine/local APIs and SQLite gates",
+    "Final frontend contracts/work remains deferred"
   ],
   "slices": [
     {
@@ -64,14 +64,33 @@
     },
     {
       "id": "developmentPlans018",
-      "state": "source_implementation_active_no_compilation_or_oracle_yet",
-      "scope": "Six new unselected paths/531 protected inputs. Standalone ordered set/match/substitution/view implementation; existing selected private projection overlap disclosed. Source conformance, actual capture, Swift parity and independent QA remain open.",
+      "state": "integrated_unselected_source_and_independent_PHP_and_Swift_QA",
+      "scope": "Seven unique paths, including the shared complete-frame serializer; set/recordMatch/recordSubstitution/view only. Independent 5,693,853 checks, 18 scenarios/29 complete poststates; existing private selected view overlap disclosed.",
       "design_commit": "9026547c93fd956661708d4240e80115a4598c8f",
       "owner": "backend/domain developer",
       "actor": "gaffer-localdevelopment018",
       "branch": "delivery/local-development018-pure",
       "base": "3b36d19efd3a29af5fa15717647dfc21b68f37de",
-      "owner_manifest_sha256": "32a7e2a8b56f7a96e28259f60617c87436b6fd2da80eed612a887af8ae2e1ea8"
+      "commits": [
+        "96747fb482a5737857bf77c362e6d6a26805794c",
+        "a924c979ac9ba9d3cad0ab42949d5cf6ccde0caf",
+        "37b1a05e1c9f4e4a2d614ef510d838ed441ba037",
+        "4cd12a44f1354d534ee7eba7de364a38fa1f370d",
+        "15364e20206fc3430a3b26f905c33767a472b574"
+      ],
+      "developer_manifest_sha256": "ba1d54298d544bd3bc8ee998e295ef3a985a1ccdeb8c1cdb9e3d9a331db8143c"
+    },
+    {
+      "id": "cpuCompetition020",
+      "state": "source_authoring_no_domain_runtime_yet",
+      "owner": "backend/domain developer",
+      "actor": "gaffer-localcpu020",
+      "branch": "delivery/local-cpucompetition020-pure",
+      "base": "15364e20206fc3430a3b26f905c33767a472b574",
+      "new_paths": 7,
+      "protected_inputs": 538,
+      "owner_manifest_sha256": "291239596e56d847afdf15a2816d1204c04a7c9160d270f0c206985e0320b1c0",
+      "scope": "Managed-cutoff and unmanaged league CPU day value APIs; preserve different selection/fitness/winner/cup/order semantics. Complete authored capture conformance and all runtime/independent QA gates remain open."
     }
   ],
   "limits": [
@@ -79,11 +98,16 @@
     "Current app remains the tested legacy file-store harness; no SQLite adoption, live migration, frontend expansion or new installed competition capability follows.",
     "Full lower-level families, CPU/season orchestration, copied migration, durability/protection/device and final frontend acceptance remain open."
   ],
-  "updated_utc": "2026-12-09T18:13:39.939572+00:00",
-  "current_execution": "SQLite S2 validation and European parity/source/QA committed; PlayerDevelopmentPlans018 source implementation active; frontend deferred.",
+  "updated_utc": "2026-12-09T19:25:48.038533+00:00",
+  "current_execution": "DevelopmentPlans018 source/independent QA committed; CPUCompetition020 source authoring active; no domain runtime started; frontend and current app remain frozen.",
   "sqliteS3_preparation": {
     "state": "read_only_design_proposal_no_code_or_runtime_GO",
-    "design_sha256": "4025ca30535622be150d2d20b4d0de6e378d10da6907c4bf5b4eb3f0c4af8c2b",
+    "design_sha256": "ab6899856d63e309affc4123ff6b2dfd2e05cb3e8300a8f493a636ec344497b1",
     "scope": "Controlled copied-importer/pointer proposal only; no live migration, old-writer fence, selected adoption or profile operations."
+  },
+  "next_leaf_preparation": {
+    "id": "aiManagerAssessment021",
+    "state": "read_only_proposal_no_implementation_or_runtime_GO",
+    "scope": "Complete AI assessment including vacancies/dismissal/news/approaches; human after-match narrative/finance remains a separate closure."
   }
 }
