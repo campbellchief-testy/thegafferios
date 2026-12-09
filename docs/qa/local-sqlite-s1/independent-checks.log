@@ -1,0 +1,24 @@
+Apple Swift version 6.4 (swiftlang-6.4.0.25.4 clang-2100.3.25.1)
+Target: arm64-apple-macosx26.0
+27.0
+27.0
+27.0
+8b164b262ec3a91a13edb13ea2cfefbad250c98fa69bfff22f5e8cfc64a8e9c1  <XCODE>/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc
+08e576e228c73762fe31d6db3aa9fb445be8a4cd7ad9ba7d872c3df984bdcdaa  <XCODE>/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sqlite3.h
+08e576e228c73762fe31d6db3aa9fb445be8a4cd7ad9ba7d872c3df984bdcdaa  <XCODE>/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/usr/include/sqlite3.h
+08e576e228c73762fe31d6db3aa9fb445be8a4cd7ad9ba7d872c3df984bdcdaa  <XCODE>/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk/usr/include/sqlite3.h
+SQLite 3.51.0; DELETE/EXTRA/fullfsync/FK/MEMORY; temporary macOS POSIX only
+PASS real SQLITE_FULL with fixed synthetic32-page capacity; not physical disk exhaustion
+PASS actual SIGKILL boundary: before-commit
+PASS actual SIGKILL boundary: armed-write
+PASS actual SIGKILL boundary: after-commit
+PASS SQLite S1: 72 checks; real temporary databases, three SIGKILL windows and two-process CAS. No game-store/migration/device protection acceptance.
+1ad4330869fecfb08c23e4e956eba31b733eea09f21084427566ac47ea938115  <TEMP_BUILD>/sqlite-tests
+22b3e125b539ee6f9081269d46c0187dee7f06341bb48599a2ddf1faa557bfcd  <TEMP_BUILD>/sqlite-probe
+f27ba9e4e73f2f2c0d6903700d3060d3888266796f80a76a31498fcaaa3ce993  <TEMP_BUILD>/test-symbols.txt
+77a673bc80d36a3f2648532181c2bd627b9126bb39206699897f620f8430cd34  <TEMP_BUILD>/probe-symbols.txt
+PASS temporary macOS POSIX DB/live-journal permissions; no iOS protection or before-sensitive-bytes claim.
+PASS SQLite S1 macOS semantics / probe-seam exclusion / iOS device and Debug Simulator SDK typechecks. No iOS executable installed or run.
+
+STDERR (compiler provenance):
+swift-driver version: 1.168.4
