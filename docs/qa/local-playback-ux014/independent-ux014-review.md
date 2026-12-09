@@ -1,0 +1,13 @@
+# Independent UX014 focused QA
+
+PASS for frozen exact4 candidate `0a4da076253762027619f64b8a6f5b158541f4d98fb6d92df14ac3865e229791`. Independent provenance4, TypeScript and92-module Vite build pass. Session13299 ran only the new genuine-report playback matrix once, one worker on isolated port4198, and exited0:1 test passed in11.6 seconds. Host harness elapsed11.923 seconds is not phone latency.
+
+Before/after235 source/reference/report inputs match actor and copy, including60 captured runtime files,9 preserved tests and14 report assets. Physical52 package metadata and installed/repository lock version/resolved/integrity pins remain exact. Exact4 changed paths are MatchViewer, provenance metadata/test and the one browser spec. MatchViewer is now the third deliberate adaptation; its immutable original hash `c738f97e9bf7f1264e90e684d0af64acddfa7dbaa6d87e0c8e988e34103aaffa` remains preserved. PlayerGame/CSS adaptations and every other copied game file remain unchanged.
+
+Source review confirms existing play/pause toggles change only playing state and preserve rate; speed changes change only rate and preserve pause. Labels follow playing state. No new state, CSS, Retro child, frame clock, domain or native logic is introduced.
+
+The matrix replays an actual captured native report at375px with a controlled browser clock. It pauses via mobile transport, selects desktop2x/3x/MAX and mobile speed while paused, and confirms score/minute/commentary/player+ball styles remain frozen. It resumes at selected2x, pauses and resumes through the other control, changes rates while playing and reaches the full-time summary. It observes one existing guarded completion effect and unchanged native call list with no unexpected fetches. The controlled clock/fixtures are browser test controls, not installed WK or live native match acceptance.
+
+There were no observed failures and no reruns in this independent scope. QA configuration spreads the unchanged test configuration and overrides only port/baseURL4198 and workers1; no product/test/fixture source was normalized. Authorized local server/browser capability was used without native UI access. No old13 browser, native SDK, Store or engine suites were repeated. No simulator, CUA, installation, launch, current-profile query or mutation occurred. Root retains exclusive watched native actions and the actual WK retest remains open.
+
+Adjacent JSON records exact inventories, commands, outcomes and raw evidence hashes. Portable logs alias absolute workspace paths, remove terminal color escapes and strip trailing horizontal whitespace only; raw logs remain unchanged.
