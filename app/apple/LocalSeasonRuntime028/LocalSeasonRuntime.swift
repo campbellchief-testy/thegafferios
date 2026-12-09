@@ -10,12 +10,18 @@ public enum LocalSeasonRuntime {
     private typealias S=LocalSeasonSupport028
     private static func change(_ world:inout LocalWorldState,_ body:(inout [String:V])throws->Void)throws{var w=world.state.object!;try body(&w);world=try S.world(w)}
     private static func european(_ world:LocalWorldState,_ order:[String])throws->LocalEuropeanCompetitionState{try LocalEuropeanCompetitionState(world:world,competitionOrder:order)}
+    public struct Result { public let state:LocalEuropeanCompetitionState; public let cupOrder:[String] }
+    /// Canonical-reopened input adapter. Explicit-order callers use the overload below.
     public static func complete(state input:LocalEuropeanCompetitionState)throws->LocalEuropeanCompetitionState {
-        if input.world.state["calendar"]?["stage"] == .string("season-complete-v2"){return input}
+        try complete(state:input,cupOrder:LocalDomesticCupState.canonicalInput(world:input.world).cupOrder).state
+    }
+    public static func complete(state input:LocalEuropeanCompetitionState,cupOrder:[String])throws->Result {
+        _ = try LocalDomesticCupState(world:input.world,cupOrder:cupOrder)
+        if input.world.state["calendar"]?["stage"] == .string("season-complete-v2"){return Result(state:input,cupOrder:cupOrder)}
         try S.bounds(input.world.state)
-        var world=input.world,order=input.competitionOrder
+        var world=input.world,order=input.competitionOrder,cups=cupOrder
         try change(&world){w in if w["match_reports"] == nil || w["match_reports"] == .null{w["match_reports"] = .array([])};if w["season_statistics"] == nil || w["season_statistics"] == .null{w["season_statistics"] = .object(["clubs":.array([]),"players":.array([])])}}
-        world=try LocalDomesticCupRuntime.ensureInitialDraws(world:world)
+        let domestic=try LocalDomesticCupRuntime.ensureInitialDraws(state:LocalDomesticCupState(world:world,cupOrder:cups));world=domestic.world;cups=domestic.cupOrder
         let initialized=try LocalEuropeanCompetitionRuntime.initialize(state:european(world,order));world=initialized.world;order=initialized.competitionOrder
         // PHP foreach snapshots the candidate array. Appended fixtures are reached in later traversals only.
         let first=try S.list(world.state["fixtures"])
@@ -25,7 +31,7 @@ public enum LocalSeasonRuntime {
         try change(&world){$0["tables"]=tables}
         for division in try S.list(world.state["divisions"]){let ordered=try S.ordered(S.keys(division["clubs"]),tables:world.state["tables"]);guard let winner=ordered.first,let name=division["name"]?.string else{throw Failure.unsupportedShape};world=try LocalClubSeasonRecords.recordLeagueWinner(world:world,division:name,clubKey:winner)}
         while try pending(world.state["cups"]) {
-            world=try LocalDomesticCupRuntime.advanceCompletedRounds(world:world)
+            let domestic=try LocalDomesticCupRuntime.advanceCompletedRounds(state:LocalDomesticCupState(world:world,cupOrder:cups));world=domestic.world;cups=domestic.cupOrder
             let snapshot=try S.list(world.state["fixtures"])
             for(i,f)in snapshot.enumerated(){guard let goals=f["home_goals"] else{throw Failure.unsupportedShape};if goals != .null || !S.truth(f["knockout"]){continue};guard let name=f["competition"]?.string else{throw Failure.unsupportedShape};let round=try S.int(f["round"]);try play(&world,index:i,fixture:f,stream:"\(name)-\(round)-\(i)",knockout:true,active:true,context:nil,penaltyOverride:true)}
         }
@@ -47,7 +53,7 @@ public enum LocalSeasonRuntime {
         world=try LocalSeasonMovement.prepareSuperLeagueExchange(world:world)
         world=try LocalClubSeasonRecords.recordSeason(world:world)
         try change(&world){w in var calendar=try S.fields(w["calendar"]);calendar["tick"]=S.n(50);calendar["week"]=S.n(52);calendar["stage"] = .string("season-complete-v2");w["calendar"] = .object(calendar)}
-        return try european(world,order)
+        return try Result(state:european(world,order),cupOrder:cups)
     }
     private static func pending(_ value:V?)throws->Bool {
         let rows:[V]
@@ -98,7 +104,13 @@ public enum LocalSeasonRuntime {
         }
         return remaining[0]
     }
+    /// Canonical-reopened input adapter; sorting happens before any refresh appends cups.
     public static func rollover(state input:LocalEuropeanCompetitionState)throws->LocalEuropeanCompetitionState {
+        try rollover(state:input,cupOrder:LocalDomesticCupState.canonicalInput(world:input.world).cupOrder).state
+    }
+    public static func rollover(state input:LocalEuropeanCompetitionState,cupOrder:[String])throws->Result {
+        _ = try LocalDomesticCupState(world:input.world,cupOrder:cupOrder)
+        var cups=cupOrder
         guard ["season-complete-v2","close-season"].contains(input.world.state["calendar"]?["stage"]?.string ?? "") else{throw Failure.seasonNotComplete}
         try S.bounds(input.world.state)
         var world=try LocalSeasonMovement.apply(world:input.world)
@@ -107,7 +119,7 @@ public enum LocalSeasonRuntime {
         var fixtures:[V]=[]
         for d in divisions{guard let name=d["name"]?.string else{throw Failure.unsupportedShape};fixtures += try leagueFixtures(name,keys:S.keys(d["clubs"]),season:season)}
         try change(&world){w in w["fixtures"] = .array(fixtures);w["tables"]=try resetTables(w["tables"])}
-        world=try LocalDomesticCupRuntime.refreshEntryRounds(world:world)
+        let refreshed=try LocalDomesticCupRuntime.refreshEntryRounds(state:LocalDomesticCupState(world:world,cupOrder:cups));world=refreshed.world;cups=refreshed.cupOrder
         try change(&world){w in
             guard var cups=w["cups"]?.object else{throw Failure.unsupportedShape}
             for key in cups.keys{var cup=try S.fields(cups[key]);cup["winner"] = .null;for f in ["current_round","fixture_indexes","byes","rounds"]{cup.removeValue(forKey:f)};cups[key] = .object(cup)}
@@ -117,9 +129,9 @@ public enum LocalSeasonRuntime {
             let base=try S.int(w["base_seed"]);var players=try S.list(w["players"])
             for i in players.indices{var p=try S.fields(players[i]);let key=try S.int(p["player_key"]);var random=SeededRandom.named(baseSeed:Int64(base),stream:"season-\(season)-return-player-\(key)");p["fitness"] = .integer(try random.between(45,235));p["confidence"] = .integer(try random.between(85,180));p["skill"] = .string(LocalWorldPlayers.skill(LocalMatchSkills.observedRating(try S.int(p["ability"]),assessmentSeed:try S.int(p["assessment_seed"]),skillIndex:0,form:try S.int(p["form"]),confidence:try S.int(p["confidence"]))));players[i] = .object(p)};w["players"] = .array(players)
         }
-        world=try LocalDomesticCupRuntime.ensureInitialDraws(world:world)
+        let domestic=try LocalDomesticCupRuntime.ensureInitialDraws(state:LocalDomesticCupState(world:world,cupOrder:cups));world=domestic.world;cups=domestic.cupOrder
         // Source removed the map, so its prior traversal order is no longer applicable.
-        return try LocalEuropeanCompetitionRuntime.initialize(state:european(world,[]))
+        return try Result(state:LocalEuropeanCompetitionRuntime.initialize(state:european(world,[])),cupOrder:cups)
     }
     private static func resetTables(_ input:V?)throws->V {
         func reset(_ value:V)throws->V{let row=try S.fields(value);guard let key=row["club_key"] else{throw Failure.unsupportedShape};var zero=Dictionary(uniqueKeysWithValues:["played","won","drawn","lost","goals_for","goals_against","points"].map{($0,S.n(0))});zero["club_key"]=key;return .object(zero)}

@@ -31,21 +31,10 @@ internal enum M032 {
             for(section,keys)in [("manager",["history","employment_history","transfer_history"]),("board",["expectations"]),("narrative",["expectations"]),("job_search",["approaches"]),("youth",["trialists"])]{for key in keys{if let value=living[section]?[key],value != .null{guard let rows=value.array,rows.allSatisfy({$0.object != nil}) else{throw Failure.unsupportedShape}}}}
         }
     }
-    /// Legacy014/020/028 mutate in sorted cup order. Reject a conflicting supplied sidecar only when reached.
-    static func requireDomesticOrder(_ world:LocalWorldState,_ order:[String])throws {
-        let names=try cupNames(world);guard order.count==Set(order).count,Set(order)==names else{throw Failure.invalidCupOrder}
-        let supported=["FA Cup","League Cup"],effective=order+supported.filter{!names.contains($0)}
-        guard effective==supported else{throw Failure.unsupportedCupTraversalOrder}
-    }
     static func cupNames(_ world:LocalWorldState)throws->Set<String>{Set(try fields(world.state["cups"]).keys)}
     static func validateOrders(_ world:LocalWorldState,cups:[String],plans:[String])throws {
         guard cups.count==Set(cups).count,Set(cups)==(try cupNames(world)) else{throw Failure.invalidCupOrder}
         _=try LocalPlayerDevelopmentPlanState(world:world,planOrder:plans)
-    }
-    static func cupOrder(after world:LocalWorldState,previous:[String])throws->[String]{
-        let actual=try cupNames(world);var order=previous
-        for name in ["FA Cup","League Cup"] where !order.contains(name) && actual.contains(name){order.append(name)}
-        guard Set(order)==actual else{throw Failure.invalidCupOrder};return order
     }
     static func selection(_ value:V)throws->LocalMatchSelection {
         let row=try fields(value),start=try list(row["starting"]).map{try int($0)},bench=try list(row["bench"]).map{try int($0)}

@@ -83,7 +83,11 @@ public enum LocalCPUCompetitionDays {
         return try field(world,"tables",tables)
     }
     public static func completePlayedMatchdays(world input: LocalWorldState,humanClubKey: Int) throws -> LocalWorldState {
-        var world = try LocalDomesticCupRuntime.ensureInitialDraws(world:input)
+        try completePlayedMatchdays(state:LocalDomesticCupState.canonicalInput(world:input),humanClubKey:humanClubKey).world
+    }
+    public static func completePlayedMatchdays(state input: LocalDomesticCupState,humanClubKey: Int) throws -> LocalDomesticCupState {
+        let initialized = try LocalDomesticCupRuntime.ensureInitialDraws(state:input)
+        var world = initialized.world
         let original = try fixtures(world)
         var playedDates: [String] = []
         for fixture in original {
@@ -91,7 +95,7 @@ public enum LocalCPUCompetitionDays {
             let pair = try clubs(fixture)
             if pair.0 == humanClubKey || pair.1 == humanClubKey { playedDates.append(try date(fixture)) }
         }
-        guard let cutoff = playedDates.max(by:{$0.utf8.lexicographicallyPrecedes($1.utf8)}) else { return world }
+        guard let cutoff = playedDates.max(by:{$0.utf8.lexicographicallyPrecedes($1.utf8)}) else { return try LocalDomesticCupState(world:world,cupOrder:initialized.cupOrder) }
         var indexes: [Int] = []
         for (index,fixture) in original.enumerated() {
             if try score(fixture) != .null { continue }
@@ -121,8 +125,8 @@ public enum LocalCPUCompetitionDays {
             world = try LocalCompetitiveRecord.record(world:world,fixtureIndex:index,result:result,rankTables:false)
             world = try field(world,"active_fixture_index",nil)
         }
-        world = try LocalDomesticCupRuntime.advanceCompletedRounds(world:world)
-        return try rank(world)
+        let advanced = try LocalDomesticCupRuntime.advanceCompletedRounds(state:LocalDomesticCupState(world:world,cupOrder:initialized.cupOrder))
+        return try LocalDomesticCupState(world:rank(advanced.world),cupOrder:advanced.cupOrder)
     }
     public static func advanceUnmanagedLeagueWeek(world input: LocalWorldState) throws -> (world:LocalWorldState,date:String?) {
         guard let divisions = input.state["divisions"]?.array else { throw Failure.malformedWorld }

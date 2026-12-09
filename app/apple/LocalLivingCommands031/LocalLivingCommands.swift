@@ -41,7 +41,7 @@ public struct LocalLivingCommandResult {
 
 /// Complete pure LivingCareerService command computation, without transport or persistence admission.
 public enum LocalLivingCommands {
-    public enum Failure: Error, Equatable { case malformedWorld, unsupportedShape, invalidCupOrder, invalidArgument, arithmeticOverflow, unsupportedCupMutationOrder, business(String) }
+    public enum Failure: Error, Equatable { case malformedWorld, unsupportedShape, invalidCupOrder, invalidArgument, arithmeticOverflow, business(String) }
     public static func apply(state input: LocalLivingCommandState, command: LocalLivingCommand, catalogue: LocalCountryCatalogue) throws -> LocalLivingCommandResult {
         try LocalLivingCommandSupport.validate(input.world)
         var career = LocalLivingCareer(world:input.world,catalogue:catalogue)
@@ -64,13 +64,11 @@ public enum LocalLivingCommands {
             guard ["close-season","preseason-weeks"].contains(career.calendar.matchString("stage")) else { throw Failure.business("The pre-season programme is not currently active.") }
             guard career.manager.matchString("status",default:"employed") == "employed" else { throw Failure.business("Only an employed manager can advance the club close season.") }
             if career.calendar["stage"] == .string("close-season") {
-                // Pending033: reached028/014 currently mutates cups in canonical order only. Do not silently execute a reversed source order.
-                guard cupOrder == cupOrder.sorted(by:{$0.utf8.lexicographicallyPrecedes($1.utf8)}) else { throw Failure.unsupportedCupMutationOrder }
                 let annual = try LocalLivingAnnualLifecycle.advanceSeason(state:LocalEuropeanCompetitionState(world:career.snapshot(),competitionOrder:competitionOrder),cupOrder:cupOrder,catalogue:catalogue)
                 career = LocalLivingCareer(world:annual.world,catalogue:catalogue); try career.processExpiredContracts()
-                let rolled = try LocalSeasonRuntime.rollover(state:LocalEuropeanCompetitionState(world:career.snapshot(),competitionOrder:annual.competitionOrder))
-                career = LocalLivingCareer(world:rolled.world,catalogue:catalogue); competitionOrder = rolled.competitionOrder
-                cupOrder = try LocalLivingCommandSupport.refreshedCupOrder(world:rolled.world,previous:cupOrder)
+                let rolled = try LocalSeasonRuntime.rollover(state:LocalEuropeanCompetitionState(world:career.snapshot(),competitionOrder:annual.competitionOrder),cupOrder:cupOrder)
+                career = LocalLivingCareer(world:rolled.state.world,catalogue:catalogue); competitionOrder = rolled.state.competitionOrder
+                cupOrder = rolled.cupOrder
                 metadataSeason = career.season; metadataWeek = 1
             }
             var world = try career.snapshot(); _ = try LocalWeeklyEconomy.processWeeklyTick(world:&world)

@@ -3,8 +3,8 @@ import Foundation
 /// Full source match world/report computation. Persistence, receipts and idempotent admission are separate.
 public enum LocalManagedMatchComputation {
     public enum Failure:Error,Equatable {
-        case missingFixture,completedFixture,interactiveFixtureRequired,malformedWorld,unsupportedShape,unsupportedDate,invalidCupOrder,unsupportedCupTraversalOrder,arithmeticOverflow
-        public var message:String{switch self{case .missingFixture:return "The selected fixture does not exist.";case .completedFixture:return "This fixture has already been completed.";case .interactiveFixtureRequired:return "Only your club fixtures can be played interactively.";case .unsupportedCupTraversalOrder:return "The reached cup mutation requires the currently supported FA Cup then League Cup traversal order.";default:return "Unsupported local match computation input."}}
+        case missingFixture,completedFixture,interactiveFixtureRequired,malformedWorld,unsupportedShape,unsupportedDate,invalidCupOrder,arithmeticOverflow
+        public var message:String{switch self{case .missingFixture:return "The selected fixture does not exist.";case .completedFixture:return "This fixture has already been completed.";case .interactiveFixtureRequired:return "Only your club fixtures can be played interactively.";default:return "Unsupported local match computation input."}}
     }
     public struct CareerMetadata:Equatable {public let gameWeek:Int;public let season:Int?}
     public struct Result {
@@ -20,8 +20,7 @@ public enum LocalManagedMatchComputation {
     public static func play(state input:LocalEuropeanCompetitionState,cupOrder inputCups:[String],planOrder inputPlans:[String],fixtureIndex:Int,selection supplied:LocalMatchSelection,mode:LocalPlaybackMode,catalogue:LocalCountryCatalogue)throws->Result {
         try M032.validate(input.world);try M032.validateOrders(input.world,cups:inputCups,plans:inputPlans)
         var world=try M032.compactHistory(input.world),cups=inputCups,plans=inputPlans,europe=input.competitionOrder
-        try M032.requireDomesticOrder(world,cups)
-        world=try LocalDomesticCupRuntime.ensureInitialDraws(world:world);cups=try M032.cupOrder(after:world,previous:cups)
+        let domestic=try LocalDomesticCupRuntime.ensureInitialDraws(state:LocalDomesticCupState(world:world,cupOrder:cups));world=domestic.world;cups=domestic.cupOrder
         let initialized=try LocalEuropeanCompetitionRuntime.initialize(state:LocalEuropeanCompetitionState(world:world,competitionOrder:europe));world=initialized.world;europe=initialized.competitionOrder
         let friendly=fixtureIndex<0,fixture:LocalJSONValue
         if friendly{guard let f=try M032.friendly(world,fixtureIndex) else{throw Failure.missingFixture};fixture=f}
@@ -69,9 +68,8 @@ public enum LocalManagedMatchComputation {
         } else {
             try M032.change(&world){w in var fixtures=try M032.list(w["fixtures"]),f=try M032.fields(fixtures[fixtureIndex]);f["home_goals"]=result["home_goals"];f["away_goals"]=result["away_goals"];if LocalSeasonSupport028.truth(fixture["knockout"]) || twoLeg != nil && result["penalties"] != .null{f["winner_club_key"]=try M032.knockoutWinner(fixture,.object(result))};fixtures[fixtureIndex] = .object(f);w["fixtures"] = .array(fixtures)}
             world=try LocalCompetitiveRecord.record(world:world,fixtureIndex:fixtureIndex,result:.object(result),rankTables:false)
-            try M032.requireDomesticOrder(world,cups)
-            world=try LocalCPUCompetitionDays.completePlayedMatchdays(world:world,humanClubKey:human)
-            world=try LocalDomesticCupRuntime.advanceCompletedRounds(world:world);cups=try M032.cupOrder(after:world,previous:cups)
+            let cpu=try LocalCPUCompetitionDays.completePlayedMatchdays(state:LocalDomesticCupState(world:world,cupOrder:cups),humanClubKey:human);world=cpu.world;cups=cpu.cupOrder
+            let domestic=try LocalDomesticCupRuntime.advanceCompletedRounds(state:LocalDomesticCupState(world:world,cupOrder:cups));world=domestic.world;cups=domestic.cupOrder
             let advanced=try LocalEuropeanCompetitionRuntime.advanceCompletedStages(state:LocalEuropeanCompetitionState(world:world,competitionOrder:europe));world=advanced.world;europe=advanced.competitionOrder
             let hg=try M032.int(result["home_goals"]),ag=try M032.int(result["away_goals"]),won=home==human && hg>ag || away==human && ag>hg
             world=try LocalAIManagerAssessment.assess(world:world,catalogue:catalogue,date:fixture["date"]!.string!,preferredClubKey:won ? (home==human ? away:home):nil)
@@ -88,14 +86,12 @@ public enum LocalManagedMatchComputation {
         var finance:LocalJSONValue = .null,seasonReview:LocalJSONValue = .null,careerSeason:Int?
         if completes {
             finance=try LocalWeeklyEconomy.processWeeklyTick(world:&world)
-            try M032.requireDomesticOrder(world,cups)
-            let completed=try LocalSeasonRuntime.complete(state:LocalEuropeanCompetitionState(world:world,competitionOrder:europe));world=completed.world;europe=completed.competitionOrder
+            let completed=try LocalSeasonRuntime.complete(state:LocalEuropeanCompetitionState(world:world,competitionOrder:europe),cupOrder:cups);world=completed.state.world;europe=completed.state.competitionOrder;cups=completed.cupOrder
             let annual=try LocalLivingAnnualLifecycle.advanceSeason(state:LocalEuropeanCompetitionState(world:world,competitionOrder:europe),cupOrder:cups,catalogue:catalogue);world=annual.world;europe=annual.competitionOrder
             if let last=world.state["living"]?["manager"]?["history"]?.array?.last,let value=last.object{var review=value;review.removeValue(forKey:"board_grace_matches");review["next_season"]=M032.n(try M032.add(M032.int(world.state["calendar"]?["season"]),1));review["transfer_budget_minor_units"]=world.state["economy"]?["transfer_budget_minor_units"];review["wage_budget_minor_units"]=world.state["economy"]?["wage_budget_minor_units"];seasonReview = .object(review)}
             finance=try M032.seasonFinance(finance,world)
             living=LocalLivingCareer(world:world,catalogue:catalogue);try living.processExpiredContracts();world=try living.snapshot()
-            try M032.requireDomesticOrder(world,cups)
-            let rolled=try LocalSeasonRuntime.rollover(state:LocalEuropeanCompetitionState(world:world,competitionOrder:europe));world=rolled.world;europe=rolled.competitionOrder;cups=try M032.cupOrder(after:world,previous:cups)
+            let rolled=try LocalSeasonRuntime.rollover(state:LocalEuropeanCompetitionState(world:world,competitionOrder:europe),cupOrder:cups);world=rolled.state.world;europe=rolled.state.competitionOrder;cups=rolled.cupOrder
             if var review=seasonReview.object{review["movements"]=world.state["last_season_movement"]?["divisions"] ?? .array([]);seasonReview = .object(review)}
             careerSeason=try M032.int(world.state["calendar"]?["season"])
         } else {

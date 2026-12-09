@@ -1,22 +1,62 @@
 import Foundation
 
+/// Cup traversal order is source state, independent of dictionary storage order.
+public struct LocalDomesticCupState {
+    public let world: LocalWorldState
+    public let cupOrder: [String]
+    public init(world: LocalWorldState, cupOrder: [String]) throws {
+        let value = world.state["cups"], keys: Set<String>
+        if value == nil || value == .null { keys = [] }
+        else if let rows = value?.object { keys = Set(rows.keys) }
+        else if let rows = value?.array {
+            let natural = rows.indices.map(String.init)
+            guard cupOrder == natural else { throw LocalDomesticCupRuntime.Failure.invalidCupOrder }
+            keys = Set(natural)
+        } else { throw LocalDomesticCupRuntime.Failure.malformedWorld }
+        guard cupOrder.count == Set(cupOrder).count, Set(cupOrder) == keys else { throw LocalDomesticCupRuntime.Failure.invalidCupOrder }
+        self.world = world; self.cupOrder = cupOrder
+    }
+    /// Adapter for canonical-reopened INPUT only; never reconstruct raw order after mutation.
+    public static func canonicalInput(world: LocalWorldState) throws -> Self {
+        let order: [String]
+        if let rows = world.state["cups"]?.object { order = rows.keys.sorted { $0.utf8.lexicographicallyPrecedes($1.utf8) } }
+        else if let rows = world.state["cups"]?.array { order = rows.indices.map(String.init) }
+        else { order = [] }
+        return try Self(world:world,cupOrder:order)
+    }
+}
+
 /// Pure port of PHP3bb CupScheduler. No match simulation or account/clock/weekly authority.
 public enum LocalDomesticCupRuntime {
-    public enum Failure: Error { case malformedWorld, malformedFixture, unsupportedCompetition }
+    public enum Failure: Error { case malformedWorld, malformedFixture, unsupportedCompetition, invalidCupOrder }
     private typealias S = LocalDomesticCupSupport
     private static let dates = [
         "FA Cup":["10-14","11-04","12-02","12-23","01-13","02-10","03-06"],
         "League Cup":["08-12","08-19","09-09","09-30","10-21","11-11","11-25"]
     ]
     public static func refreshEntryRounds(world: LocalWorldState) throws -> LocalWorldState {
-        var work = try S(world); try refresh(&work); return try work.world()
+        try refreshEntryRounds(state:LocalDomesticCupState.canonicalInput(world:world)).world
     }
     public static func ensureInitialDraws(world: LocalWorldState) throws -> LocalWorldState {
-        var work = try S(world); try ensure(&work); return try work.world()
+        try ensureInitialDraws(state:LocalDomesticCupState.canonicalInput(world:world)).world
     }
     public static func advanceCompletedRounds(world: LocalWorldState) throws -> LocalWorldState {
-        var work = try S(world); try ensure(&work)
-        for name in try S.object(work.state["cups"]).keys.sorted(by:{ $0.utf8.lexicographicallyPrecedes($1.utf8) }) {
+        try advanceCompletedRounds(state:LocalDomesticCupState.canonicalInput(world:world)).world
+    }
+    public static func refreshEntryRounds(state: LocalDomesticCupState) throws -> LocalDomesticCupState {
+        var work = try S(state.world), order = state.cupOrder
+        try refresh(&work,&order)
+        return try LocalDomesticCupState(world:work.world(),cupOrder:order)
+    }
+    public static func ensureInitialDraws(state: LocalDomesticCupState) throws -> LocalDomesticCupState {
+        var work = try S(state.world), order = state.cupOrder
+        try ensure(&work,&order)
+        return try LocalDomesticCupState(world:work.world(),cupOrder:order)
+    }
+    public static func advanceCompletedRounds(state: LocalDomesticCupState) throws -> LocalDomesticCupState {
+        var work = try S(state.world), order = state.cupOrder
+        try ensure(&work,&order)
+        for name in order {
             var cup = try work.cup(name)
             let indexes = try S.integers(cup["fixture_indexes"])
             if cup["winner"] != nil && cup["winner"] != .null || indexes.isEmpty { continue }
@@ -31,7 +71,7 @@ public enum LocalDomesticCupRuntime {
             }
             try schedule(&work,name,try S.integer(cup["current_round"])+1,participants,[])
         }
-        return try work.world()
+        return try LocalDomesticCupState(world:work.world(),cupOrder:order)
     }
     public static func isFinal(fixture: LocalJSONValue) throws -> Bool {
         guard let fields = fixture.object else { throw Failure.malformedFixture }
@@ -50,7 +90,7 @@ public enum LocalDomesticCupRuntime {
         let work = try S(world)
         return try (1...rounds.count).map { .object(["round":.integer(Int64($0)),"date":.string(try date(work,competition,Int64($0)))]) }
     }
-    private static func refresh(_ work: inout S) throws {
+    private static func refresh(_ work: inout S, _ order: inout [String]) throws {
         var divisions: [String:[Int64]] = [:]
         for division in try S.values(work.state["divisions"]) {
             guard let name = division["name"]?.string else { throw Failure.malformedWorld }
@@ -66,7 +106,13 @@ public enum LocalDomesticCupRuntime {
         let premier = divisions["Premier League"] ?? []
         let entries = ["FA Cup":[nonleague,divisions["League Two"] ?? [],divisions["League One"] ?? [],divisions["Championship"] ?? [],S.unique(premier+englishEuro)],"League Cup":[divisions["League Two"] ?? [],divisions["League One"] ?? [],divisions["Championship"] ?? [],premier]]
         for name in ["FA Cup","League Cup"] {
-            var cups = try S.object(work.state["cups"])
+            let value = work.state["cups"]
+            var cups: [String:LocalJSONValue]
+            if value == nil || value == .null { cups = [:] }
+            else if let rows = value?.object { cups = rows }
+            else if let rows = value?.array { cups = Dictionary(uniqueKeysWithValues:rows.enumerated().map { (String($0.offset),$0.element) }) }
+            else { throw Failure.malformedWorld }
+            if !order.contains(name) { order.append(name) }
             var cup = try S.object(cups[name] ?? .array([]))
             cup["entry_rounds"] = .array(entries[name]!.map { S.array($0) }); cups[name] = .object(cup); work.state["cups"] = .object(cups)
         }
@@ -85,9 +131,9 @@ public enum LocalDomesticCupRuntime {
         while remaining>1 { remaining = (remaining+1)/2;rounds += 1 }
         return (Int64(roundDates.count-rounds+1),participants,Array(participants.prefix(playingCount)),Array(participants.dropFirst(playingCount)))
     }
-    private static func ensure(_ work: inout S) throws {
-        try refresh(&work)
-        for name in try S.object(work.state["cups"]).keys.sorted(by:{ $0.utf8.lexicographicallyPrecedes($1.utf8) }) {
+    private static func ensure(_ work: inout S, _ order: inout [String]) throws {
+        try refresh(&work,&order)
+        for name in order {
             let cup = try work.cup(name)
             if cup["fixture_indexes"] != nil && cup["fixture_indexes"] != .null {
                 try repairOpening(&work,name); try repairFinal(&work,name); try repairDates(&work,name)
