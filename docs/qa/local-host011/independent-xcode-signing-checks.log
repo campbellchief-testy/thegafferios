@@ -1,0 +1,49 @@
+=== initial-object-name-assumption.log ===
+Traceback (most recent call last):
+  File "<workspace>/work/local-host011/xcode-signing-functional-qa/audit.py", line 43, in <module>
+    f=intermediate/'Objects-normal'/arch/'TheGaffer.SwiftFileList';paths={str(pathlib.Path(x.strip().strip('"')).resolve()) for x in f.read_text().splitlines()};assert paths==expected_swift;lists[arch]={'path':str(f),'sha256':sha(f),'sources':len(paths)};assert (intermediate/'Objects-normal'/arch/'LocalGameFilePrimitives.o').is_file()
+                                                                                                                                                                                                                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+AssertionError
+
+=== initial-empty-dict-display-assumption.log ===
+Traceback (most recent call last):
+  File "<workspace>/work/local-host011/xcode-signing-functional-qa/audit.py", line 47, in <module>
+    assert 'Signature=adhoc' in commands['directory']['output'] and 'TeamIdentifier=not set' in commands['directory']['output'];assert commands['ordinary-entitlements']['stdout_bytes']==0
+                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+=== execution.log ===
+PASS bundle30/source260/header76/Swift74+C1 botharch/Web21/rules/generated5/XML+DER/signature26seal/prior29+30; no runtime actions
+
+=== strict.log ===
+<xcode-signed-app>: valid on disk
+<xcode-signed-app>: satisfies its Designated Requirement
+
+=== directory.log ===
+Executable=<xcode-signed-app>/TheGaffer
+Identifier=uk.co.thegafferfootballgame.preview
+Format=app bundle with Mach-O universal (x86_64 arm64)
+CodeDirectory v=20400 size=444 flags=0x2(adhoc) hashes=3+7 location=embedded
+VersionPlatform=7
+VersionMin=1114112
+VersionSDK=1769472
+Hash type=sha256 size=32
+CandidateCDHash sha256=fcb70487ff36bdbb9908666deb5e5dcb6fe76057
+CandidateCDHashFull sha256=fcb70487ff36bdbb9908666deb5e5dcb6fe7605700bb0d2ff0a86e6650f1c47a
+Hash choices=sha256
+CMSDigest=fcb70487ff36bdbb9908666deb5e5dcb6fe7605700bb0d2ff0a86e6650f1c47a
+CMSDigestType=2
+Executable Segment base=0
+Executable Segment limit=16384
+Executable Segment flags=0x1
+Page size=16384
+CDHash=fcb70487ff36bdbb9908666deb5e5dcb6fe76057
+Signature=adhoc
+Info.plist entries=24
+TeamIdentifier=not set
+Sealed Resources version=2 rules=10 files=26
+Internal requirements count=0 size=12
+
+=== ordinary-entitlements.log ===
+[Dict]
+Executable=<xcode-signed-app>/TheGaffer
