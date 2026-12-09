@@ -120,7 +120,7 @@ public enum LocalWeeklyEconomy {
         let owned = Dictionary(uniqueKeysWithValues:state.players.filter { $0.matchInt("club_key") == state.human && $0.matchInt("age") >= 18 }.map { ($0.matchInt("player_key"),$0) })
         state.economy["incoming_offers"] = .array((state.economy["incoming_offers"]?.array ?? []).filter { value in let offer = value.object!; guard offer.matchString("status",default:"pending") == "pending", let player = owned[offer.matchInt("player_key",default:-1)], state.clubs.indices.contains(offer.matchInt("club_key",default:-1)) else { return false }; return LocalTransferPricing.willConsider(state,player:player,buyer:offer.matchInt("club_key")) })
     }
-    private static func tick(_ state: inout LocalEconomyState) throws {
+    internal static func tick(_ state: inout LocalEconomyState) throws {
         state.economy["market_tick"] = .integer(Int64(state.tick+1))
         for index in state.players.indices {
             var p = state.players[index], c = p["contract"]!.object!
@@ -145,7 +145,7 @@ public enum LocalWeeklyEconomy {
         if (state.economy["incoming_offers"]?.array?.count ?? 0) < 10, let offer = try LocalIncomingTransferInterest.generate(&state) { var rows = state.economy["incoming_offers"]!.array!; rows.append(.object(offer)); state.economy["incoming_offers"] = .array(rows) }
         try enforceOverdraft(&state)
     }
-    private static func enforceWages(_ state: inout LocalEconomyState, payroll: Int) throws {
+    internal static func enforceWages(_ state: inout LocalEconomyState, payroll: Int) throws {
         var review = state.economy["budget_review"]?.object ?? [:]
         let overage = max(0,payroll-state.economy.matchInt("wage_budget_minor_units"))
         review["weekly_payroll_minor_units"] = .integer(Int64(payroll)); review["wage_overage_minor_units"] = .integer(Int64(overage))
