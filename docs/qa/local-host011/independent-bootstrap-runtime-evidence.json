@@ -1,0 +1,349 @@
+{
+  "result": "PASS targeted bootstrap runtime artifact and preservation audit",
+  "candidate_manifest_sha256": "3c264b9ca64350a3e9e37b00e900ba52054f0a4e17608dd782249b26a9451da8",
+  "bundle30": {
+    "TheGaffer": {
+      "sha256": "f06208eb950442c518b182ebe3105242f7bccf5c5093fc4f023b89254a386fd4",
+      "bytes": 124032
+    },
+    "__preview.dylib": {
+      "sha256": "9e8e3fb7caab0e7b74afb1c316ce86acaa674489ba552dfb2b2833f29ba570d8",
+      "bytes": 83952
+    },
+    "next-world-v1.json": {
+      "sha256": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d",
+      "bytes": 1287434
+    },
+    "LocalRules-v1.json": {
+      "sha256": "7a5074c4043c2452bf155299aa44125a44f157385e0b52f66448da7deb36a075",
+      "bytes": 9752
+    },
+    "countries-v1.json": {
+      "sha256": "4ef4425fdc1ffe09860135f4ffc0eb0a3cb9e51c684ae8a65be1d585cf644ad2",
+      "bytes": 13634
+    },
+    "TheGaffer.debug.dylib": {
+      "sha256": "ca24766cbb4813b949bfb80c6b3374048c79916c35e1dfe75b78e69212b0d6dd",
+      "bytes": 9445824
+    },
+    "Info.plist": {
+      "sha256": "61f490822485fd884ab35903ee55f69aa0d2ed879ae7d55f904f9089dd4c3a9c",
+      "bytes": 964
+    },
+    "PkgInfo": {
+      "sha256": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0",
+      "bytes": 8
+    },
+    "_CodeSignature/CodeResources": {
+      "sha256": "5542e68467db8f72110a7f41472cec7d6acea571c26c53c594fe3b6cc5d8096e",
+      "bytes": 8247
+    },
+    "Web/index.html": {
+      "sha256": "e03b912443b65998a2066e63e6f629df324a991ecc279aaa46fc87cfa68f6a26",
+      "bytes": 475
+    },
+    "Web/assets/small-day-yBB_i-Hf.js": {
+      "sha256": "5e4ac4c6920f7e6f3555e7406bee09c9bd73b424f2a46b59f0eadfb10dba0bd0",
+      "bytes": 245109
+    },
+    "Web/assets/PlayerGame-u4JiAEOq.js": {
+      "sha256": "432a961fff72f2e45c76914171b6c8d22e48632d96aff1a1e878038b4faeddcf",
+      "bytes": 329937
+    },
+    "Web/assets/DevelopmentPreview-qAeDYIKw.js": {
+      "sha256": "49634fbf44e24ecf966fc7d3e0b2ab88395b1760a78d08191dd1e1a35b9feeae",
+      "bytes": 8840
+    },
+    "Web/assets/seed-21-AAIm4L0h.js": {
+      "sha256": "4625057c59a94d124a010adba360faa5f48a5f11abb6673f8ceccc58b7c1baea",
+      "bytes": 335981
+    },
+    "Web/assets/MatchViewer-BQX_Yfab.css": {
+      "sha256": "4342bd1943bf530379367f614d88b6366f37b72487354ca82f8935f8078508a3",
+      "bytes": 51064
+    },
+    "Web/assets/index-opCpOwdR.js": {
+      "sha256": "df01d6bb23382cbcfdb349001e1776c04ec0c09fab46f08399cb8a15a418f653",
+      "bytes": 245035
+    },
+    "Web/assets/small-night-D5KvqrIn.js": {
+      "sha256": "197781011cbbaca0484a77c5ce0e1bd187b54f29f708fb2480b4c3363626240f",
+      "bytes": 245109
+    },
+    "Web/assets/seed-33-kONqYT-2.js": {
+      "sha256": "25064fa94aa850e971db58200b185868a387fa675b053d1ca5f17f2c7fd32c8b",
+      "bytes": 319848
+    },
+    "Web/assets/generated-kit-fallback-DyVk4gxn.js": {
+      "sha256": "124e4ce8f99d01b9d292a309264b4a59012395c7118145feb63bc82467fbb5d9",
+      "bytes": 256351
+    },
+    "Web/assets/MatchViewer-g9kSP3jj.js": {
+      "sha256": "8a1cf54f38be794776286a55c778761551de288fe702e350efe377023839a196",
+      "bytes": 63616
+    },
+    "Web/assets/index-UNl0YqNc.css": {
+      "sha256": "44b4a8e66a054c86e2ada7b028ba715de850ff7539621588bbe6f300a137dd31",
+      "bytes": 87530
+    },
+    "Web/assets/seed-43-DtOzSCqj.js": {
+      "sha256": "75fee4cb509b1e0c1b670a592b10a15c4735d824f7327a808772db84efa3d545",
+      "bytes": 395847
+    },
+    "Web/assets/seed-36896-CSLg4q8J.js": {
+      "sha256": "39811a432033fab366b0448b787de78fd53e1d42dd4981071fe33f2f8ad35162",
+      "bytes": 256342
+    },
+    "Web/assets/compact-legacy-CvZUgVJT.js": {
+      "sha256": "716c792b18771a79fd3c823244fa8461434e1d6541af5637f2953999000c4e49",
+      "bytes": 27742
+    },
+    "Web/assets/medium-night-B87UfJqO.js": {
+      "sha256": "402ec5b9a46628e68ec9319a61ce2a0f57a23b8dd291432a06b916d66927e4ca",
+      "bytes": 243694
+    },
+    "Web/assets/seed-5-D4JoX0RY.js": {
+      "sha256": "fa517a5109f0dcc3f8779945cff9b27e71a8fe5415d05d74cf58f451c812a38a",
+      "bytes": 242067
+    },
+    "Web/assets/medium-day-BORZLesx.js": {
+      "sha256": "53f6a92ac927bad7a70979578c52ea243eea01600228cc60c2f2d5d3809edad4",
+      "bytes": 243694
+    },
+    "Web/assets/large-day-clash-C0dcdi8o.js": {
+      "sha256": "3b1806b918c477f4e4510259ee92710a0e3bdad3315800e0dec0d91d6fec9328",
+      "bytes": 244852
+    },
+    "Web/assets/seed-2-Czinbofx.js": {
+      "sha256": "18bfdd20d081439ff33e823cc7584dce78cd0a4de5d5b75bac9fb266561dd4ce",
+      "bytes": 244190
+    },
+    "Web/assets/seed-1-CNoEzukv.js": {
+      "sha256": "824cf78ed6f9d3a250c447bce2a270b2e3f56d7c3f8a5bfdaaa724a23602dff7",
+      "bytes": 335001
+    }
+  },
+  "source241_actor_copy_pins": true,
+  "changed_native_rule_source_only": [
+    "app/apple/TheGaffer/LocalGameWebBridge.swift"
+  ],
+  "source_commit_exact4_verified": "67e27be06314db1210d65eadaa6cb64981c06f27",
+  "source_header76_pins": true,
+  "compiled_closure": {
+    "Swift": 74,
+    "C": 1,
+    "architectures": [
+      "arm64",
+      "x86_64"
+    ],
+    "actual_SwiftFileLists": {
+      "arm64": {
+        "path": "work/local-host011/bootstrap-fix/runtime-build/derived-data/Build/Intermediates.noindex/TheGaffer.build/Debug-iphonesimulator/TheGaffer.build/Objects-normal/arm64/TheGaffer.SwiftFileList",
+        "sha256": "44fe6513b80777d9c43e3fa69a371be9cd93ea50fca2c1d11923e7691946fa49",
+        "sources": 74
+      },
+      "x86_64": {
+        "path": "work/local-host011/bootstrap-fix/runtime-build/derived-data/Build/Intermediates.noindex/TheGaffer.build/Debug-iphonesimulator/TheGaffer.build/Objects-normal/x86_64/TheGaffer.SwiftFileList",
+        "sha256": "44fe6513b80777d9c43e3fa69a371be9cd93ea50fca2c1d11923e7691946fa49",
+        "sources": 74
+      }
+    },
+    "both_C_objects_present": true
+  },
+  "Web21_resources_Info_exact_prior": true,
+  "rule_binding": "b272ef3938e11ca2723792b9efdfaa05a14e8fefd84ce50edf55a792cf43d0bc",
+  "binary_entitlement_sections": {
+    "TheGaffer": {
+      "x86_64": {
+        "__entitlements": {
+          "bytes": 378,
+          "sha256": "a03e2e85e8d38e9f5c769d90571857db73bffe83d196e9097904a3637099a19e",
+          "exact_generated_file": true,
+          "plist": {
+            "application-identifier": "FAKETEAMID.uk.co.thegafferfootballgame.preview",
+            "com.apple.developer.applesignin": [
+              "Default"
+            ]
+          }
+        },
+        "__ents_der": {
+          "bytes": 127,
+          "sha256": "e63314c0ca1f5c8b52f96964a54ef514e3eeb277cb9b4b2739ca0f2f16637154",
+          "exact_generated_file": true
+        }
+      },
+      "arm64": {
+        "__entitlements": {
+          "bytes": 378,
+          "sha256": "a03e2e85e8d38e9f5c769d90571857db73bffe83d196e9097904a3637099a19e",
+          "exact_generated_file": true,
+          "plist": {
+            "application-identifier": "FAKETEAMID.uk.co.thegafferfootballgame.preview",
+            "com.apple.developer.applesignin": [
+              "Default"
+            ]
+          }
+        },
+        "__ents_der": {
+          "bytes": 127,
+          "sha256": "e63314c0ca1f5c8b52f96964a54ef514e3eeb277cb9b4b2739ca0f2f16637154",
+          "exact_generated_file": true
+        }
+      }
+    },
+    "TheGaffer.debug.dylib": {
+      "x86_64": {},
+      "arm64": {}
+    },
+    "__preview.dylib": {
+      "x86_64": {
+        "__entitlements": {
+          "bytes": 378,
+          "sha256": "a03e2e85e8d38e9f5c769d90571857db73bffe83d196e9097904a3637099a19e",
+          "exact_generated_file": true,
+          "plist": {
+            "application-identifier": "FAKETEAMID.uk.co.thegafferfootballgame.preview",
+            "com.apple.developer.applesignin": [
+              "Default"
+            ]
+          }
+        },
+        "__ents_der": {
+          "bytes": 127,
+          "sha256": "e63314c0ca1f5c8b52f96964a54ef514e3eeb277cb9b4b2739ca0f2f16637154",
+          "exact_generated_file": true
+        }
+      },
+      "arm64": {
+        "__entitlements": {
+          "bytes": 378,
+          "sha256": "a03e2e85e8d38e9f5c769d90571857db73bffe83d196e9097904a3637099a19e",
+          "exact_generated_file": true,
+          "plist": {
+            "application-identifier": "FAKETEAMID.uk.co.thegafferfootballgame.preview",
+            "com.apple.developer.applesignin": [
+              "Default"
+            ]
+          }
+        },
+        "__ents_der": {
+          "bytes": 127,
+          "sha256": "e63314c0ca1f5c8b52f96964a54ef514e3eeb277cb9b4b2739ca0f2f16637154",
+          "exact_generated_file": true
+        }
+      }
+    }
+  },
+  "generated4_files_pinned": {
+    "TheGaffer.app-Simulated.xcent": {
+      "path": "<workspace>/work/local-host011/bootstrap-fix/runtime-build/derived-data/Build/Intermediates.noindex/TheGaffer.build/Debug-iphonesimulator/TheGaffer.build/TheGaffer.app-Simulated.xcent",
+      "sha256": "a03e2e85e8d38e9f5c769d90571857db73bffe83d196e9097904a3637099a19e",
+      "bytes": 378,
+      "plist": {
+        "application-identifier": "FAKETEAMID.uk.co.thegafferfootballgame.preview",
+        "com.apple.developer.applesignin": [
+          "Default"
+        ]
+      }
+    },
+    "TheGaffer.app-Simulated.xcent.der": {
+      "path": "<workspace>/work/local-host011/bootstrap-fix/runtime-build/derived-data/Build/Intermediates.noindex/TheGaffer.build/Debug-iphonesimulator/TheGaffer.build/TheGaffer.app-Simulated.xcent.der",
+      "sha256": "e63314c0ca1f5c8b52f96964a54ef514e3eeb277cb9b4b2739ca0f2f16637154",
+      "bytes": 127
+    },
+    "TheGaffer.app.xcent": {
+      "path": "<workspace>/work/local-host011/bootstrap-fix/runtime-build/derived-data/Build/Intermediates.noindex/TheGaffer.build/Debug-iphonesimulator/TheGaffer.build/TheGaffer.app.xcent",
+      "sha256": "97704a8960b4facceef54397a08fb5d0a456247c3627359215aa2a27df22656c",
+      "bytes": 181,
+      "plist": {}
+    },
+    "TheGaffer.app.xcent.der": {
+      "path": "<workspace>/work/local-host011/bootstrap-fix/runtime-build/derived-data/Build/Intermediates.noindex/TheGaffer.build/Debug-iphonesimulator/TheGaffer.build/TheGaffer.app.xcent.der",
+      "sha256": "c1538f39ae475ae54f738a7a3ae1dd6853e8f1dd7300a1caac5b094eec6e9f2b",
+      "bytes": 7
+    }
+  },
+  "actual_Xcode_packaging_and_link_provenance": {
+    "build_session": 73355,
+    "author_build_exit": 0,
+    "log_sha256": "4baefc417cebd7a173f9f52f43c49445e2d090920a274809ffd2b1d62f2e119d",
+    "four_link_commands_two_per_arch": true,
+    "base_injection": true,
+    "no_manual_team_profile_entitlement_override": true
+  },
+  "settings": "Prior resolved Xcode settings retained; actual73355 command+environment independently verifies signingYES/requiredYES/baseinjectYES/noTeam/identity-; no settings-query rerun",
+  "codesign": {
+    "strict": {
+      "exit": 0,
+      "stdout_bytes": 0,
+      "output": "<xcode-signed-app>: valid on disk\n<xcode-signed-app>: satisfies its Designated Requirement\n"
+    },
+    "directory": {
+      "exit": 0,
+      "stdout_bytes": 0,
+      "output": "Executable=<xcode-signed-app>/TheGaffer\nIdentifier=uk.co.thegafferfootballgame.preview\nFormat=app bundle with Mach-O universal (x86_64 arm64)\nCodeDirectory v=20400 size=444 flags=0x2(adhoc) hashes=3+7 location=embedded\nVersionPlatform=7\nVersionMin=1114112\nVersionSDK=1769472\nHash type=sha256 size=32\nCandidateCDHash sha256=8fba0757f13a841bf7e7677e60581a911a8cdf63\nCandidateCDHashFull sha256=8fba0757f13a841bf7e7677e60581a911a8cdf638d115badd749318ca96f6d8a\nHash choices=sha256\nCMSDigest=8fba0757f13a841bf7e7677e60581a911a8cdf638d115badd749318ca96f6d8a\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=16384\nExecutable Segment flags=0x1\nPage size=16384\nCDHash=8fba0757f13a841bf7e7677e60581a911a8cdf63\nSignature=adhoc\nInfo.plist entries=24\nTeamIdentifier=not set\nSealed Resources version=2 rules=10 files=26\nInternal requirements count=0 size=12\n"
+    },
+    "ordinary-entitlements": {
+      "exit": 0,
+      "stdout_bytes": 7,
+      "output": "[Dict]\nExecutable=<xcode-signed-app>/TheGaffer\n"
+    }
+  },
+  "resource_seal26": true,
+  "prior_unsigned29_fulladhoc30_unchanged": true,
+  "history": "Prior unsigned29 and fulladhoc30 launches each had attributed -34018; no new launch here and no startup-fix claim.",
+  "limits": "Read-only artifact/preservation checks only; no build/test/install/launch/CUA/profile mutation. Root retains exclusive UI. No startup efficacy, gameplay, real Apple/provider/Keychain or device-protection acceptance.",
+  "original260_graph_with_approved4_override_exact": true,
+  "rule_changed_source_only": "app/apple/TheGaffer/LocalGameWebBridge.swift",
+  "preservation_independent_hash_checks": {
+    "historical157": {
+      "exact_hashes_and_sizes": true,
+      "file_count": 157,
+      "inventory_workspace_path": "work/local-host011/runtime-preservation/before-install-inventory.json",
+      "inventory_sha256": "e44618ad2df245aedfc97fa72664d8491fac7b59a1bc99cf69c74ad04c8733b7"
+    },
+    "current_profile": {
+      "exact_hashes_and_sizes": true,
+      "file_count": 2,
+      "inventory_workspace_path": "work/local-host011/bootstrap-fix/before-source-fix-local-state.json",
+      "inventory_sha256": "8ae3a8e9f2e51d92191188e57b0d1cfbe4e08c11af3257c14fa9eabdf0c81f6a"
+    },
+    "profile_safe_metadata_provenance": "Compared existing2 files against owner prior inventory by hashes/sizes only; no account or marker contents queried. Prior safe metadata500/rev1/grant1/0careers/no pending remains attributed to owner/Root."
+  },
+  "raw_evidence_manifest": {
+    "workspace_path": "work/local-host011/bootstrap-runtime-functional-qa/raw-evidence-manifest.json",
+    "sha256": "8caef83a09f07818579285bc8bc426ac84235bb1704e35d78777fd4497795cd9",
+    "files": [
+      {
+        "path": "audit.json",
+        "bytes": 13424,
+        "sha256": "78fd3c694b1aa6acd48a909c77b4e9c1aa746b82f1236ec311c27aec6d5ef419"
+      },
+      {
+        "path": "audit.py",
+        "bytes": 10173,
+        "sha256": "3849cc990fd650d5a65a88d814cde34954cf66052f2cd240fd7f2bb6a1aac4c8"
+      },
+      {
+        "path": "directory.log",
+        "bytes": 861,
+        "sha256": "b35b9772bafa5ab50f685be7f1a9180c29c7356a318585bb540abd88b98ad598"
+      },
+      {
+        "path": "execution.log",
+        "bytes": 152,
+        "sha256": "aea1905bcb5354035255719da57b86a164faf1d720e8ff249104fc0aa15d58a3"
+      },
+      {
+        "path": "ordinary-entitlements.log",
+        "bytes": 47,
+        "sha256": "3bd4a87a08feabab777b37c528bb10eb6a0071923cb80866e6898ab557ad9eee"
+      },
+      {
+        "path": "strict.log",
+        "bytes": 91,
+        "sha256": "728de883a857d7f2622071dacd9b36ea726f931a7814293d1ac26fd118d57736"
+      }
+    ]
+  }
+}
