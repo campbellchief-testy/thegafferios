@@ -7,7 +7,12 @@ internal enum LocalFootballViews {
         return .object(["club":.object(c)])
     }
     static func squad(_ original: LocalWorldState) throws -> LocalJSONValue {
-        var world = try LocalContractClock.ensure(original); try LocalCalendarViews.requireInitialized(world)
+        try squadWithPreparedClock(LocalContractClock.ensure(original))
+    }
+    /// The prepared endpoint already ran ContractClock.ensure before domestic draws; do not run Europe here.
+    static func squadWithPreparedClock(_ original:LocalWorldState)throws->LocalJSONValue {
+        var world=original
+        try LocalCalendarViews.requireInitialized(world,domesticOnly:true)
         let human = Int(world.state["human_club_key"]!.integer!), fixtures = world.state["fixtures"]!.array!
         let indexes = fixtures.indices.filter{fixtures[$0]["home_goals"] == .null && (fixtures[$0]["home_club_key"] == .integer(Int64(human)) || fixtures[$0]["away_club_key"] == .integer(Int64(human)))}.sorted{ let l = fixtures[$0]["date"]!.string!, r = fixtures[$1]["date"]!.string!; return l == r ? $0 < $1 : l < r }
         if let next = indexes.first { var root = world.state.object!; root["active_fixture_index"] = .integer(Int64(next)); world = try LocalWorldState(state:.object(root)) }

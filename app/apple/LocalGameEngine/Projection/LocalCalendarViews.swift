@@ -1,10 +1,12 @@
 import Foundation
 
 internal enum LocalCalendarViews {
-    static func requireInitialized(_ world: LocalWorldState) throws {
-        guard let cups = world.state["cups"]?.object, let europe = world.state["european_competitions"]?.object,
-              Set(cups.keys) == ["FA Cup","League Cup"], Set(europe.keys) == ["European Cup","Cup Winners' Cup","UEFA Cup"] else { throw LocalPublicViews.Failure.unpreparedCompetition }
-        for value in Array(cups.values)+Array(europe.values) { guard value["fixture_indexes"]?.array != nil else { throw LocalPublicViews.Failure.unpreparedCompetition } }
+    static func requireInitialized(_ world: LocalWorldState,domesticOnly:Bool=false) throws {
+        guard let cups=world.state["cups"]?.object,Set(cups.keys) == ["FA Cup","League Cup"] else{throw LocalPublicViews.Failure.unpreparedCompetition}
+        for value in cups.values{guard value["fixture_indexes"]?.array != nil else{throw LocalPublicViews.Failure.unpreparedCompetition}}
+        if domesticOnly{return}
+        guard let europe=world.state["european_competitions"]?.object,Set(europe.keys) == ["European Cup","Cup Winners' Cup","UEFA Cup"]else{throw LocalPublicViews.Failure.unpreparedCompetition}
+        for value in europe.values{guard value["fixture_indexes"]?.array != nil else{throw LocalPublicViews.Failure.unpreparedCompetition}}
     }
     static func date(_ raw: String) throws -> Date {
         let f = DateFormatter(); f.locale = Locale(identifier:"en_US_POSIX"); f.calendar = Calendar(identifier:.gregorian); f.timeZone = TimeZone(secondsFromGMT:0); f.dateFormat = "yyyy-MM-dd"; f.isLenient = false
@@ -49,13 +51,19 @@ internal enum LocalCalendarViews {
         guard let next = dates.sorted().first else { return calendar["week"]?.integer.map(Int.init) ?? 52 }
         let seconds = try date(next).timeIntervalSince(date(shift(start,days:-28))); return max(1,min(52,max(0,Int(seconds/86400))/7+1))
     }
+    /// Canonical-reopened INPUT adapter; raw callers supply their explicit traversal order.
     static func calendar(_ world: LocalWorldState) throws -> LocalJSONValue {
         try requireInitialized(world)
+        return try calendar(world,cupOrder:LocalPublicViews.keys(world.state["cups"]!.object!),europeanOrder:LocalPublicViews.keys(world.state["european_competitions"]!.object!))
+    }
+    static func calendar(_ world:LocalWorldState,cupOrder:[String],europeanOrder:[String])throws->LocalJSONValue {
+        try requireInitialized(world)
         let w = world.state, clubs = w["clubs"]!.array!, raw = w["fixtures"]!.array!, cups = w["cups"]!.object!, europe = w["european_competitions"]!.object!
+        guard cupOrder.count == Set(cupOrder).count,Set(cupOrder) == Set(cups.keys),europeanOrder.count == Set(europeanOrder).count,Set(europeanOrder) == Set(europe.keys) else{throw LocalPublicViews.Failure.unpreparedCompetition}
         var calendar = w["calendar"]!.object!, summaries: [LocalJSONValue] = []
         calendar["week"] = .integer(Int64(try currentWeek(world)))
         for key in ["friendly_opponents","replacement_friendly_pool"] { calendar[key] = .array(calendar[key]!.array!.map{clubs[Int($0.integer!)]["name"]!}) }
-        for name in LocalPublicViews.keys(cups) {
+        for name in cupOrder {
             let c = cups[name]!, rounds = c["rounds"]?.object ?? [:]
             let rows = LocalPublicViews.keys(rounds).map { round -> LocalJSONValue in
                 let indices = rounds[round]!.array!.map{Int($0.integer!)}; let keys = indices.flatMap{[raw[$0]["home_club_key"]!.integer!,raw[$0]["away_club_key"]!.integer!]}
@@ -63,7 +71,7 @@ internal enum LocalCalendarViews {
             }
             summaries.append(.object(["name":.string(name),"winner":c["winner"]?.integer.map{clubs[Int($0)]["name"]!} ?? .null,"rounds":.array(rows)]))
         }
-        for name in LocalPublicViews.keys(europe) {
+        for name in europeanOrder {
             let c = europe[name]!, indices = c["fixture_indexes"]!.array!.map{Int($0.integer!)}; var order: [String] = [], batches: [String:[Int]] = [:]
             for i in indices { let f = raw[i], tail = f["leg"]?.integer.map(String.init) ?? f["group_matchday"]?.integer.map(String.init) ?? "final", key = "\(f["round"]!.integer!)-"+tail; if batches[key] == nil { order.append(key) }; batches[key,default:[]].append(i) }
             let rows = order.enumerated().map { i,key -> LocalJSONValue in
@@ -73,18 +81,18 @@ internal enum LocalCalendarViews {
             }
             summaries.append(.object(["name":.string(name),"winner":c["winner"]?.integer.map{clubs[Int($0)]["name"]!} ?? .null,"rounds":.array(rows)]))
         }
-        return .object(["calendar":.object(calendar),"competitions":.array((LocalPublicViews.keys(cups)+LocalPublicViews.keys(europe)).map(LocalJSONValue.string)),"cups":.array(summaries),"competition_details":try competitionDetails(world)])
+        return .object(["calendar":.object(calendar),"competitions":.array((cupOrder+europeanOrder).map(LocalJSONValue.string)),"cups":.array(summaries),"competition_details":try competitionDetails(world,cupOrder:cupOrder,europeanOrder:europeanOrder)])
     }
-    private static func competitionDetails(_ world: LocalWorldState) throws -> LocalJSONValue {
+    private static func competitionDetails(_ world:LocalWorldState,cupOrder:[String],europeanOrder:[String]) throws -> LocalJSONValue {
         let w = world.state, cups = w["cups"]!.object!, europe = w["european_competitions"]!.object!, season = Int(w["calendar"]!["season"]!.integer!)
         let dates = ["FA Cup":["10-14","11-04","12-02","12-23","01-13","02-10","03-06"],"League Cup":["08-12","08-19","09-09","09-30","10-21","11-11","11-25"]]
         var result: [LocalJSONValue] = []
-        for name in LocalPublicViews.keys(cups) {
+        for name in cupOrder {
             let c = cups[name]!, first = (c["rounds"]?.object?.keys.compactMap(Int.init) ?? []).min() ?? 1
             let slots: [LocalJSONValue] = dates[name]!.enumerated().filter{$0.offset+1 >= first}.map { i,md in .object(["round":.integer(Int64(i+1)),"date":.string("\((Int(md.prefix(2))! < 7 ? 2026 : 2025)+season)-"+md)]) }
             result.append(detail(world,name:name,slots:slots,groups:[],winner:c["winner"] ?? .null,stage:""))
         }
-        for name in LocalPublicViews.keys(europe) { let c = europe[name]!; result.append(detail(world,name:name,slots:LocalPublicViews.values(c["reserved_dates"]),groups:groups(world,competition:c),winner:c["winner"] ?? .null,stage:c["stage"]?.string ?? "")) }
+        for name in europeanOrder { let c = europe[name]!; result.append(detail(world,name:name,slots:LocalPublicViews.values(c["reserved_dates"]),groups:groups(world,competition:c),winner:c["winner"] ?? .null,stage:c["stage"]?.string ?? "")) }
         return .array(result)
     }
     private static func detail(_ world: LocalWorldState, name: String, slots: [LocalJSONValue], groups: [LocalJSONValue], winner: LocalJSONValue, stage: String) -> LocalJSONValue {
