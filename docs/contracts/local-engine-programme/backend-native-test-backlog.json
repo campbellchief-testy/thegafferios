@@ -31,21 +31,40 @@
     },
     {
       "id": "economyCommands029",
-      "production_written": "in progress",
-      "compile_checked": false,
+      "production_written": true,
+      "compile_checked": true,
       "tests_ported": false,
       "tests_executed": false,
-      "test_phase": "source porting after backend implementation completion; no unit execution now"
+      "test_phase": "source porting after backend implementation completion; no unit execution now",
+      "production_commit": "9582cee0bcc14f79111e2017611e6f8c18f564c2",
+      "compile_note": "corrected50-source optionaltypecheck0; no tests/runtime"
     },
     {
       "id": "livingAnnual030",
-      "production_written": "in progress",
-      "compile_checked": false,
+      "production_written": true,
+      "compile_checked": true,
       "tests_ported": false,
       "tests_executed": false,
-      "test_phase": "source porting after backend implementation completion; no unit execution now"
+      "test_phase": "source porting after backend implementation completion; no unit execution now",
+      "production_commit": "1acf33cdfda50535c624583e29aa89c1e103023f",
+      "compile_note": "51-source optionaltypecheck0; no tests/runtime"
+    },
+    {
+      "id": "livingCommands031",
+      "production_written": "inprogress",
+      "compile_checked": false,
+      "tests_ported": false,
+      "tests_executed": false
+    },
+    {
+      "id": "matchComputation032",
+      "production_written": "inprogress",
+      "compile_checked": false,
+      "tests_ported": false,
+      "tests_executed": false
     }
   ],
   "PHP_parity": "separate explicit user approval only after backend OR frontend, no automatic start or frontend blocker",
-  "historical_source_identity_note": "Old AI77/Human145/Narrative166 unit results retain exact old source context. Later selected/helper/amended sources do not inherit those executed outcomes."
+  "historical_source_identity_note": "Old AI77/Human145/Narrative166 unit results retain exact old source context. Later selected/helper/amended sources do not inherit those executed outcomes.",
+  "known_native_composition_debt": "Explicit cupinsertion order must flow throughDomestic014/CPU020managedday/Season028 and new031/032callers. Preserve oldbounded evidence, do notsilentlysort rawsidecars or callwholebackendready. Nativeverification remains post-backend phase; PHP comparison separatelyuser-approved."
 }

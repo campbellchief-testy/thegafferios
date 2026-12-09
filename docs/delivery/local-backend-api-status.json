@@ -218,6 +218,34 @@
       "tests_executed": false,
       "PHP_equivalence_status": "NOT_MEASURED_explicit_PO_approval_only",
       "scope": "Full annual club records plus SeasonEngine complete/rollover. Annual Living and application orchestration separate; full-runtime/adoption not claimed."
+    },
+    {
+      "id": "economyCommands029",
+      "state": "PRODUCTION_IMPLEMENTED_SOURCE_REVIEWED_STATIC_TYPECHECKED_RUNTIME_UNTESTED",
+      "commits": [
+        "9582cee0bcc14f79111e2017611e6f8c18f564c2"
+      ],
+      "scope": "Complete23EconomyService commands/generalcontractdecisions/lowerofferreview; explicit rejectedOfferOrder sidecar; two visibility-only Weekly amendments.",
+      "production_written": true,
+      "compile_checked": true,
+      "compile_scope": "50productionSwift sources only; no test executable orruntime",
+      "tests_ported": false,
+      "tests_executed": false,
+      "PHP_equivalence_status": "NOT_MEASURED_explicit_POapproval_only"
+    },
+    {
+      "id": "livingAnnual030",
+      "state": "PRODUCTION_IMPLEMENTED_SOURCE_REVIEWED_STATIC_TYPECHECKED_RUNTIME_UNTESTED",
+      "commits": [
+        "1acf33cdfda50535c624583e29aa89c1e103023f"
+      ],
+      "scope": "Complete annual Living lifecycle with explicit cup/European honour order and two visibility-only helper reuse seams.",
+      "production_written": true,
+      "compile_checked": true,
+      "compile_scope": "51productionSwift sources only; no test executable orruntime",
+      "tests_ported": false,
+      "tests_executed": false,
+      "PHP_equivalence_status": "NOT_MEASURED_explicit_POapproval_only"
     }
   ],
   "limits": [
@@ -225,18 +253,17 @@
     "Current app remains the tested legacy file-store harness; no SQLite adoption, live migration, frontend expansion or new installed competition capability follows.",
     "Full lower-level families, CPU/season orchestration, copied migration, durability/protection/device and final frontend acceptance remain open."
   ],
-  "updated_utc": "2026-12-09T22:07:42.284337+00:00",
-  "current_execution": "028 annual records/season runtime committed and optional production48-source typecheck passed; no tests executed. Parallel production active:029 full economy commands(iOS),030 full annual Living lifecycle(backend). No native test/PHP runs scheduled.",
+  "updated_utc": "2026-12-09T22:20:31.851378+00:00",
+  "current_execution": "Economy029 and annualLiving030 production committed, optionalproduction-only typechecks50/51 passed; NOunit/runtime/PHP. Parallel031Livingcommands and032generalmanagedmatchproduction active. Sharedcup-order nativecomposition gap tracked pending separatefix.",
   "sqliteS3_preparation": {
     "state": "read_only_design_proposal_no_code_or_runtime_GO",
     "design_sha256": "ab6899856d63e309affc4123ff6b2dfd2e05cb3e8300a8f493a636ec344497b1",
     "scope": "Controlled copied-importer/pointer proposal only; no live migration, old-writer fence, selected adoption or profile operations."
   },
   "next_leaf_preparation": {
-    "state": "PARALLEL_PRODUCTION_OWNERS_ACTIVE",
-    "owner_details": "parallel_production_owners",
-    "tests": "deferred until backend implementation complete; no current suite runs",
-    "future_LivingCareerService_note": "13concreteoperations plusunknownoperationbranch; earlier14countincludedunknown, not14completedAPIs"
+    "state": "PARALLEL031_032PRODUCTION_ACTIVE",
+    "known_native_order_gap": "Domestic014 ensures/advances sortedcupkeys; source preservesinsertion. Reached byCPU020managedday,028runtime,031/032. Canonical path supported; rawreversedorder must notsilentlyexecute. SeparateArchitect-scoped order-aware seam pending, notPHPdeferral.",
+    "current_acceptance": "source-first; no unit run gate"
   },
   "acceptance_policy": {
     "current": "Architect-reviewed implementation plus meaningful Swift unit tests and independent unit QA; source equivalence provisional for delivery",
@@ -286,32 +313,30 @@
   },
   "parallel_production_owners": [
     {
-      "id": "economyCommands029",
+      "id": "livingCommands031",
       "owner": "iOS/Swift developer",
-      "actor": "gaffer-localeconomy029",
-      "branch": "delivery/local-economy-commands029",
-      "base": "cda2c913f7fa3d5f37adf6d461a31bc41bfc05c1",
-      "allowed_paths": 5,
-      "protected": 571,
-      "production_written": "source authoring",
+      "actor": "gaffer-localliving031",
+      "base": "9582cee0bcc14f79111e2017611e6f8c18f564c2",
+      "paths": 4,
+      "protected": 582,
+      "production_written": "inprogress",
       "compile_checked": false,
       "tests_ported": false,
       "tests_executed": false,
-      "scope": "All23EconomyService computation commands/generalcontractdecisions/offerreview; selectedWeeklytwo visibilitykeywords only."
+      "scope": "13concreteLivingCareerServicecommands plus separate unknowntransport rejection; generalacademy/jobs/unemployed/preseason computation."
     },
     {
-      "id": "livingAnnual030",
+      "id": "matchComputation032",
       "owner": "backend/domain developer",
-      "actor": "gaffer-localannual030",
-      "branch": "delivery/local-living-annual030",
-      "base": "cde18d2e156269e16d15fd5b8b86595e17f23b52",
-      "allowed_paths": 5,
-      "protected": 573,
-      "production_written": "source authoring",
+      "actor": "gaffer-localmatch032",
+      "base": "9582cee0bcc14f79111e2017611e6f8c18f564c2",
+      "paths": 4,
+      "protected": 582,
+      "production_written": "inprogress",
       "compile_checked": false,
       "tests_ported": false,
       "tests_executed": false,
-      "scope": "Complete annual Living lifecycle; explicitEuropean+cuporder, exactYouthname/AIapproachvisibilityonly reuse."
+      "scope": "GeneralPlayMatch computationalclosure and distinctCompleteSeason computation; no DBreceipts/CAS or friendlywrapper."
     }
   ]
 }

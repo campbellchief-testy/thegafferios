@@ -1,0 +1,11 @@
+# Economy029 rejection-retention order — source architecture correction
+
+Confirmed actual source mismatch in candidate a82bc171: LocalEconomyCommandSupport.offer rejects an offer by lexically sorting existing rejected_offers keys before append/suffix100. Actual EconomyService.php1025–1030 unsets/reinserts the key and slices the actual insertion order. At capacity, silently sorting removes different retained history. This is a written-code architecture issue, not deferred testing.
+
+APPROVED correction within SAME five owned paths: add domain-specific LocalEconomyCommandState(world: LocalWorldState, rejectedOfferOrder: [String]) in existing LocalEconomyCommands.swift. Validate a unique exact keyset for the existing rejected_offers map; missing/null/empty => empty order. If an actual list is supported, require its natural indices order; reject unsupported/malformed representations explicitly. No world schema field, generic ordered-map framework, new file or persisted sidecar.
+
+The complete command apply API takes/returns this state. General contract-decision entrypoint should likewise carry state. Do not retain a world-only convenience that silently discards order across future command chaining. The lower applyOfferReview may remain world-only because it neither reads nor changes rejection order; its no-ensure/empty/partial/duplicate semantics remain.
+
+Thread rejectedOfferOrder locally. All other operations preserve it unless an actual source helper changes that keyset, in which case reconcile only the actual removals/appends with source-proven order. On reject: remove existing key from the supplied order, append it once, keep suffix100 and assemble the retained unchanged rows by that sequence. Do not sort, hash-normalize, infer persisted order or clip additional rows. A future explicit persistence reopen adapter owns actual canonical-key order; this pure API does not choose it implicitly.
+
+New unselected029 API has no callers, so amend it now rather than narrowing general rejection at the cap. Source operation/body semantics and visibility-only Weekly seam otherwise remain. Preserve original a82 source/typecheck history; typechecked oldbytes must not be relabelled corrected. No tests/PHP/runtime/independent-execution gate. Proportionate final source hash closure is enough for implementation-first commit.
