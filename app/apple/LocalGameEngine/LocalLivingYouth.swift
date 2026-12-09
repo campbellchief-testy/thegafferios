@@ -45,7 +45,7 @@ extension LocalLivingCareer {
         }
         youth["trialists"] = .array(trials); youth["last_intake_season"] = .integer(Int64(season)); living["youth"] = .object(youth)
     }
-    private func regeneratedPlayerName(country: String, random: inout SeededRandom, trialists: [LocalJSONValue]) throws -> String {
+    func regeneratedPlayerName(country: String, random: inout SeededRandom, trialists: [LocalJSONValue]) throws -> String {
         let first = namePool("firstNamesForCountry",country:country)
         var surnames: [String] = []
         for p in players.compactMap({$0.object}) where p.matchString("country") == country {

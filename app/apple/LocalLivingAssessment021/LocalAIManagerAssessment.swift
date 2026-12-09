@@ -146,7 +146,7 @@ extension LocalLivingCareer {
         let minimum=try A021.sub(season,2)
         return (manager["employment_history"]?.array ?? []).contains { row in row["club_name"] == .string(name) && Int((row["to_season"] == nil || row["to_season"] == .null ? row["from_season"] : row["to_season"])?.integer ?? 0)>=minimum }
     }
-    private mutating func ai021Approach() throws {
+    mutating func ai021Approach() throws {
         var approaches=search["approaches"]?.array ?? []
         let tick=calendar.matchInt("tick"),last=search.matchInt("last_approach_tick",default:-8),score=try ai021HiringScore(),unemployed=manager.matchString("status",default:"employed") == "unemployed"
         if !unemployed && search["not_considering_moves_season"] == A021.n(season) { return }
