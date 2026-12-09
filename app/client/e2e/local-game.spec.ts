@@ -685,3 +685,160 @@ test("genuine playback controls share pause and preserve selected speed", async 
   expect((await control(page)).calls).toEqual(callsAtStart);
   expect((await control(page)).unexpectedFetches).toEqual([]);
 });
+
+async function settleSaveRoomEvents(page: Page) {
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      ),
+  );
+}
+async function openDeferredSaveRoom(page: Page, negative = "") {
+  await openSaved(
+    page,
+    `&defer=localLibrary&urlToken=a%2Fb%20c${negative ? `&negative=${negative}` : ""}`,
+  );
+  await page
+    .getByRole("button", {
+      name: "Resume current career for free",
+      exact: true,
+    })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Manager's office", exact: true }),
+  ).toBeVisible();
+  await settleSaveRoomEvents(page);
+  expect((await control(page)).calls.map((call) => call.action)).toEqual([
+    "localLibrary",
+    "resumeLocalCareer",
+  ]);
+}
+async function releaseSaveRoomRead(page: Page) {
+  await page.evaluate(() =>
+    (
+      window as unknown as { __localCapture: { release: () => void } }
+    ).__localCapture.release(),
+  );
+  await expect.poll(async () => (await control(page)).stages.length).toBe(3);
+  await settleSaveRoomEvents(page);
+}
+test("Save Room applies its genuine deferred Library after navigation settles", async ({
+  page,
+}) => {
+  await openDeferredSaveRoom(page);
+  const before = await page.evaluate(() => {
+    history.replaceState({ retainedMarker: "native-document-state" }, "");
+    return {
+      path: location.pathname,
+      query: location.search,
+      href: location.href.replace(/#.*$/, ""),
+      state: history.state,
+    };
+  });
+  await page
+    .getByRole("button", { name: "ESC Save room", exact: true })
+    .click();
+  await expect.poll(async () => (await control(page)).calls.length).toBe(3);
+  await settleSaveRoomEvents(page);
+  await releaseSaveRoomRead(page);
+  await expect(page.locator(".career-cards article")).toHaveCount(1);
+  await expect(
+    page.getByRole("heading", { name: "Local", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("NEXT-DATE CAREER WEEK", { exact: true }),
+  ).toBeVisible();
+  await expect(page.locator(".status-line")).toHaveText("Local careers ready.");
+  await expect(page.locator(".credit-box strong")).toHaveText("500");
+  expect(
+    await page.evaluate(() => ({
+      path: location.pathname,
+      query: location.search,
+      href: location.href,
+      state: history.state,
+    })),
+  ).toEqual(before);
+  expect((await control(page)).calls.map((call) => call.action)).toEqual([
+    "localLibrary",
+    "resumeLocalCareer",
+    "localLibrary",
+  ]);
+});
+test("Save Room history failure preserves the view and sends no Library read", async ({
+  page,
+}) => {
+  await openDeferredSaveRoom(page);
+  const before = page.url(),
+    errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.evaluate(() => {
+    history.replaceState = () => {
+      throw new DOMException(
+        "Blocked fragment rewrite in test",
+        "SecurityError",
+      );
+    };
+  });
+  await page
+    .getByRole("button", { name: "ESC Save room", exact: true })
+    .click();
+  await expect(page.locator(".status-line")).toHaveText(
+    "The Save Room could not be opened. Your current view has been preserved.",
+  );
+  await expect(
+    page.getByRole("heading", { name: "Manager's office", exact: true }),
+  ).toBeVisible();
+  expect(page.url()).toBe(before);
+  expect((await control(page)).calls.map((call) => call.action)).toEqual([
+    "localLibrary",
+    "resumeLocalCareer",
+  ]);
+  expect(errors).toEqual([]);
+});
+test("Save Room still discards a delayed Library across hash ABA", async ({
+  page,
+}) => {
+  await openDeferredSaveRoom(page);
+  await page
+    .getByRole("button", { name: "ESC Save room", exact: true })
+    .click();
+  await expect.poll(async () => (await control(page)).calls.length).toBe(3);
+  await page.evaluate(() => {
+    location.hash = "/manual";
+  });
+  await settleSaveRoomEvents(page);
+  await page.evaluate(() => {
+    location.hash = "";
+  });
+  await settleSaveRoomEvents(page);
+  await releaseSaveRoomRead(page);
+  await expect(page.locator(".career-cards article")).toHaveCount(0);
+  expect((await control(page)).calls.map((call) => call.action)).toEqual([
+    "localLibrary",
+    "resumeLocalCareer",
+    "localLibrary",
+  ]);
+});
+for (const negative of ["changed-account", "changed-view"]) {
+  test(`Save Room blocks a delayed Library with ${negative} echo`, async ({
+    page,
+  }) => {
+    await openDeferredSaveRoom(page, negative);
+    await page
+      .getByRole("button", { name: "ESC Save room", exact: true })
+      .click();
+    await expect.poll(async () => (await control(page)).calls.length).toBe(3);
+    await settleSaveRoomEvents(page);
+    await releaseSaveRoomRead(page);
+    await expect(
+      page.getByRole("heading", { name: "Game connection", exact: true }),
+    ).toBeVisible();
+    await expect(page.locator(".career-cards article")).toHaveCount(0);
+    expect((await control(page)).calls.map((call) => call.action)).toEqual([
+      "localLibrary",
+      "resumeLocalCareer",
+      "localLibrary",
+    ]);
+  });
+}

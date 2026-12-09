@@ -1740,7 +1740,18 @@ export default function PlayerGame({
   }
   async function returnToSaveRoom() {
     careerViewGeneration.current += 1;
-    window.location.hash = "";
+    try {
+      window.history.replaceState(
+        window.history.state,
+        "",
+        window.location.href.replace(/#.*$/, ""),
+      );
+    } catch {
+      setStatus(
+        "The Save Room could not be opened. Your current view has been preserved.",
+      );
+      return;
+    }
     clearLocalCareer();
     await loadLibrary();
   }

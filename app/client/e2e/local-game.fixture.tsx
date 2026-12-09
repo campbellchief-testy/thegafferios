@@ -92,7 +92,10 @@ async function start() {
     action: string,
   ) => {
     const reply = structuredClone(item.reply);
-    if (params.get("defer") === action)
+    if (
+      params.get("defer") === action &&
+      !(action === "localLibrary" && controls.calls.length === 1)
+    )
       await new Promise<void>((resolve) => {
         controls.release = resolve;
       });
@@ -106,6 +109,17 @@ async function start() {
           "00000000-0000-0000-0000-000000000000";
       if (reply.kind === "advice")
         reply.value.careerID = "00000000-0000-0000-0000-000000000000";
+    }
+    if (
+      action === "localLibrary" &&
+      controls.calls.length > 1 &&
+      reply.kind === "library"
+    ) {
+      // Negative echo mutation of a genuine post-bootstrap read, never a positive world.
+      if (params.get("negative") === "changed-account")
+        reply.value.nativeAccountEpoch = "negative-changed-native-account";
+      if (params.get("negative") === "changed-view")
+        reply.value.viewEpoch = "negative-changed-native-view";
     }
     controls.stages.push(item.id);
     if (item.reply.kind !== "outcomeUnknown") current = item.reply.value;
