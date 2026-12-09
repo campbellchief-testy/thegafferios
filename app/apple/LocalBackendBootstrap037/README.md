@@ -1,0 +1,34 @@
+# Backend bootstrap037 — declared build identity
+
+## Source and artifact status
+
+Production bootstrap, deterministic generator and explicit input description are written. Both generated artifacts (`LocalBackendBuildIdentity.swift` and `BackendRules-v1.json`) were produced by the actual build utility from this single checkout after a safe fast-forward to accepted036 commit `bbab07ff8824d288bac39b7b45acc59d298b8f74`. Payload fingerprint: `ad6a873b7d8723356eca7b635bd21a764531136c3c8dd6b1ddb5c80a213aabe2`. Exact15272-byte manifest SHA256: `ad56455d8bf08d42f532ae2bae938f179d9ad718f89eb024742f292cb2c72114`. The111 real declared inputs comprise107 Swift files, one C file, one header, the generator and the input JSON; two actual resources are hashed separately. No placeholder, WIP final stamp, test identity or `.main` fallback was used. Coordinator optional production-only typecheck of108 Swift sources passed, with one redundant-try warning in the factory. No production source correction was needed. Unit tests remain unported/unexecuted; artifact generation/hash inspection is build-utility evidence only. No engine, unit suite, PHP, account opening, store call or installed app operation ran.
+
+Source-only ownership: exactly six new paths (four authored now and two generated later), no existing source edits. Initial authored base `027a85a65339c42aee60d571a34bbbb4cd826e1d`; accepted dependency base is now `bbab07ff8824d288bac39b7b45acc59d298b8f74`. The original597 protection baseline is archived:596 stayed byte-identical, while the S2 Store changed only through that accepted036 fast-forward. Do not relabel that refresh as all old597 unchanged. The current selected `generate_local_rule_manifest.py`, `LocalRules-v1.json`, xcfilelist, project, host and installed rule identity are unchanged. This new declaration is the unselected complete backend module/configuration closure, not a copied claim about that older selected target.
+
+## Production interface
+
+`LocalBackendBootstrap(manifestData:worldData:countryData:)` accepts explicit Data only. It first pins the exact manifest bytes to compiled generated constants, then checks strict wrapper/payload schema, format versions, source count/paths/hashes/provenance, canonical payload digest and exact two resource rows. Actual world/country bytes must match their real pinned hashes/counts and pass `GameDataBundle`/`LocalCountryCatalogue` decoders. It then constructs a genuine `LocalWorldFactory` and `LocalBackendRuleContext` with the actual generated payload fingerprint.
+
+`makeAuthority(store:)` accepts an **already-created** `LocalSQLiteGameStore` and invokes the agreed036 `LocalBackendAuthority(store:catalogue:factory:context:)` initializer. It does not select a dispatcher, create/open accounts or stores, choose namespace/protection/identity, grant500, load profiles, adopt legacy records or repair pending work. The RuleContext initializer alone is a hash-syntax descriptor, not an identity verifier; production composition must use this actual validated bootstrap rather than an arbitrary caller fingerprint.
+
+## Explicit source identity
+
+`backend-source-inputs.json` enumerates111 exact production source/build-input paths plus two resources. It includes core Swift rules, pure domain commands/projections, S1/S2 and shared codec/file/claim types, the real protected-open C/header dependency, all six declared036 production files, this bootstrap, the generator and input description itself. It excludes tests, runners/probes, PHP, oracles, docs, old selected controller/host/transport composition and the generated output pair. No wildcard is expanded during generation and no source path is read by the phone. Before generation, the final accepted036 and complete native dependency closure must be checked against this explicit list; newly reached producer files require an honest list update, never an assumed closure count.
+
+The digest is SHA256 of one versioned canonical UTF-8 payload of sorted exact source hashes, exact resource path/hash/byte metadata, source/adapter/authority/format versions, and actual generator/input-description provenance hashes. It contains no git HEAD, checkout path, timestamp, random UUID or other unstable semantic input. Generated identity/manifest outputs are excluded to avoid a hash cycle. Both outputs derive from the same in-memory payload; compiled Swift constants pin its digest, exact manifest bytes digest and source count.
+
+This is an honest **declared build identity**, not runtime binary attestation or a proof that an arbitrary executable was built from these files. Future target/build selection and CI regeneration/closure checks remain explicit adoption obligations. Adding or changing relevant production source/resource/format semantics requires an input-list update as appropriate and regeneration before adopting the new authority context. It is not a save migration or a promise that V1/legacy pending records are compatible.
+
+## Build-only generation
+
+After accepted036 is in this single physical checkout:
+
+```
+python3 app/tools/generate_backend_rule_manifest.py
+python3 app/tools/generate_backend_rule_manifest.py --check
+```
+
+The stdlib generator reads only declared repo-relative files, rejects duplicate/missing/nonregular/symlink/escape/unresolved paths, unsupported kinds/formats and wrong resources, and rereads the exact input snapshot before publication to reject mixed changing inputs. Each output is bounded128KiB, staged/fsynced then atomically replaced; the shared directory is synced. There is no filesystem transaction spanning two files: a crash between replacements leaves a mismatched pair which compiled bootstrap digest checks and nonzero build/check status must reject. Generation errors invalidate only the two declared outputs rather than silently accepting old artifacts; failed invalidation is explicitly reported and still exits failure. `--check` is nonmutating, compares both exact generated bytes and fails if either is missing/stale. Callers must honor its exit status; it does not bless stale outputs or install anything.
+
+No test/runner/capture source is introduced. Artifact authoring/check-mode evidence, optional production-only compilation, unit sources/execution and measured PHP equivalence must be recorded separately when actually performed. Full native owned-operation source review, storage safety, compiled build closure, selected adoption, device/Keychain behavior, profile migration and frontend integration remain separate gates. Current completion is the six authored/generated production/config/doc paths. The original four-path authored checkpoint and deliberately absent generated pair are retained as history; final generation followed actual accepted036, not an active snapshot. Subsequent source changes require a new explicit generator/check result before adoption.
