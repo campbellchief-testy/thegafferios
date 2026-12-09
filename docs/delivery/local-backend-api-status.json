@@ -1,6 +1,6 @@
 {
   "status": "Bounded backend/API progress snapshot, not full-game completion score",
-  "baseline_main": "bbab07ff8824d288bac39b7b45acc59d298b8f74",
+  "baseline_main": "0799fe109b290af621e158819125b1e96a45ffd0",
   "priority": [
     "Complete backend production implementation and commit cohesive batches",
     "Then port native behavioral test sources",
@@ -301,6 +301,26 @@
       "tests_ported": false,
       "tests_executed": false,
       "PHP_equivalence_measured": false
+    },
+    {
+      "id": "authority036",
+      "production_written": true,
+      "production_commit": "bbab07ff8824d288bac39b7b45acc59d298b8f74",
+      "compile_checked": true,
+      "compile_graph_count": 106,
+      "tests_ported": false,
+      "tests_executed": false,
+      "PHP_equivalence_measured": false
+    },
+    {
+      "id": "bootstrap037",
+      "production_written": true,
+      "production_commit": "0799fe109b290af621e158819125b1e96a45ffd0",
+      "compile_checked": true,
+      "compile_graph_count": 108,
+      "tests_ported": false,
+      "tests_executed": false,
+      "PHP_equivalence_measured": false
     }
   ],
   "limits": [
@@ -309,16 +329,16 @@
     "Full lower-level families, CPU/season orchestration, copied migration, durability/protection/device and final frontend acceptance remain open."
   ],
   "updated_utc": "2026-12-09T22:20:31.851378+00:00",
-  "current_execution": "031 Living commands, 032 managed-match/season computations, 033 ordered cup propagation, 034 live management and 035 interval/decision effects are committed as production source. Optional production-only typechecks passed; none supplies unit/runtime evidence. The 033 API fix preserves explicit cup insertion order through Domestic, managed CPU, season and application computations; temporary canonical-only guards are removed. Historical comparisons on earlier 014/020 bytes remain historical. Native authority036 is committed at `bbab07f`, Architect source-reviewed and optionally typechecked across 106 Swift sources after a retained one-space diagnostic. Bootstrap037 has four authored files; its two generated identities remain absent until accepted036 bytes are refreshed into the same checkout. No whole-backend completion, installed activation or migration is claimed.",
+  "current_execution": "Bootstrap037 is now committed at `0799fe1`: actual build generation and nonmutating artifact check succeeded on the accepted036 snapshot, with111 declared source inputs and two pinned resources. Its optional108-source production typecheck passed with one redundant-try warning. No unit, engine, database, PHP or installed execution occurred. The resulting fingerprint is a declared-source snapshot, not executable attestation; later relevant source changes require an explicit refresh before adoption. General progression admission038 is now source-active to prevent replacing an owned unsettled interval before required weekly/contract/youth/offer closure. Named manual-save slots remain a genuine separate implementation gap. Backend production is not yet complete.",
   "sqliteS3_preparation": {
     "state": "read_only_design_proposal_no_code_or_runtime_GO",
     "design_sha256": "ab6899856d63e309affc4123ff6b2dfd2e05cb3e8300a8f493a636ec344497b1",
     "scope": "Controlled copied-importer/pointer proposal only; no live migration, old-writer fence, selected adoption or profile operations."
   },
   "next_leaf_preparation": {
-    "state": "AUTHORITY036_SOURCE_REVIEW_BOOTSTRAP037_AUTHORED",
-    "cup_order_gap": "Resolved in production source033; behavioral execution deferred",
-    "current_acceptance": "source-first; no unit or comparative run gate"
+    "state": "PROGRESSION038_PRODUCTION_ACTIVE",
+    "missing_feature": "Named manual save slots require separate source architecture",
+    "current_acceptance": "implementation first; native test source then execution later; PHP comparison user-approval only"
   },
   "acceptance_policy": {
     "current": "Architect-reviewed implementation plus meaningful Swift unit tests and independent unit QA; source equivalence provisional for delivery",
@@ -368,18 +388,13 @@
   },
   "parallel_production_owners": [
     {
-      "id": "authority036",
+      "id": "progression038",
       "owner": "backend/domain developer",
-      "production_written": true,
-      "scope_paths": 8,
-      "state": "committed bbab07ff8824d288bac39b7b45acc59d298b8f74; Architect-reviewed; optional106-source static check",
-      "tests_executed": false
-    },
-    {
-      "id": "bootstrap037",
-      "owner": "iOS/Swift developer",
-      "production_written": "4 authored / 2 generated pending",
-      "state": "await accepted036 safe refresh; generator unexecuted",
+      "actor": "gaffer-localprogression038",
+      "base": "0799fe109b290af621e158819125b1e96a45ffd0",
+      "scope_paths": 4,
+      "protected_count": 608,
+      "production_written": "authoring",
       "tests_executed": false
     }
   ],

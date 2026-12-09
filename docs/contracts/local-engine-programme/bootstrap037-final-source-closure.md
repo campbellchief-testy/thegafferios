@@ -1,0 +1,9 @@
+# Bootstrap037 final source/artifact closure
+
+Candidate84cb8536937a2fb4ffcf34427295bfae106f5d180b8ab7490ad024b3489eb8f0 source closure APPROVED. Exact6 owned hashes, refreshed597 baseline, accepted036 seven new sources, actual111 declared input hashes and two resource bytes/hashes independently verified. The refreshed baseline honestly changes only the accepted036 S2 Store from06c62e80 to54f58625; other596 original protections remain exact.
+
+Actual manifest payload digest ad6a873b7d8723356eca7b635bd21a764531136c3c8dd6b1ddb5c80a213aabe2 and manifest SHA ad56455d8bf08d42f532ae2bae938f179d9ad718f89eb024742f292cb2c72114 independently recomputed from actual JSON/source/resource bytes. Generated identity pins the exact payload/manifest. Author-reported generation and nonmutating check EXIT0 are build-artifact creation, not unit/engine/PHP execution.
+
+Proportional inspection confirms explicit Data manifest/resources only; strict digest/schema/version/source-provenance/resource checks precede genuine bundle/catalogue/factory/context creation. makeAuthority receives an already-created store, with no namespace/profile/account/grant action. The deterministic generator explicitly enumerates production sources and hashes its own input description/generator/bootstrap, excludes both generated outputs to avoid a cycle, rechecks input stability and rejects stale check artifacts. No selected generator/manifest/project/current binding/restamp changes. Declared source identity is not executable attestation or proof of a selected final build closure.
+
+This identity describes accepted036bbab plus declared production closure only; later backend source changes/new038 inputs require explicit source-list refresh and regeneration before adoption. Do not label it all-backend-complete or automatically approve existing saved-context migration. No new source blocker. No compilation, unit execution, PHP comparison or store/account execution performed by this review.

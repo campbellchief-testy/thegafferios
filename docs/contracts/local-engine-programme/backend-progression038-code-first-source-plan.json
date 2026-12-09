@@ -1,0 +1,37 @@
+{
+  "status": "IMPLEMENTATION_ONLY_PRODUCTION_SCOPE_APPROVED_AFTER_FRESH_DM_FREEZE",
+  "new_paths": [
+    "app/apple/LocalBackendProgression038/LocalBackendProgressionAdmission.swift",
+    "app/apple/LocalBackendProgression038/README.md"
+  ],
+  "existing_edits": {
+    "app/apple/LocalBackendAuthority036/LocalBackendComputation.swift": "Before any real progression computation, require source-based admission using actual owned current/match/weekly supplied by Store; do not gate replay of already completed result.",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteGameStore.swift": "Mirror the same admission in private backendLinks using original source and bounded actual previous active references before publication/restart successor acceptance; no new schema/head/claim/SQL/durability changes."
+  },
+  "existing_preedit_hashes": {
+    "app/apple/LocalBackendAuthority036/LocalBackendComputation.swift": "c051c805248de38679c605de63be8b9697d9a895bbf1541e88032122d81a83f6",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteGameStore.swift": "54f58625ffef1dcc19c2b4a6d729c4e9baf1fd3a63024af9c230c1014d3ce636"
+  },
+  "php_pins": {
+    "web/backend/app/Application/Careers/NextFriendlyAdmission.php": "d46fd4bcae58be66b6764bab979902efc25fa0c56a52142a3ba7355f3649c59d",
+    "web/backend/app/Application/Careers/FirstLeagueAdmission.php": "6467292fdcf7e35163ac5bb8631ec221378e18dae359febf74d6a890c97da869",
+    "web/backend/app/Application/Careers/PlayMatchService.php": "b064866477ec315bfcefd90a79d5d4a8e75a584b5bbe809166e8d8bd3501ccd3",
+    "web/backend/app/Application/Careers/LivingCareerService.php": "1b3085615b2fd9b254b0f6c973fc1a4bb43948fdf1b6a47fb9679f088649580a",
+    "web/backend/app/Application/Careers/CompleteSeasonService.php": "ea7a5000f3f26bc807a9dc70c0657e49d1aaf1fa39abc4f1a02b3f9f06380d2f"
+  },
+  "native_pins": {
+    "app/apple/LocalBackendAuthority036/LocalBackendComputation.swift": "c051c805248de38679c605de63be8b9697d9a895bbf1541e88032122d81a83f6",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteGameStore.swift": "54f58625ffef1dcc19c2b4a6d729c4e9baf1fd3a63024af9c230c1014d3ce636",
+    "app/apple/LocalBackendAuthority036/LocalBackendOperation.swift": "68ba43c5d98f97598fa89848a0752054424af2038f07eb8810ad02703b4c3066",
+    "app/apple/LocalBackendAuthority036/LocalBackendAuthority.swift": "5a8acdd9f1b358b6c86c6b988a44d9d9b66edf168449513132e7cbba79c934ea",
+    "app/apple/LocalBackendAuthority036/LocalOwnedMatchSummary.swift": "4849df83b4fb152f4fe0c175f58391eb3d04a732858c62f0f490084fd57dbfd5",
+    "app/apple/LocalController/LocalContinuationRules.swift": "c38fb747b5538de57b1e39b2153c4bc1fbe83f138bcf9a1ca8bdb17fa98eb76f",
+    "app/apple/LocalMatchCalendar024/LocalMatchCalendar.swift": "434731ac3c897e622a0a9cade6d8a4194e5c9b9687090bb3c9d33c312a8b392c",
+    "app/apple/LocalLivingCommands031/LocalLivingCommands.swift": "4af43b62d520c13837aecff7e39d08c9be626c0faa3ea9090762776cd5a0c603",
+    "app/apple/LocalIntervalAccounts035/LocalWeeklyIntervalComputation.swift": "e2522d3e41ab1194c284cd2f00b9a668186d27adb2effda214186859b6a75fb8",
+    "app/apple/LocalIntervalAccounts035/LocalIntervalEffectSupport.swift": "ed23f7291b9f546cef1f0e9e472be9aca9b5a34d9678704980a12c25b849d92b"
+  },
+  "source_acceptance": "source implementation/proportional architecture review, no unit authoring/execution/compile gate",
+  "tests_or_PHP_execution_authorized": false,
+  "adoption_or_bootstrap_restamp_authorized": false
+}

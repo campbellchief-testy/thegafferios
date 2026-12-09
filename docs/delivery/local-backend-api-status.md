@@ -76,3 +76,9 @@ A confirmed native composition gap remains: legacy Domestic014 scheduler calls s
 | 037 bootstrap | Four authored files; two generated outputs pending accepted036 | Generator not yet run; no account opening or runtime |
 
 Existing Swift runners that compare against captured PHP expected outputs are PHP comparative tests even when PHP itself is not launched. They remain subject to explicit user approval and must not be automatically included in the later native unit-execution phase. Future native behavioral tests may reuse pinned worlds as input without comparing PHP oracle expectations.
+
+## Bootstrap037 committed; progression038 active
+
+Bootstrap037 is now committed at `0799fe1`: actual build generation and nonmutating artifact check succeeded on the accepted036 snapshot, with111 declared source inputs and two pinned resources. Its optional108-source production typecheck passed with one redundant-try warning. No unit, engine, database, PHP or installed execution occurred. The resulting fingerprint is a declared-source snapshot, not executable attestation; later relevant source changes require an explicit refresh before adoption. General progression admission038 is now source-active to prevent replacing an owned unsettled interval before required weekly/contract/youth/offer closure. Named manual-save slots remain a genuine separate implementation gap. Backend production is not yet complete.
+
+[038 source scope](../contracts/local-engine-programme/backend-progression038-code-first-owner-proposal.md). Source-first acceptance remains in force; no tests are scheduled.

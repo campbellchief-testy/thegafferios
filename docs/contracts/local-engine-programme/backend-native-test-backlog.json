@@ -98,6 +98,27 @@
       "tests_ported": false,
       "tests_executed": false,
       "debt": "Native behavioral test-source port after backend implementation, then execution. Existing PHP comparators remain user-approval only."
+    },
+    {
+      "id": "authority036",
+      "production_written": true,
+      "tests_ported": false,
+      "tests_executed": false,
+      "debt": "Port meaningful native behavioral/error/storage tests after backend production implementation; execute only after completion. PHP expected-output comparison is separately approval-only."
+    },
+    {
+      "id": "bootstrap037",
+      "production_written": true,
+      "tests_ported": false,
+      "tests_executed": false,
+      "debt": "Port meaningful native behavioral/error/storage tests after backend production implementation; execute only after completion. PHP expected-output comparison is separately approval-only."
+    },
+    {
+      "id": "progression038",
+      "production_written": false,
+      "tests_ported": false,
+      "tests_executed": false,
+      "debt": "Port meaningful native behavioral/error/storage tests after backend production implementation; execute only after completion. PHP expected-output comparison is separately approval-only."
     }
   ],
   "PHP_parity": "separate explicit user approval only after backend OR frontend, no automatic start or frontend blocker",
