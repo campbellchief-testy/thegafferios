@@ -15,6 +15,7 @@ internal enum LocalBackendComputation {
             let expected=try descriptor(operationID:d.operationID,request:d.request,context:d.context,source:source)
             guard try LocalBackendOperationCodec.descriptor(expected) == LocalBackendOperationCodec.descriptor(d) else{throw LocalBackendFailure.invalidEvidence}
         }else{guard d.sourceWorldHash == nil,case .create=d.request else{throw LocalBackendFailure.invalidEvidence}}
+        try LocalBackendProgressionAdmission.require(request:d.request,currentRecord:source,activeMatch:match.map{LocalBackendProgressionAdmission.projection($0)},activeWeekly:weekly.map{LocalBackendProgressionAdmission.projection($0)})
         var world:LocalWorldState
         var name=source?.name ?? "",selection=source?.selection,report=source?.report,compact=source?.compact,finance=source?.weekly,continuation=source?.continuation ?? .office
         if let source{world=source.world}else{guard case let .create(seed,club,country)=d.request else{throw LocalBackendFailure.invalidRequest};world=try factory.create(baseSeed:seed,humanClubName:club,country:country);name=club}

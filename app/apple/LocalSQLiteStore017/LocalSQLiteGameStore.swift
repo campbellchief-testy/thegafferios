@@ -544,6 +544,21 @@ final class LocalSQLiteGameStore {
             previous=try LocalBackendOutcome(fields["outcome"]!).value.object
         }else{guard command.action == .createCareer,descriptor.request.family == "create",descriptor.sourceWorldHash == nil,try LocalBackendOperationCodec.descriptor(LocalBackendComputation.descriptor(operationID:descriptor.operationID,request:descriptor.request,context:descriptor.context,source:nil)) == command.input else{throw LocalStoreFailure.corrupt};previous=nil;previousRecord=nil;previousDescriptor=nil}
         func prior(_ key:String)->LocalJSONValue {let v=previous?[key] ?? .null;return v == .string("self") ? command.source!.json:v}
+        if LocalBackendProgressionAdmission.progresses(descriptor.request) {
+            // Resolve ORIGINAL source bindings, not the new result's replaced/cleared active fields.
+            func interval(_ value:LocalJSONValue)throws->LocalBackendProgressionAdmission.Interval? {
+                if value == .null{return nil}
+                let ref=try LocalCareerReference(json:value)
+                guard let source=command.source,ref.careerID == command.careerID,ref.revision<=source.revision else{throw LocalStoreFailure.corrupt}
+                if ref == source {
+                    guard let previousRecord,let previousDescriptor,let previous else{throw LocalStoreFailure.corrupt}
+                    return (previousRecord,try LocalBackendOutcome(.object(previous)),ref,previousDescriptor.request)
+                }
+                let fields=try backendFields(ref,genesis:genesis),originalCommand=try LocalPendingCommand(json:fields["command"]!)
+                return try (LocalCareerRecord(json:fields["record"]!),LocalBackendOutcome(fields["outcome"]!),ref,LocalBackendOperationCodec.descriptor(originalCommand.input).request)
+            }
+            try LocalBackendProgressionAdmission.require(request:descriptor.request,currentRecord:previousRecord,activeMatch:interval(prior("active_match")),activeWeekly:interval(prior("active_weekly")))
+        }
         let m=outcome.value["active_match"]!,w=outcome.value["active_weekly"]!,family=descriptor.request.family
         switch family {
         case "create":guard m == .null,w == .null else{throw LocalStoreFailure.corrupt}
