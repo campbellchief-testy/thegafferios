@@ -1,6 +1,6 @@
 {
   "status": "Bounded backend/API progress snapshot, not full-game completion score",
-  "baseline_main": "c415a63db12f891ee80f7ad32a6ecb6c09f2c0e3",
+  "baseline_main": "33d8fad6aea256b03cd9d24af4651bd2830eb4d2",
   "priority": [
     "Continue native backend/API implementation and meaningful unit tests",
     "Independent unit QA and per-slice commits",
@@ -82,7 +82,7 @@
     },
     {
       "id": "cpuCompetition020",
-      "state": "Swift_source_committed_independent_full_comparison_completed_QA_docs_packaging",
+      "state": "integrated_unselected_Swift_source_and_clean_independent_bounded_comparison",
       "owner": "backend/domain developer",
       "actor": "gaffer-localcpu020",
       "branch": "delivery/local-cpucompetition020-pure",
@@ -94,7 +94,8 @@
       "commits": [
         "622c2a6d6a9d8610a9ceeca6e6c925bbdd0e5699",
         "37064bf21bd0fbcba4c591c5adcd718170168719",
-        "c415a63db12f891ee80f7ad32a6ecb6c09f2c0e3"
+        "c415a63db12f891ee80f7ad32a6ecb6c09f2c0e3",
+        "ba5e4d16765eff18bb88519f4fcd3c842a46fb37"
       ],
       "final_source_manifest_sha256": "2812711b4e10132a8570801e8fb2b07213c8fbe16c5daf4f56c9c49b548feb58",
       "independent_session": 12181,
@@ -104,6 +105,21 @@
       "independent_default_anchors": 17,
       "ported_native_unit_tested": true,
       "PHP_equivalence_confirmed_scope": "Bounded two CPU-day APIs on pinned12scenario17anchor corpus; not wholeleague/season equivalence"
+    },
+    {
+      "id": "aiManagerAssessment021",
+      "state": "integrated_unselected_Architect_reviewed_and_native_unit_QA",
+      "ported_unit_tested_status": "accepted bounded source/native-unit slice",
+      "PHP_equivalence_status": "NOT_MEASURED_pending_explicit_user_approval",
+      "commits": [
+        "782fa9b2e4403b5e24b3a22bf60f61289a304470",
+        "33d8fad6aea256b03cd9d24af4651bd2830eb4d2"
+      ],
+      "independent_native_checks": 77,
+      "total_compiled_Swift": 36,
+      "copied_source_resource_inputs": 42,
+      "protected_actor_readonly_inputs": 542,
+      "scope": "Complete declared AI assessment method; no whole Living/human-board/season/controller/frontend/storage adoption claim."
     }
   ],
   "limits": [
@@ -111,25 +127,25 @@
     "Current app remains the tested legacy file-store harness; no SQLite adoption, live migration, frontend expansion or new installed competition capability follows.",
     "Full lower-level families, CPU/season orchestration, copied migration, durability/protection/device and final frontend acceptance remain open."
   ],
-  "updated_utc": "2026-12-09T20:31:06.063922+00:00",
-  "current_execution": "AI021 source/native unit-test authoring active; CPU12181 completed naturally with a clean measured bounded result. No new PHP comparisons. Frontend follows native backend/API readiness without a PHP-parity gate; live adoption remains separate.",
+  "updated_utc": "2026-12-09T20:49:14.166760+00:00",
+  "current_execution": "AI021 source and independent native77-unit QA committed; match narrative022 source/unit-test authoring active. No fresh PHP testing. Frontend progression has no PHP-parity prerequisite; live adoption remains separate.",
   "sqliteS3_preparation": {
     "state": "read_only_design_proposal_no_code_or_runtime_GO",
     "design_sha256": "ab6899856d63e309affc4123ff6b2dfd2e05cb3e8300a8f493a636ec344497b1",
     "scope": "Controlled copied-importer/pointer proposal only; no live migration, old-writer fence, selected adoption or profile operations."
   },
   "next_leaf_preparation": {
-    "id": "aiManagerAssessment021",
+    "id": "matchNarrative022",
     "state": "CURRENT_SOURCE_UNIT_TEST_OWNER_ACTIVE",
-    "actor": "gaffer-localassessment021",
-    "branch": "delivery/local-aiassessment021-pure",
-    "base": "02bda673aab67677d38ac066ae5ad0521b72e0d2",
+    "actor": "gaffer-localnarrative022",
+    "branch": "delivery/local-match-narrative022-pure",
+    "base": "782fa9b2e4403b5e24b3a22bf60f61289a304470",
     "current_paths": 4,
-    "deferred_parity_history_paths": 3,
-    "protected_inputs": 542,
-    "owner_manifest_sha256": "974a03abf8ff8477716502614e0ca0bc8c7d951250bbaceecd21434404bf1793",
-    "ported_unit_tested_status": "source authoring; native execution not yet run",
-    "PHP_equivalence_status": "pending deferred consolidated parity, not experimentally measured"
+    "protected_actor_inputs": 549,
+    "owner_manifest_sha256": "7c53c1bea8ebb89b1c9006cef84701913e673fb5b5336060357ad967c9378ec1",
+    "API": "LocalMatchNarrative.recordMatch(world:clubKey:narrative:boardConfidence:boardChange:) throws -> LocalJSONValue",
+    "native_unit_execution": "not yet run",
+    "PHP_equivalence": "pending explicit user approval; no current PHP tooling"
   },
   "acceptance_policy": {
     "current": "Architect-reviewed implementation plus meaningful Swift unit tests and independent unit QA; source equivalence provisional for delivery",

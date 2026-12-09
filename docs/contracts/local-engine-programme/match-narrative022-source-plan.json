@@ -1,0 +1,47 @@
+{
+  "status": "READ_ONLY_NEXT_OWNER_PROPOSAL_UNIT_FIRST_NO_RUNTIME",
+  "current_new_paths4": [
+    "app/apple/LocalMatchNarrative022/LocalMatchNarrative.swift",
+    "app/apple/LocalMatchNarrative022/MatchNarrativeTests.swift",
+    "app/apple/LocalMatchNarrative022/README.md",
+    "app/apple/test-native-local-match-narrative.sh"
+  ],
+  "existing_edits": [],
+  "API": "LocalMatchNarrative.recordMatch(world:clubKey:narrative:boardConfidence:boardChange:) throws -> LocalJSONValue",
+  "php_reference_revision": "3bb0dc5576841afe3cd68cf4910514b552dc1c67",
+  "php_semantic_pins": {
+    "web/backend/app/Domain/Football/SeasonNarrative.php": "60c228bdb87b52ced56e447e3da05a34ec367667dda8fd9304447b295ba1a96f",
+    "web/backend/app/Domain/Football/LivingCareerEngine.php": "133975d561ae83bc030224a6fd812192bb133783a0c682e4d0152f9efbb3642f",
+    "web/backend/app/Application/Careers/PlayMatchService.php": "b064866477ec315bfcefd90a79d5d4a8e75a584b5bbe809166e8d8bd3501ccd3"
+  },
+  "native_coverage_and_resource_pins": {
+    "app/apple/LocalGameEngine/LocalSeasonNarrative.swift": "f895898703c05f73f22dd6130cb3d74483da9ef25ac9635ce5d219ce83c00cf2",
+    "app/apple/LocalGameEngine/LocalLivingCareer.swift": "98ea922bd90395b60aa6ba0c448115340aa9c76eb4c7cd11dad9e95b4e906815",
+    "app/apple/LocalGameEngine/LocalWorldState.swift": "723934b1358293e1eeaadbc50836bc1e066e20ae86e50dd84dc72413ea5b3207",
+    "app/apple/LocalGameEngine/LocalJSONValue.swift": "6f642abb1a5713064163c798821cb39da1a4ac303eac793b5a37847148eef7e5",
+    "app/apple/LocalGameEngine/LocalMatchRules.swift": "dcc2ed46872515c46f8f8845394ad8dbfc77e70d70e5c95abb920701dae7b246",
+    "app/apple/LocalGameEngine/Resources/next-world-v1.json": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d",
+    "app/apple/LocalGameEngine/Resources/countries-v1.json": "4ef4425fdc1ffe09860135f4ffc0eb0a3cb9e51c684ae8a65be1d585cf644ad2"
+  },
+  "actual_reached_php_lines": {
+    "SeasonNarrative.php": [
+      "140\u2013180",
+      "182\u2013335",
+      "353\u2013391",
+      "393\u2013552",
+      "554\u2013560",
+      "573\u2013589",
+      "605\u2013end"
+    ],
+    "LivingCareerEngine.php": [
+      "374\u2013455 caller"
+    ]
+  },
+  "existing_private_coverage": "LocalSeasonNarrative.swift ensure/init/league expectations and private tableContext already ported; bounded helper overlap disclosed, no selected refactor/human substitution",
+  "acceptance": "Architect source review + meaningful native units + independent unit QA; provisional source equivalence, NOT experimental PHP parity",
+  "parity": "Deferred until explicit product owner approval after backend OR frontend completion; no automatic trigger or frontend gate",
+  "deferred_parity_paths": [],
+  "runtime_or_implementation_authorized_by_this_packet": false,
+  "next_required": "Fresh exact DM owner/protected baseline freeze; no new broad user approval",
+  "md_sha256": "9a1f783932c235ef259230e7861ee7ea8b7a588d96256abe610bb960cc4deecd"
+}

@@ -1,0 +1,9 @@
+# AI021 final native-unit source closure
+
+APPROVED source closure for final four-file candidate3cf274536dcd64ac6522364dedcc8a680797e66f3a92e2f2b6ab197a4a3f9c99; independent native unit QA remains separate and pending. All4 authored/542 protected/36 TOTAL compile/four resource pins independently exact. Production75e2dd86, tests5427c332 and runnercd17210f are byte-identical to corrected source clearance c1bb and actual executed inputs. No PHP artifacts or comparative gate.
+
+Only README6022dca2 differs from corrected-source and executed archive, replacing the pending status paragraph with actual developer first native compilation/unit pass77/exit0. Inspected actual stdout and exit record: PASS77 with explicit pending-PHP statement; execution stderr empty, and no production/test correction after execution. Execution-time README is archived. Unit acceptance means reviewed source and meaningful native tests, not experimentally PHP-equivalent; explicit product-owner approval still controls later parity timing.
+
+One nonblocking workspace provenance cleanup: inherited top-level executed:false in final manifest contradicts its explicit execution record and final status. Correct that metadata to true when packaging the final evidence; source bytes and QA executable inputs need no change or rerun. This does not negate the inspected actual log or delay independent QA. Preserve original manifest as history if refrozen.
+
+Earlier nested-value/table/recovery test findings are closed as source corrections before the first run; no failures or corrections after the first execution are invented. Final independent unit QA/source-copy outcome and scoped four-file commit remain required. No selected target, rule identity, fixture simulation, human board closure, frontend, SQLite migration/adoption or profile operation is included. Architect performed only source/diff/hash/log inspection, no compiler/unit/domain runtime.

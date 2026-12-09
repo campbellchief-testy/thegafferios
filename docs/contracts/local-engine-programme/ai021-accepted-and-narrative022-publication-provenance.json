@@ -1,0 +1,18 @@
+{
+  "status": "Accepted native-unit AI slice and next source-only narrative owner; no PHP authority",
+  "byte_identical_Architect_reviews_and_next_scope": {
+    "docs/contracts/local-engine-programme/ai021-owner-and-early-source-verdict.md": "bc97330aed519e3ebb643d48ff3a99c4e0c99f4e630af054fbf9b3054dcfebfb",
+    "docs/contracts/local-engine-programme/ai021-four-source-before-unit-verdict.md": "c1f94ce88a351b1d5952fd50be9e0b6ded2bf50337a0e27fee076116814d748c",
+    "docs/contracts/local-engine-programme/ai021-corrected-four-source-unit-clearance.md": "c1bbd4f88185b861d55f52155dd190016c5e53a97e1906259ee3744740a926ac",
+    "docs/contracts/local-engine-programme/ai021-final-native-unit-source-closure.md": "ce154cb82bfe26fa429046053aec4195e8e08747b8ac2af836a9a5d5d938fd2c",
+    "docs/contracts/local-engine-programme/match-narrative022-owner-proposal.md": "9a1f783932c235ef259230e7861ee7ea8b7a588d96256abe610bb960cc4deecd",
+    "docs/contracts/local-engine-programme/match-narrative022-source-plan.json": "ad29c03595b68533007fd8babeaedd9d1badcd0a0eda4e53df19480240a4d782",
+    "docs/contracts/local-engine-programme/narrative022-owner-freeze-verdict.md": "20893f467391091a0e577e2181c099b7396968e061e370a112d08815949b0b73"
+  },
+  "AI_source": "782fa9b2e4403b5e24b3a22bf60f61289a304470",
+  "AI_independent_native_QA": "33d8fad6aea256b03cd9d24af4651bd2830eb4d2",
+  "AI_equivalence": "Not experimentally measured; unit acceptance only",
+  "next_owner_manifest_sha256": "7c53c1bea8ebb89b1c9006cef84701913e673fb5b5336060357ad967c9378ec1",
+  "parity_policy": "ONLY explicit user approval after backend OR frontend as product owner chooses; no auto trigger/frontend blocker",
+  "no_activation": "No frontend, installed app, profile/credit, SQLite migration or selected rules change."
+}

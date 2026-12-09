@@ -1,0 +1,7 @@
+# Narrative022 owner freeze
+
+APPROVED exact owner manifest7c53c1bea8ebb89b1c9006cef84701913e673fb5b5336060357ad967c9378ec1, actor gaffer-localnarrative022, branch delivery/local-match-narrative022-pure, baseline782fa9b2e4403b5e24b3a22bf60f61289a304470. Four owned NEW paths exactly match approved9a1f7839/ad29c035 proposal. Independently rehashed549 protected paths,3 semantic PHP sources and7 native/resource pins: exact, with semantic pin maps unchanged from the approved plan.
+
+Complete public recordMatch returns narrative LocalJSONValue, with its actual table/status/chairman/dressing-room/history closure. Existing private narrative coverage is acknowledged; bounded helper overlap stays unselected without selected visibility changes or fake-human/ensure substitution. No simulation, human-board score/review/dismissal, frontend, profile or persistence/SQLite scope. Current source work may proceed; actual authored code/tests and TOTAL compile/resource freeze receive ordinary proportional conformance review before the scheduled native unit run.
+
+Acceptance remains source-faithful Swift implementation, meaningful native unit tests, Architect review and independent native QA; experimental equivalence is pending. No PHP producer/corpus/frame-helper path exists in this scope; parity timing is product-owner chosen after backend OR frontend and starts only on explicit user approval. Architect performed read-only pin/scope inspection and no runtime. Destination absence is the DM pre-mutation recorded fact, not reasserted after authoring has begun.
