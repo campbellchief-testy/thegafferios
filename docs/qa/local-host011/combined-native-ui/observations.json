@@ -1,0 +1,56 @@
+{
+  "scope": "Actual installed verification of client fixes UX013, UX014 and UX015",
+  "owner": "Root exclusive CUA and gameplay; delivery manager coordinates build, audit and QA",
+  "code_main": "be17daf6da50ef5f3d9ccff319b1f7f972a5a248",
+  "artifact_manifest_sha256": "510c4b317eac7234b5d3afc341a529d2843e6b82f13f4ce02f2a20a6a92370ec",
+  "build_session": 52001,
+  "install_session": 18035,
+  "installed_startup_pid": 28213,
+  "observations": [
+    {
+      "step": "Updated app actual Library",
+      "result": "Original OfflineNativeQA Liverpool/Week2/499 present, developmentbadge."
+    },
+    {
+      "step": "Actual free resume waiting feedback",
+      "result": "Clicked once; Working on your local career\u2026 Please wait visible, controlsdisabled; no paidload."
+    },
+    {
+      "step": "Actual custom-scheme direct Save Room",
+      "result": "Free resume completed at499. Office\u2192SaveRoom explicit click; transientemptywhileactualreadpending, then actualcareerrow/499/Localcareersready WITHOUTmanualRefresh. No exception or staleemptylisting. UX015 actualgafferWKgate passes."
+    },
+    {
+      "step": "Actual native font focus",
+      "result": "Focused career-name input, typed Native UI Retest, dismissed keyboard. Input and panel right edges remain in viewport; no focusautozoom/rightclipping. No newcareercreated."
+    },
+    {
+      "step": "Genuine playback regression career",
+      "result": "After PHP CPU release, QuickStart actual Sunderland selected. START CAREER clicked once for Native UI Retest at11:37. No paidload/grant/reset/rawfixture. Awaiting nativecreate reply; originalcareer immutable records to be preserved."
+    },
+    {
+      "step": "Actual genuine career and first friendly",
+      "result": "Created Native UI Retest / Sunderland at499; Chelsea offer for Richard Blair explicitly KeepOpen once, legal Assistant Advice, confirmed Sunderland v Middlesbro once."
+    },
+    {
+      "step": "Actual native UX014 controls",
+      "result": "Paused at12 minutes/1-0/1x. Native rate select2x left same score/minute/frame paused. Inner PLAY and mobile RESUME agreed. Inner PLAY retained2x; observed21 minutes and both PAUSE. Mobile PAUSE stopped24 minutes/2-0, retained2x; separate later observation confirmed stable frame. Explicit mobile RESUME retained2x. Full width pitch with both edges visible."
+    },
+    {
+      "step": "Actual full-time boundary",
+      "result": "Sunderland2-2Middlesbro. The Daily Roar actual newspaper confirms2-2; result saved and explicit CONTINUE WEEKLY ACCOUNTS remains required. No weekly action clicked, no extra paid load or grant. Heavy verification window released to delivery manager."
+    }
+  ],
+  "captures": {
+    "input-after-typing.png": "4b14019b36e7e0c96a5ce938b5525561d98804005375255f83babef26dbc5f27",
+    "paused-24-two-times.png": "4ac63c1479d9fa2eb0679f2e9557419a232c384ba6214067867a67c48340ac60",
+    "full-time-weekly-pending.png": "70476ac179561db327fd9e6fac53102590b00ade8779fbc678f2719f7c527418"
+  },
+  "limits": [
+    "Observed simulator development identity and storage mode; live Apple and physical-device protection are separate.",
+    "No restart was performed during this combined UX retest. Earlier original-build500/499 restart evidence remains separate.",
+    "No unread private network counter was interpreted as zero requests.",
+    "Second career weekly accounts remain untouched at this checkpoint.",
+    "Second career creation and first match legitimately advance revision/current-career/count; original Liverpool record remains immutable."
+  ],
+  "source_progress_sha256": "fa8d5b63a52bd01413943b1227881e9a52e78c3fc3aade1d1471e6e785b6b2ec"
+}
