@@ -1,0 +1,102 @@
+import Foundation
+
+internal struct LocalBackendReply {
+    enum Status {case completed,alreadyCompleted}
+    let status:Status
+    let record:LocalCareerRecord
+    let outcome:LocalBackendOutcome
+    let reference:LocalCareerReference
+    let originalExpectedAccountRevision:Int64
+    let reservedAccountRevision:Int64
+    let publishedAccountRevision:Int64
+    let observedAccountRevision:Int64
+}
+
+/// Native session-owned coordinator; authorize is supplied by that session at every publication boundary.
+internal final class LocalBackendAuthority {
+    private let store:LocalSQLiteGameStore
+    private let catalogue:LocalCountryCatalogue
+    private let factory:LocalWorldFactory
+    private let context:LocalBackendRuleContext
+    private let operationLock=NSRecursiveLock()
+    private var uncertainty:SQLiteUncertainAttempt?
+    init(store:LocalSQLiteGameStore,catalogue:LocalCountryCatalogue,factory:LocalWorldFactory,context:LocalBackendRuleContext){self.store=store;self.catalogue=catalogue;self.factory=factory;self.context=context}
+    private func requireCertain()throws {
+        guard let attempt=uncertainty else{return}
+        let capture=try store.captureCurrent()
+        guard attempt.proves(capture)else{throw LocalBackendFailure.unavailable}
+        uncertainty=nil
+    }
+    private func reply(_ proof:SQLiteOwnedBackendOperation,_ status:LocalBackendReply.Status,authorize:()throws->Void)throws->LocalBackendReply {
+        try authorize();try store.requireOwnedBackendCurrent(proof)
+        return LocalBackendReply(status:status,record:proof.record,outcome:proof.outcome,reference:proof.reference,originalExpectedAccountRevision:proof.command.reservedRevision-1,reservedAccountRevision:proof.command.reservedRevision,publishedAccountRevision:proof.publishedAccountRevision,observedAccountRevision:proof.observedAccountRevision)
+    }
+    /// operationID is exactly the native reserved-revision candidate key, not a UUID or ownership token.
+    func perform(careerID:String,operationID:String,expectedAccountRevision:Int64,request:LocalBackendRequest,authorize:()throws->Void)throws->LocalBackendReply {
+        operationLock.lock();defer{operationLock.unlock()}
+        try authorize();try requireCertain()
+        guard expectedAccountRevision>=1,expectedAccountRevision<=LocalStoreCodec.maximumRevision-2,
+              operationID == (try LocalBackendOperationCodec.operationKey(careerID:careerID,reservedRevision:expectedAccountRevision+1))else{throw LocalBackendFailure.invalidRequest}
+        // Roundtrip the closed parser before any game computation/reservation, including recovery-relevant inputs.
+        let value=try LocalBackendOperationCodec.request(request),typed=try LocalBackendOperationCodec.request(value)
+        _=try LocalStoreCodec.bytes(value,maximumBytes:LocalCareerRecord.detailLimit)
+        if let prior=try store.ownedBackendOperation(careerID:careerID,operationID:operationID) {
+            guard prior.descriptor.context == context,try LocalBackendOperationCodec.request(prior.descriptor.request) == value else{throw LocalBackendFailure.conflict}
+            return try reply(prior,.alreadyCompleted,authorize:authorize)
+        }
+        let capture:SQLiteStoreCapture,current:SQLiteOwnedBackendOperation?
+        if case .create=typed {
+            capture=try store.captureCurrent(expectedAccountRevision:expectedAccountRevision)
+            guard capture.account.pending == nil,!capture.account.careers.contains(where:{$0.careerID == careerID})else{throw LocalBackendFailure.conflict}
+            current=nil
+        }else{
+            capture=try store.readForAction(careerID:careerID,expectedAccountRevision:expectedAccountRevision)
+            current=try store.currentBackend(capture:capture)
+            guard let current,current.descriptor.context == context else{throw LocalBackendFailure.incompatibleContext}
+        }
+        let active=try current.map{try store.activeBackendSources($0)}
+        let descriptor=try LocalBackendComputation.descriptor(operationID:operationID,request:typed,context:context,source:current?.record)
+        _=try LocalBackendOperationCodec.descriptor(descriptor)
+        let result=try LocalBackendComputation.compute(careerID:careerID,descriptor:descriptor,source:current?.record,current:current,match:active?.match,weekly:active?.weekly,factory:factory,catalogue:catalogue)
+        let prepared=try store.preflightBackend(capture:capture,descriptor:descriptor,result:result.record,outcome:result.outcome)
+        return try publish(prepared,reserve:true,authorize:authorize)
+    }
+    private func publish(_ prepared:SQLitePreparedCommit,reserve:Bool,authorize:()throws->Void)throws->LocalBackendReply {
+        let command=prepared.command
+        uncertainty = .mutation(source:prepared.proofSource,command:command,result:prepared.result,reference:try prepared.expectedReference())
+        if reserve{_=try store.reservePrepared(prepared,authorize:authorize)}
+        try store.stagePrepared(prepared,authorize:authorize)
+        _=try store.finishBackend(command,authorize:authorize)
+        let observed=try store.captureCurrent()
+        guard uncertainty?.proves(observed) == true else{throw LocalBackendFailure.unavailable}
+        uncertainty=nil
+        guard let proof=try store.ownedBackendOperation(careerID:command.careerID,operationID:command.candidateKey)else{throw LocalBackendFailure.invalidEvidence}
+        return try reply(proof,.completed,authorize:authorize)
+    }
+    /// No replacement request, rule fingerprint, source reference or orders are accepted.
+    func finishPending(authorize:()throws->Void)throws->LocalBackendReply {
+        operationLock.lock();defer{operationLock.unlock()}
+        try authorize()
+        let capture=try store.captureCurrent()
+        guard let command=capture.account.pending else {
+            guard let attempt=uncertainty,case let .mutation(_,original,_,_)=attempt,attempt.proves(capture),let completed=try store.ownedBackendOperation(careerID:original.careerID,operationID:original.candidateKey)else{throw LocalBackendFailure.unavailable}
+            uncertainty=nil;return try reply(completed,.alreadyCompleted,authorize:authorize)
+        }
+        let descriptor=try LocalBackendOperationCodec.descriptor(command.input)
+        guard descriptor.context == context,descriptor.operationID == command.candidateKey else{throw LocalBackendFailure.incompatibleContext}
+        if let staged=try store.stagedBackend(capture:capture){return try publish(staged,reserve:false,authorize:authorize)}
+        let source=try store.pendingBackendSource(capture:capture)
+        if let source{guard source.descriptor.context == context else{throw LocalBackendFailure.incompatibleContext}}
+        let active=try source.map{try store.activeBackendSources($0)}
+        let result=try LocalBackendComputation.compute(careerID:command.careerID,descriptor:descriptor,source:source?.record,current:source,match:active?.match,weekly:active?.weekly,factory:factory,catalogue:catalogue)
+        let prepared=try store.preflightRecoveryBackend(capture:capture,result:result.record,outcome:result.outcome)
+        return try publish(prepared,reserve:false,authorize:authorize)
+    }
+    func readMatchSummary(careerID:String,operationID:String,authorize:()throws->Void)throws->LocalJSONValue {
+        operationLock.lock();defer{operationLock.unlock()}
+        try authorize()
+        guard let proof=try store.ownedBackendOperation(careerID:careerID,operationID:operationID)else{throw LocalBackendFailure.unavailable}
+        let result=try LocalOwnedMatchSummary.project(proof)
+        try authorize();try store.requireOwnedBackendCurrent(proof);return result
+    }
+}
