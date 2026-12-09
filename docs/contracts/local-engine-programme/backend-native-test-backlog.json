@@ -1,0 +1,32 @@
+{
+  "current_phase": "BACKEND_PRODUCTION_IMPLEMENTATION_FIRST",
+  "test_source_porting": "after backend production implementation complete",
+  "test_execution": "HELD until backend code complete; no suite scheduled now",
+  "historical_execution": "Preserve existing actual results under original source hashes; do not restamp onto later changed source",
+  "items": [
+    {
+      "id": "tableComposition027",
+      "production_commit": "df839d371b48a9dfb3bcc138f623f02e536c1cae",
+      "production_written": true,
+      "compile_checked": false,
+      "tests_ported": "existing composition source and runner authored before new policy, preserved",
+      "tests_executed": false,
+      "deferred_native_regressions": [
+        "new actual Movement-to-public-consumer composition suite",
+        "affected AI assessment suite",
+        "affected human assessment suite",
+        "affected narrative suite"
+      ],
+      "source_identity": "Selected Living helper hash changed. Prior AI/Human/narrative runtime evidence remains historical, not executed evidence on027 bytes."
+    },
+    {
+      "id": "seasonRuntime028",
+      "production_written": "in progress",
+      "compile_checked": false,
+      "tests_ported": false,
+      "tests_executed": false,
+      "debt": "Full annual records and season complete/rollover native behavior and composition; develop test source only in later test-port phase."
+    }
+  ],
+  "PHP_parity": "separate explicit user approval only after backend OR frontend, no automatic start or frontend blocker"
+}

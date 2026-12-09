@@ -211,18 +211,28 @@
     "Current app remains the tested legacy file-store harness; no SQLite adoption, live migration, frontend expansion or new installed competition capability follows.",
     "Full lower-level families, CPU/season orchestration, copied migration, durability/protection/device and final frontend acceptance remain open."
   ],
-  "updated_utc": "2026-12-09T21:56:09.249439+00:00",
-  "current_execution": "TableComposition027 production committed source-only; existing test sources uncompiled/unexecuted. Cohesive remaining backend implementation batches next; no unit suites or PHP runs scheduled.",
+  "updated_utc": "2026-12-09T21:58:22.098666+00:00",
+  "current_execution": "SeasonRuntime028 production-only owner active; annual records and SeasonEngine complete/rollover. Table027 source committed uncompiled/unexecuted. No native unit or PHP runs scheduled.",
   "sqliteS3_preparation": {
     "state": "read_only_design_proposal_no_code_or_runtime_GO",
     "design_sha256": "ab6899856d63e309affc4123ff6b2dfd2e05cb3e8300a8f493a636ec344497b1",
     "scope": "Controlled copied-importer/pointer proposal only; no live migration, old-writer fence, selected adoption or profile operations."
   },
   "next_leaf_preparation": {
-    "state": "CODE_FIRST_COHESIVE_PRODUCTION_SCOPE_PREPARING",
-    "owner": "backend/domain developer",
-    "tests": "no authoring or execution gate; existing tests preserved",
-    "Architect": "genuine architecture/tradeoffs and proportional source review"
+    "id": "seasonRuntime028",
+    "state": "PRODUCTION_IMPLEMENTATION_ACTIVE",
+    "actor": "gaffer-localseason028",
+    "branch": "delivery/local-season-runtime028",
+    "base": "cb2a8f9a86707a5fb5b541cd3f52e4a1273a9509",
+    "current_paths": 3,
+    "protected_actor_inputs": 572,
+    "owner_manifest_sha256": "7f69988a1f116de091eea0a7bb8e6f9978717a1389f1951cdceb8d20dd6afe92",
+    "production_written": "in progress",
+    "compile_checked": false,
+    "tests_ported": false,
+    "tests_executed": false,
+    "PHP_equivalence": "unmeasured explicit-user-approval deferred",
+    "scope": "Annual club records plus full SeasonEngine completion/rollover. No selected project/profile/frontend/adoption."
   },
   "acceptance_policy": {
     "current": "Architect-reviewed implementation plus meaningful Swift unit tests and independent unit QA; source equivalence provisional for delivery",

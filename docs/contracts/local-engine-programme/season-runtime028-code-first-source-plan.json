@@ -1,0 +1,45 @@
+{
+  "status": "APPROVED_SOURCE_ONLY_IMPLEMENTATION_PENDING_FRESH_DM_OWNER_FREEZE",
+  "new_paths": [
+    "app/apple/LocalSeasonRuntime028/LocalClubSeasonRecords.swift",
+    "app/apple/LocalSeasonRuntime028/LocalSeasonRuntime.swift",
+    "app/apple/LocalSeasonRuntime028/README.md"
+  ],
+  "existing_edits": [],
+  "php_reference_revision": "3bb0dc5576841afe3cd68cf4910514b552dc1c67",
+  "php_semantic_pins": {
+    "web/backend/app/Domain/Football/ClubRecords.php": "6fd1c23d14bd038f4d06287cd6323ac3942ce7d5a541ffdf3fbd9d9903ff534f",
+    "web/backend/app/Domain/Football/ClubReputation.php": "6ffbd40e0f402f6a4220dcf8404b2d22fa7cc773621e192b4c4c8dc8e9d2057c",
+    "web/backend/app/Domain/Football/LeagueTableRanking.php": "a83ce50c651d7d993a8b294409535a964a5c33c8ba1696b70a5dfee44a04df6f",
+    "web/backend/app/Domain/Football/EuropeanCompetitionScheduler.php": "e2205f20ebe99ad556fa6434516eba667ab6dbcd5f3360661c374df66bac740d",
+    "web/backend/app/Domain/Football/SeasonEngine.php": "e52cffff0ed3fcd1c3fc215048c725f6978a81409918fda67bac5beccdadfbd8"
+  },
+  "native_dependency_pins": {
+    "app/apple/LocalCompetitiveRecord013/LocalCompetitiveRecordSupport.swift": "722ea1b88620aff6a920aa5faf07eece6fb5f4d9faa8211a74f6e36325169b86",
+    "app/apple/LocalCompetitiveRecord013/LocalCompetitiveRecord.swift": "913c1f01af207eba4a69b851e6661f459046b831f6229e0880eb46d2f1f641d0",
+    "app/apple/LocalDomesticCup014/LocalDomesticCupSupport.swift": "2986c4068d32b6d37ffa3df228da7c55724f9a679880f262829c3ceb69253c1e",
+    "app/apple/LocalGameEngine/Projection/LocalClubRecordViews.swift": "0e4f832aa742cac8ee6c412be4d194fd569cf43b577efb24f4175beac0c28c21",
+    "app/apple/LocalGameEngine/LocalWorldClubRules.swift": "a6d0ddc1b39ba204fd29aa2eaa464396aa8520de3585813e85e8e30ca71dad1a",
+    "app/apple/LocalGameEngine/LocalWeeklyEconomy.swift": "6a68848caff91a0e265d7b8ccefe213c30cce9a579a03c666f1a30c786f5d1d0",
+    "app/apple/LocalGameEngine/LocalWorldFactory.swift": "d010f9377a98d6602de5de6f1a7ad197315fd02105f5f392f7e5b6b02b566da1",
+    "app/apple/LocalGameEngine/LocalWorldState.swift": "723934b1358293e1eeaadbc50836bc1e066e20ae86e50dd84dc72413ea5b3207",
+    "app/apple/LocalGameEngine/LocalJSONValue.swift": "6f642abb1a5713064163c798821cb39da1a4ac303eac793b5a37847148eef7e5",
+    "app/apple/LocalGameEngine/Resources/next-world-v1.json": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d",
+    "app/apple/LocalSeasonMovement026/LocalSeasonMovement.swift": "741363907185079edaa0d197f446693e95ca3b9c7529caf7c62d64993ccdf822",
+    "app/apple/LocalEuropeanCup015/LocalEuropeanCompetitionRuntime.swift": "93a18d31f827026885b73e078b099b837066556062221266121c4d8fed394f4e",
+    "app/apple/LocalEuropeanCup015/LocalEuropeanCompetitionSupport.swift": "400d02596c6d49f2a05ab40192101e7954e2971e4059b20f3321b13ecaf7792a",
+    "app/apple/LocalDomesticCup014/LocalDomesticCupRuntime.swift": "88a728edcf061add8f6b9756e65d484c4806d50bba5683c7c0d568d08019071d",
+    "app/apple/LocalGameEngine/LocalSeasonSelection.swift": "16d154d9f66669c2f861f391927eadcda0fc4b64605abe3481bee64cb96528a5",
+    "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityMatch.swift": "0692511c101d869cd4805f75ecd20acc916df0d97f1713dea4b80447af763a3c",
+    "app/apple/LocalGameEngine/SeededRandom.swift": "4476ae9698dd4a1c963397676b1f49a6b81ea852cc06677cbda9ad199b2bd9fc"
+  },
+  "source_proposal_sha256": "8753c6cfe5a58eb417d5d867445f99933c22c8f9f57af494ef1fce0909304cd5",
+  "prior_draft_sha256": {
+    "md": "a4666486441256207974c98cba9d6baf0b1fb64c7a53a9d9022c2b9d5b4f6817",
+    "json": "ed260295eb04155996f5968dc9e707b691aecac8c32be33509c94ba637c5f612"
+  },
+  "acceptance": "SOURCE_FIRST_UNIT_PORTING_AFTER_BACKEND_IMPLEMENTATION_EXECUTION_AFTER_BACKEND_COMPLETE",
+  "php_comparison": "EXPLICIT_PRODUCT_OWNER_APPROVAL_ONLY",
+  "runtime_authorized": false,
+  "selected_activation_authorized": false
+}
