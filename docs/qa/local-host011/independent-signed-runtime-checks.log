@@ -1,0 +1,62 @@
+=== audit-execution.log (preserved run; portable display) ===
+Traceback (most recent call last):
+  File "<workspace>/work/local-host011/signed-runtime-functional-qa/audit.py", line 27, in <module>
+    for arch,v in sections[name].items():assert v['sha256']==m['unchanged_native_text_sections'][name][arch]['sha256']
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+=== audit-execution-final.log (preserved run; portable display) ===
+{
+  "result": "PASS",
+  "signed_manifest_sha256": "2a4d9d585fc8c3bb84e321787a80772accdf8b863e5e9690651ab1b273c9b7dd",
+  "original_QA29_unchanged": true,
+  "signed30_exact_manifest": true,
+  "changed_only": [
+    "TheGaffer",
+    "_CodeSignature/CodeResources"
+  ],
+  "other28_original_files_identical": true,
+  "source260_actor_and_QAcopy_unchanged": true,
+  "resource_seal_files2": 26,
+  "identifier": "uk.co.thegafferfootballgame.preview",
+  "Team": "not set",
+  "entitlements": "none",
+  "source_manifest_Web_resources_Info": "byte-identical to independentQA29",
+  "UI_observation_status": "not independently captured; DeviceHub CUA selection stalled then aborted; no AX/screenshot/actions",
+  "limits": "read-only staged artifact audit only; not installed/launched; no runtime efficacy/Keychain/Apple/phone protection claim"
+}
+
+=== deep-strict.log (preserved run; portable display) ===
+<signed-staged-app>: valid on disk
+<signed-staged-app>: satisfies its Designated Requirement
+
+=== directory.log (preserved run; portable display) ===
+Executable=<signed-staged-app>/TheGaffer
+Identifier=uk.co.thegafferfootballgame.preview
+Format=app bundle with Mach-O universal (x86_64 arm64)
+CodeDirectory v=20400 size=316 flags=0x2(adhoc) hashes=3+3 location=embedded
+VersionPlatform=7
+VersionMin=1114112
+VersionSDK=1769472
+Hash type=sha256 size=32
+CandidateCDHash sha256=0172465a9f7e2abdd32384cf255c72be2e67d608
+CandidateCDHashFull sha256=0172465a9f7e2abdd32384cf255c72be2e67d608838fc735cdeabc8c141addeb
+Hash choices=sha256
+CMSDigest=0172465a9f7e2abdd32384cf255c72be2e67d608838fc735cdeabc8c141addeb
+CMSDigestType=2
+Executable Segment base=0
+Executable Segment limit=16384
+Executable Segment flags=0x1
+Page size=16384
+CDHash=0172465a9f7e2abdd32384cf255c72be2e67d608
+Signature=adhoc
+Info.plist entries=24
+TeamIdentifier=not set
+Sealed Resources version=2 rules=10 files=26
+Internal requirements count=0 size=12
+
+=== entitlements.log (preserved run; portable display) ===
+Executable=<signed-staged-app>/TheGaffer
+
+=== Subsequent section-representation comparison ===
+PASS all6 manifest textual section hashes; independent raw6 equality retained
