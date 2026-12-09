@@ -1,0 +1,83 @@
+{
+  "status": "Portable checkout-relative verification PASS; original acceptance remains separately attributed",
+  "original_harness_sha256": "18e8282c58b865a4797751a38dae077d2dec54f3aab2dcf0207cb7937bd45cd5",
+  "original_runner_sha256": "73664d35988af157b1aacb2a752fefe84fe1f73ab055bd3a63b17a824e50ba00",
+  "original_qa_candidate": "de6ad61b29fd10fd497137c580100efc5473ffb2ceca0eefec172ba15c1ec159",
+  "original_session": 5425,
+  "original_result": {
+    "cases": 36,
+    "assertions": 104,
+    "exit": 0
+  },
+  "source_unchanged": true,
+  "runner_adjustments": [
+    "Resolve production source graph from checkout root instead of workspace source-copy sibling",
+    "Use DEVELOPER_DIR or xcode-select rather than a user-specific Xcode path",
+    "Reject command arguments; no database path input"
+  ],
+  "runtime_slot": "After European41577 CPU release; no product/source parity gate added",
+  "portable_execution": {
+    "command": [
+      "bash",
+      "docs/qa/local-sqlite-s2/tools/run-persisted-store-checks.sh"
+    ],
+    "cwd": "<qa-worktree>",
+    "pid": 61729,
+    "start": "2026-12-09T18:01:36.412906+00:00",
+    "end": "2026-12-09T18:01:57.608616+00:00",
+    "exit": 0,
+    "seconds": 21.195
+  },
+  "portable_result": {
+    "status": "PASS portable checkout-relative QA runner",
+    "cases": 36,
+    "assertions": 104,
+    "normal_graph_source_files": 73,
+    "production_inputs_exact": true,
+    "qa_sources_exact_before_after": true,
+    "stdout_sha256": "129735781e9f30b586c962ef11479208389a25a8308f570b0ccab6c9aedb715b",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exit": 0,
+    "end": "2026-12-09T18:01:57.612295+00:00"
+  },
+  "raw_support": {
+    "work/sqlite-s2-reproducible-tools/portable-run/stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "work/sqlite-s2-reproducible-tools/portable-run/result.json": {
+      "sha256": "84a8f5937a13e31a5f9fca26bcc37cec12cc052f998cb0eae61b9f493230a938",
+      "bytes": 439
+    },
+    "work/sqlite-s2-reproducible-tools/portable-run/stdout.log": {
+      "sha256": "129735781e9f30b586c962ef11479208389a25a8308f570b0ccab6c9aedb715b",
+      "bytes": 3648
+    },
+    "work/sqlite-s2-reproducible-tools/portable-run/preflight.json": {
+      "sha256": "af43e79a1ca5bb803e046c552cfc1ee9b69d1124cdc9874ab72f3135ab377e2c",
+      "bytes": 13652
+    },
+    "work/sqlite-s2-reproducible-tools/portable-run/execution.json": {
+      "sha256": "d1b1617438634f209ac3f2a32c7e802fb83dfdcce7ecb6e0c3ea300aff5fa5b5",
+      "bytes": 328
+    },
+    "work/sqlite-s2-reproducible-tools/portable-run/exit.txt": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    }
+  },
+  "toolchain_pins": {
+    "swiftc": {
+      "sha256": "8b164b262ec3a91a13edb13ea2cfefbad250c98fa69bfff22f5e8cfc64a8e9c1",
+      "bytes": 173006256
+    },
+    "SDKSettings.json": {
+      "sha256": "855868bc51c250cee55cccff0a6e5f6e7ef17856e921b44837dfec8c003f0693",
+      "bytes": 7818
+    },
+    "sqlite3.h": {
+      "sha256": "08e576e228c73762fe31d6db3aa9fb445be8a4cd7ad9ba7d872c3df984bdcdaa",
+      "bytes": 582825
+    }
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "status": "Labels and expected outcomes from original executed QA session5425; portable rerun separate",
+  "original_cases": 36,
+  "original_assertions": 104,
+  "cases": [
+    {
+      "kind": "legitimate_control",
+      "name": "healthy exact witness",
+      "expected": "no row/claim writes"
+    },
+    {
+      "kind": "legitimate_control",
+      "name": "genuine direct successor",
+      "expected": "actual barrier, witness-only advancement"
+    },
+    {
+      "kind": "legitimate_control",
+      "name": "initializing exact genesis",
+      "expected": "one grant, witness-only repair"
+    },
+    {
+      "kind": "legitimate_control",
+      "name": "missing UNSTAGED pending candidate",
+      "expected": "valid nil, pending/input/wallet retained"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "head row hash versus bytes",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "head inner envelope checksum",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "SQL revision versus canonical",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "matching-hash semantic balance",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "matching-hash semantic ledger",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "matching-hash semantic pending",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "foreign metadata account",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "foreign metadata genesis",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "forbidden import pair",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "forbidden migration flag",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "missing metadata FK corruption",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "claimed ready missing head",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "nonempty DB absent claim",
+      "expected": "claimUnavailable, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "ready witness mismatch offset0",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "ready witness mismatch offset1",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "ready witness mismatch offset-2",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "lagging successor missing predecessor",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "lagging successor malformed predecessor",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "lagging successor invalid transition",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "initializing cannot bless non-genesis",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "FINISHED missing referenced blob",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "FINISHED blob row hash versus bytes",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "FINISHED matching-hash candidate account_key",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "FINISHED matching-hash candidate genesis_id",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "FINISHED matching-hash candidate reserved_revision",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "FINISHED matching-hash candidate record",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "PENDING present matching-hash candidate command_digest",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "PENDING present matching-hash candidate source_hash",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "PENDING present matching-hash candidate account_key",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "PENDING present matching-hash candidate genesis_id",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "PENDING present matching-hash candidate reserved_revision",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    },
+    {
+      "kind": "malformed_persisted_fixture",
+      "name": "PENDING present matching-hash candidate record",
+      "expected": "corrupt, logical rows+oldclaim unchanged"
+    }
+  ],
+  "boundary": "Only newly generated private temporary databases and injected memory claims; no database-path/SQL arguments, app profiles or Keychain use"
+}
