@@ -1,0 +1,48 @@
+# European015 — unselected pure European scheduling
+
+Actual PHP3bb EuropeanCompetitionScheduler public surface and TwoLegTie, translated into two new Swift production files. No simulation, account, database, clock/weekly/league coordinator, controller, frontend, selected target, identity, profile or lifecycle activation. External production services remain Apple/AppStore only; PHP is a development parity oracle. Existing517 inputs (including prior013/014/S1 and selected sources) are protected; no shared parser or world schema is changed.
+
+## Explicit operation order
+
+`LocalEuropeanCompetitionState(world:competitionOrder:)` validates a unique order with EXACT existing European competition keyset; missing/null/empty state requires empty order. It never guesses map insertion order or silently canonical-loads. `initialize(state:)`, `advanceCompletedStages(state:)`, `prepareNextSeason(state:)` accept and return this value; other APIs are `qualificationFields(world:season:)`, `isEuropeanFixture(fixture:)`, `decidingLegContext(world:fixture:)`, and `tieState(firstLeg:secondLegHome:secondLegAway:)`. Readonly world and explicit competitionOrder are plain domain data, not authority or persisted schema.
+
+Fresh initialization uses source fixed European Cup/Cup Winners' Cup/UEFA order, including the internal initialize in advance. Existing calls carry supplied order. Actual raw factory order differs from ACTUAL SnapshotCodec.encode→decode order (CWC/EC/UEFA); both are valid distinct boundaries. Canonical hashes do not prove order. The source tool captures PHP array_keys BEFORE JSON, raw serialized-input identity and canonical hashes separately, and complete outputs against their own raw/reopened chains. No output sorting, hidden persistence roundtrip or hash-triggered normalization is permitted. See Architect ordering verdict162c1236/addendumfda20f08.
+
+Qualification includes typed holders, global uniqueness, domestic preferred/fallback, source league table club-key tie-break, seeded remaining-pool shuffle and exactly32-per-field or source insufficient-pool rejection. initialize reaches this fallback and prepareNextSeason calls it for next season. Scheduling preserves append/index order, leg-side reversal, source dates and repair-only-unplayed behavior. European group sporting ties preserve original group order (stable PHP sort), unlike qualification's club-key tie-break. Finals retain source neutral/UEFA two-leg distinctions.
+
+Scheduler equal aggregate/away goals respects an existing INTEGER winner or uses its named deterministic fallback, annotating second fixture. It does not simulate a shootout. Kernel `LocalTwoLegContext.needsDecider`/TwoLegTie state is reused for deciding-leg semantics; it must not be confused with the scheduler's fallback winner. Value-copy mutations publish no replacement on throw; no invented idempotency.
+
+## Actual oracle plan and fixed budgets
+
+The oracle JSON was absent during source preparation and is published only after explicitly granted actual capture. No expected formulas/canned outcomes are committed as results. Actual accepted WorldB c063501c provides custom0/nonzero Euro65; four complete contexts retain raw and actual-codec-reopened source worlds and their semantic orders. Planned18mutator cases/25full source poststeps cover fallback/provided/internal initialization, empty state, repeats, direct raw versus reopened chains, identical completed-stage inputs with genuinely different append results, season3 repairs, EC groups/stable sporting ties/final, CWC semifinal/final, UEFA two-leg final, skip states and order-preserving next qualification. Input preparation calls actual source methods plus explicitly labelled derived score inputs, retained as exact input patches/provenance; not played-game claims.
+
+Additional actual read corpus covers qualification seasons/insufficient pool, competition predicates, deciding-leg missing/strict-leg/null-away conditions and TwoLegTie vectors. Complete expected postworlds, source return, input/step hashes, explicit orders and honest float type/bits remain normative. Raw versus reopened paired input canonical hashes must match while orders and actual append-output hashes differ, preventing a vacuous ordering test.
+
+Pre-capture estimate was90–100MB (unmeasured); the actual checkpoint below supersedes that estimate. Budget rejection would require an explicitly reviewed data-only partition. Hard100,000,000-byte complete artifact and16MiB reconstructed-case bounds fail before publication; no trimming, resource cap rise or expected-field normalization. Four full contexts plus patches share INPUT data only; every normative postworld remains complete. The test extractor preserves every field/type/array and order sidecars. All actual rule/codec/autoload/physical120-package references, raw input, capture tool and protected517 pins are fenced.
+
+After separate PHP512 grant:
+
+```
+php -d memory_limit=512M app/apple/LocalEuropeanCup015/capture-european-competition.php --oracle-root=/path/to/immutable3bb
+php -d memory_limit=512M app/apple/LocalEuropeanCup015/capture-european-competition.php --oracle-root=/path/to/immutable3bb --verify
+```
+
+Then independent fresh/nonwriting replay and a separately granted Swift runner `bash app/apple/test-native-local-european-competition.sh`. Its fixture SHA is pinned ONLY to the observed actual capture SHA. It reconstructs full inputs/step patches, verifies canonical hashes and semantic order independently, compares all full worlds, read/tie outputs and strict order-adapter rejections. An explicit test codec-reopen adapter uses the existing canonical JSON value layer and source-produced checksum/order proof; it is not a production persistence implementation.
+
+Initial source-preparation status: no PHP syntax/capture or Swift compile/parity had executed, and generated JSON was absent. The later actual PHP checkpoint below supersedes only that PHP status; no selected API/storage/native acceptance is claimed. Prior one-file helper checkpoint is preserved in coordinating workspace. Independent actual capture/source QA/parity and scoped commits remain future gates.
+
+## Architect early-source corrections (before any runtime)
+
+Prechange six files/7ac manifest are byte-preserved in the coordinating workspace. Checked Int add/subtract now guard season/round/leg/date, table differences/negation, tie aggregate and group/stat sums, before selected LocalTwoLegContext arithmetic is called. No wraparound or arbitrary clamps were added. Ten focused extreme adapter calls cover season increment/date, table difference, aggregate, round increment/unsupported round, leg decrement, positive/negative selected-context sums and repeated group goal accumulation; they assert no replacement value. They are Swift magnitude/type policy, NOT PHP overflow-exception parity. Fixed bounded loop-index arithmetic is unchanged.
+
+The existing completed-tie probes now include positive TEAM A and TEAM B aggregate/away-goal cases plus integer existing winner and null/string/BOOL fallback. Actual source transitions are observed from returned recorded ties, with nonvacuous positive-branch/type guards; counters never calculate expected winners or change outcomes. All expected worlds remain actual PHP outputs.
+
+The same18 cases now include25planned poststeps: the group stable-tie case first repairs unplayed wrong dates while preserving a played member, then completes the games with declared score patches; neutral EC final repairs while unplayed before explicit completion; a played CWC final retains its wrong date. Generic already-winner skip is covered separately; no final-specific repeat label substitutes for that evidence. Seventeen fixture reads include zero home goals, earliest duplicate-first match and earliest-null duplicate despite a later played leg. Seven qualification and20tie vectors remain. Conditional nonzero float metadata is validated at exact paths/type/IEEE/canonical wrapped bytes; zero coverage will be stated if observed. All corrected paths are still source-only pending actual capture/Swift grants.
+
+## Actual PHP developer capture checkpoint
+
+After corrected-source manifest60ca7880 was frozen, syntax and first actual capture passed with empty stderr, without source/outcome corrections. Fixture SHA256 `1be432a6c70d8a4b91b095c8bf1b9d1f61375d0ec60bf444bb2bb7aa25801027`,83,995,260 bytes;18cases/25complete poststeps/7qualification reads/17fixture reads/20tie states. Largest complete case11,370,950 bytes, peak227,393,536 bytes. Both raw/reopened source orders and genuine same-prehash/different-append assertions passed. Actual observed transitions include aggregate A35/B24 and away-goal A24/B24; integer/null/string/bool penalty-input types24each. These are repeated controlled source transitions, not simulated games.
+
+Nonwriting verify and one fresh capture were byte-identical.256M memory, mismatched verify, wrong WorldB and wrong source-root guards rejected with unchanged targets. Protected517,42planned compile-source hashes,8autoload/lock metadata pins and actual rule/codec source stayed unchanged during all runs. All executed six source files, command/PID/start/end/stdout/stderr/exit evidence are preserved in coordinating workspace. The runner was subsequently pinned to the OBSERVED actual fixture SHA; this README is a post-run factual refresh, not original execution-time bytes.
+
+No Swift compilation/parity, independent final source/replay QA or selected activation is claimed yet. The source arithmetic adapters remain pending actual Swift tests. Current PHP CPU window was explicitly released before packaging; no app/profile/lifecycle, Node or server action occurred.
