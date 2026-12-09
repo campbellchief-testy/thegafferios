@@ -166,7 +166,7 @@ test("timers and global keys do not submit local gameplay instructions", async (
 // Actual create resolver, paid Load mapping, compact recovery and missing fault/choice
 // variants remain explicit open gates until their genuine native capture is supplied.
 
-async function playActualFirstFriendly(page: Page) {
+async function startActualFirstFriendly(page: Page) {
   await openSaved(page);
   await page
     .getByRole("button", { name: "Resume current career for free" })
@@ -207,6 +207,9 @@ async function playActualFirstFriendly(page: Page) {
   await expect(
     page.getByRole("region", { name: "Full match player" }),
   ).toBeVisible();
+}
+async function playActualFirstFriendly(page: Page) {
+  await startActualFirstFriendly(page);
   await page.getByRole("button", { name: "MAX SPEED", exact: true }).click();
   await expect(
     page.getByRole("region", { name: "Full time summary" }),
@@ -573,4 +576,112 @@ test("deferred real native action exposes waiting feedback until its reply", asy
     "localLibrary",
     "resumeLocalCareer",
   ]);
+});
+
+test("genuine playback controls share pause and preserve selected speed", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.clock.install();
+  await page.addInitScript(() => {
+    const completions: string[] = [];
+    Object.defineProperty(window, "__playbackCompletions", {
+      value: completions,
+    });
+    const original = Storage.prototype.removeItem;
+    Storage.prototype.removeItem = function (key: string) {
+      if (this === window.sessionStorage && key.startsWith("gaffer-playback-"))
+        completions.push(key);
+      return original.call(this, key);
+    };
+  });
+  await startActualFirstFriendly(page);
+  const callsAtStart = (await control(page)).calls;
+  const mobile = page.locator(".mobile-match-bar");
+  const desktop = page.locator(".playback-controls");
+  const toggle = desktop.locator("button").first();
+  const speed = page.getByRole("combobox", {
+    name: "Mobile playback speed",
+    exact: true,
+  });
+  const view = () =>
+    page.locator(".match-centre").evaluate((root) => ({
+      score: root.querySelector(".match-score-value")?.textContent,
+      minute: root.querySelector(".match-score time")?.textContent,
+      commentary: [...root.querySelectorAll(".live-commentary li")].map(
+        (node) => node.textContent,
+      ),
+      positions: [
+        ...root.querySelectorAll(".retro-match-player, .match-ball"),
+      ].map((node) => node.getAttribute("style")),
+    }));
+  await mobile
+    .getByRole("button", { name: "Pause match playback", exact: true })
+    .click();
+  const paused = await view();
+  expect(paused.positions.length).toBeGreaterThan(20);
+  for (const value of [2, 3, 16]) {
+    await desktop
+      .getByRole("button", {
+        name: value === 16 ? "MAX SPEED" : `${value}×`,
+        exact: true,
+      })
+      .click();
+    await expect(
+      mobile.getByRole("button", {
+        name: "Resume match playback",
+        exact: true,
+      }),
+    ).toBeVisible();
+    await expect(toggle).toHaveText("▶ PLAY");
+    await expect(speed).toHaveValue(String(value));
+    await page.clock.runFor(2000);
+    expect(await view()).toEqual(paused);
+  }
+  await speed.selectOption("3");
+  await page.clock.runFor(2000);
+  expect(await view()).toEqual(paused);
+  await expect(
+    desktop.getByRole("button", { name: "3×", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await desktop.getByRole("button", { name: "2×", exact: true }).click();
+  await mobile
+    .getByRole("button", { name: "Resume match playback", exact: true })
+    .click();
+  await expect(toggle).toHaveText("Ⅱ PAUSE");
+  await expect(speed).toHaveValue("2");
+  await page.clock.runFor(2000);
+  expect(await view()).not.toEqual(paused);
+  await toggle.click();
+  await expect(
+    mobile.getByRole("button", { name: "Resume match playback", exact: true }),
+  ).toBeVisible();
+  await expect(speed).toHaveValue("2");
+  const pausedAtTwo = await view();
+  await page.clock.runFor(2000);
+  expect(await view()).toEqual(pausedAtTwo);
+  await toggle.click();
+  await expect(
+    mobile.getByRole("button", { name: "Pause match playback", exact: true }),
+  ).toBeVisible();
+  await speed.selectOption("3");
+  await expect(toggle).toHaveText("Ⅱ PAUSE");
+  await desktop.getByRole("button", { name: "MAX SPEED", exact: true }).click();
+  await expect(speed).toHaveValue("16");
+  await expect(
+    mobile.getByRole("button", { name: "Pause match playback", exact: true }),
+  ).toBeVisible();
+  await page.clock.runFor(120_000);
+  await expect(
+    page.getByRole("region", { name: "Full time summary", exact: true }),
+  ).toBeVisible();
+  await page.clock.runFor(20_000);
+  const completions = await page.evaluate(
+    () =>
+      (window as unknown as { __playbackCompletions: string[] })
+        .__playbackCompletions,
+  );
+  expect(completions).toHaveLength(1);
+  expect((await control(page)).calls).toEqual(callsAtStart);
+  expect((await control(page)).unexpectedFetches).toEqual([]);
 });

@@ -18,8 +18,11 @@
     {
       "path": "MatchViewer.tsx",
       "sha256": "c738f97e9bf7f1264e90e684d0af64acddfa7dbaa6d87e0c8e988e34103aaffa",
-      "runtime_sha256": "c738f97e9bf7f1264e90e684d0af64acddfa7dbaa6d87e0c8e988e34103aaffa",
-      "status": "unchanged"
+      "runtime_sha256": "ed5e09293d849502df61ef95fd0f8ba00a10f31d93cee0b83e7dc59aaf74cd19",
+      "status": "adapted",
+      "adaptations": [
+        "LOCAL-PLAYBACK-UX014: both existing playback toggles change only shared playing and retain selected speed; mobile/desktop speed selectors change only speed and preserve paused/playing state; both toggle labels reflect playing alone. Report frames, timing rules, CSS/Retro children, domain/native actions and existing guarded completion remain unchanged."
+      ]
     },
     {
       "path": "PlayerGame.css",

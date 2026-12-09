@@ -1212,7 +1212,6 @@ export default function MatchViewer({
                   );
                   if (next !== undefined) {
                     setSpeed(next);
-                    setPlaying(true);
                   }
                 }}
               >
@@ -1755,22 +1754,14 @@ export default function MatchViewer({
 
       {!activePanel && (
         <div className="playback-controls" aria-label="Playback controls">
-          <button
-            onClick={() => {
-              setPlaying(speed !== 1 || !playing);
-              setSpeed(1);
-            }}
-          >
-            {playing && speed === 1 ? "Ⅱ PAUSE" : "▶ PLAY"}
+          <button onClick={() => setPlaying((value) => !value)}>
+            {playing ? "Ⅱ PAUSE" : "▶ PLAY"}
           </button>
           {speeds.map((value) => (
             <button
               aria-pressed={speed === value}
               key={value}
-              onClick={() => {
-                setSpeed(value);
-                setPlaying(true);
-              }}
+              onClick={() => setSpeed(value)}
             >
               {value === 16 ? "MAX SPEED" : `${value}×`}
             </button>
