@@ -1,0 +1,17 @@
+# Independent Friendly012 actual PHP oracle QA
+
+PASS for the exact3 unselected oracle source candidate. Independent session70221 ran PHP512 nonwriting verification, a fresh capture and full byte comparison, then meaningful mismatch and memory guards. Verify and fresh capture exited0 and reproduced all80,339,109 bytes with SHA256 `a3ff5f6b1a94eafde85ad182c5cc19947cb2b1f624e4db752cc95de6ee8067f1`.
+
+The accepted corpus contains two fresh actual source worlds, custom seed0/human0 and existing Euro seed18241/human65. Each executes actual four slots-4/-3/-2/-1 in home/away/home/away order:8 actual matches,8 separate weekly phases and37 explicit test-user choices. Bounded independent fixture inspection confirms24 retain-trialist,8 release-trialist and5 KeepOpen calls with individual before/after hashes. Actual complete worlds, public reports, compact reports and retained prefixes are preserved; observed float paths are zero.
+
+Source review traces fresh hash-fenced B WorldFactory generation into actual source SeasonEngine selection/friendlyFixture/SeededMatchKey/unkeyed PlayMatchService with literal full playback. Actual weekly economy and actual source contract/trialist/offer methods run as distinct phases. SnapshotCodec supplies actual canonical hashes. No recomputed expected rule formulas, outcome replacements, canned production worlds or field pruning are introduced. Three D helper function bodies match byte-for-byte; the initial QA comparison included following out-of-function comments and was corrected only in the comparison boundary.
+
+Bootstrap uses plain Illuminate Container, real Capsule with SQLite :memory: per case, and only synthetic career/head/snapshot tables. No Application/kernel/.env, server, HTTP, real account, wallet or private native profile is used. Explicit choice scheduling is developer scaffolding, not production auto-resolution policy. True away sides and retained report prefixes remain source-bound.
+
+Before/after exact3 source/fixture hashes,80 protected selected-source files,90 PHP/source/autoload pins and immutable clean3bb checkout match. All120 physical installed packages match installed/composer-lock versions and source/dist references; physical autoload and dependency metadata pins remain exact. The portable fixture scan found no absolute private paths or environment secret assignments.
+
+The mismatch run recomputed the corpus then exited1 with the expected fixture-mismatch error while preserving its sentinel file. The256M memory guard exited1 before output creation. Accepted fixture and source pins remained unchanged. The reported175,177,728-byte PHP peak is a host allocator observation, not phone performance or aggregate subprocess memory.
+
+Developer capture51803/verify39556/fresh13535 are separate history. Initial35451 reached an atomic-publication permission failure and produced no accepted fixture; no source/outcome correction followed. Independent70221 is the replay result above. Developer Swift recovery4507 and original unknown12268 are not independent PHP evidence and no Swift parity claim is made here.
+
+Raw workspace logs and full fresh capture are preserved with hashes. Portable logs only alias paths and strip trailing horizontal whitespace. No actor, primary web source, selected target, installed app or profile mutation occurred. This clears actual PHP development oracle data only; Swift parity, production integration and native playable acceptance remain separate gates.
