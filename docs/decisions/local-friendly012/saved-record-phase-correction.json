@@ -1,0 +1,20 @@
+{
+  "scope": "Explicit factual correction to the published acceptance checklist; no design/interface/schema/ownership change",
+  "old_checklist_sha256": "7915f0be5496bdbcdfc9b7ca54f42bca43544ceb3e0cd0c8eea9456a50552841",
+  "corrected_checklist_sha256": "69146b9f550a087f743913d9ce8f101117652b3af36e438bcaa2bbda7bac300b",
+  "actual_record_phases": {
+    "Liverpool": "office; weekly present",
+    "Sunderland": "matchPresentation; weekly null; visible UI still requires explicit weekly accounts"
+  },
+  "record_only_test_inputs": {
+    "liverpool_office_sha256": "061baf7b53b47270806cae31f3ef7598e7600d56727e6efc63efb3921caf7a0e",
+    "sunderland_match_presentation_sha256": "a81c262166793d073661cb018efc990c8a95fdc1301e0094f3df5604b509930c",
+    "policy": "Workspace-only payload.record copies, excluding blob account_key/genesis/source metadata. Neither whole blobs nor record copies are published or shipped."
+  },
+  "native_owner_plan": {
+    "previous_sha256": "fb58608fe694f82e97442f7eefd570879949381cbe498e7e8d19f8528965eabf",
+    "corrected_sha256": "0bf7772b9dfaec2d2046e3a368550be80feb2672c397a722c2032b4ef3b23be4",
+    "change": "Same approved path scope; actual saved-phase wording and metadata-free test-input rule only."
+  },
+  "history": "Original approved artifacts and original publication remain in coordinating evidence and git history; this correction does not replace prior runtime evidence."
+}

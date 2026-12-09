@@ -34,8 +34,10 @@
     {
       "published": "native-check-plan.md",
       "source": "work/local-friendly012/native-check-plan.md",
-      "sha256": "7915f0be5496bdbcdfc9b7ca54f42bca43544ceb3e0cd0c8eea9456a50552841",
-      "bytes": 4924
+      "sha256": "69146b9f550a087f743913d9ce8f101117652b3af36e438bcaa2bbda7bac300b",
+      "bytes": 5067,
+      "previous_published_sha256": "7915f0be5496bdbcdfc9b7ca54f42bca43544ceb3e0cd0c8eea9456a50552841",
+      "correction": "Actual saved Sunderland continuation is matchPresentation with weekly=null; weeklyDue describes the waiting UI, not its stored literal. Use metadata-free record-only controlled copies."
     }
   ]
 }
