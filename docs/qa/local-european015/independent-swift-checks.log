@@ -1,0 +1,201 @@
+=== INDEPENDENT European Swift41577 / EXIT0 ===
+command: bash app/apple/test-native-local-european-competition.sh
+started: 2026-12-09T17:56:48.141311+00:00
+ended: 2026-12-09T18:00:02.629714+00:00
+STDOUT:
+{"fixture_sha256": "1be432a6c70d8a4b91b095c8bf1b9d1f61375d0ec60bf444bb2bb7aa25801027", "bytes": 83995260, "cases": 18, "steps": 25, "complete_values_and_semantic_order_retained": true}
+START case fresh-fallback-repeat
+START step fresh-fallback-repeat.initialize
+PASS step fresh-fallback-repeat.initialize
+START step fresh-fallback-repeat.initialize
+PASS step fresh-fallback-repeat.initialize
+PASS case fresh-fallback-repeat
+START case fresh-provided-euro
+START step fresh-provided-euro.initialize
+PASS step fresh-provided-euro.initialize
+PASS case fresh-provided-euro
+START case fresh-internal-advance
+START step fresh-internal-advance.advanceCompletedStages
+PASS step fresh-internal-advance.advanceCompletedStages
+PASS case fresh-internal-advance
+START case empty-existing-no-opening
+START step empty-existing-no-opening.initialize
+PASS step empty-existing-no-opening.initialize
+START step empty-existing-no-opening.advanceCompletedStages
+PASS step empty-existing-no-opening.advanceCompletedStages
+PASS case empty-existing-no-opening
+START case raw-initialize-direct-chain
+START step raw-initialize-direct-chain.initialize
+PASS step raw-initialize-direct-chain.initialize
+START step raw-initialize-direct-chain.advanceCompletedStages
+PASS step raw-initialize-direct-chain.advanceCompletedStages
+PASS case raw-initialize-direct-chain
+START case initialize-codec-reopen-chain
+START step initialize-codec-reopen-chain.initialize
+PASS step initialize-codec-reopen-chain.initialize
+START step initialize-codec-reopen-chain.codec_reopen
+PASS step initialize-codec-reopen-chain.codec_reopen
+START step initialize-codec-reopen-chain.advanceCompletedStages
+PASS step initialize-codec-reopen-chain.advanceCompletedStages
+PASS case initialize-codec-reopen-chain
+START case paired-raw-completed
+START step paired-raw-completed.advanceCompletedStages
+PASS step paired-raw-completed.advanceCompletedStages
+PASS case paired-raw-completed
+START case paired-reopened-completed
+START step paired-reopened-completed.advanceCompletedStages
+PASS step paired-reopened-completed.advanceCompletedStages
+PASS case paired-reopened-completed
+START case season3-unplayed-date-repair
+START step season3-unplayed-date-repair.initialize
+PASS step season3-unplayed-date-repair.initialize
+PASS case season3-unplayed-date-repair
+START case ec-round2-to-groups
+START step ec-round2-to-groups.advanceCompletedStages
+PASS step ec-round2-to-groups.advanceCompletedStages
+PASS case ec-round2-to-groups
+START case ec-groups-stable-ties
+START step ec-groups-stable-ties.initialize
+PASS step ec-groups-stable-ties.initialize
+START step ec-groups-stable-ties.advanceCompletedStages
+PASS step ec-groups-stable-ties.advanceCompletedStages
+PASS case ec-groups-stable-ties
+START case ec-groups-sporting-rank
+START step ec-groups-sporting-rank.advanceCompletedStages
+PASS step ec-groups-sporting-rank.advanceCompletedStages
+PASS case ec-groups-sporting-rank
+START case ec-final-date-repair-complete
+START step ec-final-date-repair-complete.initialize
+PASS step ec-final-date-repair-complete.initialize
+START step ec-final-date-repair-complete.advanceCompletedStages
+PASS step ec-final-date-repair-complete.advanceCompletedStages
+PASS case ec-final-date-repair-complete
+START case cwc-semi-neutral-final
+START step cwc-semi-neutral-final.advanceCompletedStages
+PASS step cwc-semi-neutral-final.advanceCompletedStages
+PASS case cwc-semi-neutral-final
+START case cwc-final-complete
+START step cwc-final-complete.advanceCompletedStages
+PASS step cwc-final-complete.advanceCompletedStages
+PASS case cwc-final-complete
+START case uefa-two-leg-final
+START step uefa-two-leg-final.advanceCompletedStages
+PASS step uefa-two-leg-final.advanceCompletedStages
+PASS case uefa-two-leg-final
+START case winner-empty-incomplete-skip
+START step winner-empty-incomplete-skip.advanceCompletedStages
+PASS step winner-empty-incomplete-skip.advanceCompletedStages
+PASS case winner-empty-incomplete-skip
+START case prepare-holders-next-season
+START step prepare-holders-next-season.prepareNextSeason
+PASS step prepare-holders-next-season.prepareNextSeason
+PASS case prepare-holders-next-season
+PASS European015 3474909 complete-world/order/read/tie/value checks; unselected pure domain only
+
+STDERR:
+
+=== DEVELOPER swift-first-run / session83945 / exit1 (separate authorship) ===
+STDOUT:
+{"fixture_sha256": "1be432a6c70d8a4b91b095c8bf1b9d1f61375d0ec60bf444bb2bb7aa25801027", "bytes": 83995260, "cases": 18, "steps": 25, "complete_values_and_semantic_order_retained": true}
+
+STDERR:
+<SOURCE>/app/apple/LocalEuropeanCup015/EuropeanCompetitionTests.swift:103:68: error: cannot use optional chaining on non-optional value of type 'LocalJSONValue'
+101 |         let table = try changed(raw,[set([.string("tables"),club,.string("goals_for")],.integer(Int64.max)),set([.string("tables"),club,.string("goals_against")],.integer(-1))])
+102 |         try rejectsMalformed({_ = try LocalEuropeanCompetitionRuntime.qualificationFields(world:table)},"table goal difference")
+103 |         try check(table.state["tables"]?.array?[Int(club.integer!)]?["goals_for"] == .integer(Int64.max),"table rejection input retained")
+    |                                                                    `- error: cannot use optional chaining on non-optional value of type 'LocalJSONValue'
+104 |         let ec = raw.state["european_competitions"]!["European Cup"]!,indexes = ec["fixture_indexes"]!.array!,tie = ec["ties"]!.array![0]
+105 |         var played: [LocalJSONValue] = []
+
+=== DEVELOPER swift-run-002 / session82362 / exit0 (separate authorship) ===
+STDOUT:
+{"fixture_sha256": "1be432a6c70d8a4b91b095c8bf1b9d1f61375d0ec60bf444bb2bb7aa25801027", "bytes": 83995260, "cases": 18, "steps": 25, "complete_values_and_semantic_order_retained": true}
+START case fresh-fallback-repeat
+START step fresh-fallback-repeat.initialize
+PASS step fresh-fallback-repeat.initialize
+START step fresh-fallback-repeat.initialize
+PASS step fresh-fallback-repeat.initialize
+PASS case fresh-fallback-repeat
+START case fresh-provided-euro
+START step fresh-provided-euro.initialize
+PASS step fresh-provided-euro.initialize
+PASS case fresh-provided-euro
+START case fresh-internal-advance
+START step fresh-internal-advance.advanceCompletedStages
+PASS step fresh-internal-advance.advanceCompletedStages
+PASS case fresh-internal-advance
+START case empty-existing-no-opening
+START step empty-existing-no-opening.initialize
+PASS step empty-existing-no-opening.initialize
+START step empty-existing-no-opening.advanceCompletedStages
+PASS step empty-existing-no-opening.advanceCompletedStages
+PASS case empty-existing-no-opening
+START case raw-initialize-direct-chain
+START step raw-initialize-direct-chain.initialize
+PASS step raw-initialize-direct-chain.initialize
+START step raw-initialize-direct-chain.advanceCompletedStages
+PASS step raw-initialize-direct-chain.advanceCompletedStages
+PASS case raw-initialize-direct-chain
+START case initialize-codec-reopen-chain
+START step initialize-codec-reopen-chain.initialize
+PASS step initialize-codec-reopen-chain.initialize
+START step initialize-codec-reopen-chain.codec_reopen
+PASS step initialize-codec-reopen-chain.codec_reopen
+START step initialize-codec-reopen-chain.advanceCompletedStages
+PASS step initialize-codec-reopen-chain.advanceCompletedStages
+PASS case initialize-codec-reopen-chain
+START case paired-raw-completed
+START step paired-raw-completed.advanceCompletedStages
+PASS step paired-raw-completed.advanceCompletedStages
+PASS case paired-raw-completed
+START case paired-reopened-completed
+START step paired-reopened-completed.advanceCompletedStages
+PASS step paired-reopened-completed.advanceCompletedStages
+PASS case paired-reopened-completed
+START case season3-unplayed-date-repair
+START step season3-unplayed-date-repair.initialize
+PASS step season3-unplayed-date-repair.initialize
+PASS case season3-unplayed-date-repair
+START case ec-round2-to-groups
+START step ec-round2-to-groups.advanceCompletedStages
+PASS step ec-round2-to-groups.advanceCompletedStages
+PASS case ec-round2-to-groups
+START case ec-groups-stable-ties
+START step ec-groups-stable-ties.initialize
+PASS step ec-groups-stable-ties.initialize
+START step ec-groups-stable-ties.advanceCompletedStages
+PASS step ec-groups-stable-ties.advanceCompletedStages
+PASS case ec-groups-stable-ties
+START case ec-groups-sporting-rank
+START step ec-groups-sporting-rank.advanceCompletedStages
+PASS step ec-groups-sporting-rank.advanceCompletedStages
+PASS case ec-groups-sporting-rank
+START case ec-final-date-repair-complete
+START step ec-final-date-repair-complete.initialize
+PASS step ec-final-date-repair-complete.initialize
+START step ec-final-date-repair-complete.advanceCompletedStages
+PASS step ec-final-date-repair-complete.advanceCompletedStages
+PASS case ec-final-date-repair-complete
+START case cwc-semi-neutral-final
+START step cwc-semi-neutral-final.advanceCompletedStages
+PASS step cwc-semi-neutral-final.advanceCompletedStages
+PASS case cwc-semi-neutral-final
+START case cwc-final-complete
+START step cwc-final-complete.advanceCompletedStages
+PASS step cwc-final-complete.advanceCompletedStages
+PASS case cwc-final-complete
+START case uefa-two-leg-final
+START step uefa-two-leg-final.advanceCompletedStages
+PASS step uefa-two-leg-final.advanceCompletedStages
+PASS case uefa-two-leg-final
+START case winner-empty-incomplete-skip
+START step winner-empty-incomplete-skip.advanceCompletedStages
+PASS step winner-empty-incomplete-skip.advanceCompletedStages
+PASS case winner-empty-incomplete-skip
+START case prepare-holders-next-season
+START step prepare-holders-next-season.prepareNextSeason
+PASS step prepare-holders-next-season.prepareNextSeason
+PASS case prepare-holders-next-season
+PASS European015 3474909 complete-world/order/read/tie/value checks; unselected pure domain only
+
+STDERR:
