@@ -1,0 +1,29 @@
+{
+  "decision": "USER_IMPLEMENTATION_FIRST_SUPERSEDES_UNIT_FIRST",
+  "updated_utc": "2026-12-09T21:56:09.249439+00:00",
+  "phases": [
+    "complete_backend_production_implementation",
+    "port_accompanying_unit_test_sources",
+    "execute_native_tests_after_backend_production_complete"
+  ],
+  "current_acceptance": "implemented source with proportional architectural/source review; runtime not claimed",
+  "unit_runs_currently_allowed": false,
+  "test_authoring_current_gate": false,
+  "compilation_current_gate": false,
+  "compile_only": "optional syntax feedback, not unit execution",
+  "routine_translation": "proceed within exact production ownership; no per-line gate",
+  "tracking": [
+    "production_written",
+    "compile_checked",
+    "tests_ported",
+    "tests_executed",
+    "PHP_equivalence_measured"
+  ],
+  "PHP_parity": {
+    "explicit_user_approval_required": true,
+    "automatic_trigger": false,
+    "timing": "after backend OR frontend chosen by product owner",
+    "blocks_frontend": false
+  },
+  "no_live_adoption": true
+}

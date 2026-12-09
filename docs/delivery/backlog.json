@@ -173,7 +173,7 @@
         "Freeze exact isolated source/file scopes and parity fixtures for each Swift port. Preserve original web and historical evidence; do not build new remote gameplay routes or deploy a backend as the game engine."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "In progress",
       "qa_case": "TEST-004",
       "evidence": [],
@@ -192,7 +192,8 @@
         "method": "contract inventory review against captured OpenAPI/routes/services"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-005",
@@ -434,7 +435,7 @@
         "Record the support matrix, concrete PHP-to-Swift module inventory, first local playable and remaining risks. Preserve missing device evidence and historical hybrid results without calling them native-engine acceptance."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "In progress",
       "qa_case": "TEST-009",
       "evidence": [],
@@ -444,7 +445,8 @@
         "method": "QA evidence review + decision record"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-010",
@@ -476,7 +478,7 @@
         "Repeated callbacks, normal restart and returning local use cannot duplicate a grant or reset a balance. Reinstall/deleted-data/cross-device recovery requires a defined and tested protocol before acceptance; do not invent mandatory cloud sync. Existing web behavior remains unchanged."
       ],
       "fixture": "APPLE014 new/returning/blocked/deleted subject, relay/missing-profile, duplicate/concurrent callback, rolled-back grant, native cancel/revoke, existing web compatibility",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-010",
       "evidence": [],
@@ -495,7 +497,8 @@
         "method": "server identity/replay/atomic ledger matrix + native AuthenticationServices/Keychain/current-target verification"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-011",
@@ -527,7 +530,7 @@
         "Actual native authorization/Keychain/process evidence verifies identity and epoch isolation, stale callback rejection and no repeat initial grant. Historical mock or Laravel proofs do not close live Apple, device or local-engine gates."
       ],
       "fixture": "APPLE014 native authorization/cancel/unknown/revoke/delete/account-switch and actual signed-target matrix",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-011",
       "evidence": [],
@@ -537,7 +540,8 @@
         "method": "native Apple provider + account lifecycle/link matrix, current-target Keychain/process/device verification"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-012",
@@ -565,7 +569,7 @@
         "Actionable update/corruption/conflict states preserve accepted local results. External maintenance or account-service availability never becomes a per-action gameplay/save/load dependency."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-012",
       "evidence": [],
@@ -575,7 +579,8 @@
         "method": "contract/compatibility integration matrix"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-013",
@@ -608,7 +613,7 @@
         "Inject failure before local commit and stale conflicts: no partial squad/wallet/ledger/version advance. Retry follows explicit local outcome recovery; process cancellation is not treated as proof that a completed local write rolled back."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-013",
       "evidence": [],
@@ -653,7 +658,8 @@
         "method": "fault-injection API + app integration"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-014",
@@ -689,7 +695,7 @@
         "Local account/wallet/load transactions survive interruption without duplicate grant/debit. Keep previous good saves, schema/data versions and explicit corruption/migration handling. Reinstall/cross-device balance recovery is a separate unaccepted protocol gate until defined/tested."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-014",
       "evidence": [],
@@ -709,7 +715,8 @@
         "method": "ledger assertions + save/recovery integration"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-015",
@@ -741,7 +748,7 @@
         "Initial world has exactly16 clubs in each of Premier League, Championship, League One, League Two and Euro Super League (80 playable), matching captured next-world-v1.json/WorldFactory. Current SeasonMovement/SeasonEngine, not historical20/24 counts, control movement; non-playable countries do not become new leagues and world resources remain checksum/version bound."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-015",
       "evidence": [],
@@ -751,7 +758,8 @@
         "method": "fixed-seed API/read-model fixtures + creation journey"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-016",
@@ -779,7 +787,7 @@
         "Employed unsolicited approaches do not interrupt Continue; no decision timer silently accepts offers/renewals/trialist choices, and navigation cannot issue conflicting commands while saving."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-016",
       "evidence": [],
@@ -789,7 +797,8 @@
         "method": "table-driven routing cases + integration"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-017",
@@ -821,7 +830,7 @@
         "Reopening a profile does not reroll assessment; current confidence and elite valuation fixtures yield the same saved assessment/value across web and Apple, and missing display names use public fallback wording rather than Club {id}."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-017",
       "evidence": [],
@@ -831,7 +840,8 @@
         "method": "read-model/snapshot assertions + dossier accessibility"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-018",
@@ -863,7 +873,7 @@
         "Five bench places exist; empty bench/severe non-GK mismatches yield advice rather than blocking an otherwise valid XI; injured/suspended/reserve players are excluded and assigned role labels remain visible."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-018",
       "evidence": [],
@@ -873,7 +883,8 @@
         "method": "interaction matrix + lineup validation fixtures"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-019",
@@ -905,7 +916,7 @@
         "Identical seed/input reproduces the tactical profile/result; passive 3-4-3 versus supported sample, lone-CF long service, incompatible line/press/offside and back-five cases retain current deterministic coherence effects; the Swift implementation mirrors these PHP rules and draw order, without a changed game or remote simulation."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-019",
       "evidence": [],
@@ -915,7 +926,8 @@
         "method": "shared fixed-seed domain tests + submitted-contract comparison"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-020",
@@ -943,7 +955,7 @@
         "Save Draft restores formation, XI/bench as supported, seven instructions and personal overrides on the intended career/device; account/career switch cannot leak another draft."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-020",
       "evidence": [],
@@ -953,7 +965,8 @@
         "method": "assistant fixtures + save/reopen interaction"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-021",
@@ -985,7 +998,7 @@
         "Old local reports retain readable fallback; malformed/unowned/stale local fixture commands fail without settlement. Offline execution and actual UI playback must use Swift-produced reports, never canned fixture playback or a gameplay API."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-021",
       "evidence": [],
@@ -1030,7 +1043,8 @@
         "method": "API/golden report and authority tests"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-022",
@@ -1058,7 +1072,7 @@
         "Phone height/safe-area overrides avoid a forced 510px overflow; matched images show each stadium/day/night/camera case and document necessary native geometry differences."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-022",
       "evidence": [],
@@ -1077,7 +1091,8 @@
         "method": "matched gallery + device orientation/resize"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-023",
@@ -1100,7 +1115,7 @@
         "Active/receiving rings differ; deterministic skin/hair/variant and current role/surname labeling remain stable through the same report; accessible player context stays readable."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-023",
       "evidence": [],
@@ -1119,7 +1134,8 @@
         "method": "kit/data assertions + sprite gallery"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-024",
@@ -1147,7 +1163,7 @@
         "Action timing equals ordered visual \u00a79 table: scoring/open-play penalty 4200ms or 2000 reduced, movement-wait 3200/2000, other critical 2000, routine 2000/speed or 120 reduced/Max. Fixed highlights are independent of speed; reveal scheduling meets agreed one-frame tolerance."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-024",
       "evidence": [],
@@ -1166,7 +1182,8 @@
         "method": "clock-controlled playback tests + captured motion/timing"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-025",
@@ -1189,7 +1206,7 @@
         "Correct scorer leads up to five outfield participants where available; keeper is excluded from outfield grouping; reduced motion retains labelled result without flashes/decorative motion."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-025",
       "evidence": [],
@@ -1208,7 +1225,8 @@
         "method": "goal fixtures + deterministic selection tests + clips"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-026",
@@ -1235,7 +1253,7 @@
         "Shootout kicks and tie resolution display separately from normal/extra-time goals; replay, speed or resume cannot append a kick twice."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-026",
       "evidence": [],
@@ -1253,7 +1271,8 @@
         "method": "all penalty outcome fixtures + clips/score assertions"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-027",
@@ -1286,7 +1305,7 @@
         "Score/minute/controls stay in mobile bottom strip while scrolling, Return to Match appears for panels, club navigation stays locked, commentary/semantic text remains complete without announcing each frame."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-027",
       "evidence": [],
@@ -1322,7 +1341,8 @@
         "method": "playback/control matrix + VoiceOver/touch checks"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-028",
@@ -1355,7 +1375,7 @@
         "Match has at most three injury events; interrupted managed decision remains pending after return; close/resume respects pre-panel playback state without duplicate command/reveal."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-028",
       "evidence": [],
@@ -1365,7 +1385,8 @@
         "method": "managed/opponent/exhausted-sub fixtures + fault interruption"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-029",
@@ -1395,7 +1416,7 @@
         "Persist deliberately documented preferences for speed/camera/filter/text-only/style/audio/large text/reduced motion; reduced mode removes sprite/crowd/camera decorative motion and rapid flashing while preserving readable event results."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-029",
       "evidence": [],
@@ -1405,7 +1426,8 @@
         "method": "physical-device interruption/audio suite + checkpoint assertions"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-030",
@@ -1439,7 +1461,7 @@
         "Assistant stays in Report and transfers in Finance. Season1/Week1 stays on first-friendly reports, Office advances afterward. Final/neutral/season branches retain separate guided flow and eligible15-second timer without autoaccepting decisions or skipping watched playback."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-030",
       "evidence": [],
@@ -1469,7 +1491,8 @@
         "method": "routine/final/season branch + duplicate-Continue integration"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-031",
@@ -1512,7 +1535,7 @@
         "Independent QA names pass/fail/open cases and compares local saves, wallet and state across process restart. No milestone acceptance is inferred from catalogue/RNG-only progress or missing device/choice cases."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-031",
       "evidence": [],
@@ -1550,7 +1573,8 @@
         "method": "independent end-to-end/device verification"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-032",
@@ -1579,7 +1603,7 @@
         "Leaving/dismissal restores old-club reserves to normal AI main squad once; moving squads preserves contracts/player identity and refreshes selection eligibility."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-032",
       "evidence": [],
@@ -1589,7 +1613,8 @@
         "method": "capacity boundary API + app interaction"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-033",
@@ -1621,7 +1646,7 @@
         "Tables default to managed division, rank points/GD/GF/stable name exactly as the PHP-equivalent local Swift rules and remain identical in board/report views; fixture navigation never advances calendar."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-033",
       "evidence": [],
@@ -1651,7 +1676,8 @@
         "method": "calendar/table fixtures + integration"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-034",
@@ -1683,7 +1709,7 @@
         "Final win updates holder, club honours, manager trophies/reputation exactly once across reload and settlement; other-club finals allow Watch/Simulate, simulation advances directly and watched replay persists until Continue."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-034",
       "evidence": [],
@@ -1702,7 +1728,8 @@
         "method": "competition boundary/golden + final flow tests"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-035",
@@ -1734,7 +1761,7 @@
         "Current reserved dates/group/neutral final paths reconcile to scheduler including European Cup final 13 March; whole season does not settle until all required competition completion checks pass."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-035",
       "evidence": [],
@@ -1744,7 +1771,8 @@
         "method": "two-leg/group/qualification/schedule golden fixtures"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-036",
@@ -1772,7 +1800,7 @@
         "Free agent age27 stronger-than-best refuses talks; equal-to-best at27 and age28 stronger cases do not trigger that restriction; financial/reputation tests still apply and preview conditions revalidate on submission."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-036",
       "evidence": [],
@@ -1782,7 +1810,8 @@
         "method": "boundary restriction API + app dossiers"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-037",
@@ -1814,7 +1843,7 @@
         "Identical rejected commands cannot reroll outcomes; too little cash/budget, stale version and lost response cannot partially move squad/ledger or duplicate reservation."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-037",
       "evidence": [],
@@ -1824,7 +1853,8 @@
         "method": "money/bid API boundaries + integration"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-038",
@@ -1855,7 +1885,7 @@
         "Cancel pending/rejected talks removes negotiation/releases reservation atomically; success signs to eligible main/reserve squad and updates cash/fees/wages/history once; current-cycle confirmation cleanup retains pending talks."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-038",
       "evidence": [],
@@ -1865,7 +1895,8 @@
         "method": "negotiation API + accessibility/atomicity integration"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-039",
@@ -1893,7 +1924,7 @@
         "Accepted sale removes player/updates fee and ledger once; accepted/rejected confirmations disappear after two market cycles while pending offers never expire from this cleanup; screen visits alone change neither clock."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-039",
       "evidence": [],
@@ -1903,7 +1934,8 @@
         "method": "cooldown clock/boundary tests + inbox interaction"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-040",
@@ -1931,7 +1963,7 @@
         "Forecast handles cash-limited and budget-limited cases one player at a time, includes free-agent compensation/cash rules, and never claims the six separate forecasts guarantee simultaneous affordability."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-040",
       "evidence": [],
@@ -1941,7 +1973,8 @@
         "method": "shortlist capacity/forecast fixtures + saved-state integration"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-041",
@@ -1969,7 +2002,7 @@
         "Release confirmation shows all remaining weekly-wage compensation plus remaining cash/budget; insufficient funds blocks, success moves player to free agents with one ledger/squad change."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-041",
       "evidence": [],
@@ -1989,7 +2022,8 @@
         "method": "contract-expiry/release money boundaries + decisions UI"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-042",
@@ -2018,7 +2052,7 @@
         "Weekly cashflow lists income/wages/operating/transaction effects/new balance and wage ceiling/payroll/signed variance; no duplicate income/fee after refresh or repeated Continue."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-042",
       "evidence": [],
@@ -2038,7 +2072,8 @@
         "method": "integer-money/ledger fixtures + screen reconciliation"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-043",
@@ -2065,7 +2100,7 @@
         "Weekly overspend confidence loss reflects amount/patience, listing mitigates rather than erases it and stops when payroll fits; season reset/forced-sale path remains source-authoritative."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-043",
       "evidence": [],
@@ -2075,7 +2110,8 @@
         "method": "boundary finance/domain tests + integrated budget view"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-044",
@@ -2102,7 +2138,7 @@
         "Beyond facility embargo lists senior players and accepts corrective offers until balance recovers; under18s are never listed/sold through intervention and repeated recovery cannot duplicate fees or sales."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-044",
       "evidence": [],
@@ -2112,7 +2148,8 @@
         "method": "migration/valuation/interest/embargo golden fixtures"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-045",
@@ -2141,7 +2178,7 @@
         "Unstable-finance review uses source four-to-eight-week interval and profile-dependent support ledger; contribution is labelled possible support rather than guaranteed rescue."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-045",
       "evidence": [],
@@ -2151,7 +2188,8 @@
         "method": "board/review/dismissal fixtures + evidence UI"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-046",
@@ -2180,7 +2218,7 @@
         "Results/transfers/development/infrastructure reputation and dismissal/jobs/history persist across seasons and clubs; use current job flow, not mandatory old interview stages unless implementation inventory confirms them."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-046",
       "evidence": [],
@@ -2190,7 +2228,8 @@
         "method": "job/club-change/reputation fixtures + app journey"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-047",
@@ -2219,7 +2258,7 @@
         "Renewals and academy reviews appear together; each offer/release/sign/retain is explicit, queues survive reopen and Continue/timers cannot auto-accept or skip a pending choice."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-047",
       "evidence": [],
@@ -2239,7 +2278,8 @@
         "method": "appointment/decision-queue interaction + saved-state tests"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-048",
@@ -2267,7 +2307,7 @@
         "Under18 involvement boosts development within hidden potential and cannot exceed Very good before18; reserves stay unselected automatically and release frees youth capacity."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-048",
       "evidence": [],
@@ -2277,7 +2317,8 @@
         "method": "youth boundary/golden + review integration"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-049",
@@ -2304,7 +2345,7 @@
         "No plan grants automatic retraining or skill bonus; transfer/club-change/season transitions retain only applicable progress and labelled history."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-049",
       "evidence": [],
@@ -2314,7 +2355,8 @@
         "method": "minute-counter boundaries + plan persistence"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-050",
@@ -2342,7 +2384,7 @@
         "After training week1 grouped retirement announcements and contract/wage flags identify retiring players; new-season fitness/confidence vary deterministically with assessment recalculated, rather than all returning fit or preserving prior extremes."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-050",
       "evidence": [],
@@ -2352,7 +2394,8 @@
         "method": "development/training clock + concurrency/migration tests"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-051",
@@ -2384,7 +2427,7 @@
         "Infrastructure reputation/history, current project and remaining commitments survive reload; insufficient/reserved money prevents duplicate or unaffordable project."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-051",
       "evidence": [],
@@ -2394,7 +2437,8 @@
         "method": "request/construction/opening fixtures + ledger/history"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-052",
@@ -2430,7 +2474,7 @@
         "Contracts remain match-counted, retained rosters/development/plans/honours remain valid, and new season leads into saved summer training rather than early friendly. Historical bounded-history/counter policies are verified against current services, with mismatches resolved before closure."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-052",
       "evidence": [],
@@ -2440,7 +2484,8 @@
         "method": "complete-season golden + history/reload integration"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-053",
@@ -2524,7 +2569,7 @@
         "Store test and production environments remain separate; actual product/account/environment fixtures and offline use of previously verified entitlements are tested without secret/receipt leaks."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-054",
       "evidence": [],
@@ -2534,7 +2579,8 @@
         "method": "store test environment + transaction/ledger fault matrix"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-055",
@@ -2759,7 +2805,7 @@
         "Preserve original web systems without deploying or modifying them for the native port. Define and test supported account deletion/export/reinstall/cross-device recovery before release; do not silently promise unavailable restoration."
       ],
       "fixture": "",
-      "method": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.",
+      "method": "CURRENT implementation phase: source-faithful Swift production code with proportional architectural/source review; commit written source without per-slice test or runtime gates. Test-source porting follows backend production completion; native test execution is held until then. Future device/adoption evidence and explicit-user-approved PHP comparison remain separate.",
       "status": "Planned",
       "qa_case": "TEST-059",
       "evidence": [],
@@ -2769,7 +2815,8 @@
         "method": "security/privacy review + operational drills in safe environment"
       },
       "architecture": "DEC-014 local Swift",
-      "whole_task_accepted": false
+      "whole_task_accepted": false,
+      "method_before_implementation_first": "Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite."
     },
     {
       "id": "TASK-060",
@@ -3154,5 +3201,34 @@
     ],
     "historical_evidence": "Existing historical criteria/evidence maps remain unchanged; prior revision also retained in Git",
     "PHP_parity_gate": "Explicit user approval only; PO chooses after backend OR frontend; never auto or frontend blocker"
+  },
+  "current_implementation_first_override": {
+    "decision": "USER_IMPLEMENTATION_FIRST_SUPERSEDES_UNIT_FIRST",
+    "updated_utc": "2026-12-09T21:56:09.249439+00:00",
+    "phases": [
+      "complete_backend_production_implementation",
+      "port_accompanying_unit_test_sources",
+      "execute_native_tests_after_backend_production_complete"
+    ],
+    "current_acceptance": "implemented source with proportional architectural/source review; runtime not claimed",
+    "unit_runs_currently_allowed": false,
+    "test_authoring_current_gate": false,
+    "compilation_current_gate": false,
+    "compile_only": "optional syntax feedback, not unit execution",
+    "routine_translation": "proceed within exact production ownership; no per-line gate",
+    "tracking": [
+      "production_written",
+      "compile_checked",
+      "tests_ported",
+      "tests_executed",
+      "PHP_equivalence_measured"
+    ],
+    "PHP_parity": {
+      "explicit_user_approval_required": true,
+      "automatic_trigger": false,
+      "timing": "after backend OR frontend chosen by product owner",
+      "blocks_frontend": false
+    },
+    "no_live_adoption": true
   }
 }

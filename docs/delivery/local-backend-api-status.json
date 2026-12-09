@@ -191,6 +191,19 @@
       "total_compiled_Swift": 36,
       "protected_actor_readonly_inputs": 565,
       "scope": "Full exchange/movement component; source sparse tables retained. Downstream composition and full rollover/adoption remain open."
+    },
+    {
+      "id": "tableComposition027",
+      "state": "IMPLEMENTED_SOURCE_REVIEWED_NOT_COMPILE_OR_RUNTIME_VALIDATED",
+      "commits": [
+        "df839d371b48a9dfb3bcc138f623f02e536c1cae"
+      ],
+      "production_written": true,
+      "compile_checked": false,
+      "tests_ported": "already-authored sources preserved; adequacy deferred",
+      "tests_executed": false,
+      "PHP_equivalence_status": "NOT_MEASURED_explicit_user_approval_only",
+      "scope": "Three pure consumer amendments; actual movement sparse tables unchanged. Native composition/regressions remain deferred; full rollover/adoption not accepted."
     }
   ],
   "limits": [
@@ -198,26 +211,18 @@
     "Current app remains the tested legacy file-store harness; no SQLite adoption, live migration, frontend expansion or new installed competition capability follows.",
     "Full lower-level families, CPU/season orchestration, copied migration, durability/protection/device and final frontend acceptance remain open."
   ],
-  "updated_utc": "2026-12-09T21:48:08.460785+00:00",
-  "current_execution": "Movement026 source and independent186-check native QA committed. TableComposition027 source authoring active; native composition/regression QA pending. No PHP or app/profile adoption.",
+  "updated_utc": "2026-12-09T21:56:09.249439+00:00",
+  "current_execution": "TableComposition027 production committed source-only; existing test sources uncompiled/unexecuted. Cohesive remaining backend implementation batches next; no unit suites or PHP runs scheduled.",
   "sqliteS3_preparation": {
     "state": "read_only_design_proposal_no_code_or_runtime_GO",
     "design_sha256": "ab6899856d63e309affc4123ff6b2dfd2e05cb3e8300a8f493a636ec344497b1",
     "scope": "Controlled copied-importer/pointer proposal only; no live migration, old-writer fence, selected adoption or profile operations."
   },
   "next_leaf_preparation": {
-    "id": "tableComposition027",
-    "state": "SOURCE_NATIVE_TEST_OWNER_ACTIVE",
-    "actor": "gaffer-localtable027",
-    "branch": "delivery/local-table-composition027",
-    "base": "600077cec61e215512a72d520c3bfb2f8ef726f2",
-    "current_paths": 6,
-    "protected_actor_inputs": 566,
-    "owner_manifest_sha256": "29001609b3f778341777d4faecc70bfe31778173b671327d2c53d4b98a39f02a",
-    "native_unit_execution": "not yet run",
-    "scope": "Three existing pure consumer amendments plus new composition tests/README/runner. Existing indexed accessor reuse; preserve actual Movement sparse output.",
-    "selected_source_exception": "LocalLivingCareer.swift pure helper source hash changes; no project/schema/installed app/profile/rule restamp or adoption.",
-    "PHP_equivalence": "unmeasured explicit-user-approval deferred"
+    "state": "CODE_FIRST_COHESIVE_PRODUCTION_SCOPE_PREPARING",
+    "owner": "backend/domain developer",
+    "tests": "no authoring or execution gate; existing tests preserved",
+    "Architect": "genuine architecture/tradeoffs and proportional source review"
   },
   "acceptance_policy": {
     "current": "Architect-reviewed implementation plus meaningful Swift unit tests and independent unit QA; source equivalence provisional for delivery",
@@ -235,5 +240,34 @@
     "blocks_frontend": false,
     "timing_choice": "product owner selects after backend or frontend completion"
   },
-  "delivery_promise": "The delivery promise is source-faithful offline Swift backend and typed local APIs validated through meaningful Swift unit tests, Architect review and independent native QA, with each completed slice committed. PHP equivalence remains pending until it is actually measured. The product owner chooses whether PHP parity testing occurs after backend-port completion or after frontend-port completion. Fresh PHP capture, replay and comparative runs start ONLY when the user explicitly approves them. Completion of either port does not automatically authorize or trigger parity testing, and deferred parity must not block progressing to the frontend. Preserve exact source pins, the deferred backlog and all historical measured evidence. This changes comparison scheduling, not offline Swift/SQLite authority, protected saves/credits, meaningful native functional/storage tests or separately scoped live adoption."
+  "delivery_promise": "The delivery promise is source-faithful offline Swift backend and typed local APIs validated through meaningful Swift unit tests, Architect review and independent native QA, with each completed slice committed. PHP equivalence remains pending until it is actually measured. The product owner chooses whether PHP parity testing occurs after backend-port completion or after frontend-port completion. Fresh PHP capture, replay and comparative runs start ONLY when the user explicitly approves them. Completion of either port does not automatically authorize or trigger parity testing, and deferred parity must not block progressing to the frontend. Preserve exact source pins, the deferred backlog and all historical measured evidence. This changes comparison scheduling, not offline Swift/SQLite authority, protected saves/credits, meaningful native functional/storage tests or separately scoped live adoption.",
+  "current_implementation_first_override": {
+    "decision": "USER_IMPLEMENTATION_FIRST_SUPERSEDES_UNIT_FIRST",
+    "updated_utc": "2026-12-09T21:56:09.249439+00:00",
+    "phases": [
+      "complete_backend_production_implementation",
+      "port_accompanying_unit_test_sources",
+      "execute_native_tests_after_backend_production_complete"
+    ],
+    "current_acceptance": "implemented source with proportional architectural/source review; runtime not claimed",
+    "unit_runs_currently_allowed": false,
+    "test_authoring_current_gate": false,
+    "compilation_current_gate": false,
+    "compile_only": "optional syntax feedback, not unit execution",
+    "routine_translation": "proceed within exact production ownership; no per-line gate",
+    "tracking": [
+      "production_written",
+      "compile_checked",
+      "tests_ported",
+      "tests_executed",
+      "PHP_equivalence_measured"
+    ],
+    "PHP_parity": {
+      "explicit_user_approval_required": true,
+      "automatic_trigger": false,
+      "timing": "after backend OR frontend chosen by product owner",
+      "blocks_frontend": false
+    },
+    "no_live_adoption": true
+  }
 }
