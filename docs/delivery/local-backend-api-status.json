@@ -177,6 +177,20 @@
       "total_compiled_Swift": 41,
       "protected_actor_readonly_inputs": 561,
       "scope": "Full public pre-match confidence response only; no result-confidence phase or new lineup policy."
+    },
+    {
+      "id": "seasonMovement026",
+      "state": "integrated_unselected_Architect_reviewed_and_native_unit_QA",
+      "ported_unit_tested_status": "accepted bounded source/native-unit slice",
+      "PHP_equivalence_status": "NOT_MEASURED_pending_explicit_user_approval",
+      "commits": [
+        "600077cec61e215512a72d520c3bfb2f8ef726f2",
+        "4aa1d0aa06364526d83a047b3547ae51d0a72353"
+      ],
+      "independent_native_checks": 186,
+      "total_compiled_Swift": 36,
+      "protected_actor_readonly_inputs": 565,
+      "scope": "Full exchange/movement component; source sparse tables retained. Downstream composition and full rollover/adoption remain open."
     }
   ],
   "limits": [
@@ -184,26 +198,26 @@
     "Current app remains the tested legacy file-store harness; no SQLite adoption, live migration, frontend expansion or new installed competition capability follows.",
     "Full lower-level families, CPU/season orchestration, copied migration, durability/protection/device and final frontend acceptance remain open."
   ],
-  "updated_utc": "2026-12-09T21:41:58.099019+00:00",
-  "current_execution": "Human023, Calendar024 and Selection025 source and independent native unit QA are committed (145, 114 and 287 checks respectively). SeasonMovement026 now has a coherent four-file source/unit-test candidate awaiting Architect review and first native execution. Its sparse output remains source-faithful; dense-only downstream consumers require separate native integration support before rollover or adoption. PHP equivalence for these unit-first slices remains unmeasured and user-approval deferred.",
+  "updated_utc": "2026-12-09T21:48:08.460785+00:00",
+  "current_execution": "Movement026 source and independent186-check native QA committed. TableComposition027 source authoring active; native composition/regression QA pending. No PHP or app/profile adoption.",
   "sqliteS3_preparation": {
     "state": "read_only_design_proposal_no_code_or_runtime_GO",
     "design_sha256": "ab6899856d63e309affc4123ff6b2dfd2e05cb3e8300a8f493a636ec344497b1",
     "scope": "Controlled copied-importer/pointer proposal only; no live migration, old-writer fence, selected adoption or profile operations."
   },
   "next_leaf_preparation": {
-    "id": "seasonMovement026",
-    "state": "SOURCE_TEST_CANDIDATE_REVIEW_PENDING_NATIVE_UNRUN",
-    "actor": "gaffer-localmovement026",
-    "branch": "delivery/local-season-movement026-pure",
-    "base": "876b1fd60fb32b464a193027f2d3855ceefdd37e",
-    "current_paths": 4,
-    "protected_actor_inputs": 565,
-    "owner_manifest_sha256": "de9bcfa34fbaea8c077e8e222973acea46dc86db687f45dc907dd528020a9d6f",
-    "source_candidate_sha256": "5b81e77e11feab9e6d139e49a895a09272ae6e99ac0bf59b9e26ea9ef75d8c81",
+    "id": "tableComposition027",
+    "state": "SOURCE_NATIVE_TEST_OWNER_ACTIVE",
+    "actor": "gaffer-localtable027",
+    "branch": "delivery/local-table-composition027",
+    "base": "600077cec61e215512a72d520c3bfb2f8ef726f2",
+    "current_paths": 6,
+    "protected_actor_inputs": 566,
+    "owner_manifest_sha256": "29001609b3f778341777d4faecc70bfe31778173b671327d2c53d4b98a39f02a",
     "native_unit_execution": "not yet run",
-    "PHP_equivalence": "unmeasured; explicit user approval required",
-    "integration_boundary": "Preserve sparse movement tables; dense-only consumers need separate native support before full rollover/adoption."
+    "scope": "Three existing pure consumer amendments plus new composition tests/README/runner. Existing indexed accessor reuse; preserve actual Movement sparse output.",
+    "selected_source_exception": "LocalLivingCareer.swift pure helper source hash changes; no project/schema/installed app/profile/rule restamp or adoption.",
+    "PHP_equivalence": "unmeasured explicit-user-approval deferred"
   },
   "acceptance_policy": {
     "current": "Architect-reviewed implementation plus meaningful Swift unit tests and independent unit QA; source equivalence provisional for delivery",

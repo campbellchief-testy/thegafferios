@@ -1,0 +1,7 @@
+# Movement026 final native-unit source closure
+
+APPROVED exact final7f12df8ebdd24ee208b9257047817ac547bb94d4c8c540b42ee43174030590a2; independent native QA separate/pending. Independently exact4 authored/565 protected/36 TOTAL Swift compile/one resource pins. Production74136390, tests8963f5a5 and runner match corrected317b clearance and actual execution archive. Only READMEee18 factual status changes after execution; original source/README retained.
+
+Inspected actual stdout186 native checks/exit0 and verified stdout/empty-stderr hashes against execution metadata. First native run needed no compiler/behavioral correction after clearance; no postrun source/test change or experimental PHP equivalence claimed. README records this outcome and keeps independent QA and sparse-consumer limits explicit.
+
+Source complete two-API movement/RNG/metadata/report logic and deliberate sparse-table output remain approved; earlier cached-Super missing/null membership guard correction was pre-run. Native Living/AI/Human consumer incompatibility is a separate confirmed composition issue scoped in027, not hidden by normalization or dismissed as deferred PHP parity. No full season/rollover/managed-service readiness follows from this component’s unit pass. Independent exact-source native QA and scoped commit remain next. PHP starts only after explicit product-owner approval at their chosen backend-or-frontend endpoint. No selected/profile/store/SQLite/frontend adoption. Architect ran no runtime.

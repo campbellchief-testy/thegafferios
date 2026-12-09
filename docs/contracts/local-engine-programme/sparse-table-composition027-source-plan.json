@@ -1,0 +1,60 @@
+{
+  "status": "READ_ONLY_CONFIRMED_NATIVE_COMPOSITION_GAP_PROPOSAL_NO_EDITS_NOW",
+  "allowed_paths6": [
+    "app/apple/LocalGameEngine/LocalLivingCareer.swift",
+    "app/apple/LocalLivingAssessment021/LocalAIManagerAssessment.swift",
+    "app/apple/LocalHumanAssessment023/LocalHumanBoardAssessment.swift",
+    "app/apple/LocalTableComposition027/IndexedTableCompositionTests.swift",
+    "app/apple/LocalTableComposition027/README.md",
+    "app/apple/test-native-local-indexed-table-composition.sh"
+  ],
+  "existing_production_edits3": [
+    "app/apple/LocalGameEngine/LocalLivingCareer.swift",
+    "app/apple/LocalLivingAssessment021/LocalAIManagerAssessment.swift",
+    "app/apple/LocalHumanAssessment023/LocalHumanBoardAssessment.swift"
+  ],
+  "selected_existing_edit": "app/apple/LocalGameEngine/LocalLivingCareer.swift",
+  "new_test_doc_runner_paths3": [
+    "app/apple/LocalTableComposition027/IndexedTableCompositionTests.swift",
+    "app/apple/LocalTableComposition027/README.md",
+    "app/apple/test-native-local-indexed-table-composition.sh"
+  ],
+  "new_production_paths": [],
+  "php_reference_revision": "3bb0dc5576841afe3cd68cf4910514b552dc1c67",
+  "php_semantic_pins": {
+    "web/backend/app/Domain/Football/LivingCareerEngine.php": "133975d561ae83bc030224a6fd812192bb133783a0c682e4d0152f9efbb3642f",
+    "web/backend/app/Domain/Football/SeasonNarrative.php": "60c228bdb87b52ced56e447e3da05a34ec367667dda8fd9304447b295ba1a96f",
+    "web/backend/app/Domain/Football/SeasonMovement.php": "8c78dd6ba3c85d3791113ddcc738e6a0ad14ec978416243f690440eb8120fc3e",
+    "web/backend/app/Domain/Football/LeagueTableRanking.php": "a83ce50c651d7d993a8b294409535a964a5c33c8ba1696b70a5dfee44a04df6f",
+    "web/backend/app/Http/Controllers/Api/V1/FootballWorldController.php": "ab06ea03dffb1e7a76987ad69c16ce300be7e14e9a4060054bba0f93813da092"
+  },
+  "affected_current_source_pins": {
+    "app/apple/LocalGameEngine/LocalLivingCareer.swift": "98ea922bd90395b60aa6ba0c448115340aa9c76eb4c7cd11dad9e95b4e906815",
+    "app/apple/LocalLivingAssessment021/LocalAIManagerAssessment.swift": "75e2dd8635ba6e3b5ce251f226312ec0c71ff27b3a758317283f5f9655069a8f",
+    "app/apple/LocalHumanAssessment023/LocalHumanBoardAssessment.swift": "f9a59e83a9791b53bba7b4a73e993466731ee8ccd7000e9453ba6d6990b795e5"
+  },
+  "already_map_aware_and_resource_pins": {
+    "app/apple/LocalGameEngine/LocalWeeklyEconomy.swift": "6a68848caff91a0e265d7b8ccefe213c30cce9a579a03c666f1a30c786f5d1d0",
+    "app/apple/LocalGameEngine/LocalSeasonNarrative.swift": "f895898703c05f73f22dd6130cb3d74483da9ef25ac9635ce5d219ce83c00cf2",
+    "app/apple/LocalMatchNarrative022/LocalMatchNarrative.swift": "c32ca36fbb3eb8102d29ec91dacadbabd6c4be94bae19f35cf343ed4fee133ec",
+    "app/apple/LocalGameEngine/Projection/LocalClubRecordViews.swift": "0e4f832aa742cac8ee6c412be4d194fd569cf43b577efb24f4175beac0c28c21",
+    "app/apple/LocalGameEngine/Projection/LocalFootballViews.swift": "88ef3bce6516227c1125f334f316e19443c5677efc7846c0a906141ebe7768dd",
+    "app/apple/LocalGameEngine/Projection/LocalPublicViews.swift": "b1a52942da5615c6ea58171057109c9efc9cfd9882e223c9ad65ec5ccbbe0ba7",
+    "app/apple/LocalGameEngine/Projection/LocalLivingViews.swift": "a31150d137b7f9d83aaf52450f6295591e91a22aebf6818841b244ae8e564add",
+    "app/apple/LocalCompetitiveRecord013/LocalCompetitiveRecordSupport.swift": "722ea1b88620aff6a920aa5faf07eece6fb5f4d9faa8211a74f6e36325169b86",
+    "app/apple/LocalCompetitiveRecord013/LocalCompetitiveRecord.swift": "913c1f01af207eba4a69b851e6661f459046b831f6229e0880eb46d2f1f641d0",
+    "app/apple/LocalEuropeanCup015/LocalEuropeanCompetitionSupport.swift": "400d02596c6d49f2a05ab40192101e7954e2971e4059b20f3321b13ecaf7792a",
+    "app/apple/LocalEuropeanCup015/LocalEuropeanCompetitionRuntime.swift": "93a18d31f827026885b73e078b099b837066556062221266121c4d8fed394f4e",
+    "app/apple/LocalCPUCompetition020/LocalCPUCompetitionDays.swift": "ff9294125d3da4466792fc197369754f718f522df91e4245b5ca8f11c012a8cc",
+    "app/apple/LocalGameEngine/Resources/next-world-v1.json": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d",
+    "app/apple/LocalGameEngine/Resources/countries-v1.json": "4ef4425fdc1ffe09860135f4ffc0eb0a3cb9e51c684ae8a65be1d585cf644ad2"
+  },
+  "producer_dependency": "Accepted026 production hash must be pinned in fresh027freeze; current026 untouched and not assumed accepted here",
+  "native_accessor_reuse": "LocalEconomyState.indexed; Living.table read only + optional internal shared admission predicate",
+  "no_normalization": true,
+  "current_acceptance": "Architect source review + native composition/regression units + independent native QA; not a deferred PHP comparison issue",
+  "PHP_parity": "Only explicit product-owner approval after backend OR frontend at their choice; no automatic start",
+  "activation": "No live profile, selected app build, source-list/project/schema/store/importer/Rule restamp/HTTP/frontend change authorized",
+  "required_next": "Finish026 separately, then exact DM owner/protection freeze for3existing+3new; native compile graph before units",
+  "md_sha256": "74ccddd813c82e45e3eda47f99735ae5dbe18ab77c8636bd2723f613f2337062"
+}
