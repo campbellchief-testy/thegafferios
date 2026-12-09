@@ -1,11 +1,11 @@
 {
   "status": "Bounded backend/API progress snapshot, not full-game completion score",
-  "baseline_main": "126872d7b4d837ecb9f3a7459f2e59af485c2f92",
+  "baseline_main": "bbab07ff8824d288bac39b7b45acc59d298b8f74",
   "priority": [
-    "Continue native backend/API implementation and meaningful unit tests",
-    "Independent unit QA and per-slice commits",
-    "Consolidated deferred source parity with exact pinned references",
-    "Backend/API/SQLite before final frontend; no live adoption"
+    "Complete backend production implementation and commit cohesive batches",
+    "Then port native behavioral test sources",
+    "Execute native tests only after backend production completion",
+    "PHP comparison only on explicit user approval after backend OR frontend; no frontend blocker"
   ],
   "slices": [
     {
@@ -246,6 +246,61 @@
       "tests_ported": false,
       "tests_executed": false,
       "PHP_equivalence_status": "NOT_MEASURED_explicit_POapproval_only"
+    },
+    {
+      "id": "livingCommands031",
+      "production_written": true,
+      "production_commit": "8ed1325d7bc8dfc7864445dd0b245c10d9c9476f",
+      "compile_checked": true,
+      "compile_graph_count": 64,
+      "compile_note": "Optional production-only typecheck; source033 dependency refresh does not restamp old results",
+      "tests_ported": false,
+      "tests_executed": false,
+      "PHP_equivalence_measured": false
+    },
+    {
+      "id": "matchComputation032",
+      "production_written": true,
+      "production_commit": "9edddd907776a29b34fd87d0715c620e44ca54d3",
+      "compile_checked": true,
+      "compile_graph_count": 70,
+      "compile_note": "Optional production-only typecheck; source033 dependency refresh does not restamp old results",
+      "tests_ported": false,
+      "tests_executed": false,
+      "PHP_equivalence_measured": false
+    },
+    {
+      "id": "cupOrder033",
+      "production_written": true,
+      "production_commit": "df8c1c6e24f242f520a9ed434d5435b3a5901e9d",
+      "compile_checked": true,
+      "compile_graph_count": 81,
+      "compile_note": "Optional production-only typecheck; source033 dependency refresh does not restamp old results",
+      "tests_ported": false,
+      "tests_executed": false,
+      "PHP_equivalence_measured": false
+    },
+    {
+      "id": "liveManagement034",
+      "production_written": true,
+      "production_commit": "165bc11b404e22010a0cc1a3cf43d86227df99c8",
+      "compile_checked": true,
+      "compile_graph_count": 72,
+      "compile_note": "Optional production-only typecheck; source033 dependency refresh does not restamp old results",
+      "tests_ported": false,
+      "tests_executed": false,
+      "PHP_equivalence_measured": false
+    },
+    {
+      "id": "intervalAccounts035",
+      "production_written": true,
+      "production_commit": "027a85a65339c42aee60d571a34bbbb4cd826e1d",
+      "compile_checked": true,
+      "compile_graph_count": 87,
+      "compile_note": "Optional production-only typecheck; source033 dependency refresh does not restamp old results",
+      "tests_ported": false,
+      "tests_executed": false,
+      "PHP_equivalence_measured": false
     }
   ],
   "limits": [
@@ -254,16 +309,16 @@
     "Full lower-level families, CPU/season orchestration, copied migration, durability/protection/device and final frontend acceptance remain open."
   ],
   "updated_utc": "2026-12-09T22:20:31.851378+00:00",
-  "current_execution": "Economy029 and annualLiving030 production committed, optionalproduction-only typechecks50/51 passed; NOunit/runtime/PHP. Parallel031Livingcommands and032generalmanagedmatchproduction active. Sharedcup-order nativecomposition gap tracked pending separatefix.",
+  "current_execution": "031 Living commands, 032 managed-match/season computations, 033 ordered cup propagation, 034 live management and 035 interval/decision effects are committed as production source. Optional production-only typechecks passed; none supplies unit/runtime evidence. The 033 API fix preserves explicit cup insertion order through Domestic, managed CPU, season and application computations; temporary canonical-only guards are removed. Historical comparisons on earlier 014/020 bytes remain historical. Native authority036 is committed at `bbab07f`, Architect source-reviewed and optionally typechecked across 106 Swift sources after a retained one-space diagnostic. Bootstrap037 has four authored files; its two generated identities remain absent until accepted036 bytes are refreshed into the same checkout. No whole-backend completion, installed activation or migration is claimed.",
   "sqliteS3_preparation": {
     "state": "read_only_design_proposal_no_code_or_runtime_GO",
     "design_sha256": "ab6899856d63e309affc4123ff6b2dfd2e05cb3e8300a8f493a636ec344497b1",
     "scope": "Controlled copied-importer/pointer proposal only; no live migration, old-writer fence, selected adoption or profile operations."
   },
   "next_leaf_preparation": {
-    "state": "PARALLEL031_032PRODUCTION_ACTIVE",
-    "known_native_order_gap": "Domestic014 ensures/advances sortedcupkeys; source preservesinsertion. Reached byCPU020managedday,028runtime,031/032. Canonical path supported; rawreversedorder must notsilentlyexecute. SeparateArchitect-scoped order-aware seam pending, notPHPdeferral.",
-    "current_acceptance": "source-first; no unit run gate"
+    "state": "AUTHORITY036_SOURCE_REVIEW_BOOTSTRAP037_AUTHORED",
+    "cup_order_gap": "Resolved in production source033; behavioral execution deferred",
+    "current_acceptance": "source-first; no unit or comparative run gate"
   },
   "acceptance_policy": {
     "current": "Architect-reviewed implementation plus meaningful Swift unit tests and independent unit QA; source equivalence provisional for delivery",
@@ -313,30 +368,20 @@
   },
   "parallel_production_owners": [
     {
-      "id": "livingCommands031",
-      "owner": "iOS/Swift developer",
-      "actor": "gaffer-localliving031",
-      "base": "9582cee0bcc14f79111e2017611e6f8c18f564c2",
-      "paths": 4,
-      "protected": 582,
-      "production_written": "inprogress",
-      "compile_checked": false,
-      "tests_ported": false,
-      "tests_executed": false,
-      "scope": "13concreteLivingCareerServicecommands plus separate unknowntransport rejection; generalacademy/jobs/unemployed/preseason computation."
+      "id": "authority036",
+      "owner": "backend/domain developer",
+      "production_written": true,
+      "scope_paths": 8,
+      "state": "committed bbab07ff8824d288bac39b7b45acc59d298b8f74; Architect-reviewed; optional106-source static check",
+      "tests_executed": false
     },
     {
-      "id": "matchComputation032",
-      "owner": "backend/domain developer",
-      "actor": "gaffer-localmatch032",
-      "base": "9582cee0bcc14f79111e2017611e6f8c18f564c2",
-      "paths": 4,
-      "protected": 582,
-      "production_written": "inprogress",
-      "compile_checked": false,
-      "tests_ported": false,
-      "tests_executed": false,
-      "scope": "GeneralPlayMatch computationalclosure and distinctCompleteSeason computation; no DBreceipts/CAS or friendlywrapper."
+      "id": "bootstrap037",
+      "owner": "iOS/Swift developer",
+      "production_written": "4 authored / 2 generated pending",
+      "state": "await accepted036 safe refresh; generator unexecuted",
+      "tests_executed": false
     }
-  ]
+  ],
+  "comparison_approval_clarification": "Existing Swift runners that compare against captured PHP expected outputs are PHP comparative tests even when PHP itself is not launched. They remain subject to explicit user approval and must not be automatically included in the later native unit-execution phase. Future native behavioral tests may reuse pinned worlds as input without comparing PHP oracle expectations."
 }

@@ -1,0 +1,33 @@
+{
+  "status": "IMPLEMENTATION_ONLY_037_SOURCE_GO_AFTER_FRESH_OWNER_FREEZE",
+  "new_paths": [
+    "app/apple/LocalBackendBootstrap037/LocalBackendBootstrap.swift",
+    "app/apple/LocalBackendBootstrap037/LocalBackendBuildIdentity.swift",
+    "app/apple/LocalBackendBootstrap037/backend-source-inputs.json",
+    "app/apple/LocalBackendBootstrap037/BackendRules-v1.json",
+    "app/apple/LocalBackendBootstrap037/README.md",
+    "app/tools/generate_backend_rule_manifest.py"
+  ],
+  "existing_edits": {},
+  "source_base": "027a85a65339c42aee60d571a34bbbb4cd826e1d",
+  "native_and_existing_manifest_reference_pins": {
+    "app/tools/generate_local_rule_manifest.py": "b00a8648daea05c3b41e152e08a6c36a1fb94641716114387121906e93f34d39",
+    "app/apple/TheGaffer/LocalRuleManifest.swift": "09eea6563d2e6a66425f86949190a6b16e12fe1163123d3ed729b174cc71a7b7",
+    "app/apple/LocalRulesInputs.xcfilelist": "74421df0c4035f8bf47018bd7be0980c5b1367c7dcd3d1526b243deeec29986b",
+    "app/apple/LocalGameEngine/GameDataBundle.swift": "93d2f47bf8b682c4f948bd4804d5e080b2c18fde5e9403cecc77a5a236c8c3b3",
+    "app/apple/LocalGameEngine/LocalCountryCatalogue.swift": "181190ff7d64d26d2dc53c1b4638060829da6f0eba9c5d2d2d59c446680baa0f",
+    "app/apple/LocalGameEngine/LocalWorldFactory.swift": "d010f9377a98d6602de5de6f1a7ad197315fd02105f5f392f7e5b6b02b566da1",
+    "app/apple/LocalGameEngine/LocalStore/LocalCareerRecord.swift": "f5d758f768debb57f2116394c9b210ada350f1f5cc9649f9a994cc53ae2ac9b8",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteGameStore.swift": "06c62e80f52c5074b65b0ccd7a2ca419de654431c1e999886d6ee0903e1b8f49",
+    "app/apple/LocalGameEngine/Resources/next-world-v1.json": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d",
+    "app/apple/LocalGameEngine/Resources/countries-v1.json": "4ef4425fdc1ffe09860135f4ffc0eb0a3cb9e51c684ae8a65be1d585cf644ad2"
+  },
+  "active036_interface_snapshot": {
+    "path": "app/apple/LocalBackendAuthority036/LocalBackendOperation.swift",
+    "sha256": "d8a5c217a6a6db26ee107063cb485da2d7756ffeb24957de8e38da43cbb34d49",
+    "status": "WIP readonly interface snapshot, NOT final036 identity"
+  },
+  "factory_signature": "LocalBackendAuthority(store:catalogue:factory:context:)",
+  "no_tests_or_PHP_execution": true,
+  "selected_adoption_authorized": false
+}

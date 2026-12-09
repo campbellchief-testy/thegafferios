@@ -1,0 +1,5 @@
+# Cup033 proportional production source review
+
+Final candidate8d69159c architecture/source closure APPROVED. All twelve actual owned hashes independently verified. LocalDomesticCupState validates explicit order and canonicalInput chooses order BEFORE mutation. Refresh preserves existing cup positions and appends missing FA Cup then League Cup; ensure/advance traverse the supplied vector. Ordered CPU managed and Season complete/rollover overloads carry actual returned order into031/032/general CompleteSeason; old world/state-only APIs are explicitly canonical-input adapters. Temporary canonical-only general-call guards were removed; unmanaged CPU implementation remains byte-identical and cup-free. No source producer normalization or unrelated kernel/simulation/report behavior change observed on proportional inspection.
+
+Source-only implementation acceptance, not new behavioral equivalence or historical-test restamping. Exact compile/test execution status is separately recorded by DM. No runtime or tests/PHP executed by this review; later native verification remains deferred until backend production completion.

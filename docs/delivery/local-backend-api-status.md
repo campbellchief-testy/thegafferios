@@ -60,3 +60,19 @@ Current reviewed packets: [Human023 closure](../contracts/local-engine-programme
 **Latest production checkpoint:** Economy029 (`9582cee`) and annual Living030 (`1acf33c`) are implemented and source-reviewed. Optional production-only typechecks passed on 50 and 51 sources; no unit/runtime/PHP execution occurred. Economy rejection retention now carries explicit source insertion order; annual honours carry explicit cup/European order. iOS owns [full Living commands031](../contracts/local-engine-programme/living-commands031-code-first-owner-proposal.md), backend owns [general match computation032](../contracts/local-engine-programme/match-computation032-code-first-owner-proposal.md); both are source-only and have four new paths.
 
 A confirmed native composition gap remains: legacy Domestic014 scheduler calls sort cup keys, whereas source calls preserve insertion order. It reaches CPU020 managed-day and028runtime and must be resolved for raw reversed-order031/032inputs. Do not hide it as PHP parity, normalize producer data or claim complete backend readiness. Current owners retain sidecars and narrowly reject unsupported reached order while a separate order-aware API seam is scoped. Historical bounded parity/unit evidence remains unchanged.
+
+## Current production source checkpoint
+
+031 Living commands, 032 managed-match/season computations, 033 ordered cup propagation, 034 live management and 035 interval/decision effects are committed as production source. Optional production-only typechecks passed; none supplies unit/runtime evidence. The 033 API fix preserves explicit cup insertion order through Domestic, managed CPU, season and application computations; temporary canonical-only guards are removed. Historical comparisons on earlier 014/020 bytes remain historical. Native authority036 is committed at `bbab07f`, Architect source-reviewed and optionally typechecked across 106 Swift sources after a retained one-space diagnostic. Bootstrap037 has four authored files; its two generated identities remain absent until accepted036 bytes are refreshed into the same checkout. No whole-backend completion, installed activation or migration is claimed.
+
+| Slice | Production / compile status | Test and equivalence status |
+| --- | --- | --- |
+| 031 Living commands | Committed; optional 64-source static check | Tests not ported/executed; PHP comparison pending approval |
+| 032 managed computations | Committed; optional 70-source static check | Tests not ported/executed; PHP comparison pending approval |
+| 033 ordered cup composition | Committed; corrected 81-source static graph passed | No tests executed on amended bytes; historical evidence unchanged |
+| 034 live management | Committed; optional 72-source static check | Tests not ported/executed; PHP comparison pending approval |
+| 035 interval effects | Committed; optional 87-source static check | Tests not ported/executed; PHP comparison pending approval |
+| 036 native authority | Committed; Architect-reviewed; optional 106-source static check | No tests, store execution or measured PHP equivalence |
+| 037 bootstrap | Four authored files; two generated outputs pending accepted036 | Generator not yet run; no account opening or runtime |
+
+Existing Swift runners that compare against captured PHP expected outputs are PHP comparative tests even when PHP itself is not launched. They remain subject to explicit user approval and must not be automatically included in the later native unit-execution phase. Future native behavioral tests may reuse pinned worlds as input without comparing PHP oracle expectations.
