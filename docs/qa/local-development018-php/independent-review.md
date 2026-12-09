@@ -1,0 +1,15 @@
+# Development018 independent PHP verification
+
+PASS for the separate README/capture tool/oracle/shared-helper slice, committed as `96747fb`. Swift execution and independent Swift parity are separate gates.
+
+Independent session **72975** ran an exact copy of **538 inputs** (seven new paths plus 531 protected existing inputs). Actual PHP with a 512M limit verification and one fresh capture exited 0 with empty stderr and byte-identical SHA `4e236d316a443b0c383aad9a932d4d43760615991627dc1abcd211d2c54aec31`, **99,556,618 bytes**. Four rejection guards—mismatched verification, 256M, changed source input and wrong reference root—each exited 1 and preserved the output sentinel. Source/copy and actual App/codec/included-PHP/autoload pins matched before and after.
+
+The corpus contains **18 aggregate scenarios/29 complete post-states**, with nine individually executed source set rejections and five nonvacuous participant-key controls. Each rejected call retains its exact arguments/error and strict PHP whole-world identity proof. A complete unchanged phase world is shared rather than inventing a production batch API or dropping outputs. Genuine source contexts/private results are reused; no new match kernel ran and no expected record result was substituted.
+
+One shared, byte-pinned stdlib Python helper serializes the exact complete frames used by admission and extraction: full initial world/private result and all step worlds/views/errors/patches/order/float metadata. The actual context frame is **6,858,580 bytes**; largest complete aggregate case **12,677,510 bytes**. These remain below the existing 16 MiB per consumed frame and 100 MB artifact caps. Admission occurs before atomic publication. No automatic splitting, clipping, expected-value normalization or cap increase occurred. Producer helper/Python metadata stays distinct from the runner's later observed-corpus SHA pin and reader execution metadata.
+
+Actual source observations distinguish false/null empty-text participant keys, absent rating keys, integer player 0 and true/player 1. Raw versus actual codec-reopened last-100 retention, current/reset plans, minutes/reviews/substitution adjustments and exact source view values are retained. Float types/bits are captured; no unsupported scalar behavior is inferred from a zero or conditional branch.
+
+The original six-path scope was explicitly amended only for the shared test helper. Root's 46 Python-only synthetic helper checks are tooling evidence, not domain parity. The seven-file inventory is this PHP-stage snapshot; the three Swift/test/runner files were not compiled by this independent run. Exact Python/helper inputs, 63 included PHP files, baseline metadata and 120 installed package records are pinned. The package records do not claim every unexecuted vendor byte was audited.
+
+Raw commands, PIDs, exits, source hashes and output logs are retained in JSON; the portable log uses display-only path aliases. This accepts no selected backend/controller, live profile, storage migration, new gameplay progression, physical-device protection, Apple service, frontend or phone-performance claim.

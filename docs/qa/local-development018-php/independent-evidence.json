@@ -1,0 +1,339 @@
+{
+  "verdict": "PASS independent PHP oracle/tool/helper slice only; no Swift acceptance",
+  "candidate_sha256": "f7faaf6440ecf3bcd67bec64fa29da9280198a68081e75b538a60bbf975c20d9",
+  "source_commits": {
+    "actor": "507e2521a853b005f2d19d03ac53da39414fb183",
+    "main": "96747fb482a5737857bf77c362e6d6a26805794c"
+  },
+  "source_files7_static_only": {
+    "app/apple/LocalDevelopmentPlans018/LocalPlayerDevelopmentPlans.swift": {
+      "sha256": "026c8531dd890c177a42eae913de54ef4e353186eb4944024b97c78b0ed20422",
+      "bytes": 16344
+    },
+    "app/apple/LocalDevelopmentPlans018/PlayerDevelopmentPlanTests.swift": {
+      "sha256": "dadf751af8d3051aa2371bd88f6a62409124b5f4e06b947abc8c5620255f2db8",
+      "bytes": 17680
+    },
+    "app/apple/LocalDevelopmentPlans018/README.md": {
+      "sha256": "9be6fd13076c2d95d48473cdbb8984e5f0be9a402122fba6f4f30cec927cbad9",
+      "bytes": 8404
+    },
+    "app/apple/LocalDevelopmentPlans018/capture-player-development-plans.php": {
+      "sha256": "2928d64e92f77111f07140ab75db2a39ceb7a14a159cfac62eafad10fe8364fd",
+      "bytes": 98686
+    },
+    "app/apple/LocalDevelopmentPlans018/player-development-plans-oracle.json": {
+      "sha256": "4e236d316a443b0c383aad9a932d4d43760615991627dc1abcd211d2c54aec31",
+      "bytes": 99556618
+    },
+    "app/apple/test-native-local-development-plans.sh": {
+      "sha256": "61dd754a954a9fcd88406d89b110ef11a3a832005ddef365a81f556853478a47",
+      "bytes": 1431
+    },
+    "app/apple/LocalDevelopmentPlans018/development-plan-frames.py": {
+      "sha256": "b35c610e35f44134b253ed523bedb6651e2a70e4e93bbbf39ca50f1bb422a8f5",
+      "bytes": 8314
+    }
+  },
+  "accepted_PHP_scope4": [
+    "app/apple/LocalDevelopmentPlans018/capture-player-development-plans.php",
+    "app/apple/LocalDevelopmentPlans018/development-plan-frames.py",
+    "app/apple/LocalDevelopmentPlans018/player-development-plans-oracle.json",
+    "app/apple/LocalDevelopmentPlans018/README.md"
+  ],
+  "php_rule_codec_pins": {
+    "web/backend/app/Domain/Football/PlayerDevelopmentPlans.php": "c4cbe584a725c228f9ad366501219358703426c56abbf29d5676739f26d7b5a7",
+    "web/backend/app/Domain/Football/Position.php": "8d48907bd7c379c37fa915f37fece98855698b9382bf506dedeeec2073601444",
+    "web/backend/app/Infrastructure/Persistence/SnapshotCodec.php": "7a2caa705e848f9a62ea4e74d66dd456af69d81dff34660d64ca89ae25d53d99"
+  },
+  "actual_included_php_pins": {
+    "web/backend/app/Domain/Football/PlayerDevelopmentPlans.php": "c4cbe584a725c228f9ad366501219358703426c56abbf29d5676739f26d7b5a7",
+    "web/backend/app/Domain/Football/Position.php": "8d48907bd7c379c37fa915f37fece98855698b9382bf506dedeeec2073601444",
+    "web/backend/app/Infrastructure/Persistence/SnapshotCodec.php": "7a2caa705e848f9a62ea4e74d66dd456af69d81dff34660d64ca89ae25d53d99",
+    "web/backend/vendor/autoload.php": "a820b0d81dc923ed8bc8e500313823dfc58de7b299a301a5109a59eab3249092",
+    "web/backend/vendor/composer/ClassLoader.php": "d4b2313e562edf942838ec316d983c1a3459ca67da3e5658e861200b0b3693c2",
+    "web/backend/vendor/composer/autoload_real.php": "b8ef647e3d64a1b9771333f47ae36781ebd82cd8bd56723206536d6efaffab1b",
+    "web/backend/vendor/composer/autoload_static.php": "c418d4be726d4edc9dc546352e47aa480a779888a01e7188a389036f55980e53",
+    "web/backend/vendor/composer/platform_check.php": "e27d0448a8c585a967dae8446998752d3402949c13373163b72c2fcfe8a0dc26",
+    "web/backend/vendor/fakerphp/faker/src/Faker/Factory.php": "fed3e4ca2896ea96325d52b956a49894b982618d091dba4dd8761b9b5fa9cb7f",
+    "web/backend/vendor/laravel/agent-detector/src/AgentDetector.php": "819a91bb326b0016949c8d52ea287b6c24c768ccf6750b83a6bf6a559b73ed6f",
+    "web/backend/vendor/laravel/agent-detector/src/AgentResult.php": "b794d5fff74f377267e6bd837dca658171d8a213065e48df46c54989793eb18f",
+    "web/backend/vendor/laravel/agent-detector/src/KnownAgent.php": "9bd8754408ddf3e2f1b18e2a35382e6be13c76d0dcc2f484b74144e0a9ab801f",
+    "web/backend/vendor/laravel/agent-detector/src/functions.php": "06010f8a2e899b15dd9de998d7d663752c92ae8af35dc363a0c82ff4f98d8ef5",
+    "web/backend/vendor/laravel/framework/src/Illuminate/Collections/functions.php": "8308c0ddc8e20ec2fd6c362632aa4548612135932e255de6837cf30749ee55a8",
+    "web/backend/vendor/laravel/framework/src/Illuminate/Collections/helpers.php": "0ab3c32b59702c826377fa2af8246cc11c803f7f69f86c41bfe84ab8fb86a8df",
+    "web/backend/vendor/laravel/framework/src/Illuminate/Events/functions.php": "a92f9ce9127248e29cb81564de57d9ca664a7fd7beecd460d04dbe9ec32c604f",
+    "web/backend/vendor/laravel/framework/src/Illuminate/Filesystem/functions.php": "b73728cc75efbf6254ae79b77ecead9722b85f11abf07b33c5886e6169aec282",
+    "web/backend/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php": "84a94be4f68fd0f749a87f05a7cb1b78ddc07c7d2121b56c6f05ff6ef80d34c6",
+    "web/backend/vendor/laravel/framework/src/Illuminate/Log/functions.php": "9e7bd52e145e686ab716fceea81534f81528e339b48c498c8212006779c286da",
+    "web/backend/vendor/laravel/framework/src/Illuminate/Reflection/helpers.php": "8d043507570c8113b9f890bcb7ecb3573958d7a6083e48138e7b137bd8a41702",
+    "web/backend/vendor/laravel/framework/src/Illuminate/Support/functions.php": "b6a47fc9a456de45868b5dc445706b438c1b98a0620b7bbd57e103b96e28b165",
+    "web/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php": "cf16ec9f74ecbde2bb64a7c4a93e87372f72c9c58daa117998eff4dc42c77fe6",
+    "web/backend/vendor/laravel/pao/src/Autoload.php": "d78f34ff32e5ec3eaedacc22f5dec976d3333f264f48a84bae1d591394cc8af8",
+    "web/backend/vendor/laravel/pao/src/Execution.php": "59cc6d800bd468d1ff3e3a48b9430a696c899bb401854433439daecbe34f2cc6",
+    "web/backend/vendor/laravel/prompts/src/helpers.php": "7ccc2f3fa7d8d3f8504785839a762028768775a492612a1c88a2f2a72e422e08",
+    "web/backend/vendor/mockery/mockery/library/Mockery.php": "a415a7ab010bfdbf5947ff168724d5bc13b6dd38c0ed78162af56090928630b1",
+    "web/backend/vendor/mockery/mockery/library/helpers.php": "382257db35ce97e1b135a056e790e8ca68feb98710b15984479a47a2d961c929",
+    "web/backend/vendor/myclabs/deep-copy/src/DeepCopy/deep_copy.php": "83a2f8c4b6e65d0c6c658a60614859a62faccc0f11f014c5ad609ba7d1fcebc2",
+    "web/backend/vendor/nunomaduro/collision/src/Adapters/Phpunit/Autoload.php": "2b94063d75f6b7e4f0e46319d6a0d478df2be33ee3567c69fb91f17f15d802df",
+    "web/backend/vendor/nunomaduro/collision/src/Adapters/Phpunit/Subscribers/EnsurePrinterIsRegisteredSubscriber.php": "b6043a98311f39778ed6ccb29c24a3dc0f8c2a5a1f0d824e5ddceeb99c0b7044",
+    "web/backend/vendor/nunomaduro/termwind/src/Functions.php": "211730f0c2316e6eed107a9523efcf48da5b3413431899947c7c22bfbc3b538f",
+    "web/backend/vendor/phpstan/phpstan/bootstrap.php": "7e685476f4b179a3b113e8dc5e1f72456f65ec7b770514128eb3d06008e772b7",
+    "web/backend/vendor/phpunit/phpunit/src/Event/Events/Application/StartedSubscriber.php": "706acf4dd0d16ae48af8954fa76bcea611810c6c4640439667fa4096ffcbbf22",
+    "web/backend/vendor/phpunit/phpunit/src/Event/Subscriber.php": "27bd32ca16646631410a83d8f3225580fe58b10e2fd372d44d68fb9813ba7144",
+    "web/backend/vendor/phpunit/phpunit/src/Framework/Assert/Functions.php": "146c817cdf50160211c84a0c37e0d2ee920eafe6a79148c460cfeecda1aabd94",
+    "web/backend/vendor/phpunit/phpunit/src/Runner/Version.php": "0214ff90a32a8f10acb5b6b721d901124ffdca92de8635b9c59585a78e613e20",
+    "web/backend/vendor/psy/psysh/src/functions.php": "832ef9e9db50daea72597825b6b59327dd72b63da6e0146a2346a48915dbdab6",
+    "web/backend/vendor/ramsey/uuid/src/functions.php": "ca402a0577a7b3235e22fbc2bd6d6d5282900b039debb13a9f9400390668f45e",
+    "web/backend/vendor/sebastian/version/src/Version.php": "baab7ea761972d78fde6fbe1a42220c812fa55b7784a81b10edbca8a8ed8ffc5",
+    "web/backend/vendor/stripe/stripe-php/lib/version_check.php": "f4db2f7e7835705771226824f406248b48fd5a4c4604867c741ef7ead799a792",
+    "web/backend/vendor/symfony/clock/Resources/now.php": "26423cefde6ed92b0e0d5476a890f91c199546fc23b7c07f6c252c8c8f74934a",
+    "web/backend/vendor/symfony/deprecation-contracts/function.php": "7b613b9e9473ab25c57052225446644319d4cfc18fb757921d827c278feadeb1",
+    "web/backend/vendor/symfony/polyfill-ctype/bootstrap.php": "df3a3ec4b85eb857e59297b6dd6b95245bc30bdb725bf947b20a819256abe052",
+    "web/backend/vendor/symfony/polyfill-ctype/bootstrap80.php": "70d2aefe3acf588d9bb58fe5935272a486a0fbcdd8d2a443fe82a453703aba7c",
+    "web/backend/vendor/symfony/polyfill-intl-grapheme/bootstrap.php": "0ac063f8cb8b106853b2019d0c68b0f1a0b8375c70c30bf30fa84a58c1baf7dc",
+    "web/backend/vendor/symfony/polyfill-intl-grapheme/bootstrap80.php": "43545654fa702221600261758f0190b8476a94bfdb4c11dfa6902b309b589714",
+    "web/backend/vendor/symfony/polyfill-intl-idn/bootstrap.php": "d1c848be8e40cd932b4c417062a06e344aebe6beefebaf627f4990a05e651653",
+    "web/backend/vendor/symfony/polyfill-intl-normalizer/bootstrap.php": "22d58e117d75904b90c22c692c908d2f1f1cd54f1bcfaf94168a8bcb7a7f6996",
+    "web/backend/vendor/symfony/polyfill-intl-normalizer/bootstrap80.php": "94fdd20bc0e35705fec054797d1a7f3f0f13cde9832782033eb2508fac7d6a0d",
+    "web/backend/vendor/symfony/polyfill-mbstring/bootstrap.php": "0449da72338523c51270ddfe84447cd16fc110b7d4fae2bee1c2790d9f113fb0",
+    "web/backend/vendor/symfony/polyfill-mbstring/bootstrap80.php": "e998cba06760c8e191f47c70b7017164e7434ab93eaabbb8bdfe94943c450c6b",
+    "web/backend/vendor/symfony/polyfill-php80/bootstrap.php": "b4d02a09f7ff5a3bda455bcba0db48e110bcc0cb3aae554f9b1635aa792c757a",
+    "web/backend/vendor/symfony/polyfill-php82/bootstrap.php": "f4a5641764aaa41b558a156a334c49ad6aaf94b15462323dfe64ff461b89516a",
+    "web/backend/vendor/symfony/polyfill-php84/bootstrap.php": "494225cfe35653d40daac39fff87b019ecbfcbb22333580e60b389363290b9c3",
+    "web/backend/vendor/symfony/polyfill-php85/bootstrap.php": "953fc79cbcd5a35b6dcdbbd7323b67aed3d9c09dc96feefd53ff2d08fe2a058c",
+    "web/backend/vendor/symfony/polyfill-php86/bootstrap.php": "893827e84ece8bd5c4ee5d9441ce02b454baf4816210201858d2847b848a2d1f",
+    "web/backend/vendor/symfony/polyfill-php86/bootstrap80.php": "56595fa66e0b674984ccce4be14c4c7e0d2ed7f5ec183495b7789df05847fc03",
+    "web/backend/vendor/symfony/polyfill-uuid/bootstrap.php": "0545cb99524b7d29220ba7e2142e98bf1e595e16833dbf36ef8ba15663b20446",
+    "web/backend/vendor/symfony/polyfill-uuid/bootstrap80.php": "f5fb564b3680b4c79c14697e2e92053b620b90207fe30684ce4b809bd309f07e",
+    "web/backend/vendor/symfony/polyfill-uuid/bootstrap85.php": "ac3e2f020892721841f0083ef34c6794992e6db06b6379969a245f51066e5a85",
+    "web/backend/vendor/symfony/string/Resources/functions.php": "974e6a19bccfc71615061207a08243311152b4759ce416b8f2bc3390790b1644",
+    "web/backend/vendor/symfony/translation/Resources/functions.php": "d3d21d3abab120c2488eaf5850182d2a6c64e42c27723500a58c980d658da8b6",
+    "web/backend/vendor/symfony/var-dumper/Resources/functions/dump.php": "b56854286c54a7e648bbb8b5126deb36f673bde888085c4cc0130cb1afbf27eb"
+  },
+  "autoload_metadata_pins": {
+    "web/backend/composer.lock": "e40d4cf75187c14a223b83d0ae9daaa23c883104b9bb4419b92cda969cd86589",
+    "web/backend/vendor/autoload.php": "a820b0d81dc923ed8bc8e500313823dfc58de7b299a301a5109a59eab3249092",
+    "web/backend/vendor/composer/installed.json": "0a2ec25f1a4634e0de2016f6e41c2fa92d555bff31349b0ab959344350ca0b14",
+    "web/backend/vendor/composer/installed.php": "9f52be09b1dde2426204f2d81cc00aea30f0dde69b834c131e4ab67d9146e82a",
+    "web/backend/vendor/composer/autoload_real.php": "b8ef647e3d64a1b9771333f47ae36781ebd82cd8bd56723206536d6efaffab1b",
+    "web/backend/vendor/composer/autoload_static.php": "c418d4be726d4edc9dc546352e47aa480a779888a01e7188a389036f55980e53",
+    "web/backend/vendor/composer/autoload_classmap.php": "1f8726fcefc068098c398f16ac50fd9113052668d3a08c196f0c25ffdb04ffba",
+    "web/backend/vendor/composer/autoload_psr4.php": "e7cee044a440916a8bc8606acdf41debc9848e2962b39d5caddcfb6fba277d6e"
+  },
+  "frame_helper_python_producer": {
+    "helper_sha256": "b35c610e35f44134b253ed523bedb6651e2a70e4e93bbbf39ca50f1bb422a8f5",
+    "python_executable": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+    "python_sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634",
+    "python_version": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]"
+  },
+  "physical_package_metadata_records": 120,
+  "copy_inputs": 538,
+  "protected_existing": 531,
+  "actual_independent_execution": {
+    "status": "PASS_PHP_ONLY_NO_SWIFT",
+    "files_exact": true,
+    "results": [
+      {
+        "label": "verify",
+        "command": [
+          "/opt/homebrew/bin/php",
+          "-d",
+          "memory_limit=512M",
+          "<independent-copy>/app/apple/LocalDevelopmentPlans018/capture-player-development-plans.php",
+          "--oracle-root=<php-reference>",
+          "--verify"
+        ],
+        "pid": 65178,
+        "exit": 0,
+        "seconds": 18.912
+      },
+      {
+        "label": "fresh",
+        "command": [
+          "/opt/homebrew/bin/php",
+          "-d",
+          "memory_limit=512M",
+          "<independent-copy>/app/apple/LocalDevelopmentPlans018/capture-player-development-plans.php",
+          "--oracle-root=<php-reference>",
+          "--output=<qa-workspace>/fresh.json"
+        ],
+        "pid": 65246,
+        "exit": 0,
+        "seconds": 19.179
+      },
+      {
+        "label": "mismatch",
+        "command": [
+          "/opt/homebrew/bin/php",
+          "-d",
+          "memory_limit=512M",
+          "<independent-copy>/app/apple/LocalDevelopmentPlans018/capture-player-development-plans.php",
+          "--oracle-root=<php-reference>",
+          "--verify",
+          "--output=<qa-workspace>/unchanged.json"
+        ],
+        "pid": 65284,
+        "exit": 1,
+        "seconds": 19.7
+      },
+      {
+        "label": "memory256",
+        "command": [
+          "/opt/homebrew/bin/php",
+          "-d",
+          "memory_limit=256M",
+          "<independent-copy>/app/apple/LocalDevelopmentPlans018/capture-player-development-plans.php",
+          "--oracle-root=<php-reference>",
+          "--output=<qa-workspace>/unchanged.json"
+        ],
+        "pid": 65327,
+        "exit": 1,
+        "seconds": 0.06
+      },
+      {
+        "label": "wrong-world",
+        "command": [
+          "/opt/homebrew/bin/php",
+          "-d",
+          "memory_limit=512M",
+          "<independent-copy>/app/apple/LocalDevelopmentPlans018/capture-player-development-plans.php",
+          "--oracle-root=<php-reference>",
+          "--input-fixture=<qa-workspace>/wrong-world.json",
+          "--output=<qa-workspace>/unchanged.json"
+        ],
+        "pid": 65328,
+        "exit": 1,
+        "seconds": 2.041
+      },
+      {
+        "label": "wrong-root",
+        "command": [
+          "/opt/homebrew/bin/php",
+          "-d",
+          "memory_limit=512M",
+          "<independent-copy>/app/apple/LocalDevelopmentPlans018/capture-player-development-plans.php",
+          "--oracle-root=<qa-workspace>/wrong-root",
+          "--output=<qa-workspace>/unchanged.json"
+        ],
+        "pid": 65341,
+        "exit": 1,
+        "seconds": 0.044
+      }
+    ],
+    "fixture": "4e236d316a443b0c383aad9a932d4d43760615991627dc1abcd211d2c54aec31",
+    "fixture_bytes": 99556618,
+    "end": "2026-12-09T18:53:35.911501+00:00"
+  },
+  "measured_capture": {
+    "artifact_bytes": 99556618,
+    "artifact_sha256": "4e236d316a443b0c383aad9a932d4d43760615991627dc1abcd211d2c54aec31",
+    "aggregate_scenarios": 18,
+    "complete_poststates": 29,
+    "context_frame_bytes": 6858580,
+    "max_complete_case_bytes": 12677510,
+    "individual_source_set_rejections": 9,
+    "participant_controls": [
+      "false",
+      "integer0",
+      "null",
+      "missing",
+      "true"
+    ],
+    "artifact_cap": 100000000,
+    "consumed_frame_cap": 16777216
+  },
+  "raw_evidence": {
+    "work/local-development018/dm-independent-php/fresh.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "work/local-development018/dm-independent-php/run.py": {
+      "sha256": "a42a7204e64c4900f3ae4699a1df0a4ed589ab6872e0b3ca8ec4ea818a64d631",
+      "bytes": 3789
+    },
+    "work/local-development018/dm-independent-php/wrong-root.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "work/local-development018/dm-independent-php/active-command.json": {
+      "sha256": "53c3f7870f9ea8b8af5188b85e23e468d9805964abc14727efbfc3e747733fc0",
+      "bytes": 699
+    },
+    "work/local-development018/dm-independent-php/mismatch.stderr.log": {
+      "sha256": "70a1d8262dfd82638a13d8e05a09a88c195ec6c262a522e58047056d358741bb",
+      "bytes": 55
+    },
+    "work/local-development018/dm-independent-php/runtime-preflight.json": {
+      "sha256": "d19b591ae55b8d27d72159f4eb0c4817888ac0c72a7a3280e29af5ea924e8380",
+      "bytes": 76119
+    },
+    "work/local-development018/dm-independent-php/memory256.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "work/local-development018/dm-independent-php/copy-preflight.json": {
+      "sha256": "81dc85db3a33807d7530b2fcb455d993ea8e56bc65a56ceeb39acbf70a09fd70",
+      "bytes": 67271
+    },
+    "work/local-development018/dm-independent-php/verify.stdout.log": {
+      "sha256": "f6474f73bbe0191d8a0b646d3883b0e4117ccec201b0396e70136828a1a791fa",
+      "bytes": 4143
+    },
+    "work/local-development018/dm-independent-php/wrong-world.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "work/local-development018/dm-independent-php/fresh.stdout.log": {
+      "sha256": "dbe508dfcc2c03aa05ea8a703c7a70fdad4f8b5da146a1a68502499e3a6aa888",
+      "bytes": 4143
+    },
+    "work/local-development018/dm-independent-php/wrong-root.stderr.log": {
+      "sha256": "c28934df4683c15c5ee191bfc20fe15940ff1118a4538a0ada0a42c67756e8b5",
+      "bytes": 39
+    },
+    "work/local-development018/dm-independent-php/fresh.json": {
+      "sha256": "4e236d316a443b0c383aad9a932d4d43760615991627dc1abcd211d2c54aec31",
+      "bytes": 99556618
+    },
+    "work/local-development018/dm-independent-php/mismatch.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "work/local-development018/dm-independent-php/memory256.stderr.log": {
+      "sha256": "d888e2bc1445d3d5751e182c2d1188d9b72a46ed02f7e16af7601a8819481b53",
+      "bytes": 41
+    },
+    "work/local-development018/dm-independent-php/execution.json": {
+      "sha256": "6d7b219acaaff5fdbc8b53580b2431560cd2ddc9639cb76f29e815a6fd9f27a4",
+      "bytes": 4311
+    },
+    "work/local-development018/dm-independent-php/wrong-world.stderr.log": {
+      "sha256": "3e0c1b423a620b7529088341333b81be2b1f5cc823825451be3cb783ccb96891",
+      "bytes": 52
+    },
+    "work/local-development018/dm-independent-php/functional-result.json": {
+      "sha256": "fadf796127c4019e8384e287d3debedaf2291b4f3b9b5b8fe3816fbdc5a6da93",
+      "bytes": 4459
+    },
+    "work/local-development018/dm-independent-php/exit.txt": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "work/local-development018/dm-independent-php/verify.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "portable_log": {
+    "sha256": "b146211ee984a1069e3d691207f17c84759be74f0c9586ee5a8b4f1723cc3045",
+    "display_path_aliases_only": true
+  },
+  "limits": [
+    "PHP actual-source replay and development data/tooling only; no Swift parity or installed API claim.",
+    "Shared helper frames retain complete input world/private result and all expected worlds/views/errors/order/metadata. Nine individually executed source rejections share unchanged complete phase states losslessly.",
+    "Root helper46 synthetic checks are serializer tooling evidence, not domain parity assertions.",
+    "No new match kernel, application service, database/profile, selected controller, SQLite adoption, device or phone performance acceptance.",
+    "The seven-file static inventory describes the PHP execution window; later runner observed-SHA pin or Swift-test fixes have separate provenance."
+  ]
+}
