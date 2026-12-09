@@ -1,0 +1,5 @@
+BEGIN focused custom-seed0 index-3 actual input/negative guards
+BEGIN focused same-input deterministic repeat
+PASS 418308 focused typed checks: custom-seed0 actual pre2/expected full world/public/compact/prefix/negatives; deterministic repeat
+BEGIN focused existing-division-4 index-1 actual input/negative guards
+PASS 214253 focused typed checks: existing-division-4 actual pre4/expected full world/public/compact/prefix/negatives
