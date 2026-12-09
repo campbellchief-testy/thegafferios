@@ -1,6 +1,7 @@
 import Foundation
 import WebKit
 import Security
+import JavaScriptCore
 
 final class LocalSignOutTestStore:LocalNativeIdentityStoring,@unchecked Sendable {
     enum Behavior {case normal,ignoreWrite,throwAfterWrite,unavailable,unavailableAfterWrite,unavailableFinalRead}
@@ -16,6 +17,11 @@ final class LocalSignOutTestStore:LocalNativeIdentityStoring,@unchecked Sendable
         if behavior == .unavailableAfterWrite {throw LocalHostFailure.identityUnavailable}
         if behavior == .throwAfterWrite {throw LocalHostFailure.identityOutcomeUnknown}
     }
+}
+final class LocalBootstrapNoClaims:LocalAccountClaimStore {
+    func load(accountKey:String)throws->LocalAccountClaim? {throw LocalStoreFailure.claimUnavailable}
+    func addInitializing(_ claim:LocalAccountClaim)throws {throw LocalStoreFailure.claimUnavailable}
+    func replace(expected:LocalAccountClaim,with next:LocalAccountClaim)throws {throw LocalStoreFailure.claimUnavailable}
 }
 @MainActor final class LocalRecordingSchemeTask:NSObject,WKURLSchemeTask {
     let request:URLRequest
@@ -148,13 +154,40 @@ final class LocalSignOutTestStore:LocalNativeIdentityStoring,@unchecked Sendable
             } catch LocalHostFailure.identityOutcomeUnknown {try check(attempted,"every post-SecItem verification/status failure is unknown");try valid(.outcomeUnknown)}
         }
     }
+    @MainActor static func bootstrap(exportOnly:Bool)throws {
+        let bundle = try GameDataBundle(fileURL:URL(fileURLWithPath:CommandLine.arguments[1])),catalogue = try LocalCountryCatalogue(fileURL:URL(fileURLWithPath:CommandLine.arguments[2]))
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("gaffer-bootstrap-test-"+UUID().uuidString)
+        defer{try? FileManager.default.removeItem(at:directory)}
+        let store = try LocalGameStore(root:directory,accountKey:String(repeating:"f",count:64),claims:LocalBootstrapNoClaims())
+        let game = LocalGameController(store:store,bundle:bundle,catalogue:catalogue,binding:try LocalRuleBinding(ruleManifestSHA256:String(repeating:"b",count:64)))
+        let bridge = LocalGameWebBridge(controller:game,resolver:try LocalSetupResolver(bundle:bundle,catalogue:catalogue),origin:game.context.current(),current:{true},signOut:{.staleContext})
+        let source = bridge.injection.source // Actual production WKUserScript producer, not a copied JS template.
+        if exportOnly {try Data(source.utf8).write(to:URL(fileURLWithPath:CommandLine.arguments[6]));print("EXPORTED actual native WK bootstrap source");return}
+        guard let vm = JSContext() else {throw Failure(reason:"JavaScriptCore unavailable")}
+        vm.evaluateScript("globalThis.window=globalThis;var sent=[];var blocked=0;var navigator={sendBeacon:()=>true};var document={addEventListener:()=>{}};function XMLHttpRequest(){};var webkit={messageHandlers:{gafferLocal:{postMessage:(v)=>{sent.push(v);return Promise.resolve(undefined)}},gafferLocalBlocked:{postMessage:()=>{blocked++}}}};")
+        vm.evaluateScript(source)
+        try check(vm.exception == nil,"actual native injection executes in JavaScriptCore")
+        func js(_ expression:String)throws->Bool {let value=vm.evaluateScript(expression);guard vm.exception == nil,let value=value else {throw Failure(reason:"bootstrap JS exception")};return value.toBool()}
+        try check(try js("gafferLocal.version===1 && typeof gafferLocal.request==='function'"),"actual frozen native API publishes fixed version1")
+        try check(try js("Object.isFrozen(gafferLocal)&&!Object.getOwnPropertyDescriptor(window,'gafferLocal').writable&&!Object.getOwnPropertyDescriptor(window,'gafferLocal').configurable"),"API/global immutable")
+        try check(try js("(()=>{const a=gafferLocal;gafferLocal.version=9;window.gafferLocal={version:9};return window.gafferLocal===a&&a.version===1})()"),"caller cannot replace global or version")
+        vm.setObject(bridge.binding,forKeyedSubscript:"expectedNativeBinding" as NSString)
+        try check(try js("(()=>{const input={action:'localLibrary'};gafferLocal.request(input);return sent.length===1&&sent[0].version===1&&sent[0].binding===expectedNativeBinding&&sent[0].action==='localLibrary'&&!('version' in input)&&!('binding' in input)})()"),"native body version/binding fixed; caller object unchanged")
+        try check(try js("(()=>{for(const x of [null,[],{action:'localLibrary',version:1},{action:'localLibrary',binding:'caller'},Object.create({version:1})])gafferLocal.request(x).catch(()=>{});return sent.length===1})()"),"invalid/caller-supplied transport fields never dispatched")
+        try check(try js("(()=>{window.fetch('https://blocked.invalid').catch(()=>{});try{new XMLHttpRequest().open('GET','https://blocked.invalid')}catch{};return blocked===2&&sent.length===1})()"),"actual injected network guards execute without contacting network")
+        let body = try JSONSerialization.jsonObject(with:Data(vm.evaluateScript("JSON.stringify(sent[0])")!.toString().utf8))
+        let parsed = try LocalBridgeRequest(body:body,binding:bridge.binding)
+        try check(parsed.action == "localLibrary" && parsed.origin == nil,"native actual body passes unchanged strict bootstrap parser")
+    }
     @MainActor static func main()async throws {
+        if ["export-bootstrap","bootstrap"].contains(CommandLine.arguments[5]) {let exportOnly = CommandLine.arguments[5] == "export-bootstrap";try bootstrap(exportOnly:exportOnly);if !exportOnly {print("PASS LocalBridge bootstrap \(checks) actual JavaScriptCore controls")};return}
         if CommandLine.arguments[5] == "marker" {
             try await markerPhase(contract:URL(fileURLWithPath:CommandLine.arguments[3]));print("PASS LocalBridge marker-phase \(checks) controls; no real Keychain/provider IO");return
         }
         try mapping(contract:URL(fileURLWithPath:CommandLine.arguments[3]),views:URL(fileURLWithPath:CommandLine.arguments[4]))
         if CommandLine.arguments[5] == "mapping" {print("PASS LocalBridge mapping \(checks) actual-R3/action/failure controls; actual producer values only");return}
         try await markerPhase(contract:URL(fileURLWithPath:CommandLine.arguments[3]))
+        try bootstrap(exportOnly:false)
         let bundle = try GameDataBundle(fileURL:URL(fileURLWithPath:CommandLine.arguments[1])),countries = try LocalCountryCatalogue(fileURL:URL(fileURLWithPath:CommandLine.arguments[2]))
         let resolver = try LocalSetupResolver(bundle:bundle,catalogue:countries)
         try check(try request("localLibrary",bootstrap:true).origin == nil,"bootstrap is an explicit unbound library read")

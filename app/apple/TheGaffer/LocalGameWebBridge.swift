@@ -109,7 +109,7 @@ final class LocalPreparedBridgeReply:@unchecked Sendable {
         (()=>{const binding='\(binding)';
         const blocked=()=>{window.webkit.messageHandlers.\(Self.attemptHandler).postMessage(1);};
         const request=(value)=>{if(!value||typeof value!=='object'||Array.isArray(value)||'binding' in value||'version' in value)return Promise.reject(new Error('invalidRequest'));return window.webkit.messageHandlers.\(Self.handler).postMessage({...value,version:1,binding});};
-        Object.defineProperty(window,'gafferLocal',{value:Object.freeze({request}),writable:false,configurable:false});
+        Object.defineProperty(window,'gafferLocal',{value:Object.freeze({version:1,request}),writable:false,configurable:false});
         const deny=()=>{blocked();throw new Error('Local game network disabled');};
         Object.defineProperty(window,'fetch',{value:()=>{blocked();return Promise.reject(new Error('Local game network disabled'));},writable:false,configurable:false});
         XMLHttpRequest.prototype.open=deny;window.WebSocket=deny;window.EventSource=deny;
