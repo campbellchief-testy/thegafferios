@@ -1,0 +1,110 @@
+$ /opt/homebrew/bin/php -d memory_limit=512M <QA-owned>/copy/app/apple/LocalDomesticCup014/capture-domestic-cup.php --oracle-root=<immutable-PHP3bb> --verify
+exit=0; host_elapsed_seconds=5.769
+stdout:
+{"result":"verified","sha256":"7dcd90984185c5ee7530da774d521333d321468d74a6e549fd06e1510b8447e3","bytes":62397742,"cases":[{"id":"entry-refresh-custom0","steps":1,"complete_case_bytes":5637431},{"id":"append-missing-opening-custom0","steps":2,"complete_case_bytes":8473580},{"id":"entry-refresh-euro-nonzero","steps":1,"complete_case_bytes":5637575},{"id":"append-missing-opening-euro-nonzero","steps":2,"complete_case_bytes":8473793},{"id":"correct-opening-membership","steps":1,"complete_case_bytes":5637554},{"id":"repair-wrong-opening-members","steps":1,"complete_case_bytes":5637559},{"id":"exact-power-opening","steps":1,"complete_case_bytes":5650226},{"id":"opening-played-wrong-round","steps":1,"complete_case_bytes":5637689},{"id":"opening-empty-wrong-count","steps":1,"complete_case_bytes":5637161},{"id":"legacy-final-and-unflagged","steps":1,"complete_case_bytes":5637351},{"id":"legacy-played-and-multiple","steps":1,"complete_case_bytes":5637395},{"id":"legacy-wrong-round","steps":1,"complete_case_bytes":5637317},{"id":"mixed-active-dates-season3","steps":1,"complete_case_bytes":5644609},{"id":"advance-incomplete-and-winner","steps":1,"complete_case_bytes":5637562},{"id":"advance-winners-and-byes","steps":1,"complete_case_bytes":5653086},{"id":"both-final-missing-records","steps":2,"complete_case_bytes":8569854},{"id":"final-existing-honour-missing-history","steps":1,"complete_case_bytes":5809004}],"steps":20,"predicate_cases":168,"reserved_cases":9,"peak_memory_bytes":118472704}
+$ /opt/homebrew/bin/php -d memory_limit=512M <QA-owned>/copy/app/apple/LocalDomesticCup014/capture-domestic-cup.php --oracle-root=<immutable-PHP3bb> --output=<QA-owned>/fresh.json
+exit=0; host_elapsed_seconds=5.856
+stdout:
+{"result":"captured","sha256":"7dcd90984185c5ee7530da774d521333d321468d74a6e549fd06e1510b8447e3","bytes":62397742,"cases":[{"id":"entry-refresh-custom0","steps":1,"complete_case_bytes":5637431},{"id":"append-missing-opening-custom0","steps":2,"complete_case_bytes":8473580},{"id":"entry-refresh-euro-nonzero","steps":1,"complete_case_bytes":5637575},{"id":"append-missing-opening-euro-nonzero","steps":2,"complete_case_bytes":8473793},{"id":"correct-opening-membership","steps":1,"complete_case_bytes":5637554},{"id":"repair-wrong-opening-members","steps":1,"complete_case_bytes":5637559},{"id":"exact-power-opening","steps":1,"complete_case_bytes":5650226},{"id":"opening-played-wrong-round","steps":1,"complete_case_bytes":5637689},{"id":"opening-empty-wrong-count","steps":1,"complete_case_bytes":5637161},{"id":"legacy-final-and-unflagged","steps":1,"complete_case_bytes":5637351},{"id":"legacy-played-and-multiple","steps":1,"complete_case_bytes":5637395},{"id":"legacy-wrong-round","steps":1,"complete_case_bytes":5637317},{"id":"mixed-active-dates-season3","steps":1,"complete_case_bytes":5644609},{"id":"advance-incomplete-and-winner","steps":1,"complete_case_bytes":5637562},{"id":"advance-winners-and-byes","steps":1,"complete_case_bytes":5653086},{"id":"both-final-missing-records","steps":2,"complete_case_bytes":8569854},{"id":"final-existing-honour-missing-history","steps":1,"complete_case_bytes":5809004}],"steps":20,"predicate_cases":168,"reserved_cases":9,"peak_memory_bytes":118472704}
+$ /opt/homebrew/bin/php -d memory_limit=512M <QA-owned>/copy/app/apple/LocalDomesticCup014/capture-domestic-cup.php --oracle-root=<immutable-PHP3bb> --verify --output=<QA-owned>/sentinel.json
+exit=1; host_elapsed_seconds=6.124
+stderr:
+RuntimeException: Oracle mismatch; original output unchanged.
+$ /opt/homebrew/bin/php -d memory_limit=256M <QA-owned>/copy/app/apple/LocalDomesticCup014/capture-domestic-cup.php --oracle-root=<immutable-PHP3bb> --output=<QA-owned>/sentinel.json
+exit=1; host_elapsed_seconds=0.049
+stderr:
+RuntimeException: Requires64bit PHP memory_limit=512M.
+$ /opt/homebrew/bin/php -d memory_limit=512M <QA-owned>/copy/app/apple/LocalDomesticCup014/capture-domestic-cup.php --oracle-root=<immutable-PHP3bb> --world-fixture=<QA-owned>/bad-world.json --output=<QA-owned>/sentinel.json
+exit=1; host_elapsed_seconds=0.064
+stderr:
+RuntimeException: Actual accepted WorldB input hash mismatch.
+$ /opt/homebrew/bin/php -d memory_limit=512M <QA-owned>/copy/app/apple/LocalDomesticCup014/capture-domestic-cup.php --oracle-root=<QA-owned>/wrong-root --output=<QA-owned>/sentinel.json
+exit=1; host_elapsed_seconds=0.05
+stderr:
+RuntimeException: Immutable source inspection failed.
+$ <selected-Xcode-developer>/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+exit=0; host_elapsed_seconds=0.444
+stdout:
+Apple Swift version 6.4 (swiftlang-6.4.0.25.4 clang-2100.3.25.1)
+Target: arm64-apple-macosx26.0
+stderr:
+swift-driver version: 1.168.4
+$ bash app/apple/test-native-local-domestic-cup.sh
+exit=0; host_elapsed_seconds=167.493
+stdout:
+{"fixture_sha256": "7dcd90984185c5ee7530da774d521333d321468d74a6e549fd06e1510b8447e3", "fixture_bytes": 62397742, "cases": 17, "steps": 20, "complete_input_and_expected_fields": true}
+START case entry-refresh-custom0
+START step entry-refresh-custom0.refreshEntryRounds
+PASS step entry-refresh-custom0.refreshEntryRounds
+PASS case entry-refresh-custom0; full worlds/key types/arrays/canonical hashes
+START case append-missing-opening-custom0
+START step append-missing-opening-custom0.ensureInitialDraws
+PASS step append-missing-opening-custom0.ensureInitialDraws
+START step append-missing-opening-custom0.ensureInitialDraws
+PASS step append-missing-opening-custom0.ensureInitialDraws
+PASS case append-missing-opening-custom0; full worlds/key types/arrays/canonical hashes
+START case entry-refresh-euro-nonzero
+START step entry-refresh-euro-nonzero.refreshEntryRounds
+PASS step entry-refresh-euro-nonzero.refreshEntryRounds
+PASS case entry-refresh-euro-nonzero; full worlds/key types/arrays/canonical hashes
+START case append-missing-opening-euro-nonzero
+START step append-missing-opening-euro-nonzero.ensureInitialDraws
+PASS step append-missing-opening-euro-nonzero.ensureInitialDraws
+START step append-missing-opening-euro-nonzero.ensureInitialDraws
+PASS step append-missing-opening-euro-nonzero.ensureInitialDraws
+PASS case append-missing-opening-euro-nonzero; full worlds/key types/arrays/canonical hashes
+START case correct-opening-membership
+START step correct-opening-membership.ensureInitialDraws
+PASS step correct-opening-membership.ensureInitialDraws
+PASS case correct-opening-membership; full worlds/key types/arrays/canonical hashes
+START case repair-wrong-opening-members
+START step repair-wrong-opening-members.ensureInitialDraws
+PASS step repair-wrong-opening-members.ensureInitialDraws
+PASS case repair-wrong-opening-members; full worlds/key types/arrays/canonical hashes
+START case exact-power-opening
+START step exact-power-opening.ensureInitialDraws
+PASS step exact-power-opening.ensureInitialDraws
+PASS case exact-power-opening; full worlds/key types/arrays/canonical hashes
+START case opening-played-wrong-round
+START step opening-played-wrong-round.ensureInitialDraws
+PASS step opening-played-wrong-round.ensureInitialDraws
+PASS case opening-played-wrong-round; full worlds/key types/arrays/canonical hashes
+START case opening-empty-wrong-count
+START step opening-empty-wrong-count.ensureInitialDraws
+PASS step opening-empty-wrong-count.ensureInitialDraws
+PASS case opening-empty-wrong-count; full worlds/key types/arrays/canonical hashes
+START case legacy-final-and-unflagged
+START step legacy-final-and-unflagged.ensureInitialDraws
+PASS step legacy-final-and-unflagged.ensureInitialDraws
+PASS case legacy-final-and-unflagged; full worlds/key types/arrays/canonical hashes
+START case legacy-played-and-multiple
+START step legacy-played-and-multiple.ensureInitialDraws
+PASS step legacy-played-and-multiple.ensureInitialDraws
+PASS case legacy-played-and-multiple; full worlds/key types/arrays/canonical hashes
+START case legacy-wrong-round
+START step legacy-wrong-round.ensureInitialDraws
+PASS step legacy-wrong-round.ensureInitialDraws
+PASS case legacy-wrong-round; full worlds/key types/arrays/canonical hashes
+START case mixed-active-dates-season3
+START step mixed-active-dates-season3.ensureInitialDraws
+PASS step mixed-active-dates-season3.ensureInitialDraws
+PASS case mixed-active-dates-season3; full worlds/key types/arrays/canonical hashes
+START case advance-incomplete-and-winner
+START step advance-incomplete-and-winner.advanceCompletedRounds
+PASS step advance-incomplete-and-winner.advanceCompletedRounds
+PASS case advance-incomplete-and-winner; full worlds/key types/arrays/canonical hashes
+START case advance-winners-and-byes
+START step advance-winners-and-byes.advanceCompletedRounds
+PASS step advance-winners-and-byes.advanceCompletedRounds
+PASS case advance-winners-and-byes; full worlds/key types/arrays/canonical hashes
+START case both-final-missing-records
+START step both-final-missing-records.advanceCompletedRounds
+PASS step both-final-missing-records.advanceCompletedRounds
+START step both-final-missing-records.advanceCompletedRounds
+PASS step both-final-missing-records.advanceCompletedRounds
+PASS case both-final-missing-records; full worlds/key types/arrays/canonical hashes
+START case final-existing-honour-missing-history
+START step final-existing-honour-missing-history.advanceCompletedRounds
+PASS step final-existing-honour-missing-history.advanceCompletedRounds
+PASS case final-existing-honour-missing-history; full worlds/key types/arrays/canonical hashes
+PASS DomesticCup014 2772469 typed/canonical/full-world/read-only/strict-adapter checks; unselected developer domain only
