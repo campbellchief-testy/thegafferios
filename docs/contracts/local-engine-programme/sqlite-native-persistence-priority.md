@@ -1,6 +1,6 @@
 # Native SQLite persistence-first decision and delivery sequence
 
-New user priority: complete lower-level Swift game/domain APIs AND on-device SQLite persistence before final frontend contracts/work. Preserve the installed file-store harness; finish only already in-flight012 QA/acceptance coordination without using it as permission for further frontend expansion. Pure013/014 may continue source-only under existing ownership/runtime windows. Root exclusively owns actual UI/lifecycle. This design authorizes discovery and later bounded unselected source packets, NOT a live migration, reset, selected-closure edit or new install.
+New user priority: complete lower-level Swift game/domain APIs AND on-device SQLite persistence before final frontend contracts/work. Preserve the installed file-store harness and completed bounded QA, while deferring further native-screen work. Validate SQLite save/credit-ledger semantics first, then European ties/stages/qualification parity and the next reviewed lower-level PHP-to-Swift APIs. Completed pure013/014 work remains unselected evidence, not app capability activation. Root exclusively owns actual UI/lifecycle. This design authorizes discovery and later bounded unselected source packets, NOT a live migration, reset, selected-closure edit or new install.
 
 ## Discovery and decision
 

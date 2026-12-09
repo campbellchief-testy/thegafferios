@@ -1,0 +1,65 @@
+{
+  "status": "Bounded backend/API progress snapshot, not full-game completion score",
+  "baseline_main": "151315d0d425f6b876edbc628df9983114bf8be5",
+  "priority": [
+    "SQLite S2 semantic save/credit-ledger validation",
+    "European015 ties/stages/qualification parity",
+    "Next reviewed league/calendar dependencies",
+    "Final frontend contracts/work only after full lower-level engine/API and SQLite gates"
+  ],
+  "slices": [
+    {
+      "id": "competitive013",
+      "state": "integrated_unselected_source_and_independent_QA",
+      "commits": [
+        "7c21878b8d300e05b346b58f180c72fe368e5b4c",
+        "ab8322a4ce2c6edd09a31490698465d702b6bc08",
+        "40dea2d5b425ed1d84fcd2e4a741e50218b48578"
+      ],
+      "scope": "Pure supplied-result recording; seven actual-source worlds plus genuine injury probe, no matchday or league activation"
+    },
+    {
+      "id": "domestic014",
+      "state": "integrated_unselected_source_and_independent_QA",
+      "commits": [
+        "e65f1ec42d43792cc76b512404ddc57361e85746",
+        "b4d2edcc3520e5723731702168a485ddeabf226c",
+        "151315d0d425f6b876edbc628df9983114bf8be5"
+      ],
+      "scope": "Six scheduler value APIs;17 scenarios/20 complete poststeps/168 predicates/9 dates; no played cup or UI acceptance"
+    },
+    {
+      "id": "sqliteS1",
+      "state": "integrated_unselected_primitive_and_QA",
+      "commits": [
+        "5e3ddc358d63a5220b952b9d1ddd52b6f87015d4",
+        "e688fc1aa60c662d55991bc079f0a613143600af"
+      ],
+      "scope": "72 temporary-DB checks and SDK imports, not game-store equivalence/device protection/migration"
+    },
+    {
+      "id": "sqliteS2",
+      "state": "developer_final_frozen_independent_QA_pending",
+      "owner": "iOS/Swift developer",
+      "scope": "9 allowed/85 protected; developer BASIC104/access/normalProbe/SDK and differential477/faults107/wallet507/bounds18/head-limit4 passed; mode counts overlap, independent QA pending",
+      "design_commit": "e426f914c799785716e33f2117fc0eefc22abb5e",
+      "developer_manifest_sha256": "93b5ca0fd83ad7e18a5810e6c53c52dda16e9cb721400244ad5a70ea05fc00de"
+    },
+    {
+      "id": "european015",
+      "state": "source_only_corrected_six_files_oracle_absent",
+      "owner": "backend/domain developer",
+      "scope": "Explicit ordered European value, full scheduler+reached qualification; first actual PHP capture/Swift parity/QA pending"
+    },
+    {
+      "id": "developmentPlans018",
+      "state": "read_only_next_scope_no_implementation",
+      "scope": "Mutation trio absent, selected private development view already exists; standalone raw-order API scoped, activation behind current gates"
+    }
+  ],
+  "limits": [
+    "No overall percentage is derived from this bounded slice list or static declaration counts.",
+    "Current app remains the tested legacy file-store harness; no SQLite adoption, live migration, frontend expansion or new installed competition capability follows.",
+    "Full lower-level families, CPU/season orchestration, copied migration, durability/protection/device and final frontend acceptance remain open."
+  ]
+}
