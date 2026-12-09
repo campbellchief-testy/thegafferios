@@ -1,0 +1,11 @@
+# European015 independent PHP oracle verification
+
+PASS for the separate PHP oracle/tool slice, committed as `ea1a986`. The Swift implementation and its runtime parity are separate gates.
+
+Independent session 33118 ran an exact copy of all 524 frozen source/protection inputs. Verification and a fresh actual PHP with a 512M memory limit capture exited 0 with empty stderr and produced byte-identical SHA `1be432a6c70d8a4b91b095c8bf1b9d1f61375d0ec60bf444bb2bb7aa25801027` (83,995,260 bytes). All copy/actor inputs and 13 immutable rule/codec/autoload metadata pins matched before and after. Four negative guards—mismatched verification, 256M memory limit, wrong WorldB and wrong source root—each exited 1 and preserved the output sentinel.
+
+The corpus contains 18 scenarios, 25 complete poststates, seven qualification reads, 17 fixture reads and 20 tie states. Complete-case maximum 11,370,950 bytes remains below 16 MiB; the whole artifact remains below the fixed 100 MB ceiling. Raw EC/CWC/UEFA traversal and actual SnapshotCodec-reopened CWC/EC/UEFA traversal remain distinct. Both teams' aggregate/away-goal outcomes and typed winner fallbacks are actual source observations. Declared score/branch input patches are explicit; no expected output was pruned, normalized or rewritten. All 25 captured output float inventories are empty.
+
+This review adds independently executed immutable PHP replay, fresh byte equality and fail-closed guard evidence to the Architect's source/order review. It does not certify a source declaration count or the Swift implementation. These pins describe the PHP execution window before later Swift test-only corrections. The seven-file static inventory includes four still-separate Swift/test/runner inputs; PHP source completion is the README/tool/corpus three-file slice only. The 120 package records are installed metadata evidence, not an inventory of every vendor file.
+
+Commands, process IDs, exits, raw support hashes and source pins are retained in JSON. The portable log uses display-only path aliases. No current app/profile, live storage, native UI, physical device, selected activation, full-season or latency acceptance follows from these desktop checks.
