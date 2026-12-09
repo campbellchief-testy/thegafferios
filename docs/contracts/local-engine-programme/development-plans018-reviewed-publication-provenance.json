@@ -1,0 +1,37 @@
+{
+  "status": "Reviewed source/scope publication; runtime acceptance is in separate QA evidence",
+  "original_six_scope": "development-plans018-owner-scope.json",
+  "original_six_verdict": "development-plans018-owner-verdict.md",
+  "supersession": "Original six-path design remains historical. Shared-frame amendment adds exactly one test-only Python file; four public value APIs and sole production file are unchanged.",
+  "source_provenance": {
+    "docs/contracts/local-engine-programme/development-plans018-shared-frame-helper-amendment.md": {
+      "original_workspace_path": "work/architecture015/development018-shared-frame-helper-amendment.md",
+      "original_sha256": "0746395e5d168e91f98898ae5e44bdcc18349afa47cf57031ce50ae71f684233",
+      "transform": "NONE; exact reviewed bytes"
+    },
+    "docs/contracts/local-engine-programme/development-plans018-participant-capture-clarification.md": {
+      "original_workspace_path": "work/architecture015/development018-participant-and-error-capture-clarification.md",
+      "original_sha256": "30cb554ec4abb42be3e18653f0842617f79b7193c045990eb83e281a6ab2295a",
+      "transform": "NONE; exact reviewed bytes"
+    },
+    "docs/contracts/local-engine-programme/development-plans018-before-capture-verdict.md": {
+      "original_workspace_path": "work/architecture015/development018-amended-before-capture-verdict.md",
+      "original_sha256": "f4670903ed49f6f971cdbb055bc9d8f8e5d0f7bdacad5cdda7eba02259dabe8e",
+      "transform": "NONE; exact reviewed bytes"
+    },
+    "docs/contracts/local-engine-programme/development-plans018-final-source-closure.md": {
+      "original_workspace_path": "work/architecture015/development018-final-source-closure.md",
+      "original_sha256": "902bd623d9c5c8a2da5bbfb59f751d655b8f97e0c97cda1ef583367fb647de76",
+      "transform": "NONE; exact reviewed bytes"
+    },
+    "docs/contracts/local-engine-programme/development-plans018-source-owner.json": {
+      "original_workspace_path": "work/local-development018/source-owner-manifest.json",
+      "original_sha256": "cbdc0de8f39209049bcf4e1c89507a9f4c4ad3da46da202c0b091574cc87f125",
+      "transform": "ONLY actor checkout root replaced by @DEVELOPMENT018_SOURCE@; all531 source hashes and scope fields retained"
+    }
+  },
+  "aliases": {
+    "@DEVELOPMENT018_SOURCE@": "Attached gaffer-localdevelopment018 checkout, branch delivery/local-development018-pure, original accepted3b36d19 base"
+  },
+  "runtime_boundary": "PHP capture/replay and developer Swift outcomes are attributed by the reviewed closures; independent Swift runtime/acceptance belongs to its separate QA packet. No selection, live profile, SQLite migration or frontend change."
+}
