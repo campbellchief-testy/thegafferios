@@ -1,6 +1,6 @@
 {
   "status": "Bounded backend/API progress snapshot, not full-game completion score",
-  "baseline_main": "02bda673aab67677d38ac066ae5ad0521b72e0d2",
+  "baseline_main": "c415a63db12f891ee80f7ad32a6ecb6c09f2c0e3",
   "priority": [
     "Continue native backend/API implementation and meaningful unit tests",
     "Independent unit QA and per-slice commits",
@@ -82,7 +82,7 @@
     },
     {
       "id": "cpuCompetition020",
-      "state": "independent_default_full_Swift_QA_active_not_yet_accepted",
+      "state": "Swift_source_committed_independent_full_comparison_completed_QA_docs_packaging",
       "owner": "backend/domain developer",
       "actor": "gaffer-localcpu020",
       "branch": "delivery/local-cpucompetition020-pure",
@@ -93,11 +93,17 @@
       "scope": "Two CPU day APIs. PHP12scenarios/17anchors, actual complete-world oracle; developer13+focused5-minus1overlap=17unique across retained attempts, not one clean full final run. Independent full default suite required.",
       "commits": [
         "622c2a6d6a9d8610a9ceeca6e6c925bbdd0e5699",
-        "37064bf21bd0fbcba4c591c5adcd718170168719"
+        "37064bf21bd0fbcba4c591c5adcd718170168719",
+        "c415a63db12f891ee80f7ad32a6ecb6c09f2c0e3"
       ],
       "final_source_manifest_sha256": "2812711b4e10132a8570801e8fb2b07213c8fbe16c5daf4f56c9c49b548feb58",
       "independent_session": 12181,
-      "current_gate_note": "Existing comparative12181 allowed to finish; no longer blocks AI021 source under explicit user unit-first priority."
+      "current_gate_note": "Existing comparative12181 allowed to finish; no longer blocks AI021 source under explicit user unit-first priority.",
+      "independent_actual_checks": 2390847,
+      "independent_default_scenarios": 12,
+      "independent_default_anchors": 17,
+      "ported_native_unit_tested": true,
+      "PHP_equivalence_confirmed_scope": "Bounded two CPU-day APIs on pinned12scenario17anchor corpus; not wholeleague/season equivalence"
     }
   ],
   "limits": [
@@ -105,8 +111,8 @@
     "Current app remains the tested legacy file-store harness; no SQLite adoption, live migration, frontend expansion or new installed competition capability follows.",
     "Full lower-level families, CPU/season orchestration, copied migration, durability/protection/device and final frontend acceptance remain open."
   ],
-  "updated_utc": "2026-12-09T20:27:48.682628+00:00",
-  "current_execution": "AI021 four-file source/unit-test implementation active; existing CPU12181 comparison finishes naturally without blocking next port. Frontend/app/profile/SQLite adoption deferred.",
+  "updated_utc": "2026-12-09T20:31:06.063922+00:00",
+  "current_execution": "AI021 source/native unit-test authoring active; CPU12181 completed naturally with a clean measured bounded result. No new PHP comparisons. Frontend follows native backend/API readiness without a PHP-parity gate; live adoption remains separate.",
   "sqliteS3_preparation": {
     "state": "read_only_design_proposal_no_code_or_runtime_GO",
     "design_sha256": "ab6899856d63e309affc4123ff6b2dfd2e05cb3e8300a8f493a636ec344497b1",
@@ -127,11 +133,19 @@
   },
   "acceptance_policy": {
     "current": "Architect-reviewed implementation plus meaningful Swift unit tests and independent unit QA; source equivalence provisional for delivery",
-    "deferred": "Fresh PHP capture/replay/full comparative phase; not a port/commit/next-owner gate",
+    "deferred": "PHP parity after backend OR frontend completion, chosen by product owner; ONLY explicit user approval starts fresh capture/replay/comparative tests. No automatic start, no frontend blocker.",
     "coverage_dimensions": [
       "ported_and_native_unit_tested",
       "experimentally_PHP_equivalence_confirmed"
     ],
     "historical_evidence": "Retain all measured parity evidence and source pins, never relabel unit tests equivalence"
-  }
+  },
+  "PHP_parity_approval": {
+    "required": true,
+    "granted_for_new_runs": false,
+    "automatic_trigger": false,
+    "blocks_frontend": false,
+    "timing_choice": "product owner selects after backend or frontend completion"
+  },
+  "delivery_promise": "The delivery promise is source-faithful offline Swift backend and typed local APIs validated through meaningful Swift unit tests, Architect review and independent native QA, with each completed slice committed. PHP equivalence remains pending until it is actually measured. The product owner chooses whether PHP parity testing occurs after backend-port completion or after frontend-port completion. Fresh PHP capture, replay and comparative runs start ONLY when the user explicitly approves them. Completion of either port does not automatically authorize or trigger parity testing, and deferred parity must not block progressing to the frontend. Preserve exact source pins, the deferred backlog and all historical measured evidence. This changes comparison scheduling, not offline Swift/SQLite authority, protected saves/credits, meaningful native functional/storage tests or separately scoped live adoption."
 }

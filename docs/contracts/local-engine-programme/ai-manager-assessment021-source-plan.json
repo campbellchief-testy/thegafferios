@@ -84,5 +84,15 @@
     "prior_md_sha256": "8754b773dedee1c0c8c0420a6183a7accab4b3d3394fdc9dda7bb97dc332c497",
     "prior_json_sha256": "e85f9d6c051f24b756682b984abf57ba9f18db43140658e9849c29babaf4003e",
     "instruction": "Explicit user policy via Root and DM overrides parity-before-port; prior files archived unchanged"
+  },
+  "PHP_parity_scheduling": {
+    "approval_required": "Explicit user approval before any fresh capture/replay/comparative execution",
+    "product_owner_chooses": [
+      "after backend port completion",
+      "after frontend port completion"
+    ],
+    "automatic_start": false,
+    "blocks_frontend": false,
+    "approval_currently_granted": false
   }
 }

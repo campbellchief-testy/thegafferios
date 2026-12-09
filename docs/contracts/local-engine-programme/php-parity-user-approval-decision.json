@@ -1,0 +1,13 @@
+{
+  "status": "EXPLICIT_USER_SCHEDULING_DECISION_GOVERNING",
+  "promise": "The delivery promise is source-faithful offline Swift backend and typed local APIs validated through meaningful Swift unit tests, Architect review and independent native QA, with each completed slice committed. PHP equivalence remains pending until it is actually measured. The product owner chooses whether PHP parity testing occurs after backend-port completion or after frontend-port completion. Fresh PHP capture, replay and comparative runs start ONLY when the user explicitly approves them. Completion of either port does not automatically authorize or trigger parity testing, and deferred parity must not block progressing to the frontend. Preserve exact source pins, the deferred backlog and all historical measured evidence. This changes comparison scheduling, not offline Swift/SQLite authority, protected saves/credits, meaningful native functional/storage tests or separately scoped live adoption.",
+  "supersedes": "Automatic consolidated parity start and any parity-before-frontend wording, including older roadmap/persistence/backlog verification text",
+  "current_acceptance": "Architect review +meaningful native Swift unit/function tests +independent native QA +per-slice commits",
+  "parity_approval_granted": false,
+  "backend_completion_triggers_parity": false,
+  "frontend_completion_triggers_parity": false,
+  "parity_blocks_frontend": false,
+  "historical_evidence_preserved": true,
+  "current_backlog_method_rows_amended": 47,
+  "limits": "No app/profile/frontend activation or weaker storage durability protection authorized."
+}

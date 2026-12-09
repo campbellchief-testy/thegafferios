@@ -1,5 +1,9 @@
 # The Gaffer Apple game specification
 
+## Delivery promise and user-only PHP parity approval
+
+The delivery promise is source-faithful offline Swift backend and typed local APIs validated through meaningful Swift unit tests, Architect review and independent native QA, with each completed slice committed. PHP equivalence remains pending until it is actually measured. The product owner chooses whether PHP parity testing occurs after backend-port completion or after frontend-port completion. Fresh PHP capture, replay and comparative runs start ONLY when the user explicitly approves them. Completion of either port does not automatically authorize or trigger parity testing, and deferred parity must not block progressing to the frontend. Preserve exact source pins, the deferred backlog and all historical measured evidence. This changes comparison scheduling, not offline Swift/SQLite authority, protected saves/credits, meaningful native functional/storage tests or separately scoped live adoption. Any older mandatory or “later consolidated” PHP-parity wording below is deferred evidence criteria, not an automatic start, current commit gate or frontend blocker.
+
 **Current user architecture DEC-014:** [all game logic runs on-device in Swift](contracts/local-swift-game-engine.md), including simulation/AI, progression, local 500-credit wallet and local saves/loads. No gameplay API or required cloud sync. Start with the [full Swift engine/local API and SQLite programme](contracts/local-engine-programme/full-local-api-and-sqlite-programme.md) and [full source-family inventory](contracts/local-engine-programme/full-local-api-port-inventory.json). The [first-playable assignment](delivery/local-first-playable-assignment.md) and [earlier PHP-to-Swift inventory](delivery/php-to-swift-port-inventory.md) remain retained foundation evidence. Existing hybrid checkpoints are historical prototype evidence, not a native game engine.
 
 

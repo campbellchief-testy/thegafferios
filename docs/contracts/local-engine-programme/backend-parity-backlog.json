@@ -1,5 +1,5 @@
 {
-  "status": "DEFERRED_CONSOLIDATED_PHP_PARITY_BACKLOG_NOT_CURRENT_PORT_GATE",
+  "status": "DEFERRED_PHP_PARITY_USER_APPROVAL_REQUIRED_NOT_FRONTEND_GATE",
   "reference_revision": "3bb0dc5576841afe3cd68cf4910514b552dc1c67",
   "programme_inventory": "full-local-api-port-inventory.json",
   "coverage_split": "Track native implementation/unit acceptance separately from measured source equivalence. Historical actual evidence is retained.",
@@ -56,6 +56,19 @@
       "Independent consolidated parity review; update equivalence coverage only from measured evidence"
     ]
   },
-  "existing_CPU_comparison": "12181 already active and near completion; let finish naturally, preserve its actual bounded measured result, no new comparative runs now",
-  "protection": "No selected/frontend/profile/credit/store adoption or weaker SQLite guarantees."
+  "existing_CPU_comparison": "12181 completed naturally before this final scheduling amendment; retain actual clean bounded evidence. No further comparative run is scheduled.",
+  "protection": "No selected/frontend/profile/credit/store adoption or weaker SQLite guarantees.",
+  "scheduling": {
+    "start_authority": "ONLY explicit user approval",
+    "timing_choice_owner": "product owner",
+    "candidate_points": [
+      "after backend-port completion",
+      "after frontend-port completion"
+    ],
+    "automatic_start_on_completion": false,
+    "blocks_backend_commits": false,
+    "blocks_frontend_progression": false,
+    "current_approval": "NOT_GRANTED_FOR_FRESH_PARITY_RUNS"
+  },
+  "promise": "The delivery promise is source-faithful offline Swift backend and typed local APIs validated through meaningful Swift unit tests, Architect review and independent native QA, with each completed slice committed. PHP equivalence remains pending until it is actually measured. The product owner chooses whether PHP parity testing occurs after backend-port completion or after frontend-port completion. Fresh PHP capture, replay and comparative runs start ONLY when the user explicitly approves them. Completion of either port does not automatically authorize or trigger parity testing, and deferred parity must not block progressing to the frontend. Preserve exact source pins, the deferred backlog and all historical measured evidence. This changes comparison scheduling, not offline Swift/SQLite authority, protected saves/credits, meaningful native functional/storage tests or separately scoped live adoption."
 }

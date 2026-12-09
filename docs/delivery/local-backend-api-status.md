@@ -1,5 +1,9 @@
 # Current backend and local API status
 
+## Delivery promise and user-only PHP parity approval
+
+The delivery promise is source-faithful offline Swift backend and typed local APIs validated through meaningful Swift unit tests, Architect review and independent native QA, with each completed slice committed. PHP equivalence remains pending until it is actually measured. The product owner chooses whether PHP parity testing occurs after backend-port completion or after frontend-port completion. Fresh PHP capture, replay and comparative runs start ONLY when the user explicitly approves them. Completion of either port does not automatically authorize or trigger parity testing, and deferred parity must not block progressing to the frontend. Preserve exact source pins, the deferred backlog and all historical measured evidence. This changes comparison scheduling, not offline Swift/SQLite authority, protected saves/credits, meaningful native functional/storage tests or separately scoped live adoption. Any older mandatory or “later consolidated” PHP-parity wording below is deferred evidence criteria, not an automatic start, current commit gate or frontend blocker.
+
 SQLite save/credit-ledger validation and European competition PHP-to-Swift parity have completed their bounded source/independent-QA gates. PlayerDevelopmentPlans018 has also completed its bounded source and independent PHP/Swift QA gates. AI-manager assessment021 source and native unit tests are active under the new unit-first acceptance policy. The already-running CPU020 comparison may finish without blocking it. All lower-level Swift rules, typed local APIs and SQLite gates precede final frontend work. The installed app is a parked verification harness; no new frontend or native-screen assignment is active.
 
 | Slice | Current evidence | Boundary |

@@ -1,5 +1,9 @@
 # Current assignments — local Swift game
 
+## Delivery promise and user-only PHP parity approval
+
+The delivery promise is source-faithful offline Swift backend and typed local APIs validated through meaningful Swift unit tests, Architect review and independent native QA, with each completed slice committed. PHP equivalence remains pending until it is actually measured. The product owner chooses whether PHP parity testing occurs after backend-port completion or after frontend-port completion. Fresh PHP capture, replay and comparative runs start ONLY when the user explicitly approves them. Completion of either port does not automatically authorize or trigger parity testing, and deferred parity must not block progressing to the frontend. Preserve exact source pins, the deferred backlog and all historical measured evidence. This changes comparison scheduling, not offline Swift/SQLite authority, protected saves/credits, meaningful native functional/storage tests or separately scoped live adoption. Any older mandatory or “later consolidated” PHP-parity wording below is deferred evidence criteria, not an automatic start, current commit gate or frontend blocker.
+
 [DEC-014](../contracts/local-swift-game-engine.md) supersedes remote gameplay authority. The [full lower-level engine, typed local API and SQLite programme](../contracts/local-engine-programme/full-local-api-and-sqlite-programme.md) is the current assignment, preceding final frontend contracts/work. The existing local-first-playable harness is preserved; in-flight012 QA and owned pure013/014 work may finish safely. Historical assignments are preserved byte-for-byte in [the v1 archive](history/hybrid-v1/README.md).
 
 | Role | Current concrete responsibility | Acceptance boundary |

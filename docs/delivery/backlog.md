@@ -1,5 +1,9 @@
 # Delivery backlog — local Swift game, revision 2.0
 
+## Current acceptance and delivery promise override
+
+The delivery promise is source-faithful offline Swift backend and typed local APIs validated through meaningful Swift unit tests, Architect review and independent native QA, with each completed slice committed. PHP equivalence remains pending until it is actually measured. The product owner chooses whether PHP parity testing occurs after backend-port completion or after frontend-port completion. Fresh PHP capture, replay and comparative runs start ONLY when the user explicitly approves them. Completion of either port does not automatically authorize or trigger parity testing, and deferred parity must not block progressing to the frontend. Preserve exact source pins, the deferred backlog and all historical measured evidence. This changes comparison scheduling, not offline Swift/SQLite authority, protected saves/credits, meaningful native functional/storage tests or separately scoped live adoption. Stable task/criterion IDs and original source semantics remain; older comparative evidence requirements below apply only to the future user-approved phase. Native unit, functional, UI/device and storage tests retain their actual scopes.
+
 **DEC-014 user authority:** all game logic, AI, finances, progression, saves/loads and credits run on-device in Swift. PHP is a parity oracle only. [Architecture](../contracts/local-swift-game-engine.md), [first local playable assignment](local-first-playable-assignment.md), and [verbatim old baseline](history/hybrid-v1/README.md).
 
 The 61 task groups and 183 stable criterion IDs remain; architecture-dependent criteria are explicitly revised in backlog.json criteria_amendments. Business/visual scope is retained. Historical hybrid evidence is kept separately, never promoted as local-engine verification. No new engine completion percentage or whole-task acceptance is inferred.
@@ -56,7 +60,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** The Swift and domain owners agree local command/read-model, world/report and atomic save/wallet examples before dependent implementation. Record initial Apple identity and explicit optional purchases separately; gameplay and save/load require no network.
 3. **AC3:** Freeze exact isolated source/file scopes and parity fixtures for each Swift port. Preserve original web and historical evidence; do not build new remote gameplay routes or deploy a backend as the game engine.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -126,7 +130,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Reuse the existing UI/Retro renderer only as a view of local Swift state and reports. No HTTP wrapper, canned result or required cloud sync counts as the engine; changed game scope/targets or significant costs need an explicit decision.
 3. **AC3:** Record the support matrix, concrete PHP-to-Swift module inventory, first local playable and remaining risks. Preserve missing device evidence and historical hybrid results without calling them native-engine acceptance.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -140,7 +144,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Keep identity secrets in Keychain/native code; account switch, cancellation, invalid/late callbacks, revoked/deleted identity and unsupported recovery have explicit safe outcomes. Gameplay, saving, loading and wallet operations do not call identity/session/gameplay APIs.
 3. **AC3:** Repeated callbacks, normal restart and returning local use cannot duplicate a grant or reset a balance. Reinstall/deleted-data/cross-device recovery requires a defined and tested protocol before acceptance; do not invent mandatory cloud sync. Existing web behavior remains unchanged.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -154,7 +158,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Account restore/sign-out/revocation/deletion/export have explicit local data and recovery behavior. Optional account/purchase network outages do not prevent an established local account from offline gameplay/save/load; unsupported recovery remains visibly open.
 3. **AC3:** Actual native authorization/Keychain/process evidence verifies identity and epoch isolation, stale callback rejection and no repeat initial grant. Historical mock or Laravel proofs do not close live Apple, device or local-engine gates.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -168,7 +172,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Stale local expected versions reject atomically without partial state or ledger mutation; supported older saves retain explicit compatibility and previous-good recovery.
 3. **AC3:** Actionable update/corruption/conflict states preserve accepted local results. External maintenance or account-service availability never becomes a per-action gameplay/save/load dependency.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -182,7 +186,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Inject interruption after local persistence but before UI acknowledgement: restart recovers the original committed state/outcome without resimulation, repeated mutation or another load debit; no HTTP lookup is required.
 3. **AC3:** Inject failure before local commit and stale conflicts: no partial squad/wallet/ledger/version advance. Retry follows explicit local outcome recovery; process cancellation is not treated as proof that a completed local write rolled back.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -196,7 +200,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Grant 500 credits once locally to a genuinely new eligible account; first ordinary limited load leaves 499 and zero/unlimited rules are ported faithfully. Autosave/manual save/saved-state refresh/training remain free; no per-load or gameplay API is used.
 3. **AC3:** Local account/wallet/load transactions survive interruption without duplicate grant/debit. Keep previous good saves, schema/data versions and explicit corruption/migration handling. Reinstall/cross-device balance recovery is a separate unaccepted protocol gate until defined/tested.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -210,7 +214,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Swift WorldFactory reproduces source Season 1 Week 1, identities, squads, data/engine/seed versions, managers/chairmen, strips, opening budgets and four friendlies for pinned PHP parity fixtures; it must actually generate state locally, not load a canned career.
 3. **AC3:** Initial world has exactly16 clubs in each of Premier League, Championship, League One, League Two and Euro Super League (80 playable), matching captured next-world-v1.json/WorldFactory. Current SeasonMovement/SeasonEngine, not historical20/24 counts, control movement; non-playable countries do not become new leagues and world resources remain checksum/version bound.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -224,7 +228,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** With competing fixture queues, Continue prioritizes explicit job offer, unemployed approach, unemployed week, incoming transfers, combined renewals/academy reviews, personal talks, summer training then fixture; each fixture case names destination before acting.
 3. **AC3:** Employed unsolicited approaches do not interrupt Continue; no decision timer silently accepts offers/renewals/trialist choices, and navigation cannot issue conflicting commands while saving.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -238,7 +242,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Squad/dossier shows position, age, transfer value, fitness/injury/suspension, confidence/form, contract and full named skill bars, including specialist penalty/free-kick/keeper skills; broad/exact filters and canonical position/name ordering work.
 3. **AC3:** Reopening a profile does not reroll assessment; current confidence and elite valuation fixtures yield the same saved assessment/value across web and Apple, and missing display names use public fallback wording rather than Club {id}.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -252,7 +256,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Pointer drag swaps exact shirt/bench slots; non-drag keyboard/touch alternatives give the same result; starter and bench never duplicate; eleven distinct available starters/GK constraints block invalid kick-off with named cause.
 3. **AC3:** Five bench places exist; empty bench/severe non-GK mismatches yield advice rather than blocking an otherwise valid XI; injured/suspended/reserve players are excluded and assigned role labels remain visible.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -266,7 +270,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Team instructions preserve all seven paired keys and personal inherit/override values; confirmed submission matches UI and does not expose hidden numeric modifiers.
 3. **AC3:** Identical seed/input reproduces the tactical profile/result; passive 3-4-3 versus supported sample, lone-CF long service, incompatible line/press/offside and back-five cases retain current deterministic coherence effects; the Swift implementation mirrors these PHP rules and draw order, without a changed game or remote simulation.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -280,7 +284,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Why the Assistant Chose This XI shows role/fitness/skill with strongest alternatives and warnings for readiness/confidence/overconfidence; advice is not presented as guaranteed truth.
 3. **AC3:** Save Draft restores formation, XI/bench as supported, seven instructions and personal overrides on the intended career/device; account/career switch cannot leak another draft.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -294,7 +298,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Local reports preserve stable action/player identities, frames, kits/stadium, ordered timeline/statistics, ordinary goals and separate shootouts. Compare actual Swift outcomes and relevant canonical projections to pinned PHP fixtures, with explicit justified numeric policy.
 3. **AC3:** Old local reports retain readable fallback; malformed/unowned/stale local fixture commands fail without settlement. Offline execution and actual UI playback must use Swift-produced reports, never canned fixture playback or a gameplay API.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -308,7 +312,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Whole camera defaults on; Follow uses 1.35 scale/current translation without losing action/ball readability; 22 players are represented whenever framing permits and no camera command changes result.
 3. **AC3:** Phone height/safe-area overrides avoid a forced 510px overflow; matched images show each stadium/day/night/camera case and document necessary native geometry differences.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -322,7 +326,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Kits follow captured ClubColourResolver/report data for home/away/third/goalkeeper/shorts and all eleven patterns; away clash/fallback and renamed-club source identity are preserved without client re-resolution.
 3. **AC3:** Active/receiving rings differ; deterministic skin/hair/variant and current role/surname labeling remain stable through the same report; accessible player context stays readable.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -336,7 +340,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Sprite cycles equal visual §8 table (run 240ms, ready 360, kick 300, tackle 320, celebrate 380, keeper dive 360/catch 420/beaten 520/celebrate 360) with stated stepped phases.
 3. **AC3:** Action timing equals ordered visual §9 table: scoring/open-play penalty 4200ms or 2000 reduced, movement-wait 3200/2000, other critical 2000, routine 2000/speed or 120 reduced/Max. Fixed highlights are independent of speed; reveal scheduling meets agreed one-frame tolerance.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -350,7 +354,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Cutaway uses matching scorer/teammate kits and close stand/crowd/lights; action ID deterministically selects knee-slide/jump-turn/arms-up-run/pile-on and direction.
 3. **AC3:** Correct scorer leads up to five outfield participants where available; keeper is excluded from outfield grouping; reduced motion retains labelled result without flashes/decorative motion.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -364,7 +368,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Scored/saved/wide/over/crossbar fixtures show distinct ball/keeper/result reveal and correct label, with no early final-score leak; normal and reduced timings follow TASK-024.
 3. **AC3:** Shootout kicks and tie resolution display separately from normal/extra-time goals; replay, speed or resume cannot append a kick twice.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -378,7 +382,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Play/Pause, 2×, 3×, Max(16), All/Promising/Major/Critical, Whole/Follow, Retro/Classic and text-only paths preserve event order/result and required decisions; no 0.5×/4× control is added solely from old spec.
 3. **AC3:** Score/minute/controls stay in mobile bottom strip while scrolling, Return to Match appears for panels, club navigation stays locked, commentary/semantic text remains complete without announcing each frame.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -392,7 +396,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Managed injury pauses and identifies outgoing injured player; opponent injury stays commentary-only; after three changes notify and expose tactical reorganization; fourth substitution is rejected and only named bench players enter.
 3. **AC3:** Match has at most three injury events; interrupted managed decision remains pending after return; close/resume respects pre-panel playback state without duplicate command/reveal.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -406,7 +410,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Background/lock/process-death recovery retains coherent report/cursor/reveal/progress/panel as supported by agreed checkpoint contract and reconciles unknown writes before further mutations; no resubmit/duplicate goal/ledger settlement.
 3. **AC3:** Persist deliberately documented preferences for speed/camera/filter/text-only/style/audio/large text/reduced motion; reduced mode removes sprite/crowd/camera decorative motion and rapid flashing while preserving readable event results.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -420,7 +424,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** One Continue performs real weekly account settlement exactly once. For the first journey, reuse/integrate actual expired-contract renewal/release and academy offer/release/retain handlers on the combined Club Decisions screen, preserve pending/rejected cases, and require explicit resolution before Office; a route or placeholder is insufficient. Later TASK-041/TASK-047 extend full contracts/appointments coverage.
 3. **AC3:** Assistant stays in Report and transfers in Finance. Season1/Week1 stays on first-friendly reports, Office advances afterward. Final/neutral/season branches retain separate guided flow and eligible15-second timer without autoaccepting decisions or skipping watched playback.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -434,7 +438,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Actual supported-target imagery/motion, accessibility and interruption tests verify local state and report behavior. A mocked result, PHP simulation or remote API journey does not count as the local playable.
 3. **AC3:** Independent QA names pass/fail/open cases and compares local saves, wallet and state across process restart. No milestone acceptance is inferred from catalogue/RNG-only progress or missing device/choice cases.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -448,7 +452,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Reserve players are unavailable to manual XI/bench, saved selections and assistant; promoting to a full main squad is handled explicitly without exceeding capacity.
 3. **AC3:** Leaving/dismissal restores old-club reserves to normal AI main squad once; moving squads preserves contracts/player identity and refreshes selection eligibility.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -462,7 +466,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Friendly resolution changes readiness/form/confidence/injury as allowed but neither table nor unrelated league fixtures; competitive matchday resolves other league fixtures before authoritative table/board display.
 3. **AC3:** Tables default to managed division, rank points/GD/GF/stable name exactly as the PHP-equivalent local Swift rules and remain identical in board/report views; fixture navigation never advances calendar.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -476,7 +480,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** For a16-club-per-division fixture with no Euro exchange, source movement swaps bottom3 from each of Premier/Championship/LeagueOne with top2 plus 3rd–6th play-off winner from Championship/LeagueOne/LeagueTwo; LeagueTwo swaps bottom1 with one seeded English non-league club. Additional fixtures with English Euro promotion/relegation match current SeasonMovement count adjustments and retain target sizes/valid unique membership. Historical20/24 and different EFL movement counts are superseded by DEC-012.
 3. **AC3:** Final win updates holder, club honours, manager trophies/reputation exactly once across reload and settlement; other-club finals allow Watch/Simulate, simulation advances directly and watched replay persists until Continue.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -490,7 +494,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Leg scores/aggregate/away goals/ET/penalties and European Cup group standings/final resolve using captured scheduler/TwoLegTie behavior with concrete tie/group fixtures; unknown legacy details are not invented as new rules.
 3. **AC3:** Current reserved dates/group/neutral final paths reconcile to scheduler including European Cup final 13 March; whole season does not settle until all required competition completion checks pass.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -504,7 +508,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Age 17 versus 18 transfer/list/incoming boundaries are enforced in UI and local Swift domain service; hard rival refusal and direct-competition restrictions are distinguished from negotiable reputation concerns and same-division-only cases.
 3. **AC3:** Free agent age27 stronger-than-best refuses talks; equal-to-best at27 and age28 stronger cases do not trigger that restriction; financial/reputation tests still apply and preview conditions revalidate on submission.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -518,7 +522,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Accepted club bid reserves appropriate funds and opens personal terms without premature registration; rejected/pending/cancelled states preserve ownership and correct commitments.
 3. **AC3:** Identical rejected commands cannot reroll outcomes; too little cash/budget, stale version and lost response cannot partially move squad/ledger or duplicate reservation.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -532,7 +536,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Accept/refuse/rebid fixtures preserve reputation/division/age demands, higher reopened demands and exceptional-agent persuasion without exposing hidden multipliers; wage colour also has text.
 3. **AC3:** Cancel pending/rejected talks removes negotiation/releases reservation atomically; success signs to eligible main/reserve squad and updates cash/fees/wages/history once; current-cycle confirmation cleanup retains pending talks.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -546,7 +550,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Reject player: similar bids across buyers remain suppressed before five managed matches; at least10% improved offer may bypass; after five eligible matches ordinary generation resumes, with legacy tick-record compatibility tested.
 3. **AC3:** Accepted sale removes player/updates fee and ledger once; accepted/rejected confirmations disappear after two market cycles while pending offers never expire from this cleanup; screen visits alone change neither clock.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -560,7 +564,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Each comparison shows fit, assessed/unassessed fitness, upfront fees, weekly and full commitment, reservations and post-fee cash/transfer balances; estimates are visibly separate from known terms.
 3. **AC3:** Forecast handles cash-limited and budget-limited cases one player at a time, includes free-agent compensation/cash rules, and never claims the six separate forecasts guarantee simultaneous affordability.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -574,7 +578,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Zero-game player routes to explicit renewal/release in Club Decisions; renewal may fail or change wage allowance, and combined academy review never bulk-accepts.
 3. **AC3:** Release confirmation shows all remaining weekly-wage compensation plus remaining cash/budget; insufficient funds blocks, success moves player to free agents with one ledger/squad change.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -588,7 +592,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Cash pays all upfront fees including free-agent compensation; ordinary transfers also debit transfer budget. Known cash-limited/budget-limited/reserved-fund renewal/signing examples show exact post-fee balances.
 3. **AC3:** Weekly cashflow lists income/wages/operating/transaction effects/new balance and wage ceiling/payroll/signed variance; no duplicate income/fee after refresh or repeated Continue.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -602,7 +606,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Exact payroll shortfall×remainingweeks funding raises ceiling to payroll and debits uncommitted transfer budget once; equal funds succeeds, one minor unit short fails without partial change.
 3. **AC3:** Weekly overspend confidence loss reflects amount/patience, listing mitigates rather than erases it and stops when payroll fits; season reset/forced-sale path remains source-authoritative.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -616,7 +620,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Reputation-linked overdraft and1.5% monthly interest use source checkpoint/rounding; below/at/above facility fixtures agree with displayed balance/limit.
 3. **AC3:** Beyond facility embargo lists senior players and accepts corrective offers until balance recovers; under18s are never listed/sold through intervention and repeated recovery cannot duplicate fees or sales.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -630,7 +634,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Dismissal and causal explanation persist atomically with result and survive changing clubs; win/vote-of-confidence fixtures do not falsely guarantee safety or erase wider evidence.
 3. **AC3:** Unstable-finance review uses source four-to-eight-week interval and profile-dependent support ledger; contribution is labelled possible support rather than guaranteed rescue.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -644,7 +648,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Considering Moves This Season suppresses new employed approaches until next season without deleting old messages; unemployment reopens recovery and Continue priorities remain correct.
 3. **AC3:** Results/transfers/development/infrastructure reputation and dismissal/jobs/history persist across seasons and clubs; use current job flow, not mandatory old interview stages unless implementation inventory confirms them.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -658,7 +662,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Briefing remains accessible during appointment season and adapts to changed squad without promising wins; stale job/club decisions cannot modify former club.
 3. **AC3:** Renewals and academy reviews appear together; each offer/release/sign/retain is explicit, queues survive reopen and Continue/timers cannot auto-accept or skip a pending choice.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -672,7 +676,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** At most10 contracted under18s, trialists do not occupy25/35 until signing, and after-match/finance review explicitly retain/release/offer; dossier shows skill bars without overall/potential.
 3. **AC3:** Under18 involvement boosts development within hidden potential and cannot exceed Very good before18; reserves stay unselected automatically and release frees youth capacity.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -686,7 +690,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Review occurs every four competitive club matches; same-season edit retains earned progress and completed-season plan stays visible while player remains owned.
 3. **AC3:** No plan grants automatic retraining or skill bonus; transfer/club-change/season transitions retain only applicable progress and labelled history.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -700,7 +704,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Summer training names weekN, saves before next command, shows saving/completion, free-refreshes state and cannot consume load credit; UI and local Swift service block friendly while close-season/preseason-weeks.
 3. **AC3:** After training week1 grouped retirement announcements and contract/wage flags identify retiring players; new-season fitness/confidence vary deterministically with assessment recalculated, rather than all returning fit or preserving prior extremes.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -714,7 +718,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Construction progresses under current service clock (historical target10–15 home matches must be checked in inventory), opens at the appropriate home fixture and updates capacity/revenue/expectations once.
 3. **AC3:** Infrastructure reputation/history, current project and remaining commitments survive reload; insufficient/reserved money prevents duplicate or unaffordable project.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -728,7 +732,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Review lists every promoted/relegated club and destination including current Euro rules; manager season roster shows position/age/skill/apps/goals/assists/average rating with older-stat fallback and Return to Season.
 3. **AC3:** Contracts remain match-counted, retained rosters/development/plans/honours remain valid, and new season leads into saved summer training rather than early friendly. Historical bounded-history/counter policies are verified against current services, with mismatches resolved before closure.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -756,7 +760,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Refund/revocation/restore rules retain verified local history and account isolation; consumable credits are not promised automatic restoration. Returning sign-in/store restore cannot repeat the local initial 500-credit grant.
 3. **AC3:** Store test and production environments remain separate; actual product/account/environment fixtures and offline use of previously verified entitlements are tested without secret/receipt leaks.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
@@ -826,7 +830,7 @@ Historical prototype links/statuses are retained under this task in the [structu
 2. **AC2:** Exercise local backup/recovery into a clean environment, interrupted local transactions, signing/reviewer flows and diagnostics. Optional identity/store outages remain separate from offline gameplay; no mandatory cloud or gameplay API is introduced.
 3. **AC3:** Preserve original web systems without deploying or modifying them for the native port. Define and test supported account deletion/export/reinstall/cross-device recovery before release; do not silently promise unavailable restoration.
 
-**Verification:** Independent Swift/PHP parity and local/offline functional, boundary and process-recovery checks appropriate to this task; actual supported-target UI/device evidence where required.
+**Verification:** Architect-reviewed Swift source, meaningful native unit/local functional, boundary and recovery checks with independent QA; actual supported-target UI/device evidence where required. PHP comparison is deferred and starts only on explicit user approval, never as a frontend prerequisite.
 
 Historical prototype links/statuses are retained under this task in the [structured register](backlog.json); they are not acceptance of these revised local criteria.
 
