@@ -1,0 +1,251 @@
+{
+  "scope": "Actual installed paired R4 update, saved first-match continuation, explicit weekly/choices, controlled normal restart and free current Resume only",
+  "source_commit": "e80049452e4a54c5e923e714fa8a0ed52f3cbf1a",
+  "artifact_manifest_sha256": "5fcbfc3927e39cdc164f02edf94c948d074c8ba19111a5b70174d327e86b096e",
+  "rule_manifest_sha256": "37b037368cd168f4d583ec31346de94c1949c492eedae1f078c056c5cd890648",
+  "rule_binding": "499fda7dcc9957f2a826b10da0a3d1c1a90615af10271f1cc00589e05226f421",
+  "actual_device": "iOS26.5 Simulator, installed preview app",
+  "observed_date": "2026-12-09 UTC",
+  "result": "PASS bounded scope; next friendly not yet played",
+  "initial_head": {
+    "revision": 28,
+    "credits": 499,
+    "initial_grants": 1,
+    "paid_loads": 1,
+    "careers": 2,
+    "pending": false
+  },
+  "before_and_after_restart": {
+    "revision": 42,
+    "credits": 499,
+    "initial_grants": 1,
+    "paid_loads": 1,
+    "careers": 2,
+    "pending": false,
+    "current_record_revision": 41,
+    "other_record_revision": 20,
+    "current_continuation": "office",
+    "other_continuation": "office",
+    "support_files": 180,
+    "historical_files": 157,
+    "local_files": 23,
+    "installed_files": 30
+  },
+  "legitimate_mutations": {
+    "weekly": 1,
+    "weekly_acknowledgement": 1,
+    "keep_offers_open": 1,
+    "continue_trial": 4,
+    "account_revision_delta": 14,
+    "new_immutable_career_blobs": 7,
+    "only_changed_prior_files": [
+      "account.json",
+      "predecessor.json"
+    ],
+    "prior_immutable_files_preserved": 171
+  },
+  "restart_comparisons": {
+    "full_support_exact": true,
+    "documents_exact": true,
+    "app_preferences_exact": true,
+    "installed_bundle_exact": true,
+    "head_ledger_and_all_career_sections_exact": true,
+    "keychain_queried": false,
+    "actual_library499_and_free_resume_observed": true,
+    "actual_office_and_next_fixture_observed": true
+  },
+  "next_fixture_observed": {
+    "home": "Bristol City",
+    "away": "Sunderland",
+    "date": "2026-07-18",
+    "competition": "Pre-season friendly"
+  },
+  "safe_hash_only_state": {
+    "observed_utc": "2026-12-09T15:43:21.299565+00:00",
+    "read_only": true,
+    "keychain_queried": false,
+    "digest_policy": "Python sorted compact UTF8 JSON comparison only; not PHP or Swift canonical provenance",
+    "head_sha256": "1033e671eb8a8754401a4678b1d834fed580831cdeaa6a682335fa0cca7cd598",
+    "revision": 42,
+    "credits": 499,
+    "ledger_sha256": "9101b43f2b55cb20d6b4fc22db0ea7cf9a9fd5097e9d0152c7e5b515206c3d6d",
+    "ledger_count": 2,
+    "pending": false,
+    "careers": [
+      {
+        "role": "current",
+        "reference_revision": 41,
+        "blob_sha256": "b42081c3f2bff300c82af5c36fcc9deec73cbda205d06a9f432e83f55c3ca45a",
+        "continuation": "office",
+        "record_sections_python_json_sha256": {
+          "compact": "7efcee685de61448eb9f89b231432baee5e3dbb1e25c770d8f5cfa4b3a853bb0",
+          "report": "b0e16815f3fa7801019226c2e8d7cbadaee03aa8c97612810294a3737b094efc",
+          "selection": "6ee0280d7c72a01f11cd0ec7f6c8161c95ec3cbf5da4cc8870b4b23816df473e",
+          "weekly": "5073b2ee6a0ab09b8a8783a690da6796c2f616321f96d1622f5335ec0828a5cc",
+          "world": "28a52a0de061e9cc59ca5a9d1a4cdad54899319c412dbf718acce6c6aec798c6"
+        },
+        "world_sections_python_json_sha256": {
+          "base_seed": "abff661098f905e828b5c4563055ab9f4fe84c775e5f2391a1e5ee6e903b6204",
+          "calendar": "29fb806d6e92bae8d0a54f467b68cc2669b9c14273e91b569669a4c137f5da0d",
+          "clubs": "09602ad2228fe429d7d264b92cd6dbe0f3259ee0febcbcbc36a1844799a077b1",
+          "country": "91b659c5b7596b69643d5acc175eab28da1fcc50633167ab069553d7e5808fa7",
+          "cups": "21111d05ed840dc1fc6548a60cd0bef0f763f5e2494d8a9a08de92e8b3e89fb9",
+          "divisions": "f49e8bb3770e2a180d7b0c9dcd2f6e88831a5290dec0523f99416067ee646739",
+          "economy": "59eafce53cc803be127a034c8ec1367fcb995d663ad115480b0e5c122dcc54cb",
+          "european_competitions": "e79ed4ac61ccdf9ddb35869527157631bf72ccad326356d73ad64199285efebb",
+          "fixtures": "1dbed42dde8a682c7d7aa6c477ac796332c7866fef270cb2f77a049ba907f81d",
+          "game_data_checksum": "3a2d9743ff39398a1f91f074752a3c16912165fbf1be0ea1b219d1ced2fca173",
+          "game_data_version": "0dd23a56fe5f09d172212955d6b39eb6f08d26bcdd1a679fa9e6b32fef58a74e",
+          "human_club_key": "e629fa6598d732768f7c726b4b621285f9c3b85303900aa912017db7617d8bdb",
+          "last_managed_selection": "75db8fc903534e0429534668bc241f45970805fd034ba4f380625efba4fb947b",
+          "living": "cb2795fb1a484b2866b1e3956fd312699021fbe77cdaeb92b4fec80913317399",
+          "managed_matches_played": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "match_ruleset": "0436d2841b7ab80bd10995827eba1a8a613c90928224e87897beed6f42d50e88",
+          "national_exchange": "1c00a287fcd66dd9abdec34d02b92b39f33672ee21e7d5338c5021b741124d7a",
+          "players": "af4d4137c3bec44e3c2094554de087ff2495433a5e9bf7d8f72232a11c31875a",
+          "playoffs": "d0c947855a7e28ea80154a7404b7467017b74183b670d63d7024e41447492473",
+          "rng_streams": "e68953f5a094743145813e1b7d6b3b3fd4b0681c77fed49cc6317a86123846e7",
+          "tables": "73ee8a9ed9f6decaa45c20a9ef0fbde2e79fe8bc40e8645f3960bd89f531a4fa"
+        },
+        "report_present": true,
+        "weekly_present": true
+      },
+      {
+        "role": "other",
+        "reference_revision": 20,
+        "blob_sha256": "c056f752aae0698fab0e85ef3eb3adef3acf4a028efcd85c00c7d0098c482e67",
+        "continuation": "office",
+        "record_sections_python_json_sha256": {
+          "compact": "561a4bc3fc6f19110e8d1a1401c7502e9aad9faa7d247656ce00da3cf1f64ab4",
+          "report": "478e5eb69d983a9aeca5838b769c2ca7e02dab5ffac098b4d8acdac500daacc4",
+          "selection": "c9e5f7f20b1240d608adc07544de65976be6d684f2c168934b8d7c8638a86c26",
+          "weekly": "ded99279f7549bc51ceb768c5e5185944df70b4e4abe5369e7f44ec32b66a01d",
+          "world": "853613ec736fca74f090e57702262f9557e7a098b0a2e10528651454854a6471"
+        },
+        "world_sections_python_json_sha256": {
+          "base_seed": "fb1d6996d41854bb9fd89fe9ff666f023a39514aa739d8b0526ef0688d27f36e",
+          "calendar": "771f72e79ebbc528c710534aacda6775c5b8438d60bbc4ec2849593b40bb5c06",
+          "clubs": "09602ad2228fe429d7d264b92cd6dbe0f3259ee0febcbcbc36a1844799a077b1",
+          "country": "91b659c5b7596b69643d5acc175eab28da1fcc50633167ab069553d7e5808fa7",
+          "cups": "dbfdf3866baaed866ec4f3c26561d3969c451b0a9eba7bc2c951a461290346e7",
+          "divisions": "f49e8bb3770e2a180d7b0c9dcd2f6e88831a5290dec0523f99416067ee646739",
+          "economy": "3d601577a20bcfff7f6350957044d662376bdcecdc87469adc7b66d0eecfbadb",
+          "european_competitions": "31190e5fa9c8d6531044049d041db0b2ddd9d72949baf1296b582b49dda3ae67",
+          "fixtures": "f6964eee6a2929375a64eef027e9725e53d8cdf120892a585d58bc6bb3e0140b",
+          "game_data_checksum": "3a2d9743ff39398a1f91f074752a3c16912165fbf1be0ea1b219d1ced2fca173",
+          "game_data_version": "0dd23a56fe5f09d172212955d6b39eb6f08d26bcdd1a679fa9e6b32fef58a74e",
+          "human_club_key": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+          "last_managed_selection": "111f2d4d9e360d273868b0f3b6d3bde9f2d2c99715ef39ceed26de19d713eb28",
+          "living": "dc15fa9fc461e29f1c35f4732f71f7df514336b543e2d8e14218082f57a4eb24",
+          "managed_matches_played": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "match_ruleset": "0436d2841b7ab80bd10995827eba1a8a613c90928224e87897beed6f42d50e88",
+          "national_exchange": "1c00a287fcd66dd9abdec34d02b92b39f33672ee21e7d5338c5021b741124d7a",
+          "players": "b3faae961ab71e721c9d5fe17dc86b5d79fc0c5e74bf6027da15fb4887d9fd7f",
+          "playoffs": "d0c947855a7e28ea80154a7404b7467017b74183b670d63d7024e41447492473",
+          "rng_streams": "1012959c7337570c498df3414db3e9a0b5fbb36a0295362ea02e2f145c738b83",
+          "tables": "73ee8a9ed9f6decaa45c20a9ef0fbde2e79fe8bc40e8645f3960bd89f531a4fa"
+        },
+        "report_present": true,
+        "weekly_present": true
+      }
+    ]
+  },
+  "lifecycle_attempts": {
+    "initial_default_profile": {
+      "terminate_exit": 0,
+      "launch_exit": 0,
+      "result": "Harness omitted existing simulator-development environment flag; expected production Apple sign-in screen, no button clicked; data exact",
+      "not_a_product_failure": true
+    },
+    "corrected_existing_development_profile": {
+      "terminate_exit": 0,
+      "launch_exit": 0,
+      "result": "Actual development profile opening, Library499, free Resume, Office/next fixture observed"
+    }
+  },
+  "raw_workspace_evidence_pins": {
+    "progress.json": {
+      "sha256": "e55232a82216e2e035e14f026512b33c3b67042edd935e6125a7d0b65a8b6c34",
+      "bytes": 5942
+    },
+    "free-restore-proof.json": {
+      "sha256": "586ad90ce11229c17cc618809af8fd1804e76855c554eaea8be10416621ad889",
+      "bytes": 69651
+    },
+    "first-inbox-during-save.json": {
+      "sha256": "9c171dbef2236c376a1bd08ca04acb19404036a567e49c6f520ce079f61a1c58",
+      "bytes": 71694
+    },
+    "taylor-during-save.json": {
+      "sha256": "bc965d1023714701ec927f1caad8bea53e6b64ad5e0f59c97e9847c488bff720",
+      "bytes": 71662
+    },
+    "first-choices-state-observation.json": {
+      "sha256": "30fbb497f85e421c06b51a96eaf96f417930300ab718483a50c3dc1007609b07",
+      "bytes": 5909
+    },
+    "restart-execution.json": {
+      "sha256": "2656a0b63effb40b646bc219c0b621ca8c80fad657eb60beced92136e80a08d4",
+      "bytes": 500
+    },
+    "pre-restart-inventory.json": {
+      "sha256": "92bcb9d6ac88f8f4d5529e99a879387d42d40a52ded3bda4de4e1ed750db5d37",
+      "bytes": 71842
+    },
+    "post-launch-inventory.json": {
+      "sha256": "dddad9157a0fcc6a39f692b5409043bd77524e0b9abea903e3ca298ee7e676cf",
+      "bytes": 72227
+    },
+    "pre-restart-state.json": {
+      "sha256": "ad7b08b321febea5342d3b1b03b13ad1a540916d4315030f7a455806a13dcefa",
+      "bytes": 5900
+    },
+    "post-launch-state.json": {
+      "sha256": "c7c4b41b6438e5a9cc21b3f2356c28128426cb44868ea8fa3f2e2cf37cecfd1f",
+      "bytes": 5900
+    },
+    "development-profile-restart-execution.json": {
+      "sha256": "b610a2f90bf88428a3fc22b43dd000690739eddd1d6aa09be6e0dbf74f8282f0",
+      "bytes": 720
+    },
+    "pre-development-restart-inventory.json": {
+      "sha256": "293cfb82dd85c0f0afc2592d27c7bbb4175431ce43b4ed7247820e638712b640",
+      "bytes": 71842
+    },
+    "pre-development-restart-state.json": {
+      "sha256": "85b1c6164d7073439cb9a1fa56006cabf382a7d6b34d13597040f5e9334efa38",
+      "bytes": 5900
+    },
+    "post-development-resume-inventory.json": {
+      "sha256": "a079dceedfb4f9b894c46c83a2c05f1f36d7a1c7855c4aa2c52266022d94142b",
+      "bytes": 72227
+    },
+    "post-development-resume-state.json": {
+      "sha256": "a05d45129e8c2ab6c98cd554444be74e46f8baf6989efa91692f0d76b0f7e1b8",
+      "bytes": 5900
+    },
+    "office-restored-inventory.json": {
+      "sha256": "66d7a279c93323d7acf3c3bdb29bbe44d51b65c71a3f0f8c33a852becd4b02ec",
+      "bytes": 72227
+    },
+    "summarize-local-state.py": {
+      "sha256": "4b0608a1d6f15337f3fe6782bbe6147a17f6f0dd1a61a452526c4e15108d8ecc",
+      "bytes": 3012
+    },
+    "restart-once.py": {
+      "sha256": "9ce6d885f512dfc777360e7e00e45233529de82f474772bce8a4b56cda2891dd",
+      "bytes": 1853
+    },
+    "restart-development-profile-once.py": {
+      "sha256": "af7f904ea24de489c3a839ac6a37f6ddb2172f8faf17fc2a225817898eae9961",
+      "bytes": 2267
+    }
+  },
+  "limits": [
+    "No second/third/fourth friendly installed screen acceptance yet",
+    "No live Apple/physical-device/reinstall/pending-command fault acceptance",
+    "Filesystem hashes do not prove Keychain bytes or protection",
+    "No measured zero-network-attempt counter or device performance acceptance",
+    "Hash-only state uses labelled Python comparison digests; not PHP/Swift source canonical hashes"
+  ]
+}
