@@ -1,0 +1,20 @@
+{
+  "status": "Portable reviewed capture source history; Swift acceptance pending",
+  "byte_identical_architect_reviews": {
+    "docs/contracts/local-engine-programme/cpu020-before-capture-source-verdict.md": "b0e37f83c503ff6c8d87a451029e9a9e64883a3a7a52c6b4fb6ed59aa48b8909",
+    "docs/contracts/local-engine-programme/cpu020-root-patch-correction-direction.md": "be1956268afb8562b910a52326198264e0fa62ac56ff131d139f552a18521141",
+    "docs/contracts/local-engine-programme/cpu020-root-patch-correction-final-verdict.md": "afd3522af427ae3bcfd82636673839c3c06c9efb818201f7702bb0b6cf19bd59",
+    "docs/contracts/local-engine-programme/cpu020-append-coverage-correction-verdict.md": "02d510d665cbe42fffe50df0e5868c2a291e3b756373c692b857dbd92ffb82be",
+    "docs/contracts/local-engine-programme/cpu020-append-witness-final-source-verdict.md": "86cfeb7b57b503bf7f1c0ef272b0828c883d37d613b31dc06483b6af2d426555",
+    "docs/contracts/local-engine-programme/cpu020-php-stage-final-source-verdict.md": "581f61275fbdd87f0df1fbb71977715ef5c7e7dd13aefae59bcc10021477d50d"
+  },
+  "history": [
+    "Original source before-capture review is retained.",
+    "First9758 failed empty root patch harness; source correction reviewed without normalizing world order or values.",
+    "Capture002 successfully generated a full oracle but lacked nonvacuous append eligibility; its full corpus is retained as incomplete evidence.",
+    "Reviewed derived cutoff+actual eligibility/identity witness produced final003 df127eac, independently replayed and committed."
+  ],
+  "accepted_PHP_source": "622c2a6d6a9d8610a9ceeca6e6c925bbdd0e5699",
+  "independent_PHP_QA": "37064bf21bd0fbcba4c591c5adcd718170168719",
+  "runtime_boundary": "Current first Swift suite is active; these documents do not claim its result. No selected activation, app/profile or SQLite adoption."
+}

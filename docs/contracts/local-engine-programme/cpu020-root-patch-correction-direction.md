@@ -1,0 +1,7 @@
+# CPU020 first-capture root patch correction
+
+APPROVED narrow tool-only correction direction; exact corrected bytes still require source closure. Preserve failed run9758/php-capture-001 and executed tool b249fe68. Actual stderr reports null-as-array-offset at cpuPatch line16, followed by shared-helper rejection: Patch path must be nonempty. Exit1 and absent published oracle are honest evidence, not domain parity failure.
+
+Original cpuDiff returns path=[] when root keys differ, then cpuPatch pops null and writes an empty-string property. Replace root-object differences with exact nonempty per-key remove/add/change patches. Use array_key_exists for presence (null is distinct from absent); preserve unchanged fields, full changed nested-array values and expected source input. Retain nested differing arrays as whole-value replacements; do not insert array holes or normalize object/list distinctions. Before calling the source, strictly assert applying declared patches to the complete base reconstructs the intended PHP input using ===. Unsupported root-key reordering must fail explicitly rather than canonicalize/erase source ordering. The shared complete-frame helper and caps remain unchanged.
+
+No rule, kernel, selection, expected-output, input-cap or scope change authorized. Refreeze actual tool delta/hash and unchanged five authored files/538 protected before an explicitly scheduled retry. Preserve the first failure and all partial-output/staging cleanup facts. No runtime was performed by Architect.
