@@ -1,0 +1,14 @@
+=== INDEPENDENT NATIVE UNIT99778 / EXIT0 ===
+command: bash app/apple/test-native-local-selection-response.sh
+started: 2026-12-09T21:32:21.863126+00:00
+ended: 2026-12-09T21:32:32.491811+00:00
+STDOUT:
+PASS 287 native selection-confidence unit checks; PHP parity PENDING explicit user approval
+
+STDERR:
+
+=== DEVELOPER NATIVE UNIT21256 / EXIT0 (separate authorship) ===
+STDOUT:
+PASS 287 native selection-confidence unit checks; PHP parity PENDING explicit user approval
+
+STDERR:
