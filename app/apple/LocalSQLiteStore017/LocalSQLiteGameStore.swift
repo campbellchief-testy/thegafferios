@@ -420,7 +420,7 @@ final class LocalSQLiteGameStore {
             let state=try ready();try match(capture,state:state);try admit(state.head,expected:capture.account.revision)
             guard state.head.revision<=LocalStoreCodec.maximumRevision-2,result.careerID == (try LocalBackendOperationCodec.operationParts(descriptor.operationID)).career else{throw LocalStoreFailure.invalidInput}
             let source:LocalCareerReference?,action:LocalStoredAction
-            if descriptor.request.family == "create" {guard state.head.careers[result.careerID] == nil else{throw LocalStoreFailure.invalidInput};source=nil;action = .createCareer}
+            if descriptor.request.creationArguments != nil {guard state.head.careers[result.careerID] == nil else{throw LocalStoreFailure.invalidInput};source=nil;action = .createCareer}
             else{guard state.head.current == result.careerID,let ref=state.head.careers[result.careerID]else{throw LocalStoreFailure.unknownCareer};_=try backendFields(ref,genesis:state.head.genesisID);source=ref;action = .saveCareer}
             let command=try LocalPendingCommand(accountKey:accountKey,careerID:result.careerID,action:action,input:LocalBackendOperationCodec.descriptor(descriptor),source:source,reservedRevision:state.head.revision+1)
             guard command.candidateKey == descriptor.operationID,try blob(command.candidateKey) == nil else{throw LocalBackendFailure.conflict}
@@ -558,7 +558,10 @@ final class LocalSQLiteGameStore {
             previousDescriptor=try LocalBackendOperationCodec.descriptor(previousCommand.input);previousRecord=sourceRecord
             guard previousDescriptor?.context == descriptor.context,record.name == sourceRecord.name,try LocalBackendOperationCodec.descriptor(LocalBackendComputation.descriptor(operationID:descriptor.operationID,request:descriptor.request,context:descriptor.context,source:sourceRecord)) == command.input else{throw LocalStoreFailure.corrupt}
             previous=try LocalBackendOutcome(fields["outcome"]!).value.object
-        }else{guard command.action == .createCareer,descriptor.request.family == "create",descriptor.sourceWorldHash == nil,try LocalBackendOperationCodec.descriptor(LocalBackendComputation.descriptor(operationID:descriptor.operationID,request:descriptor.request,context:descriptor.context,source:nil)) == command.input else{throw LocalStoreFailure.corrupt};previous=nil;previousRecord=nil;previousDescriptor=nil}
+        }else{guard command.action == .createCareer,descriptor.request.creationArguments != nil,descriptor.sourceWorldHash == nil,try LocalBackendOperationCodec.descriptor(LocalBackendComputation.descriptor(operationID:descriptor.operationID,request:descriptor.request,context:descriptor.context,source:nil)) == command.input else{throw LocalStoreFailure.corrupt};previous=nil;previousRecord=nil;previousDescriptor=nil}
+        if let creation=descriptor.request.creationArguments {
+            guard record.name.utf8.elementsEqual(creation.careerName.utf8)else{throw LocalStoreFailure.corrupt}
+        }
         func prior(_ key:String)->LocalJSONValue {let v=previous?[key] ?? .null;return v == .string("self") ? command.source!.json:v}
         if LocalBackendProgressionAdmission.progresses(descriptor.request) {
             // Resolve ORIGINAL source bindings, not the new result's replaced/cleared active fields.
@@ -681,8 +684,8 @@ final class LocalSQLiteGameStore {
                 guard case let .match(fixtureIndex,_,_)=descriptor.request,outcome.value["fixture_index"] == .integer(Int64(fixtureIndex))else{throw LocalStoreFailure.corrupt}
                 _=try LocalOwnedMatchSummary.validateMatch(record:record,outcome:outcome)
             }
-            if let source=command.source{guard command.action == .saveCareer,source.careerID == command.careerID,source.revision<command.reservedRevision,descriptor.sourceWorldHash != nil else{throw LocalStoreFailure.corrupt}}
-            else{guard command.action == .createCareer,descriptor.request.family == "create",descriptor.sourceWorldHash == nil else{throw LocalStoreFailure.corrupt}}
+            if let source=command.source{guard command.action == .saveCareer,descriptor.request.creationArguments == nil,source.careerID == command.careerID,source.revision<command.reservedRevision,descriptor.sourceWorldHash != nil else{throw LocalStoreFailure.corrupt}}
+            else{guard command.action == .createCareer,let creation=descriptor.request.creationArguments,descriptor.sourceWorldHash == nil,record.name.utf8.elementsEqual(creation.careerName.utf8)else{throw LocalStoreFailure.corrupt}}
         }
         return d
     }

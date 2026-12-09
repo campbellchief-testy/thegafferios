@@ -3,6 +3,7 @@ import Foundation
 internal enum LocalBackendFailure: Error { case unavailable, conflict, incompatibleContext, invalidRequest, invalidEvidence, alreadySettled, alreadyReviewed }
 internal enum LocalBackendRequest {
     case create(seed:Int64,name:String,country:String)
+    case createNamed(seed:Int64,careerName:String,clubName:String,country:String)
     case save
     case manualSave(slotName:String,savedAt:String)
     case match(fixtureIndex:Int,selection:LocalMatchSelection,mode:LocalPlaybackMode)
@@ -12,8 +13,32 @@ internal enum LocalBackendRequest {
     case weekly(sourceMatch:String)
     case decision(sourceMatch:String,sourceWeekly:String,decision:LocalPendingClubDecision)
     case keepOffersOpen(keys:[String])
+    /// Closed typed projection: source=nil is legal for these two creation variants ONLY.
+    var creationArguments:LocalBackendCreationArguments? {
+        switch self {
+        case let .create(seed,name,country):return LocalBackendCreationArguments(seed:seed,careerName:name,clubName:name,country:country)
+        case let .createNamed(seed,careerName,clubName,country):return LocalBackendCreationArguments(seed:seed,careerName:careerName,clubName:clubName,country:country)
+        default:return nil
+        }
+    }
     var family:String {
-        switch self {case .create:return "create";case .save:return "save";case .manualSave:return "manual-save";case .match:return "match";case .economy:return "economy";case .living:return "living";case .live:return "live";case .completeSeason:return "complete-season";case .weekly:return "weekly";case .decision:return "decision";case .keepOffersOpen:return "offer-review"}
+        switch self {case .create,.createNamed:return "create";case .save:return "save";case .manualSave:return "manual-save";case .match:return "match";case .economy:return "economy";case .living:return "living";case .live:return "live";case .completeSeason:return "complete-season";case .weekly:return "weekly";case .decision:return "decision";case .keepOffersOpen:return "offer-review"}
+    }
+}
+/// Computational arguments, not an account/ownership proof or a new creation framework.
+internal struct LocalBackendCreationArguments {
+    let seed:Int64
+    let careerName:String
+    let clubName:String
+    let country:String
+    static func validateNamedLabels(careerName:String,clubName:String)throws {
+        // Source display-label max80 scalars plus the existing record's narrower byte adapter.
+        guard !careerName.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty,
+              careerName.unicodeScalars.count<=80,careerName.utf8.count<=128,
+              !clubName.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty,clubName.utf8.count<=128 else{throw LocalBackendFailure.invalidRequest}
+    }
+    func validateCountry(_ catalogue:LocalCountryCatalogue)throws {
+        guard catalogue.countries.contains(where:{$0.playable && $0.name.utf8.elementsEqual(country.utf8)})else{throw LocalBackendFailure.invalidRequest}
     }
 }
 /// Native bootstrap supplies this pinned context; a valid hash is not a claim of build attestation.

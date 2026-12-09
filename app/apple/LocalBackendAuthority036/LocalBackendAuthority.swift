@@ -43,13 +43,17 @@ internal final class LocalBackendAuthority {
         _=try LocalStoreCodec.bytes(value,maximumBytes:LocalCareerRecord.detailLimit)
         if let prior=try store.ownedBackendOperation(careerID:careerID,operationID:operationID) {
             guard prior.descriptor.context == context,try LocalBackendOperationCodec.request(prior.descriptor.request) == value else{throw LocalBackendFailure.conflict}
+            if case .createNamed=typed {
+                // Intent includes both original byte-exact names, seed and country.
+                guard try prior.descriptor.intent == GameDataBundle.hash(LocalStoreCodec.bytes(value,maximumBytes:LocalCareerRecord.detailLimit))else{throw LocalBackendFailure.conflict}
+            }
             if case let .manualSave(name,savedAt)=typed {
                 guard case let .manualSave(originalName,originalDate)=prior.descriptor.request,LocalNamedManualSaves.sameName(name,originalName),savedAt == originalDate else{throw LocalBackendFailure.conflict}
             }
             return try reply(prior,.alreadyCompleted,authorize:authorize)
         }
         let capture:SQLiteStoreCapture,current:SQLiteOwnedBackendOperation?
-        if case .create=typed {
+        if typed.creationArguments != nil {
             capture=try store.captureCurrent(expectedAccountRevision:expectedAccountRevision)
             guard capture.account.pending == nil,!capture.account.careers.contains(where:{$0.careerID == careerID})else{throw LocalBackendFailure.conflict}
             current=nil
@@ -64,6 +68,10 @@ internal final class LocalBackendAuthority {
         let result=try LocalBackendComputation.compute(careerID:careerID,descriptor:descriptor,source:current?.record,current:current,match:active?.match,weekly:active?.weekly,factory:factory,catalogue:catalogue)
         let prepared=try store.preflightBackend(capture:capture,descriptor:descriptor,result:result.record,outcome:result.outcome)
         return try publish(prepared,reserve:true,authorize:authorize)
+    }
+    /// Explicit native IDs/seed and original labels: no account opening, new ID or grant on retry.
+    func createNamed(careerID:String,operationID:String,expectedAccountRevision:Int64,seed:Int64,careerName:String,clubName:String,country:String,authorize:()throws->Void)throws->LocalBackendReply {
+        try perform(careerID:careerID,operationID:operationID,expectedAccountRevision:expectedAccountRevision,request:.createNamed(seed:seed,careerName:careerName,clubName:clubName,country:country),authorize:authorize)
     }
     /// Fresh clock capture happens only AFTER checking the retained original request.
     /// Replaying an overwritten name cannot resurrect its old result, even when ancestry still exists.

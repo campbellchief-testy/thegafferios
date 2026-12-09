@@ -6,6 +6,7 @@ internal enum LocalBackendComputation {
     struct Result {let record:LocalCareerRecord;let outcome:LocalBackendOutcome}
     static func descriptor(operationID:String,request:LocalBackendRequest,context:LocalBackendRuleContext,source:LocalCareerRecord?)throws->LocalBackendDescriptor {
         _=try LocalBackendOperationCodec.operationParts(operationID)
+        guard (source == nil) == (request.creationArguments != nil)else{throw LocalBackendFailure.invalidEvidence}
         let world=source?.world
         return try LocalBackendDescriptor(operationID:operationID,request:request,context:context,sourceWorldHash:world.map{try LocalBackendSnapshotAdapter.hash($0)},cupOrder:LocalBackendSnapshotAdapter.order(world?.state["cups"]),europeanOrder:LocalBackendSnapshotAdapter.order(world?.state["european_competitions"]),planOrder:LocalBackendSnapshotAdapter.order(world?.state["living"]?["development_plans"]),rejectedOfferOrder:LocalBackendSnapshotAdapter.order(world?.state["economy"]?["rejected_offers"]))
     }
@@ -14,11 +15,17 @@ internal enum LocalBackendComputation {
             guard source.careerID == careerID,d.sourceWorldHash == (try LocalBackendSnapshotAdapter.hash(source.world)) else{throw LocalBackendFailure.invalidEvidence}
             let expected=try descriptor(operationID:d.operationID,request:d.request,context:d.context,source:source)
             guard try LocalBackendOperationCodec.descriptor(expected) == LocalBackendOperationCodec.descriptor(d) else{throw LocalBackendFailure.invalidEvidence}
-        }else{guard d.sourceWorldHash == nil,case .create=d.request else{throw LocalBackendFailure.invalidEvidence}}
+        }else{guard d.sourceWorldHash == nil,d.request.creationArguments != nil else{throw LocalBackendFailure.invalidEvidence}}
         try LocalBackendProgressionAdmission.require(request:d.request,currentRecord:source,activeMatch:match.map{LocalBackendProgressionAdmission.projection($0)},activeWeekly:weekly.map{LocalBackendProgressionAdmission.projection($0)})
         var world:LocalWorldState
         var name=source?.name ?? "",selection=source?.selection,report=source?.report,compact=source?.compact,finance=source?.weekly,continuation=source?.continuation ?? .office
-        if let source{world=source.world}else{guard case let .create(seed,club,country)=d.request else{throw LocalBackendFailure.invalidRequest};world=try factory.create(baseSeed:seed,humanClubName:club,country:country);name=club}
+        if let source{world=source.world}else{
+            guard let creation=d.request.creationArguments else{throw LocalBackendFailure.invalidRequest}
+            if case .createNamed=d.request {try LocalBackendCreationArguments.validateNamedLabels(careerName:creation.careerName,clubName:creation.clubName)}
+            try creation.validateCountry(catalogue)
+            world=try factory.create(baseSeed:creation.seed,humanClubName:creation.clubName,country:creation.country)
+            name=creation.careerName
+        }
         var detail:V = .object([:]),identity:V = .null,index:V = .null,sourceMatch:V = .null,sourceWeekly:V = .null,advanced=false
         var activeMatch=current?.outcome.value["active_match"] ?? .null,activeWeekly=current?.outcome.value["active_weekly"] ?? .null
         // Resolve predecessor self markers to the authenticated predecessor reference before carry-forward.
@@ -48,7 +55,7 @@ internal enum LocalBackendComputation {
             return weekly
         }
         switch d.request {
-        case .create:guard source == nil,current == nil else{throw LocalBackendFailure.invalidRequest};activeMatch = .null;activeWeekly = .null
+        case .create,.createNamed:guard source == nil,current == nil else{throw LocalBackendFailure.invalidRequest};activeMatch = .null;activeWeekly = .null
         case .manualSave:throw LocalBackendFailure.invalidRequest // handled without game computation above
         case .save:guard source != nil else{throw LocalBackendFailure.invalidRequest}
         case let .match(fixtureIndex,s,mode):

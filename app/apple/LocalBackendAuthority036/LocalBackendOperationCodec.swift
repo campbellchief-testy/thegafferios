@@ -151,6 +151,9 @@ internal enum LocalBackendOperationCodec {
     static func request(_ r:LocalBackendRequest)throws->V {
         switch r {
         case let .create(seed,name,country):return .object(["family":.string("create"),"seed":.integer(seed),"name":.string(name),"country":.string(country)])
+        case let .createNamed(seed,careerName,clubName,country):
+            try LocalBackendCreationArguments.validateNamedLabels(careerName:careerName,clubName:clubName)
+            return .object(["family":.string("create"),"seed":.integer(seed),"career_name":.string(careerName),"club_name":.string(clubName),"country":.string(country)])
         case .save:return .object(["family":.string("save")])
         case let .manualSave(name,date):
             _=try LocalNamedManualSaves.detail(name:name,savedAt:date)
@@ -168,7 +171,16 @@ internal enum LocalBackendOperationCodec {
     static func request(_ v:V)throws->LocalBackendRequest {
         guard let raw=v.object else{throw LocalBackendFailure.invalidRequest}
         switch try text(raw,"family") {
-        case "create":let d=try fields(v,["family","seed","name","country"]);guard let seed=d["seed"]?.integer else{throw LocalBackendFailure.invalidRequest};return try .create(seed:seed,name:text(d,"name"),country:text(d,"country"))
+        case "create":
+            // Disjoint strict keysets; never default or rewrite a retained legacy request.
+            if Set(raw.keys) == ["family","seed","name","country"] {
+                let d=try fields(v,["family","seed","name","country"]);guard let seed=d["seed"]?.integer else{throw LocalBackendFailure.invalidRequest};return try .create(seed:seed,name:text(d,"name"),country:text(d,"country"))
+            }
+            let d=try fields(v,["family","seed","career_name","club_name","country"])
+            guard let seed=d["seed"]?.integer else{throw LocalBackendFailure.invalidRequest}
+            let careerName=try text(d,"career_name"),clubName=try text(d,"club_name")
+            try LocalBackendCreationArguments.validateNamedLabels(careerName:careerName,clubName:clubName)
+            return try .createNamed(seed:seed,careerName:careerName,clubName:clubName,country:text(d,"country"))
         case "save":_=try fields(v,["family"]);return .save
         case "manual-save":
             let d=try fields(v,["family","slot_name","saved_at"]),name=try text(d,"slot_name"),date=try text(d,"saved_at")
