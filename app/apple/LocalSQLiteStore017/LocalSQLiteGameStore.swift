@@ -3,13 +3,16 @@ import Darwin
 
 /// One locked capture. The binding is native-only, not a client revision substitute.
 struct SQLiteStoreCapture {
-    fileprivate init(account:LocalAccountSnapshot,currentReference:LocalCareerReference?,currentRecord:LocalCareerRecord?,stagedRecord:LocalCareerRecord?,draftScope:String,accountKey:String,genesisID:String,headHash:String) { self.account=account;self.currentReference=currentReference;self.currentRecord=currentRecord;self.stagedRecord=stagedRecord;self.draftScope=draftScope;self.accountKey=accountKey;self.genesisID=genesisID;self.headHash=headHash }
+    fileprivate init(account:LocalAccountSnapshot,currentReference:LocalCareerReference?,currentRecord:LocalCareerRecord?,stagedRecord:LocalCareerRecord?,draftScope:String,accountKey:String,genesisID:String,headHash:String,headSchemaVersion:Int64,manualSlots:[LocalNamedManualSlot]) { self.headSchemaVersion=headSchemaVersion;self.manualSlots=manualSlots;self.account=account;self.currentReference=currentReference;self.currentRecord=currentRecord;self.stagedRecord=stagedRecord;self.draftScope=draftScope;self.accountKey=accountKey;self.genesisID=genesisID;self.headHash=headHash }
 
     let account: LocalAccountSnapshot
     let currentReference: LocalCareerReference?
     let currentRecord: LocalCareerRecord?
     let stagedRecord: LocalCareerRecord?
     let draftScope: String
+    let headSchemaVersion:Int64
+    let manualSlots:[LocalNamedManualSlot]
+    func sameNamedState(as other:SQLiteStoreCapture)->Bool {headSchemaVersion == other.headSchemaVersion && manualSlots == other.manualSlots}
     fileprivate let accountKey: String, genesisID: String, headHash: String
     func sameHead(as other:SQLiteStoreCapture) -> Bool { accountKey == other.accountKey && genesisID == other.genesisID && headHash == other.headHash && account.revision == other.account.revision }
     func sameNamespace(as other:SQLiteStoreCapture) -> Bool { accountKey == other.accountKey && genesisID == other.genesisID }
@@ -131,7 +134,7 @@ final class LocalSQLiteGameStore {
             if !LocalBackendOperationCodec.isBackend(command.input){try refuseLegacy(command)}
             guard let data = try blob(command.candidateKey) else { throw LocalStoreFailure.pendingCommand }
             let record = try decodeCandidate(data,command:command,genesis:state.head.genesisID), ref = try LocalCareerReference(record:record,revision:command.reservedRevision,blobHash:GameDataBundle.hash(data))
-            var next = state.head; next.careers[record.careerID] = ref; next.current = record.careerID; next.pending = nil
+            let next=try completionHead(state.head,command:command,reference:ref)
             try authorize(); return try commit(next,after:state).snapshot
         }
     }
@@ -235,7 +238,7 @@ final class LocalSQLiteGameStore {
         let record = try ref.map{try read($0,genesis:state.head.genesisID)}
         let staged: LocalCareerRecord?
         if let p = state.head.pending, let data = try blob(p.candidateKey) { staged = try decodeCandidate(data,command:p,genesis:state.head.genesisID) } else { staged = nil }
-        return SQLiteStoreCapture(account:state.head.snapshot,currentReference:ref,currentRecord:record,stagedRecord:staged,draftScope:GameDataBundle.hash(Data(("local-ui-drafts:v1|"+state.head.genesisID).utf8)),accountKey:accountKey,genesisID:state.head.genesisID,headHash:state.hash)
+        return SQLiteStoreCapture(account:state.head.snapshot,currentReference:ref,currentRecord:record,stagedRecord:staged,draftScope:GameDataBundle.hash(Data(("local-ui-drafts:v1|"+state.head.genesisID).utf8)),accountKey:accountKey,genesisID:state.head.genesisID,headHash:state.hash,headSchemaVersion:state.head.schemaVersion,manualSlots:state.head.manualSlots)
     }
     private func match(_ capture: SQLiteStoreCapture, state: State) throws {
         guard capture.accountKey == accountKey, capture.genesisID == state.head.genesisID, capture.headHash == state.hash, capture.account.revision == state.head.revision else { throw LocalStoreFailure.staleRevision }
@@ -245,7 +248,7 @@ final class LocalSQLiteGameStore {
         let data = try LocalStoreCodec.wrap(candidate(result,command:command,genesis:state.head.genesisID),maximumBytes:Self.blobLimit)
         _ = try decodeCandidate(data,command:command,genesis:state.head.genesisID)
         let ref = try LocalCareerReference(record:result,revision:command.reservedRevision,blobHash:GameDataBundle.hash(data))
-        var completed = state.head; completed.pending = nil; completed.current = result.careerID; completed.careers[result.careerID] = ref
+        let completed=try completionHead(state.head,command:command,reference:ref)
         _ = try successor(completed,after:state,candidateData:data)
         return data
     }
@@ -312,6 +315,7 @@ final class LocalSQLiteGameStore {
         try validateMetadata(actual.metadata,genesis:old.genesisID)
         let head=try LocalSQLiteHeadCodec.decode(row),bytes=row.canonical,hash=row.hash
         guard head.accountKey==accountKey,head.genesisID==old.genesisID else{throw LocalStoreFailure.corrupt}
+        try validateNamedSlots(head)
         if old.phase == .initializing {
             guard head.json==SQLiteAccountHead.genesis(old).json,actual.predecessor==nil else{throw LocalStoreFailure.corrupt}
         } else if head.revision==old.revision && hash==old.headHash {
@@ -355,6 +359,7 @@ final class LocalSQLiteGameStore {
             _ = try db.isLogicallyEmptyAndForeignKeysValid()
             try validateMetadata(db.metadata(),genesis:state.head.genesisID)
             guard let current=try db.head(.current),current.canonical==state.bytes,current.hash==state.hash,current.revision==state.head.revision else{throw LocalStoreFailure.staleRevision}
+            try validateNamedSlots(state.head)
             return try work(state)
         }
     }
@@ -380,7 +385,9 @@ final class LocalSQLiteGameStore {
     }
     private func validateTransition(_ old: SQLiteAccountHead, next: SQLiteAccountHead, candidateData: Data? = nil) throws {
         guard old.accountKey == next.accountKey, old.genesisID == next.genesisID, next.revision == old.revision+1 else { throw LocalStoreFailure.corrupt }
+        try validateNamedSlots(next,candidateData:candidateData)
         if old.pending == nil, let pending = next.pending {
+            guard old.schemaVersion == next.schemaVersion,old.manualSlots == next.manualSlots else{throw LocalStoreFailure.corrupt}
             if LocalBackendOperationCodec.isBackend(pending.input){_=try LocalBackendOperationCodec.descriptor(pending.input)}else{try refuseLegacy(pending)}
             guard next.balance == old.balance, next.ledger == old.ledger, next.careers == old.careers, next.current == old.current,
                   pending.action == .createCareer ? old.careers[pending.careerID] == nil : (old.current == pending.careerID && pending.source == old.careers[pending.careerID]) else { throw LocalStoreFailure.corrupt }
@@ -395,7 +402,10 @@ final class LocalSQLiteGameStore {
             let fields=try candidateFields(data)
             if fields["schema_version"] == .integer(2){try backendLinks(command:pending,outcome:LocalBackendOutcome(fields["outcome"]!),record:record,genesis:old.genesisID)}
             guard try LocalCareerReference(record:record,revision:ref.revision,blobHash:ref.blobHash) == ref else { throw LocalStoreFailure.corrupt }
+            let expected=try completionHead(old,command:pending,reference:ref)
+            guard next.schemaVersion == expected.schemaVersion,next.manualSlots == expected.manualSlots else{throw LocalStoreFailure.corrupt}
         } else if old.pending == nil && next.pending == nil {
+            guard old.schemaVersion == next.schemaVersion,old.manualSlots == next.manualSlots else{throw LocalStoreFailure.corrupt}
             guard old.balance > 0, next.balance == old.balance-1, next.careers == old.careers, let current = next.current, old.careers[current] != nil,
                   next.ledger.count == old.ledger.count+1, Array(next.ledger.dropLast()) == old.ledger else { throw LocalStoreFailure.corrupt }
             let expected = LocalJSONValue.object(["id":.string("load-\(next.revision)"),"revision":.integer(next.revision),"kind":.string("load"),"career_id":.string(current),"delta":.integer(-1),"balance":.integer(next.balance)])
@@ -455,6 +465,12 @@ final class LocalSQLiteGameStore {
             let found=try candidateFields(data)
             guard found["schema_version"] == .integer(2)else{throw LocalBackendFailure.unavailable}
             if state.head.pending?.candidateKey == operationID{throw LocalStoreFailure.pendingCommand}
+            let original=try LocalPendingCommand(json:found["command"]!)
+            if case let .manualSave(name,_)=try LocalBackendOperationCodec.descriptor(original.input).request {
+                guard let slot=state.head.manualSlots.first(where:{LocalNamedManualSaves.sameName($0.name,name)}),slot.reference.blobKey == operationID else{throw LocalBackendFailure.conflict}
+                try validateNamedSlot(slot,head:state.head)
+                return try owned(slot.reference,fields:found,state:state)
+            }
             guard var ref=state.head.careers[careerID]else{throw LocalBackendFailure.unavailable}
             var bytesRead=0,visited=0
             while true {
@@ -526,7 +542,7 @@ final class LocalSQLiteGameStore {
         let bytes=try LocalStoreCodec.wrap(.object(fields),maximumBytes:Self.blobLimit)
         _=try decodeCandidate(bytes,command:command,genesis:state.head.genesisID)
         let ref=try LocalCareerReference(record:record,revision:command.reservedRevision,blobHash:GameDataBundle.hash(bytes))
-        var completed=state.head;completed.pending=nil;completed.current=record.careerID;completed.careers[record.careerID]=ref
+        let completed=try completionHead(state.head,command:command,reference:ref)
         _=try successor(completed,after:state,candidateData:bytes)
         return bytes
     }
@@ -571,6 +587,10 @@ final class LocalSQLiteGameStore {
             guard m != .null,w != .null,m == prior("active_match"),w == prior("active_weekly"),outcome.value["source_match"] == .string(try LocalCareerReference(json:m).blobKey),outcome.value["source_weekly"] == .string(try LocalCareerReference(json:w).blobKey)else{throw LocalStoreFailure.corrupt}
         default:guard (m == prior("active_match") && w == prior("active_weekly")) || (m == .null && w == .null)else{throw LocalStoreFailure.corrupt}
         }
+        if case let .manualSave(name,savedAt)=descriptor.request {
+            guard let previousRecord,try LocalStoreCodec.bytes(record.json,maximumBytes:Self.blobLimit) == LocalStoreCodec.bytes(previousRecord.json,maximumBytes:Self.blobLimit),m == prior("active_match"),w == prior("active_weekly"),
+                  let actualName=outcome.value["detail"]?["slot_name"]?.string,LocalNamedManualSaves.sameName(name,actualName),outcome.value["detail"]?["saved_at"] == .string(savedAt)else{throw LocalStoreFailure.corrupt}
+        }
         if family == "weekly" || family == "decision" || family == "offer-review" {
             guard let previousRecord else{throw LocalStoreFailure.corrupt}
             let matchRef=try LocalCareerReference(json:m),matchFields=try backendFields(matchRef,genesis:genesis),matchRecord=try LocalCareerRecord(json:matchFields["record"]!),matchOutcome=try LocalBackendOutcome(matchFields["outcome"]!)
@@ -596,6 +616,33 @@ final class LocalSQLiteGameStore {
             }
         }
 
+    }
+    /// The sole named patch constructor, shared by prospective preflight and actual completion.
+    private func completionHead(_ head:SQLiteAccountHead,command:LocalPendingCommand,reference:LocalCareerReference)throws->SQLiteAccountHead {
+        var completed=head;completed.pending=nil;completed.current=command.careerID;completed.careers[command.careerID]=reference
+        if LocalBackendOperationCodec.isBackend(command.input),case let .manualSave(name,savedAt)=try LocalBackendOperationCodec.descriptor(command.input).request {
+            completed.manualSlots=try LocalNamedManualSaves.replacing(head.manualSlots,name:name,savedAt:savedAt,reference:reference)
+            completed.schemaVersion=2
+        }
+        return completed
+    }
+    private func validateNamedSlots(_ head:SQLiteAccountHead,candidateData:Data? = nil)throws {
+        for slot in head.manualSlots{try validateNamedSlot(slot,head:head,candidateData:candidateData)}
+    }
+    private func validateNamedSlot(_ slot:LocalNamedManualSlot,head:SQLiteAccountHead,candidateData:Data? = nil)throws {
+        let ref=slot.reference
+        guard let current=head.careers[ref.careerID],ref.revision<=current.revision,ref.revision<head.revision else{throw LocalStoreFailure.corrupt}
+        let data:Data
+        if let candidateData,GameDataBundle.hash(candidateData) == ref.blobHash {data=candidateData}
+        else{guard let stored=try blob(ref.blobKey),GameDataBundle.hash(stored) == ref.blobHash else{throw LocalStoreFailure.corrupt};data=stored}
+        let fields=try candidateFields(data)
+        guard fields["schema_version"] == .integer(2)else{throw LocalStoreFailure.corrupt}
+        let command=try LocalPendingCommand(json:fields["command"]!),descriptor=try LocalBackendOperationCodec.descriptor(command.input)
+        guard command.candidateKey == ref.blobKey,command.reservedRevision == ref.revision,command.careerID == ref.careerID,
+              case let .manualSave(name,savedAt)=descriptor.request,LocalNamedManualSaves.sameName(name,slot.name),savedAt == slot.savedAt else{throw LocalStoreFailure.corrupt}
+        let record=try decodeCandidate(data,command:command,genesis:head.genesisID),outcome=try LocalBackendOutcome(fields["outcome"]!)
+        guard try LocalCareerReference(record:record,revision:ref.revision,blobHash:ref.blobHash) == ref else{throw LocalStoreFailure.corrupt}
+        try backendLinks(command:command,outcome:outcome,record:record,genesis:head.genesisID)
     }
     private func refuseLegacy(_ command:LocalPendingCommand)throws {
         guard !LocalBackendOperationCodec.isBackend(command.input)else{throw LocalBackendFailure.unavailable}

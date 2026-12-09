@@ -20,7 +20,8 @@ internal final class LocalBackendAuthority {
     private let context:LocalBackendRuleContext
     private let operationLock=NSRecursiveLock()
     private var uncertainty:SQLiteUncertainAttempt?
-    init(store:LocalSQLiteGameStore,catalogue:LocalCountryCatalogue,factory:LocalWorldFactory,context:LocalBackendRuleContext){self.store=store;self.catalogue=catalogue;self.factory=factory;self.context=context}
+    private let clock:()->Date
+    init(store:LocalSQLiteGameStore,catalogue:LocalCountryCatalogue,factory:LocalWorldFactory,context:LocalBackendRuleContext,clock:@escaping()->Date = {Date()}){self.store=store;self.catalogue=catalogue;self.factory=factory;self.context=context;self.clock=clock}
     private func requireCertain()throws {
         guard let attempt=uncertainty else{return}
         let capture=try store.captureCurrent()
@@ -42,6 +43,9 @@ internal final class LocalBackendAuthority {
         _=try LocalStoreCodec.bytes(value,maximumBytes:LocalCareerRecord.detailLimit)
         if let prior=try store.ownedBackendOperation(careerID:careerID,operationID:operationID) {
             guard prior.descriptor.context == context,try LocalBackendOperationCodec.request(prior.descriptor.request) == value else{throw LocalBackendFailure.conflict}
+            if case let .manualSave(name,savedAt)=typed {
+                guard case let .manualSave(originalName,originalDate)=prior.descriptor.request,LocalNamedManualSaves.sameName(name,originalName),savedAt == originalDate else{throw LocalBackendFailure.conflict}
+            }
             return try reply(prior,.alreadyCompleted,authorize:authorize)
         }
         let capture:SQLiteStoreCapture,current:SQLiteOwnedBackendOperation?
@@ -60,6 +64,38 @@ internal final class LocalBackendAuthority {
         let result=try LocalBackendComputation.compute(careerID:careerID,descriptor:descriptor,source:current?.record,current:current,match:active?.match,weekly:active?.weekly,factory:factory,catalogue:catalogue)
         let prepared=try store.preflightBackend(capture:capture,descriptor:descriptor,result:result.record,outcome:result.outcome)
         return try publish(prepared,reserve:true,authorize:authorize)
+    }
+    /// Fresh clock capture happens only AFTER checking the retained original request.
+    /// Replaying an overwritten name cannot resurrect its old result, even when ancestry still exists.
+    func saveNamed(careerID:String,operationID:String,expectedAccountRevision:Int64,slotName:String,authorize:()throws->Void)throws->LocalBackendReply {
+        operationLock.lock();defer{operationLock.unlock()}
+        try authorize();try requireCertain();try LocalNamedManualSaves.validateName(slotName)
+        guard expectedAccountRevision>=1,expectedAccountRevision<=LocalStoreCodec.maximumRevision-2,
+              operationID == (try LocalBackendOperationCodec.operationKey(careerID:careerID,reservedRevision:expectedAccountRevision+1))else{throw LocalBackendFailure.invalidRequest}
+        let capture=try store.captureCurrent()
+        if let command=capture.account.pending,command.candidateKey == operationID {
+            guard command.careerID == careerID,command.reservedRevision == expectedAccountRevision+1 else{throw LocalBackendFailure.conflict}
+            let original=try LocalBackendOperationCodec.descriptor(command.input)
+            guard original.context == context,case let .manualSave(name,_)=original.request,LocalNamedManualSaves.sameName(name,slotName)else{throw LocalBackendFailure.conflict}
+            // finishPending always reuses the original savedAt, source, context and staged bytes.
+            return try finishPending(authorize:authorize)
+        }
+        if let original=try store.ownedBackendOperation(careerID:careerID,operationID:operationID) {
+            guard original.descriptor.context == context,case let .manualSave(name,_)=original.descriptor.request,LocalNamedManualSaves.sameName(name,slotName)else{throw LocalBackendFailure.conflict}
+            return try reply(original,.alreadyCompleted,authorize:authorize)
+        }
+        guard capture.account.pending == nil else{throw LocalStoreFailure.pendingCommand}
+        let savedAt=try LocalNamedManualSaves.timestamp(clock())
+        return try perform(careerID:careerID,operationID:operationID,expectedAccountRevision:expectedAccountRevision,request:.manualSave(slotName:slotName,savedAt:savedAt),authorize:authorize)
+    }
+    /// Metadata only; ordinary Load continues to target the latest career head and charge exactly once.
+    func listNamedSaves(careerID:String,authorize:()throws->Void)throws->[LocalNamedManualSaveMetadata] {
+        operationLock.lock();defer{operationLock.unlock()}
+        try authorize()
+        let capture=try store.captureCurrent()
+        guard capture.account.careers.contains(where:{$0.careerID == careerID})else{throw LocalStoreFailure.unknownCareer}
+        let result=capture.manualSlots.filter{$0.reference.careerID == careerID}.map{LocalNamedManualSaveMetadata(name:$0.name,savedAt:$0.savedAt)}
+        try authorize();try store.requireCurrent(capture);return result
     }
     private func publish(_ prepared:SQLitePreparedCommit,reserve:Bool,authorize:()throws->Void)throws->LocalBackendReply {
         let command=prepared.command

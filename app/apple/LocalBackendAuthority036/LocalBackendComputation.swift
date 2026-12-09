@@ -24,6 +24,12 @@ internal enum LocalBackendComputation {
         // Resolve predecessor self markers to the authenticated predecessor reference before carry-forward.
         if activeMatch == .string("self"){guard let current else{throw LocalBackendFailure.invalidEvidence};activeMatch=current.reference.json}
         if activeWeekly == .string("self"){guard let current else{throw LocalBackendFailure.invalidEvidence};activeWeekly=current.reference.json}
+        if case let .manualSave(slotName,savedAt)=d.request {
+            guard let source,current?.record == source else{throw LocalBackendFailure.invalidEvidence}
+            let outcome=try LocalBackendOutcome(.object(["family":.string("manual-save"),"fixture_index":.null,"report_identity":.null,"source_match":.null,"source_weekly":.null,"season_advanced":.bool(false),"detail":try LocalNamedManualSaves.detail(name:slotName,savedAt:savedAt),"active_match":activeMatch,"active_weekly":activeWeekly]))
+            // Preserve the entire source record; do not reopen/ensure or derive a new continuation.
+            return Result(record:source,outcome:outcome)
+        }
         func european()throws->LocalEuropeanCompetitionState{try LocalEuropeanCompetitionState(world:world,competitionOrder:d.europeanOrder)}
         func economy()throws->LocalEconomyCommandState{try LocalEconomyCommandState(world:world,rejectedOfferOrder:d.rejectedOfferOrder)}
         func verifyMatch(_ id:String)throws->SQLiteOwnedBackendOperation {
@@ -43,6 +49,7 @@ internal enum LocalBackendComputation {
         }
         switch d.request {
         case .create:guard source == nil,current == nil else{throw LocalBackendFailure.invalidRequest};activeMatch = .null;activeWeekly = .null
+        case .manualSave:throw LocalBackendFailure.invalidRequest // handled without game computation above
         case .save:guard source != nil else{throw LocalBackendFailure.invalidRequest}
         case let .match(fixtureIndex,s,mode):
             let result=try LocalManagedMatchComputation.play(state:european(),cupOrder:d.cupOrder,planOrder:d.planOrder,fixtureIndex:fixtureIndex,selection:s,mode:mode,catalogue:catalogue)

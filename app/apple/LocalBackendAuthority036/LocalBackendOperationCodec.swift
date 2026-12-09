@@ -152,6 +152,9 @@ internal enum LocalBackendOperationCodec {
         switch r {
         case let .create(seed,name,country):return .object(["family":.string("create"),"seed":.integer(seed),"name":.string(name),"country":.string(country)])
         case .save:return .object(["family":.string("save")])
+        case let .manualSave(name,date):
+            _=try LocalNamedManualSaves.detail(name:name,savedAt:date)
+            return .object(["family":.string("manual-save"),"slot_name":.string(name),"saved_at":.string(date)])
         case let .match(index,s,mode):return .object(["family":.string("match"),"fixture_index":.integer(Int64(index)),"selection":selection(s),"mode":.string(mode.rawValue)])
         case let .economy(c):return .object(["family":.string("economy"),"command":economy(c)])
         case let .living(c):return .object(["family":.string("living"),"command":living(c)])
@@ -167,6 +170,9 @@ internal enum LocalBackendOperationCodec {
         switch try text(raw,"family") {
         case "create":let d=try fields(v,["family","seed","name","country"]);guard let seed=d["seed"]?.integer else{throw LocalBackendFailure.invalidRequest};return try .create(seed:seed,name:text(d,"name"),country:text(d,"country"))
         case "save":_=try fields(v,["family"]);return .save
+        case "manual-save":
+            let d=try fields(v,["family","slot_name","saved_at"]),name=try text(d,"slot_name"),date=try text(d,"saved_at")
+            _=try LocalNamedManualSaves.detail(name:name,savedAt:date);return .manualSave(slotName:name,savedAt:date)
         case "match":let d=try fields(v,["family","fixture_index","selection","mode"]);guard let mode=LocalPlaybackMode(rawValue:try text(d,"mode"))else{throw LocalBackendFailure.invalidRequest};return try .match(fixtureIndex:integer(d,"fixture_index"),selection:selection(d["selection"]!),mode:mode)
         case "economy":let d=try fields(v,["family","command"]);return try .economy(economy(d["command"]!))
         case "living":let d=try fields(v,["family","command"]);return try .living(living(d["command"]!))

@@ -1,0 +1,17 @@
+# Named manual saves039 — unselected native backend source
+
+`LocalBackendAuthority.saveNamed(careerID:operationID:expectedAccountRevision:slotName:authorize:)` snapshots the exact current owned `LocalCareerRecord` into a NEW immutable schema2 backend candidate. It preserves selection, full/compact report, weekly result, continuation and every world value. It is free and invokes no gameplay/ensure/finance/clock progression. The native UTC metadata clock is captured once for a fresh operation; retained original request metadata is reused on retry/recovery.
+
+The account has at most five byte-exact names across all careers. Names are nonempty, at most40 Unicode scalars/160 UTF8 bytes; nothing is trimmed, folded, sorted or imported through a legacy SQL collation. An ordered array preserves distinct Unicode byte spellings. Updating a name preserves position/creation time and can reassign it to a different current owned career. Device clocks may move backwards; timestamps are canonical UTC, not a monotonicity promise.
+
+Account-head schema1 encoding remains byte-identical until successful first named completion (including that operation's reservation). Schema2 adds the bounded `manual_slots` array. A single private Store completion builder patches both prospective preflight and actual finish. Every subsequent reservation, completion and paid Load preserves version/other slots. The SQL schema, atomic head/direct-predecessor CAS, namespace lock, claim witness and real VFS/directory recovery barrier are unchanged.
+
+A named pointer in the authenticated head is an explicit owned root. Its hash/reference/account/career/original manual request/outcome/source record are validated before metadata reads and transitions. A still-current named pointer can authenticate an older result independently of a newer career head. Replaying the original operation after its name was overwritten conflicts; it never restores the old slot. Capture/uncertainty evidence checks unchanged source/reservation slots or the exact original completed named patch.
+
+`listNamedSaves(careerID:authorize:)` returns only actual name/savedAt metadata from a coherent Store capture with final authorization/current-capture recheck. There is NO historical slot load/rewind API. Ordinary paid Load still chooses the current career reference with its existing one-credit effect; unnamed generic Save remains unnamed.
+
+Source semantics: immutable PHP3bb `CareerService.manualSave` creates a current-world manual snapshot, uses account-wide five-name lookup/upsert, preserves creation time, and allows original-idempotency replay only while that slot still points at its original snapshot. The native ordered-name representation is an explicit native contract, not an SQL ordering/collation parity claim.
+
+Status: production source only; no tests authored/executed, PHP/engine/database execution, selected-target activation, migration/import or live-profile adoption. Bootstrap037's generated identity predates these source changes and must be refreshed separately under coordinated ownership before composition. No attestation claim is made by the syntax-only RuleContext descriptor.
+
+Offer-review eligibility remains source-faithful: KeepOpen requires the immediately preceding operation to be weekly or decision. A manual snapshot is not financial provenance and cannot make an otherwise ineligible review eligible, even when its world and interval bindings are unchanged. Named saves do not look through historical operations to bypass that admission guard.

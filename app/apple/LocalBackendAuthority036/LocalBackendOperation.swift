@@ -4,6 +4,7 @@ internal enum LocalBackendFailure: Error { case unavailable, conflict, incompati
 internal enum LocalBackendRequest {
     case create(seed:Int64,name:String,country:String)
     case save
+    case manualSave(slotName:String,savedAt:String)
     case match(fixtureIndex:Int,selection:LocalMatchSelection,mode:LocalPlaybackMode)
     case economy(LocalEconomyCommand), living(LocalLivingCommand)
     case live(fixtureIndex:Int,command:LocalLiveMatchCommand)
@@ -12,7 +13,7 @@ internal enum LocalBackendRequest {
     case decision(sourceMatch:String,sourceWeekly:String,decision:LocalPendingClubDecision)
     case keepOffersOpen(keys:[String])
     var family:String {
-        switch self {case .create:return "create";case .save:return "save";case .match:return "match";case .economy:return "economy";case .living:return "living";case .live:return "live";case .completeSeason:return "complete-season";case .weekly:return "weekly";case .decision:return "decision";case .keepOffersOpen:return "offer-review"}
+        switch self {case .create:return "create";case .save:return "save";case .manualSave:return "manual-save";case .match:return "match";case .economy:return "economy";case .living:return "living";case .live:return "live";case .completeSeason:return "complete-season";case .weekly:return "weekly";case .decision:return "decision";case .keepOffersOpen:return "offer-review"}
     }
 }
 /// Native bootstrap supplies this pinned context; a valid hash is not a claim of build attestation.
@@ -32,7 +33,7 @@ internal struct LocalBackendOutcome {
     let value:LocalJSONValue
     init(_ value:LocalJSONValue) throws {
         let d=try LocalStoreCodec.object(value,keys:["family","fixture_index","report_identity","source_match","source_weekly","season_advanced","detail","active_match","active_weekly"])
-        guard let family=d["family"]?.string,["create","save","match","economy","living","live","complete-season","weekly","decision","offer-review"].contains(family),case .bool(_)?=d["season_advanced"],d["detail"]?.object != nil else{throw LocalBackendFailure.invalidEvidence}
+        guard let family=d["family"]?.string,["create","save","manual-save","match","economy","living","live","complete-season","weekly","decision","offer-review"].contains(family),case .bool(_)?=d["season_advanced"],d["detail"]?.object != nil else{throw LocalBackendFailure.invalidEvidence}
         for key in ["source_match","source_weekly"] {guard d[key] == .null || d[key]?.string != nil else{throw LocalBackendFailure.invalidEvidence}}
         for key in ["source_match","source_weekly"] {if let value=d[key]?.string{_=try LocalBackendOperationCodec.operationParts(value)}}
         for key in ["active_match","active_weekly"] {
@@ -57,6 +58,10 @@ internal struct LocalBackendOutcome {
         if family == "weekly"{guard d["source_match"] != .null,d["source_weekly"] == .null else{throw LocalBackendFailure.invalidEvidence}}
         else if ["decision","offer-review"].contains(family){guard d["source_match"] != .null,d["source_weekly"] != .null else{throw LocalBackendFailure.invalidEvidence}}
         else{guard d["source_match"] == .null,d["source_weekly"] == .null else{throw LocalBackendFailure.invalidEvidence}}
+        if family == "manual-save" {
+            let detail=try LocalStoreCodec.object(d["detail"]!,keys:["slot_name","saved_at"])
+            _=try LocalNamedManualSaves.detail(name:LocalStoreCodec.string(detail,"slot_name"),savedAt:LocalStoreCodec.string(detail,"saved_at"))
+        }
         _=try LocalStoreCodec.bytes(value,maximumBytes:LocalCareerRecord.detailLimit);self.value=value
     }
 }
