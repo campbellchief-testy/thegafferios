@@ -1,0 +1,14 @@
+=== INDEPENDENT NATIVE UNIT84750 / EXIT0 ===
+command: bash app/apple/test-native-local-match-calendar.sh
+started: 2026-12-09T21:22:49.740595+00:00
+ended: 2026-12-09T21:22:53.684293+00:00
+STDOUT:
+PASS 114 native calendar/fixture-sequence unit checks; PHP parity PENDING explicit user approval
+
+STDERR:
+
+=== DEVELOPER NATIVE UNIT81511 / EXIT0 (separate authorship) ===
+STDOUT:
+PASS 114 native calendar/fixture-sequence unit checks; PHP parity PENDING explicit user approval
+
+STDERR:
