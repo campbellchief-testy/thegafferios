@@ -1,0 +1,7 @@
+# Native012 ownership freeze verdict
+
+Approved exact native-activation-owner-plan.json SHA256 fb58608fe694f82e97442f7eefd570879949381cbe498e7e8d19f8528965eabf. Nine existing production paths, one accepted byte-exact pure production dependency and seven reached tests/runners/docs align with activation design e321d29c and exact R4 f7359c4c. No additional design blocker. Implementation begins only after pure parity/deterministic repeat/independent QA/source commits and clean DM checkout baseline.
+
+Closure changes selected75 to76/header76 to77 by adding only LocalNextFriendly.swift; no tests/oracle enter app closure. Honest regenerated rule identity, no compatibility alias/migration. Existing first action/record schema/resources/identity/AppRoot remain unchanged. Explicit new typed action, capability15, pending/parser/mutating-conversion mappings, strict n0..4 phase guards and explicit weekly=nil match replacement are accounted for. Existing precompute/CAS/admission/unknown source witness authority is retained. Existing saved-record copies are test-only/hash-pinned and must not leak identity/claim/Keychain material or enter runtime source.
+
+Current-only Sunderland free resume, Liverpool read-only compatibility/preservation, global499/grant1/load1 and no Storepending before coordinated update remain acceptance boundaries. This is scope/interface approval, not final source/hash/runtime approval. No code or runtime performed by Architect.

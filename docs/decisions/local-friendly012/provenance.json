@@ -1,0 +1,41 @@
+{
+  "scope": "Exact approved design and runtime checklist copies; no private saved worlds, provider data or actual account identifiers",
+  "files": [
+    {
+      "published": "pure-port-design.md",
+      "source": "work/architecture015/next-friendly012-design-verdict.md",
+      "sha256": "be95232b7e4e554c1408220d72d61a1a11667dbcfda2303ba3fb601d6a86e47c",
+      "bytes": 4378
+    },
+    {
+      "published": "pure-source-review.md",
+      "source": "work/architecture015/next-friendly012-source-review.md",
+      "sha256": "6e0dd3eef4b638b5c9e6b3fa25a61c68e780aaa7100493b90ff96022fcb99230",
+      "bytes": 2203
+    },
+    {
+      "published": "activation-design.md",
+      "source": "work/architecture015/next-friendly012-activation-design.md",
+      "sha256": "e321d29c1af5867abd4c14907ac8f8b724bb8cddeafda41a7ba30059c13732f1",
+      "bytes": 10971
+    },
+    {
+      "published": "r4-contract-verdict.md",
+      "source": "work/architecture015/next-friendly012-r4-contract-verdict.md",
+      "sha256": "a5df5134cb505d00846d25cd4d55c3dea29ea02a603cc01c1567d7d7ca9c29ac",
+      "bytes": 2777
+    },
+    {
+      "published": "native-owner-verdict.md",
+      "source": "work/architecture015/next-friendly012-native-owner-verdict.md",
+      "sha256": "d5aca8c7db21825e5657c50df25f13cfc9406a358a11e4ffe6cce215f26a359d",
+      "bytes": 1456
+    },
+    {
+      "published": "native-check-plan.md",
+      "source": "work/local-friendly012/native-check-plan.md",
+      "sha256": "7915f0be5496bdbcdfc9b7ca54f42bca43544ceb3e0cd0c8eea9456a50552841",
+      "bytes": 4924
+    }
+  ]
+}
