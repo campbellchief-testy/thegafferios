@@ -1,0 +1,107 @@
+=== INDEPENDENT12181 DEFAULT FULL / EXIT0 ===
+command: bash app/apple/test-native-local-cpu-competition-days.sh
+started: 2026-12-09T20:11:20.833875+00:00
+ended: 2026-12-09T20:27:21.857559+00:00
+STDOUT:
+{"bytes": 60279799, "captured_frame_helper": {"helper_sha256": "4da12b9e3330a27b55a897976dac3bcf76a3d4279844a513cfa6b5fc67f5aa1f", "python_executable": "<HELPER_PYTHON>", "python_sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634", "python_version": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]"}, "case_frames": [{"bytes": 8457079, "file": "case-000.json", "id": "fresh-no-played-ensure-repeat"}, {"bytes": 6357521, "file": "case-001.json", "id": "genuine-home-full-managed-cutoff"}, {"bytes": 8783833, "file": "case-002.json", "id": "genuine-away-declared-shuffled-subset-repeat"}, {"bytes": 5308978, "file": "case-003.json", "id": "explicit-parameter-differs-world-human"}, {"bytes": 5244631, "file": "case-004.json", "id": "played-zero-eligible-retains-active-and-ranks"}, {"bytes": 5308048, "file": "case-005.json", "id": "watchable-finals-vs-unwatchable-knockouts"}, {"bytes": 5345830, "file": "case-006.json", "id": "managed-emergency-eligibility-fitness"}, {"bytes": 5245824, "file": "case-007.json", "id": "unmanaged-human-insufficient-source-partial-native-rollback"}, {"bytes": 8824984, "file": "case-008.json", "id": "unmanaged-actual-full-two-matchdays"}, {"bytes": 8163080, "file": "case-009.json", "id": "unmanaged-original-order-and-source-absences"}, {"bytes": 5229053, "file": "case-010.json", "id": "unmanaged-no-league-nil-no-ranking"}, {"bytes": 8867333, "file": "case-011.json", "id": "managed-advance-after-fixed-candidate-loop"}], "cases": 12, "contexts_bytes": 11879058, "fixture_sha256": "df127eacc082736be50036cfce2553b690ab3955d88c9416cfca732fb0bb8e8b", "frame_helper": {"helper_sha256": "4da12b9e3330a27b55a897976dac3bcf76a3d4279844a513cfa6b5fc67f5aa1f", "python_executable": "<HELPER_PYTHON>", "python_sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634", "python_version": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]"}, "max_case_bytes": 8867333, "steps": 17}
+PASS canonical-selfcheck fresh-no-played-ensure-repeat step0
+PASS canonical-selfcheck fresh-no-played-ensure-repeat step1
+PASS canonical-selfcheck genuine-home-full-managed-cutoff step0
+PASS canonical-selfcheck genuine-away-declared-shuffled-subset-repeat step0
+PASS canonical-selfcheck genuine-away-declared-shuffled-subset-repeat step1
+PASS canonical-selfcheck explicit-parameter-differs-world-human step0
+PASS canonical-selfcheck played-zero-eligible-retains-active-and-ranks step0
+PASS canonical-selfcheck watchable-finals-vs-unwatchable-knockouts step0
+PASS canonical-selfcheck managed-emergency-eligibility-fitness step0
+PASS canonical-selfcheck unmanaged-human-insufficient-source-partial-native-rollback step0
+PASS canonical-selfcheck unmanaged-actual-full-two-matchdays step0
+PASS canonical-selfcheck unmanaged-actual-full-two-matchdays step1
+PASS canonical-selfcheck unmanaged-original-order-and-source-absences step0
+PASS canonical-selfcheck unmanaged-original-order-and-source-absences step1
+PASS canonical-selfcheck unmanaged-no-league-nil-no-ranking step0
+PASS canonical-selfcheck managed-advance-after-fixed-candidate-loop step0
+PASS canonical-selfcheck managed-advance-after-fixed-candidate-loop step1
+PASS fresh-no-played-ensure-repeat step0
+PASS fresh-no-played-ensure-repeat step1
+PASS genuine-home-full-managed-cutoff step0
+PASS genuine-away-declared-shuffled-subset-repeat step0
+PASS genuine-away-declared-shuffled-subset-repeat step1
+PASS explicit-parameter-differs-world-human step0
+PASS played-zero-eligible-retains-active-and-ranks step0
+PASS watchable-finals-vs-unwatchable-knockouts step0
+PASS managed-emergency-eligibility-fitness step0
+PASS unmanaged-human-insufficient-source-partial-native-rollback step0
+PASS unmanaged-actual-full-two-matchdays step0
+PASS unmanaged-actual-full-two-matchdays step1
+PASS unmanaged-original-order-and-source-absences step0
+PASS unmanaged-original-order-and-source-absences step1
+PASS unmanaged-no-league-nil-no-ranking step0
+PASS managed-advance-after-fixed-candidate-loop step0
+PASS managed-advance-after-fixed-candidate-loop step1
+PASS CPUCompetition020 2390847 checks;12 native scenarios/17 anchors;ALL12/17 canonical selfchecks;focused=false
+
+STDERR:
+
+=== DEVELOPER18800 / swift-run-001 / exit133 (separate authorship) ===
+STDOUT:
+{"bytes": 60279799, "captured_frame_helper": {"helper_sha256": "4da12b9e3330a27b55a897976dac3bcf76a3d4279844a513cfa6b5fc67f5aa1f", "python_executable": "<HELPER_PYTHON>", "python_sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634", "python_version": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]"}, "case_frames": [{"bytes": 8457079, "file": "case-000.json", "id": "fresh-no-played-ensure-repeat"}, {"bytes": 6357521, "file": "case-001.json", "id": "genuine-home-full-managed-cutoff"}, {"bytes": 8783833, "file": "case-002.json", "id": "genuine-away-declared-shuffled-subset-repeat"}, {"bytes": 5308978, "file": "case-003.json", "id": "explicit-parameter-differs-world-human"}, {"bytes": 5244631, "file": "case-004.json", "id": "played-zero-eligible-retains-active-and-ranks"}, {"bytes": 5308048, "file": "case-005.json", "id": "watchable-finals-vs-unwatchable-knockouts"}, {"bytes": 5345830, "file": "case-006.json", "id": "managed-emergency-eligibility-fitness"}, {"bytes": 5245824, "file": "case-007.json", "id": "unmanaged-human-insufficient-source-partial-native-rollback"}, {"bytes": 8824984, "file": "case-008.json", "id": "unmanaged-actual-full-two-matchdays"}, {"bytes": 8163080, "file": "case-009.json", "id": "unmanaged-original-order-and-source-absences"}, {"bytes": 5229053, "file": "case-010.json", "id": "unmanaged-no-league-nil-no-ranking"}, {"bytes": 8867333, "file": "case-011.json", "id": "managed-advance-after-fixed-candidate-loop"}], "cases": 12, "contexts_bytes": 11879058, "fixture_sha256": "df127eacc082736be50036cfce2553b690ab3955d88c9416cfca732fb0bb8e8b", "frame_helper": {"helper_sha256": "4da12b9e3330a27b55a897976dac3bcf76a3d4279844a513cfa6b5fc67f5aa1f", "python_executable": "<HELPER_PYTHON>", "python_sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634", "python_version": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]"}, "max_case_bytes": 8867333, "steps": 17}
+PASS fresh-no-played-ensure-repeat step0
+PASS fresh-no-played-ensure-repeat step1
+PASS genuine-home-full-managed-cutoff step0
+PASS genuine-away-declared-shuffled-subset-repeat step0
+PASS genuine-away-declared-shuffled-subset-repeat step1
+PASS explicit-parameter-differs-world-human step0
+PASS played-zero-eligible-retains-active-and-ranks step0
+PASS watchable-finals-vs-unwatchable-knockouts step0
+PASS managed-emergency-eligibility-fitness step0
+PASS unmanaged-human-insufficient-source-partial-native-rollback step0
+PASS unmanaged-actual-full-two-matchdays step0
+PASS unmanaged-actual-full-two-matchdays step1
+PASS unmanaged-original-order-and-source-absences step0
+
+STDERR:
+Swift/ErrorType.swift:254: Fatal error: Error raised at top level: main.CPUCompetitionDayTests.TestFailure.failed("unmanaged-original-order-and-source-absences step1 complete actual PHP postworld bytes")
+<SOURCE>/app/apple/test-native-local-cpu-competition-days.sh: line 16: 69185 Trace/BPT trap: 5       "$output/cpu-tests" "$output"
+
+=== DEVELOPER40507 / swift-focused-002 / exit1 (separate authorship) ===
+STDOUT:
+{"bytes": 60279799, "captured_frame_helper": {"helper_sha256": "4da12b9e3330a27b55a897976dac3bcf76a3d4279844a513cfa6b5fc67f5aa1f", "python_executable": "<HELPER_PYTHON>", "python_sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634", "python_version": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]"}, "case_frames": [{"bytes": 8457079, "file": "case-000.json", "id": "fresh-no-played-ensure-repeat"}, {"bytes": 6357521, "file": "case-001.json", "id": "genuine-home-full-managed-cutoff"}, {"bytes": 8783833, "file": "case-002.json", "id": "genuine-away-declared-shuffled-subset-repeat"}, {"bytes": 5308978, "file": "case-003.json", "id": "explicit-parameter-differs-world-human"}, {"bytes": 5244631, "file": "case-004.json", "id": "played-zero-eligible-retains-active-and-ranks"}, {"bytes": 5308048, "file": "case-005.json", "id": "watchable-finals-vs-unwatchable-knockouts"}, {"bytes": 5345830, "file": "case-006.json", "id": "managed-emergency-eligibility-fitness"}, {"bytes": 5245824, "file": "case-007.json", "id": "unmanaged-human-insufficient-source-partial-native-rollback"}, {"bytes": 8824984, "file": "case-008.json", "id": "unmanaged-actual-full-two-matchdays"}, {"bytes": 8163080, "file": "case-009.json", "id": "unmanaged-original-order-and-source-absences"}, {"bytes": 5229053, "file": "case-010.json", "id": "unmanaged-no-league-nil-no-ranking"}, {"bytes": 8867333, "file": "case-011.json", "id": "managed-advance-after-fixed-candidate-loop"}], "cases": 12, "contexts_bytes": 11879058, "fixture_sha256": "df127eacc082736be50036cfce2553b690ab3955d88c9416cfca732fb0bb8e8b", "frame_helper": {"helper_sha256": "4da12b9e3330a27b55a897976dac3bcf76a3d4279844a513cfa6b5fc67f5aa1f", "python_executable": "<HELPER_PYTHON>", "python_sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634", "python_version": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]"}, "max_case_bytes": 8867333, "steps": 17}
+
+STDERR:
+<SOURCE>/app/apple/LocalCPUCompetition020/CPUCompetitionDayTests.swift:281:25: error: operator can throw but expression is not marked with 'try'
+279 |         for url in cases { try autoreleasepool {
+280 |             let row = try load(url)
+281 |             if !focused || focusedIDs.contains(try text(row,"id")) {
+    |                         |  `- note: call is to 'rethrows' function, but argument function can throw
+    |                         `- error: operator can throw but expression is not marked with 'try'
+282 |                 try runCase(row,contexts);nativeCases += 1;nativeAnchors += try rows(row,"steps").count
+283 |             }
+
+=== DEVELOPER98160 / swift-focused-003 / exit0 (separate authorship) ===
+STDOUT:
+{"bytes": 60279799, "captured_frame_helper": {"helper_sha256": "4da12b9e3330a27b55a897976dac3bcf76a3d4279844a513cfa6b5fc67f5aa1f", "python_executable": "<HELPER_PYTHON>", "python_sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634", "python_version": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]"}, "case_frames": [{"bytes": 8457079, "file": "case-000.json", "id": "fresh-no-played-ensure-repeat"}, {"bytes": 6357521, "file": "case-001.json", "id": "genuine-home-full-managed-cutoff"}, {"bytes": 8783833, "file": "case-002.json", "id": "genuine-away-declared-shuffled-subset-repeat"}, {"bytes": 5308978, "file": "case-003.json", "id": "explicit-parameter-differs-world-human"}, {"bytes": 5244631, "file": "case-004.json", "id": "played-zero-eligible-retains-active-and-ranks"}, {"bytes": 5308048, "file": "case-005.json", "id": "watchable-finals-vs-unwatchable-knockouts"}, {"bytes": 5345830, "file": "case-006.json", "id": "managed-emergency-eligibility-fitness"}, {"bytes": 5245824, "file": "case-007.json", "id": "unmanaged-human-insufficient-source-partial-native-rollback"}, {"bytes": 8824984, "file": "case-008.json", "id": "unmanaged-actual-full-two-matchdays"}, {"bytes": 8163080, "file": "case-009.json", "id": "unmanaged-original-order-and-source-absences"}, {"bytes": 5229053, "file": "case-010.json", "id": "unmanaged-no-league-nil-no-ranking"}, {"bytes": 8867333, "file": "case-011.json", "id": "managed-advance-after-fixed-candidate-loop"}], "cases": 12, "contexts_bytes": 11879058, "fixture_sha256": "df127eacc082736be50036cfce2553b690ab3955d88c9416cfca732fb0bb8e8b", "frame_helper": {"helper_sha256": "4da12b9e3330a27b55a897976dac3bcf76a3d4279844a513cfa6b5fc67f5aa1f", "python_executable": "<HELPER_PYTHON>", "python_sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634", "python_version": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]"}, "max_case_bytes": 8867333, "steps": 17}
+PASS canonical-selfcheck fresh-no-played-ensure-repeat step0
+PASS canonical-selfcheck fresh-no-played-ensure-repeat step1
+PASS canonical-selfcheck genuine-home-full-managed-cutoff step0
+PASS canonical-selfcheck genuine-away-declared-shuffled-subset-repeat step0
+PASS canonical-selfcheck genuine-away-declared-shuffled-subset-repeat step1
+PASS canonical-selfcheck explicit-parameter-differs-world-human step0
+PASS canonical-selfcheck played-zero-eligible-retains-active-and-ranks step0
+PASS canonical-selfcheck watchable-finals-vs-unwatchable-knockouts step0
+PASS canonical-selfcheck managed-emergency-eligibility-fitness step0
+PASS canonical-selfcheck unmanaged-human-insufficient-source-partial-native-rollback step0
+PASS canonical-selfcheck unmanaged-actual-full-two-matchdays step0
+PASS canonical-selfcheck unmanaged-actual-full-two-matchdays step1
+PASS canonical-selfcheck unmanaged-original-order-and-source-absences step0
+PASS canonical-selfcheck unmanaged-original-order-and-source-absences step1
+PASS canonical-selfcheck unmanaged-no-league-nil-no-ranking step0
+PASS canonical-selfcheck managed-advance-after-fixed-candidate-loop step0
+PASS canonical-selfcheck managed-advance-after-fixed-candidate-loop step1
+PASS unmanaged-original-order-and-source-absences step0
+PASS unmanaged-original-order-and-source-absences step1
+PASS unmanaged-no-league-nil-no-ranking step0
+PASS managed-advance-after-fixed-candidate-loop step0
+PASS managed-advance-after-fixed-candidate-loop step1
+PASS CPUCompetition020 691693 checks;3 native scenarios/5 anchors;ALL12/17 canonical selfchecks;focused=true
+
+STDERR:
