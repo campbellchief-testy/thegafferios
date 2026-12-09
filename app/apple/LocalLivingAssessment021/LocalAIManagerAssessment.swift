@@ -29,8 +29,8 @@ public enum LocalAIManagerAssessment {
         for p in players { guard p.object != nil,p["player_key"]?.integer != nil,p["club_key"]?.integer != nil else { throw Failure.malformedWorld };if let contract=p["contract"],contract != .null && contract != .array([]) && contract.object == nil { throw Failure.unsupportedWorldShape } }
         for d in divisions { guard let keys=d["clubs"]?.array,d["name"]?.string != nil else { throw Failure.malformedWorld };for k in keys { guard let i=k.integer,i>=0,i<clubs.count else { throw Failure.malformedWorld } } }
         // Narrative and ensure table lookups reach division members, not just the human row.
-        let lastReachedTable = max(Int(human),divisions.flatMap { $0["clubs"]!.array!.map { Int($0.integer!) } }.max() ?? Int(human))
-        if let tables=w["tables"],tables != .null { guard let rows=tables.array,rows.count>lastReachedTable,rows.allSatisfy({$0.object != nil}) else { throw Failure.unsupportedWorldShape } }
+        let requiredTables = Set(divisions.flatMap { $0["clubs"]!.array!.map { Int($0.integer!) } }).union([Int(human)])
+        if let tables=w["tables"],tables != .null { guard LocalLivingCareer.admitsIndexedTables(tables,requiredClubKeys:requiredTables) else { throw Failure.unsupportedWorldShape } }
         for f in fixtures {
             guard f.object != nil,f["date"]?.string != nil,let hg=f["home_goals"],hg == .null || hg.integer != nil,
                   let h=f["home_club_key"]?.integer,let a=f["away_club_key"]?.integer,h>=0,a>=0,h<clubs.count,a<clubs.count else { throw Failure.malformedWorld }
@@ -66,10 +66,10 @@ public enum LocalAIManagerAssessment {
     }
 }
 
-// Uniquely named implementation members keep the selected Living source untouched.
+// Uniquely named assessment helpers reuse Living table access; sparse lookup is the reviewed027 amendment.
 extension LocalLivingCareer {
     private typealias A021 = LocalAIManagerAssessment
-    private func ai021Table(_ key: Int) -> [String:LocalJSONValue] { world["tables"]?.array.flatMap { $0.indices.contains(key) ? $0[key].object : nil } ?? [:] }
+    private func ai021Table(_ key: Int) -> [String:LocalJSONValue] { table(key) }
     private func ai021RecentPoints(_ key: Int) -> Int {
         let name=clubs[key]["division"]?.string ?? ""
         let eligible=(world["fixtures"]?.array ?? []).filter { f in f["home_goals"] != .null && f["competition"] == .string(name) && (f["home_club_key"] == .integer(Int64(key)) || f["away_club_key"] == .integer(Int64(key))) }

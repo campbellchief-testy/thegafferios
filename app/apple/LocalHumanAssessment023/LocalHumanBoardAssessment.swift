@@ -23,9 +23,9 @@ public enum LocalHumanBoardAssessment {
         try bounds(w,[])
         for c in clubs {guard c.object != nil,c["name"]?.string != nil,c["club_key"]?.integer != nil,c["stadium_capacity"]?.integer != nil else{throw Failure.malformedWorld}}
         for p in players {guard p.object != nil,p["player_key"]?.integer != nil,p["club_key"]?.integer != nil else{throw Failure.malformedWorld};if let c=p["contract"],c != .null && c != .array([]) && c.object == nil{throw Failure.unsupportedShape}}
-        var reached=Int(h)
-        for d in ds {guard let keys=d["clubs"]?.array,d["name"]?.string != nil else{throw Failure.malformedWorld};for k in keys{guard let i=k.integer,i>=0,i<clubs.count else{throw Failure.unsupportedShape};reached=max(reached,Int(i))}}
-        if let t=w["tables"],t != .null {guard let rows=t.array,rows.count>reached,rows.allSatisfy({$0.object != nil}) else{throw Failure.unsupportedShape}}
+        var requiredTables:Set<Int>=[Int(h)]
+        for d in ds {guard let keys=d["clubs"]?.array,d["name"]?.string != nil else{throw Failure.malformedWorld};for k in keys{guard let i=k.integer,i>=0,i<clubs.count else{throw Failure.unsupportedShape};requiredTables.insert(Int(i))}}
+        if let t=w["tables"],t != .null {guard LocalLivingCareer.admitsIndexedTables(t,requiredClubKeys:requiredTables) else{throw Failure.unsupportedShape}}
         for f in fs {guard f.object != nil,let home=f["home_club_key"]?.integer,let away=f["away_club_key"]?.integer,home>=0,away>=0,home<clubs.count,away<clubs.count,let goals=f["home_goals"],goals == .null || goals.integer != nil else{throw Failure.unsupportedShape};if goals != .null && f["away_goals"]?.integer == nil{throw Failure.unsupportedShape}}
         if let v=w["living"],v != .null && v != .array([]) {
             guard let l=v.object else{throw Failure.unsupportedShape}

@@ -28,7 +28,16 @@ public struct LocalLivingCareer {
     static func reputation(_ score: Int) -> String { score >= 100 ? "World" : score >= 50 ? "Continental" : score >= 25 ? "National" : score >= 10 ? "Regional" : "Local" }
     static func objective(_ rank: Int) -> String { rank <= 6 ? "Challenge for honours" : rank >= 17 ? "Avoid relegation" : "Finish in the top half" }
     static func grace(_ patience: Int) -> Int { 20+max(0,min(100,patience)-50)/10 }
-    func table(_ key: Int) -> [String:LocalJSONValue] { world["tables"]?.array?[key].object ?? [:] }
+    func table(_ key: Int) -> [String:LocalJSONValue] { LocalEconomyState.indexed(world["tables"],key)?.object ?? [:] }
+    /// Read-only admission: validate required keys, never manufacture dense rows or normalize the container.
+    static func admitsIndexedTables(_ value: LocalJSONValue, requiredClubKeys: Set<Int>) -> Bool {
+        if let rows=value.array {
+            guard rows.allSatisfy({$0.object != nil}) else{return false}
+        } else if let rows=value.object {
+            guard rows.allSatisfy({key,row in guard let i=Int(key),String(i)==key else{return false};return row.object != nil}) else{return false}
+        } else{return false}
+        return requiredClubKeys.allSatisfy { LocalEconomyState.indexed(value,$0)?.object != nil }
+    }
     func club(named name: String) -> [String:LocalJSONValue]? { clubs.first{$0["name"]?.string == name}?.object }
     func division(_ key: Int) -> [String:LocalJSONValue] { (world["divisions"]?.array ?? []).first { ($0["clubs"]?.array ?? []).contains(.integer(Int64(key))) }?.object ?? [:] }
     func expectedRank(_ key: Int) -> Int {
