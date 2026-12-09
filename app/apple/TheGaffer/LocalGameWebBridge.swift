@@ -64,7 +64,7 @@ struct LocalPreparedResource {let response:HTTPURLResponse,data:Data}
 }
 /// F1 disposition comes from actual native action/result, never an encoding error's text.
 enum LocalBridgeFailurePolicy {
-    static let mutatingActions:Set<String> = ["createLocalCareer","loadLocalCareer","playLocalFirstFriendly","processLocalWeekly","acknowledgeLocalWeekly","renewLocalExpiredPlayer","releaseLocalExpiredPlayer","signLocalTrialist","retainLocalTrialist","releaseLocalTrialist","keepLocalOffersOpen","saveLocalCareer","finishLocalPendingAction"]
+    static let mutatingActions:Set<String> = ["createLocalCareer","loadLocalCareer","playLocalFirstFriendly","playLocalNextFriendly","processLocalWeekly","acknowledgeLocalWeekly","renewLocalExpiredPlayer","releaseLocalExpiredPlayer","signLocalTrialist","retainLocalTrialist","releaseLocalTrialist","keepLocalOffersOpen","saveLocalCareer","finishLocalPendingAction"]
     static func conversionFailure(action:String,reply:LocalControllerReply)->LocalControllerReply {
         switch reply {
         case .library,.advice:return .readUnavailable("projectionUnavailable")

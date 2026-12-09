@@ -20,6 +20,7 @@ public enum LocalSnapshotAssembler {
         switch action {
         case .createCareer:return "createLocalCareer"
         case .playFirstFriendly:return "playLocalFirstFriendly"
+        case .playNextFriendly:return "playLocalNextFriendly"
         case .processWeekly:return "processLocalWeekly"
         case .acknowledgeWeekly:return "acknowledgeLocalWeekly"
         case .renewPlayer:return "renewLocalExpiredPlayer"
@@ -85,13 +86,16 @@ public enum LocalSnapshotAssembler {
         value["presentation"] = try presentation(record)
         value["weekly"] = record.weekly ?? .null; value["continuation"] = .string(record.continuation.rawValue)
         let requiredChoices = try LocalContinuationRules.requiresChoices(record.world)
-        let fresh = record.report == nil && record.continuation == .office && !requiredChoices
+        let completed = record.world.state["calendar"]?["friendly_results"]?.array?.count ?? 0
+        let ready = record.continuation == .office && !requiredChoices
+        let fresh = completed == 0 && record.report == nil && ready
+        let next = (1...3).contains(completed) && record.weekly != nil && ready
         let choicePhase = record.continuation == .requiredChoices || record.continuation == .office
         let adultKeys = try expiredAdultKeys(record.world)
         let trials = record.world.state["living"]?["youth"]?["trialists"]?.array ?? []
         let pendingTrials = trials.filter{$0["review_pending"] == .bool(true)}
         let offers = try LocalContinuationRules.offerKeys(record.world)
-        value["capabilities"] = .object(["teamAdvice":.bool(record.report == nil && record.continuation == .office),"playFirstFriendly":.bool(fresh),"processWeekly":.bool(record.continuation == .matchPresentation || record.continuation == .weeklyDue),"acknowledgeWeekly":.bool(record.continuation == .weeklyPresentation),"renewExpiredPlayer":.bool(choicePhase && record.weekly != nil && !adultKeys.isEmpty),"releaseExpiredPlayer":.bool(choicePhase && record.weekly != nil && !adultKeys.isEmpty),"signTrialist":.bool(choicePhase && record.weekly != nil && !pendingTrials.isEmpty),"retainTrialist":.bool(choicePhase && record.weekly != nil && pendingTrials.contains{($0["trial_matches_remaining"]?.integer ?? 0) > 0}),"releaseTrialist":.bool(choicePhase && record.weekly != nil && !pendingTrials.isEmpty),"keepOffersOpen":.bool(choicePhase && !offers.isEmpty),"currentSave":.bool(true),"finishPending":.bool(false),"namedSaveSlots":.bool(false),"deleteCareer":.bool(false)])
+        value["capabilities"] = .object(["teamAdvice":.bool(ready && completed < 4),"playFirstFriendly":.bool(fresh),"playNextFriendly":.bool(next),"processWeekly":.bool(record.continuation == .matchPresentation || record.continuation == .weeklyDue),"acknowledgeWeekly":.bool(record.continuation == .weeklyPresentation),"renewExpiredPlayer":.bool(choicePhase && record.weekly != nil && !adultKeys.isEmpty),"releaseExpiredPlayer":.bool(choicePhase && record.weekly != nil && !adultKeys.isEmpty),"signTrialist":.bool(choicePhase && record.weekly != nil && !pendingTrials.isEmpty),"retainTrialist":.bool(choicePhase && record.weekly != nil && pendingTrials.contains{($0["trial_matches_remaining"]?.integer ?? 0) > 0}),"releaseTrialist":.bool(choicePhase && record.weekly != nil && !pendingTrials.isEmpty),"keepOffersOpen":.bool(choicePhase && !offers.isEmpty),"currentSave":.bool(true),"finishPending":.bool(false),"namedSaveSlots":.bool(false),"deleteCareer":.bool(false)])
 
         let result = LocalJSONValue.object(value); try safe(result); return result
     }

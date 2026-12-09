@@ -53,7 +53,33 @@ final class StoreTestClaims: LocalAccountClaimStore {
         }
         do { try run() } catch { FileHandle.standardError.write(Data("FAIL \(error)\n".utf8)); exit(1) }
     }
+    static func nextActionControls() throws {
+        let root=try directory();defer{try? FileManager.default.removeItem(at:root)}
+        let s=try setup(root),before=try s.captureCurrent(),record=try tinyRecord(),bytes=try Data(contentsOf:headURL(root))
+        let input=LocalJSONValue.object(["storage_only_original":.string("next-action-control"),"fixtureIndex":.integer(-3)])
+        let prepared=try s.preflight(capture:before,action:.playNextFriendly,careerID:career,input:input,result:record)
+        try rejects("new action admission denied before reserve") {_ = try s.reservePrepared(prepared,authorize:{throw Failure.injected})}
+        try check(Data(contentsOf:headURL(root))==bytes,"denied new action leaves exact old head")
+        _ = try s.reservePrepared(prepared,authorize:{})
+        let pending=try s.pendingWork()!
+        try check(pending.command.action == .playNextFriendly && pending.command.input==input,"new raw action/original negative index persist")
+        try check(LocalPendingCommand(json:pending.command.json)==pending.command,"new action strict command decode roundtrip")
+        try rejects("competing preparation cannot reserve same source") {_ = try s.reservePrepared(prepared,authorize:{})}
+        let interrupted=try store(root,fault:{if $0 == .afterCandidateWrite {throw Failure.injected}})
+        try rejects("new action candidate lost acknowledgement") {try interrupted.stagePrepared(prepared,authorize:{})}
+        let fresh=try store(root),captured=try fresh.captureCurrent()
+        try check(captured.account.pending==pending.command && captured.stagedRecord==record,"new action restart retains exact input/source/result")
+        let recovery=try fresh.preflightRecovery(capture:captured,result:record)
+        try fresh.stagePrepared(recovery,authorize:{});let completed=try fresh.finish(recovery.command)
+        try check(completed.balance==500 && completed.ledger.count==1 && fresh.pendingWork()==nil,"new action/recovery no debit or regrant")
+        try check(fresh.resumeCurrent()==record,"storage-only candidate bytes preserved")
+        try rejects("duplicate new action completion") {_ = try fresh.finish(recovery.command)}
+        let stable=try Data(contentsOf:headURL(root))
+        try rejects("new action oversized pending rejected before reserve") {_ = try fresh.preflight(capture:fresh.captureCurrent(),action:.playNextFriendly,careerID:career,input:.object(["large":.string(String(repeating:"x",count:LocalCareerRecord.detailLimit))]),result:record)}
+        try check(Data(contentsOf:headURL(root))==stable,"new action size rejection leaves readable old head")
+    }
     static func run() throws {
+        if CommandLine.arguments.last == "--next-action-only" {try nextActionControls();print("PASS \(checks) additive next-action storage/preflight/original-recovery controls; storage-only records, not domain acceptance");return}
         if CommandLine.arguments.last == "--metadata-only" { try metadataControls(); print("PASS \(checks) focused candidate metadata prewrite/read controls"); return }
         if CommandLine.arguments.last == "--namespace-lock-only" { try namespaceAndLock(); print("PASS \(checks) focused actual second-account/held-lock controls; \(crashes) held-lock SIGKILL"); return }
         let root = try directory(); defer { try? FileManager.default.removeItem(at:root) }

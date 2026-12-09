@@ -46,7 +46,7 @@ final class LocalBootstrapNoClaims:LocalAccountClaimStore {
     }
     static func mapping(contract:URL,views:URL)throws {
         let data = try Data(contentsOf:contract)
-        try check(GameDataBundle.hash(data) == "fbc995d448d574463e97e55520e51955c27b78acac93816efdc14ca1d8c039ce","actual frozen R3 contract, not a recreated mapping")
+        try check(GameDataBundle.hash(data) == "7a60402ea0cf27cdc938eb5cf7d60a36b213090783649d176481f8802137edc2","actual frozen R4 contract, not a recreated mapping")
         let schema = try LocalJSONValue.decode(data),matrix = schema["failureMapping"]!
         let capture = try LocalJSONValue.decode(Data(contentsOf:views))
         try check(capture["source_sha256"] == .string("f1c29931334f1873153fad52e02072ca0ea12e35e88861ece929622977e5b879"),"actual reviewed producer capture, no fabricated public values")
@@ -57,7 +57,7 @@ final class LocalBootstrapNoClaims:LocalAccountClaimStore {
         }
         let actualActions = schema["actions"]!.array!,identities = schema["identityActions"]!.array!
         let mutating = Set(actualActions.filter{$0["mutates"] == .bool(true)}.map{$0["literal"]!.string!})
-        try check(mutating == LocalBridgeFailurePolicy.mutatingActions,"native known-commit action set equals frozen R3")
+        try check(mutating == LocalBridgeFailurePolicy.mutatingActions,"native known-commit action set equals frozen R4")
         let actions = (actualActions+identities).map{$0["literal"]!.string!}+["unknownAction"]
         let sourceFailures:[LocalControllerReply] = [.outcomeUnknown,.rejectedBeforeAcceptance("invalidTerms"),.readUnavailable("corruptStore"),.recoveryUnavailable("recoveryFailed"),.snapshotUnavailable("projectionUnavailable"),.staleContext]
         for action in actions {
@@ -85,7 +85,7 @@ final class LocalBootstrapNoClaims:LocalAccountClaimStore {
     }
     @MainActor static func markerPhase(contract:URL)async throws {
         let data = try Data(contentsOf:contract)
-        try check(GameDataBundle.hash(data) == "fbc995d448d574463e97e55520e51955c27b78acac93816efdc14ca1d8c039ce","actual R3 for marker-phase result pairs")
+        try check(GameDataBundle.hash(data) == "7a60402ea0cf27cdc938eb5cf7d60a36b213090783649d176481f8802137edc2","actual R4 for marker-phase result pairs")
         let matrix = try LocalJSONValue.decode(data)["failureMapping"]!
         func valid(_ reply:LocalControllerReply)throws {
             let value = reply.wireEnvelope,kind = value["kind"]!.string!,code = value["error"]!["code"]!,disposition = value["error"]!["disposition"]!
@@ -179,7 +179,29 @@ final class LocalBootstrapNoClaims:LocalAccountClaimStore {
         let parsed = try LocalBridgeRequest(body:body,binding:bridge.binding)
         try check(parsed.action == "localLibrary" && parsed.origin == nil,"native actual body passes unchanged strict bootstrap parser")
     }
+    static func nextParsing() throws {
+        let bundle=try GameDataBundle(fileURL:URL(fileURLWithPath:CommandLine.arguments[1])),catalogue=try LocalCountryCatalogue(fileURL:URL(fileURLWithPath:CommandLine.arguments[2])),resolver=try LocalSetupResolver(bundle:bundle,catalogue:catalogue)
+        let selection:LocalJSONValue = .object(["starting":.array((0..<11).map{.integer(Int64($0))}),"bench":.array((11..<16).map{.integer(Int64($0))}),"formation":.string("4-4-2-standard"),"mentality":.string("balanced"),"tactics":.object(LocalWorldClubRules.tactics.mapValues(LocalJSONValue.string)),"individual_tactics":.object([:]),"planned_substitutions":.array([])])
+        var fields:[String:LocalJSONValue] = ["careerID":.string(career),"expectedAccountRevision":.integer(1),"selection":selection,"playbackMode":.string("full"),"fixtureIndex":.integer(-3)]
+        for index in [-3,-2,-1] {
+            for mode in LocalPlaybackMode.allCases {
+                fields["fixtureIndex"] = .integer(Int64(index));fields["playbackMode"] = .string(mode.rawValue)
+                if case let .playNext(actual,_,actualMode) = try request("playLocalNextFriendly",fields).gameAction(resolver:resolver) {try check(actual==index && actualMode==mode,"new action index/mode strict decode")} else {throw Failure(reason:"new literal decoded as old action")}
+                try rejects{_ = try request("playLocalFirstFriendly",fields)}
+            }
+        }
+        fields["playbackMode"] = .string("full")
+        for bad:LocalJSONValue in [.integer(-4),.integer(0),.integer(1),.bool(true),.string("-3"),.number(-2.5),.null] {fields["fixtureIndex"] = bad;try rejects{_ = try request("playLocalNextFriendly",fields)}}
+        fields["fixtureIndex"] = .integer(-3)
+        for key in ["seed","accountID","operationID","path","sourceMatchOperationID"] {var bad=fields;bad[key] = .string("forbidden");try rejects{_ = try request("playLocalNextFriendly",bad)}}
+        var missing=fields;missing.removeValue(forKey:"fixtureIndex");try rejects{_ = try request("playLocalNextFriendly",missing)}
+        try rejects{_ = try request("playLocalNextFriendly",fields,bootstrap:true)}
+    }
     @MainActor static func main()async throws {
+        if CommandLine.arguments[5] == "next" {
+            try nextParsing();try mapping(contract:URL(fileURLWithPath:CommandLine.arguments[3]),views:URL(fileURLWithPath:CommandLine.arguments[4]))
+            print("PASS LocalBridge next-action/parser/R4-disposition \(checks) controls");return
+        }
         if ["export-bootstrap","bootstrap"].contains(CommandLine.arguments[5]) {let exportOnly = CommandLine.arguments[5] == "export-bootstrap";try bootstrap(exportOnly:exportOnly);if !exportOnly {print("PASS LocalBridge bootstrap \(checks) actual JavaScriptCore controls")};return}
         if CommandLine.arguments[5] == "marker" {
             try await markerPhase(contract:URL(fileURLWithPath:CommandLine.arguments[3]));print("PASS LocalBridge marker-phase \(checks) controls; no real Keychain/provider IO");return
@@ -237,6 +259,17 @@ final class LocalBootstrapNoClaims:LocalAccountClaimStore {
         var selected:[String:LocalJSONValue] = ["starting":.array((0..<11).map{.integer(Int64($0))}),"bench":.array((11..<16).map{.integer(Int64($0))}),"formation":.string("4-4-2-standard"),"mentality":.string("balanced"),"tactics":.object(LocalWorldClubRules.tactics.mapValues(LocalJSONValue.string)),"individual_tactics":.object([:]),"planned_substitutions":.array([])]
         var play = ordinary;play["selection"] = .object(selected)
         for mode in ["full","key-actions","critical-only","instant"] {play["playbackMode"] = .string(mode);_ = try request("playLocalFirstFriendly",play).gameAction(resolver:resolver);checks += 1}
+        var next = play
+        for index in [-3,-2,-1] {
+            next["fixtureIndex"] = .integer(Int64(index));next["playbackMode"] = .string("full")
+            let action = try request("playLocalNextFriendly",next).gameAction(resolver:resolver)
+            if case let .playNext(actual,_,_) = action {try check(actual == index,"bounded native next action")} else {throw Failure(reason:"wrong next action")}
+            try rejects{_ = try request("playLocalFirstFriendly",next)}
+        }
+        for bad:LocalJSONValue in [.integer(-4),.integer(0),.integer(1),.bool(true),.string("-3"),.number(-2.5),.null] {
+            next["fixtureIndex"] = bad;try rejects{_ = try request("playLocalNextFriendly",next)}
+        }
+        next.removeValue(forKey:"fixtureIndex");try rejects{_ = try request("playLocalNextFriendly",next)}
         play["playbackMode"] = .string("unsupported");try rejects{_ = try request("playLocalFirstFriendly",play)}
         play["playbackMode"] = .string("full")
         var badSelection = selected;badSelection["starting"] = .array(Array(repeating:.integer(0),count:11));play["selection"] = .object(badSelection);try rejects{_ = try request("playLocalFirstFriendly",play)}

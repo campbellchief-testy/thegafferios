@@ -244,6 +244,9 @@ public final class LocalGameController: @unchecked Sendable {
             do {
                 let capture = try self.store.readForAction(careerID:careerID,expectedAccountRevision:expectedAccountRevision)
                 guard var world = capture.currentRecord?.world, let human = world.state["human_club_key"]?.integer else { throw LocalControllerFailure.invalidInput }
+                guard let record = capture.currentRecord else { throw LocalControllerFailure.malformedRecord }
+                try LocalContinuationRules.validate(record)
+                guard record.continuation == .office, try !LocalContinuationRules.requiresChoices(world), (world.state["calendar"]?["friendly_results"]?.array?.count ?? 4) < 4 else { throw LocalControllerFailure.unsupportedProgression }
                 guard LocalMatchRules.supportedFormations.contains(formation), world.state["clubs"]?.array?[Int(human)]["default_formation"]?.string == formation else { throw LocalControllerFailure.unsupportedProgression }
                 var selected = try LocalSeasonSelection.selection(world:&world,clubKey:Int(human)).object!
                 selected["individual_tactics"] = .object([:]); selected["planned_substitutions"] = .array([])
@@ -316,6 +319,14 @@ public final class LocalGameController: @unchecked Sendable {
             case .malformedWorld,.invalidDate:return .readUnavailable("corruptStore")
             case .unsupportedCareerStage,.firstFriendlyAlreadyPlayed,.unpreparedCompetitions:return .rejectedBeforeAcceptance("unsupportedProgression")
             case .malformedSelection:return .rejectedBeforeAcceptance("invalidSelection")
+            }
+        }
+        if let failure = error as? LocalNextFriendly.Failure {
+            switch failure {
+            case .unsupportedFixture:return .rejectedBeforeAcceptance("invalidRequest")
+            case .unsupportedCareerStage:return .rejectedBeforeAcceptance("unsupportedProgression")
+            case .malformedSelection:return .rejectedBeforeAcceptance("invalidSelection")
+            case .malformedWorld,.inconsistentHistory,.unpreparedCompetitions,.invalidDate:return .readUnavailable("corruptStore")
             }
         }
         if let failure = error as? LocalWorldFactory.Failure {

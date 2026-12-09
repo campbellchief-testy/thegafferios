@@ -25,16 +25,18 @@ final class Faults {
         if let stage = stage { captured.append(.object(["id":.string(stage),"reply":envelope])) }
         return value
     }
-    static func writeCapture(_ args:[String]) throws {
+    static func writeCapture(_ args:[String],part:String? = nil) throws {
         guard let path = ProcessInfo.processInfo.environment["GAFFER_CONTROLLER_CAPTURE"] else { return }
         // Development test executable only. Source hashes are NOT the production ruleManifest binding.
         let repo = URL(fileURLWithPath:args[5],isDirectory:true)
-        let paths = ["app/apple/LocalController/LocalActionPlan.swift","app/apple/LocalController/LocalGameController.swift","app/apple/LocalController/LocalSnapshotAssembler.swift","app/apple/LocalController/LocalContinuationRules.swift","app/apple/LocalGameEngine/LocalStore/LocalGameStore.swift","app/apple/LocalControllerTests/LocalGameControllerTests.swift","app/apple/test-native-local-game-controller.sh","app/apple/LocalController/README.md"]
+        let paths = ["app/apple/LocalController/LocalActionPlan.swift","app/apple/LocalController/LocalGameController.swift","app/apple/LocalController/LocalSnapshotAssembler.swift","app/apple/LocalController/LocalContinuationRules.swift","app/apple/LocalGameEngine/LocalStore/LocalGameStore.swift","app/apple/LocalControllerTests/LocalGameControllerTests.swift","app/apple/test-native-local-game-controller.sh","app/apple/LocalController/README.md","app/apple/LocalNextFriendly012/LocalNextFriendly.swift"]
         var pins:[String:LocalJSONValue] = [:]
         for path in paths { pins[path] = .string(GameDataBundle.hash(try Data(contentsOf:repo.appendingPathComponent(path)))) }
-        let payload = LocalJSONValue.object(["schema_version":.integer(1),"producer":.object(["mode":.string(args.contains("--domain-error-only") ? "domain-error-only" : args.contains("--validation-only") ? "validation-only" : args.contains("--choice-only") ? "choice-only" : "default-combined"),"source_revision":.string(ProcessInfo.processInfo.environment["GAFFER_CONTROLLER_SOURCE_REVISION"] ?? "isolated-controller010-candidate"),"source_pins":.object(pins),"world_bundle_sha256":.string(GameDataBundle.sha256),"countries_sha256":.string(LocalCountryCatalogue.sha256),"choice_oracle_sha256":.string("dab62971f071ebdb3343b2f98252ec52890151929c4b088bcd67b0744a0f46de"),"aftermath_oracle_sha256":.string("4fae5e14e61b0be8625884108fb3206229ef1acdc8616be4ba36210823800ad7"),"compatibility_binding":.string("injected test-only manifest; not a release rule identity")]),"cases":.array(captured)])
+        let payload = LocalJSONValue.object(["schema_version":.integer(1),"producer":.object(["mode":.string(args.contains("--next-flow") ? "next-friendly012-"+(part ?? "unpartitioned") : args.contains("--domain-error-only") ? "domain-error-only" : args.contains("--validation-only") ? "validation-only" : args.contains("--choice-only") ? "choice-only" : "default-combined"),"source_revision":.string(ProcessInfo.processInfo.environment["GAFFER_CONTROLLER_SOURCE_REVISION"] ?? "isolated-controller010-candidate"),"source_pins":.object(pins),"world_bundle_sha256":.string(GameDataBundle.sha256),"countries_sha256":.string(LocalCountryCatalogue.sha256),"choice_oracle_sha256":.string("dab62971f071ebdb3343b2f98252ec52890151929c4b088bcd67b0744a0f46de"),"aftermath_oracle_sha256":.string("4fae5e14e61b0be8625884108fb3206229ef1acdc8616be4ba36210823800ad7"),"compatibility_binding":.string("injected test-only manifest; not a release rule identity")]),"cases":.array(captured)])
         let bytes = try payload.encoded(maximumBytes:128*1024*1024)
-        try bytes.write(to:URL(fileURLWithPath:path),options:.atomic)
+        let destination = part.map{URL(fileURLWithPath:path).deletingPathExtension().path+"-"+$0+".json"} ?? path
+        try bytes.write(to:URL(fileURLWithPath:destination),options:.atomic)
+        print("CAPTURE \(URL(fileURLWithPath:destination).lastPathComponent) bytes=\(bytes.count) cases=\(captured.count)");fflush(stdout)
     }
     static func throwsError(_ body:() throws -> Void) throws { do { try body() } catch { count += 1; return }; throw TestFailure(message:"expected throw") }
     /// Test-only extraction of selected actual source contexts, not production input or expected-result replay.
@@ -317,9 +319,309 @@ final class Faults {
         try check(totals == ["England":64,"Europe":16],"actual pinned country distribution")
         try check(options.filter{$0["kind"] == .string("customName")}.allSatisfy{$0["countryOptionID"] == .null},"custom name remains explicitly country-independent")
     }
+    static func nextValidationControls(bundle:GameDataBundle,catalogue:LocalCountryCatalogue,binding:LocalRuleBinding,repo:URL) async throws {
+        print("STEP old schema1 record-only compatibility"); fflush(stdout)
+        guard let oldPath = ProcessInfo.processInfo.environment["GAFFER_LOCAL_OLD_RECORDS"] else { throw TestFailure(message:"explicit workspace record-only fixture directory required") }
+        let oldRoot = URL(fileURLWithPath:oldPath), fixtures:[(String,String,LocalCareerContinuation)] = [
+            ("liverpool-office.record.json","061baf7b53b47270806cae31f3ef7598e7600d56727e6efc63efb3921caf7a0e",.office),
+            ("sunderland-match-presentation.record.json","a81c262166793d073661cb018efc990c8a95fdc1301e0094f3df5604b509930c",.matchPresentation)]
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("local-next-compat-"+UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at:root) }
+        let claims=Claims(),store=try LocalGameStore(root:root,accountKey:String(repeating:"a",count:64),claims:claims)
+        _ = try store.openAccount()
+        var imported:[LocalCareerRecord]=[]
+        for (file,sha,phase) in fixtures {
+            let bytes=try Data(contentsOf:oldRoot.appendingPathComponent(file));try check(GameDataBundle.hash(bytes) == sha,"actual old record-only bytes \(file)")
+            let record=try LocalCareerRecord(json:LocalJSONValue.decode(bytes))
+            try check(record.continuation == phase && (phase == .office ? record.weekly != nil : record.weekly == nil),"actual old continuation, not inferred UI phase")
+            try LocalContinuationRules.validate(record);count += 1
+            try guardControls(record)
+            // Test-only import of hash-fenced copied records, never a production import API or live profile.
+            let prepared=try store.preflight(capture:store.captureCurrent(),action:.createCareer,careerID:record.careerID,input:.object(["testOnlyOldRecordSHA":.string(sha)]),result:record)
+            _ = try store.reservePrepared(prepared,authorize:{});try store.stagePrepared(prepared,authorize:{});_ = try store.finish(prepared.command)
+            let before=try store.captureCurrent(),anchor=claims.value
+            let controller=LocalGameController(store:store,bundle:bundle,catalogue:catalogue,binding:binding)
+            let origin=controller.context.current()
+            let snapshot=try value(await controller.inspect(origin:origin))
+            try check(snapshot["capabilities"]?.object?.count == 15,"old schema1 assembled R4 capability15")
+            try check(snapshot["continuation"] == .string(phase.rawValue),"healthy old phase retained")
+            try check(try store.captureCurrent().sameHead(as:before) && claims.value == anchor && store.resumeCurrent() == record,"new binding free inspection no migration/write/claim/record change")
+            imported.append(record)
+        }
+        let current=try store.captureCurrent();try check(current.account.careers.count == 2 && current.currentRecord == imported[1],"two old careers; free current is Sunderland only")
+        let controller=LocalGameController(store:store,bundle:bundle,catalogue:catalogue,binding:binding),origin=controller.context.current()
+        let library=try value(await controller.inspect(origin:origin,library:true))
+        try check(library["careers"]?.array?.count == 2 && library["currentCareerID"] == .string(imported[1].careerID),"coherent Library preserves both native handles/current")
+        let oldBinding=try LocalRuleBinding(ruleManifestSHA256:String(repeating:"c",count:64))
+        let oldPending=try store.reserve(action:.saveCareer,careerID:imported[1].careerID,expectedRevision:current.account.revision,input:.object(["compatibility":oldBinding.json,"parameters":.object([:])]))
+        let reserved=try store.captureCurrent();let pendingValue=try value(await controller.inspect(origin:origin))
+        try check(pendingValue["pendingAction"]?["compatibility"] == .string("incompatible") && pendingValue["pendingAction"]?["canFinish"] == .bool(false),"old pending source binding stays incompatible")
+        if case .recoveryUnavailable("incompatibleRecovery") = await controller.finishPending(expectedAccountRevision:oldPending.reservedRevision,origin:origin) {count += 1} else {throw TestFailure(message:"old pending silently restamped")}
+        try check(try store.captureCurrent().sameHead(as:reserved),"incompatible recovery never writes")
+        print("STEP captured n1...4 phase validation");fflush(stdout)
+        let oracle=ProcessInfo.processInfo.environment["GAFFER_NEXT_FRIENDLY_ORACLE"] ?? repo.appendingPathComponent("app/apple/LocalNextFriendly012/next-friendly-oracle.json").path
+        for slot in 0..<4 {
+            let row=try selected(oracle,hash:"a3ff5f6b1a94eafde85ad182c5cc19947cb2b1f624e4db752cc95de6ee8067f1") { root in
+                let cases=root["cases"] as! [[String:Any]],rounds=cases[0]["rounds"] as! [[String:Any]];return rounds[slot]
+            }
+            if slot == 0 {
+                for bad:LocalJSONValue in [.array([.object([:])]),.string("unexpected"),.integer(1),.bool(false),.null] {
+                    var changed=row["selection"]!.object!;changed["individual_tactics"] = bad
+                    try throwsError {_ = try sourceSelectionForNext(.object(changed))}
+                }
+                var absent=row["selection"]!.object!;absent.removeValue(forKey:"individual_tactics")
+                _ = try sourceSelectionForNext(.object(absent));count += 1
+            }
+            let picked=try LocalGameAction.selection(LocalGameAction.selectionJSON(try sourceSelectionForNext(row["selection"]!)))
+            let selected=try LocalGameAction.selectionJSON(picked),report=row["expected_public"]!,compact=row["expected_compact"]!
+            for phase in [LocalCareerContinuation.matchPresentation,.weeklyDue] {
+                let record=try LocalCareerRecord(careerID:imported[0].careerID,name:"Actual captured phase",world:LocalWorldState(state:row["expected_post_match_world"]!),selection:selected,report:report,compact:compact,weekly:nil,continuation:phase)
+                try LocalContinuationRules.validate(record);count += 1
+                let invalid=try LocalCareerRecord(careerID:record.careerID,name:record.name,world:record.world,selection:selected,report:report,compact:compact,weekly:row["weekly"]!["expected_return"]!,continuation:phase)
+                try throwsError {try LocalContinuationRules.validate(invalid)}
+            }
+            for phase in [LocalCareerContinuation.weeklyPresentation,.requiredChoices] {
+                let record=try LocalCareerRecord(careerID:imported[0].careerID,name:"Actual captured weekly phase",world:LocalWorldState(state:row["weekly"]!["expected_world"]!),selection:selected,report:report,compact:compact,weekly:row["weekly"]!["expected_return"]!,continuation:phase)
+                try LocalContinuationRules.validate(record);count += 1
+            }
+            let office=try LocalCareerRecord(careerID:imported[0].careerID,name:"Actual captured acknowledged choices",world:LocalWorldState(state:row["choices"]!["expected_world"]!),selection:selected,report:report,compact:compact,weekly:row["weekly"]!["expected_return"]!,continuation:.office)
+            try LocalContinuationRules.validate(office);count += 1
+            if slot<3 {
+                let action=LocalGameAction.playNext(fixtureIndex:slot-3,selection:picked,mode:.full),params=try action.parameters(seed:nil,offerKeys:[])
+                try check(Set(params.object!.keys) == ["fixtureIndex","selection","mode"],"exact canonical next parameters")
+                let decoded=try LocalGameAction.decode(.playNextFriendly,params)
+                try check(decoded.parameters(seed:nil,offerKeys:[]) == params,"new raw action roundtrip")
+            }
+            print("PASS captured phase count \(slot+1)");fflush(stdout)
+        }
+    }
+    static func sourceSelectionForNext(_ value:LocalJSONValue) throws -> LocalMatchSelection {
+        guard var d=value.object else {throw TestFailure(message:"source selection must be an object")}
+        if let tactics=value["individual_tactics"] {
+            if tactics == .array([]) {d["individual_tactics"] = .object([:])}
+            else {guard tactics.object != nil else {throw TestFailure(message:"unexpected source individual tactics representation")}}
+        } else {d["individual_tactics"] = .object([:])}
+        d["planned_substitutions"] = value["planned_substitutions"] ?? .array([])
+        return try LocalGameAction.selection(.object(d))
+    }
+    static func sourceAdapterControls(_ selected:LocalJSONValue) throws {
+        let expected=try sourceSelectionForNext(selected)
+        for representation:LocalJSONValue? in [nil,.array([]),.object([:])] {
+            var v=selected.object!;v["individual_tactics"] = representation
+            let adapted=try sourceSelectionForNext(.object(v))
+            try check(adapted.starting == expected.starting && adapted.bench == expected.bench,"bounded actual empty representation adaptation")
+        }
+        for bad:LocalJSONValue in [.array([.object([:])]),.string("unexpected"),.integer(1),.bool(false),.null] {
+            var v=selected.object!;v["individual_tactics"] = bad
+            try throwsError {_ = try sourceSelectionForNext(.object(v))}
+        }
+    }
+    static func nextFlowControls(args:[String],bundle:GameDataBundle,catalogue:LocalCountryCatalogue,binding:LocalRuleBinding) async throws {
+        let root=FileManager.default.temporaryDirectory.appendingPathComponent("local-next-flow-"+UUID().uuidString)
+        defer {try? FileManager.default.removeItem(at:root)}
+        let claims=Claims(),faults=Faults(),store=try LocalGameStore(root:root,accountKey:String(repeating:"e",count:64),claims:claims,fault:{try faults.call($0)})
+        var controller=LocalGameController(store:store,bundle:bundle,catalogue:catalogue,binding:binding,seed:{0}),origin=controller.context.current()
+        _ = try value(await controller.open(origin:origin),stage:"empty-library-and-setup")
+        let created=try value(await controller.perform(.create(name:"Local Next QA",club:"My Club",country:"England"),careerID:nil,expectedAccountRevision:1,origin:origin),stage:"created-career")
+        let id=created["career"]!["id"]!.string!
+        _ = try value(await controller.inspect(origin:origin,library:true),stage:"healthy-current-library")
+        try check(created["capabilities"]?.object?.count == 15 && created["capabilities"]?["playNextFriendly"] == .bool(false),"actual R4 create caps")
+        _ = try value(await controller.perform(.reviewOffers,careerID:id,expectedAccountRevision:try store.captureCurrent().account.revision,origin:origin),stage:"opening-offers-kept-open")
+        var recoverySource:LocalCareerRecord?,recoverySelection:LocalMatchSelection?
+        for n in 1...4 {
+            print("STEP actual controller friendly \(n)");fflush(stdout)
+            let source=try store.captureCurrent(),record=source.currentRecord!,world=record.world.state
+            let human=Int(world["human_club_key"]!.integer!),formation=world["clubs"]!.array![human]["default_formation"]!.string!
+            if n>1 {
+                _ = try value(await controller.inspect(origin:origin,library:true),stage:"next-\(n)-ready-current-library")
+                let ready=try value(await controller.inspect(origin:origin),stage:"next-\(n)-ready-office")
+                try check(ready["capabilities"]?["playNextFriendly"] == .bool(true) && ready["capabilities"]?["playFirstFriendly"] == .bool(false),"native next capability from actual ready phase")
+            }
+            let advice=try value(await controller.teamAdvice(careerID:id,expectedAccountRevision:source.account.revision,formation:formation,origin:origin),stage:n == 1 ? "native-team-advice" : "next-\(n)-native-team-advice")
+            let selection=try LocalGameAction.selection(advice["selection"]!)
+            if n == 1 {try sourceAdapterControls(advice["selection"]!)}
+            let index=n-5,action:LocalGameAction = n == 1 ? .play(selection:selection,mode:.full) : .playNext(fixtureIndex:index,selection:selection,mode:.full)
+            if n>1 {
+                try check(rejected(await controller.perform(.play(selection:selection,mode:.full),careerID:id,expectedAccountRevision:source.account.revision,origin:origin)),"first action remains first-only")
+                let wrong=index == -1 ? -2 : index+1
+                try check(rejected(await controller.perform(.playNext(fixtureIndex:wrong,selection:selection,mode:.full),careerID:id,expectedAccountRevision:source.account.revision,origin:origin)),"out-of-order source index before reserve")
+                try check(try store.captureCurrent().sameHead(as:source),"invalid next preserves source/head/ledger")
+            }
+            if n == 2 {recoverySource=record;recoverySelection=selection}
+            let played=try value(await controller.perform(action,careerID:id,expectedAccountRevision:source.account.revision,origin:origin),stage:n == 1 ? "full-first-friendly-presentation" : "next-\(n)-full-friendly-presentation")
+            let matched=try store.captureCurrent(),latest=matched.currentRecord!,now=latest.world.state
+            try check(latest.weekly == nil && latest.continuation == .matchPresentation && played["weekly"] == .null,"new match explicitly clears previous weekly")
+            try check(played["presentation"]?["report"]?["fixture_index"] == .integer(Int64(index)) && played["presentation"]?["report"]?["competition_round"] == .integer(Int64(n)),"actual reported bounded index/round")
+            try check(played["presentation"]?["report"]?["competition"] == .string("Pre-season friendly"),"actual source friendly competition")
+            try check((latest.report?["frames"]?.array?.count ?? 0)>100 && latest.compact?["frames"] == nil,"genuine full replay and private compact")
+            try check(latest.compact?["live_management"]?["side"] == .string(n%2 == 1 ? "home" : "away"),"second/fourth human away")
+            try check(Array(now["calendar"]!["friendly_results"]!.array!.prefix(n-1)) == world["calendar"]!["friendly_results"]!.array!,"all prior results retained")
+            try check(Array(now["calendar"]!["friendly_match_reports"]!.array!.prefix(n-1)) == (world["calendar"]!["friendly_match_reports"]?.array ?? []),"all prior report/action identities retained")
+            try check(rejected(await controller.perform(action,careerID:id,expectedAccountRevision:matched.account.revision,origin:origin)),"duplicate match cannot reroll")
+            let weekly=try value(await controller.perform(.weekly,careerID:id,expectedAccountRevision:matched.account.revision,origin:origin),stage:n == 1 ? "weekly-accounts-presentation" : "next-\(n)-weekly-accounts-presentation")
+            try check(weekly["weekly"]?["market_tick"] == .integer(Int64(n)) && weekly["continuation"] == .string("weeklyPresentation"),"separate financial interval once")
+            var state=try store.captureCurrent()
+            try check(rejected(await controller.perform(.weekly,careerID:id,expectedAccountRevision:state.account.revision,origin:origin)),"no duplicate weekly")
+            if n<4 {try check(rejected(await controller.perform(.playNext(fixtureIndex:index+1,selection:selection,mode:.full),careerID:id,expectedAccountRevision:state.account.revision,origin:origin)),"cannot skip explicit weekly acknowledgement")}
+            _ = try value(await controller.perform(.acknowledgeWeekly,careerID:id,expectedAccountRevision:state.account.revision,origin:origin),stage:n == 1 ? "weekly-ack-required-choices" : "next-\(n)-weekly-ack-required-choices")
+            var choices=0
+            while try LocalContinuationRules.requiresChoices(store.captureCurrent().currentRecord!.world) {
+                state=try store.captureCurrent();let w=state.currentRecord!.world,action:LocalGameAction
+                if let key=try LocalSnapshotAssembler.expiredAdultKeys(w).first {action = .releasePlayer(Int(key))}
+                else if let trial=w.state["living"]?["youth"]?["trialists"]?.array?.first(where:{$0["review_pending"] == .bool(true)}) {
+                    let key=trial["trialist_key"]!.string!;action=(trial["trial_matches_remaining"]!.integer!>0) ? .retainTrialist(key) : .releaseTrialist(key)
+                } else {action = .reviewOffers}
+                choices += 1;guard choices<=30 else {throw TestFailure(message:"actual choices did not converge")}
+                _ = try value(await controller.perform(action,careerID:id,expectedAccountRevision:state.account.revision,origin:origin),stage:n == 1 ? "generated-required-choice-\(choices)" : "next-\(n)-required-choice-\(choices)")
+            }
+            state=try store.captureCurrent();try check(state.currentRecord!.continuation == .office,"explicit choices reach Office")
+            if n == 1 {
+                let preserved=state.currentRecord!,revision=state.account.revision
+                controller=LocalGameController(store:store,bundle:bundle,catalogue:catalogue,binding:binding);origin=controller.context.current()
+                _ = try value(await controller.inspect(origin:origin,library:true),stage:"office-restart-current-library")
+                _ = try value(await controller.inspect(origin:origin),stage:"office-free-restart")
+                try check(try store.captureCurrent().account.revision == revision && store.resumeCurrent() == preserved,"normal controller restart free/unchanged")
+                _ = try value(await controller.inspect(origin:origin,library:true),stage:"paid-load-origin-current-library")
+                faults.point = .afterHeadReplace
+                try check(unknown(await controller.load(careerID:id,expectedAccountRevision:revision,origin:origin),stage:"actual-uncertain-paid-load"),"actual uncertain Load reply")
+                _ = try value(await controller.inspect(origin:origin),stage:"post-load-free-reconciliation")
+            }
+            if n == 4 {
+                let done=try store.captureCurrent(),record=done.currentRecord!
+                _ = try value(await controller.perform(.saveCurrent,careerID:id,expectedAccountRevision:done.account.revision,origin:origin),stage:"all-four-current-save")
+                let saved=try store.captureCurrent();controller=LocalGameController(store:store,bundle:bundle,catalogue:catalogue,binding:binding);origin=controller.context.current()
+                _ = try value(await controller.inspect(origin:origin,library:true),stage:"all-four-restart-current-library")
+                let resumed=try value(await controller.inspect(origin:origin),stage:"all-four-free-restart")
+                try check(try store.captureCurrent().sameHead(as:saved) && store.resumeCurrent() == record,"all-four restart preserves source world/report/weekly/continuation")
+                try check(resumed["capabilities"]?["playNextFriendly"] == .bool(false) && resumed["capabilities"]?["playFirstFriendly"] == .bool(false),"fourth closes both match actions; no league activation")
+                try check(rejected(await controller.perform(.playNext(fixtureIndex:-1,selection:selection,mode:.full),careerID:id,expectedAccountRevision:saved.account.revision,origin:origin)),"no fifth/reroll")
+            }
+            let settled=try store.captureCurrent();try check(settled.account.balance == 499 && settled.account.ledger.count == 2,"global test wallet499/one grant/one explicit load")
+            try writeCapture(args,part:"round\(n)");captured.removeAll(keepingCapacity:false)
+            print("PASS actual controller friendly \(n), weekly/ack/\(choices) explicit choices; capture flushed");fflush(stdout)
+        }
+        try await nextPendingControls(args:args,source:recoverySource!,selection:recoverySelection!,bundle:bundle,catalogue:catalogue,binding:binding)
+        print("PASS NativeNextFriendly012 actual controller flow \(count) checks; no installed app/provider acceptance")
+    }
+    static func nextPendingControls(args:[String],source:LocalCareerRecord,selection:LocalMatchSelection,bundle:GameDataBundle,catalogue:LocalCountryCatalogue,binding:LocalRuleBinding) async throws {
+        print("STEP actual new-action original-input recovery on separate native-computed controlled copy");fflush(stdout)
+        let root=FileManager.default.temporaryDirectory.appendingPathComponent("local-next-pending-"+UUID().uuidString)
+        defer{try? FileManager.default.removeItem(at:root)}
+        let claims=Claims(),faults=Faults(),store=try LocalGameStore(root:root,accountKey:String(repeating:"f",count:64),claims:claims,fault:{try faults.call($0)})
+        _ = try store.openAccount()
+        // Test-only seed from the just-computed native Office record; no supplied result is passed to playNext.
+        let setup=try store.preflight(capture:store.captureCurrent(),action:.createCareer,careerID:source.careerID,input:.object(["testOnlyNativeControlledCopy":.bool(true)]),result:source)
+        _ = try store.reservePrepared(setup,authorize:{});try store.stagePrepared(setup,authorize:{});_ = try store.finish(setup.command)
+        let controller=LocalGameController(store:store,bundle:bundle,catalogue:catalogue,binding:binding),origin=controller.context.current()
+        _ = try value(await controller.inspect(origin:origin,library:true),stage:"pending-next-copy-current-library")
+        _ = try value(await controller.inspect(origin:origin),stage:"pending-next-copy-ready-office")
+        let before=try store.captureCurrent()
+        faults.point = .afterCandidateWrite
+        let action=LocalGameAction.playNext(fixtureIndex:-3,selection:selection,mode:.full)
+        try check(unknown(await controller.perform(action,careerID:source.careerID,expectedAccountRevision:before.account.revision,origin:origin),stage:"next-2-actual-staged-outcome-unknown"),"actual new-action stage ambiguity")
+        let pending=try store.captureCurrent(),command=pending.account.pending!
+        try check(command.action == .playNextFriendly && command.input["parameters"]?["fixtureIndex"] == .integer(-3),"original new action/index persisted")
+        try check(command.input["parameters"]?["selection"] == LocalGameAction.selectionJSON(selection),"original selection retained without caller rekey")
+        let library=try value(await controller.inspect(origin:origin),stage:"next-2-original-pending-library")
+        try check(library["pendingAction"]?["action"] == .string("playLocalNextFriendly") && library["pendingAction"]?["canFinish"] == .bool(true),"sanitized new action pending literal")
+        try check(try store.captureCurrent().sameHead(as:pending),"free pending inspection never auto finishes")
+        let incompatible=LocalGameController(store:store,bundle:bundle,catalogue:catalogue,binding:try LocalRuleBinding(ruleManifestSHA256:String(repeating:"c",count:64)))
+        if case .recoveryUnavailable("incompatibleRecovery") = await incompatible.finishPending(expectedAccountRevision:pending.account.revision,origin:incompatible.context.current()) {count += 1} else {throw TestFailure(message:"new pending binding restamped")}
+        try check(try store.captureCurrent().sameHead(as:pending),"incompatible new pending remains exact")
+        let recovered=LocalGameController(store:store,bundle:bundle,catalogue:catalogue,binding:binding),newOrigin=recovered.context.current()
+        _ = try value(await recovered.inspect(origin:newOrigin,library:true),stage:"next-2-restart-original-pending-library")
+        _ = try value(await recovered.finishPending(expectedAccountRevision:pending.account.revision,origin:newOrigin),stage:"next-2-original-pending-recovered-full-report")
+        try check(try store.captureCurrent().currentRecord == pending.stagedRecord && store.pendingWork() == nil,"original staged next result recovered exactly")
+        try check(try store.captureCurrent().account.balance == 500 && store.captureCurrent().account.ledger.count == 1,"separate recovery control never charges or regrants")
+        try writeCapture(args,part:"pending-next");captured.removeAll(keepingCapacity:false)
+    }
+    static func nextFenceControls(args:[String],bundle:GameDataBundle,catalogue:LocalCountryCatalogue,binding:LocalRuleBinding) async throws {
+        print("STEP new-action stale ownership/revision/origin/lease/source-ABA controls");fflush(stdout)
+        let repo=URL(fileURLWithPath:args[5]),oracle=ProcessInfo.processInfo.environment["GAFFER_NEXT_FRIENDLY_ORACLE"] ?? repo.appendingPathComponent("app/apple/LocalNextFriendly012/next-friendly-oracle.json").path
+        let row=try selected(oracle,hash:"a3ff5f6b1a94eafde85ad182c5cc19947cb2b1f624e4db752cc95de6ee8067f1") { root in
+            let cases=root["cases"] as! [[String:Any]],rounds=cases[0]["rounds"] as! [[String:Any]];return rounds[2]
+        }
+        let root=FileManager.default.temporaryDirectory.appendingPathComponent("local-next-fences-"+UUID().uuidString)
+        defer{try? FileManager.default.removeItem(at:root)}
+        let claims=Claims(),store=try LocalGameStore(root:root,accountKey:String(repeating:"d",count:64),claims:claims)
+        _ = try store.openAccount()
+        let id=UUID().uuidString.lowercased(),record=try LocalCareerRecord(careerID:id,name:"Source-backed new-action fence control",world:LocalWorldState(state:row["choices"]!["expected_world"]!),selection:LocalGameAction.selectionJSON(sourceSelectionForNext(row["selection"]!)),report:row["expected_public"],compact:row["expected_compact"],weekly:row["weekly"]!["expected_return"],continuation:.office)
+        try LocalContinuationRules.validate(record);count += 1
+        let otherID=UUID().uuidString.lowercased(),other=try LocalCareerRecord(careerID:otherID,name:"Owned noncurrent fence control",world:record.world,selection:record.selection,report:record.report,compact:record.compact,weekly:record.weekly,continuation:record.continuation)
+        let otherPrepared=try store.preflight(capture:store.captureCurrent(),action:.createCareer,careerID:otherID,input:.object(["testOnlyOwnedOther":.bool(true)]),result:other)
+        _ = try store.reservePrepared(otherPrepared,authorize:{});try store.stagePrepared(otherPrepared,authorize:{});_ = try store.finish(otherPrepared.command)
+        let seed=try store.preflight(capture:store.captureCurrent(),action:.createCareer,careerID:id,input:.object(["testOnlySourceContext":.bool(true)]),result:record)
+        _ = try store.reservePrepared(seed,authorize:{});try store.stagePrepared(seed,authorize:{});_ = try store.finish(seed.command)
+        let controller=LocalGameController(store:store,bundle:bundle,catalogue:catalogue,binding:binding),origin=controller.context.current(),before=try store.captureCurrent(),anchor=claims.value
+        var world=record.world
+        let human=Int(world.state["human_club_key"]!.integer!)
+        let selection=try sourceSelectionForNext(LocalSeasonSelection.selection(world:&world,clubKey:human))
+        let action=LocalGameAction.playNext(fixtureIndex:-1,selection:selection,mode:.full)
+        for wrong in [LocalOrigin(nativeAccountEpoch:"stale-native",viewEpoch:origin.viewEpoch),LocalOrigin(nativeAccountEpoch:origin.nativeAccountEpoch,viewEpoch:"stale-view")] {
+            if case .staleContext = await controller.perform(action,careerID:id,expectedAccountRevision:before.account.revision,origin:wrong) {count += 1} else {throw TestFailure(message:"new action accepted stale originating context")}
+            try check(try store.captureCurrent().sameHead(as:before) && claims.value == anchor,"stale origin leaves exact head/claim")
+        }
+        if case .rejectedBeforeAcceptance("staleRevision") = await controller.perform(action,careerID:id,expectedAccountRevision:before.account.revision-1,origin:origin) {count += 1} else {throw TestFailure(message:"new action accepted stale revision")}
+        try check(before.account.careers.count == 2,"actual owned-other career exists for membership negative")
+        try check(rejected(await controller.perform(action,careerID:otherID,expectedAccountRevision:before.account.revision,origin:origin)),"new action rejects owned noncurrent handle without Load")
+        try check(rejected(await controller.perform(action,careerID:UUID().uuidString.lowercased(),expectedAccountRevision:before.account.revision,origin:origin)),"new action rejects unknown handle")
+        try check(try store.captureCurrent().sameHead(as:before) && claims.value == anchor,"revision/ownership failures exact head/claim unchanged")
+        // Native-computed fourth result: measure real maximum-friendly admission widths, never an expected result replay.
+        let parameters=try action.parameters(seed:nil,offerKeys:[])
+        let computed=try LocalContinuationRules.compute(action:action,source:record,careerID:id,parameters:parameters,factory:LocalWorldFactory(bundle:bundle),catalogue:catalogue)
+        let input=LocalJSONValue.object(["compatibility":binding.json,"parameters":parameters])
+        let prepared=try store.preflight(capture:before,action:.playNextFriendly,careerID:id,input:input,result:computed)
+        // Admission requires an active command; reproduce the original harness setup error explicitly.
+        try throwsError {_ = try controller.context.admit(origin,steps:["reserve"])}
+        try controller.context.begin(origin)
+        let current=controller.context.replaceView()
+        try throwsError {_ = try controller.context.admit(origin,steps:["reserve"])}
+        controller.context.end()
+        try check(try store.captureCurrent().sameHead(as:before) && claims.value == anchor,"new action invalidation before admission leaves exact head/claim")
+        // An issued finite lease may finish after invalidation, only in its original one-use order.
+        let authority=LocalContextAuthority(),leaseOrigin=authority.current()
+        try authority.begin(leaseOrigin)
+        let lease=try authority.admit(leaseOrigin,steps:["reserve","stage","finish"])
+        authority.invalidate()
+        try throwsError {try lease.consume("stage")}
+        try lease.consume("reserve");try lease.consume("stage");try lease.consume("finish")
+        try throwsError {try lease.consume("finish")}
+        authority.end()
+        try check(try store.captureCurrent().sameHead(as:before) && claims.value == anchor,"finite lease ordering controls perform no Store writes")
+        _ = try value(await controller.perform(.saveCurrent,careerID:id,expectedAccountRevision:before.account.revision,origin:current))
+        let advanced=try store.captureCurrent(),advancedClaim=claims.value
+        try check(advanced.currentRecord == record && advanced.account.revision>before.account.revision,"source world bytes identical after genuine head advance")
+        try throwsError {_ = try store.reservePrepared(prepared,authorize:{})}
+        try check(try store.captureCurrent().sameHead(as:advanced) && claims.value == advancedClaim,"new action rejects same-world ABA by exact captured head/revision")
+        let measured=try store.preflight(capture:advanced,action:.playNextFriendly,careerID:id,input:input,result:computed)
+        _ = try store.reservePrepared(measured,authorize:{});try store.stagePrepared(measured,authorize:{})
+        let accountRoot=root.appendingPathComponent(String(repeating:"d",count:64)),candidateBytes=try Data(contentsOf:accountRoot.appendingPathComponent(measured.command.candidateKey+".json")).count
+        let reservedHeadBytes=try Data(contentsOf:accountRoot.appendingPathComponent("account.json")).count,pendingBytes=try measured.command.json.encoded().count
+        _ = try store.finish(measured.command)
+        let finished=try store.captureCurrent(),finishedClaim=claims.value,completionHeadBytes=try Data(contentsOf:accountRoot.appendingPathComponent("account.json")).count
+        try check(finished.currentRecord==computed && finished.account.balance==500 && finished.account.ledger.count==1,"actual fourth candidate/preflight/finish with no debit")
+        print("MEASURE native fourth world=\(try computed.world.state.encoded().count) report=\(try computed.report!.encoded().count) compact=\(try computed.compact!.encoded().count) candidate=\(candidateBytes) pending=\(pendingBytes) reservedHead=\(reservedHeadBytes) completionHead=\(completionHeadBytes)");fflush(stdout)
+        controller.context.invalidate()
+        if case .staleContext = await controller.perform(action,careerID:id,expectedAccountRevision:finished.account.revision,origin:current) {count += 1} else {throw TestFailure(message:"new action accepted revoked native document authority")}
+        try check(try store.captureCurrent().sameHead(as:finished) && claims.value == finishedClaim,"native document revocation leaves exact head/claim")
+        print("PASS NativeNextFriendly012 new-action fence \(count) checks; native-computed fourth admission widths; no installed app or public fixture capture")
+    }
     static func main() async throws {
         let args = CommandLine.arguments
         let bundle = try GameDataBundle(fileURL:URL(fileURLWithPath:args[1])), catalogue = try LocalCountryCatalogue(fileURL:URL(fileURLWithPath:args[2]))
+        if args.contains("--next-fences-only") {
+            try await nextFenceControls(args:args,bundle:bundle,catalogue:catalogue,binding:LocalRuleBinding(ruleManifestSHA256:String(repeating:"b",count:64)))
+            return
+        }
+        if args.contains("--next-flow") {
+            try await nextFlowControls(args:args,bundle:bundle,catalogue:catalogue,binding:LocalRuleBinding(ruleManifestSHA256:String(repeating:"b",count:64)))
+            return
+        }
+        if args.contains("--next-validation-only") {
+            try freshGuardControls(bundle)
+            try await nextValidationControls(bundle:bundle,catalogue:catalogue,binding:LocalRuleBinding(ruleManifestSHA256:String(repeating:"b",count:64)),repo:URL(fileURLWithPath:args[5]))
+            print("PASS LocalNextFriendly012 validation/old-record \(count) checks");return
+        }
         if args.contains("--mapping-setup-only") {
             let binding = try LocalRuleBinding(ruleManifestSHA256:String(repeating:"b",count:64))
             try classificationControls(bundle:bundle,catalogue:catalogue,binding:binding)
@@ -376,7 +678,7 @@ final class Faults {
         _ = try value(await controller.perform(.reviewOffers,careerID:id,expectedAccountRevision:beforeReview.account.revision,origin:origin),stage:"opening-offers-kept-open")
         let original = try store.captureCurrent(), originalWorld = original.currentRecord!.world
         try check(Set(opened.object!.keys).count == 11 && Set(created.object!.keys).count == 17,"joint flat reply key counts")
-        try check(opened["capabilities"]?.object?.count == 7 && created["capabilities"]?.object?.count == 14,"joint exact capability sets")
+        try check(opened["capabilities"]?.object?.count == 7 && created["capabilities"]?.object?.count == 15,"joint exact capability sets")
         let beforeThrow = original.account.revision
         try check(rejected(await controller.perform(.renew(playerKey:0,wage:0,years:0,fee:0),careerID:id,expectedAccountRevision:original.account.revision,origin:origin)),"domain throw before reserve")
         try check(try store.captureCurrent().account.revision == beforeThrow && store.pendingWork() == nil,"no stranded pending")

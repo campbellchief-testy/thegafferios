@@ -1,7 +1,7 @@
 import Foundation
 
 public enum LocalStoredAction: String {
-    case createCareer, playFirstFriendly, processWeekly, renewPlayer, releasePlayer, signTrialist, retainTrialist, releaseTrialist, saveCareer, reviewOffers, acknowledgeWeekly
+    case createCareer, playFirstFriendly, playNextFriendly, processWeekly, renewPlayer, releasePlayer, signTrialist, retainTrialist, releaseTrialist, saveCareer, reviewOffers, acknowledgeWeekly
 }
 public struct LocalCareerReference: Equatable {
     public let careerID: String, blobKey: String, blobHash: String, name: String, clubName: String

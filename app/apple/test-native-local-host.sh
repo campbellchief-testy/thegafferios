@@ -22,8 +22,8 @@ spec=importlib.util.spec_from_file_location('local_rule_builder',script);g=impor
 project=repo/'app/apple/TheGaffer.xcodeproj/project.pbxproj';inputs=repo/'app/apple/LocalRulesInputs.xcfilelist'
 expected=g.generate(repo,inputs,project);actual=(app/'LocalRules-v1.json').read_bytes();assert expected==actual
 manifest=json.loads(actual);selected=g.selected_sources(repo,project)
-assert len(selected)==75 and len(manifest['payload']['sources'])==76
-assert all(p.startswith(('app/apple/LocalGameEngine/','app/apple/LocalController/')) or (p.startswith('app/apple/TheGaffer/Local') and Path(p).name in {'LocalAppleAuthorization.swift','LocalNativeIdentity.swift','LocalNativeConnection.swift','LocalBridgeRequest.swift','LocalGameWebBridge.swift','LocalGameStoragePolicy.swift','LocalRuleManifest.swift','LocalProtectedOpen.c'}) or p=='app/apple/TheGaffer/TheGafferApp.swift' for p in selected)
+assert len(selected)==76 and len(manifest['payload']['sources'])==77
+assert all(p.startswith(('app/apple/LocalGameEngine/','app/apple/LocalController/')) or (p.startswith('app/apple/TheGaffer/Local') and Path(p).name in {'LocalAppleAuthorization.swift','LocalNativeIdentity.swift','LocalNativeConnection.swift','LocalBridgeRequest.swift','LocalGameWebBridge.swift','LocalGameStoragePolicy.swift','LocalRuleManifest.swift','LocalProtectedOpen.c'}) or p in {'app/apple/TheGaffer/TheGafferApp.swift','app/apple/LocalNextFriendly012/LocalNextFriendly.swift'} for p in selected)
 root=(repo/'app/apple/TheGaffer/TheGafferApp.swift').read_text()
 assert root.count('LocalNativeConnection()')==1 and 'markerStore:' not in root
 assert 'guard scenePhase == .active' in root and 'local-development-mode-badge' in root
@@ -60,9 +60,9 @@ if [[ "${1:-}" == --development-identity ]]; then
  SIMCTL_CHILD_GAFFER_LOCAL_SIMULATOR_DEVELOPMENT=1 "$DEVELOPER_DIR/usr/bin/simctl" spawn "$2" "$output/development-identity-tests"
  exit 0
 fi
-if [[ "${1:-}" == --bridge || "${1:-}" == --bridge-mapping || "${1:-}" == --bridge-marker || "${1:-}" == --bridge-bootstrap ]]; then
+if [[ "${1:-}" == --bridge || "${1:-}" == --bridge-mapping || "${1:-}" == --bridge-marker || "${1:-}" == --bridge-bootstrap || "${1:-}" == --bridge-next ]]; then
  [[ "$#" == 1 ]] || exit 2
- core=("$apple_dir"/LocalGameEngine/*.swift "$apple_dir"/LocalGameEngine/{Compatibility,Spatial,FirstFriendly,Projection,LocalStore}/*.swift "$apple_dir"/LocalController/*.swift)
+ core=("$apple_dir"/LocalGameEngine/*.swift "$apple_dir"/LocalGameEngine/{Compatibility,Spatial,FirstFriendly,Projection,LocalStore}/*.swift "$apple_dir"/LocalController/*.swift "$apple_dir/LocalNextFriendly012/LocalNextFriendly.swift")
  host=(); for name in LocalNativeIdentity LocalAppleAuthorization LocalGameStoragePolicy LocalRuleManifest LocalBridgeRequest LocalGameWebBridge LocalNativeConnection; do host+=("$apple_dir/TheGaffer/$name.swift"); done
  "$clang" -c -target arm64-apple-macosx14.0 -isysroot "$sdk" "$apple_dir/TheGaffer/LocalProtectedOpen.c" -o "$output/protected.o"
  "$swift" -swift-version 5 -parse-as-library -sdk "$sdk" -target arm64-apple-macosx14.0 -module-cache-path "$output/module-cache" -import-objc-header "$apple_dir/TheGaffer/LocalProtectedOpen.h" "${core[@]}" "${host[@]}" "$apple_dir/LocalHostTests/LocalBridgeTests.swift" "$output/protected.o" -o "$output/bridge-tests"
@@ -78,11 +78,11 @@ assert set(views)=={'library','snapshot','advice'}
 with open(sys.argv[2],'w') as target:json.dump({'source_sha256':sha,'views':views},target,separators=(',',':'),ensure_ascii=False)
 PY_CAPTURE
  if [[ "$1" == --bridge-bootstrap || "$1" == --bridge ]]; then
-  "$output/bridge-tests" "$apple_dir/LocalGameEngine/Resources/next-world-v1.json" "$apple_dir/LocalGameEngine/Resources/countries-v1.json" "$repo_dir/docs/contracts/local-controller010/joint-bridge-contract.json" "$output/mapping-views.json" export-bootstrap "$output/native-bootstrap.js"
+  "$output/bridge-tests" "$apple_dir/LocalGameEngine/Resources/next-world-v1.json" "$apple_dir/LocalGameEngine/Resources/countries-v1.json" "${GAFFER_LOCAL_BRIDGE_CONTRACT:-$repo_dir/docs/contracts/local-controller010/joint-bridge-contract.json}" "$output/mapping-views.json" export-bootstrap "$output/native-bootstrap.js"
   (cd "$repo_dir/app/client" && GAFFER_NATIVE_INJECTION_SOURCE="$output/native-bootstrap.js" ./node_modules/.bin/vitest run src/platform/localGamePlatform.test.ts -t 'accepts actual generated native bootstrap through actual client guard')
  fi
- mode=all; if [[ "$1" == --bridge-mapping ]]; then mode=mapping; elif [[ "$1" == --bridge-marker ]]; then mode=marker; elif [[ "$1" == --bridge-bootstrap ]]; then mode=bootstrap; fi
- "$output/bridge-tests" "$apple_dir/LocalGameEngine/Resources/next-world-v1.json" "$apple_dir/LocalGameEngine/Resources/countries-v1.json" "$repo_dir/docs/contracts/local-controller010/joint-bridge-contract.json" "$output/mapping-views.json" "$mode"
+ mode=all; if [[ "$1" == --bridge-mapping ]]; then mode=mapping; elif [[ "$1" == --bridge-marker ]]; then mode=marker; elif [[ "$1" == --bridge-bootstrap ]]; then mode=bootstrap; elif [[ "$1" == --bridge-next ]]; then mode=next; fi
+ "$output/bridge-tests" "$apple_dir/LocalGameEngine/Resources/next-world-v1.json" "$apple_dir/LocalGameEngine/Resources/countries-v1.json" "${GAFFER_LOCAL_BRIDGE_CONTRACT:-$repo_dir/docs/contracts/local-controller010/joint-bridge-contract.json}" "$output/mapping-views.json" "$mode"
  for destination in 'iPhoneSimulator arm64-apple-ios17.0-simulator' 'iPhoneOS arm64-apple-ios17.0'; do
   read -r platform target <<< "$destination"
   ios_sdk="$DEVELOPER_DIR/Platforms/$platform.platform/Developer/SDKs/$platform.sdk"
@@ -129,7 +129,7 @@ print('PASS Host011 build-rule generator 8 controls; synthetic build topology, a
 PY
 "$clang" -c -target arm64-apple-macosx14.0 -isysroot "$sdk" "$apple_dir/TheGaffer/LocalProtectedOpen.c" -o "$output/protected.o"
 "$swift" -swift-version 5 -parse-as-library -sdk "$sdk" -target arm64-apple-macosx14.0 -import-objc-header "$apple_dir/TheGaffer/LocalProtectedOpen.h" \
- "$apple_dir"/LocalGameEngine/*.swift "$apple_dir"/LocalGameEngine/{Compatibility,Spatial,FirstFriendly,Projection,LocalStore}/*.swift "$apple_dir"/LocalController/*.swift \
+ "$apple_dir"/LocalGameEngine/*.swift "$apple_dir"/LocalGameEngine/{Compatibility,Spatial,FirstFriendly,Projection,LocalStore}/*.swift "$apple_dir"/LocalController/*.swift "$apple_dir/LocalNextFriendly012/LocalNextFriendly.swift" \
  "$apple_dir/TheGaffer/LocalNativeIdentity.swift" "$apple_dir/TheGaffer/LocalAppleAuthorization.swift" "$apple_dir/TheGaffer/LocalGameStoragePolicy.swift" "$apple_dir/TheGaffer/LocalRuleManifest.swift" \
  "$apple_dir/LocalHostTests/LocalHostPolicyTests.swift" "$output/protected.o" -o "$output/policy-tests"
 "$output/policy-tests" "$output/runtime-manifest.json"
@@ -139,7 +139,7 @@ for destination in 'iPhoneSimulator arm64-apple-ios17.0-simulator' 'iPhoneOS arm
  flags=(); if [[ "$platform" == iPhoneSimulator ]]; then flags=(-D DEBUG); fi
  "$clang" -fsyntax-only -target "$target" -isysroot "$ios_sdk" "$apple_dir/TheGaffer/LocalProtectedOpen.c"
  "$swift" -typecheck -swift-version 5 ${flags[@]+"${flags[@]}"} -sdk "$ios_sdk" -target "$target" -import-objc-header "$apple_dir/TheGaffer/LocalProtectedOpen.h" \
-  "$apple_dir"/LocalGameEngine/*.swift "$apple_dir"/LocalGameEngine/{Compatibility,Spatial,FirstFriendly,Projection,LocalStore}/*.swift "$apple_dir"/LocalController/*.swift \
+  "$apple_dir"/LocalGameEngine/*.swift "$apple_dir"/LocalGameEngine/{Compatibility,Spatial,FirstFriendly,Projection,LocalStore}/*.swift "$apple_dir"/LocalController/*.swift "$apple_dir/LocalNextFriendly012/LocalNextFriendly.swift" \
   "$apple_dir/TheGaffer/LocalNativeIdentity.swift" "$apple_dir/TheGaffer/LocalAppleAuthorization.swift" "$apple_dir/TheGaffer/LocalGameStoragePolicy.swift" "$apple_dir/TheGaffer/LocalRuleManifest.swift"
 done
 printf '%s\n' 'PASS Host011 iOS DEBUG simulator + Release device source/C ABI typechecks; no protection runtime claim'

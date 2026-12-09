@@ -1,6 +1,6 @@
 import Foundation
 
-/// Exact public R3 commands. Native transport binding/epochs are fences, never identity selectors.
+/// Exact public R4 commands. Native transport binding/epochs are fences, never identity selectors.
 struct LocalBridgeRequest {
     let action:String, origin:LocalOrigin?, revision:Int64?, careerID:String?
     let fields:[String:LocalJSONValue]
@@ -11,6 +11,7 @@ struct LocalBridgeRequest {
         "loadLocalCareer":["expectedAccountRevision","ownedCareerID"],
         "localTeamAdvice":["careerID","expectedAccountRevision","formation"],
         "playLocalFirstFriendly":["careerID","expectedAccountRevision","selection","playbackMode"],
+        "playLocalNextFriendly":["careerID","expectedAccountRevision","fixtureIndex","selection","playbackMode"],
         "processLocalWeekly":["careerID","expectedAccountRevision"],"acknowledgeLocalWeekly":["careerID","expectedAccountRevision"],
         "renewLocalExpiredPlayer":["careerID","expectedAccountRevision","selectionKey","weeklyWageMinorUnits","years","signingFeeMinorUnits"],
         "releaseLocalExpiredPlayer":["careerID","expectedAccountRevision","selectionKey"],
@@ -65,9 +66,10 @@ struct LocalBridgeRequest {
             _ = try text("careerName",cap:128,nonblank:true);_ = try option("clubOptionID");_ = try option("countryOptionID")
             if d["customClubName"] != nil { _ = try text("customClubName",cap:128,nonblank:true) }
         case "localTeamAdvice":guard LocalMatchRules.supportedFormations.contains(try text("formation",cap:128)) else {throw LocalHostFailure.invalidRequest}
-        case "playLocalFirstFriendly":
+        case "playLocalFirstFriendly","playLocalNextFriendly":
             guard let value = d["selection"],let mode = d["playbackMode"]?.string,LocalPlaybackMode(rawValue:mode) != nil else {throw LocalHostFailure.invalidRequest}
             _ = try LocalGameAction.selection(value)
+            if action == "playLocalNextFriendly" { guard let index = d["fixtureIndex"]?.integer, [-3,-2,-1].contains(index) else {throw LocalHostFailure.invalidRequest} }
         case "renewLocalExpiredPlayer":
             _ = try Self.integer(d["selectionKey"]);_ = try Self.integer(d["weeklyWageMinorUnits"],minimum:1);_ = try Self.integer(d["signingFeeMinorUnits"])
             guard (1...5).contains(try Self.integer(d["years"],minimum:1)) else {throw LocalHostFailure.invalidRequest}
@@ -93,6 +95,9 @@ struct LocalBridgeRequest {
             let result = try resolver.resolve(clubID:option("clubOptionID"),countryID:option("countryOptionID"),customName:fields["customClubName"]?.string)
             return try .create(name:text("careerName",cap:128,nonblank:true),club:result.club,country:result.country)
         case "playLocalFirstFriendly":return try .play(selection:LocalGameAction.selection(fields["selection"]!),mode:LocalPlaybackMode(rawValue:text("playbackMode",cap:32))!)
+        case "playLocalNextFriendly":
+            guard let index = fields["fixtureIndex"]?.integer, [-3,-2,-1].contains(index) else {throw LocalHostFailure.invalidRequest}
+            return try .playNext(fixtureIndex:Int(index),selection:LocalGameAction.selection(fields["selection"]!),mode:LocalPlaybackMode(rawValue:text("playbackMode",cap:32))!)
         case "processLocalWeekly":return .weekly
         case "acknowledgeLocalWeekly":return .acknowledgeWeekly
         case "renewLocalExpiredPlayer":return try .renew(playerKey:n("selectionKey"),wage:n("weeklyWageMinorUnits"),years:n("years"),fee:n("signingFeeMinorUnits"))

@@ -21,6 +21,7 @@ public struct LocalOrigin: Equatable, Sendable {
 public enum LocalGameAction {
     case create(name:String, club:String, country:String)
     case play(selection:LocalMatchSelection, mode:LocalPlaybackMode)
+    case playNext(fixtureIndex:Int, selection:LocalMatchSelection, mode:LocalPlaybackMode)
     case weekly, acknowledgeWeekly
     case renew(playerKey:Int, wage:Int, years:Int, fee:Int)
     case releasePlayer(Int), signTrialist(String), retainTrialist(String), releaseTrialist(String)
@@ -29,6 +30,7 @@ public enum LocalGameAction {
         switch self {
         case .create: return .createCareer
         case .play: return .playFirstFriendly
+        case .playNext: return .playNextFriendly
         case .weekly: return .processWeekly
         case .acknowledgeWeekly: return .acknowledgeWeekly
         case .renew: return .renewPlayer
@@ -46,6 +48,9 @@ public enum LocalGameAction {
             guard let seed = seed, !name.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty, name.utf8.count <= 128, !club.isEmpty, club.utf8.count <= 4096, !country.isEmpty else { throw LocalControllerFailure.invalidInput }
             return .object(["name":.string(name),"club":.string(club),"country":.string(country),"seed":.integer(seed)])
         case let .play(selection,mode): return .object(["selection":try Self.selectionJSON(selection),"mode":.string(mode.rawValue)])
+        case let .playNext(index,selection,mode):
+            guard [-3,-2,-1].contains(index) else { throw LocalControllerFailure.invalidInput }
+            return .object(["fixtureIndex":.integer(Int64(index)),"selection":try Self.selectionJSON(selection),"mode":.string(mode.rawValue)])
         case let .renew(key,wage,years,fee): return .object(["playerKey":.integer(Int64(key)),"wage":.integer(Int64(wage)),"years":.integer(Int64(years)),"fee":.integer(Int64(fee))])
         case let .releasePlayer(key): return .object(["playerKey":.integer(Int64(key))])
         case let .signTrialist(key), let .retainTrialist(key), let .releaseTrialist(key): return .object(["trialistKey":.string(key)])
@@ -89,6 +94,10 @@ public enum LocalGameAction {
         switch action {
         case .createCareer: try exact(["name","club","country","seed"]); guard d["seed"]?.integer != nil else { throw LocalControllerFailure.invalidInput }; return try .create(name:text("name"),club:text("club"),country:text("country"))
         case .playFirstFriendly: try exact(["selection","mode"]); guard let mode = LocalPlaybackMode(rawValue:try text("mode")) else { throw LocalControllerFailure.invalidInput }; return try .play(selection:selection(d["selection"]!),mode:mode)
+        case .playNextFriendly:
+            try exact(["fixtureIndex","selection","mode"])
+            guard let index = d["fixtureIndex"]?.integer, [-3,-2,-1].contains(index), let mode = LocalPlaybackMode(rawValue:try text("mode")) else { throw LocalControllerFailure.invalidInput }
+            return try .playNext(fixtureIndex:Int(index),selection:selection(d["selection"]!),mode:mode)
         case .renewPlayer: try exact(["playerKey","wage","years","fee"]); return try .renew(playerKey:int("playerKey"),wage:int("wage"),years:int("years"),fee:int("fee"))
         case .releasePlayer: try exact(["playerKey"]); return try .releasePlayer(int("playerKey"))
         case .signTrialist,.retainTrialist,.releaseTrialist: try exact(["trialistKey"]); let k = try text("trialistKey"); return action == .signTrialist ? .signTrialist(k) : action == .retainTrialist ? .retainTrialist(k) : .releaseTrialist(k)
