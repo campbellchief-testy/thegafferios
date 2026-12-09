@@ -1,125 +1,176 @@
 import SwiftUI
 import WebKit
-import UniformTypeIdentifiers
+import AuthenticationServices
 
-@main
-struct TheGafferApp: App {
-    var body: some Scene {
-        WindowGroup { NativeGameRoot() }
-    }
+@main @MainActor
+struct TheGafferApp:App {
+    // One identity/scene/marker authority for the whole app, not one per WindowGroup child.
+    @StateObject private var connection = LocalNativeConnection()
+    var body:some Scene {WindowGroup {LocalGameRoot(connection:connection)}}
 }
 
-private struct NativeGameRoot: View {
-    @StateObject private var connection = NativeConnection()
+@MainActor private final class LocalWindowAnchor:ObservableObject {
+    weak var window:ASPresentationAnchor?
+    @Published var attached = false
+    func update(_ window:ASPresentationAnchor?) {self.window = window;attached = window != nil}
+}
+
+@MainActor private struct LocalGameRoot:View {
+    @ObservedObject var connection:LocalNativeConnection
+    @StateObject private var anchor = LocalWindowAnchor()
+    @State private var scene = UUID()
+    @State private var showAccount = false
     @Environment(\.scenePhase) private var scenePhase
-    var body: some View {
-        VStack(spacing: 0) {
+    #if os(iOS)
+    @State private var protectedAvailable = UIApplication.shared.isProtectedDataAvailable
+    #else
+    private let protectedAvailable = true
+    #endif
+    private var platformAvailable:Bool {
+        #if os(iOS)
+        return true
+        #else
+        return false // Native Complete-protection policy is deliberately not claimed by this Mac app.
+        #endif
+    }
+    private var ownsScene:Bool {connection.ownerScene == scene}
+    var body:some View {
+        #if os(iOS)
+        content
+            .onReceive(NotificationCenter.default.publisher(for:UIApplication.protectedDataWillBecomeUnavailableNotification)) { _ in
+                protectedAvailable = false;if ownsScene {connection.suspend()}
+            }
+            .onReceive(NotificationCenter.default.publisher(for:UIApplication.protectedDataDidBecomeAvailableNotification)) { _ in
+                protectedAvailable = true;if scenePhase == .active {activate()}
+            }
+        #else
+        content
+        #endif
+    }
+    private var content:some View {
+        VStack(spacing:0) {
             HStack {
-                Text("The Gaffer · preview").font(.caption)
+                Text("The Gaffer · on device").font(.caption)
                 Spacer()
-                Button("Account") { connection.showPanel = true }
+                if ownsScene {Button("Account"){showAccount = true}.accessibilityIdentifier("local-native-account")}
             }.padding(8)
-            if let label = connection.fixtureLabel { Text(label).font(.caption.bold()).foregroundStyle(.orange).padding(4).accessibilityIdentifier("native-fixture-badge") }
-            GameWebView(connection: connection).id(connection.revision)
-        }
-        .sheet(isPresented: $connection.showPanel) { NativeConnectionPanel(connection: connection) }
-        .onChange(of: scenePhase) { _, phase in
-            switch phase {
-            case .active: connection.sceneChanged(.active)
-            case .inactive: connection.sceneChanged(.inactive)
-            case .background: connection.sceneChanged(.background)
-            @unknown default: connection.sceneChanged(.lost)
+            if let badge = connection.badge {
+                Text(badge).font(.caption.bold()).foregroundStyle(.orange).frame(maxWidth:.infinity).padding(6)
+                    .accessibilityIdentifier("local-development-mode-badge")
+            }
+            if !platformAvailable {nativeMessage("This on-device build currently needs an iPhone or iPad.")}
+            else if !protectedAvailable {nativeMessage("Unlock your device to access saved careers.")}
+            else if !ownsScene {
+                VStack(spacing:16) {
+                    Text("This career is open in another window.")
+                    if connection.ownerScene == nil {Button("Open here"){activate()}}
+                }.frame(maxWidth:.infinity,maxHeight:.infinity).padding()
+            } else if let web = connection.webView,connection.phase == .ready {
+                LocalHostedGame(view:web).id(ObjectIdentifier(web))
+            } else {
+                VStack(spacing:16) {
+                    if connection.phase == .working {ProgressView("Opening local profile…")}
+                    else {Text(message).multilineTextAlignment(.center);accountControls}
+                }.frame(maxWidth:.infinity,maxHeight:.infinity).padding(24)
             }
         }
-        .onDisappear { connection.sceneChanged(.lost) }
-    }
-}
-
-// Bundled assets only; this handler never proxies a remote URL.
-private final class BundledGame: NSObject, WKURLSchemeHandler {
-    func webView(_ webView: WKWebView, start urlSchemeTask: WKURLSchemeTask) {
-        guard let requestURL = urlSchemeTask.request.url,
-              requestURL.host == "app",
-              let root = Bundle.main.resourceURL?.appendingPathComponent("Web").resolvingSymlinksInPath() else {
-            urlSchemeTask.didFailWithError(URLError(.badURL))
-            return
+        .background(Color.black).foregroundStyle(.green).preferredColorScheme(.dark)
+        .background(LocalAnchorReceiver(anchor:anchor).frame(width:0,height:0))
+        .sheet(isPresented:$showAccount) {
+            VStack(spacing:20) {
+                Text("On-device profile").font(.headline)
+                Text("Careers and load credits stay on this device.").multilineTextAlignment(.center)
+                if let badge = connection.badge {
+                    Text(badge).font(.caption.bold()).foregroundStyle(.orange)
+                    Text("This development identity does not use Apple authorization. Simulator storage does not prove device protection.").font(.footnote).multilineTextAlignment(.center)
+                }
+                accountControls
+                Button("Close"){showAccount = false}
+            }.padding(24).frame(minWidth:280).preferredColorScheme(.dark)
         }
-        let relativePath = requestURL.path == "/" ? "index.html" : String(requestURL.path.dropFirst())
-        let file = root.appendingPathComponent(relativePath).standardizedFileURL.resolvingSymlinksInPath()
-        guard file.path.hasPrefix(root.path + "/") else {
-            urlSchemeTask.didFailWithError(URLError(.noPermissionsToReadFile))
-            return
+        .onAppear {activate()}
+        .onDisappear {showAccount = false;anchor.update(nil);connection.releaseScene(scene)}
+        .onChange(of:scenePhase) { _,phase in
+            guard ownsScene || connection.ownerScene == nil else {return}
+            switch phase {
+            case .active:activate()
+            case .inactive:if !connection.isAuthorizing {connection.suspend()}
+            case .background:connection.suspend();showAccount = false
+            @unknown default:connection.suspend()
+            }
         }
-        do {
-            let data = try Data(contentsOf: file)
-            let mime = UTType(filenameExtension: file.pathExtension)?.preferredMIMEType ?? "application/octet-stream"
-            urlSchemeTask.didReceive(URLResponse(url: requestURL, mimeType: mime, expectedContentLength: data.count, textEncodingName: "utf-8"))
-            urlSchemeTask.didReceive(data)
-            urlSchemeTask.didFinish()
-        } catch {
-            urlSchemeTask.didFailWithError(error)
+        .onChange(of:connection.phase) { _,phase in if phase == .signedOut {showAccount = false} }
+        .transaction{$0.animation = nil}
+    }
+    private func nativeMessage(_ text:String)->some View {Text(text).frame(maxWidth:.infinity,maxHeight:.infinity).multilineTextAlignment(.center).padding()}
+    private var message:String {
+        switch connection.phase {
+        case .signedOut:return "Sign in to use your on-device careers. New profiles start with 500 local load credits."
+        case .working:return "Opening local profile…"
+        case .ready:return "Your local career is ready."
+        case let .unavailable(code):
+            switch code {
+            case "protectedDataUnavailable":return "Unlock your device, then refresh your saved account."
+            case "claimUnavailable","uninitializedStore":return "The device’s saved profile could not be verified."
+            case "corruptStore":return "Saved career data could not be read safely."
+            case "recoveryFailed","persistenceUnknown":return "The last local change needs a safe check."
+            default:return "The local game is unavailable."
+            }
         }
     }
-
-    func webView(_ webView: WKWebView, stop urlSchemeTask: WKURLSchemeTask) {}
-}
-
-@MainActor
-private func makeGameWebView(connection: NativeConnection, bridge: ReadOnlyWebBridge) -> WKWebView {
-    let configuration = WKWebViewConfiguration()
-    configuration.websiteDataStore = .nonPersistent()
-    configuration.preferences.javaScriptCanOpenWindowsAutomatically = false
-    configuration.setURLSchemeHandler(BundledGame(), forURLScheme: "gaffer")
-    configuration.userContentController.addScriptMessageHandler(bridge, contentWorld: .page, name: ReadOnlyWebBridge.handler)
-    configuration.userContentController.addUserScript(bridge.injection)
-    let view = WKWebView(frame: .zero, configuration: configuration)
-    #if DEBUG
-    view.isInspectable = true
-    #endif
-    bridge.view = view
-    view.navigationDelegate = bridge
-    view.uiDelegate = bridge
-    view.load(URLRequest(url: URL(string: "gaffer://app/index.html")!))
-    return view
-}
-
-@MainActor
-private final class WebCoordinator {
-    let bridge: ReadOnlyWebBridge?
-    var revision = 0
-    init(connection: NativeConnection) { bridge = try? ReadOnlyWebBridge(connection: connection); revision = connection.revision }
-    func update(_ view: WKWebView, connection: NativeConnection) {
-        guard revision != connection.revision else { return }
-        revision = connection.revision
-        view.reload()
+    @ViewBuilder private var accountControls:some View {
+        if connection.phase == .working {ProgressView("Checking local profile…")}
+        else if connection.needsSignOutRepair {
+            Button("Complete sign-out"){connection.signOut(scene:scene)}.accessibilityIdentifier("local-complete-signout")
+        } else {
+            if connection.canRefreshLocalRead {
+                Button("Refresh saved account"){Task {await connection.refreshLocalRead(scene:scene)}}.accessibilityIdentifier("local-refresh-saved-account")
+            }
+            if connection.phase == .ready || connection.canRefreshLocalRead {
+                Button("Sign out"){connection.signOut(scene:scene)}.accessibilityIdentifier("local-native-signout")
+            }
+            if connection.canSignIn {
+                if connection.badge != nil {
+                    Button("Continue with development identity") {
+                        if let window = anchor.window {connection.signIn(anchor:window,scene:scene)}
+                    }.disabled(!anchor.attached).accessibilityIdentifier("local-development-signin")
+                } else {
+                    LocalAppleSignInButton {window in connection.signIn(anchor:window,scene:scene)}.frame(width:240,height:44)
+                        .accessibilityIdentifier("local-official-apple-signin")
+                }
+            }
+        }
     }
-    func dismantle(_ view: WKWebView) {
-        bridge?.invalidateView()
-        view.stopLoading()
-        view.configuration.userContentController.removeScriptMessageHandler(forName: ReadOnlyWebBridge.handler, contentWorld: .page)
-        view.navigationDelegate = nil; view.uiDelegate = nil
+    private func activate() {
+        guard scenePhase == .active,platformAvailable,protectedAvailable else {return}
+        connection.sceneActive(scene)
     }
 }
+
 #if os(macOS)
-private struct GameWebView: NSViewRepresentable {
-    @ObservedObject var connection: NativeConnection
-    func makeCoordinator() -> WebCoordinator { WebCoordinator(connection: connection) }
-    func makeNSView(context: Context) -> WKWebView {
-        guard let bridge = context.coordinator.bridge else { return WKWebView() }
-        return makeGameWebView(connection: connection, bridge: bridge)
-    }
-    func updateNSView(_ view: WKWebView, context: Context) { context.coordinator.update(view, connection: connection) }
-    static func dismantleNSView(_ view: WKWebView, coordinator: WebCoordinator) { coordinator.dismantle(view) }
+@MainActor private struct LocalHostedGame:NSViewRepresentable {
+    let view:WKWebView
+    func makeNSView(context:Context)->WKWebView {view.underPageBackgroundColor = .black;return view}
+    func updateNSView(_ view:WKWebView,context:Context) {}
+    static func dismantleNSView(_ view:WKWebView,coordinator:()) {view.stopLoading()}
+}
+@MainActor private struct LocalAnchorReceiver:NSViewRepresentable {
+    @ObservedObject var anchor:LocalWindowAnchor
+    func makeNSView(context:Context)->AnchorView {let v = AnchorView();v.report = {[weak anchor] window in DispatchQueue.main.async{anchor?.update(window)}};return v}
+    func updateNSView(_ view:AnchorView,context:Context) {}
+    final class AnchorView:NSView {var report:((NSWindow?)->Void)?;override func viewDidMoveToWindow(){super.viewDidMoveToWindow();report?(window)}}
 }
 #else
-private struct GameWebView: UIViewRepresentable {
-    @ObservedObject var connection: NativeConnection
-    func makeCoordinator() -> WebCoordinator { WebCoordinator(connection: connection) }
-    func makeUIView(context: Context) -> WKWebView {
-        guard let bridge = context.coordinator.bridge else { return WKWebView() }
-        return makeGameWebView(connection: connection, bridge: bridge)
-    }
-    func updateUIView(_ view: WKWebView, context: Context) { context.coordinator.update(view, connection: connection) }
-    static func dismantleUIView(_ view: WKWebView, coordinator: WebCoordinator) { coordinator.dismantle(view) }
+@MainActor private struct LocalHostedGame:UIViewRepresentable {
+    let view:WKWebView
+    func makeUIView(context:Context)->WKWebView {view.isOpaque = false;view.backgroundColor = .black;view.scrollView.backgroundColor = .black;view.underPageBackgroundColor = .black;return view}
+    func updateUIView(_ view:WKWebView,context:Context) {}
+    static func dismantleUIView(_ view:WKWebView,coordinator:()) {view.stopLoading()}
+}
+@MainActor private struct LocalAnchorReceiver:UIViewRepresentable {
+    @ObservedObject var anchor:LocalWindowAnchor
+    func makeUIView(context:Context)->AnchorView {let v = AnchorView();v.report = {[weak anchor] window in DispatchQueue.main.async{anchor?.update(window)}};return v}
+    func updateUIView(_ view:AnchorView,context:Context) {}
+    final class AnchorView:UIView {var report:((UIWindow?)->Void)?;override func didMoveToWindow(){super.didMoveToWindow();report?(window)}}
 }
 #endif

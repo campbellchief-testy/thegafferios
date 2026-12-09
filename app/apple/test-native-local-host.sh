@@ -8,6 +8,48 @@ clang="$DEVELOPER_DIR/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
 sdk="$DEVELOPER_DIR/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk"
 output="$(mktemp -d "${TMPDIR:-/tmp}/gaffer-local-host.XXXXXX")"
 trap 'rm -rf "$output"' EXIT
+# Read-only composed artifact audit; no install, launch or game/account IO.
+if [[ "${1:-}" == --composition ]]; then
+ [[ "$#" == 2 ]] || exit 2
+ python3 - "$repo_dir" "$2" <<'PY_COMPOSITION'
+from pathlib import Path
+import json,hashlib,importlib.util,subprocess,sys,plistlib
+sys.dont_write_bytecode=True
+repo=Path(sys.argv[1]).resolve();app=Path(sys.argv[2]).resolve()
+assert app.name=='TheGaffer.app' and app.is_dir()
+script=repo/'app/tools/generate_local_rule_manifest.py'
+spec=importlib.util.spec_from_file_location('local_rule_builder',script);g=importlib.util.module_from_spec(spec);spec.loader.exec_module(g)
+project=repo/'app/apple/TheGaffer.xcodeproj/project.pbxproj';inputs=repo/'app/apple/LocalRulesInputs.xcfilelist'
+expected=g.generate(repo,inputs,project);actual=(app/'LocalRules-v1.json').read_bytes();assert expected==actual
+manifest=json.loads(actual);selected=g.selected_sources(repo,project)
+assert len(selected)==75 and len(manifest['payload']['sources'])==76
+assert all(p.startswith(('app/apple/LocalGameEngine/','app/apple/LocalController/')) or (p.startswith('app/apple/TheGaffer/Local') and Path(p).name in {'LocalAppleAuthorization.swift','LocalNativeIdentity.swift','LocalNativeConnection.swift','LocalBridgeRequest.swift','LocalGameWebBridge.swift','LocalGameStoragePolicy.swift','LocalRuleManifest.swift','LocalProtectedOpen.c'}) or p=='app/apple/TheGaffer/TheGafferApp.swift' for p in selected)
+root=(repo/'app/apple/TheGaffer/TheGafferApp.swift').read_text()
+assert root.count('LocalNativeConnection()')==1 and 'markerStore:' not in root
+assert 'guard scenePhase == .active' in root and 'local-development-mode-badge' in root
+assert 'does not use Apple authorization' in root and 'does not prove device protection' in root
+assert all(x not in root for x in ['SessionBroker(', 'ReadOnlyWebBridge(', 'SignedAppleSimulatorFixture(', 'http://', 'https://'])
+bridge=(repo/'app/apple/TheGaffer/LocalGameWebBridge.swift').read_text();assert "connect-src 'none'" in bridge and "url.scheme == \"gaffer\"" in bridge
+objects=json.loads(subprocess.check_output(['plutil','-convert','json','-o','-',str(project)]))['objects']
+target=next(v for v in objects.values() if v.get('isa')=='PBXNativeTarget' and v.get('name')=='TheGaffer')
+phases=[objects[k] for k in target['buildPhases']]
+assert phases[0]['isa']=='PBXShellScriptBuildPhase' and 'rm -f' in phases[0]['shellScript'] and 'prepare-apple.sh' in phases[0]['shellScript']
+assert phases[-1]['isa']=='PBXShellScriptBuildPhase' and 'generate_local_rule_manifest.py' in phases[-1]['shellScript']
+assert next(i for i,p in enumerate(phases) if p['isa']=='PBXResourcesBuildPhase')<len(phases)-1
+for configuration in objects[target['buildConfigurationList']]['buildConfigurations']:
+ settings=objects[configuration]['buildSettings'];assert settings['SWIFT_OBJC_BRIDGING_HEADER']=='TheGaffer/LocalProtectedOpen.h' and settings['CODE_SIGN_ENTITLEMENTS']=='TheGaffer/TheGaffer.entitlements'
+for name,(path,sha) in g.RESOURCES.items():assert hashlib.sha256((app/Path(path).name).read_bytes()).hexdigest()==sha
+files=lambda root:{p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(root.rglob('*')) if p.is_file()}
+web=files(app/'Web');assert web and web==files(repo/'app/apple/Web')==files(repo/'app/client/dist')
+info=plistlib.loads((app/'Info.plist').read_bytes());assert info['CFBundleIdentifier']=='uk.co.thegafferfootballgame.preview' and info['CFBundleExecutable']=='TheGaffer'
+assert info['DTPlatformName']=='iphonesimulator'
+launcher=app/info['CFBundleExecutable'];assert 'Mach-O' in subprocess.check_output(['/usr/bin/file','-b',str(launcher)],text=True)
+native={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [launcher,*sorted(app.glob('*.dylib'))]}
+assert 'TheGaffer.debug.dylib' in native
+print(json.dumps({'result':'PASS','compiled_local_sources':len(selected),'source_header_pins':len(manifest['payload']['sources']),'resources':manifest['payload']['resources'],'rule_manifest_sha256':hashlib.sha256(actual).hexdigest(),'rule_binding':manifest['sha256'],'web_file_count':len(web),'web_sha256':web,'native_sha256':native,'info_sha256':hashlib.sha256((app/'Info.plist').read_bytes()).hexdigest(),'limits':'Unsigned build/source/bundle audit only; no install/WK/Apple/Keychain/phone protection/runtime proof'},indent=2))
+PY_COMPOSITION
+ exit 0
+fi
 # Pure guarded policy test only: no app install/relaunch or account/provider/store IO.
 if [[ "${1:-}" == --development-identity ]]; then
  [[ "$#" == 2 && "$2" =~ ^[A-Fa-f0-9-]{36}$ ]] || exit 2

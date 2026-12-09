@@ -1,4 +1,25 @@
-# Local native host011 — identity/storage/rules checkpoint
+# Local native app host011
+
+The selected app target now uses the actual local Swift engine/controller/store and direct `gafferLocal` bridge. The app owns one default Keychain-backed coordinator and one active game scene. Historical network implementation files remain preserved but are not selected by the target. Gameplay, save/load and load-credit allocation have no service fallback.
+
+The current iOS Simulator candidate built from reviewed frontend sources (92 modules), all75 selected native production sources, two pinned game resources and a complete bundled rule identity. The first target build passed; source review then added an active-scene entry guard and explicit native development-mode explanation, and the corrected target rebuilt successfully. These are unsigned build/source/bundle checks, not installed WebKit, Apple, Keychain, phone protection or offline-device acceptance.
+
+Reproduce the unsigned target build from the repository root with a verified physical dependency tree matching `app/client/package-lock.json`:
+
+```sh
+DEVELOPER_DIR=/path/to/Xcode.app/Contents/Developer xcodebuild \
+  -project app/apple/TheGaffer.xcodeproj -scheme TheGaffer -configuration Debug \
+  -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+  -derivedDataPath /tmp/gaffer-local-host-build CODE_SIGNING_ALLOWED=NO build
+bash app/apple/test-native-local-host.sh --composition \
+  /tmp/gaffer-local-host-build/Build/Products/Debug-iphonesimulator/TheGaffer.app
+```
+
+The prebuild step removes stale generated/packaged rule manifests before the existing local TypeScript/Vite preparation. No dependency install or registry request is part of the build. Resources copy before the always-run manifest generator validates the actual target source closure and writes its immutable runtime identity before signing. Build script sandboxing is disabled only to allow these explicit development source/dependency reads; no phone runtime protection fallback is added. The simulator bundle's frontend files must equal both the prepared Web folder and Vite output, while resources and manifest match current source hashes. Native launcher/debug dylib hashes are recorded separately.
+
+Official Apple identity is the default. The fixed, explicit DEBUG simulator development identity always carries its native badge and explanation; it does not prove Apple authorization or device protection. Native read repair is free/original-account-only; an uncertain tombstone blocks new sign-in. Named save slots, purchases, cross-device/reinstall policy and physical-device protection remain outside this checkpoint. The Mac app explicitly presents an unavailable-platform panel; CLI POSIX tests do not establish Mac app storage support. No install or launch is authorized by a build pass alone: paired source/resource auditing and the coordinated runtime window come first, preserving historical journals and services.
+
+## Earlier source checkpoints
 
 Unwired first source slice at accepted local core4af946c. Independent official ASAuthorization provider (no remote challenge/code/token exchange), fixed namespace and native per-profile persistent WebKit store identity, device-only current marker and serialized ticket/readback worker. Later app-owned coordinator must enforce the approved exclusive signout barrier/single scene/document; this source checkpoint does not instantiate a production root.
 
