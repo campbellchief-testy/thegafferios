@@ -1,0 +1,38 @@
+=== execution.log ===
+PASS actual30/Web21/paired18+20/184source/76+77/52physical/rules/generated5/botharchXMLDER/strict26seal/recorded173preservation; directcurrentrootpending
+
+=== strict.log ===
+<paired-app>: valid on disk
+<paired-app>: satisfies its Designated Requirement
+
+=== directory.log ===
+Executable=<paired-app>/TheGaffer
+Identifier=uk.co.thegafferfootballgame.preview
+Format=app bundle with Mach-O universal (x86_64 arm64)
+CodeDirectory v=20400 size=444 flags=0x2(adhoc) hashes=3+7 location=embedded
+VersionPlatform=7
+VersionMin=1114112
+VersionSDK=1769472
+Hash type=sha256 size=32
+CandidateCDHash sha256=3b6643126a57e3de13359dbe5cacab8e82c08828
+CandidateCDHashFull sha256=3b6643126a57e3de13359dbe5cacab8e82c088284204bb712d8bd8de2e81a581
+Hash choices=sha256
+CMSDigest=3b6643126a57e3de13359dbe5cacab8e82c088284204bb712d8bd8de2e81a581
+CMSDigestType=2
+Executable Segment base=0
+Executable Segment limit=16384
+Executable Segment flags=0x1
+Page size=16384
+CDHash=3b6643126a57e3de13359dbe5cacab8e82c08828
+Signature=adhoc
+Info.plist entries=24
+TeamIdentifier=not set
+Sealed Resources version=2 rules=10 files=26
+Internal requirements count=0 size=12
+
+=== ordinary-entitlements.log ===
+[Dict]
+Executable=<paired-app>/TheGaffer
+
+=== Subsequent direct current preservation ===
+PASS complete173Support=157historical+16local/Docs0/ownPrefs0/stableaccount-headhash revision28/balance499/grant1/load1/careers2/noPending. No Keychain query or contents claim.

@@ -1,0 +1,19 @@
+# Independent paired Friendly012 signed artifact audit
+
+PASS for frozen artifact `5fcbfc3927e39cdc164f02edf94c948d074c8ba19111a5b70174d327e86b096e`, author actual Xcode build97007 exit0 from paired commit `e80049452e4a54c5e923e714fa8a0ed52f3cbf1a`. QA performed read-only source, binary/signature and file-preservation checks; no rebuild, test, app install/launch/UI/lifecycle or profile mutation occurred.
+
+Actual30 bundle files match every frozen hash/size. Native18 and corrected client20 are physically exact and match the committed tree;184 build inputs and52 physical installed package metadata/lock version/resolved/integrity pins match. Both actual SwiftFileLists contain75 selected Swift sources and both C objects exist, agreeing with selected76-source/77-header closure. Source control is clean at the paired commit.
+
+RuleManifest SHA256 is37b037368cd168f4d583ec31346de94c1949c492eedae1f078c056c5cd890648, with independently recomputed binding499fda7dcc9957f2a826b10da0a3d1c1a90615af10271f1cc00589e05226f421. All selected source/header pins match the independently reviewed native closure. Game resources, Info and PkgInfo remain exact installed-baseline510c4 candidate. Prior retained510 bundle is unchanged.
+
+All21 Web files match the independently built client dist, actor dist, prepared Web and actual bundle. Total Web bytes4,423,773 are measured, not capped by an invented4MB limit. No R4 raw capture/index/producer-marker or e2e payload is included. This is the ordinary production asset bundle, not the266MB controlled capture corpus.
+
+All5 actual generated entitlement/xcent/DER files match their pins. Direct Mach-O parsing verifies launcher and preview XML/DER sections for arm64 and x86_64 are byte-identical to generated simulator files; debug library has neither. Actual build/link provenance establishes Xcode signing and base injection enabled, identity `-`, no manual Team/profile/entitlement override. Strict deep verification exits0 and all26 sealed resource hashes match. Ordinary entitlement dictionary is empty while simulator sections contain Xcode FAKETEAMID plus existing Apple Sign In Default metadata; neither is a real Apple Team/provider/device acceptance claim. Relinked raw instruction equality was not required.
+
+Recorded pre/post manifests match, and QA directly rehashed the current entire173 support files, comprising157 historical and16 local, plus Documents0 and app-owned preference files0. Filename sets, SHA256, sizes and stat-before/after stability match. Exact account-head bytes bind prior safe metadata revision28,499 credits,one grant,one load,two careers,no pending; QA did not decode account/provider contents. Prior installed510 comparison is explicit. No Keychain query or byte/content/protection assertion follows from filesystem hashes.
+
+An initial fresh-preservation dictionary comparison included extra inventory metadata fields; comparing the actual digest/size fields plus independent read stability passed without source/file/build changes. Owner's earlier evidence-writer/set and unsupported4MB audit assumptions are retained as metadata-only history, not production failures. Root still requires a fresh final preinstall baseline and explicit GO; this artifact clearance does not authorize actions or accept actual WK/screens/restart.
+
+Separately, independent6138 native validation metadata was corrected to92 checks from its unchanged raw log. Developer69033 validation86 and37526 flow86 remain unchanged. Original incorrect metadata is preserved, raw logs are byte-identical and no runtime/source/build rerun occurred. The corrected native QA3 is a separate packet.
+
+Adjacent JSON records exact source/assets/binary hashes, generated sections, safe preservation counts and raw evidence hashes. Portable displays alias private paths and strip trailing horizontal whitespace only; raw logs remain exact. No account/container paths or actual profile IDs are published.
