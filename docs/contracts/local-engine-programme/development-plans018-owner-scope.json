@@ -1,0 +1,50 @@
+{
+  "status": "EXACT_SIX_NEW_SOURCE_ONLY_DIRECTION_OWNER_ACTIVATION_AFTER_CURRENT_GATES",
+  "newPaths": [
+    "app/apple/LocalDevelopmentPlans018/LocalPlayerDevelopmentPlans.swift",
+    "app/apple/LocalDevelopmentPlans018/PlayerDevelopmentPlanTests.swift",
+    "app/apple/LocalDevelopmentPlans018/README.md",
+    "app/apple/LocalDevelopmentPlans018/capture-player-development-plans.php",
+    "app/apple/LocalDevelopmentPlans018/player-development-plans-oracle.json",
+    "app/apple/test-native-local-development-plans.sh"
+  ],
+  "existingProductionEdits": [],
+  "phpRevision": "3bb0dc5576841afe3cd68cf4910514b552dc1c67",
+  "phpRulePins": {
+    "web/backend/app/Domain/Football/PlayerDevelopmentPlans.php": "c4cbe584a725c228f9ad366501219358703426c56abbf29d5676739f26d7b5a7",
+    "web/backend/app/Domain/Football/Position.php": "8d48907bd7c379c37fa915f37fece98855698b9382bf506dedeeec2073601444"
+  },
+  "phpBoundaryInspectionPins": {
+    "web/backend/app/Infrastructure/Persistence/SnapshotCodec.php": "7a2caa705e848f9a62ea4e74d66dd456af69d81dff34660d64ca89ae25d53d99",
+    "web/backend/app/Application/Careers/PlayMatchService.php": "b064866477ec315bfcefd90a79d5d4a8e75a584b5bbe809166e8d8bd3501ccd3",
+    "web/backend/app/Application/Careers/LiveMatchManagementService.php": "45ee5abd6560d340b27761cdcd75cef79b4a7da73a6479efa1ae725c18e48832",
+    "web/backend/app/Application/Careers/LivingCareerService.php": "1b3085615b2fd9b254b0f6c973fc1a4bb43948fdf1b6a47fb9679f088649580a"
+  },
+  "nativeInspectionReusePins": {
+    "app/apple/LocalGameEngine/Projection/LocalLivingViews.swift": "a31150d137b7f9d83aaf52450f6295591e91a22aebf6818841b244ae8e564add",
+    "app/apple/LocalGameEngine/Projection/LocalPublicViews.swift": "b1a52942da5615c6ea58171057109c9efc9cfd9882e223c9ad65ec5ccbbe0ba7",
+    "app/apple/LocalGameEngine/LocalWorldPlayers.swift": "36b053272d4549bb70744cd85ea21a67da49a8fcbbed9f065a4e83357d568831",
+    "app/apple/LocalGameEngine/LocalWorldState.swift": "723934b1358293e1eeaadbc50836bc1e066e20ae86e50dd84dc72413ea5b3207",
+    "app/apple/LocalGameEngine/LocalJSONValue.swift": "6f642abb1a5713064163c798821cb39da1a4ac303eac793b5a37847148eef7e5"
+  },
+  "acceptedInput": {
+    "path": "app/apple/LocalCompetitiveRecord013/competitive-record-oracle.json",
+    "sha256": "1d0a88feec1e14347be4a76bce83f084ee43a3e81daad935e3462a0345a5e111",
+    "caseIDs": [
+      "actual-home",
+      "actual-away"
+    ],
+    "use": "Only full input.world/input.result and genuine generator/result/preworld provenance; expected_record outputs not used as development outputs; no new simulation"
+  },
+  "discovery": "set/recordMatch/recordSubstitution absent. Development view exists PRIVATE in selected LocalLivingViews24\u201335 behind full Living ensure/projection; not standalone raw-order API. New raw standalone view overlaps exact field mapping but cannot reuse that private normalized function without selected refactor; explicitly disclosed, future consolidation separate.",
+  "orderValue": "LocalPlayerDevelopmentPlanState { world:LocalWorldState, planOrder:[String] }; constructor validates exact plan keyset/unique order, absent/null/empty =>[]. No inference; fresh set appends new key, existing update retains index, keep final100 with original key order.",
+  "APIs": [
+    "set(state:LocalPlayerDevelopmentPlanState,playerKey:Int,role:String,minutesGoal:Int) throws -> LocalPlayerDevelopmentPlanState",
+    "recordMatch(state:LocalPlayerDevelopmentPlanState,result:LocalJSONValue,fixtureIndex:Int) throws -> LocalPlayerDevelopmentPlanState",
+    "recordSubstitution(state:LocalPlayerDevelopmentPlanState,fixtureIndex:Int,season:Int,minute:Int,duration:Int,outgoing:Int,incoming:Int) throws -> LocalPlayerDevelopmentPlanState",
+    "view(state:LocalPlayerDevelopmentPlanState) throws -> LocalJSONValue"
+  ],
+  "noRNG": "No random generator or development/ability growth reached; Position enum only domain transitive. Reuse accepted LocalWorldPlayers.positions exact role list, canonical world/value codecs; freeze actual compile dependencies, not declaration counts.",
+  "productionExclusion": "No selected list/project/header/Rule identity/controller/frontend/SQLite/file store/import/profile changes. DM freezes current clean actor/base/current protected closure; S2 priority; code activation after current source/parityQA gates.",
+  "oracleGates": "Full actual source pre/post+return/error; declared patches/raw planOrder/actual codec reopen orders and source retention boundary. Fresh independent replay then Swift/parity/negative/QA. Complete100MB/case16MiB caps, no clipping. Concrete casecounts/compile+capture closure and pins must freeze before runtime."
+}
