@@ -1,0 +1,14 @@
+=== INDEPENDENT NATIVE UNIT74403 / EXIT0 ===
+command: bash app/apple/test-native-local-match-narrative.sh
+started: 2026-12-09T20:59:55.621059+00:00
+ended: 2026-12-09T21:00:08.175196+00:00
+STDOUT:
+PASS 166 native match-narrative unit checks; measured PHP parity PENDING explicit user approval
+
+STDERR:
+
+=== DEVELOPER NATIVE UNIT55404 / EXIT0 (separate authorship) ===
+STDOUT:
+PASS 166 native match-narrative unit checks; measured PHP parity PENDING explicit user approval
+
+STDERR:
