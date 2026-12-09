@@ -6,7 +6,7 @@ Current delivery priority: complete all lower-level gameplay rules and typed nat
 
 The delivery manager freezes exact ownership and integrates completed source/parity/independent-QA commits. Significant native storage and interface changes require Architect review. New frontend capability expansion is held until programme gates pass; preserve safely completed code and the current verification harness.
 
-**Current execution:** SQLite S2 save/credit-ledger validation and European015 ties/stages/qualification parity are committed with independent QA. PlayerDevelopmentPlans018 source and independent PHP/Swift QA are committed. CPUCompetition020 source authoring is active; SQLite S3 remains read-only design preparation. Backend/native local APIs precede final frontend contracts. The installed harness is parked; remaining native-screen journeys are deferred. [Current bounded core status](local-backend-api-status.md) separates accepted slices from active validation and future gates.
+**Current execution:** SQLite S2 save/credit-ledger validation and European015 ties/stages/qualification parity are committed with independent QA. PlayerDevelopmentPlans018 source and independent PHP/Swift QA are committed. CPUCompetition020 independent default full Swift parity is active after committed PHP source/replay; SQLite S3 remains read-only design preparation. Backend/native local APIs precede final frontend contracts. The installed harness is parked; remaining native-screen journeys are deferred. [Current bounded core status](local-backend-api-status.md) separates accepted slices from active validation and future gates.
 
 ## Current architecture — DEC-014 local Swift
 

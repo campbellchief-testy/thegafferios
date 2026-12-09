@@ -1,6 +1,6 @@
 {
   "status": "Bounded backend/API progress snapshot, not full-game completion score",
-  "baseline_main": "15364e20206fc3430a3b26f905c33767a472b574",
+  "baseline_main": "ed2e866651202b107c6c14124242601ad4d14337",
   "priority": [
     "Complete active CPUCompetition020 backend PHP-to-Swift parity and independent QA",
     "Next reviewed backend dependency: full AI-manager assessment closure",
@@ -82,7 +82,7 @@
     },
     {
       "id": "cpuCompetition020",
-      "state": "source_authoring_no_domain_runtime_yet",
+      "state": "independent_default_full_Swift_QA_active_not_yet_accepted",
       "owner": "backend/domain developer",
       "actor": "gaffer-localcpu020",
       "branch": "delivery/local-cpucompetition020-pure",
@@ -90,7 +90,13 @@
       "new_paths": 7,
       "protected_inputs": 538,
       "owner_manifest_sha256": "291239596e56d847afdf15a2816d1204c04a7c9160d270f0c206985e0320b1c0",
-      "scope": "Managed-cutoff and unmanaged league CPU day value APIs; preserve different selection/fitness/winner/cup/order semantics. Complete authored capture conformance and all runtime/independent QA gates remain open."
+      "scope": "Two CPU day APIs. PHP12scenarios/17anchors, actual complete-world oracle; developer13+focused5-minus1overlap=17unique across retained attempts, not one clean full final run. Independent full default suite required.",
+      "commits": [
+        "622c2a6d6a9d8610a9ceeca6e6c925bbdd0e5699",
+        "37064bf21bd0fbcba4c591c5adcd718170168719"
+      ],
+      "final_source_manifest_sha256": "2812711b4e10132a8570801e8fb2b07213c8fbe16c5daf4f56c9c49b548feb58",
+      "independent_session": 12181
     }
   ],
   "limits": [
@@ -98,8 +104,8 @@
     "Current app remains the tested legacy file-store harness; no SQLite adoption, live migration, frontend expansion or new installed competition capability follows.",
     "Full lower-level families, CPU/season orchestration, copied migration, durability/protection/device and final frontend acceptance remain open."
   ],
-  "updated_utc": "2026-12-09T19:25:48.038533+00:00",
-  "current_execution": "DevelopmentPlans018 source/independent QA committed; CPUCompetition020 source authoring active; no domain runtime started; frontend and current app remain frozen.",
+  "updated_utc": "2026-12-09T20:12:11.773230+00:00",
+  "current_execution": "CPUCompetition020 final source approved, independent default full Swift12/17 active; PHP source and independent replay committed. Frontend/current app and SQLite adoption remain deferred.",
   "sqliteS3_preparation": {
     "state": "read_only_design_proposal_no_code_or_runtime_GO",
     "design_sha256": "ab6899856d63e309affc4123ff6b2dfd2e05cb3e8300a8f493a636ec344497b1",
@@ -108,6 +114,7 @@
   "next_leaf_preparation": {
     "id": "aiManagerAssessment021",
     "state": "read_only_proposal_no_implementation_or_runtime_GO",
-    "scope": "Complete AI assessment including vacancies/dismissal/news/approaches; human after-match narrative/finance remains a separate closure."
+    "scope": "Complete AI assessment including vacancies/dismissal/news/approaches; human after-match narrative/finance remains a separate closure.",
+    "proposal": "../contracts/local-engine-programme/ai-manager-assessment021-source-plan.json"
   }
 }
