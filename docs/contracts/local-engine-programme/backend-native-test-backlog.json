@@ -21,12 +21,31 @@
     },
     {
       "id": "seasonRuntime028",
+      "production_written": true,
+      "compile_checked": true,
+      "tests_ported": false,
+      "tests_executed": false,
+      "debt": "Full annual records and season complete/rollover native behavior and composition; develop test source only in later test-port phase.",
+      "production_commit": "cde18d2e156269e16d15fd5b8b86595e17f23b52",
+      "compile_note": "optional48-source production typecheck only; no test executable/runtime"
+    },
+    {
+      "id": "economyCommands029",
       "production_written": "in progress",
       "compile_checked": false,
       "tests_ported": false,
       "tests_executed": false,
-      "debt": "Full annual records and season complete/rollover native behavior and composition; develop test source only in later test-port phase."
+      "test_phase": "source porting after backend implementation completion; no unit execution now"
+    },
+    {
+      "id": "livingAnnual030",
+      "production_written": "in progress",
+      "compile_checked": false,
+      "tests_ported": false,
+      "tests_executed": false,
+      "test_phase": "source porting after backend implementation completion; no unit execution now"
     }
   ],
-  "PHP_parity": "separate explicit user approval only after backend OR frontend, no automatic start or frontend blocker"
+  "PHP_parity": "separate explicit user approval only after backend OR frontend, no automatic start or frontend blocker",
+  "historical_source_identity_note": "Old AI77/Human145/Narrative166 unit results retain exact old source context. Later selected/helper/amended sources do not inherit those executed outcomes."
 }
