@@ -1,6 +1,6 @@
 {
   "status": "Bounded backend/API progress snapshot, not full-game completion score",
-  "baseline_main": "151315d0d425f6b876edbc628df9983114bf8be5",
+  "baseline_main": "a9ae338224e4bfcf711da1569d66888fabb82330",
   "priority": [
     "SQLite S2 semantic save/credit-ledger validation",
     "European015 ties/stages/qualification parity",
@@ -39,27 +39,37 @@
     },
     {
       "id": "sqliteS2",
-      "state": "developer_final_frozen_independent_QA_pending",
+      "state": "integrated_unselected_semantic_backend_and_independent_QA",
       "owner": "iOS/Swift developer",
-      "scope": "9 allowed/85 protected; developer BASIC104/access/normalProbe/SDK and differential477/faults107/wallet507/bounds18/head-limit4 passed; mode counts overlap, independent QA pending",
+      "scope": "Corrected nine-path semantic backend; independent affected S1 72/S2 BASIC 114 plus 36 saved-row cases/104 assertions passed. Earlier 1169-check full trace remains pre-correction evidence; no live adoption or migration.",
       "design_commit": "e426f914c799785716e33f2117fc0eefc22abb5e",
-      "developer_manifest_sha256": "93b5ca0fd83ad7e18a5810e6c53c52dda16e9cb721400244ad5a70ea05fc00de"
+      "developer_manifest_sha256": "de6ad61b29fd10fd497137c580100efc5473ffb2ceca0eefec172ba15c1ec159",
+      "commits": [
+        "0ebb0685719fe3888a6652c2b82e12b9764f318f",
+        "a1685b46e5070e1a4e385273530f2013c984d71f"
+      ]
     },
     {
       "id": "european015",
-      "state": "source_only_corrected_six_files_oracle_absent",
+      "state": "PHP_oracle_and_independent_PHP_QA_committed_Swift_parity_active",
       "owner": "backend/domain developer",
-      "scope": "Explicit ordered European value, full scheduler+reached qualification; first actual PHP capture/Swift parity/QA pending"
+      "scope": "Explicit ordered European scheduler and qualification; actual PHP oracle/replay passed. Swift suite is executing after a retained test-only compiler syntax correction; no Swift acceptance yet.",
+      "commits": [
+        "ea1a9860755e4cbaebe85b4832ab82d1115e4864",
+        "a9ae338224e4bfcf711da1569d66888fabb82330"
+      ]
     },
     {
       "id": "developmentPlans018",
       "state": "read_only_next_scope_no_implementation",
-      "scope": "Mutation trio absent, selected private development view already exists; standalone raw-order API scoped, activation behind current gates"
+      "scope": "Mutation trio absent, selected private development view already exists; standalone raw-order API scoped, activation behind current gates",
+      "design_commit": "9026547c93fd956661708d4240e80115a4598c8f"
     }
   ],
   "limits": [
     "No overall percentage is derived from this bounded slice list or static declaration counts.",
     "Current app remains the tested legacy file-store harness; no SQLite adoption, live migration, frontend expansion or new installed competition capability follows.",
     "Full lower-level families, CPU/season orchestration, copied migration, durability/protection/device and final frontend acceptance remain open."
-  ]
+  ],
+  "updated_utc": "2026-12-09T17:53:57.919864+00:00"
 }
