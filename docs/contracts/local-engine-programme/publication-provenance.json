@@ -1,0 +1,60 @@
+{
+  "status": "Documentation-only user-priority amendment; no runtime acceptance",
+  "architect_manifest_sha256": "7f45d82506e1e4c035dc5456503e72568e695725226bf4e566c23b2c33855f34",
+  "governing_instructions_sha256": "45b37f554adb8b42536449b9c68ebe7d3b3a8662f875b0e84dcfe96ab944c6c7",
+  "source_artifacts": [
+    {
+      "target": "docs/contracts/local-engine-programme/full-local-api-and-sqlite-programme.md",
+      "source_sha256": "363620b48e937360c50c141f7c223c2a713b9c6f759abdc951f79f868a3d31a1"
+    },
+    {
+      "target": "docs/contracts/local-engine-programme/full-local-api-port-inventory.json",
+      "source_sha256": "12d1a0edb5bf9add68b7d6338765d40a6d20f2cf8ec77706cd51a8a426c97303"
+    },
+    {
+      "target": "docs/contracts/local-engine-programme/sqlite-native-persistence-priority.md",
+      "source_sha256": "0068eff0c02be41b9602fcccd249cdba288a95cdc331e3cf80089c36ba51c568"
+    },
+    {
+      "target": "docs/contracts/local-engine-programme/sqlite-native-design-source-pins.json",
+      "source_sha256": "37e775bcfa6fc38612b1a35f257866027c0b1415017b0cc4dcafb85b4ccf57c6"
+    },
+    {
+      "target": "docs/contracts/local-engine-programme/competition-domain-port-plan.md",
+      "source_sha256": "5f470f5b3855c06f8332343f1ab10ba2d4126a38bbe5977fbb086df2468e7210"
+    },
+    {
+      "target": "docs/contracts/local-engine-programme/competition-domain-port-source-inventory.json",
+      "source_sha256": "0356b84f86955b5ac715380d1f6040d62bde50f488a342a459f8f427ff511032"
+    },
+    {
+      "target": "docs/contracts/local-engine-programme/sqlite-s1-owner-scope.json",
+      "source_sha256": "a47edf395571c65320876e0241b4f0c81c4eb06d644f2a5acf1cdff8f033de87"
+    },
+    {
+      "target": "docs/contracts/local-engine-programme/sqlite-s1-owner-verdict.md",
+      "source_sha256": "c718cdeb84515260ea66c207aa880408de49c79765b22ee5ce1d07ba34772e45"
+    }
+  ],
+  "publication_transforms": [
+    {
+      "target": "docs/contracts/local-engine-programme/sqlite-native-design-source-pins.json",
+      "absolute_root_alias": "<ios-repository>"
+    },
+    {
+      "target": "docs/contracts/local-engine-programme/sqlite-native-design-source-pins.json",
+      "absolute_root_alias": "<selected-xcode-developer>"
+    },
+    {
+      "target": "docs/contracts/local-engine-programme/competition-domain-port-source-inventory.json",
+      "absolute_root_alias": "<immutable-php-oracle-root>"
+    },
+    {
+      "target": "docs/contracts/local-engine-programme/sqlite-s1-owner-scope.json",
+      "absolute_root_alias": "<attached-sqlite-s1-checkout>"
+    }
+  ],
+  "transform_policy": "Only machine-specific checkout/SDK root strings were aliased in new JSON; no source/resource digest or gameplay/producer fields changed. Five existing governing docs receive reviewed priority text.",
+  "superseded_packet": "Competition-only e763b003 packet held and superseded before publication; original source bytes retained in workspace.",
+  "implementation_boundary": "Current selected engine, store, profiles, rules, frontend and installed artifact unchanged. Root sole unselected S1 owner, runtime subject to DM window; no live migration or SQLite acceptance claimed."
+}

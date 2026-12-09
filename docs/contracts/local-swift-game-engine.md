@@ -2,6 +2,10 @@
 
 Status: explicit product-owner architecture correction, 8 December 2026. This decision supersedes the earlier Laravel-authoritative packaging choice and every conflicting authored plan or agent instruction. The immutable reference snapshot and existing prototype observations remain historical evidence.
 
+## Current engine, API and SQLite delivery priority
+
+Current delivery priority: complete all lower-level gameplay rules and typed native in-process Swift APIs, including on-device SQLite persistence, before final frontend contracts and frontend expansion. The competition roadmap is one part of this full programme. Preserve the installed harness and finish in-flight012 QA only; safely continue already owned pure013/014 work. SQLite is the selected design direction, not an already implemented native store or permission to rewrite/reset/import a live profile. Current file/CAS and Keychain guarantees remain authoritative until independently verified native SQLite semantics, copied migration, durability/protection and explicit later adoption gates pass. No custom account/gameplay/sync server or HTTP local API is permitted. Root owns actual UI/lifecycle. See [Full engine/API and SQLite programme](local-engine-programme/full-local-api-and-sqlite-programme.md).
+
 ## Required runtime boundary
 
 DEC-015 adds [Architect design authority and the Apple-only external boundary](native-architecture-governance.md). All production game data and its database/persistent store reside on-device.

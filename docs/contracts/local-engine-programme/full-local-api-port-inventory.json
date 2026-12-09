@@ -1,0 +1,3336 @@
+{
+  "status": "READONLY_FULL_LOWER_API_DISCOVERY_NOT_COMPLETION_PROOF",
+  "phpRevision": "3bb0dc5576841afe3cd68cf4910514b552dc1c67",
+  "families": {
+    "footballDomain": {
+      "web/backend/app/Domain/Football/ChairmanContribution.php": {
+        "sha256": "e54fea1d11662586fe4571b473838063de9999f22976deac94f0a98e83fdcbed",
+        "publicMethods": [
+          {
+            "line": 8,
+            "declaration": "public static function ensure(array &$world): void"
+          },
+          {
+            "line": 24,
+            "declaration": "public static function review(array &$world): int"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/ChairmanProfile.php": {
+        "sha256": "136318d586b5bc3d34bad7b1812c5a7e5f251eb195699ccf0bd3ee9b1eff8fbc",
+        "publicMethods": [
+          {
+            "line": 27,
+            "declaration": "public static function forClub("
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/ClubColourResolver.php": {
+        "sha256": "4ea745dd31c919d62cc036eae1d0212761e701f7cb5f59078ca490d98d64a1da",
+        "publicMethods": [
+          {
+            "line": 1122,
+            "declaration": "public function forClub(string $sourceName): array"
+          },
+          {
+            "line": 1157,
+            "declaration": "public function forMatch(array $home, array $away, ?string $homeSourceName = null, ?string $awaySourceName = null): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/ClubCountry.php": {
+        "sha256": "74b7b027d59369055ee970f4b9762c418a7146cfea73cb40e2d9ad41607a8828",
+        "publicMethods": [
+          {
+            "line": 10,
+            "declaration": "public static function resolve(string $storedCountry, array $squad): string"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/ClubDecisionIntent.php": {
+        "sha256": "252afda444b1025c35ff32c0d92d9eeaf6f431bc1e2f465cd9f882efd4a42275",
+        "publicMethods": [
+          {
+            "line": 11,
+            "declaration": "public function canonicalize(int $account, int $career, string $match, array $input): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/ClubDecisionProjection.php": {
+        "sha256": "7b6441cfa30aff32c812c7be1c74d0d462d8dbcc9facfe8705700e63ddd8aef9",
+        "publicMethods": [
+          {
+            "line": 12,
+            "declaration": "public function pendingTarget(array $world, array $canonical): array"
+          },
+          {
+            "line": 45,
+            "declaration": "public function project(array $before, array $after, array $canonical): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/ClubFinancialPackage.php": {
+        "sha256": "477bf4e2ab625e0a9e2ec90ef8a7de6b3e8959095bfc8a0bf179eb9a590c8819",
+        "publicMethods": [
+          {
+            "line": 14,
+            "declaration": "public static function forClub(array $world, int $clubKey): array"
+          },
+          {
+            "line": 59,
+            "declaration": "public static function transferBudget(string $division, int $rank, int $divisionSize, ?int $overallRank = null, ?int $overallSize = null): int"
+          },
+          {
+            "line": 97,
+            "declaration": "public static function openingTransferBudget("
+          },
+          {
+            "line": 116,
+            "declaration": "public static function initialDivisionRank(array $clubs, int $clubKey, string $division): int"
+          },
+          {
+            "line": 131,
+            "declaration": "public static function initialOverallRank(array $clubs, int $clubKey): int"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/ClubOverdraft.php": {
+        "sha256": "b785a2a11e4d7a213db52b909aad63a95a5d64ff016f64a7d1e52653c8a436d9",
+        "publicMethods": [
+          {
+            "line": 12,
+            "declaration": "public static function limitForClub(array $world, int $clubKey): int"
+          },
+          {
+            "line": 40,
+            "declaration": "public static function interestCharge(int $cashMinorUnits): int"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/ClubRecords.php": {
+        "sha256": "6fd1c23d14bd038f4d06287cd6323ac3942ce7d5a541ffdf3fbd9d9903ff534f",
+        "publicMethods": [
+          {
+            "line": 8,
+            "declaration": "public function ensure(array &$world): void"
+          },
+          {
+            "line": 27,
+            "declaration": "public function recordSeason(array &$world): void"
+          },
+          {
+            "line": 131,
+            "declaration": "public function recordMatch(array &$world, int $homeClubKey, int $awayClubKey, int $homeGoals, int $awayGoals): void"
+          },
+          {
+            "line": 139,
+            "declaration": "public function recordCupWinner(array &$world, string $competition, int $clubKey): void"
+          },
+          {
+            "line": 152,
+            "declaration": "public function recordLeagueWinner(array &$world, string $division, int $clubKey): void"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/ClubReputation.php": {
+        "sha256": "6ffbd40e0f402f6a4220dcf8404b2d22fa7cc773621e192b4c4c8dc8e9d2057c",
+        "publicMethods": [
+          {
+            "line": 21,
+            "declaration": "public static function initial(string $sourceName, string $division, int $divisionRank, int $strength): self"
+          },
+          {
+            "line": 61,
+            "declaration": "public static function fromRating(int $rating): self"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/CommandResult.php": {
+        "sha256": "19b1b52b81a15a81a8b5b1e81e6b1b25422228ce5d03ac5a3ebed5b02226e557",
+        "publicMethods": [
+          {
+            "line": 10,
+            "declaration": "public function __construct(public array $state, public array $events) {}"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/ComputerTransferMarket.php": {
+        "sha256": "f6b4621c502e71ed3eadde8f46f18deaaf2279b6d0be1816677974af4b7c896e",
+        "publicMethods": [
+          {
+            "line": 7,
+            "declaration": "public function __construct(private readonly TransferDestination $destinations) {}"
+          },
+          {
+            "line": 13,
+            "declaration": "public function process(array &$world): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/ContractClock.php": {
+        "sha256": "8d416e7e82957a89454689c5222ecfc1ee494f2b0c535a67c197cebf29fa6551",
+        "publicMethods": [
+          {
+            "line": 10,
+            "declaration": "public static function ensure(array &$world): void"
+          },
+          {
+            "line": 33,
+            "declaration": "public static function advance(array &$world): int"
+          },
+          {
+            "line": 42,
+            "declaration": "public static function current(array $world): int"
+          },
+          {
+            "line": 48,
+            "declaration": "public static function expiryAfterYears(array $world, int $years): int"
+          },
+          {
+            "line": 57,
+            "declaration": "public static function gamesRemaining(array $world, array $player): int"
+          },
+          {
+            "line": 66,
+            "declaration": "public static function isExpired(array $world, array $player): bool"
+          },
+          {
+            "line": 71,
+            "declaration": "public static function legacySeasonExpiryTick(int $season, int $playerKey): int"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/CountryCatalog.php": {
+        "sha256": "beae980ec160ce749da61fa4e09d79807c09189c013f4857996d8357250b9af5",
+        "publicMethods": [
+          {
+            "line": 10,
+            "declaration": "public function all(): array"
+          },
+          {
+            "line": 36,
+            "declaration": "public function playableNames(): array"
+          },
+          {
+            "line": 44,
+            "declaration": "public function namesForCodes(array $codes): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/CupScheduler.php": {
+        "sha256": "abaaa63d45d634bd2dfe97e1942fb5378e5efb1b52f39f7150a508ef4d156b68",
+        "publicMethods": [
+          {
+            "line": 12,
+            "declaration": "public function __construct(private readonly ClubRecords $records) {}"
+          },
+          {
+            "line": 15,
+            "declaration": "public function ensureInitialDraws(array &$world): void"
+          },
+          {
+            "line": 49,
+            "declaration": "public function refreshEntryRounds(array &$world): void"
+          },
+          {
+            "line": 176,
+            "declaration": "public function advanceCompletedRounds(array &$world): void"
+          },
+          {
+            "line": 210,
+            "declaration": "public function isFinal(array $fixture): bool"
+          },
+          {
+            "line": 224,
+            "declaration": "public function isWatchableFinal(array $fixture): bool"
+          },
+          {
+            "line": 236,
+            "declaration": "public function reservedRounds(array $world, string $competition): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/DomainEvent.php": {
+        "sha256": "631d3ff4c800d270f2b391fae232b70e5160ffbf6921ac700613907dfb150423",
+        "publicMethods": [
+          {
+            "line": 8,
+            "declaration": "public function __construct(public string $name, public array $payload) {}"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/EuropeanCompetitionScheduler.php": {
+        "sha256": "e2205f20ebe99ad556fa6434516eba667ab6dbcd5f3360661c374df66bac740d",
+        "publicMethods": [
+          {
+            "line": 28,
+            "declaration": "public function initialize(array &$world): void"
+          },
+          {
+            "line": 54,
+            "declaration": "public function qualificationFields(array $world, ?int $season = null): array"
+          },
+          {
+            "line": 90,
+            "declaration": "public function prepareNextSeason(array &$world): void"
+          },
+          {
+            "line": 96,
+            "declaration": "public function advanceCompletedStages(array &$world): void"
+          },
+          {
+            "line": 144,
+            "declaration": "public function isEuropeanFixture(array $fixture): bool"
+          },
+          {
+            "line": 153,
+            "declaration": "public function decidingLegContext(array $world, array $fixture): ?array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/FormationRoles.php": {
+        "sha256": "69376ffefde50c8fb9d6fce60429b9cc85c6f98e36c9d7d160a544392d68a037",
+        "publicMethods": [
+          {
+            "line": 16,
+            "declaration": "public static function for(string $formation): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/HumanSquad.php": {
+        "sha256": "fce0c6d55f8d90e9feffea06896d0096e7f1ba937299af15ba540397ab816668",
+        "publicMethods": [
+          {
+            "line": 16,
+            "declaration": "public static function isReserve(array $player): bool"
+          },
+          {
+            "line": 25,
+            "declaration": "public static function counts(array $world, ?int $clubKey = null): array"
+          },
+          {
+            "line": 46,
+            "declaration": "public static function statusForNewSigning(array $world): string"
+          },
+          {
+            "line": 57,
+            "declaration": "public static function move(array &$world, int $playerKey, string $status): void"
+          },
+          {
+            "line": 87,
+            "declaration": "public static function restoreMainSquad(array &$world, int $clubKey): void"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/IncomingTransferInterest.php": {
+        "sha256": "09abc0fe6b49ae8aa165bc5ffc2b5f49eb887fd4d2af5e705e211b8bfabe6ed3",
+        "publicMethods": [
+          {
+            "line": 23,
+            "declaration": "public function __construct(private readonly TransferDestination $destinations) {}"
+          },
+          {
+            "line": 29,
+            "declaration": "public function generate(array &$world): ?array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/InternationalDuty.php": {
+        "sha256": "2a333bab3c7d0b17b4d310a75a374787d1271982126a4afc706a3a2e806fa127",
+        "publicMethods": [
+          {
+            "line": 10,
+            "declaration": "public function isWindow(array $fixture): bool"
+          },
+          {
+            "line": 24,
+            "declaration": "public function playerKeysForFixture(array $world, int $fixtureIndex): array"
+          },
+          {
+            "line": 74,
+            "declaration": "public function isCalledUp(array $world, int $playerKey): bool"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Journeyman.php": {
+        "sha256": "7604097ed09819bfa892647823de43a0714b3d62ddd88233bfe8f42a8307401c",
+        "publicMethods": [
+          {
+            "line": 13,
+            "declaration": "public static function is(array $player): bool"
+          },
+          {
+            "line": 21,
+            "declaration": "public static function shouldEmerge(array $players, int $roll): bool"
+          },
+          {
+            "line": 35,
+            "declaration": "public static function apply(array $player, int $variant): array"
+          },
+          {
+            "line": 54,
+            "declaration": "public static function signatureAttribute(array $player): string"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/LeagueTableRanking.php": {
+        "sha256": "a83ce50c651d7d993a8b294409535a964a5c33c8ba1696b70a5dfee44a04df6f",
+        "publicMethods": [
+          {
+            "line": 11,
+            "declaration": "public static function orderedClubKeys(array $clubKeys, array $tables): array"
+          },
+          {
+            "line": 26,
+            "declaration": "public static function assignRanks(array &$tables, array $divisions): void"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/LineupValidator.php": {
+        "sha256": "4a657d646319b7fb91b4e33f38afba3d08414ccba27a39ce399ce922a0943574",
+        "publicMethods": [
+          {
+            "line": 7,
+            "declaration": "public function __construct(private readonly InternationalDuty $internationalDuty) {}"
+          },
+          {
+            "line": 14,
+            "declaration": "public function validate(array $world, int $clubKey, array $starting, array $bench, string $formation): void"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/LivingCareerEngine.php": {
+        "sha256": "133975d561ae83bc030224a6fd812192bb133783a0c682e4d0152f9efbb3642f",
+        "publicMethods": [
+          {
+            "line": 18,
+            "declaration": "public function __construct("
+          },
+          {
+            "line": 24,
+            "declaration": "public function ensure(array &$world): void"
+          },
+          {
+            "line": 299,
+            "declaration": "public function assessAiManagerAfterMatchday(array &$world, string $date, ?int $preferredClubKey = null): void"
+          },
+          {
+            "line": 374,
+            "declaration": "public function assessAfterMatch(array &$world, ?int $matchWeek = null): ?array"
+          },
+          {
+            "line": 536,
+            "declaration": "public function advanceSeason(array &$world): void"
+          },
+          {
+            "line": 758,
+            "declaration": "public static function retiresThisSeason(array $player): bool"
+          },
+          {
+            "line": 765,
+            "declaration": "public function processExpiredContracts(array &$world): void"
+          },
+          {
+            "line": 1042,
+            "declaration": "public function managerPressureReport(array $world): array"
+          },
+          {
+            "line": 1121,
+            "declaration": "public function signTrialist(array &$world, string $trialistKey): void"
+          },
+          {
+            "line": 1163,
+            "declaration": "public function addTrialist(array &$world, string $position, int $trialMatches): void"
+          },
+          {
+            "line": 1206,
+            "declaration": "public function advanceTrialistsAfterMatch(array &$world): void"
+          },
+          {
+            "line": 1221,
+            "declaration": "public function retainTrialist(array &$world, string $trialistKey): void"
+          },
+          {
+            "line": 1235,
+            "declaration": "public function releaseTrialist(array &$world, string $trialistKey): void"
+          },
+          {
+            "line": 1246,
+            "declaration": "public function requestStadium(array &$world, int $capacity): void"
+          },
+          {
+            "line": 1264,
+            "declaration": "public function acknowledgeAppointment(array &$world, string $appointmentId): void"
+          },
+          {
+            "line": 1279,
+            "declaration": "public function setJobInterest(array &$world, bool $consideringMoves): void"
+          },
+          {
+            "line": 1286,
+            "declaration": "public function applyForJob(array &$world, string $clubName): void"
+          },
+          {
+            "line": 1322,
+            "declaration": "public function respondToJobOffer(array &$world, string $offerId, bool $accept): void"
+          },
+          {
+            "line": 1346,
+            "declaration": "public function respondToApproach(array &$world, string $approachIdentifier, bool $accept): void"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/ManagerProfile.php": {
+        "sha256": "91ee24ed370564613ff6af132ef3ed0ceec9e3b16672b932b2be0cc477e2d8c3",
+        "publicMethods": [
+          {
+            "line": 65,
+            "declaration": "public static function employed(array $club, int $index, int $baseSeed): array"
+          },
+          {
+            "line": 81,
+            "declaration": "public static function unemployed(int $index, int $baseSeed, string $reputation, string $country = 'England'): array"
+          },
+          {
+            "line": 95,
+            "declaration": "public static function targetAbility(string $reputation): int"
+          },
+          {
+            "line": 109,
+            "declaration": "public static function generatedName(int $index, int $baseSeed, string $country = 'England'): string"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/ActionSelector.php": {
+        "sha256": "e2be68d6f52321c4f2047866080dbe386f10b2e4613d257a339e6455fec59ed6",
+        "publicMethods": [
+          {
+            "line": 14,
+            "declaration": "public function select(array $tacticWeights, array $effectiveStrengths, array $legalActions, SeededRandom $rng): OpenPlayAction"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/AttemptOutcome.php": {
+        "sha256": "96ce1933e4b01f8c07a4a28370610b77942e0b514635daa101b5e97c3167b552",
+        "publicMethods": []
+      },
+      "web/backend/app/Domain/Football/Match/AttemptResolver.php": {
+        "sha256": "a7c0a99e15b1e73a47d1259abf7c103a82ab55eede36317f19a18379d51490cc",
+        "publicMethods": [
+          {
+            "line": 9,
+            "declaration": "public function __construct(private readonly ContestResolver $contests) {}"
+          },
+          {
+            "line": 11,
+            "declaration": "public function resolve("
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/BallState.php": {
+        "sha256": "356239600c258fe190445172ef17dd2b069de1dc24f278bbc1439ec503ed28f7",
+        "publicMethods": [
+          {
+            "line": 24,
+            "declaration": "public static function controlled(int $ownerKey, int $x, int $y, int $tick): self"
+          },
+          {
+            "line": 29,
+            "declaration": "public static function dead(int $x, int $y, int $tick, string $restart): self"
+          },
+          {
+            "line": 34,
+            "declaration": "public function launch(string $action, int $sourceKey, ?int $receiverKey, int $targetX, int $targetY, int $tick, int $duration, int $height): void"
+          },
+          {
+            "line": 50,
+            "declaration": "public function advance(int $tick): bool"
+          },
+          {
+            "line": 64,
+            "declaration": "public function control(int $ownerKey, int $x, int $y, int $tick): void"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/ContestResolver.php": {
+        "sha256": "e4392fd440ff7a42d87c7520c7dd6944370bdb9efd809013313d4c5cee631c44",
+        "publicMethods": [
+          {
+            "line": 9,
+            "declaration": "public function attackerWins(int $attackerStrength, int $defenderStrength, SeededRandom $rng): bool"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/DisciplineResolver.php": {
+        "sha256": "d6206baef3cd4392bf0594dc329950cc74593d324f07d688cc60068a2a00e4a2",
+        "publicMethods": [
+          {
+            "line": 10,
+            "declaration": "public function resolveContact(SeededRandom $rng, bool $inPenaltyArea, int $existingYellowCards = 0): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/FirstLeagueCandidateConflict.php": {
+        "sha256": "8d5bb092d3652784680d7322d9de3af40e8fc26e648b012e154d46d6d77c76a3",
+        "publicMethods": [
+          {
+            "line": 10,
+            "declaration": "public function __construct(public readonly string $reason)"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/FirstLeagueReportIdentity.php": {
+        "sha256": "58691e7ef5a1bb61984a5cd2156c206e7850c31d1ac5dbada8b5a86f091babba",
+        "publicMethods": [
+          {
+            "line": 12,
+            "declaration": "public function __construct(private readonly MatchReportIdentity $reports, private readonly CupScheduler $cups) {}"
+          },
+          {
+            "line": 14,
+            "declaration": "public function candidate(array $world, mixed $index): array"
+          },
+          {
+            "line": 55,
+            "declaration": "public function project(array $world, mixed $index): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/FormationShape.php": {
+        "sha256": "0d95d91c15db6a02ac89110178b4616e0b0a1ddc330f1daf984de0d62a347c2b",
+        "publicMethods": [
+          {
+            "line": 13,
+            "declaration": "public function anchor(Position $role, int $occurrence, string $side, bool $attacking, array $tactics, bool $endsSwapped = false): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/FriendlyReportIdentity.php": {
+        "sha256": "d379d9dab193d733c4d41e952530de68924a5cb666f09d25fe2f76694d85a136",
+        "publicMethods": [
+          {
+            "line": 10,
+            "declaration": "public function __construct(private readonly MatchReportIdentity $reports) {}"
+          },
+          {
+            "line": 15,
+            "declaration": "public function project(array $world, mixed $fixtureIndex): array"
+          },
+          {
+            "line": 27,
+            "declaration": "public function projectThird(array $world, mixed $fixtureIndex): array"
+          },
+          {
+            "line": 37,
+            "declaration": "public function projectFourth(array $world, mixed $fixtureIndex): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/GoalChancePositioner.php": {
+        "sha256": "aa01d2d63cb2551efd2fc646c6d2ab5887998cdbfd815e17dc160053c150448e",
+        "publicMethods": [
+          {
+            "line": 17,
+            "declaration": "public function origin(array $action, int $attackDirection): array"
+          },
+          {
+            "line": 74,
+            "declaration": "public function isInsidePenaltyArea(array $position, int $attackDirection): bool"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/GoalPatternResolver.php": {
+        "sha256": "9adf6f9cfe8178f323b8c7cb9ec1624f8a11ae428a43c2c81819b8939c4fabd7",
+        "publicMethods": [
+          {
+            "line": 14,
+            "declaration": "public function select(array $tactics, array $roles, SeededRandom $rng): GoalType"
+          },
+          {
+            "line": 47,
+            "declaration": "public function assistPlayerKey(GoalType $type, array $playerKeys, array $roles, int $scorerKey, SeededRandom $rng): ?int"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/GoalSequencePlanner.php": {
+        "sha256": "0459d934f3f57ad5548129edf0ee3cec2f58bfbfc6c2d6ef935a4eaa08e44f54",
+        "publicMethods": [
+          {
+            "line": 15,
+            "declaration": "public function plan(array $action, array $players, array $origin, int $attackDirection): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/GoalType.php": {
+        "sha256": "6ae325932200583edbc295bb7a7300a9c7f09ae122c2cc39a3c78a4cc63f231f",
+        "publicMethods": [
+          {
+            "line": 21,
+            "declaration": "public function label(): string"
+          },
+          {
+            "line": 40,
+            "declaration": "public function isDirectFreeKick(): bool"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/Legacy/LegacyAbilityCalculator.php": {
+        "sha256": "b29607ec6173d974e025c80a5d0d88dea48f27f19f54dd4ddd2d93f2e04ece70",
+        "publicMethods": [
+          {
+            "line": 7,
+            "declaration": "public function abilityLimit("
+          },
+          {
+            "line": 19,
+            "declaration": "public function effectiveActionStrength("
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/Legacy/LegacyLookupTables.php": {
+        "sha256": "54dd768284885801e3ba58a4ec1bc31badd95589dd6c0d8560bdabe86b042ba3",
+        "publicMethods": [
+          {
+            "line": 21,
+            "declaration": "public function __construct("
+          },
+          {
+            "line": 43,
+            "declaration": "public static function fromCsv(string $roleActionPath, string $patternPath): self"
+          },
+          {
+            "line": 48,
+            "declaration": "public function actionAttributeBase(int $actionId, int $roleId, int $variantId): int"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/LegacyReconstructedMatch.php": {
+        "sha256": "5b365e359a2230b73dfb0c3f2ce9c79c1a5cc6e6eb6e4146f2ede2ccc347e19b",
+        "publicMethods": [
+          {
+            "line": 9,
+            "declaration": "public function __construct(private readonly RestartResolver $restarts) {}"
+          },
+          {
+            "line": 12,
+            "declaration": "public function initialise(array $persistentPlayerIds, int $seed): MatchState"
+          },
+          {
+            "line": 32,
+            "declaration": "public function step(MatchState $state, array $handlers = []): array"
+          },
+          {
+            "line": 46,
+            "declaration": "public function prepareRestart("
+          },
+          {
+            "line": 60,
+            "declaration": "public function runPhase(MatchState $state, array $handlers = []): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/LivePlayer.php": {
+        "sha256": "55e9eae1dad942800895657a766d860f7fb11305e8c77bfb910483a92976921e",
+        "publicMethods": [
+          {
+            "line": 9,
+            "declaration": "public function __construct(private string $record = \"\\0\\0\\0\\0\\0\\0\\0\\0\\0\\0\\0\\0\\0\\0\\0\\0\\x05\\0\\0\\0\\0\\0\\0\\0\\0\")"
+          },
+          {
+            "line": 16,
+            "declaration": "public static function initialise(int $persistentPlayerId, int $liveSlot): self"
+          },
+          {
+            "line": 25,
+            "declaration": "public function bytes(): string"
+          },
+          {
+            "line": 30,
+            "declaration": "public function persistentPlayerId(): int"
+          },
+          {
+            "line": 40,
+            "declaration": "public function setPersistentPlayerId(int $persistentPlayerId): void"
+          },
+          {
+            "line": 46,
+            "declaration": "public function liveSlot(): int"
+          },
+          {
+            "line": 51,
+            "declaration": "public function setLiveSlot(int $liveSlot): void"
+          },
+          {
+            "line": 56,
+            "declaration": "public function actionState(): PlayerActionState"
+          },
+          {
+            "line": 61,
+            "declaration": "public function setActionState(PlayerActionState $state): void"
+          },
+          {
+            "line": 66,
+            "declaration": "public function actionBonus(): int"
+          },
+          {
+            "line": 71,
+            "declaration": "public function setActionBonus(int $bonus): void"
+          },
+          {
+            "line": 76,
+            "declaration": "public function impaired(): bool"
+          },
+          {
+            "line": 81,
+            "declaration": "public function setImpairment(int $value): void"
+          },
+          {
+            "line": 86,
+            "declaration": "public function activityCounter(): int"
+          },
+          {
+            "line": 91,
+            "declaration": "public function setActivityCounter(int $value): void"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/ManMarkingAssignments.php": {
+        "sha256": "a0a18283bcf927681f8b34747e73b7c67c11b9e6b926c1ab2cf2550cb0a457af",
+        "publicMethods": [
+          {
+            "line": 14,
+            "declaration": "public function assign(array $players, array $homeTactics, array $awayTactics): void"
+          },
+          {
+            "line": 26,
+            "declaration": "public function reconcile(array $players, array $homeTactics, array $awayTactics): void"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/MatchClock.php": {
+        "sha256": "762b697244835557dd7a870a50886842902338ab1fc34fd1f7d7b5bbe9173e9b",
+        "publicMethods": [
+          {
+            "line": 7,
+            "declaration": "public function __construct("
+          },
+          {
+            "line": 16,
+            "declaration": "public function installAlternatePhase(): void"
+          },
+          {
+            "line": 25,
+            "declaration": "public function advance(): bool"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/MatchEvent.php": {
+        "sha256": "c2bac924ddaee3626d10c0a6b1bfa6880e6e24022fd6bb340c69cc929566f8ee",
+        "publicMethods": [
+          {
+            "line": 8,
+            "declaration": "public function __construct("
+          },
+          {
+            "line": 20,
+            "declaration": "public function toArray(): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/MatchIntentCanonicalizer.php": {
+        "sha256": "c0c850d5fb3a67d0848e81dfd42846e00400d645b1f6bb85f298642029acb9de",
+        "publicMethods": [
+          {
+            "line": 29,
+            "declaration": "public function canonicalize(mixed $accountId, mixed $careerId, array $input): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/MatchReportIdentity.php": {
+        "sha256": "2b0866e5ac2ae71a7aae81a5808877a98de47c142e1a7c99c8820cbefb70a27f",
+        "publicMethods": [
+          {
+            "line": 12,
+            "declaration": "public function project(array $report, mixed $home, mixed $away): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/MatchResult.php": {
+        "sha256": "7ff773551288f0ab9ec55ddf448da395be4ae855579478edd911c734d96d28c1",
+        "publicMethods": [
+          {
+            "line": 11,
+            "declaration": "public static function fromArray(array $payload): self"
+          },
+          {
+            "line": 33,
+            "declaration": "public function toArray(): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/MatchSimulator.php": {
+        "sha256": "b87b9d7a376d9bcd08dc714f4dd16e255a1e1fa2cb409ae80405dbea5692e930",
+        "publicMethods": [
+          {
+            "line": 13,
+            "declaration": "public function play("
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/MatchState.php": {
+        "sha256": "516b093a76b4b3b0388c9bd97e4a6084a80d46f52081c56ca1e874d1ecce1423",
+        "publicMethods": [
+          {
+            "line": 11,
+            "declaration": "public function __construct("
+          },
+          {
+            "line": 31,
+            "declaration": "public function dispatch(array $handlers): void"
+          },
+          {
+            "line": 44,
+            "declaration": "public function commitGoal(int $scoringSide): void"
+          },
+          {
+            "line": 56,
+            "declaration": "public function rollbackDisallowedGoal(int $scoringSide): void"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/MovementResolver.php": {
+        "sha256": "e49bd3bcd174154027e4a8602216c266de92ef3f48d971229d90771653ada0fa",
+        "publicMethods": [
+          {
+            "line": 7,
+            "declaration": "public function move(SpatialPlayerState $player, int $fitness, bool $sprinting = false, bool $manMarking = false): int"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/OpenPlayAction.php": {
+        "sha256": "075c004e09345e84776a26debe6ccca37eaf76d1edcafefe0e5cf147b5fa61f7",
+        "publicMethods": []
+      },
+      "web/backend/app/Domain/Football/Match/Pitch.php": {
+        "sha256": "94b1cea26c7aa755d480dab1d6cc5cff8b88b69c4bfeb66bc6a07da7cf080e05",
+        "publicMethods": [
+          {
+            "line": 11,
+            "declaration": "public static function clampX(int $x): int"
+          },
+          {
+            "line": 16,
+            "declaration": "public static function clampY(int $y): int"
+          },
+          {
+            "line": 21,
+            "declaration": "public static function percentX(int $x): int"
+          },
+          {
+            "line": 26,
+            "declaration": "public static function percentY(int $y): int"
+          },
+          {
+            "line": 31,
+            "declaration": "public static function distance(int $fromX, int $fromY, int $toX, int $toY): int"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/PlayerActionState.php": {
+        "sha256": "10a7b33be8b0d7dbaabcd7cdd1aff366e32d6dd8b4e11c749ef8443b69940a49",
+        "publicMethods": [
+          {
+            "line": 22,
+            "declaration": "public function handlerAddress(): ?string"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/PostMatchDevelopment.php": {
+        "sha256": "40d8fa0fda3eceeb7e86bd909295c0bacc42d420be659cc9b4bc03c546782359",
+        "publicMethods": [
+          {
+            "line": 15,
+            "declaration": "public function apply(array &$world, array $result, bool $friendly): void"
+          },
+          {
+            "line": 68,
+            "declaration": "public function ageAdjustedAbility(int $maximumAbility, int $age, int $peakAge): int"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/RestartResolver.php": {
+        "sha256": "bfd60f1ab9fdc743dcc4f0b9a87778272eda5e71bb8e1747867154375aa08acf",
+        "publicMethods": [
+          {
+            "line": 7,
+            "declaration": "public function prepare("
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/RestartType.php": {
+        "sha256": "48bdf4448fe486754d23a2fba49ca3e4e931ac7502f474d0669280bc9dd0a9bd",
+        "publicMethods": [
+          {
+            "line": 14,
+            "declaration": "public function preparationState(): PlayerActionState"
+          },
+          {
+            "line": 26,
+            "declaration": "public function preparationCommentaryId(): int"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/SpatialMatchEngine.php": {
+        "sha256": "7ded134f560079805c599234ab4c0f173c5a25aa8a0bb9a429c0eda4ea0f6c0c",
+        "publicMethods": [
+          {
+            "line": 25,
+            "declaration": "public function __construct("
+          },
+          {
+            "line": 43,
+            "declaration": "public function play(array $world, int $homeClubKey, int $awayClubKey, array $homeSelection, array $awaySelection, int $seed, bool $knockout = false, ?array $twoLegContext = null): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/SpatialPlayerState.php": {
+        "sha256": "806da36779499b88d85660d5b00b4760da2577ea7f6acf792ca280f255d0eaa4",
+        "publicMethods": [
+          {
+            "line": 9,
+            "declaration": "public function __construct("
+          },
+          {
+            "line": 24,
+            "declaration": "public function active(): bool"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/SpatialPossessionResolver.php": {
+        "sha256": "a593acbf6c38f4e6a43b4d7b4ef0ff64787134058f0f018b9d0d5fbe6422b273",
+        "publicMethods": [
+          {
+            "line": 11,
+            "declaration": "public function __construct("
+          },
+          {
+            "line": 23,
+            "declaration": "public function resolve(SpatialPlayerState $actor, array $livePlayers, array $persistentPlayers, array $tactics, array $opponentTactics, int $attackDirection, SeededRandom $rng): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/StadiumPresentation.php": {
+        "sha256": "f65c7cdcce99bcfcc71395ebdae0f0ff0508528f7567e1884143ef4a8073a2a0",
+        "publicMethods": [
+          {
+            "line": 12,
+            "declaration": "public function forMatch(array $club, array $fixture): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Match/TacticalPositioning.php": {
+        "sha256": "44948b0f338d08a1c401b2edb54bbe2063aa04ef402903a3f1e8af0f0c6d8fee",
+        "publicMethods": [
+          {
+            "line": 11,
+            "declaration": "public function pressingLineAdvance(Position $role, bool $fullPitchPressure, bool $pushesForward): int"
+          },
+          {
+            "line": 28,
+            "declaration": "public function ballAttraction("
+          },
+          {
+            "line": 81,
+            "declaration": "public function defensiveLine(array $defenderTargets): int"
+          },
+          {
+            "line": 91,
+            "declaration": "public function alignWithDefensiveLine(int $targetX, int $lineX, bool $offsideTrap): int"
+          },
+          {
+            "line": 99,
+            "declaration": "public function manMarkingPosition("
+          },
+          {
+            "line": 126,
+            "declaration": "public function keepOnside(int $targetX, int $ballX, array $opponentTargets, int $attackDirection): int"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/MatchEconomics.php": {
+        "sha256": "1fd43d2888b22693d5e32701bb0ced5b7a5f9d24df9cdd2ebffac11091ba52fe",
+        "publicMethods": [
+          {
+            "line": 7,
+            "declaration": "public static function weeklyMatchdayIncome(int $attendance): int"
+          },
+          {
+            "line": 12,
+            "declaration": "public static function weeklyTelevisionIncome(string $division): int"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/MatchEngine.php": {
+        "sha256": "95b82ddc362a0282f28f8bbac3ed5284261bd71b73677b53279c360eb137cf4c",
+        "publicMethods": [
+          {
+            "line": 15,
+            "declaration": "public function __construct("
+          },
+          {
+            "line": 30,
+            "declaration": "public function play(array $world, int $homeClubKey, int $awayClubKey, array $homeSelection, array $awaySelection, int $seed, bool $knockout = false, ?array $twoLegContext = null): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/NewSeasonTransferAllocation.php": {
+        "sha256": "afe776ff0be304e09577657f9a324aa71d81de9cfc4af8a590ed1845c1956560",
+        "publicMethods": [
+          {
+            "line": 11,
+            "declaration": "public static function apply(array &$world, int $proposedBudget): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/OfferReviewIntent.php": {
+        "sha256": "e3d49d8545cfa350a2716bb5a6dde2f7ca139290363fc71bf239ffa2e4515c39",
+        "publicMethods": [
+          {
+            "line": 9,
+            "declaration": "public function canonicalize(int $account, int $career, array $input): array"
+          },
+          {
+            "line": 37,
+            "declaration": "public function restore(mixed $canonical): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/OfferReviewProjection.php": {
+        "sha256": "ddf499fa80fb0ae6549a7f16a2ca4eb06f34f377c3b768ad02cc26095d3d0ef7",
+        "publicMethods": [
+          {
+            "line": 10,
+            "declaration": "public function batch(array $world, array $keys): array"
+          },
+          {
+            "line": 51,
+            "declaration": "public function project(array $before, array $after, array $canonical): array"
+          },
+          {
+            "line": 69,
+            "declaration": "public function ordered(mixed $value): mixed"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/PlayerAttributes.php": {
+        "sha256": "5fd45fdeec1aed3dd98be13692923ffc1fb15e8b711d58c540646ffe63f3235c",
+        "publicMethods": [
+          {
+            "line": 8,
+            "declaration": "public static function names(): array"
+          },
+          {
+            "line": 43,
+            "declaration": "public static function generate(array $player): array"
+          },
+          {
+            "line": 97,
+            "declaration": "public static function compact(array $player): string"
+          },
+          {
+            "line": 103,
+            "declaration": "public static function compactProfile(array $attributes): string"
+          },
+          {
+            "line": 117,
+            "declaration": "public static function forPlayer(array $player): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/PlayerCountryGenerator.php": {
+        "sha256": "cd631d390adee1f1dbcf6a81affb224228f106f28aa114f41424307db312a72b",
+        "publicMethods": [
+          {
+            "line": 20,
+            "declaration": "public function __construct(private readonly CountryCatalog $countries) {}"
+          },
+          {
+            "line": 22,
+            "declaration": "public function generate(SeededRandom $random): string"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/PlayerDevelopmentPlans.php": {
+        "sha256": "c4cbe584a725c228f9ad366501219358703426c56abbf29d5676739f26d7b5a7",
+        "publicMethods": [
+          {
+            "line": 8,
+            "declaration": "public static function set(array &$world, int $playerKey, string $role, int $minutesGoal): void"
+          },
+          {
+            "line": 35,
+            "declaration": "public static function recordMatch(array &$world, array $result, int $fixtureIndex): void"
+          },
+          {
+            "line": 77,
+            "declaration": "public static function recordSubstitution(array &$world, int $fixtureIndex, int $season, int $minute, int $duration, int $outgoing, int $incoming): void"
+          },
+          {
+            "line": 113,
+            "declaration": "public static function view(array $world): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/PlayerFitness.php": {
+        "sha256": "77b924a2d710058c84a6d25e18da1d33a455e4662851ebb404e8dff4f05cf076",
+        "publicMethods": [
+          {
+            "line": 7,
+            "declaration": "public static function label(int $rating): string"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/PlayerInfluence.php": {
+        "sha256": "c1b85c23936755579184606e8e91f1a2841a23f74a1b8d9a87475de52cfcb35c",
+        "publicMethods": [
+          {
+            "line": 10,
+            "declaration": "public static function experience(array $player): int"
+          },
+          {
+            "line": 22,
+            "declaration": "public static function leadership(array $player): int"
+          },
+          {
+            "line": 34,
+            "declaration": "public static function teamRatingModifier(array $players): int"
+          },
+          {
+            "line": 59,
+            "declaration": "public static function confidenceChange(array $player, int $change): int"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/PlayerMatchRating.php": {
+        "sha256": "7e1404e8d7baaeea4e98d250f06b16aca6cb5c988988946327e2c6395dc24e91",
+        "publicMethods": [
+          {
+            "line": 7,
+            "declaration": "public static function calculate("
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/PlayerProficiency.php": {
+        "sha256": "09cd170236d95eb42c53671cc6c6b82192096fcd585c7f725572c9240cbd590d",
+        "publicMethods": []
+      },
+      "web/backend/app/Domain/Football/PlayerScoutReport.php": {
+        "sha256": "995d99d2c7a7ce5365fce97d05214265e473374b078ec29531d3f86ee21c0496",
+        "publicMethods": [
+          {
+            "line": 10,
+            "declaration": "public static function forPlayer(array $player, bool $uncertainPotential = false): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/PlayerSkill.php": {
+        "sha256": "0f2ada1362b30e894a849360e5cf9e56ef87a3d4e9a5e0c1e148e30a42eb5c2c",
+        "publicMethods": [
+          {
+            "line": 18,
+            "declaration": "public static function fromRating(int $rating): self"
+          },
+          {
+            "line": 29,
+            "declaration": "public static function observedRating(int $trueRating, int $assessmentSeed, int $skillIndex, int $form = 128, int $confidence = 128): int"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/PlayerSkillProfile.php": {
+        "sha256": "35a84d84a660905a67e084049eb19b82ff409f961436137f78a2f204e70ade08",
+        "publicMethods": [
+          {
+            "line": 10,
+            "declaration": "public static function forPlayer(array $player): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/PlayerValuation.php": {
+        "sha256": "5729ca756b3e7095aa41e59d35802617306472bda2b7788c34e4a305f5ca060a",
+        "publicMethods": [
+          {
+            "line": 10,
+            "declaration": "public static function forPlayer(array $player): int"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/PlayerWage.php": {
+        "sha256": "61ad1f8ee5773fc08d3d9d8dc7fb05e3fd33e4a5009d848fb9a0f1ca94203a23",
+        "publicMethods": [
+          {
+            "line": 10,
+            "declaration": "public static function forPlayer(array $player): int"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Position.php": {
+        "sha256": "8d48907bd7c379c37fa915f37fece98855698b9382bf506dedeeec2073601444",
+        "publicMethods": []
+      },
+      "web/backend/app/Domain/Football/PositionSuitability.php": {
+        "sha256": "416e9a4f3c072a77daf9297f2dec5e3e7c7c4cf49fc5bd110754748b0de56321",
+        "publicMethods": [
+          {
+            "line": 8,
+            "declaration": "public static function assess(Position $natural, Position $assigned, ?string $formation = null, ?int $playerKey = null, ?string $skill = null): array"
+          },
+          {
+            "line": 82,
+            "declaration": "public static function unit(Position $position): string"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/PreferredFoot.php": {
+        "sha256": "76f6ca946f5cc1fb1446ef012cd5cf045fb2a635fd13468529d987ba8f73141f",
+        "publicMethods": []
+      },
+      "web/backend/app/Domain/Football/SeasonEngine.php": {
+        "sha256": "e52cffff0ed3fcd1c3fc215048c725f6978a81409918fda67bac5beccdadfbd8",
+        "publicMethods": [
+          {
+            "line": 7,
+            "declaration": "public function __construct("
+          },
+          {
+            "line": 21,
+            "declaration": "public function complete(array $world): array"
+          },
+          {
+            "line": 126,
+            "declaration": "public function selection(array &$world, int $clubKey): array"
+          },
+          {
+            "line": 295,
+            "declaration": "public function rollover(array $world): array"
+          },
+          {
+            "line": 416,
+            "declaration": "public function recordMatch(array &$world, int $fixtureIndex, array $result, bool $rankTables = true): void"
+          },
+          {
+            "line": 493,
+            "declaration": "public function settleDiscipline(array &$world, int $homeClubKey, int $awayClubKey, array $result): void"
+          },
+          {
+            "line": 527,
+            "declaration": "public function completePlayedMatchdays(array &$world, int $humanClubKey): void"
+          },
+          {
+            "line": 577,
+            "declaration": "public function advanceUnmanagedLeagueWeek(array &$world): ?string"
+          },
+          {
+            "line": 618,
+            "declaration": "public function settleFitness(array &$world, int $clubKey, array $starting, array $result, string $side): void"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/SeasonMovement.php": {
+        "sha256": "8c78dd6ba3c85d3791113ddcc738e6a0ad14ec978416243f690440eb8120fc3e",
+        "publicMethods": [
+          {
+            "line": 14,
+            "declaration": "public function prepareSuperLeagueExchange(array &$world): void"
+          },
+          {
+            "line": 45,
+            "declaration": "public function apply(array &$world): void"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/SeasonNarrative.php": {
+        "sha256": "60c228bdb87b52ced56e447e3da05a34ec367667dda8fd9304447b295ba1a96f",
+        "publicMethods": [
+          {
+            "line": 18,
+            "declaration": "public function initialize(array $world, int $clubKey): array"
+          },
+          {
+            "line": 93,
+            "declaration": "public function leagueExpectation("
+          },
+          {
+            "line": 140,
+            "declaration": "public function recordMatch(array $world, int $clubKey, array $narrative, int $boardConfidence, int $boardChange): array"
+          },
+          {
+            "line": 182,
+            "declaration": "public function tableContext(array $world, int $clubKey): array"
+          },
+          {
+            "line": 353,
+            "declaration": "public function reconcileCupHonours(array $world, int $clubKey, array $expectations): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/SeasonSimulator.php": {
+        "sha256": "3488caab74c9c50073ec890c807007a3b9b965cdc24e29442e445a83d0443c84",
+        "publicMethods": [
+          {
+            "line": 10,
+            "declaration": "public function complete(array $world): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/SeededRandom.php": {
+        "sha256": "077744ccf94c7574e382305506dde2de770b3e01eb5cb3c72c591d59302cb6b8",
+        "publicMethods": [
+          {
+            "line": 7,
+            "declaration": "public function __construct(private int $state)"
+          },
+          {
+            "line": 12,
+            "declaration": "public static function named(int $baseSeed, string $stream): self"
+          },
+          {
+            "line": 20,
+            "declaration": "public function next(): int"
+          },
+          {
+            "line": 28,
+            "declaration": "public function between(int $minimum, int $maximum): int"
+          },
+          {
+            "line": 37,
+            "declaration": "public function state(): int"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/SquadConfidence.php": {
+        "sha256": "0b509e4fc7dfeef461b63d6680d6b9884b6c061f531620ced29ee385627b1137",
+        "publicMethods": [
+          {
+            "line": 10,
+            "declaration": "public function effectiveRating(int $confidence): int"
+          },
+          {
+            "line": 20,
+            "declaration": "public function allOverConfident(array $world, array $starting): bool"
+          },
+          {
+            "line": 36,
+            "declaration": "public function applySelectionResponse(array &$world, int $clubKey, array $selection): void"
+          },
+          {
+            "line": 78,
+            "declaration": "public function applyResult(array &$world, int $homeClubKey, int $awayClubKey, array $result): void"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/TeamStrengthCalculator.php": {
+        "sha256": "1e4d23b941eb54901d0748a574183cce46e80f75037807b8f1dfeaba2c424355",
+        "publicMethods": [
+          {
+            "line": 11,
+            "declaration": "public function __construct(private readonly SquadConfidence $confidence) {}"
+          },
+          {
+            "line": 20,
+            "declaration": "public function calculate(array $world, array $starting, string $formation, bool $home, array $tactics = [], array $individualTactics = []): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/TeamTactics.php": {
+        "sha256": "03bb693c3eb02e665928a9c590f64293bdb8cf9693edc22fe1d99de81c0ab7a3",
+        "publicMethods": [
+          {
+            "line": 8,
+            "declaration": "public static function defaults(): array"
+          },
+          {
+            "line": 25,
+            "declaration": "public static function normalize(array $tactics): array"
+          },
+          {
+            "line": 36,
+            "declaration": "public static function unitModifier(array $tactics, string $unit): int"
+          },
+          {
+            "line": 58,
+            "declaration": "public static function mentality(array $tactics): string"
+          },
+          {
+            "line": 76,
+            "declaration": "public static function formationProfile(string $formation, array $tactics): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/TimelineProjector.php": {
+        "sha256": "78f77172d1b72d97fcfbd7f312f2cd2595c593acdc0f22ea63980c4bf6424611",
+        "publicMethods": [
+          {
+            "line": 11,
+            "declaration": "public function forMode(array $timeline, string $mode): array"
+          },
+          {
+            "line": 29,
+            "declaration": "public function commentary(array $action): string"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/TransferAskingPrice.php": {
+        "sha256": "8fffbed109951475645aa115ab36c96c8518ca967e328583695b0757affa707a",
+        "publicMethods": [
+          {
+            "line": 13,
+            "declaration": "public static function forPlayer(array $player, array $sellingClub, int $contractTick): int"
+          },
+          {
+            "line": 46,
+            "declaration": "public static function maximumOffer(array $player): int"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/TransferDestination.php": {
+        "sha256": "1066c2a4468936e7821b33dce83cfda3534ad24cbb30ee41d4de2d0e1fbaddf9",
+        "publicMethods": [
+          {
+            "line": 10,
+            "declaration": "public function playerWillConsider(array $world, array $player, int $buyingClubKey): bool"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/TwoLegTie.php": {
+        "sha256": "f156d27092ce9b8b3dc7f2b28aed7eb7ba85beafa23c69a4f11a7b34c9c6ae65",
+        "publicMethods": [
+          {
+            "line": 13,
+            "declaration": "public static function state(array $firstLeg, int $secondLegHome, int $secondLegAway): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Value/ClubId.php": {
+        "sha256": "0fe740d92bedafe73c5daaa88b88122c981e5b652b0e080593b277ddb3f034bb",
+        "publicMethods": [
+          {
+            "line": 7,
+            "declaration": "public function __construct(public int $value)"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Value/GameWeek.php": {
+        "sha256": "0c48427f64acae8c45fdc32b9493cc8634079cd0aed12e6958e299791f181c65",
+        "publicMethods": [
+          {
+            "line": 7,
+            "declaration": "public function __construct(public int $value)"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Value/Money.php": {
+        "sha256": "11503e980fcc7eb1cf7bb4867b9342539e88bcef16cf3e89daf576d0976fe734",
+        "publicMethods": [
+          {
+            "line": 7,
+            "declaration": "public function __construct(public int $minorUnits) {}"
+          },
+          {
+            "line": 9,
+            "declaration": "public function add(self $other): self"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Value/PlayerId.php": {
+        "sha256": "6771a6ea1852344e1f71b5e122fe6f6a3695251baedee45f01a7e426f02569ca",
+        "publicMethods": [
+          {
+            "line": 7,
+            "declaration": "public function __construct(public int $value)"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/Value/Season.php": {
+        "sha256": "9329c80fcbd0f303032bfdec2d4a91d127e500790c4dad9307a6f1cd1b32783a",
+        "publicMethods": [
+          {
+            "line": 7,
+            "declaration": "public function __construct(public int $value)"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/WeeklyAccountsIntent.php": {
+        "sha256": "a8b93891262e5f6ce8203ce67b5be2ffff7ebfe28beb1a6e926b5f6bd638bbac",
+        "publicMethods": [
+          {
+            "line": 12,
+            "declaration": "public function canonicalize(int $account, int $career, string $matchOperation, array $command): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/WorldFactory.php": {
+        "sha256": "b474f87023d7a14995d13d18eb153b2f12222349d68d7aaa2e960bbc110f80d6",
+        "publicMethods": [
+          {
+            "line": 15,
+            "declaration": "public function __construct("
+          },
+          {
+            "line": 22,
+            "declaration": "public function create(int $baseSeed, string $humanClubName = 'My Club', string $country = 'England'): array"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/WunderKid.php": {
+        "sha256": "a0c9ee8b77a70aab58644a650d66ddb4c0f29d12f7c98f527f6a6c7101e95485",
+        "publicMethods": [
+          {
+            "line": 8,
+            "declaration": "public static function is(array $player): bool"
+          },
+          {
+            "line": 15,
+            "declaration": "public static function matchAbility(array $player): int"
+          }
+        ]
+      },
+      "web/backend/app/Domain/Football/YouthTrialistProfile.php": {
+        "sha256": "eef38591982a3547bcabe72a5cb670f7e6249be86633a3d95645b3d5ea1a3b2e",
+        "publicMethods": [
+          {
+            "line": 16,
+            "declaration": "public static function generate(SeededRandom $random): array"
+          },
+          {
+            "line": 41,
+            "declaration": "public static function forRoll(int $roll): string"
+          }
+        ]
+      }
+    },
+    "careerApplication": {
+      "web/backend/app/Application/Careers/CareerService.php": {
+        "sha256": "08ef418bc9f23ebc267c3c7243610b22754a8e6f866343c45994b8dbc982a5bb",
+        "publicMethods": [
+          {
+            "line": 18,
+            "declaration": "public function __construct("
+          },
+          {
+            "line": 24,
+            "declaration": "public function create(User $user, string $name, string $clubName, string $country = 'England'): Career"
+          },
+          {
+            "line": 39,
+            "declaration": "public function manualSave(User $user, Career $career, string $slotName, string $idempotencyKey, int $expectedVersion): CareerSnapshot"
+          },
+          {
+            "line": 71,
+            "declaration": "public function loadReceipt(User $user, Career $career, string $idempotencyKey): array"
+          },
+          {
+            "line": 110,
+            "declaration": "public function consumeLoad(User $user, Career $career, string $idempotencyKey): array"
+          }
+        ]
+      },
+      "web/backend/app/Application/Careers/ClubDecisionConflict.php": {
+        "sha256": "4e78c7542700b2c809f188c39bbf264a1a915628a15433938e98e8baac69dedd",
+        "publicMethods": [
+          {
+            "line": 7,
+            "declaration": "public function __construct(public readonly string $reason)"
+          }
+        ]
+      },
+      "web/backend/app/Application/Careers/ClubDecisionReceiptService.php": {
+        "sha256": "b879c569592b2aa770079f31f0107d000a4bc926fe8d472608a556016797a7ff",
+        "publicMethods": [
+          {
+            "line": 15,
+            "declaration": "public function __construct(private readonly WeeklyAccountsReceiptService $weekly, private readonly ClubDecisionIntent $intents, private readonly ClubDecisionProjection $projection, private readonly SnapshotCodec $codec) {}"
+          },
+          {
+            "line": 17,
+            "declaration": "public function key(string $operation): string"
+          },
+          {
+            "line": 22,
+            "declaration": "public function row(Career $career, string $operation): ?CareerSnapshot"
+          },
+          {
+            "line": 27,
+            "declaration": "public function show(Career $career, string $match, string $operation): array"
+          },
+          {
+            "line": 40,
+            "declaration": "public function source(Career $career, string $match, string $operation): array"
+          },
+          {
+            "line": 54,
+            "declaration": "public function context(array $world, array $source): void"
+          },
+          {
+            "line": 69,
+            "declaration": "public function metadata(Career $career, array $intent, array $effect): array"
+          },
+          {
+            "line": 76,
+            "declaration": "public function completed(Career $career, string $operation, CareerSnapshot $row): array"
+          }
+        ]
+      },
+      "web/backend/app/Application/Careers/ClubDecisionService.php": {
+        "sha256": "243d3808fad9623103f1e6f7372cb44b0c531743f3af1f1d8a868ec5caa34b1a",
+        "publicMethods": [
+          {
+            "line": 17,
+            "declaration": "public function __construct(private readonly ClubDecisionIntent $intents, private readonly ClubDecisionProjection $projection, private readonly ClubDecisionReceiptService $receipts, private readonly WeeklyAccountsReceiptService $weekly, private readonly EconomyService $economy, private readonly LivingCareerEngine $living, private readonly SnapshotService $snapshots) {}"
+          },
+          {
+            "line": 19,
+            "declaration": "public function decide(Career $career, string $match, array $input): array"
+          }
+        ]
+      },
+      "web/backend/app/Application/Careers/CompleteSeasonService.php": {
+        "sha256": "ea7a5000f3f26bc807a9dc70c0657e49d1aaf1fa39abc4f1a02b3f9f06380d2f",
+        "publicMethods": [
+          {
+            "line": 11,
+            "declaration": "public function __construct("
+          },
+          {
+            "line": 17,
+            "declaration": "public function complete(Career $career, int $expectedVersion): array"
+          }
+        ]
+      },
+      "web/backend/app/Application/Careers/EconomyService.php": {
+        "sha256": "f78b9a7eaf3d30ecd9d728e7e240805a6ad7ff765f114a2771df711695e541a9",
+        "publicMethods": [
+          {
+            "line": 41,
+            "declaration": "public function __construct("
+          },
+          {
+            "line": 49,
+            "declaration": "public function view(Career $career): array"
+          },
+          {
+            "line": 60,
+            "declaration": "public function processWeeklyTick(array &$world): array"
+          },
+          {
+            "line": 93,
+            "declaration": "public function command(Career $career, array $command): array"
+          },
+          {
+            "line": 162,
+            "declaration": "public function applyContractDecision(array &$world, array $command): void"
+          },
+          {
+            "line": 994,
+            "declaration": "public function applyOfferReview(array &$world, array $offerKeys): void"
+          }
+        ]
+      },
+      "web/backend/app/Application/Careers/FirstLeagueAdmission.php": {
+        "sha256": "6467292fdcf7e35163ac5bb8631ec221378e18dae359febf74d6a890c97da869",
+        "publicMethods": [
+          {
+            "line": 15,
+            "declaration": "public function __construct(private readonly NextFriendlyAdmission $prior, private readonly FirstLeagueReportIdentity $reports) {}"
+          },
+          {
+            "line": 17,
+            "declaration": "public function state(Career $career, CareerHead $head, int $expected, int $index): array"
+          },
+          {
+            "line": 33,
+            "declaration": "public function original(Career $career, CareerSnapshot $row, int $expected, int $index): array"
+          }
+        ]
+      },
+      "web/backend/app/Application/Careers/LiveMatchManagementService.php": {
+        "sha256": "45ee5abd6560d340b27761cdcd75cef79b4a7da73a6479efa1ae725c18e48832",
+        "publicMethods": [
+          {
+            "line": 17,
+            "declaration": "public function __construct("
+          },
+          {
+            "line": 25,
+            "declaration": "public function update(Career $career, array $command): array"
+          }
+        ]
+      },
+      "web/backend/app/Application/Careers/LivingCareerService.php": {
+        "sha256": "1b3085615b2fd9b254b0f6c973fc1a4bb43948fdf1b6a47fb9679f088649580a",
+        "publicMethods": [
+          {
+            "line": 14,
+            "declaration": "public function __construct("
+          },
+          {
+            "line": 22,
+            "declaration": "public function view(Career $career): array"
+          },
+          {
+            "line": 33,
+            "declaration": "public function command(Career $career, array $command): array"
+          }
+        ]
+      },
+      "web/backend/app/Application/Careers/MatchOperationConflict.php": {
+        "sha256": "2ce4204ab17a9121ad23009820460cf10e96a82d95c28c8496d118a62268f5f2",
+        "publicMethods": [
+          {
+            "line": 7,
+            "declaration": "public function __construct(public readonly string $reason)"
+          }
+        ]
+      },
+      "web/backend/app/Application/Careers/MatchReceiptService.php": {
+        "sha256": "bb2e030c219b6183b39ab05b3731343ef00c95264de9e53ee51b04072cba1771",
+        "publicMethods": [
+          {
+            "line": 17,
+            "declaration": "public function __construct(private readonly SnapshotCodec $codec, private readonly MatchIntentCanonicalizer $intents, private readonly FriendlyReportIdentity $reports, private readonly SaveMigratorRegistry $migrators, private readonly FirstLeagueReportIdentity $league) {}"
+          },
+          {
+            "line": 19,
+            "declaration": "public function key(string $operation): string"
+          },
+          {
+            "line": 24,
+            "declaration": "public function row(Career $career, string $operation): ?CareerSnapshot"
+          },
+          {
+            "line": 29,
+            "declaration": "public function metadata(Career $career, array $intent, array $effect): array"
+          },
+          {
+            "line": 41,
+            "declaration": "public function show(Career $career, string $operation): array"
+          },
+          {
+            "line": 55,
+            "declaration": "public function completed(Career $career, string $operation, CareerSnapshot $row): array"
+          }
+        ]
+      },
+      "web/backend/app/Application/Careers/MatchSummaryService.php": {
+        "sha256": "8ad6bd8d7a6ab7d5b7febcea0b36233b3858c83df8c22119d908b6e8496d54c9",
+        "publicMethods": [
+          {
+            "line": 14,
+            "declaration": "public function __construct(private readonly MatchReceiptService $receipts, private readonly SnapshotCodec $codec, private readonly TimelineProjector $projector) {}"
+          },
+          {
+            "line": 16,
+            "declaration": "public function show(Career $career, string $operation): ?array"
+          }
+        ]
+      },
+      "web/backend/app/Application/Careers/NextFriendlyAdmission.php": {
+        "sha256": "d46fd4bcae58be66b6764bab979902efc25fa0c56a52142a3ba7355f3649c59d",
+        "publicMethods": [
+          {
+            "line": 16,
+            "declaration": "public function __construct(private readonly WeeklyAccountsReceiptService $weekly, private readonly ClubDecisionReceiptService $decisions, private readonly SnapshotCodec $codec, private readonly FriendlyReportIdentity $reports, private readonly OfferReviewReceiptService $offerReviews) {}"
+          },
+          {
+            "line": 18,
+            "declaration": "public function state(Career $career, CareerHead $head, int $expected, int $target): array"
+          },
+          {
+            "line": 55,
+            "declaration": "public function fourthState(Career $career, CareerHead $head, int $expected): array"
+          },
+          {
+            "line": 61,
+            "declaration": "public function fourthSnapshot(Career $career, CareerSnapshot $row, int $expected): array"
+          }
+        ]
+      },
+      "web/backend/app/Application/Careers/OfferReviewConflict.php": {
+        "sha256": "305b316bbbba7eb20f26ce96e350e5c0c396e3873786dd7fc1f9e27bc6f3ad92",
+        "publicMethods": [
+          {
+            "line": 7,
+            "declaration": "public function __construct(public readonly string $reason)"
+          }
+        ]
+      },
+      "web/backend/app/Application/Careers/OfferReviewReceiptService.php": {
+        "sha256": "63d3d9af1f3ced3626a45722f875c101a21b6902c6495ede0656875442c71b9e",
+        "publicMethods": [
+          {
+            "line": 15,
+            "declaration": "public function __construct(private readonly WeeklyAccountsReceiptService $weekly, private readonly ClubDecisionReceiptService $decisions, private readonly OfferReviewIntent $intents, private readonly OfferReviewProjection $projection, private readonly SnapshotCodec $codec) {}"
+          },
+          {
+            "line": 17,
+            "declaration": "public function key(string $operation): string"
+          },
+          {
+            "line": 22,
+            "declaration": "public function row(Career $career, string $operation): ?CareerSnapshot"
+          },
+          {
+            "line": 27,
+            "declaration": "public function show(Career $career, string $operation): array"
+          },
+          {
+            "line": 38,
+            "declaration": "public function state(Career $career, CareerSnapshot $row): array"
+          },
+          {
+            "line": 46,
+            "declaration": "public function beforeRow(Career $career, int $version): CareerSnapshot"
+          },
+          {
+            "line": 57,
+            "declaration": "public function financial(Career $career, CareerSnapshot $row, string $match, string $weeklyOperation): void"
+          },
+          {
+            "line": 107,
+            "declaration": "public function metadata(Career $career, array $intent, array $effect): array"
+          },
+          {
+            "line": 114,
+            "declaration": "public function completed(Career $career, string $operation, CareerSnapshot $row): array"
+          }
+        ]
+      },
+      "web/backend/app/Application/Careers/OfferReviewService.php": {
+        "sha256": "a0d07bc7eb9f624b883bf3e8a9ff388f64f37805039cf04a454d0c9ee912550a",
+        "publicMethods": [
+          {
+            "line": 16,
+            "declaration": "public function __construct(private readonly OfferReviewIntent $intents, private readonly OfferReviewProjection $projection, private readonly OfferReviewReceiptService $receipts, private readonly EconomyService $economy, private readonly SnapshotService $snapshots) {}"
+          },
+          {
+            "line": 18,
+            "declaration": "public function review(Career $career, array $input): array"
+          }
+        ]
+      },
+      "web/backend/app/Application/Careers/PlayMatchService.php": {
+        "sha256": "b064866477ec315bfcefd90a79d5d4a8e75a584b5bbe809166e8d8bd3501ccd3",
+        "publicMethods": [
+          {
+            "line": 28,
+            "declaration": "public function __construct("
+          },
+          {
+            "line": 51,
+            "declaration": "public function play(Career $career, int $fixtureIndex, array $selection, string $mode, int $expectedVersion, ?array $keyedInput = null): array"
+          },
+          {
+            "line": 740,
+            "declaration": "public static function forFixture(int $baseSeed, int $fixtureIndex): int"
+          },
+          {
+            "line": 747,
+            "declaration": "public static function forFriendly(int $baseSeed, int $slot): int"
+          }
+        ]
+      },
+      "web/backend/app/Application/Careers/SnapshotService.php": {
+        "sha256": "2ba36f22f369ec5e55b3fde86a73a0d95544dae643446698567bf01cae2b7c8c",
+        "publicMethods": [
+          {
+            "line": 14,
+            "declaration": "public function __construct("
+          },
+          {
+            "line": 20,
+            "declaration": "public function commit(Career $career, array $state, string $kind, int $expectedVersion, ?string $idempotencyKey = null, ?array $matchOperation = null, ?array $weeklyAccountsOperation = null, ?array $clubDecisionOperation = null, ?array $offerReviewOperation = null): CareerSnapshot"
+          },
+          {
+            "line": 90,
+            "declaration": "public function load(Career $career): array"
+          }
+        ]
+      },
+      "web/backend/app/Application/Careers/WeeklyAccountsConflict.php": {
+        "sha256": "fc13514969a0293818bed4a6b654c66ee4ce0891e0a7d54c4d82b1c2b6919556",
+        "publicMethods": [
+          {
+            "line": 7,
+            "declaration": "public function __construct(public readonly string $reason)"
+          }
+        ]
+      },
+      "web/backend/app/Application/Careers/WeeklyAccountsReceiptService.php": {
+        "sha256": "6fb1d239988c19dc34398c64a1766c42af07bd5b58d37344155b9003ea209c24",
+        "publicMethods": [
+          {
+            "line": 19,
+            "declaration": "public function __construct(private readonly MatchReceiptService $matches, private readonly FriendlyReportIdentity $reports, private readonly WeeklyAccountsIntent $intents, private readonly SnapshotCodec $codec, private readonly SaveMigratorRegistry $migrators, private readonly FirstLeagueReportIdentity $league) {}"
+          },
+          {
+            "line": 21,
+            "declaration": "public function key(string $match): string"
+          },
+          {
+            "line": 26,
+            "declaration": "public function row(Career $career, string $match): ?CareerSnapshot"
+          },
+          {
+            "line": 31,
+            "declaration": "public function show(Career $career, string $match, string $operation): array"
+          },
+          {
+            "line": 44,
+            "declaration": "public function source(Career $career, string $match): array"
+          },
+          {
+            "line": 63,
+            "declaration": "public function state(Career $career, CareerSnapshot $row): array"
+          },
+          {
+            "line": 77,
+            "declaration": "public function assertIntervalWorld(mixed $world): void"
+          },
+          {
+            "line": 94,
+            "declaration": "public function metadata(Career $career, array $intent, array $effect): array"
+          },
+          {
+            "line": 101,
+            "declaration": "public function completed(Career $career, string $match, CareerSnapshot $row): array"
+          },
+          {
+            "line": 138,
+            "declaration": "public function effect(array $world, array $source, string $match): array"
+          }
+        ]
+      },
+      "web/backend/app/Application/Careers/WeeklyAccountsService.php": {
+        "sha256": "ccaafe624a296d0ac29bc71bc7840d31bf5b90178a4a462468c4e945b26d7848",
+        "publicMethods": [
+          {
+            "line": 15,
+            "declaration": "public function __construct(private readonly WeeklyAccountsIntent $intents, private readonly WeeklyAccountsReceiptService $receipts, private readonly EconomyService $economy, private readonly SnapshotService $snapshots) {}"
+          },
+          {
+            "line": 17,
+            "declaration": "public function settle(Career $career, string $match, array $command): array"
+          }
+        ]
+      }
+    },
+    "creditApplication": {
+      "web/backend/app/Application/Credits/CreditService.php": {
+        "sha256": "2a527af5ca03b58d259d18fdd406046b262350842e8235f6d04dc30b12c1d6a9",
+        "publicMethods": [
+          {
+            "line": 12,
+            "declaration": "public function consumeCareerLoad(User $user, string $reference): bool"
+          },
+          {
+            "line": 36,
+            "declaration": "public function grantAppRegistration(User $user, string $identityId): CreditLedgerEntry"
+          },
+          {
+            "line": 64,
+            "declaration": "public function adjust(User $administrator, User $user, int $amount, string $reason, string $reference): CreditLedgerEntry"
+          },
+          {
+            "line": 84,
+            "declaration": "public function reverse(User $actor, User $user, int $amount, string $reason, string $reference): CreditLedgerEntry"
+          }
+        ]
+      }
+    },
+    "economyCommands": [
+      "bid",
+      "offer-transfer-contract",
+      "reopen-transfer-contract",
+      "cancel-transfer-contract",
+      "renew",
+      "release-expired-player",
+      "release-player",
+      "negotiate-free-agent",
+      "offer-free-agent-contract",
+      "reopen-free-agent-contract",
+      "cancel-free-agent-contract",
+      "list-player",
+      "withdraw-listing",
+      "accept-offer",
+      "reject-offer",
+      "shortlist-player",
+      "remove-shortlist-player",
+      "review-offers",
+      "reallocate-wage-budget",
+      "allocate-budget",
+      "market-tick",
+      "move-to-reserves",
+      "move-to-main-squad"
+    ],
+    "livingCommands": [
+      "advance-unemployed-week",
+      "advance-preseason-week",
+      "set-development-plan",
+      "add-trialist",
+      "sign-trialist",
+      "retain-trialist",
+      "release-trialist",
+      "request-stadium",
+      "acknowledge-appointment",
+      "set-job-interest",
+      "apply-job",
+      "respond-job-offer",
+      "respond-approach",
+      "club_name"
+    ],
+    "httpControllers": {
+      "web/backend/app/Http/Controllers/Api/V1/Admin/ApproveRegistrationController.php": {
+        "sha256": "cb5ab7b09f14f8ef03f7a9edca4fe0003c468bdc20f40367511b39ad3092df6f",
+        "classification": "admin/web ownership tool; explicitly out-of-native-game unless product scope requests local equivalent",
+        "publicMethods": [
+          {
+            "line": 18,
+            "declaration": "public function __construct(private readonly RegistrationDecisionService $service) {}"
+          },
+          {
+            "line": 20,
+            "declaration": "public function __invoke(RegistrationDecisionRequest $request, User $registration): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Admin/CommerceController.php": {
+        "sha256": "f2cad56b39aabec9da3843070a96987bc8ab9672561cefae47bd79817813bfb9",
+        "classification": "provider/commerce web adapter excluded; only native StoreKit equivalent if separately in product scope",
+        "publicMethods": [
+          {
+            "line": 15,
+            "declaration": "public function __invoke(Request $request): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Admin/EngagementController.php": {
+        "sha256": "d0c8b1f1821b6295dd0fe9753a2e63a2bbbc5e3de815b0e36ef017ba9d886110",
+        "classification": "admin/web ownership tool; explicitly out-of-native-game unless product scope requests local equivalent",
+        "publicMethods": [
+          {
+            "line": 19,
+            "declaration": "public function __invoke(Request $request): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Admin/GameDataClubController.php": {
+        "sha256": "61f086f2784a18fa30b336e83a0493f7626145c4ceedb047fe7f87d7a7f3c440",
+        "classification": "admin/web ownership tool; explicitly out-of-native-game unless product scope requests local equivalent",
+        "publicMethods": [
+          {
+            "line": 15,
+            "declaration": "public function __construct(private readonly GameDataEditor $editor) {}"
+          },
+          {
+            "line": 17,
+            "declaration": "public function index(Request $request): JsonResponse"
+          },
+          {
+            "line": 25,
+            "declaration": "public function show(Request $request, int $sourceTeamId): JsonResponse"
+          },
+          {
+            "line": 30,
+            "declaration": "public function update(UpdateGameDataClubRequest $request, int $sourceTeamId): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Admin/GameDataDivisionSwapController.php": {
+        "sha256": "e964f405a192ff4f67ca1e84590fe4bb00093c3c0210ece42edf64a7d4bda987",
+        "classification": "admin/web ownership tool; explicitly out-of-native-game unless product scope requests local equivalent",
+        "publicMethods": [
+          {
+            "line": 14,
+            "declaration": "public function __construct(private readonly GameDataEditor $editor) {}"
+          },
+          {
+            "line": 16,
+            "declaration": "public function __invoke(SwapGameDataClubsRequest $request): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Admin/GameDataPlayerController.php": {
+        "sha256": "375a5daa6d6694791369d71e7aa08e30141f99b81296b364771425fc743baf8d",
+        "classification": "admin/web ownership tool; explicitly out-of-native-game unless product scope requests local equivalent",
+        "publicMethods": [
+          {
+            "line": 14,
+            "declaration": "public function __construct(private readonly GameDataEditor $editor) {}"
+          },
+          {
+            "line": 16,
+            "declaration": "public function update(UpdateGameDataPlayerRequest $request, int $sourcePlayerId): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Admin/InviteUserController.php": {
+        "sha256": "751cba3f28a778c22e21ee79e6bbe46401ad7ebef358bc9ef4d503a5d4f45fd3",
+        "classification": "admin/web ownership tool; explicitly out-of-native-game unless product scope requests local equivalent",
+        "publicMethods": [
+          {
+            "line": 19,
+            "declaration": "public function __construct(private readonly InvitationService $service) {}"
+          },
+          {
+            "line": 21,
+            "declaration": "public function __invoke(InviteUserRequest $request): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Admin/OverviewController.php": {
+        "sha256": "08b8dbd82f447233a8070e9401ae93c334f209ad252ad927fdcc96dfd3f7eb79",
+        "classification": "admin/web ownership tool; explicitly out-of-native-game unless product scope requests local equivalent",
+        "publicMethods": [
+          {
+            "line": 18,
+            "declaration": "public function __invoke(Request $request): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Admin/PendingRegistrationController.php": {
+        "sha256": "a70768c3afcad64da806e568fb166da86aca61efd7198b4220a767bf359abf6b",
+        "classification": "admin/web ownership tool; explicitly out-of-native-game unless product scope requests local equivalent",
+        "publicMethods": [
+          {
+            "line": 17,
+            "declaration": "public function __invoke(Request $request): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Admin/ReactivateUserController.php": {
+        "sha256": "31850db07d56a1ddfd9012b1a96c3cec9807e0b5b74596c4201373e09ad545dc",
+        "classification": "admin/web ownership tool; explicitly out-of-native-game unless product scope requests local equivalent",
+        "publicMethods": [
+          {
+            "line": 17,
+            "declaration": "public function __construct(private readonly UserAccessService $service) {}"
+          },
+          {
+            "line": 19,
+            "declaration": "public function __invoke(UserStateMutationRequest $request, User $user): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Admin/RejectRegistrationController.php": {
+        "sha256": "0a1457b4a7ef70b78c88f6239acffb0028ef9b6603e781bd4d38f1e957d583ac",
+        "classification": "admin/web ownership tool; explicitly out-of-native-game unless product scope requests local equivalent",
+        "publicMethods": [
+          {
+            "line": 18,
+            "declaration": "public function __construct(private readonly RegistrationDecisionService $service) {}"
+          },
+          {
+            "line": 20,
+            "declaration": "public function __invoke(RegistrationDecisionRequest $request, User $registration): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Admin/ResendInvitationController.php": {
+        "sha256": "31aab016912b69b8c45ce6c91c3bd40d809e0468879b3f5c7ce2a531ecf5d9d1",
+        "classification": "admin/web ownership tool; explicitly out-of-native-game unless product scope requests local equivalent",
+        "publicMethods": [
+          {
+            "line": 18,
+            "declaration": "public function __construct(private readonly InvitationService $service) {}"
+          },
+          {
+            "line": 20,
+            "declaration": "public function __invoke(InvitationMutationRequest $request, int $invitation): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Admin/RevokeInvitationController.php": {
+        "sha256": "a3038ecd1e2b7d1fbd89f6ff42a9a0177449b34f84091452510ebd152cb2f814",
+        "classification": "admin/web ownership tool; explicitly out-of-native-game unless product scope requests local equivalent",
+        "publicMethods": [
+          {
+            "line": 17,
+            "declaration": "public function __construct(private readonly InvitationService $service) {}"
+          },
+          {
+            "line": 19,
+            "declaration": "public function __invoke(InvitationMutationRequest $request, int $invitation): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Admin/SendUserPasswordResetController.php": {
+        "sha256": "41cf2f18901d674770f8ba2ab9a96d661c420c6a3d1d5f5899bcb7b4aa94d41e",
+        "classification": "web auth/session adapter not ported; native Apple trust separate",
+        "publicMethods": [
+          {
+            "line": 18,
+            "declaration": "public function __construct(private readonly PasswordResetService $passwordResetService, private readonly AuditRecorder $auditRecorder) {}"
+          },
+          {
+            "line": 20,
+            "declaration": "public function __invoke(UserStateMutationRequest $request, User $user): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Admin/StoreUserController.php": {
+        "sha256": "4583c44bbec69bac1e35cc45f2226fa5bf08b9528e310c93048dd196b11f102f",
+        "classification": "admin/web ownership tool; explicitly out-of-native-game unless product scope requests local equivalent",
+        "publicMethods": [
+          {
+            "line": 14,
+            "declaration": "public function __construct(private readonly UserAccountService $service) {}"
+          },
+          {
+            "line": 16,
+            "declaration": "public function __invoke(StoreUserRequest $request): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Admin/SuspendUserController.php": {
+        "sha256": "9765dd171ccd7fb55a1c2cda800a4daf1e687e35a41a142c99d5d3c66fcb7748",
+        "classification": "admin/web ownership tool; explicitly out-of-native-game unless product scope requests local equivalent",
+        "publicMethods": [
+          {
+            "line": 17,
+            "declaration": "public function __construct(private readonly UserAccessService $service) {}"
+          },
+          {
+            "line": 19,
+            "declaration": "public function __invoke(UserStateMutationRequest $request, User $user): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Admin/UpdateUserController.php": {
+        "sha256": "fd60299279f40a526b84b9088d77bada203ec1e3a48426cddbbf2585683cb255",
+        "classification": "admin/web ownership tool; explicitly out-of-native-game unless product scope requests local equivalent",
+        "publicMethods": [
+          {
+            "line": 14,
+            "declaration": "public function __construct(private readonly UserAccountService $service) {}"
+          },
+          {
+            "line": 16,
+            "declaration": "public function __invoke(UpdateUserRequest $request, User $user): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Admin/UserCreditController.php": {
+        "sha256": "f4c5c56fdd9449c4dadad580ec1951c4ac9abd293ddffd57b92bedc08a74926b",
+        "classification": "admin/web ownership tool; explicitly out-of-native-game unless product scope requests local equivalent",
+        "publicMethods": [
+          {
+            "line": 19,
+            "declaration": "public function show(Request $request, User $user): JsonResponse"
+          },
+          {
+            "line": 27,
+            "declaration": "public function store(AdjustCreditRequest $request, User $user, CreditService $credits, AuditRecorder $audit): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Admin/UserIndexController.php": {
+        "sha256": "6778aefdf73e46c993e467c56ce3de8fde665d4bc271fa82e92ea06b73ca5de7",
+        "classification": "admin/web ownership tool; explicitly out-of-native-game unless product scope requests local equivalent",
+        "publicMethods": [
+          {
+            "line": 17,
+            "declaration": "public function __invoke(Request $request): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Auth/AcceptInvitationController.php": {
+        "sha256": "afba483e7b4dc437d9b89c1dee1ed049e52f4e0d2911630f0d14ac6a1ad34e34",
+        "classification": "web auth/session adapter not ported; native Apple trust separate",
+        "publicMethods": [
+          {
+            "line": 16,
+            "declaration": "public function __construct(private readonly InvitationService $service) {}"
+          },
+          {
+            "line": 18,
+            "declaration": "public function __invoke(AcceptInvitationRequest $request): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Auth/AppleChallengeController.php": {
+        "sha256": "8b82a2f4007dd420a40b0c560ca25b5be8038b1c19aa6394be0d40049b9f031e",
+        "classification": "web auth/session adapter not ported; native Apple trust separate",
+        "publicMethods": [
+          {
+            "line": 15,
+            "declaration": "public function __invoke(AppleChallengeRequest $request, AppleSignInService $service): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Auth/AppleExchangeController.php": {
+        "sha256": "86f67fc359bc128ad8c1ef215b1c1aa76437ea5d57171c84bab3205fa3263b88",
+        "classification": "web auth/session adapter not ported; native Apple trust separate",
+        "publicMethods": [
+          {
+            "line": 16,
+            "declaration": "public function __invoke(AppleExchangeRequest $request, AppleSignInService $service): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Auth/CurrentUserController.php": {
+        "sha256": "6cdf4949d70c2ae349c2a52a79fca422f6128a8b8e617bed9cafd467e3b18fb8",
+        "classification": "web auth/session adapter not ported; native Apple trust separate",
+        "publicMethods": [
+          {
+            "line": 16,
+            "declaration": "public function __invoke(Request $request): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Auth/LoginController.php": {
+        "sha256": "2a8ce6da8fc096350f77bb3d9eaa194a3523bf60d1bdb95edc18df920ba5be4a",
+        "classification": "web auth/session adapter not ported; native Apple trust separate",
+        "publicMethods": [
+          {
+            "line": 17,
+            "declaration": "public function __invoke(LoginRequest $request): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Auth/LogoutController.php": {
+        "sha256": "461f8d7c9fcddb3d4957ec7c5df170a987397389194920cb7c017d83150afa90",
+        "classification": "web auth/session adapter not ported; native Apple trust separate",
+        "publicMethods": [
+          {
+            "line": 16,
+            "declaration": "public function __invoke(Request $request): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Auth/RegisterController.php": {
+        "sha256": "1bce9935e06469c9e64792178efa1ecc8f2037be7eff5aaf689094e658628c7e",
+        "classification": "web auth/session adapter not ported; native Apple trust separate",
+        "publicMethods": [
+          {
+            "line": 16,
+            "declaration": "public function __construct(private readonly EmailVerificationService $verificationService) {}"
+          },
+          {
+            "line": 18,
+            "declaration": "public function __invoke(RegisterRequest $request): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Auth/RequestPasswordResetController.php": {
+        "sha256": "ee5e5ae6c6cc203b7ea7cda52baad290ba1650171218a14e01d4cd404597fdcf",
+        "classification": "web auth/session adapter not ported; native Apple trust separate",
+        "publicMethods": [
+          {
+            "line": 14,
+            "declaration": "public function __construct(private readonly PasswordResetService $passwordResetService) {}"
+          },
+          {
+            "line": 16,
+            "declaration": "public function __invoke(RequestPasswordResetRequest $request): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Auth/ResendVerificationController.php": {
+        "sha256": "82328ea0456d2a7811879ecfc03182b63c48f14c7771be99a6a60b9abc62c17a",
+        "classification": "web auth/session adapter not ported; native Apple trust separate",
+        "publicMethods": [
+          {
+            "line": 15,
+            "declaration": "public function __construct(private readonly EmailVerificationService $verificationService) {}"
+          },
+          {
+            "line": 17,
+            "declaration": "public function __invoke(ResendVerificationRequest $request): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Auth/ResetPasswordController.php": {
+        "sha256": "f2c217690a6df3acd2d9aaf3b46dc927c5854b6ce12a2e7788c2b466516d1290",
+        "classification": "web auth/session adapter not ported; native Apple trust separate",
+        "publicMethods": [
+          {
+            "line": 14,
+            "declaration": "public function __construct(private readonly PasswordResetService $passwordResetService) {}"
+          },
+          {
+            "line": 16,
+            "declaration": "public function __invoke(ResetPasswordRequest $request): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Auth/VerifyEmailController.php": {
+        "sha256": "ff24585324970efea722335f7d0cc412e94d02cd4a724a88a5663c9be3f01f96",
+        "classification": "web auth/session adapter not ported; native Apple trust separate",
+        "publicMethods": [
+          {
+            "line": 14,
+            "declaration": "public function __construct(private readonly EmailVerificationService $verificationService) {}"
+          },
+          {
+            "line": 16,
+            "declaration": "public function __invoke(VerifyEmailRequest $request): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/CareerController.php": {
+        "sha256": "63daa122634586c2fd8282dbca24e68e3b9aac22cbf2d3ffb341c0a01fc5c05d",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 21,
+            "declaration": "public function index(Request $request): JsonResponse"
+          },
+          {
+            "line": 36,
+            "declaration": "public function store(StoreCareerRequest $request, CareerService $service): JsonResponse"
+          },
+          {
+            "line": 51,
+            "declaration": "public function show(Request $request, Career $career, SnapshotService $snapshots): JsonResponse"
+          },
+          {
+            "line": 64,
+            "declaration": "public function destroy(Request $request, Career $career): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/CareerLoadController.php": {
+        "sha256": "3af3165e0159ccbc1ea1c7b0d97d803269e39d6d3f3bb4ec611a5acb51414364",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 17,
+            "declaration": "public function show(Request $request, Career $career, string $idempotency_key, CareerService $service): JsonResponse"
+          },
+          {
+            "line": 29,
+            "declaration": "public function __invoke(LoadCareerRequest $request, Career $career, CareerService $service): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/CareerSetupController.php": {
+        "sha256": "072bfeec35a56b588f99263afb696a1fe3f28b9d2acaaab0aac82166825c3631",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 15,
+            "declaration": "public function __invoke(Request $request, GameDataRepository $repository, CountryCatalog $countries): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/ClubDecisionController.php": {
+        "sha256": "571d14aa457bb9998e49b56867308207c562d8fd601fc54c05758abe85b70722",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 18,
+            "declaration": "public function store(ClubDecisionRequest $request, Career $career, string $match_operation_id, ClubDecisionService $service): JsonResponse"
+          },
+          {
+            "line": 38,
+            "declaration": "public function show(Request $request, Career $career, string $match_operation_id, string $operation_id, ClubDecisionReceiptService $receipts): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Commerce/CatalogueController.php": {
+        "sha256": "c8068041d9724ece7105012f66253718477cdad25a2756673feb43236b104270",
+        "classification": "provider/commerce web adapter excluded; only native StoreKit equivalent if separately in product scope",
+        "publicMethods": [
+          {
+            "line": 13,
+            "declaration": "public function __invoke(Request $request, CommerceService $commerce): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Commerce/ChairmanEntitlementController.php": {
+        "sha256": "82a480b7da0c150e33948365b331145dd385ade5863be2967d6856d8427366d1",
+        "classification": "provider/commerce web adapter excluded; only native StoreKit equivalent if separately in product scope",
+        "publicMethods": [
+          {
+            "line": 17,
+            "declaration": "public function index(Request $request): JsonResponse"
+          },
+          {
+            "line": 24,
+            "declaration": "public function update(RedeemChairmanEntitlementRequest $request, ChairmanEntitlement $entitlement, CommerceService $commerce, SnapshotService $snapshots): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Commerce/OrderController.php": {
+        "sha256": "f628c2869b779a34ea478c6c714cdd60847c932575508cf89d26d8a5c5696004",
+        "classification": "provider/commerce web adapter excluded; only native StoreKit equivalent if separately in product scope",
+        "publicMethods": [
+          {
+            "line": 19,
+            "declaration": "public function index(Request $request): JsonResponse"
+          },
+          {
+            "line": 26,
+            "declaration": "public function store(StoreCommerceOrderRequest $request, CommerceService $commerce, CheckoutGateway $checkout): JsonResponse"
+          },
+          {
+            "line": 54,
+            "declaration": "public function show(Request $request, CommerceOrder $order): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/Commerce/StripeWebhookController.php": {
+        "sha256": "e1f44ef6faa9936c044c661d1a6a6a2c6520af817565331376e098a609e6583c",
+        "classification": "provider/commerce web adapter excluded; only native StoreKit equivalent if separately in product scope",
+        "publicMethods": [
+          {
+            "line": 15,
+            "declaration": "public function __invoke(Request $request, CheckoutGateway $checkout, CommerceService $commerce): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/CreditController.php": {
+        "sha256": "6fa1838884a1552a8f47c2c48aa09afdd14a33947f11279f75f0c1b5c208aa32",
+        "classification": "admin/web ownership tool; explicitly out-of-native-game unless product scope requests local equivalent",
+        "publicMethods": [
+          {
+            "line": 15,
+            "declaration": "public function __invoke(Request $request): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/EchoCommandController.php": {
+        "sha256": "d049930772e205629a52ac6d2948f174534205e341bb15f6bac15ade22986328",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 12,
+            "declaration": "public function __invoke(EchoCommandRequest $request): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/EconomyController.php": {
+        "sha256": "8a8fa45e589c35d31a80392735cad77d3e10ef2138278bf03d1a552ee4bd1c95",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 16,
+            "declaration": "public function show(Request $request, Career $career, EconomyService $service): JsonResponse"
+          },
+          {
+            "line": 23,
+            "declaration": "public function command(EconomyCommandRequest $request, Career $career, EconomyService $service): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/FootballWorldController.php": {
+        "sha256": "ab06ea03dffb1e7a76987ad69c16ce300be7e14e9a4060054bba0f93813da092",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 26,
+            "declaration": "public function club(Request $request, Career $career, SnapshotService $snapshots): JsonResponse"
+          },
+          {
+            "line": 34,
+            "declaration": "public function squad(Request $request, Career $career, SnapshotService $snapshots, InternationalDuty $internationalDuty, CupScheduler $cups): JsonResponse"
+          },
+          {
+            "line": 105,
+            "declaration": "public function divisions(Request $request, Career $career, SnapshotService $snapshots, ClubRecords $records): JsonResponse"
+          },
+          {
+            "line": 130,
+            "declaration": "public function fixtures(Request $request, Career $career, SnapshotService $snapshots, CupScheduler $cups, EuropeanCompetitionScheduler $europe): JsonResponse"
+          },
+          {
+            "line": 204,
+            "declaration": "public function calendar(Request $request, Career $career, SnapshotService $snapshots, CupScheduler $scheduler, EuropeanCompetitionScheduler $europe): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/HealthController.php": {
+        "sha256": "e21a378f6097703e6b8c789194183a16675270cb3a5c7f74d3696b8ec040b3b9",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 12,
+            "declaration": "public function __invoke(Request $request): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/LiveMatchManagementController.php": {
+        "sha256": "eab759f6e085d1c11cf574feb1b8248db2c4d21371d19acf4c946b24af8dce31",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 18,
+            "declaration": "public function __invoke(LiveMatchManagementRequest $request, Career $career, LiveMatchManagementService $service): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/LivingCareerController.php": {
+        "sha256": "8783b6e1c4a154b9f0c3faa195cd4ba4b24e39f544fe944b1c278df2549894c7",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 16,
+            "declaration": "public function show(Request $request, Career $career, LivingCareerService $service): JsonResponse"
+          },
+          {
+            "line": 23,
+            "declaration": "public function command(LivingCareerCommandRequest $request, Career $career, LivingCareerService $service): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/ManualSaveController.php": {
+        "sha256": "de509de75691862bf2c90261032f2db1ef1cffb3607b8d4a0c65671362103cce",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 16,
+            "declaration": "public function __invoke(StoreManualSaveRequest $request, Career $career, CareerService $service): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/MatchController.php": {
+        "sha256": "9854b69bf7eacc133457beab56ac8050aa8d9608b192b38c73a95c8ef7d86503",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 20,
+            "declaration": "public function __invoke(PlayMatchRequest $request, Career $career, PlayMatchService $service): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/MatchReceiptController.php": {
+        "sha256": "d793364f8f46de0203aa974bed4613283368e0f196d14d1d895735e36832626c",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 15,
+            "declaration": "public function __invoke(Request $request, Career $career, string $operation_id, MatchReceiptService $receipts): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/MatchSummaryController.php": {
+        "sha256": "b682bf0c2522c50d0427a62fd273e4723a279276c340de05e2402c473df21b74",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 15,
+            "declaration": "public function __invoke(Request $request, Career $career, string $operation_id, MatchSummaryService $summaries): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/OfferReviewController.php": {
+        "sha256": "1f2b4be288ac467e220550cd0f0eeaccb225c8daec07dd59cd080db6efc8de10",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 18,
+            "declaration": "public function store(OfferReviewRequest $request, Career $career, OfferReviewService $service): JsonResponse"
+          },
+          {
+            "line": 38,
+            "declaration": "public function show(Request $request, Career $career, string $operation_id, OfferReviewReceiptService $receipts): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/ReadinessController.php": {
+        "sha256": "85c5f62cb575f597041cac2bd9749d08b02abafd707d191dc34c34d282f72105",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 15,
+            "declaration": "public function __invoke(Request $request, ReadinessProbe $probe): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/SeasonCompletionController.php": {
+        "sha256": "81e8ac028a27fb6959e1e6ad4bf9163891cd7c82a50bd39b5ca2ff203b01ff65",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 18,
+            "declaration": "public function __invoke(CompleteSeasonRequest $request, Career $career, CompleteSeasonService $service): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Api/V1/WeeklyAccountsController.php": {
+        "sha256": "c82e81c52742f46c0ba6e10952f1ae0a92c52b02b2bd77a7e13d48b3c6e88f16",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 18,
+            "declaration": "public function store(WeeklyAccountsRequest $request, Career $career, string $match_operation_id, WeeklyAccountsService $service): JsonResponse"
+          },
+          {
+            "line": 38,
+            "declaration": "public function show(Request $request, Career $career, string $match_operation_id, string $operation_id, WeeklyAccountsReceiptService $receipts): JsonResponse"
+          }
+        ]
+      },
+      "web/backend/app/Http/Controllers/Controller.php": {
+        "sha256": "25d1c1ef8e6cc8a376553faacfba2b07d9dfaee9bdbb84f14f77517580e9deb1",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": []
+      },
+      "web/backend/app/Http/Controllers/Web/ApplicationShellController.php": {
+        "sha256": "066bb904ee9b2b76b4eb88b064b9c101f98c4cbde3f33bd4ea0d0263066df243",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 10,
+            "declaration": "public function __invoke(): BinaryFileResponse"
+          }
+        ]
+      }
+    },
+    "requestValidation": {
+      "web/backend/app/Http/Requests/AdjustCreditRequest.php": {
+        "sha256": "44363d43e1fb060351edf0fe0270b82791df064298c3f29bd9011b3769881a25",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 13,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 23,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/Api/V1/Admin/InvitationMutationRequest.php": {
+        "sha256": "d4d455c076ee2a611fc513ac350479521db44822442b05d9fb0523b1cf2921d2",
+        "classification": "admin/web ownership tool; explicitly out-of-native-game unless product scope requests local equivalent",
+        "publicMethods": [
+          {
+            "line": 13,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 23,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/Api/V1/Admin/InviteUserRequest.php": {
+        "sha256": "f8dc1752c3c42ff1cb9174e13cd735ba1267be359f57818e07d65765b26fdee5",
+        "classification": "admin/web ownership tool; explicitly out-of-native-game unless product scope requests local equivalent",
+        "publicMethods": [
+          {
+            "line": 16,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 26,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/Api/V1/Admin/RegistrationDecisionRequest.php": {
+        "sha256": "31e8f4da408f262543e60edeeff193f403a95df76c346ad075014b7fbdf5b134",
+        "classification": "admin/web ownership tool; explicitly out-of-native-game unless product scope requests local equivalent",
+        "publicMethods": [
+          {
+            "line": 13,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 23,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/Api/V1/Admin/StoreUserRequest.php": {
+        "sha256": "ab61aa1a12bd480c7452a2e5d1311b91f14e14fdd935084c436da94ddd87f983",
+        "classification": "admin/web ownership tool; explicitly out-of-native-game unless product scope requests local equivalent",
+        "publicMethods": [
+          {
+            "line": 14,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 24,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/Api/V1/Admin/SwapGameDataClubsRequest.php": {
+        "sha256": "c815f971a231778c15bf52463b9c04b9d3ac3a5aa5e1cdf4a32098c6c068e315",
+        "classification": "admin/web ownership tool; explicitly out-of-native-game unless product scope requests local equivalent",
+        "publicMethods": [
+          {
+            "line": 13,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 23,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/Api/V1/Admin/UpdateGameDataClubRequest.php": {
+        "sha256": "cd50a4f92311c01796abc8a3972404ed0853c7d33881d4777eb5db40a7324d4c",
+        "classification": "admin/web ownership tool; explicitly out-of-native-game unless product scope requests local equivalent",
+        "publicMethods": [
+          {
+            "line": 12,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 18,
+            "declaration": "public function rules(): array"
+          },
+          {
+            "line": 42,
+            "declaration": "public function editorData(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/Api/V1/Admin/UpdateGameDataPlayerRequest.php": {
+        "sha256": "02cdb15b0c5055a4f76fb6de43a7d4e067f2c5130ae224ca6760c4e8c2847478",
+        "classification": "admin/web ownership tool; explicitly out-of-native-game unless product scope requests local equivalent",
+        "publicMethods": [
+          {
+            "line": 11,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 17,
+            "declaration": "public function rules(): array"
+          },
+          {
+            "line": 55,
+            "declaration": "public function editorData(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/Api/V1/Admin/UpdateUserRequest.php": {
+        "sha256": "3c8dd32defcc442f55b879e0cb8cad41e2bd7a430883d46b2bd1af9acc3aa7dc",
+        "classification": "admin/web ownership tool; explicitly out-of-native-game unless product scope requests local equivalent",
+        "publicMethods": [
+          {
+            "line": 17,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 27,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/Api/V1/Admin/UserStateMutationRequest.php": {
+        "sha256": "212748e184279673952ce3a5501c257ddf528e766f1b56d3da65cf204665ee48",
+        "classification": "admin/web ownership tool; explicitly out-of-native-game unless product scope requests local equivalent",
+        "publicMethods": [
+          {
+            "line": 13,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 23,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/Api/V1/Auth/AcceptInvitationRequest.php": {
+        "sha256": "455df341244b49baf60159f264828ed4806a55be065a5facb0c9d04464d571bb",
+        "classification": "web auth/session adapter not ported; native Apple trust separate",
+        "publicMethods": [
+          {
+            "line": 15,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 25,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/Api/V1/Auth/AppleAuthRequest.php": {
+        "sha256": "7783fb8a65552012f70611bd724c7770e4db61be3f2e2bf420ca8de8d417afde",
+        "classification": "web auth/session adapter not ported; native Apple trust separate",
+        "publicMethods": [
+          {
+            "line": 13,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 33,
+            "declaration": "public function validationData(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/Api/V1/Auth/AppleChallengeRequest.php": {
+        "sha256": "efa9bdd0bb8cb798798b59ad8a0cd7e939b9476852c08d7acbc50b13d1ca3da6",
+        "classification": "web auth/session adapter not ported; native Apple trust separate",
+        "publicMethods": [
+          {
+            "line": 7,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/Api/V1/Auth/AppleExchangeRequest.php": {
+        "sha256": "97a063a5b0fb2bdbd8e2ec2cc888fc9ad96c8cb8a994fd8fc04eef3afaa534f4",
+        "classification": "web auth/session adapter not ported; native Apple trust separate",
+        "publicMethods": [
+          {
+            "line": 7,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/Api/V1/Auth/LoginRequest.php": {
+        "sha256": "708a019b7e0460f139e1d9cb39d5a8d5c36f32b273d818ed80003a68f8b5054f",
+        "classification": "web auth/session adapter not ported; native Apple trust separate",
+        "publicMethods": [
+          {
+            "line": 13,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 23,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/Api/V1/Auth/RegisterRequest.php": {
+        "sha256": "9f22b831e585916c762c3e651769bf41d3289ca35f1f439f9a273677c634d669",
+        "classification": "web auth/session adapter not ported; native Apple trust separate",
+        "publicMethods": [
+          {
+            "line": 16,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 26,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/Api/V1/Auth/RequestPasswordResetRequest.php": {
+        "sha256": "07f6fae173434b5b741175ec7045bd8c74ebc52cf61283eb3dc98cba177c0b76",
+        "classification": "web auth/session adapter not ported; native Apple trust separate",
+        "publicMethods": [
+          {
+            "line": 14,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 24,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/Api/V1/Auth/ResendVerificationRequest.php": {
+        "sha256": "69677693e40a6d136f3ec5a60d0bab819a61b13180e65fc7071292863df7d2d7",
+        "classification": "web auth/session adapter not ported; native Apple trust separate",
+        "publicMethods": [
+          {
+            "line": 14,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 24,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/Api/V1/Auth/ResetPasswordRequest.php": {
+        "sha256": "330850a328e13f6594df57895dc1df90ee34c0bbfcadcdbe85f677b52b8b2a36",
+        "classification": "web auth/session adapter not ported; native Apple trust separate",
+        "publicMethods": [
+          {
+            "line": 15,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 25,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/Api/V1/Auth/VerifyEmailRequest.php": {
+        "sha256": "38051a85692834d942ea3b926e293a4880e05f5bf92de326ba87e2ada4267a2d",
+        "classification": "web auth/session adapter not ported; native Apple trust separate",
+        "publicMethods": [
+          {
+            "line": 14,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 24,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/Api/V1/EchoCommandRequest.php": {
+        "sha256": "ce7811e48d6433f99190618eace31fdfb81862e4650a469078abc461f47305eb",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 13,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 23,
+            "declaration": "public function rules(): array"
+          },
+          {
+            "line": 29,
+            "declaration": "public function messages(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/ClubDecisionRequest.php": {
+        "sha256": "930ea25ae46ae5c771272ab5e690dba891435225c253acaa64df02b5f6303cea",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 15,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 34,
+            "declaration": "public function validationData(): array"
+          },
+          {
+            "line": 39,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/CompleteSeasonRequest.php": {
+        "sha256": "96c7becd136036a190c6ca52f7089e4ee995936217f9914efd6ccdf8ef3b3c6b",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 13,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 23,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/EconomyCommandRequest.php": {
+        "sha256": "4c398a90cef4edcf08cfb4712fa4e2160ffc97f723284597610487bdb3d1e9c6",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 13,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 23,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/KeyedMatchJson.php": {
+        "sha256": "efdab2df1e1fdb8ece8a2081d9cff28c0785b213bdec057af9fd6fbea3d0f055",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 20,
+            "declaration": "public function decode(string $raw, string $contentType, bool $frameworkKeyed = false, bool $parameterKeyed = false): ?array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/LiveMatchManagementRequest.php": {
+        "sha256": "d4b023239c5d0760fbc03b34e454c873d05b380806d59d82cff9105edd99f4d7",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 15,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 25,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/LivingCareerCommandRequest.php": {
+        "sha256": "1fc051985c4bdd9a565d488e7649ee47360b1c354cf49f8e3bf16c5542470843",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 15,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 25,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/LoadCareerRequest.php": {
+        "sha256": "4d74032492fba4e134a738940346afe9953175c1699a7299a43576b6d482d662",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 10,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 16,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/OfferReviewRequest.php": {
+        "sha256": "1b35f9f973a773c55c03db3aa6defdb407b5608c2331427057c9428463e405c0",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 15,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 34,
+            "declaration": "public function validationData(): array"
+          },
+          {
+            "line": 39,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/PlayMatchRequest.php": {
+        "sha256": "ef33766a95f33de3598ef85da0f6f392fdae17e23384cfe83592f3326598aab0",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 31,
+            "declaration": "public function keyedInput(): ?array"
+          },
+          {
+            "line": 39,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 49,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/RedeemChairmanEntitlementRequest.php": {
+        "sha256": "bff7747d91d870673b63a18dee32ead2b0bc49609e1892ef09f625d5ba527c90",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 13,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 23,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/StoreCareerRequest.php": {
+        "sha256": "1fbf002c2f7061c9b80f8dc0dedf2da38a0964bc4905b5d9d51a8106703e85a0",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 21,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 31,
+            "declaration": "public function rules(GameDataRepository $repository, CountryCatalog $countries): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/StoreCommerceOrderRequest.php": {
+        "sha256": "6119e4c4f68f167b491fecce7a74a5748075d4b143379cb5a3f46059abfc41e4",
+        "classification": "provider/commerce web adapter excluded; only native StoreKit equivalent if separately in product scope",
+        "publicMethods": [
+          {
+            "line": 13,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 23,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/StoreManualSaveRequest.php": {
+        "sha256": "7ac1a5e4545d9ba5c7d228d185d6f40ed486a79f5c703f98bcf9763ccfad4a7b",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 13,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 23,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      },
+      "web/backend/app/Http/Requests/WeeklyAccountsRequest.php": {
+        "sha256": "d1e817cd1f066ce5f2921f479d77aedc4d161335fee3c98c9f588765aee85fec",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": [
+          {
+            "line": 16,
+            "declaration": "public function authorize(): bool"
+          },
+          {
+            "line": 36,
+            "declaration": "public function validationData(): array"
+          },
+          {
+            "line": 41,
+            "declaration": "public function rules(): array"
+          }
+        ]
+      }
+    },
+    "routeDefinitions": {
+      "web/backend/routes/api.php": {
+        "sha256": "7f8518eb1bf586310cbba26e5a1729ef6b54fdaa4e04b58975d40bae08b2d3c2",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": []
+      },
+      "web/backend/routes/console.php": {
+        "sha256": "9adccc33e7dd400683e434774077c7fdb2f299c5712cedf16a43fdf56f2850fa",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": []
+      },
+      "web/backend/routes/web.php": {
+        "sha256": "8c867a5d19add2ce3234457b14809b7dca52ad3e94efe3bbc9fbdefcb05c502c",
+        "classification": "native-equivalent-player-semantics; HTTP wrapper dev-only",
+        "publicMethods": []
+      }
+    }
+  },
+  "nativeAPI": "Typed in-process Swift only; no HTTP/Laravel runtime",
+  "excludedTransport": "Web authentication/password/admin/invitations/session/Stripe/remote verification are not native gameplay APIs. Native Apple AuthenticationServices/explicit StoreKit only.",
+  "remainingGate": "Owner-by-owner existing Swift semantic coverage and exact reached dependency manifests before implementation; file existence/public signature is not parity.",
+  "resourceAndCodecPins": {
+    "web/backend/app/Infrastructure/Persistence/SnapshotCodec.php": "7a2caa705e848f9a62ea4e74d66dd456af69d81dff34660d64ca89ae25d53d99",
+    "web/backend/resources/game-data/next-world-v1.json": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d",
+    "web/data/source/world.json": "283805da656e1aa399a936333c590a79ab4556c66902c4ea22e0330c4e7c7069"
+  },
+  "nativeRandomAndResourcePins": {
+    "app/apple/LocalGameEngine/SeededRandom.swift": "4476ae9698dd4a1c963397676b1f49a6b81ea852cc06677cbda9ad199b2bd9fc",
+    "app/apple/LocalGameEngine/Resources/next-world-v1.json": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d",
+    "app/apple/LocalGameEngine/Resources/countries-v1.json": "4ef4425fdc1ffe09860135f4ffc0eb0a3cb9e51c684ae8a65be1d585cf644ad2",
+    "app/apple/LocalGameEngine/Resources/countries-manifest.json": "02065b6a03eb7364f4d7fc55de0fa473e6f20cd98869c83467f13f5a0b383e68"
+  },
+  "randomNaming": "Actual gameplay PHP/Swift Football SeededRandom is distinct from Domain/Shared/Random/XorShift32, whose observed callsites are PhaseZeroMatchProof and PhaseZeroArchitectureTest. Pin and classify as proof/legacy, not a substitute gameplay RNG or omitted source family; any future caller requires explicit classification.",
+  "controllerCaveat": "FootballWorldController read methods call source scheduler/normalizers on local copy; equivalent native reads must reproduce projections without persisted writes. Route/request rules are behavioral inputs, not shipping HTTP endpoints. Constructors in publicMethods are inventory declarations, never completed APIs.",
+  "sharedRandomProofPins": {
+    "web/backend/app/Domain/Shared/Random/XorShift32.php": "9ba7fbee2912788e713421a1660f60f16677cb1f8ef01d194a3724893387e141",
+    "web/backend/app/Domain/Match/PhaseZeroMatchProof.php": "c07d4ac71863fb2a0e874a4ed459098855e97e9d9a2d309a28c7b6ed3d3acbf4",
+    "web/backend/tests/Unit/PhaseZeroArchitectureTest.php": "13b68c5aa8bc158d01c5fe3b378a7e3908ca8af6a2acfbbda82ff6bba56bf7ff"
+  }
+}

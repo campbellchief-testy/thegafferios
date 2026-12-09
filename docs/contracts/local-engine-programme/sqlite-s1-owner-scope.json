@@ -1,0 +1,25 @@
+{
+  "status": "EXACT_UNSELECTED_SOURCE_ONLY_S1_APPROVED",
+  "newPaths": [
+    "app/apple/LocalSQLitePersistence016/LocalSQLiteConnection.swift",
+    "app/apple/LocalSQLitePersistence016/LocalSQLiteSchema.swift",
+    "app/apple/LocalSQLitePersistence016/SQLitePrimitiveTests.swift",
+    "app/apple/LocalSQLitePersistence016/SQLiteProtectionProbe.swift",
+    "app/apple/LocalSQLitePersistence016/README.md",
+    "app/apple/test-native-local-sqlite-primitives.sh"
+  ],
+  "existingProductionEdits": [],
+  "systemDependencies": [
+    "Foundation",
+    "SQLite3 / SDK libsqlite3",
+    "Darwin on Apple platforms"
+  ],
+  "currentStoreDependencies": "NONE; no LocalGameStore/Keychain/identity/controller import or live source root",
+  "sourceAuthority": "sqlite-native-design-source-pins.json plus actual active iOS/macOS sqlite3 headers/lib versions and public SQLite atomiccommit/pragma docs",
+  "productionExclusion": "No project/LocalRulesInputs/resources/entitlements/AppRoot/frontend/caps/profile/migration changes. Never select test/probe in shipping target.",
+  "runtimeBoundary": "Only source now. Compilation/tempDB/probes after independent DM serialgrant; no app install/UI/device/Keychain operations. Actual device protection remains separate.",
+  "owner": "ROOT SOLE S1 DEVELOPER; no second source owner",
+  "actor": "<attached-sqlite-s1-checkout>",
+  "branch": "delivery/local-sqlite-s1",
+  "base": "8fdbd86"
+}

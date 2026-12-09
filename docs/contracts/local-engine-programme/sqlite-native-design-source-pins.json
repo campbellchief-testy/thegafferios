@@ -1,0 +1,22 @@
+{
+  "status": "READONLY_DESIGN_NO_IMPLEMENTATION_OR_MIGRATION",
+  "repository": "<ios-repository>",
+  "currentSourcePins": {
+    "app/apple/LocalGameEngine/LocalStore/LocalGameStore.swift": "e14f8f4f9d03eeacd4801fbf5f3368d3b26a863e47f559e825a4331391623623",
+    "app/apple/LocalGameEngine/LocalStore/LocalCareerRecord.swift": "f5d758f768debb57f2116394c9b210ada350f1f5cc9649f9a994cc53ae2ac9b8",
+    "app/apple/LocalGameEngine/LocalStore/LocalAccountClaim.swift": "ac886d2139102d364e7ffd6e9fb9479b615b7c7f9c93efa48ce558d4cea5c8da",
+    "app/apple/LocalGameEngine/LocalStore/LocalGameFiles.swift": "785c28cf710b93a76d217727cd1bee2fc3c47a176b4fdb078502ca2a96e2b71b",
+    "app/apple/LocalController/LocalActionPlan.swift": "525eca40f34755aa9d44931a381e29efca23f6289922379fb55c3a6ad4d83be8",
+    "app/apple/LocalController/LocalGameController.swift": "c00f705fc9ac9eb1ad80d0f9dc0f82829b52e0a28eca63f369fcd927fe0e372a",
+    "app/apple/TheGaffer/LocalRuleManifest.swift": "09eea6563d2e6a66425f86949190a6b16e12fe1163123d3ed729b174cc71a7b7",
+    "docs/contracts/native-architecture-governance.md": "b0443431872272a2bb5b0ed80355da5dd6e862f51f9d3dd2d1354aa600fa5011"
+  },
+  "sdkHeader": {
+    "path": "<selected-xcode-developer>/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/usr/include/sqlite3.h",
+    "sha256": "08e576e228c73762fe31d6db3aa9fb445be8a4cd7ad9ba7d872c3df984bdcdaa",
+    "observedSymbol": "SQLITE_OPEN_FILEPROTECTION_COMPLETE",
+    "line": 634
+  },
+  "nativeSQLiteImplementationFound": false,
+  "historicalSQLiteProofMeaning": "Laravel and disposable oracle DB only, not native persistence proof"
+}

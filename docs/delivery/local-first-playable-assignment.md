@@ -2,6 +2,10 @@
 
 Authority: [DEC-014](../contracts/local-swift-game-engine.md) and [DEC-015 Architect/Apple-only boundary](../contracts/native-architecture-governance.md). All production mechanics and database/persistent data stay on-device; external calls are Apple services only, never a custom account/game API. Baseline iOS `ffaf3fe`; read-only PHP oracle `3bb0dc5`. Existing remote gameplay work is halted and preserved, not promoted as the native engine.
 
+## Historical harness sequencing — current programme supersedes
+
+The implementation sequence below records the retained first-playable foundation and verification harness, rather than the active full-game assignment. The user now prioritises the [complete lower-level Swift domain/local API and SQLite programme](../contracts/local-engine-programme/full-local-api-and-sqlite-programme.md) before final frontend contracts and frontend expansion. Preserve completed evidence and the installed careers; in-flight012 QA may finish and pure013/014 work continues within frozen scopes. No new live migration, profile reset or final frontend capability follows from this historical assignment.
+
 ## Immediate implementation packet A — real RNG and local catalogue
 
 The iOS/Swift owner ports `Domain/Football/SeededRandom.php` exactly and loads the unmodified `next-world-v1.json` catalogue locally. Proposed isolated namespace: `app/apple/LocalGameEngine/`. No gameplay SessionBroker/API methods, network library, cloud service or additional package is permitted.

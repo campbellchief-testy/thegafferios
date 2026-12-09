@@ -1,0 +1,525 @@
+{
+  "status": "READ_ONLY_PLANNING_NOT_FULL_TRANSITIVE_EXECUTION_CLOSURE",
+  "phpRevision": "3bb0dc5576841afe3cd68cf4910514b552dc1c67",
+  "referenceRoot": "<immutable-php-oracle-root>",
+  "phpSourceAnchors": {
+    "web/backend/app/Domain/Football/SeasonEngine.php": {
+      "sha256": "e52cffff0ed3fcd1c3fc215048c725f6978a81409918fda67bac5beccdadfbd8",
+      "publicAnchors": [
+        {
+          "line": 7,
+          "declaration": "public function __construct("
+        },
+        {
+          "line": 21,
+          "declaration": "public function complete(array $world): array"
+        },
+        {
+          "line": 126,
+          "declaration": "public function selection(array &$world, int $clubKey): array"
+        },
+        {
+          "line": 295,
+          "declaration": "public function rollover(array $world): array"
+        },
+        {
+          "line": 416,
+          "declaration": "public function recordMatch(array &$world, int $fixtureIndex, array $result, bool $rankTables = true): void"
+        },
+        {
+          "line": 493,
+          "declaration": "public function settleDiscipline(array &$world, int $homeClubKey, int $awayClubKey, array $result): void"
+        },
+        {
+          "line": 527,
+          "declaration": "public function completePlayedMatchdays(array &$world, int $humanClubKey): void"
+        },
+        {
+          "line": 577,
+          "declaration": "public function advanceUnmanagedLeagueWeek(array &$world): ?string"
+        },
+        {
+          "line": 618,
+          "declaration": "public function settleFitness(array &$world, int $clubKey, array $starting, array $result, string $side): void"
+        }
+      ]
+    },
+    "web/backend/app/Domain/Football/SeasonSimulator.php": {
+      "sha256": "3488caab74c9c50073ec890c807007a3b9b965cdc24e29442e445a83d0443c84",
+      "publicAnchors": [
+        {
+          "line": 10,
+          "declaration": "public function complete(array $world): array"
+        }
+      ]
+    },
+    "web/backend/app/Domain/Football/CupScheduler.php": {
+      "sha256": "abaaa63d45d634bd2dfe97e1942fb5378e5efb1b52f39f7150a508ef4d156b68",
+      "publicAnchors": [
+        {
+          "line": 12,
+          "declaration": "public function __construct(private readonly ClubRecords $records) {}"
+        },
+        {
+          "line": 15,
+          "declaration": "public function ensureInitialDraws(array &$world): void"
+        },
+        {
+          "line": 49,
+          "declaration": "public function refreshEntryRounds(array &$world): void"
+        },
+        {
+          "line": 176,
+          "declaration": "public function advanceCompletedRounds(array &$world): void"
+        },
+        {
+          "line": 210,
+          "declaration": "public function isFinal(array $fixture): bool"
+        },
+        {
+          "line": 224,
+          "declaration": "public function isWatchableFinal(array $fixture): bool"
+        },
+        {
+          "line": 236,
+          "declaration": "public function reservedRounds(array $world, string $competition): array"
+        }
+      ]
+    },
+    "web/backend/app/Domain/Football/EuropeanCompetitionScheduler.php": {
+      "sha256": "e2205f20ebe99ad556fa6434516eba667ab6dbcd5f3360661c374df66bac740d",
+      "publicAnchors": [
+        {
+          "line": 28,
+          "declaration": "public function initialize(array &$world): void"
+        },
+        {
+          "line": 54,
+          "declaration": "public function qualificationFields(array $world, ?int $season = null): array"
+        },
+        {
+          "line": 90,
+          "declaration": "public function prepareNextSeason(array &$world): void"
+        },
+        {
+          "line": 96,
+          "declaration": "public function advanceCompletedStages(array &$world): void"
+        },
+        {
+          "line": 144,
+          "declaration": "public function isEuropeanFixture(array $fixture): bool"
+        },
+        {
+          "line": 153,
+          "declaration": "public function decidingLegContext(array $world, array $fixture): ?array"
+        }
+      ]
+    },
+    "web/backend/app/Domain/Football/SeasonMovement.php": {
+      "sha256": "8c78dd6ba3c85d3791113ddcc738e6a0ad14ec978416243f690440eb8120fc3e",
+      "publicAnchors": [
+        {
+          "line": 14,
+          "declaration": "public function prepareSuperLeagueExchange(array &$world): void"
+        },
+        {
+          "line": 45,
+          "declaration": "public function apply(array &$world): void"
+        }
+      ]
+    },
+    "web/backend/app/Domain/Football/LeagueTableRanking.php": {
+      "sha256": "a83ce50c651d7d993a8b294409535a964a5c33c8ba1696b70a5dfee44a04df6f",
+      "publicAnchors": [
+        {
+          "line": 11,
+          "declaration": "public static function orderedClubKeys(array $clubKeys, array $tables): array"
+        },
+        {
+          "line": 26,
+          "declaration": "public static function assignRanks(array &$tables, array $divisions): void"
+        }
+      ]
+    },
+    "web/backend/app/Domain/Football/ClubRecords.php": {
+      "sha256": "6fd1c23d14bd038f4d06287cd6323ac3942ce7d5a541ffdf3fbd9d9903ff534f",
+      "publicAnchors": [
+        {
+          "line": 8,
+          "declaration": "public function ensure(array &$world): void"
+        },
+        {
+          "line": 27,
+          "declaration": "public function recordSeason(array &$world): void"
+        },
+        {
+          "line": 131,
+          "declaration": "public function recordMatch(array &$world, int $homeClubKey, int $awayClubKey, int $homeGoals, int $awayGoals): void"
+        },
+        {
+          "line": 139,
+          "declaration": "public function recordCupWinner(array &$world, string $competition, int $clubKey): void"
+        },
+        {
+          "line": 152,
+          "declaration": "public function recordLeagueWinner(array &$world, string $division, int $clubKey): void"
+        }
+      ]
+    },
+    "web/backend/app/Domain/Football/SquadConfidence.php": {
+      "sha256": "0b509e4fc7dfeef461b63d6680d6b9884b6c061f531620ced29ee385627b1137",
+      "publicAnchors": [
+        {
+          "line": 10,
+          "declaration": "public function effectiveRating(int $confidence): int"
+        },
+        {
+          "line": 20,
+          "declaration": "public function allOverConfident(array $world, array $starting): bool"
+        },
+        {
+          "line": 36,
+          "declaration": "public function applySelectionResponse(array &$world, int $clubKey, array $selection): void"
+        },
+        {
+          "line": 78,
+          "declaration": "public function applyResult(array &$world, int $homeClubKey, int $awayClubKey, array $result): void"
+        }
+      ]
+    },
+    "web/backend/app/Domain/Football/PlayerInfluence.php": {
+      "sha256": "c1b85c23936755579184606e8e91f1a2841a23f74a1b8d9a87475de52cfcb35c",
+      "publicAnchors": [
+        {
+          "line": 10,
+          "declaration": "public static function experience(array $player): int"
+        },
+        {
+          "line": 22,
+          "declaration": "public static function leadership(array $player): int"
+        },
+        {
+          "line": 34,
+          "declaration": "public static function teamRatingModifier(array $players): int"
+        },
+        {
+          "line": 59,
+          "declaration": "public static function confidenceChange(array $player, int $change): int"
+        }
+      ]
+    },
+    "web/backend/app/Domain/Football/PlayerDevelopmentPlans.php": {
+      "sha256": "c4cbe584a725c228f9ad366501219358703426c56abbf29d5676739f26d7b5a7",
+      "publicAnchors": [
+        {
+          "line": 8,
+          "declaration": "public static function set(array &$world, int $playerKey, string $role, int $minutesGoal): void"
+        },
+        {
+          "line": 35,
+          "declaration": "public static function recordMatch(array &$world, array $result, int $fixtureIndex): void"
+        },
+        {
+          "line": 77,
+          "declaration": "public static function recordSubstitution(array &$world, int $fixtureIndex, int $season, int $minute, int $duration, int $outgoing, int $incoming): void"
+        },
+        {
+          "line": 113,
+          "declaration": "public static function view(array $world): array"
+        }
+      ]
+    },
+    "web/backend/app/Domain/Football/InternationalDuty.php": {
+      "sha256": "2a333bab3c7d0b17b4d310a75a374787d1271982126a4afc706a3a2e806fa127",
+      "publicAnchors": [
+        {
+          "line": 10,
+          "declaration": "public function isWindow(array $fixture): bool"
+        },
+        {
+          "line": 24,
+          "declaration": "public function playerKeysForFixture(array $world, int $fixtureIndex): array"
+        },
+        {
+          "line": 74,
+          "declaration": "public function isCalledUp(array $world, int $playerKey): bool"
+        }
+      ]
+    },
+    "web/backend/app/Domain/Football/LivingCareerEngine.php": {
+      "sha256": "133975d561ae83bc030224a6fd812192bb133783a0c682e4d0152f9efbb3642f",
+      "publicAnchors": [
+        {
+          "line": 18,
+          "declaration": "public function __construct("
+        },
+        {
+          "line": 24,
+          "declaration": "public function ensure(array &$world): void"
+        },
+        {
+          "line": 299,
+          "declaration": "public function assessAiManagerAfterMatchday(array &$world, string $date, ?int $preferredClubKey = null): void"
+        },
+        {
+          "line": 374,
+          "declaration": "public function assessAfterMatch(array &$world, ?int $matchWeek = null): ?array"
+        },
+        {
+          "line": 536,
+          "declaration": "public function advanceSeason(array &$world): void"
+        },
+        {
+          "line": 758,
+          "declaration": "public static function retiresThisSeason(array $player): bool"
+        },
+        {
+          "line": 765,
+          "declaration": "public function processExpiredContracts(array &$world): void"
+        },
+        {
+          "line": 1042,
+          "declaration": "public function managerPressureReport(array $world): array"
+        },
+        {
+          "line": 1121,
+          "declaration": "public function signTrialist(array &$world, string $trialistKey): void"
+        },
+        {
+          "line": 1163,
+          "declaration": "public function addTrialist(array &$world, string $position, int $trialMatches): void"
+        },
+        {
+          "line": 1206,
+          "declaration": "public function advanceTrialistsAfterMatch(array &$world): void"
+        },
+        {
+          "line": 1221,
+          "declaration": "public function retainTrialist(array &$world, string $trialistKey): void"
+        },
+        {
+          "line": 1235,
+          "declaration": "public function releaseTrialist(array &$world, string $trialistKey): void"
+        },
+        {
+          "line": 1246,
+          "declaration": "public function requestStadium(array &$world, int $capacity): void"
+        },
+        {
+          "line": 1264,
+          "declaration": "public function acknowledgeAppointment(array &$world, string $appointmentId): void"
+        },
+        {
+          "line": 1279,
+          "declaration": "public function setJobInterest(array &$world, bool $consideringMoves): void"
+        },
+        {
+          "line": 1286,
+          "declaration": "public function applyForJob(array &$world, string $clubName): void"
+        },
+        {
+          "line": 1322,
+          "declaration": "public function respondToJobOffer(array &$world, string $offerId, bool $accept): void"
+        },
+        {
+          "line": 1346,
+          "declaration": "public function respondToApproach(array &$world, string $approachIdentifier, bool $accept): void"
+        }
+      ]
+    },
+    "web/backend/app/Domain/Football/SeasonNarrative.php": {
+      "sha256": "60c228bdb87b52ced56e447e3da05a34ec367667dda8fd9304447b295ba1a96f",
+      "publicAnchors": [
+        {
+          "line": 18,
+          "declaration": "public function initialize(array $world, int $clubKey): array"
+        },
+        {
+          "line": 93,
+          "declaration": "public function leagueExpectation("
+        },
+        {
+          "line": 140,
+          "declaration": "public function recordMatch(array $world, int $clubKey, array $narrative, int $boardConfidence, int $boardChange): array"
+        },
+        {
+          "line": 182,
+          "declaration": "public function tableContext(array $world, int $clubKey): array"
+        },
+        {
+          "line": 353,
+          "declaration": "public function reconcileCupHonours(array $world, int $clubKey, array $expectations): array"
+        }
+      ]
+    },
+    "web/backend/app/Domain/Football/TwoLegTie.php": {
+      "sha256": "f156d27092ce9b8b3dc7f2b28aed7eb7ba85beafa23c69a4f11a7b34c9c6ae65",
+      "publicAnchors": [
+        {
+          "line": 13,
+          "declaration": "public static function state(array $firstLeg, int $secondLegHome, int $secondLegAway): array"
+        }
+      ]
+    },
+    "web/backend/app/Domain/Football/MatchEngine.php": {
+      "sha256": "95b82ddc362a0282f28f8bbac3ed5284261bd71b73677b53279c360eb137cf4c",
+      "publicAnchors": [
+        {
+          "line": 15,
+          "declaration": "public function __construct("
+        },
+        {
+          "line": 30,
+          "declaration": "public function play(array $world, int $homeClubKey, int $awayClubKey, array $homeSelection, array $awaySelection, int $seed, bool $knockout = false, ?array $twoLegContext = null): array"
+        }
+      ]
+    },
+    "web/backend/app/Domain/Football/SeededRandom.php": {
+      "sha256": "077744ccf94c7574e382305506dde2de770b3e01eb5cb3c72c591d59302cb6b8",
+      "publicAnchors": [
+        {
+          "line": 7,
+          "declaration": "public function __construct(private int $state)"
+        },
+        {
+          "line": 12,
+          "declaration": "public static function named(int $baseSeed, string $stream): self"
+        },
+        {
+          "line": 20,
+          "declaration": "public function next(): int"
+        },
+        {
+          "line": 28,
+          "declaration": "public function between(int $minimum, int $maximum): int"
+        },
+        {
+          "line": 37,
+          "declaration": "public function state(): int"
+        }
+      ]
+    },
+    "web/backend/app/Domain/Football/PlayerSkill.php": {
+      "sha256": "0f2ada1362b30e894a849360e5cf9e56ef87a3d4e9a5e0c1e148e30a42eb5c2c",
+      "publicAnchors": [
+        {
+          "line": 18,
+          "declaration": "public static function fromRating(int $rating): self"
+        },
+        {
+          "line": 29,
+          "declaration": "public static function observedRating(int $trueRating, int $assessmentSeed, int $skillIndex, int $form = 128, int $confidence = 128): int"
+        }
+      ]
+    },
+    "web/backend/app/Domain/Football/PlayerCountryGenerator.php": {
+      "sha256": "cd631d390adee1f1dbcf6a81affb224228f106f28aa114f41424307db312a72b",
+      "publicAnchors": [
+        {
+          "line": 20,
+          "declaration": "public function __construct(private readonly CountryCatalog $countries) {}"
+        },
+        {
+          "line": 22,
+          "declaration": "public function generate(SeededRandom $random): string"
+        }
+      ]
+    },
+    "web/backend/app/Application/Careers/PlayMatchService.php": {
+      "sha256": "b064866477ec315bfcefd90a79d5d4a8e75a584b5bbe809166e8d8bd3501ccd3",
+      "publicAnchors": [
+        {
+          "line": 28,
+          "declaration": "public function __construct("
+        },
+        {
+          "line": 51,
+          "declaration": "public function play(Career $career, int $fixtureIndex, array $selection, string $mode, int $expectedVersion, ?array $keyedInput = null): array"
+        },
+        {
+          "line": 740,
+          "declaration": "public static function forFixture(int $baseSeed, int $fixtureIndex): int"
+        },
+        {
+          "line": 747,
+          "declaration": "public static function forFriendly(int $baseSeed, int $slot): int"
+        }
+      ]
+    },
+    "web/backend/app/Application/Careers/CompleteSeasonService.php": {
+      "sha256": "ea7a5000f3f26bc807a9dc70c0657e49d1aaf1fa39abc4f1a02b3f9f06380d2f",
+      "publicAnchors": [
+        {
+          "line": 11,
+          "declaration": "public function __construct("
+        },
+        {
+          "line": 17,
+          "declaration": "public function complete(Career $career, int $expectedVersion): array"
+        }
+      ]
+    },
+    "web/backend/app/Application/Careers/LivingCareerService.php": {
+      "sha256": "1b3085615b2fd9b254b0f6c973fc1a4bb43948fdf1b6a47fb9679f088649580a",
+      "publicAnchors": [
+        {
+          "line": 14,
+          "declaration": "public function __construct("
+        },
+        {
+          "line": 22,
+          "declaration": "public function view(Career $career): array"
+        },
+        {
+          "line": 33,
+          "declaration": "public function command(Career $career, array $command): array"
+        }
+      ]
+    },
+    "web/backend/app/Application/Careers/EconomyService.php": {
+      "sha256": "f78b9a7eaf3d30ecd9d728e7e240805a6ad7ff765f114a2771df711695e541a9",
+      "publicAnchors": [
+        {
+          "line": 41,
+          "declaration": "public function __construct("
+        },
+        {
+          "line": 49,
+          "declaration": "public function view(Career $career): array"
+        },
+        {
+          "line": 60,
+          "declaration": "public function processWeeklyTick(array &$world): array"
+        },
+        {
+          "line": 93,
+          "declaration": "public function command(Career $career, array $command): array"
+        },
+        {
+          "line": 162,
+          "declaration": "public function applyContractDecision(array &$world, array $command): void"
+        },
+        {
+          "line": 994,
+          "declaration": "public function applyOfferReview(array &$world, array $offerKeys): void"
+        }
+      ]
+    }
+  },
+  "existingSwiftInventoryPins": {
+    "app/apple/LocalGameEngine/LocalWorldCompetitions.swift": "1515ce8d6d15205f136c883a4dcc646858f43023b7d56c583bbe7e3b5a13060d",
+    "app/apple/LocalGameEngine/LocalSeasonSelection.swift": "16d154d9f66669c2f861f391927eadcda0fc4b64605abe3481bee64cb96528a5",
+    "app/apple/LocalGameEngine/LocalLineupValidator.swift": "c7e3ddbdf9c4200c19488a003bf6d3657bf65c299ea407c7986cf289542559ff",
+    "app/apple/LocalGameEngine/LocalPostMatchDevelopment.swift": "8931b2828f50b8a5bd7b64432a2ca726e4a7c54e381e37e3270a446bbf675b2b",
+    "app/apple/LocalGameEngine/LocalPlayerFitness.swift": "0374ffd78805939fa2e1b7927cc69ac10c2ab5f76b79c8e71016a4b4e73df000",
+    "app/apple/LocalGameEngine/LocalLivingCareer.swift": "98ea922bd90395b60aa6ba0c448115340aa9c76eb4c7cd11dad9e95b4e906815",
+    "app/apple/LocalGameEngine/LocalSeasonNarrative.swift": "f895898703c05f73f22dd6130cb3d74483da9ef25ac9635ce5d219ce83c00cf2",
+    "app/apple/LocalGameEngine/LocalWeeklyEconomy.swift": "6a68848caff91a0e265d7b8ccefe213c30cce9a579a03c666f1a30c786f5d1d0"
+  },
+  "runtimeExecuted": false,
+  "open": "Per packet owners must add all actually loaded transitive dependencies, resource and package closure; no unsupported branch may be replaced by a no-op.",
+  "activationPolicy": "SUPERSEDED PRIORITY: full lower-level engine/typed local API +nativeSQLite persistence before final frontend contracts/work; preserve current012 harness/in-flightQA, no new frontend expansion/live migration. Per-path reached closure remains a packet quality rule, not early activation authority.",
+  "priorInventorySHA256": "dd80ec3645624f767e5c7bb0cd3a1ee7e200dcf25f41450b51a13516c2ea5427",
+  "parentProgramme": "full-local-api-and-sqlite-programme.md",
+  "priorClarifiedInventorySHA256": "92e446d188862347569623a87327a4b1a06949fda76f9cd161d7fcbb51fca5f6"
+}
