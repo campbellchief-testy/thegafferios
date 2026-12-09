@@ -1,0 +1,84 @@
+{
+  "status": "SOURCE_ONLY_SCOPE_APPROVED_WITH_EXPLICIT_EUROPEAN_ORDER_ADDENDUM",
+  "phpRevision": "3bb0dc5576841afe3cd68cf4910514b552dc1c67",
+  "observedMain": "b4d2edcc3520e5723731702168a485ddeabf226c",
+  "newPaths": [
+    "app/apple/LocalEuropeanCup015/LocalEuropeanCompetitionRuntime.swift",
+    "app/apple/LocalEuropeanCup015/LocalEuropeanCompetitionSupport.swift",
+    "app/apple/LocalEuropeanCup015/EuropeanCompetitionTests.swift",
+    "app/apple/LocalEuropeanCup015/README.md",
+    "app/apple/LocalEuropeanCup015/capture-european-competition.php",
+    "app/apple/LocalEuropeanCup015/european-competition-oracle.json",
+    "app/apple/test-native-local-european-competition.sh"
+  ],
+  "existingProductionEdits": [],
+  "phpRuleClosure": {
+    "web/backend/app/Domain/Football/EuropeanCompetitionScheduler.php": "e2205f20ebe99ad556fa6434516eba667ab6dbcd5f3360661c374df66bac740d",
+    "web/backend/app/Domain/Football/TwoLegTie.php": "f156d27092ce9b8b3dc7f2b28aed7eb7ba85beafa23c69a4f11a7b34c9c6ae65",
+    "web/backend/app/Domain/Football/SeededRandom.php": "077744ccf94c7574e382305506dde2de770b3e01eb5cb3c72c591d59302cb6b8",
+    "web/backend/app/Domain/Football/LeagueTableRanking.php": "a83ce50c651d7d993a8b294409535a964a5c33c8ba1696b70a5dfee44a04df6f"
+  },
+  "swiftReuseAndInspectionPins": {
+    "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityMatch.swift": "0692511c101d869cd4805f75ecd20acc916df0d97f1713dea4b80447af763a3c",
+    "app/apple/LocalGameEngine/SeededRandom.swift": "4476ae9698dd4a1c963397676b1f49a6b81ea852cc06677cbda9ad199b2bd9fc",
+    "app/apple/LocalGameEngine/LocalJSONValue.swift": "6f642abb1a5713064163c798821cb39da1a4ac303eac793b5a37847148eef7e5",
+    "app/apple/LocalGameEngine/LocalWorldState.swift": "723934b1358293e1eeaadbc50836bc1e066e20ae86e50dd84dc72413ea5b3207",
+    "app/apple/LocalGameEngine/LocalWorldCompetitions.swift": "1515ce8d6d15205f136c883a4dcc646858f43023b7d56c583bbe7e3b5a13060d",
+    "app/apple/LocalCompetitiveRecord013/LocalCompetitiveRecordSupport.swift": "722ea1b88620aff6a920aa5faf07eece6fb5f4d9faa8211a74f6e36325169b86",
+    "app/apple/LocalDomesticCup014/LocalDomesticCupRuntime.swift": "88a728edcf061add8f6b9756e65d484c4806d50bba5683c7c0d568d08019071d",
+    "app/apple/LocalDomesticCup014/LocalDomesticCupSupport.swift": "2986c4068d32b6d37ffa3df228da7c55724f9a679880f262829c3ceb69253c1e"
+  },
+  "acceptedInput": {
+    "path": "fixtures/local-world002/worldfactory-v1.json",
+    "sha256": "c063501c4ffbdb973016c92ca1ea731131362fc297b3b084a97c65c73e1f0123",
+    "contexts": "actual cases0(custom0),5(nonzero Euro); full loaded input worlds, not private device records"
+  },
+  "apiSurface": [
+    "initialize(world:) throws -> LocalWorldState",
+    "qualificationFields(world:season:Int?=nil) throws -> [String:[Int]]",
+    "prepareNextSeason(world:) throws -> LocalWorldState",
+    "advanceCompletedStages(world:) throws -> LocalWorldState",
+    "isEuropeanFixture(fixture:LocalJSONValue) -> Bool",
+    "decidingLegContext(world:fixture:) throws -> LocalTwoLegContext?",
+    "tieState(firstLeg:LocalTwoLegContext,secondLegHome:Int,secondLegAway:Int) throws -> LocalEuropeanTieState"
+  ],
+  "reuse": "Existing SeededRandom and LocalTwoLegContext.needsDecider; no new simulation, shootout or factory copy. Private qualification ordering matches actual orderedClubKeys; group ranking preserves source stable input order on equal sporting keys.",
+  "captureClosure": "Four PHP rule pins are NOT full capture tool/autoload/codec/package closure. Owner freezes those actual inputs before separately granted capture.",
+  "protectionPolicy": "DM freezes clean attached actor/base and entire CURRENT selected closure/project/list/resources/controller/store/identity/frontend plus accepted013/014 and S1/S2 dependencies before writing. No stale count substituted for current audit.",
+  "runtimePolicy": "Source-only writing after DM ownership activation. Capture/compiler/parity/independent fresh replay require serialized runtime grant; S2 remains priority. No app/profile/runtime selection.",
+  "artifactCapBytes": 100000000,
+  "scopeNote": "Seven paths exactly. If full-world oracle exceeds cap, stop before publish and freeze data-only amendment; no truncation, fake expected values or cap inflation.",
+  "supersedesInterfaceOnly": {
+    "scopeSHA": "d7ebc14f057e1dcf4071a5c937c33534ba896457ed3c8f3d9dd151727447450a",
+    "verdictSHA": "9e1e4753b3294dfec7cbff83fcbc8e8c74fb1e9d31b7553c815e1207385daefc"
+  },
+  "orderingProofPins": {
+    "web/backend/app/Infrastructure/Persistence/SnapshotCodec.php": "7a2caa705e848f9a62ea4e74d66dd456af69d81dff34660d64ca89ae25d53d99",
+    "web/backend/app/Application/Careers/SnapshotService.php": "2ba36f22f369ec5e55b3fde86a73a0d95544dae643446698567bf01cae2b7c8c",
+    "web/backend/app/Application/Careers/PlayMatchService.php": "b064866477ec315bfcefd90a79d5d4a8e75a584b5bbe809166e8d8bd3501ccd3",
+    "web/backend/app/Infrastructure/Persistence/SaveMigratorRegistry.php": "f319fa02448c5201e7e002f8b7c15d191bdb0cda14ad7fbfdf03280b18eb0700",
+    "native:app/apple/LocalGameEngine/LocalJSONValue.swift": "6f642abb1a5713064163c798821cb39da1a4ac303eac793b5a37847148eef7e5"
+  },
+  "apiCorrection": {
+    "value": "LocalEuropeanCompetitionState { let world:LocalWorldState; let competitionOrder:[String] }",
+    "constructor": "init(world:LocalWorldState,competitionOrder:[String]) throws validates unique exact existing map keyset; absent/null/empty map or empty PHP array uses empty order. No silent sort/inference.",
+    "mutators": [
+      "initialize(state:LocalEuropeanCompetitionState) throws -> LocalEuropeanCompetitionState",
+      "advanceCompletedStages(state:LocalEuropeanCompetitionState) throws -> LocalEuropeanCompetitionState",
+      "prepareNextSeason(state:LocalEuropeanCompetitionState) throws -> LocalEuropeanCompetitionState"
+    ],
+    "otherAPIs": "qualificationFields/world, decidingLegContext/world, fixture predicate and tieState signatures unchanged",
+    "fresh": "initialize replaces order with European Cup, Cup Winners Cup, UEFA Cup; actual names retain apostrophe in Cup Winners name.",
+    "existing": "initialize/advance preserve and iterate supplied order, including same-call fresh initialize order.",
+    "reopen": "Explicit persisted-snapshot input adapter only may use UTF8 canonical key order, paired with actual source encode/decode replay. No automatic canonicalization of raw factory/direct API inputs."
+  },
+  "orderingOracleGates": [
+    "capture raw array_keys(european_competitions) BEFORE serialization",
+    "actual SnapshotCodec encode/decode then capture returned keys; canonicalBytes/hash alone is not a load",
+    "direct raw initialize then complete/advance calls without codec boundary retain explicit source order",
+    "same completed stage inputs through actual codec reopen prove canonical order and expected changed append/index order",
+    "canonical prehash can equal while raw order differs: retain both raw input/order identity and canonical hash",
+    "fresh advance on absent Europe uses initialize-created fixed source order in same invocation",
+    "negative order missing/extra/duplicate keys rejected before any output; empty/non-null state retains source no-opening behavior"
+  ]
+}

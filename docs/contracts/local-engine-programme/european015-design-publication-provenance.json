@@ -1,0 +1,13 @@
+{
+  "status": "Reviewed design and historical source-review publication only; no runtime acceptance",
+  "priority": "Full lower-level Swift APIs and SQLite before final frontend; S2 validation first, European parity second",
+  "original_scope_and_verdict": "Retained exact bytes; ordering addendum supersedes original mutator signatures, not seven-file ownership",
+  "source_approvals": {
+    "european015-owner-verdict.md": "9e1e4753b3294dfec7cbff83fcbc8e8c74fb1e9d31b7553c815e1207385daefc",
+    "european015-owner-scope.json": "d7ebc14f057e1dcf4071a5c937c33534ba896457ed3c8f3d9dd151727447450a",
+    "european015-ordering-verdict.md": "162c123677c756bad443c6b28ae3d41ed7194cdcb68dc397e2b02b1a01263b71",
+    "european015-ordering-scope-addendum.json": "fda20f0816c6a07ccebf9cd347cafb7c67d8fcf886cd6c24ba32b3c380adb7f0",
+    "european015-corrected-source-verdict.md": "1167b74f6a865fcc93769f9aa72c5bb6ae7780ff0b671d1881417631e406d564"
+  },
+  "evidence_boundary": "Corrected-source review approved before actual capture; actual PHP/Swift/independent parity belongs to separate evidence commits. No app activation, importer, profile, selected source, migration or installed capability claim."
+}
