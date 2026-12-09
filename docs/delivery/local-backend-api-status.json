@@ -135,6 +135,48 @@
       "copied_source_resource_inputs": 39,
       "protected_actor_readonly_inputs": 549,
       "scope": "Returned narrative only; no simulation, human-board score/dismissal or app/storage adoption."
+    },
+    {
+      "id": "humanBoardAssessment023",
+      "state": "integrated_unselected_Architect_reviewed_and_native_unit_QA",
+      "ported_unit_tested_status": "accepted bounded source/native-unit slice",
+      "PHP_equivalence_status": "NOT_MEASURED_pending_explicit_user_approval",
+      "commits": [
+        "992a0b7e8d88ac7fd1c809970414e764f51f9ff1",
+        "6feb004a7925e681b7cd445d5849ac5925840620"
+      ],
+      "independent_native_checks": 145,
+      "total_compiled_Swift": 37,
+      "protected_actor_readonly_inputs": 553,
+      "scope": "Full declared human review/dismissal/finance/replacement/recovery closure; no managed service or live adoption."
+    },
+    {
+      "id": "matchCalendar024",
+      "state": "integrated_unselected_Architect_reviewed_and_native_unit_QA",
+      "ported_unit_tested_status": "accepted bounded source/native-unit slice",
+      "PHP_equivalence_status": "NOT_MEASURED_pending_explicit_user_approval",
+      "commits": [
+        "f8b2f343c6d6682c1e2abd8120acd65140410a3b",
+        "1d02cc99e934bfd2a97c100293f83ddfe1249871"
+      ],
+      "independent_native_checks": 114,
+      "total_compiled_Swift": 8,
+      "protected_actor_readonly_inputs": 557,
+      "scope": "Three pure calendar/sequence APIs; no calendar mutation or managed service."
+    },
+    {
+      "id": "selectionResponse025",
+      "state": "integrated_unselected_Architect_reviewed_and_native_unit_QA",
+      "ported_unit_tested_status": "accepted bounded source/native-unit slice",
+      "PHP_equivalence_status": "NOT_MEASURED_pending_explicit_user_approval",
+      "commits": [
+        "876b1fd60fb32b464a193027f2d3855ceefdd37e",
+        "7fd22a2940e2a6b7475730195975215ee1f06dd3"
+      ],
+      "independent_native_checks": 287,
+      "total_compiled_Swift": 41,
+      "protected_actor_readonly_inputs": 561,
+      "scope": "Full public pre-match confidence response only; no result-confidence phase or new lineup policy."
     }
   ],
   "limits": [
@@ -142,26 +184,26 @@
     "Current app remains the tested legacy file-store harness; no SQLite adoption, live migration, frontend expansion or new installed competition capability follows.",
     "Full lower-level families, CPU/season orchestration, copied migration, durability/protection/device and final frontend acceptance remain open."
   ],
-  "updated_utc": "2026-12-09T21:06:22.545990+00:00",
-  "current_execution": "AI021 and narrative022 source/independent native unit QA committed. Human023 full review/dismissal/finance/replacement/recovery source/unit-test authoring active. No fresh PHP testing; explicit user approval only, no frontend blocker.",
+  "updated_utc": "2026-12-09T21:41:58.099019+00:00",
+  "current_execution": "Human023, Calendar024 and Selection025 source and independent native unit QA are committed (145, 114 and 287 checks respectively). SeasonMovement026 now has a coherent four-file source/unit-test candidate awaiting Architect review and first native execution. Its sparse output remains source-faithful; dense-only downstream consumers require separate native integration support before rollover or adoption. PHP equivalence for these unit-first slices remains unmeasured and user-approval deferred.",
   "sqliteS3_preparation": {
     "state": "read_only_design_proposal_no_code_or_runtime_GO",
     "design_sha256": "ab6899856d63e309affc4123ff6b2dfd2e05cb3e8300a8f493a636ec344497b1",
     "scope": "Controlled copied-importer/pointer proposal only; no live migration, old-writer fence, selected adoption or profile operations."
   },
   "next_leaf_preparation": {
-    "id": "humanBoardAssessment023",
-    "state": "CURRENT_SOURCE_UNIT_TEST_OWNER_ACTIVE",
-    "actor": "gaffer-localhuman023",
-    "branch": "delivery/local-human-assessment023-pure",
-    "base": "e614c5365357d38ac6d8c881bcab82db4c09b3c9",
+    "id": "seasonMovement026",
+    "state": "SOURCE_TEST_CANDIDATE_REVIEW_PENDING_NATIVE_UNRUN",
+    "actor": "gaffer-localmovement026",
+    "branch": "delivery/local-season-movement026-pure",
+    "base": "876b1fd60fb32b464a193027f2d3855ceefdd37e",
     "current_paths": 4,
-    "protected_actor_inputs": 553,
-    "owner_manifest_sha256": "4c3e959205e5d03e6b138ffa3a858a7e335b19e7465b7df2f6d1b3da3b4dc337",
-    "API": "LocalHumanBoardAssessment.assessAfterMatch(world:catalogue:matchWeek:) throws -> Result(world,review?)",
-    "accepted_narrative_hash": "c32ca36fbb3eb8102d29ec91dacadbabd6c4be94bae19f35cf343ed4fee133ec",
+    "protected_actor_inputs": 565,
+    "owner_manifest_sha256": "de9bcfa34fbaea8c077e8e222973acea46dc86db687f45dc907dd528020a9d6f",
+    "source_candidate_sha256": "5b81e77e11feab9e6d139e49a895a09272ae6e99ac0bf59b9e26ea9ef75d8c81",
     "native_unit_execution": "not yet run",
-    "PHP_equivalence": "pending explicit user approval; no current PHP tools"
+    "PHP_equivalence": "unmeasured; explicit user approval required",
+    "integration_boundary": "Preserve sparse movement tables; dense-only consumers need separate native support before full rollover/adoption."
   },
   "acceptance_policy": {
     "current": "Architect-reviewed implementation plus meaningful Swift unit tests and independent unit QA; source equivalence provisional for delivery",

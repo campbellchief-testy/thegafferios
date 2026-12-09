@@ -1,0 +1,44 @@
+{
+  "status": "READ_ONLY_NEXT_BACKEND_PUBLIC_APPLICATION_VALUE_LEAF_NO_CODE_GO",
+  "new_paths4": [
+    "app/apple/LocalMatchCalendar024/LocalMatchCalendar.swift",
+    "app/apple/LocalMatchCalendar024/MatchCalendarTests.swift",
+    "app/apple/LocalMatchCalendar024/README.md",
+    "app/apple/test-native-local-match-calendar.sh"
+  ],
+  "existing_edits": [],
+  "APIs": [
+    "LocalMatchCalendar.seasonWeek(world:date:) throws -> Int",
+    "LocalMatchCalendar.nextScheduledWeek(world:completedWeek:) throws -> Int",
+    "LocalMatchCalendar.assertFixtureSequence(world:fixtureIndex:isFriendly:) throws"
+  ],
+  "php_reference_revision": "3bb0dc5576841afe3cd68cf4910514b552dc1c67",
+  "php_semantic_pins": {
+    "web/backend/app/Application/Careers/PlayMatchService.php": "b064866477ec315bfcefd90a79d5d4a8e75a584b5bbe809166e8d8bd3501ccd3",
+    "web/backend/app/Domain/Football/CupScheduler.php": "abaaa63d45d634bd2dfe97e1942fb5378e5efb1b52f39f7150a508ef4d156b68",
+    "web/backend/app/Domain/Football/EuropeanCompetitionScheduler.php": "e2205f20ebe99ad556fa6434516eba667ab6dbcd5f3360661c374df66bac740d"
+  },
+  "native_coverage_dependency_pins": {
+    "app/apple/LocalGameEngine/FirstFriendly/LocalFirstFriendly.swift": "0945c8315e3a4d0c9a0f0f5341f78d796487b91446cd15d9913a59f26869f458",
+    "app/apple/LocalNextFriendly012/LocalNextFriendly.swift": "eb3a4bfedb257f1e84713f2bfc453800a991a5ce95de62153354c20e44fc8981",
+    "app/apple/LocalDomesticCup014/LocalDomesticCupRuntime.swift": "88a728edcf061add8f6b9756e65d484c4806d50bba5683c7c0d568d08019071d",
+    "app/apple/LocalDomesticCup014/LocalDomesticCupSupport.swift": "2986c4068d32b6d37ffa3df228da7c55724f9a679880f262829c3ceb69253c1e",
+    "app/apple/LocalGameEngine/LocalJSONValue.swift": "6f642abb1a5713064163c798821cb39da1a4ac303eac793b5a37847148eef7e5",
+    "app/apple/LocalGameEngine/LocalWorldState.swift": "723934b1358293e1eeaadbc50836bc1e066e20ae86e50dd84dc72413ea5b3207"
+  },
+  "source_anchors": {
+    "PlayMatchService.php": [
+      "409\u2013447",
+      "473\u2013498"
+    ],
+    "CupScheduler.php": [
+      "isFinal/isWatchableFinal209\u2013232"
+    ]
+  },
+  "source_transitives": "Pure calendar and accepted final predicate only; no DB/Career/receipt/server adapters",
+  "native_date_adapter": "Canonical ISO civil YYYY-MM-DD UTC Gregorian only; unsupported PHP free-form syntax is an explicit native rejection, not parity",
+  "current_acceptance": "Architect reviewed source + meaningful native units + independent native QA; equivalence provisional",
+  "PHP_parity": "Only explicit product-owner approval after backend OR frontend, no automatic trigger",
+  "required_next": "Fresh DM owner/protected-source freeze; actual TOTAL native graph before unit runtime",
+  "md_sha256": "d5d32286a70bd173cc8966ba2d95143d1901a4a2489aa6b76cbed635cd8e3ee7"
+}

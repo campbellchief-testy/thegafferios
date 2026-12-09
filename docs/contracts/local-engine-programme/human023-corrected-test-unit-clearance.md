@@ -1,0 +1,7 @@
+# Human023 corrected native test clearance
+
+APPROVED exact2ecd08fb463c9fd729027eb7c2c01bd65d04e50f1d620571c368ac4d3efe9151 for first separately scheduled native compile/unit execution. Independently exact4 authored/553 protected/37 TOTAL compile/two resource pins. Only testsf421b3ad differ from preservedd296; productionf9a59e83, README and runner unchanged.
+
+Actual diff closes a1218b target-fixture finding. The target5 example now patches valid living.narrative.expectations and uses genuine LocalLivingCareer.ensure to assert resulting board target5 before the public assessment. Objective fallback now removes narrative league expectation and stale appointment_context, retains Avoid relegation, then genuine ensure must preserve that objective with empty expectations before public target3. No bypass/production rule change or expected-result weakening. Both tests still run the actual complete public API separately on their original derived input values.
+
+All prior complete source/meaningful-unit review applies; no PHP comparison gate. Preserve first compilation/unit errors and exact executed sources, then independent native QA. Unit/source acceptance is provisional equivalence only; PHP testing starts solely on explicit product-owner approval after backend OR frontend at their choice. No profile, selected/runtime activation, wallet, SQLite, frontend or full managed-service acceptance. Architect performed read-only hashes/diff inspection and no runtime.

@@ -1,0 +1,37 @@
+{
+  "status": "READ_ONLY_NEXT_COMPLETE_PUBLIC_BACKEND_LEAF_NO_CODE_GO",
+  "new_paths4": [
+    "app/apple/LocalSelectionResponse025/LocalSelectionConfidenceResponse.swift",
+    "app/apple/LocalSelectionResponse025/SelectionConfidenceResponseTests.swift",
+    "app/apple/LocalSelectionResponse025/README.md",
+    "app/apple/test-native-local-selection-response.sh"
+  ],
+  "existing_edits": [],
+  "API": "LocalSelectionConfidenceResponse.apply(world:clubKey:selection:) throws -> LocalWorldState",
+  "php_reference_revision": "3bb0dc5576841afe3cd68cf4910514b552dc1c67",
+  "php_semantic_pins": {
+    "web/backend/app/Domain/Football/SquadConfidence.php": "0b509e4fc7dfeef461b63d6680d6b9884b6c061f531620ced29ee385627b1137",
+    "web/backend/app/Domain/Football/PlayerSkill.php": "0f2ada1362b30e894a849360e5cf9e56ef87a3d4e9a5e0c1e148e30a42eb5c2c",
+    "web/backend/app/Domain/Football/SeededRandom.php": "077744ccf94c7574e382305506dde2de770b3e01eb5cb3c72c591d59302cb6b8",
+    "web/backend/app/Application/Careers/PlayMatchService.php": "b064866477ec315bfcefd90a79d5d4a8e75a584b5bbe809166e8d8bd3501ccd3"
+  },
+  "native_coverage_dependency_pins": {
+    "app/apple/LocalGameEngine/FirstFriendly/LocalFirstFriendly.swift": "0945c8315e3a4d0c9a0f0f5341f78d796487b91446cd15d9913a59f26869f458",
+    "app/apple/LocalNextFriendly012/LocalNextFriendly.swift": "eb3a4bfedb257f1e84713f2bfc453800a991a5ce95de62153354c20e44fc8981",
+    "app/apple/LocalGameEngine/LocalMatchSkills.swift": "35d8d347bf318e2c5b86ec208f01fe38683e05e940daccff8231e54bccf70f4c",
+    "app/apple/LocalGameEngine/LocalWorldPlayers.swift": "36b053272d4549bb70744cd85ea21a67da49a8fcbbed9f065a4e83357d568831",
+    "app/apple/LocalGameEngine/LocalMatchRules.swift": "dcc2ed46872515c46f8f8845394ad8dbfc77e70d70e5c95abb920701dae7b246",
+    "app/apple/LocalGameEngine/LocalTeamStrength.swift": "64e2200215367e0129a6ad9fc2070fc11f1335788b72632cc7aefe431f49df92",
+    "app/apple/LocalCompetitiveRecord013/LocalCompetitiveRecordSupport.swift": "722ea1b88620aff6a920aa5faf07eece6fb5f4d9faa8211a74f6e36325169b86",
+    "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityMatch.swift": "0692511c101d869cd4805f75ecd20acc916df0d97f1713dea4b80447af763a3c",
+    "app/apple/LocalGameEngine/SeededRandom.swift": "4476ae9698dd4a1c963397676b1f49a6b81ea852cc06677cbda9ad199b2bd9fc",
+    "app/apple/LocalGameEngine/LocalWorldState.swift": "723934b1358293e1eeaadbc50836bc1e066e20ae86e50dd84dc72413ea5b3207",
+    "app/apple/LocalGameEngine/LocalJSONValue.swift": "6f642abb1a5713064163c798821cb39da1a4ac303eac793b5a37847148eef7e5"
+  },
+  "source_anchor": "SquadConfidence.php36\u201376; PlayMatchService managed selection response before kernel",
+  "already_ported": "Private first/next-friendly selection response; effectiveConfidence/TeamStrength and record-result confidence already exist",
+  "current_acceptance": "Architect source review + meaningful native unit tests + independent native QA; provisional equivalence",
+  "PHP_parity": "Explicit product-owner approval only, after backend OR frontend at their choice; no automatic start",
+  "required_next": "Fresh DM owner/protection freeze; actual TOTAL native compile graph before units",
+  "md_sha256": "8d2d4ecfe36060130076371a781add4b121fa1b50d27c5c8df229c65d44733b2"
+}

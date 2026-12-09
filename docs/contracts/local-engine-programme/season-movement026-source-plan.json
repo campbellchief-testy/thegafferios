@@ -1,0 +1,37 @@
+{
+  "status": "READ_ONLY_NEXT_COMPLETE_SEASON_COMPONENT_NO_CODE_GO",
+  "new_paths4": [
+    "app/apple/LocalSeasonMovement026/LocalSeasonMovement.swift",
+    "app/apple/LocalSeasonMovement026/SeasonMovementTests.swift",
+    "app/apple/LocalSeasonMovement026/README.md",
+    "app/apple/test-native-local-season-movement.sh"
+  ],
+  "existing_edits": [],
+  "APIs": [
+    "LocalSeasonMovement.prepareSuperLeagueExchange(world:) throws -> LocalWorldState",
+    "LocalSeasonMovement.apply(world:) throws -> LocalWorldState"
+  ],
+  "php_reference_revision": "3bb0dc5576841afe3cd68cf4910514b552dc1c67",
+  "php_semantic_pins": {
+    "web/backend/app/Domain/Football/SeasonMovement.php": "8c78dd6ba3c85d3791113ddcc738e6a0ad14ec978416243f690440eb8120fc3e",
+    "web/backend/app/Domain/Football/LeagueTableRanking.php": "a83ce50c651d7d993a8b294409535a964a5c33c8ba1696b70a5dfee44a04df6f",
+    "web/backend/app/Domain/Football/SeededRandom.php": "077744ccf94c7574e382305506dde2de770b3e01eb5cb3c72c591d59302cb6b8",
+    "web/backend/app/Domain/Football/EuropeanCompetitionScheduler.php": "e2205f20ebe99ad556fa6434516eba667ab6dbcd5f3360661c374df66bac740d",
+    "web/backend/app/Domain/Football/SeasonEngine.php": "e52cffff0ed3fcd1c3fc215048c725f6978a81409918fda67bac5beccdadfbd8"
+  },
+  "native_coverage_dependency_pins": {
+    "app/apple/LocalGameEngine/SeededRandom.swift": "4476ae9698dd4a1c963397676b1f49a6b81ea852cc06677cbda9ad199b2bd9fc",
+    "app/apple/LocalCompetitiveRecord013/LocalCompetitiveRecordSupport.swift": "722ea1b88620aff6a920aa5faf07eece6fb5f4d9faa8211a74f6e36325169b86",
+    "app/apple/LocalCompetitiveRecord013/LocalCompetitiveRecord.swift": "913c1f01af207eba4a69b851e6661f459046b831f6229e0880eb46d2f1f641d0",
+    "app/apple/LocalEuropeanCup015/LocalEuropeanCompetitionRuntime.swift": "93a18d31f827026885b73e078b099b837066556062221266121c4d8fed394f4e",
+    "app/apple/LocalEuropeanCup015/LocalEuropeanCompetitionSupport.swift": "400d02596c6d49f2a05ab40192101e7954e2971e4059b20f3321b13ecaf7792a",
+    "app/apple/LocalGameEngine/LocalWorldFactory.swift": "d010f9377a98d6602de5de6f1a7ad197315fd02105f5f392f7e5b6b02b566da1",
+    "app/apple/LocalGameEngine/LocalWorldState.swift": "723934b1358293e1eeaadbc50836bc1e066e20ae86e50dd84dc72413ea5b3207",
+    "app/apple/LocalGameEngine/LocalJSONValue.swift": "6f642abb1a5713064163c798821cb39da1a4ac303eac793b5a37847148eef7e5"
+  },
+  "current_acceptance": "Source-faithful Architect review + meaningful native units + independent native QA; provisional equivalence",
+  "PHP_parity": "Explicit product-owner approval only after backend OR frontend at their choice; no automatic start",
+  "required_next": "Fresh exact DM owner/protection freeze; actual TOTAL native compile/resource freeze before units",
+  "not_claimed": "Managed-service/season-completion/rollover/SQLite/profile/frontend activation",
+  "md_sha256": "06ff15acf5b738a4badf2e6d47ed85eb448499d8cd7f742352130f4fda471598"
+}

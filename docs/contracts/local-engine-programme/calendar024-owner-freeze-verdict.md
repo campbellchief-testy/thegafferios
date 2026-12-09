@@ -1,0 +1,7 @@
+# Calendar024 owner freeze
+
+APPROVED exact838c27ef49285569102b930b6d249528f8ba85c0f4494c10e2213fcc8515d277, actor gaffer-localcalendar024, branch delivery/local-match-calendar024-pure, baseline992a0b7e8d88ac7fd1c809970414e764f51f9ff1. Four new paths and3 PHP/6 native dependency maps exactly match d5d32286/aa101eb5 proposal;557 protected and all semantic/native pins independently byte-exact.
+
+Scope is three complete native calendar/sequence value APIs with fixtures[0] date anchor, sparse slot isset/null versus raw count distinction, real accepted final predicate and exact source sequence limits. Existing private friendly helper overlap is disclosed, not used to simulate a match or widen selected visibility. Canonical UTC ISO date parsing is a documented narrower adapter than PHP free-form DateTime syntax. No DB/HTTP/Career CRUD, ensure, clock mutation, season simulation or broader interactive permission is introduced.
+
+Ordinary source authoring may proceed; actual code/tests and TOTAL compile/resource graph receive proportional conformance review before the scheduled native unit run. DM recorded destination absence before mutation; Architect does not reassert it while authoring proceeds. Current acceptance is reviewed source plus meaningful native units and independent native QA; experimental equivalence stays pending until explicit product-owner approval after backend OR frontend at their choice, never an automatic/frontend gate. No profile/store/SQLite/frontend/selected activation. Architect ran no runtime.

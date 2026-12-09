@@ -1,0 +1,7 @@
+# SeasonMovement026 owner freeze
+
+APPROVED exactde9bcfa34fbaea8c077e8e222973acea46dc86db687f45dc907dd528020a9d6f, actor gaffer-localmovement026, branch delivery/local-season-movement026-pure, baseline876b1fd60fb32b464a193027f2d3855ceefdd37e. Four new paths/5 PHP/8 native dependency maps match06ff15ac/0f7ba28d proposal;565 protected and all semantic/native hashes independently exact.
+
+Scope preserves complete prepareSuperLeagueExchange/apply, source truthiness/unplayed finalists/cached exchange, ranking/dynamic domestic and national movement, real shrinking-pool RNG and report. Sparse new table insertion and retained prior rows must remain source-faithful; do not pad, reorder or normalize to satisfy downstream dense-table assumptions. Any such integration limitation is a later explicit compatibility/interface concern, not permission to change this source output or claim rollover ready.
+
+Source authoring may continue under this freeze; actual code/tests/TOTAL native resource graph receive proportional review before serial units. Existing kernels/European next-season helper coverage remains acknowledged. No stage/idempotency/server/HTTP/SQLite/frontend/profile/selected activation invented. Current acceptance is reviewed source plus meaningful native units and independent QA; PHP only after explicit product-owner approval after backend OR frontend at their choice, no automatic gate. Architect performed read-only pin/scope inspection, no runtime. Destination absence is DM’s pre-mutation record, not reasserted after authoring starts.
