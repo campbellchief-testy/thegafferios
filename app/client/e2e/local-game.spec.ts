@@ -473,3 +473,104 @@ test("deferred Resume is discarded across a same-hash navigation ABA", async ({
     "resumeLocalCareer",
   ]);
 });
+
+test("career form controls use a mobile font floor without restricting zoom", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/e2e/local-game.html?libraryStage=empty-library-and-setup");
+  await expect(page.getByLabel("CAREER NAME", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: /CHOOSE CLUB/ }).click();
+  const setup = stages.find((stage) => stage.id === "empty-library-and-setup")!
+    .reply.value.setup;
+  const custom = setup.clubOptions.find(
+    (club: { kind: string; playable: boolean }) =>
+      club.kind === "customName" && club.playable,
+  );
+  expect(
+    custom,
+    "The custom option must come from the genuine native setup",
+  ).toBeDefined();
+  const country = setup.countryOptions.find(
+    (country: { playable: boolean }) => country.playable,
+  );
+  await page
+    .getByRole("combobox", { name: "COUNTRY", exact: true })
+    .selectOption(country.optionID);
+  await page
+    .getByRole("combobox", { name: "LEAGUE", exact: true })
+    .selectOption(custom.division);
+  await page
+    .getByRole("combobox", { name: "CLUB", exact: true })
+    .selectOption(custom.optionID);
+  await expect(
+    page.getByLabel("CUSTOM CLUB NAME", { exact: true }),
+  ).toBeVisible();
+  const controls = page.locator(".new-career input, .new-career select");
+  const sizes = await controls.evaluateAll((nodes) =>
+    nodes.map((node) => Number.parseFloat(getComputedStyle(node).fontSize)),
+  );
+  expect(sizes).toHaveLength(5);
+  expect(sizes.every((size) => size >= 16)).toBe(true);
+  await expect(page.locator('meta[name="viewport"]')).not.toHaveAttribute(
+    "content",
+    /user-scalable\s*=\s*no|maximum-scale/i,
+  );
+  await page.addStyleTag({ content: ".new-career label { font-size: 24px; }" });
+  await expect(page.getByLabel("CAREER NAME", { exact: true })).toHaveCSS(
+    "font-size",
+    "24px",
+  );
+  expect((await control(page)).calls).toEqual([{ action: "localLibrary" }]);
+});
+
+test("deferred real native action exposes waiting feedback until its reply", async ({
+  page,
+}) => {
+  await openSaved(page, "&defer=resumeLocalCareer");
+  await page
+    .getByRole("button", {
+      name: "Resume current career for free",
+      exact: true,
+    })
+    .click();
+  await expect(page.locator(".status-line")).toHaveText(
+    "Working on your local career… Please wait.",
+  );
+  await expect(
+    page.getByRole("button", {
+      name: "Resume current career for free",
+      exact: true,
+    }),
+  ).toBeDisabled();
+  await expect(
+    page.getByRole("button", {
+      name: "Refresh local save room for free",
+      exact: true,
+    }),
+  ).toBeDisabled();
+  await expect(page.locator(".new-career")).toHaveAttribute(
+    "aria-busy",
+    "true",
+  );
+  await expect(
+    page.getByRole("button", { name: "PLEASE WAIT…", exact: true }),
+  ).toBeDisabled();
+  expect((await control(page)).calls.map((call) => call.action)).toEqual([
+    "localLibrary",
+    "resumeLocalCareer",
+  ]);
+  await page.evaluate(() =>
+    (
+      window as unknown as { __localCapture: { release: () => void } }
+    ).__localCapture.release(),
+  );
+  await expect(
+    page.getByRole("heading", { name: "Manager's office", exact: true }),
+  ).toBeVisible();
+  await expect(page.locator(".status-line")).toHaveText("Local career ready.");
+  expect((await control(page)).calls.map((call) => call.action)).toEqual([
+    "localLibrary",
+    "resumeLocalCareer",
+  ]);
+});

@@ -332,6 +332,10 @@
   color: var(--screen);
   background: #030804;
 }
+.new-career input,
+.new-career select {
+  font-size: max(16px, 1em);
+}
 .empty-state {
   display: grid;
   place-items: center;

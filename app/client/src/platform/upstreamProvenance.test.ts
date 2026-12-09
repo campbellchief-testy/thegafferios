@@ -14,12 +14,12 @@ const sourceFile = (path: string) =>
   );
 
 describe("captured player-client provenance", () => {
-  it("identifies exactly the deliberately adapted PlayerGame integration point", () => {
+  it("identifies exactly the deliberate local integration and career-form style adaptations", () => {
     expect(
       provenance.files
         .filter((file) => file.status === "adapted")
         .map((file) => file.path),
-    ).toEqual(["PlayerGame.tsx"]);
+    ).toEqual(["PlayerGame.css", "PlayerGame.tsx"]);
   });
 
   it("preserves source hashes and verifies every runtime file against its declared current bytes", () => {

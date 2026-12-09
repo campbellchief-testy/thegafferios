@@ -1105,6 +1105,9 @@ export default function PlayerGame({
   const statisticsLockedMessage = `Division statistics become available after 4 league matches (${Math.min(completedLeagueGames, 4)} of 4 played).`;
   const [view, setView] = useState<View>("dashboard");
   const [status, setStatus] = useState("Loading save room…");
+  const displayedStatus = localBusy
+    ? "Working on your local career… Please wait."
+    : status;
   const [careerName, setCareerName] = useState("");
   const [careerSetup, setCareerSetup] = useState<LocalSetup | null>(null);
   const [careerStartMode, setCareerStartMode] = useState<
@@ -2271,7 +2274,7 @@ export default function PlayerGame({
           credits={credits}
           onLogout={() => void logout()}
         />
-        <StatusLine status={status} />
+        <StatusLine status={displayedStatus} />
         <section className="window">
           <WindowTitle number="01" title="Saved careers" />
           {localRecoveryPanel}
@@ -2367,6 +2370,7 @@ export default function PlayerGame({
           <WindowTitle number="02" title="New career" />
           <form
             className="new-career"
+            aria-busy={localBusy}
             onSubmit={(event) => void createCareer(event)}
           >
             <label>
@@ -2513,7 +2517,7 @@ export default function PlayerGame({
                   !customClubName.trim())
               }
             >
-              START CAREER
+              {localBusy ? "PLEASE WAIT…" : "START CAREER"}
             </button>
           </form>
         </section>
@@ -2943,7 +2947,7 @@ export default function PlayerGame({
         credits={credits}
         onLogout={() => void logout()}
       />
-      <StatusLine status={status} />
+      <StatusLine status={displayedStatus} />
       {localRecoveryPanel}
       {savedMatchSummary && (
         <section className="window" aria-label="Saved match summary">

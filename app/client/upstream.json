@@ -24,13 +24,16 @@
     {
       "path": "PlayerGame.css",
       "sha256": "dd4d0a4afd7fd14746a75a5658153972b530b79d9d6f633bf97ef258b0418ce1",
-      "runtime_sha256": "dd4d0a4afd7fd14746a75a5658153972b530b79d9d6f633bf97ef258b0418ce1",
-      "status": "unchanged"
+      "runtime_sha256": "acf1a763f65e154c6679cda36ac074c5fe3178ba6d9c8630e95788495fb934e2",
+      "status": "adapted",
+      "adaptations": [
+        "LOCAL-CLIENT-UX013: only new-career input/select controls receive font-size max(16px,1em) to avoid small text-control focus zoom while preserving pinch zoom, original viewport and all other game/renderer styles."
+      ]
     },
     {
       "path": "PlayerGame.tsx",
       "sha256": "c650687fed7d1d5e9c4933efabb0028c1a61dfd09a2ba6788ab4f02ed49d86d1",
-      "runtime_sha256": "88cbe7f7cf692179f96ce87bcc771f6f2b5ea4e2241ea8eddcf41ccc9a4d83d3",
+      "runtime_sha256": "a2eab0ca8f34b212732d6dbb64866693c2207cc1524a78f529f804ec6290ee9a",
       "status": "adapted",
       "adaptations": [
         "Replace module-local fetch/CSRF/document.cookie with an injected request boundary and enforce read-only routing inside the actual component even for a raw provider.",
@@ -49,7 +52,8 @@
         "FOURTH-FRIENDLY-022: add only correlated(-1,4) kickoff/Continue and explicit beginFourth. Fourth preview/direct kickoff and Continue remain blocked by pending incoming offers unless reviewed is exactly boolean true (including absent or malformed flags). Earlier optional-offer behavior, serial statuses and all original continuation/epoch/view/financial fences remain unchanged.",
         "OFFER-REVIEW-023: explicit typed Keep offers open action/recovery only; no offer flags locally changed. Serialized review+Decision+weekly+match status with pending-any-family/current-source authority; actual strict six-field receipt-attributed review followed by version-bracketed seven projections/fresh wallet and original view/epoch/generation fences. Existing real Offers cards, fourth inbox guard and renderer preserved; latest source weekly outranks historical review, no automatic review/POST/key/accept/reject/sale.",
         "LOCAL-CONTROLLER010: production local platform uses owned opaque UUID career handles and native-supplied setup/complete public models through exact local typed actions. Remove remote request/session/receipt hydration, generic writers, checkout and postmatch countdown; official native Apple identity only. Native account/blob revisions and originating native/view epochs fence replies and durable draftScope namespaces UI drafts. Current-save-only metadata displays unknown timestamps, no named slots/deletion. Existing source Office, XI/preview, full Retro report, distinct compact summary, actual weekly ledger/one explicit acknowledgement/AI roundup and required choice screens are retained; unsupported controls are capability-disabled. App shell adds only a local platform render branch. Native assembled captures/runtime and independent QA remain acceptance gates.",
-        "LOCAL-CONTROLLER010 actual-capture follow-up: native keepOffersOpen eligibility opens the real inbox from opening Office as well as required-choice continuation, without a write on navigation. Actual public club finances remains the existing Record model. Shared local adapter rejects requested-career reply mismatch before revisions/UI adoption; no create/resume/finish target is invented."
+        "LOCAL-CONTROLLER010 actual-capture follow-up: native keepOffersOpen eligibility opens the real inbox from opening Office as well as required-choice continuation, without a write on navigation. Actual public club finances remains the existing Record model. Shared local adapter rejects requested-career reply mismatch before revisions/UI adoption; no create/resume/finish target is invented.",
+        "LOCAL-CLIENT-UX013: derive waiting status text directly from existing localBusy for both current StatusLine instances; new-career form exposes aria-busy and generic PLEASE WAIT button label. No new action/state/timer/progress/acceptance claim or retry."
       ]
     },
     {
