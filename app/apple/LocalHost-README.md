@@ -15,6 +15,28 @@ bash app/apple/test-native-local-host.sh --composition \
   /tmp/gaffer-local-host-build/Build/Products/Debug-iphonesimulator/TheGaffer.app
 ```
 
+## Simulator runtime signing
+
+The unsigned command above is a compile and bundle audit only. Do not use that artifact, or a manually resource-sealed ad-hoc copy, as proof that native Keychain access works. Both installed variants actually failed with `errSecMissingEntitlement` (`-34018`) before opening the local store; no account or career action was taken in those launches.
+
+For an installed Simulator check, build the same sources with Xcode's normal Simulator signing and base-entitlement generation:
+
+```sh
+DEVELOPER_DIR=/path/to/Xcode.app/Contents/Developer xcodebuild \
+  -project app/apple/TheGaffer.xcodeproj -scheme TheGaffer -configuration Debug \
+  -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+  -derivedDataPath /tmp/gaffer-local-host-runtime \
+  CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build
+codesign --verify --deep --strict \
+  /tmp/gaffer-local-host-runtime/Build/Products/Debug-iphonesimulator/TheGaffer.app
+```
+
+The tested Xcode route resolved base-entitlement injection and signing requirements to `YES` without supplying a Team, provisioning profile, access group or hand-written entitlement override. Xcode generated its Simulator application identity in `TheGaffer.app-Simulated.xcent` and injected the corresponding XML/DER sections into the actual launcher and preview binaries. Inspect those actual sections against the generated files: an empty ordinary `.xcent` or `codesign` entitlement display alone does not establish their absence. The generated Simulator identity is not an Apple user credential or production signing identity; never copy its prefix into source or a device entitlement.
+
+[Independent Xcode artifact evidence](../../docs/qa/local-host011/independent-xcode-signing-review.md) records the generated files, linker provenance, embedded sections, all source/resource hashes and both prior `-34018` failures. [The separate manual-signing audit](../../docs/qa/local-host011/independent-signed-runtime-review.md) proves only that clone's static seal and unchanged code, not startup recovery. The Xcode-generated artifact subsequently reached the normal native signed-out screen; live gameplay and offline restart require their own installed evidence.
+
+Before any coordinated install, audit and pin the exact new bundle and preserve existing career data. Never reset the profile or regenerate credits to repair a signing error. The explicit fixed simulator development mode remains DEBUG-only and visibly badged; it does not establish official Apple authorization, device signing, protected-device storage or release readiness.
+
 The prebuild step removes stale generated/packaged rule manifests before the existing local TypeScript/Vite preparation. No dependency install or registry request is part of the build. Resources copy before the always-run manifest generator validates the actual target source closure and writes its immutable runtime identity before signing. Build script sandboxing is disabled only to allow these explicit development source/dependency reads; no phone runtime protection fallback is added. The simulator bundle's frontend files must equal both the prepared Web folder and Vite output, while resources and manifest match current source hashes. Native launcher/debug dylib hashes are recorded separately.
 
 Official Apple identity is the default. The fixed, explicit DEBUG simulator development identity always carries its native badge and explanation; it does not prove Apple authorization or device protection. Native read repair is free/original-account-only; an uncertain tombstone blocks new sign-in. Named save slots, purchases, cross-device/reinstall policy and physical-device protection remain outside this checkpoint. The Mac app explicitly presents an unavailable-platform panel; CLI POSIX tests do not establish Mac app storage support. No install or launch is authorized by a build pass alone: paired source/resource auditing and the coordinated runtime window come first, preserving historical journals and services.
