@@ -1,0 +1,38 @@
+<workspace>/work/local-host011/bootstrap-functional-qa/copy/app/apple/LocalHostTests/LocalBridgeTests.swift:26:58: warning: conformance of 'LocalRecordingSchemeTask' to protocol 'WKURLSchemeTask' crosses into main actor-isolated code and can cause data races; this is an error in the Swift 6 language mode [#ConformanceIsolation]
+ 24 |     func replace(expected:LocalAccountClaim,with next:LocalAccountClaim)throws {throw LocalStoreFailure.claimUnavailable}
+ 25 | }
+ 26 | @MainActor final class LocalRecordingSchemeTask:NSObject,WKURLSchemeTask {
+    |                                                          |- warning: conformance of 'LocalRecordingSchemeTask' to protocol 'WKURLSchemeTask' crosses into main actor-isolated code and can cause data races; this is an error in the Swift 6 language mode [#ConformanceIsolation]
+    |                                                          |- note: isolate this conformance to the main actor with '@MainActor'
+    |                                                          `- note: turn data races into runtime errors with '@preconcurrency'
+ 27 |     let request:URLRequest
+ 28 |     var events = 0,finished = false,data = Data(),response:URLResponse?
+ 29 |     init(url:URL) {request = URLRequest(url:url)}
+ 30 |     func didReceive(_ response:URLResponse) {events += 1;self.response = response}
+    |          |- note: main actor-isolated instance method 'didReceive' cannot satisfy nonisolated requirement
+    |          `- note: mark instance method 'didReceive' 'nonisolated'
+ 31 |     func didReceive(_ data:Data) {events += 1;self.data.append(data)}
+    |          |- note: main actor-isolated instance method 'didReceive' cannot satisfy nonisolated requirement
+    |          `- note: mark instance method 'didReceive' 'nonisolated'
+ 32 |     func didFinish() {events += 1;finished = true}
+    |          |- note: main actor-isolated instance method 'didFinish()' cannot satisfy nonisolated requirement
+    |          `- note: mark instance method 'didFinish()' 'nonisolated'
+ 33 |     func didFailWithError(_ error:Error) {events += 1}
+    |          |- note: main actor-isolated instance method 'didFailWithError' cannot satisfy nonisolated requirement
+    |          `- note: mark instance method 'didFailWithError' 'nonisolated'
+ 34 | }
+ 35 | @main struct LocalBridgeTests {
+
+[#ConformanceIsolation]: <https://docs.swift.org/compiler/documentation/diagnostics/conformance-isolation>
+EXPORTED actual native WK bootstrap source
+
+ RUN  v5.0.5 <workspace>/work/local-host011/bootstrap-functional-qa/copy/app/client
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 47 skipped (48)
+   Start at  10:35:52
+   Duration  137ms (transform 70%, import 19%, tests 8%, worker 3%)
+
+PASS LocalBridge bootstrap 8 actual JavaScriptCore controls
+PASS bridge full core/seven-host Mac14 + iOS17 DEBUGsim/Release-device SDK graph; no app/runtime acceptance
