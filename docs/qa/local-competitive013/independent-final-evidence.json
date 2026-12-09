@@ -1,0 +1,837 @@
+{
+  "packet": "Competitive013 independent final QA3",
+  "result": "PASS finalPHP3 andSwift4, separatelyscoped",
+  "source_candidate7_sha256": "645d45bb221f3c0280cd7556bef7cda1b3c8aacefbf84572a01cf1d804393f80",
+  "source_commits": {
+    "attribution": "Delivery manager confirmed integrated final source bytes; no QA runtime rerun",
+    "PHP3_main": "7c21878b8d300e05b346b58f180c72fe368e5b4c",
+    "Swift4_main": "ab8322a4ce2c6edd09a31490698465d702b6bc08"
+  },
+  "accepted_source_scopes": {
+    "PHP3": {
+      "kind": "PHP oracle3",
+      "files": [
+        {
+          "path": "app/apple/LocalCompetitiveRecord013/README.md",
+          "sha256": "e0d7cce4d08143fd49f1245ed7392e3d8d528ea3dd107a80addf677ad029d7ed",
+          "bytes": 5662
+        },
+        {
+          "path": "app/apple/LocalCompetitiveRecord013/capture-competitive-record.php",
+          "sha256": "2666b037e9cee53bd0644e25c8e84125a55e47a5c7ec1fec27755e36028195ee",
+          "bytes": 36417
+        },
+        {
+          "path": "app/apple/LocalCompetitiveRecord013/competitive-record-oracle.json",
+          "sha256": "1d0a88feec1e14347be4a76bce83f084ee43a3e81daad935e3462a0345a5e111",
+          "bytes": 45703020
+        }
+      ],
+      "subject": "test: capture pure competitive recording parity",
+      "body": "Capture seven complete actual-source recording worlds from genuine private kernel results and labelled branch inputs. Add a source-backed nonzero injury preservation probe without changing the normative corpus.\n\nPHP512 capture/verify/fresh comparison and guards passed; preserve prior executed proof and focused-probe provenance. Unselected development oracle only."
+    },
+    "Swift4": {
+      "kind": "Swift4",
+      "files": [
+        {
+          "path": "app/apple/LocalCompetitiveRecord013/LocalCompetitiveRecord.swift",
+          "sha256": "913c1f01af207eba4a69b851e6661f459046b831f6229e0880eb46d2f1f641d0",
+          "bytes": 7273
+        },
+        {
+          "path": "app/apple/LocalCompetitiveRecord013/LocalCompetitiveRecordSupport.swift",
+          "sha256": "722ea1b88620aff6a920aa5faf07eece6fb5f4d9faa8211a74f6e36325169b86",
+          "bytes": 7810
+        },
+        {
+          "path": "app/apple/LocalCompetitiveRecord013/CompetitiveRecordTests.swift",
+          "sha256": "8a2fb3fe5fea2bf6ee78df53f8d1a5bf0990c83c8fdf54ff44462fc90b9df660",
+          "bytes": 8155
+        },
+        {
+          "path": "app/apple/test-native-local-competitive-record.sh",
+          "sha256": "315739e48c27975bb34ebf1aa392ea6e3e5d57e09309596f962169d0c6fb0897",
+          "bytes": 1308
+        }
+      ],
+      "subject": "feat: port pure competitive result recording to Swift",
+      "body": "Port the actual records, confidence, discipline, statistics and table-ranking mutation closure for a supplied private result. Preserve source nonidempotency and local value-copy rollback.\n\nSeven complete source-world parity checks passed (1,118,016), followed by full actual PHP nonzero-injury probe parity (367,658). No selected engine/controller/league activation."
+    }
+  },
+  "final_independent_evidence": {
+    "final_candidate7_sha256": "645d45bb221f3c0280cd7556bef7cda1b3c8aacefbf84572a01cf1d804393f80",
+    "session": 36047,
+    "actual_results": {
+      "result": "PASS finalPHP3 and Swift4 separate scopes",
+      "candidate_manifest_sha256": "645d45bb221f3c0280cd7556bef7cda1b3c8aacefbf84572a01cf1d804393f80",
+      "session": 36047,
+      "PHP": {
+        "actual_probe_sha256": "3ab63bf7895ad912161be4ec460fd06602b22ee897da4783eea253f8d9f0df04",
+        "bytes": 6585929,
+        "corpus_output_guard_nonwriting": true,
+        "memory256M_guard_nonwriting": true,
+        "normal7_capture_historical_session33222_not_repeated": true
+      },
+      "Swift": {
+        "compile37_exit": 0,
+        "normative7_checks": 1118016,
+        "genuine_PHP_complete_probe_checks": 367658,
+        "same_binary_both_modes": true,
+        "allstderr_empty": true,
+        "negative_boundaries_immutability_nonidempotency": true
+      },
+      "all7corpus_protected81_PHP66_physical120_dependencies_post_exact": true,
+      "execution": {
+        "cwd": "<QA-owned>/copy",
+        "TMPDIR": "<QA-owned>/tmp/",
+        "results": [
+          {
+            "label": "php-probe",
+            "command": [
+              "/opt/homebrew/bin/php",
+              "-d",
+              "memory_limit=512M",
+              "<QA-owned>/copy/app/apple/LocalCompetitiveRecord013/capture-competitive-record.php",
+              "--oracle-root=<immutable-PHP3bb>",
+              "--injury-probe-only",
+              "--output=<QA-owned>/actual-injury-probe.json"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 0.961
+          },
+          {
+            "label": "php-corpus-output-guard",
+            "command": [
+              "/opt/homebrew/bin/php",
+              "-d",
+              "memory_limit=512M",
+              "<QA-owned>/copy/app/apple/LocalCompetitiveRecord013/capture-competitive-record.php",
+              "--oracle-root=<immutable-PHP3bb>",
+              "--injury-probe-only",
+              "--output=<QA-owned>/copy/app/apple/LocalCompetitiveRecord013/competitive-record-oracle.json"
+            ],
+            "exit": 1,
+            "elapsed_seconds": 0.178
+          },
+          {
+            "label": "php-memory-guard",
+            "command": [
+              "/opt/homebrew/bin/php",
+              "-d",
+              "memory_limit=256M",
+              "<QA-owned>/copy/app/apple/LocalCompetitiveRecord013/capture-competitive-record.php",
+              "--oracle-root=<immutable-PHP3bb>",
+              "--injury-probe-only",
+              "--output=<QA-owned>/memory-guard-sentinel.json"
+            ],
+            "exit": 1,
+            "elapsed_seconds": 0.04
+          },
+          {
+            "label": "swift-compile",
+            "command": [
+              "<Xcode-beta>/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+              "-module-cache-path",
+              "<QA-owned>/module-cache",
+              "-swift-version",
+              "5",
+              "-parse-as-library",
+              "-sdk",
+              "<Xcode-beta>/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+              "-target",
+              "arm64-apple-macosx14.0",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/GameDataBundle.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalAcademyDecisions.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalAttemptResolver.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalClubFinance.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalComputerTransferMarket.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalContractClock.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalContractDecisions.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalCountryCatalogue.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalGoalPatterns.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalIncomingTransferInterest.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalJSONValue.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalLineupValidator.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalLivingCareer.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalLivingYouth.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalManagerProfiles.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalMatchRules.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalMatchSkills.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalOfferReview.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalPHPNumber.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalPlayerCountries.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalPlayerFitness.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalPostMatchDevelopment.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalSeasonNarrative.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalSeasonSelection.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalTeamStrength.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalTeamTactics.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalTransferPricing.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalWeeklyEconomy.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalWorldClubRules.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalWorldCompetitions.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalWorldFactory.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalWorldPlayers.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/LocalWorldState.swift",
+              "<QA-owned>/copy/app/apple/LocalGameEngine/SeededRandom.swift",
+              "<QA-owned>/copy/app/apple/LocalCompetitiveRecord013/LocalCompetitiveRecord.swift",
+              "<QA-owned>/copy/app/apple/LocalCompetitiveRecord013/LocalCompetitiveRecordSupport.swift",
+              "<QA-owned>/copy/app/apple/LocalCompetitiveRecord013/CompetitiveRecordTests.swift",
+              "-o",
+              "<QA-owned>/competitive-record-tests"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 12.313
+          },
+          {
+            "label": "swift-normative7",
+            "command": [
+              "<QA-owned>/competitive-record-tests",
+              "<QA-owned>/copy/app/apple/LocalCompetitiveRecord013/competitive-record-oracle.json"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 57.466
+          },
+          {
+            "label": "swift-injury-probe",
+            "command": [
+              "<QA-owned>/competitive-record-tests",
+              "<QA-owned>/copy/app/apple/LocalCompetitiveRecord013/competitive-record-oracle.json",
+              "--injury-probe-only",
+              "<QA-owned>/actual-injury-probe.json"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 38.275
+          }
+        ]
+      },
+      "limits": "Pure unselected record helper; no matchday/league/storage/controller/app/profile/lifecycle actions or primaryweb mutation"
+    },
+    "source7": [
+      {
+        "path": "app/apple/LocalCompetitiveRecord013/LocalCompetitiveRecord.swift",
+        "sha256": "913c1f01af207eba4a69b851e6661f459046b831f6229e0880eb46d2f1f641d0",
+        "bytes": 7273
+      },
+      {
+        "path": "app/apple/LocalCompetitiveRecord013/LocalCompetitiveRecordSupport.swift",
+        "sha256": "722ea1b88620aff6a920aa5faf07eece6fb5f4d9faa8211a74f6e36325169b86",
+        "bytes": 7810
+      },
+      {
+        "path": "app/apple/LocalCompetitiveRecord013/CompetitiveRecordTests.swift",
+        "sha256": "8a2fb3fe5fea2bf6ee78df53f8d1a5bf0990c83c8fdf54ff44462fc90b9df660",
+        "bytes": 8155
+      },
+      {
+        "path": "app/apple/LocalCompetitiveRecord013/README.md",
+        "sha256": "e0d7cce4d08143fd49f1245ed7392e3d8d528ea3dd107a80addf677ad029d7ed",
+        "bytes": 5662
+      },
+      {
+        "path": "app/apple/LocalCompetitiveRecord013/capture-competitive-record.php",
+        "sha256": "2666b037e9cee53bd0644e25c8e84125a55e47a5c7ec1fec27755e36028195ee",
+        "bytes": 36417
+      },
+      {
+        "path": "app/apple/LocalCompetitiveRecord013/competitive-record-oracle.json",
+        "sha256": "1d0a88feec1e14347be4a76bce83f084ee43a3e81daad935e3462a0345a5e111",
+        "bytes": 45703020
+      },
+      {
+        "path": "app/apple/test-native-local-competitive-record.sh",
+        "sha256": "315739e48c27975bb34ebf1aa392ea6e3e5d57e09309596f962169d0c6fb0897",
+        "bytes": 1308
+      }
+    ],
+    "all7_81protected_66PHP_120packages_pre_post": {
+      "candidate_manifest_sha256": "645d45bb221f3c0280cd7556bef7cda1b3c8aacefbf84572a01cf1d804393f80",
+      "candidate7_pinned_only": [
+        {
+          "path": "app/apple/LocalCompetitiveRecord013/LocalCompetitiveRecord.swift",
+          "sha256": "913c1f01af207eba4a69b851e6661f459046b831f6229e0880eb46d2f1f641d0",
+          "bytes": 7273
+        },
+        {
+          "path": "app/apple/LocalCompetitiveRecord013/LocalCompetitiveRecordSupport.swift",
+          "sha256": "722ea1b88620aff6a920aa5faf07eece6fb5f4d9faa8211a74f6e36325169b86",
+          "bytes": 7810
+        },
+        {
+          "path": "app/apple/LocalCompetitiveRecord013/CompetitiveRecordTests.swift",
+          "sha256": "8a2fb3fe5fea2bf6ee78df53f8d1a5bf0990c83c8fdf54ff44462fc90b9df660",
+          "bytes": 8155
+        },
+        {
+          "path": "app/apple/LocalCompetitiveRecord013/README.md",
+          "sha256": "e0d7cce4d08143fd49f1245ed7392e3d8d528ea3dd107a80addf677ad029d7ed",
+          "bytes": 5662
+        },
+        {
+          "path": "app/apple/LocalCompetitiveRecord013/capture-competitive-record.php",
+          "sha256": "2666b037e9cee53bd0644e25c8e84125a55e47a5c7ec1fec27755e36028195ee",
+          "bytes": 36417
+        },
+        {
+          "path": "app/apple/LocalCompetitiveRecord013/competitive-record-oracle.json",
+          "sha256": "1d0a88feec1e14347be4a76bce83f084ee43a3e81daad935e3462a0345a5e111",
+          "bytes": 45703020
+        },
+        {
+          "path": "app/apple/test-native-local-competitive-record.sh",
+          "sha256": "315739e48c27975bb34ebf1aa392ea6e3e5d57e09309596f962169d0c6fb0897",
+          "bytes": 1308
+        }
+      ],
+      "PHP_scope_only": [
+        {
+          "path": "app/apple/LocalCompetitiveRecord013/README.md",
+          "sha256": "e0d7cce4d08143fd49f1245ed7392e3d8d528ea3dd107a80addf677ad029d7ed",
+          "bytes": 5662
+        },
+        {
+          "path": "app/apple/LocalCompetitiveRecord013/capture-competitive-record.php",
+          "sha256": "2666b037e9cee53bd0644e25c8e84125a55e47a5c7ec1fec27755e36028195ee",
+          "bytes": 36417
+        },
+        {
+          "path": "app/apple/LocalCompetitiveRecord013/competitive-record-oracle.json",
+          "sha256": "1d0a88feec1e14347be4a76bce83f084ee43a3e81daad935e3462a0345a5e111",
+          "bytes": 45703020
+        }
+      ],
+      "protected81": {
+        "app/apple/LocalController/LocalActionPlan.swift": "525eca40f34755aa9d44931a381e29efca23f6289922379fb55c3a6ad4d83be8",
+        "app/apple/LocalController/LocalContinuationRules.swift": "c38fb747b5538de57b1e39b2153c4bc1fbe83f138bcf9a1ca8bdb17fa98eb76f",
+        "app/apple/LocalController/LocalGameController.swift": "c00f705fc9ac9eb1ad80d0f9dc0f82829b52e0a28eca63f369fcd927fe0e372a",
+        "app/apple/LocalController/LocalSnapshotAssembler.swift": "54bf52b1eab37a3a8d48ded98d4ab5423045ab7290a586e48514d827568aae31",
+        "app/apple/LocalGameEngine/Compatibility/LocalClubColours.swift": "20ed558f2d3bf0893d0e6572876cf5e35fcb6705ec7d8f0e5c18b9b965d2f360",
+        "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityActions.swift": "5e27685a939d111cd8928fe3186ec60f3ea67c865abf44ec599e0293e8f569e4",
+        "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityMatch.swift": "0692511c101d869cd4805f75ecd20acc916df0d97f1713dea4b80447af763a3c",
+        "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityPresentation.swift": "f0ffb18cb7be92abb18fcbebd347c9292e2c7e46bd7d270c4b151cb560163da7",
+        "app/apple/LocalGameEngine/Compatibility/LocalCompatibilityShootout.swift": "a00e5cd17a90575e07e27a7ae3b78aba5380d8dce1ac5fb894fc22463264f445",
+        "app/apple/LocalGameEngine/FirstFriendly/LocalFirstFriendly.swift": "0945c8315e3a4d0c9a0f0f5341f78d796487b91446cd15d9913a59f26869f458",
+        "app/apple/LocalGameEngine/FirstFriendly/LocalMatchReportProjection.swift": "5bffc7278947834d977193ef92a04b60488a914319df23ab149bc7c02c6be520",
+        "app/apple/LocalGameEngine/FirstFriendly/LocalStadiumPresentation.swift": "143e77b86a1c3fbf205ca8095d5d2acc984c5b35e77ca171f66173cfa8bd8e6b",
+        "app/apple/LocalGameEngine/FirstFriendly/LocalTimelineProjector.swift": "847bcc6c7b42065069e40ef4b790252c09567fedf5bae67a91760b6c9dbba897",
+        "app/apple/LocalGameEngine/GameDataBundle.swift": "93d2f47bf8b682c4f948bd4804d5e080b2c18fde5e9403cecc77a5a236c8c3b3",
+        "app/apple/LocalGameEngine/LocalAcademyDecisions.swift": "aef888ca8112be4a01d39ac58ed002f87991ba3ae239531833e76eace5691c16",
+        "app/apple/LocalGameEngine/LocalAttemptResolver.swift": "cce354adecd1c4675d6caf75c1d0fe2270ec9a4ff86dab8f9cbc90fb4b87521f",
+        "app/apple/LocalGameEngine/LocalClubFinance.swift": "cb1dcbca6f431e05204003bf946b9f1c59d4ed5abe5d4c36cb19a3065614a66f",
+        "app/apple/LocalGameEngine/LocalComputerTransferMarket.swift": "13b0bba3053e35ac7b006997e5ba2130331e3c4d8e1916ee4277fbdf2ddebeef",
+        "app/apple/LocalGameEngine/LocalContractClock.swift": "6636febb861a1c18d3961adf0b57dae6a6024878ed84e67ba0c7a8759ff09447",
+        "app/apple/LocalGameEngine/LocalContractDecisions.swift": "c95c8aeef3c6c731e7bceae635812b40983c4c742e5233b57e70714f061290de",
+        "app/apple/LocalGameEngine/LocalCountryCatalogue.swift": "181190ff7d64d26d2dc53c1b4638060829da6f0eba9c5d2d2d59c446680baa0f",
+        "app/apple/LocalGameEngine/LocalGoalPatterns.swift": "1e0d03d7a71c9faa85e136b422efb16ff924f91b8184b1d882592e882cb53522",
+        "app/apple/LocalGameEngine/LocalIncomingTransferInterest.swift": "0112400016464f6869c5a4d15a1ea4e0eff316348afe076e9d6a736ba76559d7",
+        "app/apple/LocalGameEngine/LocalJSONValue.swift": "6f642abb1a5713064163c798821cb39da1a4ac303eac793b5a37847148eef7e5",
+        "app/apple/LocalGameEngine/LocalLineupValidator.swift": "c7e3ddbdf9c4200c19488a003bf6d3657bf65c299ea407c7986cf289542559ff",
+        "app/apple/LocalGameEngine/LocalLivingCareer.swift": "98ea922bd90395b60aa6ba0c448115340aa9c76eb4c7cd11dad9e95b4e906815",
+        "app/apple/LocalGameEngine/LocalLivingYouth.swift": "50f575ad4d9dab4addc135657800e88c4200c30c7538c1fc4d8c6a7751ec720a",
+        "app/apple/LocalGameEngine/LocalManagerProfiles.swift": "4f08630daa6d6892356428be6b1ddf31573b388f120867847f690d3c6bfe56f3",
+        "app/apple/LocalGameEngine/LocalMatchRules.swift": "dcc2ed46872515c46f8f8845394ad8dbfc77e70d70e5c95abb920701dae7b246",
+        "app/apple/LocalGameEngine/LocalMatchSkills.swift": "35d8d347bf318e2c5b86ec208f01fe38683e05e940daccff8231e54bccf70f4c",
+        "app/apple/LocalGameEngine/LocalOfferReview.swift": "6fb799365b0c060b043910c2a7eee1049b7ee379d42b881ecdbef80dcf95650c",
+        "app/apple/LocalGameEngine/LocalPHPNumber.swift": "77e1cdd6381679851ae85dfb6676cc93ab754abff2b466fdb6371f5a987f9af7",
+        "app/apple/LocalGameEngine/LocalPlayerCountries.swift": "65ea72ad9b1232325e50d26ea9cb4a024051c48b9b6c9854baf215438fd74f9e",
+        "app/apple/LocalGameEngine/LocalPlayerFitness.swift": "0374ffd78805939fa2e1b7927cc69ac10c2ab5f76b79c8e71016a4b4e73df000",
+        "app/apple/LocalGameEngine/LocalPostMatchDevelopment.swift": "8931b2828f50b8a5bd7b64432a2ca726e4a7c54e381e37e3270a446bbf675b2b",
+        "app/apple/LocalGameEngine/LocalSeasonNarrative.swift": "f895898703c05f73f22dd6130cb3d74483da9ef25ac9635ce5d219ce83c00cf2",
+        "app/apple/LocalGameEngine/LocalSeasonSelection.swift": "16d154d9f66669c2f861f391927eadcda0fc4b64605abe3481bee64cb96528a5",
+        "app/apple/LocalGameEngine/LocalStore/LocalAccountClaim.swift": "ac886d2139102d364e7ffd6e9fb9479b615b7c7f9c93efa48ce558d4cea5c8da",
+        "app/apple/LocalGameEngine/LocalStore/LocalCareerRecord.swift": "f5d758f768debb57f2116394c9b210ada350f1f5cc9649f9a994cc53ae2ac9b8",
+        "app/apple/LocalGameEngine/LocalStore/LocalGameFiles.swift": "785c28cf710b93a76d217727cd1bee2fc3c47a176b4fdb078502ca2a96e2b71b",
+        "app/apple/LocalGameEngine/LocalStore/LocalGameStore.swift": "e14f8f4f9d03eeacd4801fbf5f3368d3b26a863e47f559e825a4331391623623",
+        "app/apple/LocalGameEngine/LocalTeamStrength.swift": "64e2200215367e0129a6ad9fc2070fc11f1335788b72632cc7aefe431f49df92",
+        "app/apple/LocalGameEngine/LocalTeamTactics.swift": "6d2751cef672ef8554cf81e967a6126d94ee2e41ec31da74ff08c4e57c3f9ebb",
+        "app/apple/LocalGameEngine/LocalTransferPricing.swift": "ec094d718b74ad1a98a5775725fe80e6d5024ba0624419a92c8016e6a16aea71",
+        "app/apple/LocalGameEngine/LocalWeeklyEconomy.swift": "6a68848caff91a0e265d7b8ccefe213c30cce9a579a03c666f1a30c786f5d1d0",
+        "app/apple/LocalGameEngine/LocalWorldClubRules.swift": "a6d0ddc1b39ba204fd29aa2eaa464396aa8520de3585813e85e8e30ca71dad1a",
+        "app/apple/LocalGameEngine/LocalWorldCompetitions.swift": "1515ce8d6d15205f136c883a4dcc646858f43023b7d56c583bbe7e3b5a13060d",
+        "app/apple/LocalGameEngine/LocalWorldFactory.swift": "d010f9377a98d6602de5de6f1a7ad197315fd02105f5f392f7e5b6b02b566da1",
+        "app/apple/LocalGameEngine/LocalWorldPlayers.swift": "36b053272d4549bb70744cd85ea21a67da49a8fcbbed9f065a4e83357d568831",
+        "app/apple/LocalGameEngine/LocalWorldState.swift": "723934b1358293e1eeaadbc50836bc1e066e20ae86e50dd84dc72413ea5b3207",
+        "app/apple/LocalGameEngine/Projection/LocalCalendarViews.swift": "712f57922d518aa0ae5e6263dc362e92756bf934ac92e4e812e75e5cc4e3dd82",
+        "app/apple/LocalGameEngine/Projection/LocalClubRecordViews.swift": "0e4f832aa742cac8ee6c412be4d194fd569cf43b577efb24f4175beac0c28c21",
+        "app/apple/LocalGameEngine/Projection/LocalEconomyViews.swift": "edd24abf5228d36dd1b67c3c58525a8e6756fd2c1b38a3e88f0eb3930833406e",
+        "app/apple/LocalGameEngine/Projection/LocalFootballViews.swift": "88ef3bce6516227c1125f334f316e19443c5677efc7846c0a906141ebe7768dd",
+        "app/apple/LocalGameEngine/Projection/LocalLivingViews.swift": "a31150d137b7f9d83aaf52450f6295591e91a22aebf6818841b244ae8e564add",
+        "app/apple/LocalGameEngine/Projection/LocalMarketViewRules.swift": "8ad575bf9c079a8b6018c041e0e5322263e28895ddf15836ac137e3a4dfff68f",
+        "app/apple/LocalGameEngine/Projection/LocalPlayerViews.swift": "22af646f288691fb55afbce9b26221ecd080f6aeab792dd0416816e1f5fc2f1a",
+        "app/apple/LocalGameEngine/Projection/LocalPublicViews.swift": "b1a52942da5615c6ea58171057109c9efc9cfd9882e223c9ad65ec5ccbbe0ba7",
+        "app/apple/LocalGameEngine/Resources/countries-v1.json": "4ef4425fdc1ffe09860135f4ffc0eb0a3cb9e51c684ae8a65be1d585cf644ad2",
+        "app/apple/LocalGameEngine/Resources/next-world-v1.json": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d",
+        "app/apple/LocalGameEngine/SeededRandom.swift": "4476ae9698dd4a1c963397676b1f49a6b81ea852cc06677cbda9ad199b2bd9fc",
+        "app/apple/LocalGameEngine/Spatial/LocalSpatialFrames.swift": "f60a488b6158af3f84fdc3b9c39802c7c566479b3bea8856afab55d8f5cc3cfc",
+        "app/apple/LocalGameEngine/Spatial/LocalSpatialGoals.swift": "86db3257a1d6e2e7ae0f25e8018e740b5fd49793726e7f07c0cabc85208dcd3e",
+        "app/apple/LocalGameEngine/Spatial/LocalSpatialMatch.swift": "46af674cde59ee0b72da023b460f13a061b67fc296dcbddf8cb223c7119c904e",
+        "app/apple/LocalGameEngine/Spatial/LocalSpatialPositioning.swift": "1639bc1c00e0241e1052aab0d67128fdfac6d8236b9a6d1ba67a9e77ad70c1bb",
+        "app/apple/LocalGameEngine/Spatial/LocalSpatialPossession.swift": "ec16bd01b3a4de28e2fecccb8c6029469c817c5303a4817cb4aa1f3ffe05aa42",
+        "app/apple/LocalGameEngine/Spatial/LocalSpatialState.swift": "ced37a8fe961205342d4795350d1bdc7ad65a6106b289e5b97ba10c4601e423f",
+        "app/apple/LocalGameEngine/Spatial/LocalSpatialTimeline.swift": "388708fef567f4fde19e4865d3ed27e9916a241d228a9ebad0699e11163d9aa1",
+        "app/apple/LocalNextFriendly012/LocalNextFriendly.swift": "eb3a4bfedb257f1e84713f2bfc453800a991a5ce95de62153354c20e44fc8981",
+        "app/apple/LocalRulesInputs.xcfilelist": "74421df0c4035f8bf47018bd7be0980c5b1367c7dcd3d1526b243deeec29986b",
+        "app/apple/TheGaffer.xcodeproj/project.pbxproj": "5e6f1c6c0605d90c65edfaae1f6a44545f434136a2b6ecf32cc22a53631af0f9",
+        "app/apple/TheGaffer/LocalAppleAuthorization.swift": "fb7238a7dfae87dd9a8c7ad3e471b2fe16182afa97ec34072c8c12d64321fde7",
+        "app/apple/TheGaffer/LocalBridgeRequest.swift": "f04c539a16f9257a18d29e7ac219bedcc63aa95bb66f77d0fc389754aaa72649",
+        "app/apple/TheGaffer/LocalGameStoragePolicy.swift": "e265379f096aa39209e6258ba4ff6da9bbf9f41c7792901776141e6d03e535e3",
+        "app/apple/TheGaffer/LocalGameWebBridge.swift": "8bd7de8888f99f34d557cefb32c5f2f90a8563c8522c3196f9b18dd78c449ae7",
+        "app/apple/TheGaffer/LocalNativeConnection.swift": "23e416dd830a8b8ad45bc8a455a3887a6719119da83da1a1273dd8ac0852cad8",
+        "app/apple/TheGaffer/LocalNativeIdentity.swift": "ecf6e9fff05032aa34783f7979ff88c51d238b9e3743b5e7e9a48b6a9111c7cb",
+        "app/apple/TheGaffer/LocalProtectedOpen.c": "9e31ec9d0ffd6c70935b7fcdb8031bf130e9f5c05842d4aae803495ffff59297",
+        "app/apple/TheGaffer/LocalProtectedOpen.h": "26a4ad405b072f317412f4ae6101cfcf70f15ffae8b6db629dafbc1f93226c22",
+        "app/apple/TheGaffer/LocalRuleManifest.swift": "09eea6563d2e6a66425f86949190a6b16e12fe1163123d3ed729b174cc71a7b7",
+        "app/apple/TheGaffer/TheGafferApp.swift": "1707184257fccbc4343b20472d0d1cd64dab622abc003e74d67048b99608328c"
+      },
+      "source66": {
+        "web/backend/app/Application/Careers/PlayMatchService.php": "b064866477ec315bfcefd90a79d5d4a8e75a584b5bbe809166e8d8bd3501ccd3",
+        "web/backend/app/Domain/Football/ChairmanProfile.php": "136318d586b5bc3d34bad7b1812c5a7e5f251eb195699ccf0bd3ee9b1eff8fbc",
+        "web/backend/app/Domain/Football/ClubColourResolver.php": "4ea745dd31c919d62cc036eae1d0212761e701f7cb5f59078ca490d98d64a1da",
+        "web/backend/app/Domain/Football/ClubCountry.php": "74b7b027d59369055ee970f4b9762c418a7146cfea73cb40e2d9ad41607a8828",
+        "web/backend/app/Domain/Football/ClubFinancialPackage.php": "477bf4e2ab625e0a9e2ec90ef8a7de6b3e8959095bfc8a0bf179eb9a590c8819",
+        "web/backend/app/Domain/Football/ClubOverdraft.php": "b785a2a11e4d7a213db52b909aad63a95a5d64ff016f64a7d1e52653c8a436d9",
+        "web/backend/app/Domain/Football/ClubRecords.php": "6fd1c23d14bd038f4d06287cd6323ac3942ce7d5a541ffdf3fbd9d9903ff534f",
+        "web/backend/app/Domain/Football/ClubReputation.php": "6ffbd40e0f402f6a4220dcf8404b2d22fa7cc773621e192b4c4c8dc8e9d2057c",
+        "web/backend/app/Domain/Football/ContractClock.php": "8d416e7e82957a89454689c5222ecfc1ee494f2b0c535a67c197cebf29fa6551",
+        "web/backend/app/Domain/Football/CupScheduler.php": "abaaa63d45d634bd2dfe97e1942fb5378e5efb1b52f39f7150a508ef4d156b68",
+        "web/backend/app/Domain/Football/EuropeanCompetitionScheduler.php": "e2205f20ebe99ad556fa6434516eba667ab6dbcd5f3360661c374df66bac740d",
+        "web/backend/app/Domain/Football/FormationRoles.php": "69376ffefde50c8fb9d6fce60429b9cc85c6f98e36c9d7d160a544392d68a037",
+        "web/backend/app/Domain/Football/HumanSquad.php": "fce0c6d55f8d90e9feffea06896d0096e7f1ba937299af15ba540397ab816668",
+        "web/backend/app/Domain/Football/InternationalDuty.php": "2a333bab3c7d0b17b4d310a75a374787d1271982126a4afc706a3a2e806fa127",
+        "web/backend/app/Domain/Football/Journeyman.php": "7604097ed09819bfa892647823de43a0714b3d62ddd88233bfe8f42a8307401c",
+        "web/backend/app/Domain/Football/LeagueTableRanking.php": "a83ce50c651d7d993a8b294409535a964a5c33c8ba1696b70a5dfee44a04df6f",
+        "web/backend/app/Domain/Football/LineupValidator.php": "4a657d646319b7fb91b4e33f38afba3d08414ccba27a39ce399ce922a0943574",
+        "web/backend/app/Domain/Football/Match/ActionSelector.php": "e2be68d6f52321c4f2047866080dbe386f10b2e4613d257a339e6455fec59ed6",
+        "web/backend/app/Domain/Football/Match/AttemptOutcome.php": "96ce1933e4b01f8c07a4a28370610b77942e0b514635daa101b5e97c3167b552",
+        "web/backend/app/Domain/Football/Match/AttemptResolver.php": "a7c0a99e15b1e73a47d1259abf7c103a82ab55eede36317f19a18379d51490cc",
+        "web/backend/app/Domain/Football/Match/BallState.php": "356239600c258fe190445172ef17dd2b069de1dc24f278bbc1439ec503ed28f7",
+        "web/backend/app/Domain/Football/Match/ContestResolver.php": "e4392fd440ff7a42d87c7520c7dd6944370bdb9efd809013313d4c5cee631c44",
+        "web/backend/app/Domain/Football/Match/FormationShape.php": "0d95d91c15db6a02ac89110178b4616e0b0a1ddc330f1daf984de0d62a347c2b",
+        "web/backend/app/Domain/Football/Match/GoalChancePositioner.php": "aa01d2d63cb2551efd2fc646c6d2ab5887998cdbfd815e17dc160053c150448e",
+        "web/backend/app/Domain/Football/Match/GoalPatternResolver.php": "9adf6f9cfe8178f323b8c7cb9ec1624f8a11ae428a43c2c81819b8939c4fabd7",
+        "web/backend/app/Domain/Football/Match/GoalSequencePlanner.php": "0459d934f3f57ad5548129edf0ee3cec2f58bfbfc6c2d6ef935a4eaa08e44f54",
+        "web/backend/app/Domain/Football/Match/GoalType.php": "6ae325932200583edbc295bb7a7300a9c7f09ae122c2cc39a3c78a4cc63f231f",
+        "web/backend/app/Domain/Football/Match/ManMarkingAssignments.php": "a0a18283bcf927681f8b34747e73b7c67c11b9e6b926c1ab2cf2550cb0a457af",
+        "web/backend/app/Domain/Football/Match/MovementResolver.php": "e49bd3bcd174154027e4a8602216c266de92ef3f48d971229d90771653ada0fa",
+        "web/backend/app/Domain/Football/Match/OpenPlayAction.php": "075c004e09345e84776a26debe6ccca37eaf76d1edcafefe0e5cf147b5fa61f7",
+        "web/backend/app/Domain/Football/Match/Pitch.php": "94b1cea26c7aa755d480dab1d6cc5cff8b88b69c4bfeb66bc6a07da7cf080e05",
+        "web/backend/app/Domain/Football/Match/SpatialMatchEngine.php": "7ded134f560079805c599234ab4c0f173c5a25aa8a0bb9a429c0eda4ea0f6c0c",
+        "web/backend/app/Domain/Football/Match/SpatialPlayerState.php": "806da36779499b88d85660d5b00b4760da2577ea7f6acf792ca280f255d0eaa4",
+        "web/backend/app/Domain/Football/Match/SpatialPossessionResolver.php": "a593acbf6c38f4e6a43b4d7b4ef0ff64787134058f0f018b9d0d5fbe6422b273",
+        "web/backend/app/Domain/Football/Match/TacticalPositioning.php": "44948b0f338d08a1c401b2edb54bbe2063aa04ef402903a3f1e8af0f0c6d8fee",
+        "web/backend/app/Domain/Football/MatchEngine.php": "95b82ddc362a0282f28f8bbac3ed5284261bd71b73677b53279c360eb137cf4c",
+        "web/backend/app/Domain/Football/PlayerAttributes.php": "5fd45fdeec1aed3dd98be13692923ffc1fb15e8b711d58c540646ffe63f3235c",
+        "web/backend/app/Domain/Football/PlayerInfluence.php": "c1b85c23936755579184606e8e91f1a2841a23f74a1b8d9a87475de52cfcb35c",
+        "web/backend/app/Domain/Football/PlayerMatchRating.php": "7e1404e8d7baaeea4e98d250f06b16aca6cb5c988988946327e2c6395dc24e91",
+        "web/backend/app/Domain/Football/PlayerProficiency.php": "09cd170236d95eb42c53671cc6c6b82192096fcd585c7f725572c9240cbd590d",
+        "web/backend/app/Domain/Football/PlayerSkill.php": "0f2ada1362b30e894a849360e5cf9e56ef87a3d4e9a5e0c1e148e30a42eb5c2c",
+        "web/backend/app/Domain/Football/PlayerSkillProfile.php": "35a84d84a660905a67e084049eb19b82ff409f961436137f78a2f204e70ade08",
+        "web/backend/app/Domain/Football/PlayerWage.php": "61ad1f8ee5773fc08d3d9d8dc7fb05e3fd33e4a5009d848fb9a0f1ca94203a23",
+        "web/backend/app/Domain/Football/Position.php": "8d48907bd7c379c37fa915f37fece98855698b9382bf506dedeeec2073601444",
+        "web/backend/app/Domain/Football/PositionSuitability.php": "416e9a4f3c072a77daf9297f2dec5e3e7c7c4cf49fc5bd110754748b0de56321",
+        "web/backend/app/Domain/Football/PreferredFoot.php": "76f6ca946f5cc1fb1446ef012cd5cf045fb2a635fd13468529d987ba8f73141f",
+        "web/backend/app/Domain/Football/SeasonEngine.php": "e52cffff0ed3fcd1c3fc215048c725f6978a81409918fda67bac5beccdadfbd8",
+        "web/backend/app/Domain/Football/SeasonMovement.php": "8c78dd6ba3c85d3791113ddcc738e6a0ad14ec978416243f690440eb8120fc3e",
+        "web/backend/app/Domain/Football/SeededRandom.php": "077744ccf94c7574e382305506dde2de770b3e01eb5cb3c72c591d59302cb6b8",
+        "web/backend/app/Domain/Football/SquadConfidence.php": "0b509e4fc7dfeef461b63d6680d6b9884b6c061f531620ced29ee385627b1137",
+        "web/backend/app/Domain/Football/TeamStrengthCalculator.php": "1e4d23b941eb54901d0748a574183cce46e80f75037807b8f1dfeaba2c424355",
+        "web/backend/app/Domain/Football/TeamTactics.php": "03bb693c3eb02e665928a9c590f64293bdb8cf9693edc22fe1d99de81c0ab7a3",
+        "web/backend/app/Domain/Football/WorldFactory.php": "b474f87023d7a14995d13d18eb153b2f12222349d68d7aaa2e960bbc110f80d6",
+        "web/backend/app/Domain/Football/WunderKid.php": "a0c9ee8b77a70aab58644a650d66ddb4c0f29d12f7c98f527f6a6c7101e95485",
+        "web/backend/app/Infrastructure/GameData/GameDataRepository.php": "6a35165d99b1dfbfddaa18d172696fa97585f13d78ac1377f93d8bb30773d44f",
+        "web/backend/app/Infrastructure/Persistence/SnapshotCodec.php": "7a2caa705e848f9a62ea4e74d66dd456af69d81dff34660d64ca89ae25d53d99",
+        "web/backend/app/Models/GameDataOverride.php": "1aadd2a4cfaeaaa18e1412cd7d9b769de1b477ad66ce6f7c95631a726d874633",
+        "web/backend/composer.lock": "e40d4cf75187c14a223b83d0ae9daaa23c883104b9bb4419b92cda969cd86589",
+        "web/backend/resources/game-data/next-world-v1.json": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d",
+        "web/backend/vendor/autoload.php": "a820b0d81dc923ed8bc8e500313823dfc58de7b299a301a5109a59eab3249092",
+        "web/backend/vendor/composer/autoload_classmap.php": "1f8726fcefc068098c398f16ac50fd9113052668d3a08c196f0c25ffdb04ffba",
+        "web/backend/vendor/composer/autoload_psr4.php": "e7cee044a440916a8bc8606acdf41debc9848e2962b39d5caddcfb6fba277d6e",
+        "web/backend/vendor/composer/autoload_real.php": "b8ef647e3d64a1b9771333f47ae36781ebd82cd8bd56723206536d6efaffab1b",
+        "web/backend/vendor/composer/autoload_static.php": "c418d4be726d4edc9dc546352e47aa480a779888a01e7188a389036f55980e53",
+        "web/backend/vendor/composer/installed.json": "0a2ec25f1a4634e0de2016f6e41c2fa92d555bff31349b0ab959344350ca0b14",
+        "web/backend/vendor/composer/installed.php": "9f52be09b1dde2426204f2d81cc00aea30f0dde69b834c131e4ab67d9146e82a"
+      },
+      "physical_packages120": 120,
+      "source3bb_clean": true,
+      "composer_lock_sha256": "e40d4cf75187c14a223b83d0ae9daaa23c883104b9bb4419b92cda969cd86589",
+      "autoload_installed_metadata_pins_match": true,
+      "historical012_input_sha256": "a3ff5f6b1a94eafde85ad182c5cc19947cb2b1f624e4db752cc95de6ee8067f1",
+      "actual3_labelledderived4_source_review": true,
+      "no_actor_primaryweb_app_profile_mutation": true,
+      "snapshot_scope": "Pinned bytes/provenance; actual final runtime verdict is independently recorded in actual_results"
+    },
+    "compiled_exact37": {
+      "sources": [
+        {
+          "path": "app/apple/LocalGameEngine/GameDataBundle.swift",
+          "sha256": "93d2f47bf8b682c4f948bd4804d5e080b2c18fde5e9403cecc77a5a236c8c3b3",
+          "bytes": 1534
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalAcademyDecisions.swift",
+          "sha256": "aef888ca8112be4a01d39ac58ed002f87991ba3ae239531833e76eace5691c16",
+          "bytes": 5673
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalAttemptResolver.swift",
+          "sha256": "cce354adecd1c4675d6caf75c1d0fe2270ec9a4ff86dab8f9cbc90fb4b87521f",
+          "bytes": 1647
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalClubFinance.swift",
+          "sha256": "cb1dcbca6f431e05204003bf946b9f1c59d4ed5abe5d4c36cb19a3065614a66f",
+          "bytes": 8257
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalComputerTransferMarket.swift",
+          "sha256": "13b0bba3053e35ac7b006997e5ba2130331e3c4d8e1916ee4277fbdf2ddebeef",
+          "bytes": 3752
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalContractClock.swift",
+          "sha256": "6636febb861a1c18d3961adf0b57dae6a6024878ed84e67ba0c7a8759ff09447",
+          "bytes": 3773
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalContractDecisions.swift",
+          "sha256": "c95c8aeef3c6c731e7bceae635812b40983c4c742e5233b57e70714f061290de",
+          "bytes": 12291
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalCountryCatalogue.swift",
+          "sha256": "181190ff7d64d26d2dc53c1b4638060829da6f0eba9c5d2d2d59c446680baa0f",
+          "bytes": 1934
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalGoalPatterns.swift",
+          "sha256": "1e0d03d7a71c9faa85e136b422efb16ff924f91b8184b1d882592e882cb53522",
+          "bytes": 3488
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalIncomingTransferInterest.swift",
+          "sha256": "0112400016464f6869c5a4d15a1ea4e0eff316348afe076e9d6a736ba76559d7",
+          "bytes": 7382
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalJSONValue.swift",
+          "sha256": "6f642abb1a5713064163c798821cb39da1a4ac303eac793b5a37847148eef7e5",
+          "bytes": 7327
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalLineupValidator.swift",
+          "sha256": "c7e3ddbdf9c4200c19488a003bf6d3657bf65c299ea407c7986cf289542559ff",
+          "bytes": 6290
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalLivingCareer.swift",
+          "sha256": "98ea922bd90395b60aa6ba0c448115340aa9c76eb4c7cd11dad9e95b4e906815",
+          "bytes": 29208
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalLivingYouth.swift",
+          "sha256": "50f575ad4d9dab4addc135657800e88c4200c30c7538c1fc4d8c6a7751ec720a",
+          "bytes": 18407
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalManagerProfiles.swift",
+          "sha256": "4f08630daa6d6892356428be6b1ddf31573b388f120867847f690d3c6bfe56f3",
+          "bytes": 13499
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalMatchRules.swift",
+          "sha256": "dcc2ed46872515c46f8f8845394ad8dbfc77e70d70e5c95abb920701dae7b246",
+          "bytes": 6968
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalMatchSkills.swift",
+          "sha256": "35d8d347bf318e2c5b86ec208f01fe38683e05e940daccff8231e54bccf70f4c",
+          "bytes": 5857
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalOfferReview.swift",
+          "sha256": "6fb799365b0c060b043910c2a7eee1049b7ee379d42b881ecdbef80dcf95650c",
+          "bytes": 2741
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalPHPNumber.swift",
+          "sha256": "77e1cdd6381679851ae85dfb6676cc93ab754abff2b466fdb6371f5a987f9af7",
+          "bytes": 2976
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalPlayerCountries.swift",
+          "sha256": "65ea72ad9b1232325e50d26ea9cb4a024051c48b9b6c9854baf215438fd74f9e",
+          "bytes": 1546
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalPlayerFitness.swift",
+          "sha256": "0374ffd78805939fa2e1b7927cc69ac10c2ab5f76b79c8e71016a4b4e73df000",
+          "bytes": 2321
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalPostMatchDevelopment.swift",
+          "sha256": "8931b2828f50b8a5bd7b64432a2ca726e4a7c54e381e37e3270a446bbf675b2b",
+          "bytes": 3314
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalSeasonNarrative.swift",
+          "sha256": "f895898703c05f73f22dd6130cb3d74483da9ef25ac9635ce5d219ce83c00cf2",
+          "bytes": 12338
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalSeasonSelection.swift",
+          "sha256": "16d154d9f66669c2f861f391927eadcda0fc4b64605abe3481bee64cb96528a5",
+          "bytes": 7869
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalTeamStrength.swift",
+          "sha256": "64e2200215367e0129a6ad9fc2070fc11f1335788b72632cc7aefe431f49df92",
+          "bytes": 5013
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalTeamTactics.swift",
+          "sha256": "6d2751cef672ef8554cf81e967a6126d94ee2e41ec31da74ff08c4e57c3f9ebb",
+          "bytes": 5783
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalTransferPricing.swift",
+          "sha256": "ec094d718b74ad1a98a5775725fe80e6d5024ba0624419a92c8016e6a16aea71",
+          "bytes": 2791
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalWeeklyEconomy.swift",
+          "sha256": "6a68848caff91a0e265d7b8ccefe213c30cce9a579a03c666f1a30c786f5d1d0",
+          "bytes": 23897
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalWorldClubRules.swift",
+          "sha256": "a6d0ddc1b39ba204fd29aa2eaa464396aa8520de3585813e85e8e30ca71dad1a",
+          "bytes": 6051
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalWorldCompetitions.swift",
+          "sha256": "1515ce8d6d15205f136c883a4dcc646858f43023b7d56c583bbe7e3b5a13060d",
+          "bytes": 7829
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalWorldFactory.swift",
+          "sha256": "d010f9377a98d6602de5de6f1a7ad197315fd02105f5f392f7e5b6b02b566da1",
+          "bytes": 12747
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalWorldPlayers.swift",
+          "sha256": "36b053272d4549bb70744cd85ea21a67da49a8fcbbed9f065a4e83357d568831",
+          "bytes": 8615
+        },
+        {
+          "path": "app/apple/LocalGameEngine/LocalWorldState.swift",
+          "sha256": "723934b1358293e1eeaadbc50836bc1e066e20ae86e50dd84dc72413ea5b3207",
+          "bytes": 1002
+        },
+        {
+          "path": "app/apple/LocalGameEngine/SeededRandom.swift",
+          "sha256": "4476ae9698dd4a1c963397676b1f49a6b81ea852cc06677cbda9ad199b2bd9fc",
+          "bytes": 1230
+        },
+        {
+          "path": "app/apple/LocalCompetitiveRecord013/LocalCompetitiveRecord.swift",
+          "sha256": "913c1f01af207eba4a69b851e6661f459046b831f6229e0880eb46d2f1f641d0",
+          "bytes": 7273
+        },
+        {
+          "path": "app/apple/LocalCompetitiveRecord013/LocalCompetitiveRecordSupport.swift",
+          "sha256": "722ea1b88620aff6a920aa5faf07eece6fb5f4d9faa8211a74f6e36325169b86",
+          "bytes": 7810
+        },
+        {
+          "path": "app/apple/LocalCompetitiveRecord013/CompetitiveRecordTests.swift",
+          "sha256": "8a2fb3fe5fea2bf6ee78df53f8d1a5bf0990c83c8fdf54ff44462fc90b9df660",
+          "bytes": 8155
+        }
+      ],
+      "source_count": 37,
+      "mechanism": "Same exact sources/flags as frozenrunner; compileonce inQAownedpath theninvoke samebinary normative7andinjury modes; no source/runner edits"
+    },
+    "raw_manifest": {
+      "workspace_path": "work/local-competitive013/final-independent-qa/raw-evidence-manifest.json",
+      "sha256": "1dedc2aa6c85db9beac4f850bfe27e4fe7bdfa914c893dbcf3667a3f34248e18",
+      "files": [
+        {
+          "path": "compiled-inventory.json",
+          "bytes": 7120,
+          "sha256": "5a233baf65d9b725335b99b60a293ffc07046b5c43a198c2457a163b73c92628"
+        },
+        {
+          "path": "copy-pins.json",
+          "bytes": 21625,
+          "sha256": "e66feb9455d7dd1c35cdee76033b5c79c336ab276b9ab2bdf42481207fb7b2e6"
+        },
+        {
+          "path": "execution.json",
+          "bytes": 5536,
+          "sha256": "0024f203baabdbc18de3f77ab7ae32c2fc372396ee7bc58f7eb693e15db46b24"
+        },
+        {
+          "path": "functional-result.json",
+          "bytes": 6724,
+          "sha256": "8a1fec52928ee72475f34117ae0c4472e11eb2f96586923f3763e13f39ce0aa2"
+        },
+        {
+          "path": "memory-guard-sentinel.json",
+          "bytes": 41,
+          "sha256": "1c45531dffbf1a34c5ca1ae0f3496eee1f0d7e06510f9e3ffdd88ceb9429ad90"
+        },
+        {
+          "path": "oracle-metadata.json",
+          "bytes": 45509,
+          "sha256": "7b34409b74fabbc1f8f88b803ddabc1dc1e83267f2643f152d8dff72de8dcd9b"
+        },
+        {
+          "path": "php-corpus-output-guard.stderr.log",
+          "bytes": 67,
+          "sha256": "1797b205cd35a93f3297a74f8e2aa05d2e026110994b4dbc141b9cbc7d1dfa22"
+        },
+        {
+          "path": "php-corpus-output-guard.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "php-memory-guard.stderr.log",
+          "bytes": 42,
+          "sha256": "9cce05daff92e18c451d81d62195f20d6e1321afb268602ad89813b9f24c64eb"
+        },
+        {
+          "path": "php-memory-guard.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "php-probe.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "php-probe.stdout.log",
+          "bytes": 382,
+          "sha256": "d3b3e276997fea7c934aa72a909873ca45ba7b3a6c44a58efd6d8b581a106b32"
+        },
+        {
+          "path": "php-source-boundary.json",
+          "bytes": 288,
+          "sha256": "1dc630fdc2058185a6770fc0cb018cfb79d2b61cbfdac1770eda490641e204ea"
+        },
+        {
+          "path": "pins.py",
+          "bytes": 3719,
+          "sha256": "afe77d957ab9bca4d118c32e473caf45eb055ab4ae29517f6752edfee762abb5"
+        },
+        {
+          "path": "post-pins.json",
+          "bytes": 21625,
+          "sha256": "e66feb9455d7dd1c35cdee76033b5c79c336ab276b9ab2bdf42481207fb7b2e6"
+        },
+        {
+          "path": "run-final.py",
+          "bytes": 3671,
+          "sha256": "732cde2a5dc9a7724c52d05222da95a71e4d047aeed43ed110081e16cabc08f8"
+        },
+        {
+          "path": "swift-compile.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "swift-compile.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "swift-injury-probe.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "swift-injury-probe.stdout.log",
+          "bytes": 136,
+          "sha256": "8171aade7b9e57c2a2fbaf437c556c84296b4f165f51dabc33e3500eaed528c3"
+        },
+        {
+          "path": "swift-normative7.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "swift-normative7.stdout.log",
+          "bytes": 98,
+          "sha256": "55199e5faf9d9f5f7faecd7b9f49047eaafcff8089b16e99fd11316803e61caa"
+        }
+      ],
+      "owned_artifacts": {
+        "fresh_php_probe": {
+          "bytes": 6585929,
+          "sha256": "3ab63bf7895ad912161be4ec460fd06602b22ee897da4783eea253f8d9f0df04"
+        },
+        "compiled37_test_binary": {
+          "sha256": "db77f25e6dede7d2d24ed4ec8b29a2681a87acd62f21e481b3aa93afb40b40bf",
+          "same_binary_both_modes": true
+        }
+      }
+    },
+    "history": {
+      "initial_independent_PHP33222": "Originaltool5184 actual7captureverify/fresh45,703,020byteidentity+nonwritingguards. No Swiftclaim fromthisrun.",
+      "developer17447": {
+        "start": "2026-12-09T15:45:45.483560+00:00",
+        "end": "2026-12-09T15:46:57.465713+00:00",
+        "exit_code": 0,
+        "session": 17447,
+        "stdout": "PASS competitive record: 1118016 checks, 7 complete source worlds; no matchday/runtime activation\n",
+        "stderr": "",
+        "checks": 1118016,
+        "cases": 7,
+        "rule_corrections": []
+      },
+      "initial_injury_gap": "Explicitguard namedunusedinjury_matches_remaining; normative7 containednoexistinginjury field. Fullworlddata wascorrect but nonzero preservation unobserved.",
+      "interim_sourceonly_probe": "LabelledSwiftinvariant3/37 wasnotexecutedbyQA orcalledsourceparity.",
+      "developer26646": {
+        "session": 26646,
+        "start": "2026-12-09T15:53:40.528558+00:00",
+        "end": "2026-12-09T15:54:23.047611+00:00",
+        "exit_code": 0,
+        "stdout": "PASS competitive record injury probe: 367658 checks; actual PHP complete-world parity for labelled nonzero injury_matches/fitness input\n",
+        "stderr": "",
+        "checks": 367658
+      },
+      "final36047": "FreshactualPHPsourceprobe+guards, finalsource37compileonce, SAMEbinary normative7 andcompletegenuineprobe, postpinsallPASS.",
+      "production_and_corpus": "Production2 andnormative1d0 unchanged; onlyguardliteral/tests/runner/probe/docs corrected."
+    },
+    "limits": [
+      "Unselected pure supplied-private-result recording prerequisite; no managedcompetitive/matchday/CPUorchestrator/leagueactivation.",
+      "No selectedsource/app/profile/UI/lifecycle/identity/storage/primaryweb mutations.",
+      "Derived3/37input islabelledhelperprobe, notgeneratedinjuredgameplay.",
+      "Rollbackinvalid/latemalformedtests proveSwiftvaluecopy only, notPHPexceptionparity.",
+      "Hostcompile/runtime durations andPHPallocatorpeak are notphoneperformance or aggregateRSS."
+    ]
+  },
+  "initial33222_packet_preserved": {
+    "workspace_manifest": "work/local-competitive013/independent-qa/portable-delivery-manifest.json",
+    "sha256": "b2dd251669ae7ba26b609434b7bdbc9bb24adc500a6967ed0e77903893129d11",
+    "meaning": "OriginalPHP-onlyreplaywithdocumentedinjurygap; notsilentlyoverwritten"
+  },
+  "architect_source_verdict": {
+    "workspace_path": "work/architecture015/competitive013-final-source-verdict.md",
+    "sha256": "eb90395cdd964879f025f2eabd686e7e417a524d6ef9fe953af39d5f23478a90",
+    "attribution": "Source-review verdict suppliedbyDM; runtime results are QA36047 separately"
+  },
+  "harness_deviation": "Same frozen37-source compiler flags; onlyoutput/modulecachepathsQAowned; compileonce andrun SAMEbinary inbothmodes. Frozenrunner/source bytes unmodified.",
+  "limits": [
+    "Unselected pure supplied-private-result recording prerequisite; no managedcompetitive/matchday/CPUorchestrator/leagueactivation.",
+    "No selectedsource/app/profile/UI/lifecycle/identity/storage/primaryweb mutations.",
+    "Derived3/37input islabelledhelperprobe, notgeneratedinjuredgameplay.",
+    "Rollbackinvalid/latemalformedtests proveSwiftvaluecopy only, notPHPexceptionparity.",
+    "Hostcompile/runtime durations andPHPallocatorpeak are notphoneperformance or aggregateRSS."
+  ],
+  "portable_display": {
+    "prior_policy": "Pathsaliased andtrailinghorizontalwhitespace strippedonly; rawsource/corpus/logshashes preserved.",
+    "extra_EOF_blank_lines_removed": true
+  }
+}

@@ -1,0 +1,34 @@
+=== php-probe.stdout.log ===
+{"result":"injury-probe-captured","sha256":"3ab63bf7895ad912161be4ec460fd06602b22ee897da4783eea253f8d9f0df04","bytes":6585929,"player_index":0,"pre_world_sha256":"8ed24bdbde0062a54e3ae798da20b7dbf0a468d9e913677f0a617ce42787bbfb","world_sha256":"5ffb30c1d309c19ca3851e50556eb6725799889820d49f6a32bb3ef30814cdc7","source_pins":66,"physical_packages":120,"peak_memory_bytes":87916544}
+
+=== php-probe.stderr.log ===
+
+
+=== php-corpus-output-guard.stdout.log ===
+
+
+=== php-corpus-output-guard.stderr.log ===
+RuntimeException: Probe must preserve the pinned normative corpus.
+
+=== php-memory-guard.stdout.log ===
+
+
+=== php-memory-guard.stderr.log ===
+RuntimeException: Requires64-bit PHP512M.
+
+=== swift-compile.stdout.log ===
+
+
+=== swift-compile.stderr.log ===
+
+
+=== swift-normative7.stdout.log ===
+PASS competitive record: 1118016 checks, 7 complete source worlds; no matchday/runtime activation
+
+=== swift-normative7.stderr.log ===
+
+
+=== swift-injury-probe.stdout.log ===
+PASS competitive record injury probe: 367658 checks; actual PHP complete-world parity for labelled nonzero injury_matches/fitness input
+
+=== swift-injury-probe.stderr.log ===
