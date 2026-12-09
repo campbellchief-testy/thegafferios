@@ -1,0 +1,14 @@
+=== INDEPENDENT NATIVE UNIT6703 / EXIT0 ===
+command: bash app/apple/test-native-local-season-movement.sh
+started: 2026-12-09T21:45:12.379077+00:00
+ended: 2026-12-09T21:45:24.870128+00:00
+STDOUT:
+PASS 186 native season-movement unit checks; PHP parity PENDING explicit user approval
+
+STDERR:
+
+=== DEVELOPER NATIVE UNIT32141 / EXIT0 (separate authorship) ===
+STDOUT:
+PASS 186 native season-movement unit checks; PHP parity PENDING explicit user approval
+
+STDERR:
