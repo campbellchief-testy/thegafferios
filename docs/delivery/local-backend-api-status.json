@@ -1,6 +1,6 @@
 {
   "status": "Bounded backend/API progress snapshot, not full-game completion score",
-  "baseline_main": "a9ae338224e4bfcf711da1569d66888fabb82330",
+  "baseline_main": "3b36d19efd3a29af5fa15717647dfc21b68f37de",
   "priority": [
     "SQLite S2 semantic save/credit-ledger validation",
     "European015 ties/stages/qualification parity",
@@ -47,23 +47,31 @@
       "commits": [
         "0ebb0685719fe3888a6652c2b82e12b9764f318f",
         "a1685b46e5070e1a4e385273530f2013c984d71f"
-      ]
+      ],
+      "reproducible_QA_tools_commit": "3b36d19efd3a29af5fa15717647dfc21b68f37de"
     },
     {
       "id": "european015",
-      "state": "PHP_oracle_and_independent_PHP_QA_committed_Swift_parity_active",
+      "state": "integrated_unselected_Swift_source_and_independent_PHP_and_Swift_QA",
       "owner": "backend/domain developer",
-      "scope": "Explicit ordered European scheduler and qualification; actual PHP oracle/replay passed. Swift suite is executing after a retained test-only compiler syntax correction; no Swift acceptance yet.",
+      "scope": "Explicit ordered European scheduler/qualification/ties: independent 3,474,909 checks across 18 cases/25 complete worlds plus read/adapter controls. No controller, full season or selected activation.",
       "commits": [
         "ea1a9860755e4cbaebe85b4832ab82d1115e4864",
-        "a9ae338224e4bfcf711da1569d66888fabb82330"
+        "a9ae338224e4bfcf711da1569d66888fabb82330",
+        "e956037518955f8b739afc07f382cae84265cb71",
+        "6c264b70df576efd2455f57cbfdd3f6d37aed1e4"
       ]
     },
     {
       "id": "developmentPlans018",
-      "state": "read_only_next_scope_no_implementation",
-      "scope": "Mutation trio absent, selected private development view already exists; standalone raw-order API scoped, activation behind current gates",
-      "design_commit": "9026547c93fd956661708d4240e80115a4598c8f"
+      "state": "source_implementation_active_no_compilation_or_oracle_yet",
+      "scope": "Six new unselected paths/531 protected inputs. Standalone ordered set/match/substitution/view implementation; existing selected private projection overlap disclosed. Source conformance, actual capture, Swift parity and independent QA remain open.",
+      "design_commit": "9026547c93fd956661708d4240e80115a4598c8f",
+      "owner": "backend/domain developer",
+      "actor": "gaffer-localdevelopment018",
+      "branch": "delivery/local-development018-pure",
+      "base": "3b36d19efd3a29af5fa15717647dfc21b68f37de",
+      "owner_manifest_sha256": "32a7e2a8b56f7a96e28259f60617c87436b6fd2da80eed612a887af8ae2e1ea8"
     }
   ],
   "limits": [
@@ -71,5 +79,11 @@
     "Current app remains the tested legacy file-store harness; no SQLite adoption, live migration, frontend expansion or new installed competition capability follows.",
     "Full lower-level families, CPU/season orchestration, copied migration, durability/protection/device and final frontend acceptance remain open."
   ],
-  "updated_utc": "2026-12-09T17:53:57.919864+00:00"
+  "updated_utc": "2026-12-09T18:13:39.939572+00:00",
+  "current_execution": "SQLite S2 validation and European parity/source/QA committed; PlayerDevelopmentPlans018 source implementation active; frontend deferred.",
+  "sqliteS3_preparation": {
+    "state": "read_only_design_proposal_no_code_or_runtime_GO",
+    "design_sha256": "4025ca30535622be150d2d20b4d0de6e378d10da6907c4bf5b4eb3f0c4af8c2b",
+    "scope": "Controlled copied-importer/pointer proposal only; no live migration, old-writer fence, selected adoption or profile operations."
+  }
 }
