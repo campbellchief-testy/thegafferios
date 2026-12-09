@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import {
   createLocalGamePlatform,
+  isNextFriendlyIndex,
+  type NextFriendlyIndex,
   decodeLocalLibrary,
   decodeLocalSnapshot,
   localBridge,
@@ -244,28 +246,89 @@ describe("dedicated local boundary before genuine native captures", () => {
 });
 
 // The script is exported by the actual compiled native WKUserScript producer, never a hand-built API.
-it.skipIf(!process.env.GAFFER_NATIVE_INJECTION_SOURCE)("accepts actual generated native bootstrap through actual client guard", async () => {
-  const sent: Record<string, unknown>[] = [];
-  const sandbox: Record<string, unknown> = {
-    webkit: { messageHandlers: {
-      gafferLocal: { postMessage: (message: Record<string, unknown>) => { sent.push(message); return Promise.resolve(undefined); } },
-      gafferLocalBlocked: { postMessage: () => undefined },
-    } },
-    navigator: { sendBeacon: () => true },
-    document: { addEventListener: () => undefined },
-    XMLHttpRequest: function () {},
-  };
-  runInNewContext(`globalThis.window = globalThis;\n${readFileSync(process.env.GAFFER_NATIVE_INJECTION_SOURCE!, "utf8")}`, sandbox);
-  const api = sandbox.gafferLocal as Record<string, unknown>;
-  const accepted = localBridge(api); // Actual production TypeScript guard, not a duplicated predicate.
-  expect(accepted).toBeDefined();
-  expect(api.version).toBe(1);
-  expect(Object.isFrozen(api)).toBe(true);
-  await accepted!.request({ action: "localLibrary" });
-  expect(sent).toHaveLength(1);
-  expect(sent[0]).toMatchObject({ action: "localLibrary", version: 1 });
-  expect(sent[0].binding).toMatch(/^[0-9a-f-]{36}$/);
-  await expect(accepted!.request({ action: "localLibrary", version: 1 })).rejects.toThrow("invalidRequest");
-  await expect(accepted!.request({ action: "localLibrary", binding: "caller" })).rejects.toThrow("invalidRequest");
-  expect(sent).toHaveLength(1);
+it.skipIf(!process.env.GAFFER_NATIVE_INJECTION_SOURCE)(
+  "accepts actual generated native bootstrap through actual client guard",
+  async () => {
+    const sent: Record<string, unknown>[] = [];
+    const sandbox: Record<string, unknown> = {
+      webkit: {
+        messageHandlers: {
+          gafferLocal: {
+            postMessage: (message: Record<string, unknown>) => {
+              sent.push(message);
+              return Promise.resolve(undefined);
+            },
+          },
+          gafferLocalBlocked: { postMessage: () => undefined },
+        },
+      },
+      navigator: { sendBeacon: () => true },
+      document: { addEventListener: () => undefined },
+      XMLHttpRequest: function () {},
+    };
+    runInNewContext(
+      `globalThis.window = globalThis;\n${readFileSync(process.env.GAFFER_NATIVE_INJECTION_SOURCE!, "utf8")}`,
+      sandbox,
+    );
+    const api = sandbox.gafferLocal as Record<string, unknown>;
+    const accepted = localBridge(api); // Actual production TypeScript guard, not a duplicated predicate.
+    expect(accepted).toBeDefined();
+    expect(api.version).toBe(1);
+    expect(Object.isFrozen(api)).toBe(true);
+    await accepted!.request({ action: "localLibrary" });
+    expect(sent).toHaveLength(1);
+    expect(sent[0]).toMatchObject({ action: "localLibrary", version: 1 });
+    expect(sent[0].binding).toMatch(/^[0-9a-f-]{36}$/);
+    await expect(
+      accepted!.request({ action: "localLibrary", version: 1 }),
+    ).rejects.toThrow("invalidRequest");
+    await expect(
+      accepted!.request({ action: "localLibrary", binding: "caller" }),
+    ).rejects.toThrow("invalidRequest");
+    expect(sent).toHaveLength(1);
+  },
+);
+
+describe("bounded next-friendly R4 requests", () => {
+  it.each([true, false, "-3", -4, 0, -2.5, null, undefined, Number.NaN])(
+    "rejects unsupported fixture index %s before dispatch",
+    async (index) => {
+      const request = vi.fn(),
+        api = createLocalGamePlatform({ request });
+      await expect(
+        api.playLocalNextFriendly(
+          origin,
+          careerID,
+          1,
+          index as NextFriendlyIndex,
+          selection,
+          "full",
+        ),
+      ).rejects.toMatchObject({
+        code: "invalidRequest",
+        disposition: "rejectedBeforeAcceptance",
+      });
+      expect(request).not.toHaveBeenCalled();
+    },
+  );
+  it.each([-3, -2, -1])("recognizes only the exact next index %s", (index) =>
+    expect(isNextFriendlyIndex(index)).toBe(true),
+  );
+  it("keeps the real historical R3 Snapshot unsupported instead of inventing the new flag", () => {
+    const historical = JSON.parse(
+      readFileSync(
+        new URL(
+          "../../e2e/fixtures/local-controller-public.json",
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
+    const snapshot = historical.cases.find(
+      (item: { id: string }) => item.id === "created-career",
+    ).reply.value;
+    expect(snapshot.capabilities).not.toHaveProperty("playNextFriendly");
+    expect(Object.keys(snapshot.capabilities)).toHaveLength(14);
+    expect(() => decodeLocalSnapshot(snapshot)).toThrow();
+  });
 });

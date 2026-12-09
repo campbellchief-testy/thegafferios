@@ -8,6 +8,7 @@ import {
   localOrigin,
   type CareerID,
   type LocalSelection,
+  type NextFriendlyIndex,
 } from "./localGamePlatform";
 type Envelope = {
   kind: "library" | "snapshot" | "advice";
@@ -18,11 +19,11 @@ type Capture = {
   semantic_requests: Record<string, Record<string, unknown>>;
 };
 const fixtureURL = new URL(
-  "../../e2e/fixtures/local-controller-public.json",
+  "../../e2e/fixtures/local-controller012-public.json",
   import.meta.url,
 );
 const provenanceURL = new URL(
-  "../../e2e/fixtures/local-controller-public.provenance.json",
+  "../../e2e/fixtures/local-controller012-public.provenance.json",
   import.meta.url,
 );
 let capture: Capture;
@@ -41,7 +42,18 @@ beforeAll(() => {
   expect(createHash("sha256").update(bytes).digest("hex")).toBe(
     provenance.fixture_sha256,
   );
-  capture = JSON.parse(bytes.toString());
+  const index = JSON.parse(bytes.toString());
+  expect(index.format).toBe("native-r4-capture-index");
+  const cases: Capture["cases"] = index.parts.flatMap((part: { file: string; sha256: string; stage_ids: string[] }) => {
+    if (!/^local-controller012-public-(round[1-4]|pending-next)\.json$/.test(part.file)) throw new Error("Unapproved fixture part");
+    const raw = readFileSync(new URL(`../../e2e/fixtures/${part.file}`, import.meta.url));
+    expect(createHash("sha256").update(raw).digest("hex")).toBe(part.sha256);
+    const cases: Capture["cases"] = JSON.parse(raw.toString()).cases;
+    expect(cases.map((item) => item.id)).toEqual(part.stage_ids);
+    return cases;
+  });
+  expect(new Set(cases.map((item) => item.id)).size).toBe(cases.length);
+  capture = { cases, semantic_requests: index.semantic_requests };
 });
 describe("actual native production envelopes", () => {
   it("strictly decodes every real Library/Snapshot without repairing or filling fields", () => {
@@ -201,60 +213,25 @@ describe("actual paid and interrupted native outcomes", () => {
       ),
     ).toHaveLength(1);
   });
-  it("actual uncertain Save reconciles to canonical same-view pending Library", async () => {
-    const initial = stage("paid-load-origin-current-library"),
-      snapshot = decodeLocalSnapshot(
-        stage("post-load-free-reconciliation").value,
-      );
-    const request = vi
-      .fn()
-      .mockResolvedValueOnce(initial)
-      .mockResolvedValueOnce(stage("post-load-free-reconciliation"))
-      .mockResolvedValueOnce(stage("actual-uncertain-staged-save"))
-      .mockResolvedValueOnce(stage("same-view-original-save-pending-library"));
-    const api = createLocalGamePlatform({ request }),
-      library = await api.localLibrary(),
-      origin = localOrigin(library);
+  it("actual separate next uncertainty reconciles to its own500 pending Library", async () => {
+    const initial = stage("pending-next-copy-current-library"), snapshot = decodeLocalSnapshot(stage("pending-next-copy-ready-office").value);
+    const fields = capture.semantic_requests["next-2-actual-staged-outcome-unknown"];
+    const request = vi.fn().mockResolvedValueOnce(initial).mockResolvedValueOnce(stage("pending-next-copy-ready-office")).mockResolvedValueOnce(stage("next-2-actual-staged-outcome-unknown")).mockResolvedValueOnce(stage("next-2-original-pending-library"));
+    const api = createLocalGamePlatform({ request }), library = await api.localLibrary(), origin = localOrigin(library);
     await api.resumeLocalCareer(origin);
-    await expect(
-      api.saveLocalCareer(origin, snapshot.career.id, snapshot.accountRevision),
-    ).rejects.toMatchObject({ disposition: "outcomeUnknown" });
+    await expect(api.playLocalNextFriendly(origin, snapshot.career.id, snapshot.accountRevision, -3, fields.selection as LocalSelection, "full")).rejects.toMatchObject({ disposition: "outcomeUnknown" });
     const pending = await api.resumeLocalCareer(origin);
-    expect("currentCareerID" in pending).toBe(true);
-    expect(pending.pendingAction?.action).toBe("saveLocalCareer");
-    expect(pending.capabilities.currentSave).toBe(false);
+    expect("currentCareerID" in pending).toBe(true); expect(pending.pendingAction?.action).toBe("playLocalNextFriendly"); expect(pending.credits.balance).toBe(500);
+    expect(pending.draftScope).toBe(library.draftScope);
   });
-  it.each(["save", "create"] as const)(
-    "actual fresh-context pending %s requires explicit original Finish",
-    async (kind) => {
-      const initialID =
-        kind === "save"
-          ? "original-save-pending-library"
-          : "original-create-pending-library";
-      const resultID =
-        kind === "save"
-          ? "fresh-controller-original-save-recovered"
-          : "original-create-explicit-recovery";
-      const request = vi
-        .fn()
-        .mockResolvedValueOnce(stage(initialID))
-        .mockResolvedValueOnce(stage(resultID));
-      const api = createLocalGamePlatform({ request }),
-        pending = await api.localLibrary();
-      expect(request).toHaveBeenCalledTimes(1);
-      expect(pending.capabilities.finishPending).toBe(true);
-      const result = await api.finishLocalPendingAction(
-        localOrigin(pending),
-        pending.accountRevision,
-      );
-      expect(result.credits.balance).toBe(499);
-      expect(request.mock.calls[1][0]).toEqual({
-        action: "finishLocalPendingAction",
-        ...localOrigin(pending),
-        expectedAccountRevision: pending.accountRevision,
-      });
-    },
-  );
+  it("actual new-controller next pending finishes original inputs without charge", async () => {
+    const request = vi.fn().mockResolvedValueOnce(stage("next-2-restart-original-pending-library")).mockResolvedValueOnce(stage("next-2-original-pending-recovered-full-report"));
+    const api = createLocalGamePlatform({ request }), pending = await api.localLibrary();
+    expect(request).toHaveBeenCalledTimes(1); expect(pending.capabilities.finishPending).toBe(true);
+    const result = await api.finishLocalPendingAction(localOrigin(pending), pending.accountRevision);
+    expect(result.credits.balance).toBe(500); expect(result.continuation).toBe("matchPresentation");
+    expect(request.mock.calls[1][0]).toEqual({ action: "finishLocalPendingAction", ...localOrigin(pending), expectedAccountRevision: pending.accountRevision });
+  });
   it("rejects actual healthy-current Library as an inappropriate Resume downgrade", async () => {
     const initial = stage("healthy-current-library"),
       request = vi.fn().mockResolvedValue(initial);
@@ -277,19 +254,116 @@ describe("actual paid and interrupted native outcomes", () => {
   });
 });
 
-it("retains actual derived renewal rejection and later explicit agreement outcomes", () => {
-  const rejected = decodeLocalSnapshot(
-    stage("actual-derived-renewal-rejected").value,
+it("retains historical R3 renewal outcomes without relabelling them as R4 publications", () => {
+  const historical = JSON.parse(readFileSync(new URL("../../e2e/fixtures/local-controller-public.json", import.meta.url), "utf8"));
+  for (const [id, status] of [["actual-derived-renewal-rejected", "rejected"], ["actual-derived-renewal-agreed", "agreed"]]) {
+    const value = historical.cases.find((item: { id: string }) => item.id === id).reply.value;
+    expect(value.economy.finance.last_contract_outcome.status).toBe(status);
+    expect(() => decodeLocalSnapshot(value)).toThrow();
+  }
+});
+
+describe("genuine R4 next-friendly publications", () => {
+  it("carries all three exact next reports with actual away/home alternation", () => {
+    const actions = Object.entries(capture.semantic_requests).filter(
+      ([id, request]) => request.action === "playLocalNextFriendly" && capture.cases.some((item) => item.id === id && item.reply.kind === "snapshot"),
+    );
+    expect(
+      actions
+        .map(([, request]) => request.fixtureIndex)
+        .sort((a, b) => Number(a) - Number(b)),
+    ).toEqual([-3, -2, -1]);
+    for (const [id, request] of actions) {
+      const snapshot = decodeLocalSnapshot(stage(id).value);
+      expect(snapshot.continuation).toBe("matchPresentation");
+      expect(snapshot.weekly).toBeNull();
+      expect(snapshot.presentation?.kind).toBe("full");
+      if (snapshot.presentation?.kind !== "full")
+        throw new Error("Actual full next report required");
+      const report = snapshot.presentation.report;
+      expect("fixture_index" in report ? report.fixture_index : undefined).toBe(
+        request.fixtureIndex,
+      );
+      expect(report.competition).toBe("Pre-season friendly");
+      if (request.fixtureIndex === -3 || request.fixtureIndex === -1)
+        expect(report.away_club).toBe(snapshot.career.club_name);
+      else expect(report.home_club).toBe(snapshot.career.club_name);
+    }
+  });
+  it.each(["fixture_index", "competition_round", "competition"])(
+    "rejects a wrong next %s before publishing state",
+    async (field) => {
+      const [id, requestFields] =
+        Object.entries(capture.semantic_requests).find(
+          ([id, request]) => request.action === "playLocalNextFriendly" && capture.cases.some((item) => item.id === id && item.reply.kind === "snapshot"),
+        ) ?? [];
+      if (!id || !requestFields) throw new Error("Actual next action missing");
+      const actual = stage(id),
+        wrong = structuredClone(actual);
+      const presentation = wrong.value.presentation as {
+        kind: string;
+        report: Record<string, unknown>;
+      };
+      expect(presentation.kind).toBe("full");
+      presentation.report[field] =
+        field === "competition" ? "FA Cup" : field === "fixture_index" ? -4 : 1;
+      const library = capture.cases.find(
+        (item) =>
+          item.reply.kind === "library" &&
+          item.reply.value.nativeAccountEpoch ===
+            actual.value.nativeAccountEpoch &&
+          item.reply.value.viewEpoch === actual.value.viewEpoch &&
+          Number(item.reply.value.accountRevision) === Number(requestFields.expectedAccountRevision) && item.reply.value.draftScope === actual.value.draftScope,
+      );
+      if (!library)
+        throw new Error("Genuine matching native bootstrap missing");
+      const request = vi
+        .fn()
+        .mockResolvedValueOnce(library.reply)
+        .mockResolvedValueOnce(wrong);
+      const api = createLocalGamePlatform({ request }),
+        boot = await api.localLibrary();
+      const result = await api
+        .playLocalNextFriendly(
+          localOrigin(boot),
+          requestFields.careerID as CareerID,
+          requestFields.expectedAccountRevision as number,
+          requestFields.fixtureIndex as NextFriendlyIndex,
+          requestFields.selection as LocalSelection,
+          String(requestFields.playbackMode),
+        )
+        .then(
+          () => null,
+          (error: unknown) => error,
+        );
+      expect(result).toMatchObject({ disposition: "outcomeUnknown" });
+      expect(request).toHaveBeenCalledTimes(2);
+    },
   );
-  const agreed = decodeLocalSnapshot(
-    stage("actual-derived-renewal-agreed").value,
-  );
-  expect(rejected.economy.finance.last_contract_outcome?.status).toBe(
-    "rejected",
-  );
-  expect(agreed.economy.finance.last_contract_outcome?.status).toBe("agreed");
-  expect(agreed.accountRevision).toBeGreaterThan(rejected.accountRevision);
-  expect(
-    agreed.economy.finance.last_contract_outcome?.agreed_contract_games,
-  ).toBe(104);
+});
+
+
+it("saves the genuine final Office for free and resumes only its real restart context", async () => {
+  const library = stage("next-4-ready-current-library");
+  const office = decodeLocalSnapshot(stage("next-4-required-choice-4").value);
+  const saved = stage("all-four-current-save");
+  const request = vi.fn().mockResolvedValueOnce(library).mockResolvedValueOnce(saved);
+  const api = createLocalGamePlatform({ request });
+  const initial = await api.localLibrary();
+  const result = await api.saveLocalCareer(localOrigin(initial), office.career.id, office.accountRevision);
+  expect(result).toEqual(saved.value);
+  expect(result.credits.balance).toBe(499);
+  expect(result.continuation).toBe("office");
+  expect(request.mock.calls[1][0]).toEqual({ action: "saveLocalCareer", expectedNativeAccountEpoch: office.nativeAccountEpoch, expectedViewEpoch: office.viewEpoch, careerID: office.career.id, expectedAccountRevision: office.accountRevision });
+  const restart = stage("all-four-restart-current-library"), resumed = stage("all-four-free-restart");
+  const reopenedRequest = vi.fn().mockResolvedValueOnce(restart).mockResolvedValueOnce(resumed);
+  const reopened = createLocalGamePlatform({ request: reopenedRequest });
+  const current = await reopened.localLibrary();
+  expect(current.viewEpoch).not.toBe(office.viewEpoch);
+  const final = await reopened.resumeLocalCareer(localOrigin(current));
+  expect(final).toEqual(resumed.value);
+  if (!("continuation" in final)) throw new Error("Actual healthy restart Snapshot required");
+  expect(final.capabilities.playFirstFriendly).toBe(false);
+  expect(final.capabilities.playNextFriendly).toBe(false);
+  expect(final.credits.balance).toBe(499);
 });

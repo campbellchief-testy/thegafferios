@@ -7,6 +7,12 @@ import type {
 } from "../game/PlayerGame";
 import { isPlayableMatchReport } from "../game/matchReportRecovery";
 import { tacticOptions, type TeamTactics } from "../game/teamTactics";
+export type NextFriendlyIndex = -3 | -2 | -1;
+export function isNextFriendlyIndex(
+  value: unknown,
+): value is NextFriendlyIndex {
+  return value === -3 || value === -2 || value === -1;
+}
 export type CareerID = string & { readonly __careerID: unique symbol };
 export type LocalOrigin = Readonly<{
   expectedNativeAccountEpoch: string;
@@ -77,6 +83,7 @@ const libraryCapabilityKeys = [
 const careerCapabilityKeys = [
   "teamAdvice",
   "playFirstFriendly",
+  "playNextFriendly",
   "processWeekly",
   "acknowledgeWeekly",
   "renewExpiredPlayer",
@@ -264,6 +271,7 @@ const readCodes: Record<string, readonly string[]> = {
 const pendingActions = [
   "createLocalCareer",
   "playLocalFirstFriendly",
+  "playLocalNextFriendly",
   "processLocalWeekly",
   "acknowledgeLocalWeekly",
   "renewLocalExpiredPlayer",
@@ -912,6 +920,8 @@ export function decodeLocalSnapshot(x: unknown): LocalSnapshot {
             compact(v.presentation.summary)))),
   );
   validatePendingCapabilities(v);
+  const caps = v.capabilities as LocalCareerCapabilities;
+  requireValid(!(caps.playFirstFriendly && caps.playNextFriendly));
   if (v.pendingAction === null) {
     requireValid(v.continuation !== "weeklyPresentation" || v.weekly !== null);
     requireValid(
@@ -1112,6 +1122,29 @@ export function createLocalGamePlatform(
                 (value as LocalAdvice).careerID === expectedCareerID,
         );
       }
+      if (action === "playLocalNextFriendly") {
+        requireValid(
+          replyKind === "snapshot" && isNextFriendlyIndex(args.fixtureIndex),
+        );
+        const snapshot = value as LocalSnapshot;
+        requireValid(
+          snapshot.continuation === "matchPresentation" &&
+            snapshot.weekly === null &&
+            snapshot.presentation !== null,
+        );
+        const shown =
+          snapshot.presentation.kind === "full"
+            ? snapshot.presentation.report
+            : snapshot.presentation.summary;
+        const round =
+          args.fixtureIndex === -3 ? 2 : args.fixtureIndex === -2 ? 3 : 4;
+        requireValid(
+          record(shown) &&
+            shown.fixture_index === args.fixtureIndex &&
+            shown.competition_round === round &&
+            shown.competition === "Pre-season friendly",
+        );
+      }
       requireValid(value.accountRevision >= lastAccountRevision);
       if (replyKind === "snapshot") {
         const snapshot = value as LocalSnapshot;
@@ -1247,6 +1280,27 @@ export function createLocalGamePlatform(
       return snap(
         "playLocalFirstFriendly",
         { ...currentArgs(id, revision), selection, playbackMode },
+        origin,
+      );
+    },
+    playLocalNextFriendly: async (
+      origin: LocalOrigin,
+      id: CareerID,
+      revision: number,
+      fixtureIndex: NextFriendlyIndex,
+      selection: LocalSelection,
+      playbackMode: string,
+    ) => {
+      inputValid(isNextFriendlyIndex(fixtureIndex));
+      validateLocalSelection(selection);
+      inputValid(
+        ["full", "key-actions", "critical-only", "instant"].includes(
+          playbackMode,
+        ),
+      );
+      return snap(
+        "playLocalNextFriendly",
+        { ...currentArgs(id, revision), fixtureIndex, selection, playbackMode },
         origin,
       );
     },

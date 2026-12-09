@@ -1,6 +1,7 @@
 import type { PlayerGamePlatform } from "../platform/playerGamePlatform";
 import {
   LocalGameError,
+  isNextFriendlyIndex,
   localOrigin,
   localDraftStorage,
   validateLocalSelection,
@@ -1048,6 +1049,40 @@ function ordinal(value: number) {
             ? "rd"
             : "th";
   return `${value}${suffix}`;
+}
+
+function localFriendlyTarget(source: LocalSnapshot | null) {
+  if (!source || source.pendingAction || source.continuation !== "office")
+    return null;
+  const fixture = nextClubFixture(
+    source.football.fixtures,
+    source.career.club_name,
+  );
+  if (!fixture || fixture.competition !== "Pre-season friendly") return null;
+  if (
+    source.capabilities.playFirstFriendly &&
+    fixture.fixture_index === -4 &&
+    fixture.round === 1
+  )
+    return { kind: "first" as const, fixture };
+  if (
+    source.capabilities.playNextFriendly &&
+    isNextFriendlyIndex(fixture.fixture_index) &&
+    [
+      [-3, 2],
+      [-2, 3],
+      [-1, 4],
+    ].some(
+      ([index, round]) =>
+        fixture.fixture_index === index && fixture.round === round,
+    )
+  )
+    return {
+      kind: "next" as const,
+      fixtureIndex: fixture.fixture_index,
+      fixture,
+    };
+  return null;
 }
 
 export default function PlayerGame({
@@ -2127,10 +2162,11 @@ export default function PlayerGame({
   }
   async function playNextMatch(kickOff = false, simulateNeutral = false) {
     const source = snapshotRef.current;
+    const target = localFriendlyTarget(source);
     if (
       !source ||
       !football ||
-      !source.capabilities.playFirstFriendly ||
+      !target ||
       source.pendingAction ||
       localRefreshRequired.current ||
       simulateNeutral
@@ -2172,13 +2208,22 @@ export default function PlayerGame({
     setProcessingMatchSubmission(true);
     try {
       await runLocalSnapshot((api, origin) =>
-        api.playLocalFirstFriendly(
-          origin,
-          source.career.id,
-          source.accountRevision,
-          selection,
-          playbackMode,
-        ),
+        target.kind === "first"
+          ? api.playLocalFirstFriendly(
+              origin,
+              source.career.id,
+              source.accountRevision,
+              selection,
+              playbackMode,
+            )
+          : api.playLocalNextFriendly(
+              origin,
+              source.career.id,
+              source.accountRevision,
+              target.fixtureIndex,
+              selection,
+              playbackMode,
+            ),
       );
     } finally {
       if (mounted.current) setProcessingMatchSubmission(false);
@@ -2194,11 +2239,12 @@ export default function PlayerGame({
   const summerTraining = ["close-season", "preseason-weeks"].includes(
     living?.stage ?? "",
   );
+  const canPrepareLocalFriendly = localFriendlyTarget(snapshot) !== null;
   const continueStep: ContinueStep = snapshot?.capabilities.keepOffersOpen
     ? "transfer-offers"
     : snapshot?.continuation === "requiredChoices"
       ? "routine-decisions"
-      : snapshot?.capabilities.playFirstFriendly
+      : canPrepareLocalFriendly
         ? "next-match"
         : "career";
   function continueCareer() {
@@ -3220,7 +3266,7 @@ export default function PlayerGame({
               processing={
                 processingMatchSubmission ||
                 localBusy ||
-                !snapshot?.capabilities.playFirstFriendly ||
+                !canPrepareLocalFriendly ||
                 localRefreshRequired.current
               }
             />
@@ -3480,7 +3526,7 @@ export default function PlayerGame({
                   playDisabled={
                     localBusy ||
                     localRefreshRequired.current ||
-                    !snapshot?.capabilities.playFirstFriendly
+                    !canPrepareLocalFriendly
                   }
                   jobsDisabled
                   onPlay={() => void playNextMatch()}
@@ -3561,7 +3607,7 @@ export default function PlayerGame({
                   play={() => void playNextMatch()}
                   playDisabled={
                     localBusy ||
-                    !snapshot?.capabilities.playFirstFriendly ||
+                    !canPrepareLocalFriendly ||
                     localRefreshRequired.current ||
                     summerTraining ||
                     processingLivingCommand ||

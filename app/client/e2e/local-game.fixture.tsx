@@ -34,6 +34,7 @@ const controls: Controls = {
 };
 Object.defineProperty(window, "__localCapture", { value: controls });
 const params = new URLSearchParams(location.search);
+const sameContext = (a: Record<string, unknown>, b: Record<string, unknown>) => a.nativeAccountEpoch === b.nativeAccountEpoch && a.viewEpoch === b.viewEpoch && a.draftScope === b.draftScope;
 const same = (a: unknown, b: unknown): boolean => {
   if (a === b) return true;
   if (Array.isArray(a) && Array.isArray(b))
@@ -51,15 +52,29 @@ const same = (a: unknown, b: unknown): boolean => {
   return false;
 };
 async function start() {
-  // Test-only static asset read: avoid parsing the99MB capture as a Vite AST module.
+  // Test-only static asset read: avoid parsing raw native captures as a Vite AST module.
   const response = await fetch(
-    new URL("./fixtures/local-controller-public.json", import.meta.url),
+    new URL("./fixtures/local-controller012-public.json", import.meta.url),
   );
   if (!response.ok)
     throw new Error(
       "Actual native capture is absent. No positive fixture is available.",
     );
-  const capture = (await response.json()) as Capture;
+  const index = await response.json() as { schema_version: number; format: string; parts: { file: string; sha256: string; stage_ids: string[] }[]; semantic_requests: Capture["semantic_requests"] };
+  if (index.format !== "native-r4-capture-index" || !Array.isArray(index.parts)) throw new Error("Audited R4 part index required");
+  const cases: Capture["cases"] = [], seen = new Set<string>();
+  for (const part of index.parts) {
+    if (!/^local-controller012-public-(round[1-4]|pending-next)\.json$/.test(part.file)) throw new Error("Unapproved fixture filename");
+    const asset = await fetch(new URL(`./fixtures/${part.file}`, import.meta.url));
+    if (!asset.ok) throw new Error("Unemitted native fixture part");
+    const bytes = await asset.arrayBuffer();
+    const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map((value) => value.toString(16).padStart(2, "0")).join("");
+    if (hash !== part.sha256) throw new Error("Native fixture part hash mismatch");
+    const raw = JSON.parse(new TextDecoder().decode(bytes)) as { schema_version: number; cases: Capture["cases"] };
+    if (raw.schema_version !== 1 || JSON.stringify(raw.cases.map((item) => item.id)) !== JSON.stringify(part.stage_ids)) throw new Error("Native fixture stage index mismatch");
+    for (const item of raw.cases) { if (seen.has(item.id)) throw new Error("Duplicate native stage"); seen.add(item.id); cases.push(item); }
+  }
+  const capture: Capture = { schema_version: 1, cases, semantic_requests: index.semantic_requests };
   if (capture.schema_version !== 1 || !Array.isArray(capture.cases))
     throw new Error("Unsupported native fixture.");
   const stage = (id: string) => {
@@ -150,7 +165,7 @@ async function start() {
               item.reply.value.accountRevision === current.accountRevision &&
               item.reply.value.nativeAccountEpoch ===
                 current.nativeAccountEpoch &&
-              item.reply.value.viewEpoch === current.viewEpoch,
+              item.reply.value.viewEpoch === current.viewEpoch && item.reply.value.draftScope === current.draftScope,
           );
           if (!item)
             throw new Error("No genuine current Library read captured.");
@@ -160,12 +175,14 @@ async function start() {
           const id = params.get("resumeStage") ?? "created-career",
             item = stage(id);
           const value = item.reply.value as unknown as LocalSnapshot;
-          const library = current as unknown as LocalLibrary;
+          const currentCareerID = "career" in current
+            ? (current.career as LocalSnapshot["career"]).id
+            : (current as unknown as LocalLibrary).currentCareerID;
           if (item.reply.kind === "library") {
             if (
               item.reply.value.nativeAccountEpoch !==
                 current.nativeAccountEpoch ||
-              item.reply.value.viewEpoch !== current.viewEpoch ||
+              item.reply.value.viewEpoch !== current.viewEpoch || item.reply.value.draftScope !== current.draftScope ||
               !item.reply.value.pendingAction
             )
               throw new Error("No genuine pending Library in this context.");
@@ -173,9 +190,8 @@ async function start() {
           }
           if (
             item.reply.kind !== "snapshot" ||
-            value.nativeAccountEpoch !== current.nativeAccountEpoch ||
-            value.viewEpoch !== current.viewEpoch ||
-            value.career.id !== library.currentCareerID ||
+            !sameContext(value as unknown as Record<string, unknown>, current) ||
+            value.career.id !== currentCareerID ||
             value.accountRevision < (current.accountRevision as number)
           )
             throw new Error(
