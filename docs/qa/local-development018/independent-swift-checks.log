@@ -1,0 +1,74 @@
+=== INDEPENDENT29576 / EXIT0 ===
+command: bash app/apple/test-native-local-development-plans.sh
+started: 2026-12-09T19:01:29.957632+00:00
+ended: 2026-12-09T19:04:59.379405+00:00
+STDOUT:
+{"bytes": 99556618, "captured_frame_helper": {"helper_sha256": "b35c610e35f44134b253ed523bedb6651e2a70e4e93bbbf39ca50f1bb422a8f5", "python_executable": "<HELPER_PYTHON>", "python_sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634", "python_version": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]"}, "case_frames": [{"bytes": 6546773, "file": "case-000.json", "id": "set-same-season-outfield"}, {"bytes": 6546081, "file": "case-001.json", "id": "set-keeper-default-employment"}, {"bytes": 9610316, "file": "case-002.json", "id": "set-prior-and-string-season-reset"}, {"bytes": 6551533, "file": "case-003.json", "id": "eight-same-world-set-rejections"}, {"bytes": 6544656, "file": "case-004.json", "id": "unemployed-set-and-view"}, {"bytes": 6647341, "file": "case-005.json", "id": "cap-raw-updated-oldest"}, {"bytes": 6648945, "file": "case-006.json", "id": "cap-reopened-updated-oldest"}, {"bytes": 6646826, "file": "case-007.json", "id": "cap100-new-append"}, {"bytes": 9614891, "file": "case-008.json", "id": "record-genuine-home-repeat-and-guards"}, {"bytes": 9610331, "file": "case-009.json", "id": "record-genuine-away-and-negative-true"}, {"bytes": 9612195, "file": "case-010.json", "id": "record90-sub-red-and-false-key"}, {"bytes": 9611550, "file": "case-011.json", "id": "record120-and-explicit-integer0"}, {"bytes": 9546183, "file": "case-012.json", "id": "record-valid-missing-and-empty"}, {"bytes": 12677510, "file": "case-013.json", "id": "float-feedback-null-missing-participants"}, {"bytes": 12675260, "file": "case-014.json", "id": "substitution-repeat-and-replacement"}, {"bytes": 9606064, "file": "case-015.json", "id": "substitution-supplied-season-no-ownership"}, {"bytes": 6547104, "file": "case-016.json", "id": "substitution-negative-noop"}, {"bytes": 9122590, "file": "case-017.json", "id": "view-age-history-and-owned-aliases"}], "cases": 18, "contexts_bytes": 6858580, "fixture_sha256": "4e236d316a443b0c383aad9a932d4d43760615991627dc1abcd211d2c54aec31", "frame_helper": {"helper_sha256": "b35c610e35f44134b253ed523bedb6651e2a70e4e93bbbf39ca50f1bb422a8f5", "python_executable": "<HELPER_PYTHON>", "python_sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634", "python_version": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]"}, "max_case_bytes": 12677510, "steps": 29}
+PASS set-same-season-outfield step0
+PASS set-keeper-default-employment step0
+PASS set-prior-and-string-season-reset step0
+PASS set-prior-and-string-season-reset step1
+PASS eight-same-world-set-rejections step0
+PASS unemployed-set-and-view step0
+PASS cap-raw-updated-oldest step0
+PASS cap-reopened-updated-oldest step0
+PASS cap100-new-append step0
+PASS record-genuine-home-repeat-and-guards step0
+PASS record-genuine-home-repeat-and-guards step1
+PASS record-genuine-away-and-negative-true step0
+PASS record-genuine-away-and-negative-true step1
+PASS record90-sub-red-and-false-key step0
+PASS record90-sub-red-and-false-key step1
+PASS record120-and-explicit-integer0 step0
+PASS record120-and-explicit-integer0 step1
+PASS record-valid-missing-and-empty step0
+PASS record-valid-missing-and-empty step1
+PASS float-feedback-null-missing-participants step0
+PASS float-feedback-null-missing-participants step1
+PASS float-feedback-null-missing-participants step2
+PASS substitution-repeat-and-replacement step0
+PASS substitution-repeat-and-replacement step1
+PASS substitution-repeat-and-replacement step2
+PASS substitution-supplied-season-no-ownership step0
+PASS substitution-supplied-season-no-ownership step1
+PASS substitution-negative-noop step0
+PASS view-age-history-and-owned-aliases step0
+PASS PlayerDevelopmentPlans018 5693853 checks; 18 actual-source cases, complete worlds/views, explicit order/types/float bits, labelled native adapters
+
+STDERR:
+
+=== DEVELOPER97886 / EXIT0 (separate authorship) ===
+STDOUT:
+{"bytes": 99556618, "captured_frame_helper": {"helper_sha256": "b35c610e35f44134b253ed523bedb6651e2a70e4e93bbbf39ca50f1bb422a8f5", "python_executable": "<HELPER_PYTHON>", "python_sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634", "python_version": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]"}, "case_frames": [{"bytes": 6546773, "file": "case-000.json", "id": "set-same-season-outfield"}, {"bytes": 6546081, "file": "case-001.json", "id": "set-keeper-default-employment"}, {"bytes": 9610316, "file": "case-002.json", "id": "set-prior-and-string-season-reset"}, {"bytes": 6551533, "file": "case-003.json", "id": "eight-same-world-set-rejections"}, {"bytes": 6544656, "file": "case-004.json", "id": "unemployed-set-and-view"}, {"bytes": 6647341, "file": "case-005.json", "id": "cap-raw-updated-oldest"}, {"bytes": 6648945, "file": "case-006.json", "id": "cap-reopened-updated-oldest"}, {"bytes": 6646826, "file": "case-007.json", "id": "cap100-new-append"}, {"bytes": 9614891, "file": "case-008.json", "id": "record-genuine-home-repeat-and-guards"}, {"bytes": 9610331, "file": "case-009.json", "id": "record-genuine-away-and-negative-true"}, {"bytes": 9612195, "file": "case-010.json", "id": "record90-sub-red-and-false-key"}, {"bytes": 9611550, "file": "case-011.json", "id": "record120-and-explicit-integer0"}, {"bytes": 9546183, "file": "case-012.json", "id": "record-valid-missing-and-empty"}, {"bytes": 12677510, "file": "case-013.json", "id": "float-feedback-null-missing-participants"}, {"bytes": 12675260, "file": "case-014.json", "id": "substitution-repeat-and-replacement"}, {"bytes": 9606064, "file": "case-015.json", "id": "substitution-supplied-season-no-ownership"}, {"bytes": 6547104, "file": "case-016.json", "id": "substitution-negative-noop"}, {"bytes": 9122590, "file": "case-017.json", "id": "view-age-history-and-owned-aliases"}], "cases": 18, "contexts_bytes": 6858580, "fixture_sha256": "4e236d316a443b0c383aad9a932d4d43760615991627dc1abcd211d2c54aec31", "frame_helper": {"helper_sha256": "b35c610e35f44134b253ed523bedb6651e2a70e4e93bbbf39ca50f1bb422a8f5", "python_executable": "<HELPER_PYTHON>", "python_sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634", "python_version": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]"}, "max_case_bytes": 12677510, "steps": 29}
+PASS set-same-season-outfield step0
+PASS set-keeper-default-employment step0
+PASS set-prior-and-string-season-reset step0
+PASS set-prior-and-string-season-reset step1
+PASS eight-same-world-set-rejections step0
+PASS unemployed-set-and-view step0
+PASS cap-raw-updated-oldest step0
+PASS cap-reopened-updated-oldest step0
+PASS cap100-new-append step0
+PASS record-genuine-home-repeat-and-guards step0
+PASS record-genuine-home-repeat-and-guards step1
+PASS record-genuine-away-and-negative-true step0
+PASS record-genuine-away-and-negative-true step1
+PASS record90-sub-red-and-false-key step0
+PASS record90-sub-red-and-false-key step1
+PASS record120-and-explicit-integer0 step0
+PASS record120-and-explicit-integer0 step1
+PASS record-valid-missing-and-empty step0
+PASS record-valid-missing-and-empty step1
+PASS float-feedback-null-missing-participants step0
+PASS float-feedback-null-missing-participants step1
+PASS float-feedback-null-missing-participants step2
+PASS substitution-repeat-and-replacement step0
+PASS substitution-repeat-and-replacement step1
+PASS substitution-repeat-and-replacement step2
+PASS substitution-supplied-season-no-ownership step0
+PASS substitution-supplied-season-no-ownership step1
+PASS substitution-negative-noop step0
+PASS view-age-history-and-owned-aliases step0
+PASS PlayerDevelopmentPlans018 5693853 checks; 18 actual-source cases, complete worlds/views, explicit order/types/float bits, labelled native adapters
+
+STDERR:
