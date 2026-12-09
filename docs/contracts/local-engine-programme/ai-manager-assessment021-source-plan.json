@@ -1,5 +1,5 @@
 {
-  "status": "READ_ONLY_PROPOSED_COMPLETE_PUBLIC_AI_ASSESSMENT_LEAF_NO_CODE_GO",
+  "status": "APPROVED_SOURCE_IMPLEMENTATION_CURRENT_ACCEPTANCE_ARCHITECT_REVIEW_AND_MEANINGFUL_SWIFT_UNIT_TESTS_PARITY_DEFERRED",
   "reference_commit": "3bb0dc5576841afe3cd68cf4910514b552dc1c67",
   "reference_root_alias": "immutable_php_reference",
   "native_root_alias": "current_ios_main",
@@ -50,9 +50,9 @@
   "scope_count": 7,
   "production_count": 1,
   "prerequisites": [
-    "Accepted CPU020 source/parity/independent QA",
-    "Fresh exact DM owner/protection freeze",
-    "Before runtime: actual source/include/resource and TOTAL Swift compile closure measured and frozen"
+    "Fresh exact DM owner/protection freeze; routine source work may start now",
+    "Actual TOTAL native compilation/resource inputs pinned before unit execution",
+    "Architect source conformance review + meaningful native Swift unit tests + independent QA review/run for current acceptance"
   ],
   "open_non_reached": [
     "Human board assessment/review/dismissal and recordMatch narrative",
@@ -60,5 +60,29 @@
     "Production selected activation/save compatibility",
     "SQLite S3 copied importer and S4 adoption"
   ],
-  "document_sha256": "8754b773dedee1c0c8c0420a6183a7accab4b3d3394fdc9dda7bb97dc332c497"
+  "document_sha256": "d23e5e8300f46e511e6ed6223315dcba56487d78e0efc0ba3b04976e04ee40c4",
+  "reserved_scope_count": 7,
+  "active_delivery_count": 4,
+  "active_delivery_paths": [
+    "app/apple/LocalLivingAssessment021/LocalAIManagerAssessment.swift",
+    "app/apple/LocalLivingAssessment021/AIManagerAssessmentTests.swift",
+    "app/apple/LocalLivingAssessment021/README.md",
+    "app/apple/test-native-local-ai-manager-assessment.sh"
+  ],
+  "deferred_parity_paths": [
+    "app/apple/LocalLivingAssessment021/capture-ai-manager-assessment.php",
+    "app/apple/LocalLivingAssessment021/ai-manager-assessment-oracle.json",
+    "app/apple/LocalLivingAssessment021/ai-manager-assessment-frames.py"
+  ],
+  "not_prerequisites": [
+    "CPU020 completion/acceptance",
+    "Fresh PHP capture/replay/full comparison",
+    "New large corpus or shared frame helper implementation"
+  ],
+  "acceptance_policy": "Current source/unit-tested provisional equivalence; NOT experimentally PHP-equivalent. Consolidated PHP parity deferred.",
+  "provenance": {
+    "prior_md_sha256": "8754b773dedee1c0c8c0420a6183a7accab4b3d3394fdc9dda7bb97dc332c497",
+    "prior_json_sha256": "e85f9d6c051f24b756682b984abf57ba9f18db43140658e9849c29babaf4003e",
+    "instruction": "Explicit user policy via Root and DM overrides parity-before-port; prior files archived unchanged"
+  }
 }

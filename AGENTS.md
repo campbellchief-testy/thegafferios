@@ -1,5 +1,9 @@
 # The Gaffer Apple delivery
 
+## Current user acceptance priority — Swift unit tests first
+
+Backend ports are currently accepted provisionally through Architect-reviewed source and meaningful native Swift unit tests with independent QA. Fresh PHP oracle capture, replay and full comparative runs are deferred to a consolidated parity phase and do not block a bounded port, commit or next source owner. Preserve immutable source pins and the parity backlog; never describe unit-test acceptance as experimentally measured PHP equivalence. Track ported/unit-tested coverage separately from equivalence-confirmed coverage. Backend/API/SQLite work remains ahead of final frontend work; selected activation, live data and device/durability gates retain their separate reviewed scope. This explicit user decision supersedes conflicting parity-before-port/commit gates in historical text below. See [the current acceptance amendment](docs/contracts/local-engine-programme/backend-swift-unit-priority-amendment.md).
+
 **DEC-014 and DEC-015 — current user authority:** all game logic runs locally in Swift on the device. PHP is a read-only parity oracle, never a gameplay/save/load dependency. All production game data and its database/persistent store stay on-device. External production calls are limited to Apple identity and App Store services; no custom PHP/account API or remote verification exception. See `docs/contracts/local-swift-game-engine.md`, `docs/contracts/native-architecture-governance.md` and `docs/delivery/local-first-playable-assignment.md`. Stop new gameplay API/private-port/wire expansion. Existing hybrid evidence is historical and does not prove the selected native engine.
 
 

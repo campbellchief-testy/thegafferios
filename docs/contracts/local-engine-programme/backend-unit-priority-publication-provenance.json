@@ -1,0 +1,14 @@
+{
+  "status": "Explicit user decision, reviewed Architect amendment, current four-file source activation",
+  "architect_manifest_sha256": "704209466d1d68bed024685d6de0f8d3a5fcb14472274f0d4f1c14e2b7cca080",
+  "byte_identical_architect_sources_and_original_history": {
+    "docs/contracts/local-engine-programme/backend-swift-unit-priority-amendment.md": "aa330d36d9dcccf39f4a24fba9cc89f6550fead359c9eef04ea26941d9373033",
+    "docs/contracts/local-engine-programme/ai-manager-assessment021-owner-proposal.md": "d23e5e8300f46e511e6ed6223315dcba56487d78e0efc0ba3b04976e04ee40c4",
+    "docs/contracts/local-engine-programme/ai-manager-assessment021-source-plan.json": "1db4b3753adcc9352e482c05c2e7734113893474800bbddddc085e122082c82e",
+    "docs/contracts/local-engine-programme/ai-manager-assessment021-owner-proposal-before-unit-priority-8754b773.md": "8754b773dedee1c0c8c0420a6183a7accab4b3d3394fdc9dda7bb97dc332c497",
+    "docs/contracts/local-engine-programme/ai-manager-assessment021-source-plan-before-unit-priority-e85f9d6c.json": "e85f9d6c051f24b756682b984abf57ba9f18db43140658e9849c29babaf4003e"
+  },
+  "owner_manifest_sha256": "974a03abf8ff8477716502614e0ca0bc8c7d951250bbaceecd21434404bf1793",
+  "runtime": "No new PHP comparisons authorized; existingCPU12181 allowed to finish, AI native tests scheduled separately",
+  "authority": "New user direction overrides old parity-before-port and CPU-before-AI gates; no frontend/live adoption authority."
+}

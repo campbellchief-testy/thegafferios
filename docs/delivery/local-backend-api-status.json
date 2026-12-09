@@ -1,11 +1,11 @@
 {
   "status": "Bounded backend/API progress snapshot, not full-game completion score",
-  "baseline_main": "ed2e866651202b107c6c14124242601ad4d14337",
+  "baseline_main": "02bda673aab67677d38ac066ae5ad0521b72e0d2",
   "priority": [
-    "Complete active CPUCompetition020 backend PHP-to-Swift parity and independent QA",
-    "Next reviewed backend dependency: full AI-manager assessment closure",
-    "Continue full lower-level engine/local APIs and SQLite gates",
-    "Final frontend contracts/work remains deferred"
+    "Continue native backend/API implementation and meaningful unit tests",
+    "Independent unit QA and per-slice commits",
+    "Consolidated deferred source parity with exact pinned references",
+    "Backend/API/SQLite before final frontend; no live adoption"
   ],
   "slices": [
     {
@@ -96,7 +96,8 @@
         "37064bf21bd0fbcba4c591c5adcd718170168719"
       ],
       "final_source_manifest_sha256": "2812711b4e10132a8570801e8fb2b07213c8fbe16c5daf4f56c9c49b548feb58",
-      "independent_session": 12181
+      "independent_session": 12181,
+      "current_gate_note": "Existing comparative12181 allowed to finish; no longer blocks AI021 source under explicit user unit-first priority."
     }
   ],
   "limits": [
@@ -104,8 +105,8 @@
     "Current app remains the tested legacy file-store harness; no SQLite adoption, live migration, frontend expansion or new installed competition capability follows.",
     "Full lower-level families, CPU/season orchestration, copied migration, durability/protection/device and final frontend acceptance remain open."
   ],
-  "updated_utc": "2026-12-09T20:12:11.773230+00:00",
-  "current_execution": "CPUCompetition020 final source approved, independent default full Swift12/17 active; PHP source and independent replay committed. Frontend/current app and SQLite adoption remain deferred.",
+  "updated_utc": "2026-12-09T20:27:48.682628+00:00",
+  "current_execution": "AI021 four-file source/unit-test implementation active; existing CPU12181 comparison finishes naturally without blocking next port. Frontend/app/profile/SQLite adoption deferred.",
   "sqliteS3_preparation": {
     "state": "read_only_design_proposal_no_code_or_runtime_GO",
     "design_sha256": "ab6899856d63e309affc4123ff6b2dfd2e05cb3e8300a8f493a636ec344497b1",
@@ -113,8 +114,24 @@
   },
   "next_leaf_preparation": {
     "id": "aiManagerAssessment021",
-    "state": "read_only_proposal_no_implementation_or_runtime_GO",
-    "scope": "Complete AI assessment including vacancies/dismissal/news/approaches; human after-match narrative/finance remains a separate closure.",
-    "proposal": "../contracts/local-engine-programme/ai-manager-assessment021-source-plan.json"
+    "state": "CURRENT_SOURCE_UNIT_TEST_OWNER_ACTIVE",
+    "actor": "gaffer-localassessment021",
+    "branch": "delivery/local-aiassessment021-pure",
+    "base": "02bda673aab67677d38ac066ae5ad0521b72e0d2",
+    "current_paths": 4,
+    "deferred_parity_history_paths": 3,
+    "protected_inputs": 542,
+    "owner_manifest_sha256": "974a03abf8ff8477716502614e0ca0bc8c7d951250bbaceecd21434404bf1793",
+    "ported_unit_tested_status": "source authoring; native execution not yet run",
+    "PHP_equivalence_status": "pending deferred consolidated parity, not experimentally measured"
+  },
+  "acceptance_policy": {
+    "current": "Architect-reviewed implementation plus meaningful Swift unit tests and independent unit QA; source equivalence provisional for delivery",
+    "deferred": "Fresh PHP capture/replay/full comparative phase; not a port/commit/next-owner gate",
+    "coverage_dimensions": [
+      "ported_and_native_unit_tested",
+      "experimentally_PHP_equivalence_confirmed"
+    ],
+    "historical_evidence": "Retain all measured parity evidence and source pins, never relabel unit tests equivalence"
   }
 }

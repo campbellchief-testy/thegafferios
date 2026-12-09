@@ -1,5 +1,9 @@
 # LOCAL-SWIFT001 — first on-device playable
 
+## Current user acceptance priority — Swift unit tests first
+
+Backend ports are currently accepted provisionally through Architect-reviewed source and meaningful native Swift unit tests with independent QA. Fresh PHP oracle capture, replay and full comparative runs are deferred to a consolidated parity phase and do not block a bounded port, commit or next source owner. Preserve immutable source pins and the parity backlog; never describe unit-test acceptance as experimentally measured PHP equivalence. Track ported/unit-tested coverage separately from equivalence-confirmed coverage. Backend/API/SQLite work remains ahead of final frontend work; selected activation, live data and device/durability gates retain their separate reviewed scope. This explicit user decision supersedes conflicting parity-before-port/commit gates in historical text below. See [the current acceptance amendment](../contracts/local-engine-programme/backend-swift-unit-priority-amendment.md).
+
 Authority: [DEC-014](../contracts/local-swift-game-engine.md) and [DEC-015 Architect/Apple-only boundary](../contracts/native-architecture-governance.md). All production mechanics and database/persistent data stay on-device; external calls are Apple services only, never a custom account/game API. Baseline iOS `ffaf3fe`; read-only PHP oracle `3bb0dc5`. Existing remote gameplay work is halted and preserved, not promoted as the native engine.
 
 ## Historical harness sequencing — current programme supersedes

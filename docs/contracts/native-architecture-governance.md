@@ -1,5 +1,9 @@
 # DEC-015 — Architect authority and the on-device boundary
 
+## Current user acceptance priority — Swift unit tests first
+
+Backend ports are currently accepted provisionally through Architect-reviewed source and meaningful native Swift unit tests with independent QA. Fresh PHP oracle capture, replay and full comparative runs are deferred to a consolidated parity phase and do not block a bounded port, commit or next source owner. Preserve immutable source pins and the parity backlog; never describe unit-test acceptance as experimentally measured PHP equivalence. Track ported/unit-tested coverage separately from equivalence-confirmed coverage. Backend/API/SQLite work remains ahead of final frontend work; selected activation, live data and device/durability gates retain their separate reviewed scope. This explicit user decision supersedes conflicting parity-before-port/commit gates in historical text below. See [the current acceptance amendment](local-engine-programme/backend-swift-unit-priority-amendment.md).
+
 Status: explicit product-owner direction, 8 December 2026. Extends DEC-014 and supersedes conflicting current role, custom-account-service and external-runtime wording. This is a design/workflow decision, not implementation or release acceptance.
 
 ## Runtime and data authority
