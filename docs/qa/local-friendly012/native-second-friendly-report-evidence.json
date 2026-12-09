@@ -1,0 +1,151 @@
+{
+  "scope": "Actual installed second offline-friendly generation, teamsheets, Retro and final-report boundary only",
+  "source_commit": "e80049452e4a54c5e923e714fa8a0ed52f3cbf1a",
+  "artifact_manifest_sha256": "5fcbfc3927e39cdc164f02edf94c948d074c8ba19111a5b70174d327e86b096e",
+  "previous_restart_qa_commit": "639c70a637db2b733920e89edf790f37b9fbdae4",
+  "observed_utc_date": "2026-12-09",
+  "outcome": {
+    "home": "Bristol City",
+    "away": "Sunderland",
+    "score": "3-0",
+    "round": "FRIENDLY2",
+    "competition": "Pre-season friendly"
+  },
+  "generation_commands": 1,
+  "presentation_start_clicks": 1,
+  "weekly_commands": 0,
+  "head_before": 42,
+  "head_after": 44,
+  "credits": 499,
+  "grants": 1,
+  "paid_loads": 1,
+  "pending": false,
+  "current_record_revision": 43,
+  "current_continuation": "matchPresentation",
+  "new_report_present": true,
+  "old_weekly_cleared": true,
+  "new_career_blobs": 1,
+  "support_files": 181,
+  "historical_files_preserved": 157,
+  "prior_immutable_files_exact": 178,
+  "only_prior_changed_files": [
+    "account.json",
+    "predecessor.json"
+  ],
+  "docs_preferences_bundle_exact": true,
+  "other_career_and_ledger_exact": true,
+  "safe_state": {
+    "observed_utc": "2026-12-09T15:47:43.127928+00:00",
+    "read_only": true,
+    "keychain_queried": false,
+    "digest_policy": "Python sorted compact UTF8 JSON comparison only; not PHP or Swift canonical provenance",
+    "head_sha256": "20ad1fca8eabcfc0bd8270a1df7adb84a5a07ca259b28541fafe46bb38404fef",
+    "revision": 44,
+    "credits": 499,
+    "ledger_sha256": "9101b43f2b55cb20d6b4fc22db0ea7cf9a9fd5097e9d0152c7e5b515206c3d6d",
+    "ledger_count": 2,
+    "pending": false,
+    "careers": [
+      {
+        "role": "current",
+        "reference_revision": 43,
+        "blob_sha256": "62c95633518e725f40e8cf2f1e9e95d9dfc4a543fca1884f474eff9ba0a7f74b",
+        "continuation": "matchPresentation",
+        "record_sections_python_json_sha256": {
+          "compact": "5584894a229f400c670cb7c23d7b80bb4a49a039964c266b20523f585b52b110",
+          "report": "861ae5397b4994f5558bea30e05ab9ded2bf9280c18f344e6df270bd0f9fa7ac",
+          "selection": "6ee0280d7c72a01f11cd0ec7f6c8161c95ec3cbf5da4cc8870b4b23816df473e",
+          "weekly": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "world": "bf3933d2307dee4ac214495927467d53de391c345557b270f340c79ce7ffaed9"
+        },
+        "world_sections_python_json_sha256": {
+          "base_seed": "abff661098f905e828b5c4563055ab9f4fe84c775e5f2391a1e5ee6e903b6204",
+          "calendar": "f4cdd3d15f86c04bfa9c77e69524f6b7742354e4181851481d25f32c99ad9df3",
+          "clubs": "09602ad2228fe429d7d264b92cd6dbe0f3259ee0febcbcbc36a1844799a077b1",
+          "country": "91b659c5b7596b69643d5acc175eab28da1fcc50633167ab069553d7e5808fa7",
+          "cups": "21111d05ed840dc1fc6548a60cd0bef0f763f5e2494d8a9a08de92e8b3e89fb9",
+          "divisions": "f49e8bb3770e2a180d7b0c9dcd2f6e88831a5290dec0523f99416067ee646739",
+          "economy": "59eafce53cc803be127a034c8ec1367fcb995d663ad115480b0e5c122dcc54cb",
+          "european_competitions": "e79ed4ac61ccdf9ddb35869527157631bf72ccad326356d73ad64199285efebb",
+          "fixtures": "1dbed42dde8a682c7d7aa6c477ac796332c7866fef270cb2f77a049ba907f81d",
+          "game_data_checksum": "3a2d9743ff39398a1f91f074752a3c16912165fbf1be0ea1b219d1ced2fca173",
+          "game_data_version": "0dd23a56fe5f09d172212955d6b39eb6f08d26bcdd1a679fa9e6b32fef58a74e",
+          "human_club_key": "e629fa6598d732768f7c726b4b621285f9c3b85303900aa912017db7617d8bdb",
+          "last_managed_selection": "d743a55645ed2c4d98e6c9b07c90ec55dbfc37cb610e14d97de1e56de608951d",
+          "living": "b31565aed115aedd859c467c929c943ca9e2ebba6e09a24219e7af0339299672",
+          "managed_matches_played": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+          "match_ruleset": "0436d2841b7ab80bd10995827eba1a8a613c90928224e87897beed6f42d50e88",
+          "national_exchange": "1c00a287fcd66dd9abdec34d02b92b39f33672ee21e7d5338c5021b741124d7a",
+          "players": "1fd90a912d923efc65a122875dd6daf2571e4a5f7d85d1b3b3893b223e6fe17e",
+          "playoffs": "d0c947855a7e28ea80154a7404b7467017b74183b670d63d7024e41447492473",
+          "rng_streams": "e68953f5a094743145813e1b7d6b3b3fd4b0681c77fed49cc6317a86123846e7",
+          "tables": "73ee8a9ed9f6decaa45c20a9ef0fbde2e79fe8bc40e8645f3960bd89f531a4fa"
+        },
+        "report_present": true,
+        "weekly_present": false
+      },
+      {
+        "role": "other",
+        "reference_revision": 20,
+        "blob_sha256": "c056f752aae0698fab0e85ef3eb3adef3acf4a028efcd85c00c7d0098c482e67",
+        "continuation": "office",
+        "record_sections_python_json_sha256": {
+          "compact": "561a4bc3fc6f19110e8d1a1401c7502e9aad9faa7d247656ce00da3cf1f64ab4",
+          "report": "478e5eb69d983a9aeca5838b769c2ca7e02dab5ffac098b4d8acdac500daacc4",
+          "selection": "c9e5f7f20b1240d608adc07544de65976be6d684f2c168934b8d7c8638a86c26",
+          "weekly": "ded99279f7549bc51ceb768c5e5185944df70b4e4abe5369e7f44ec32b66a01d",
+          "world": "853613ec736fca74f090e57702262f9557e7a098b0a2e10528651454854a6471"
+        },
+        "world_sections_python_json_sha256": {
+          "base_seed": "fb1d6996d41854bb9fd89fe9ff666f023a39514aa739d8b0526ef0688d27f36e",
+          "calendar": "771f72e79ebbc528c710534aacda6775c5b8438d60bbc4ec2849593b40bb5c06",
+          "clubs": "09602ad2228fe429d7d264b92cd6dbe0f3259ee0febcbcbc36a1844799a077b1",
+          "country": "91b659c5b7596b69643d5acc175eab28da1fcc50633167ab069553d7e5808fa7",
+          "cups": "dbfdf3866baaed866ec4f3c26561d3969c451b0a9eba7bc2c951a461290346e7",
+          "divisions": "f49e8bb3770e2a180d7b0c9dcd2f6e88831a5290dec0523f99416067ee646739",
+          "economy": "3d601577a20bcfff7f6350957044d662376bdcecdc87469adc7b66d0eecfbadb",
+          "european_competitions": "31190e5fa9c8d6531044049d041db0b2ddd9d72949baf1296b582b49dda3ae67",
+          "fixtures": "f6964eee6a2929375a64eef027e9725e53d8cdf120892a585d58bc6bb3e0140b",
+          "game_data_checksum": "3a2d9743ff39398a1f91f074752a3c16912165fbf1be0ea1b219d1ced2fca173",
+          "game_data_version": "0dd23a56fe5f09d172212955d6b39eb6f08d26bcdd1a679fa9e6b32fef58a74e",
+          "human_club_key": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+          "last_managed_selection": "111f2d4d9e360d273868b0f3b6d3bde9f2d2c99715ef39ceed26de19d713eb28",
+          "living": "dc15fa9fc461e29f1c35f4732f71f7df514336b543e2d8e14218082f57a4eb24",
+          "managed_matches_played": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "match_ruleset": "0436d2841b7ab80bd10995827eba1a8a613c90928224e87897beed6f42d50e88",
+          "national_exchange": "1c00a287fcd66dd9abdec34d02b92b39f33672ee21e7d5338c5021b741124d7a",
+          "players": "b3faae961ab71e721c9d5fe17dc86b5d79fc0c5e74bf6027da15fb4887d9fd7f",
+          "playoffs": "d0c947855a7e28ea80154a7404b7467017b74183b670d63d7024e41447492473",
+          "rng_streams": "1012959c7337570c498df3414db3e9a0b5fbb36a0295362ea02e2f145c738b83",
+          "tables": "73ee8a9ed9f6decaa45c20a9ef0fbde2e79fe8bc40e8645f3960bd89f531a4fa"
+        },
+        "report_present": true,
+        "weekly_present": true
+      }
+    ]
+  },
+  "raw_workspace_pins": {
+    "second-friendly-progress.json": {
+      "sha256": "5c5b59a33c6aadccf7d06cdbe9b44ccb9d3dea7b73e6833c1b2dc9e80ec78b36",
+      "bytes": 1550
+    },
+    "second-friendly-processing-state.json": {
+      "sha256": "2b6bc77ac10ef665cc3a3beaf102aae25617b483b8607aed81e9a53a4c59ae08",
+      "bytes": 5912
+    },
+    "second-friendly-final-inventory.json": {
+      "sha256": "cd7b6a628dc03446212a496a0f9e7a83dfddd4d3877f2d3ff65546b4e27e5f5d",
+      "bytes": 73134
+    },
+    "office-restored-inventory.json": {
+      "sha256": "66d7a279c93323d7acf3c3bdb29bbe44d51b65c71a3f0f8c33a852becd4b02ec",
+      "bytes": 72227
+    }
+  },
+  "limits": [
+    "Second weekly/ACK/choice cycle remains unexecuted",
+    "No restart of this second-match state yet; prior first-cycle restart is separate",
+    "No third/fourth installed match acceptance",
+    "No Keychain-byte/network-attempt/performance/liveApple/physical-device acceptance"
+  ]
+}
