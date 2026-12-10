@@ -92,6 +92,7 @@ struct SQLitePreparedLoad {
 final class LocalSQLiteGameStore {
     static let headLimit = 1*1024*1024, blobLimit = 32*1024*1024
     private let accountKey:String,claims:LocalAccountClaimStore,namespace:URL,protection:SQLiteProtectionPolicy
+    private let copiedOrigin:LocalCopiedSQLiteImportReceipt?
     private let fault:(SQLiteStoreFaultPoint)throws->Void
     private var connection:LocalSQLiteConnection?
     // Positive evidence only from THIS instance observing a successful normal EXTRA commit return.
@@ -108,12 +109,19 @@ final class LocalSQLiteGameStore {
     #endif
     init(root:URL,accountKey:String,claims:LocalAccountClaimStore,protection:SQLiteProtectionPolicy,fault:@escaping(SQLiteStoreFaultPoint)throws->Void = {_ in}) throws {
         guard root.isFileURL,LocalStoreCodec.isHash(accountKey),root.path == (try Self.physicalPath(root.path)) else{throw LocalStoreFailure.invalidInput}
-        self.accountKey=accountKey;self.claims=claims;self.protection=protection;self.fault=fault
+        self.accountKey=accountKey;self.claims=claims;self.protection=protection;self.fault=fault;copiedOrigin=nil
         namespace=root.appendingPathComponent("gaffer-sqlite-"+accountKey,isDirectory:true)
+    }
+    /// Only an actual verified copy receipt selects imported metadata and the fixed copied-data provider.
+    init(copiedImport receipt:LocalCopiedSQLiteImportReceipt)throws {
+        _=try LocalCopiedDirectory044.copyRoot(receipt.root)
+        accountKey=receipt.format.accountKey;claims=receipt.claims;namespace=receipt.format.targetNamespace(root:receipt.root)
+        protection = .temporaryTestPOSIX;fault={_ in};copiedOrigin=receipt
     }
     /// Called only for the initial native account step, never as a fallback from Load/resume.
     func openAccount(authorize: () throws -> Void = {}, recordOpening: ((SQLiteOpeningWitness) -> Void)? = nil) throws -> LocalAccountSnapshot {
-        try locked(allowCreate:true) { try authorize(); return try ready(allowInitialize:true,recordOpening:recordOpening).head.snapshot }
+        guard copiedOrigin==nil else{throw LocalStoreFailure.claimUnavailable}
+        return try locked(allowCreate:true) { try authorize(); return try ready(allowInitialize:true,recordOpening:recordOpening).head.snapshot }
     }
     func library() throws -> LocalAccountSnapshot { try locked { try coherent { $0.head.snapshot } } }
     func resumeCurrent() throws -> LocalCareerRecord {
@@ -122,6 +130,7 @@ final class LocalSQLiteGameStore {
     func reserve(action: LocalStoredAction, careerID: String, expectedRevision: Int64, input: LocalJSONValue, authorize: () throws -> Void = {}) throws -> LocalPendingCommand {
         try locked {
             let state = try ready(); try admit(state.head,expected:expectedRevision)
+            guard copiedOrigin==nil else{throw LocalBackendFailure.unavailable}
             guard !LocalBackendOperationCodec.isBackend(input) else{throw LocalBackendFailure.unavailable}
             let source: LocalCareerReference?
             if action == .createCareer { guard state.head.retiredCareers[careerID] == nil else{throw LocalCareerDeletion.Failure.conflict};guard state.head.careers[careerID] == nil else { throw LocalStoreFailure.invalidInput }; source = nil }
@@ -187,6 +196,7 @@ final class LocalSQLiteGameStore {
     func preflight(capture: SQLiteStoreCapture, action: LocalStoredAction, careerID: String, input: LocalJSONValue, result: LocalCareerRecord) throws -> SQLitePreparedCommit {
         try locked {
             let state = try ready(); try match(capture,state:state); try admit(state.head,expected:capture.account.revision)
+            guard copiedOrigin==nil else{throw LocalBackendFailure.unavailable}
             guard !LocalBackendOperationCodec.isBackend(input)else{throw LocalBackendFailure.unavailable}
             guard result.careerID == careerID, state.head.revision <= LocalStoreCodec.maximumRevision-2 else { throw LocalStoreFailure.invalidInput }
             let source: LocalCareerReference?
@@ -280,6 +290,7 @@ final class LocalSQLiteGameStore {
         let empty:Bool,metadata:SQLiteMetadata?,current:SQLiteHead?,predecessor:SQLiteHead?
     }
     private func database(create:Bool = false) throws -> LocalSQLiteConnection {
+        guard !create || copiedOrigin==nil else{throw LocalStoreFailure.claimUnavailable}
         if let connection{return connection}
         let opened=try LocalSQLiteConnection(atTrustedURL:databaseURL,creationPolicy:create ? .createNew : .openExisting,protection:protection)
         #if GAFFER_SQLITE_S2_TESTING && GAFFER_SQLITE_S1_TESTING
@@ -306,10 +317,15 @@ final class LocalSQLiteGameStore {
         }
     }
     private func validateMetadata(_ metadata:SQLiteMetadata?,genesis:String) throws {
-        guard let m=metadata,LocalStoreCodec.isHash(m.accountKey),LocalStoreCodec.isID(m.genesisID),m.accountKey==accountKey,m.genesisID==genesis,
-              m.importRevision==nil,m.importHash==nil,!m.migrationComplete else{throw LocalStoreFailure.corrupt}
+        guard let m=metadata,LocalStoreCodec.isHash(m.accountKey),LocalStoreCodec.isID(m.genesisID),m.accountKey==accountKey,m.genesisID==genesis else{throw LocalStoreFailure.corrupt}
+        if let origin=copiedOrigin {
+            guard m.genesisID==origin.format.genesisID,m.importRevision==origin.format.sourceRevision,m.importHash==origin.format.sourceHeadHash,m.migrationComplete else{throw LocalStoreFailure.corrupt}
+        }else{guard m.importRevision==nil,m.importHash==nil,!m.migrationComplete else{throw LocalStoreFailure.corrupt}}
     }
     private func ready(allowInitialize:Bool = false,recordOpening:((SQLiteOpeningWitness)->Void)? = nil) throws -> State {
+        if copiedOrigin != nil {
+            guard !allowInitialize,let copied=try claims.load(accountKey:accountKey),copied.phase == .ready else{throw LocalStoreFailure.claimUnavailable}
+        }
         var claim=try claims.load(accountKey:accountKey),snapshot=try databaseSnapshot()
         if claim==nil {
             guard snapshot==nil || snapshot!.empty else{throw LocalStoreFailure.claimUnavailable}
@@ -781,6 +797,7 @@ final class LocalSQLiteGameStore {
         try backendLinks(command:command,outcome:outcome,record:record,genesis:head.genesisID)
     }
     private func refuseLegacy(_ command:LocalPendingCommand)throws {
+        guard copiedOrigin==nil else{throw LocalBackendFailure.unavailable}
         guard !LocalBackendOperationCodec.isBackend(command.input)else{throw LocalBackendFailure.unavailable}
         if let ref=command.source{try refuseLegacyTarget(ref)}
     }
@@ -851,6 +868,7 @@ final class LocalSQLiteGameStore {
             defer{Darwin.close(fd)}
             guard flock(fd,LOCK_EX|LOCK_NB)==0 else{throw LocalStoreFailure.busy}
             defer{flock(fd,LOCK_UN)}
+            try copiedOrigin?.validatePointer()
             // Only this acquired namespace operation may use its own confirmed normal COMMIT return.
             confirmedDurableHead=nil
             defer{confirmedDurableHead=nil}
@@ -859,6 +877,7 @@ final class LocalSQLiteGameStore {
         } catch let error as LocalSQLiteFailure {throw Self.classify(error)}
     }
     private func ensureNamespace(allowCreate:Bool) throws {
+        if let origin=copiedOrigin {guard !allowCreate else{throw LocalStoreFailure.claimUnavailable};_=try LocalCopiedDirectory044.copyRoot(origin.root)}
         let parent=namespace.deletingLastPathComponent()
         var p=stat();guard lstat(parent.path,&p)==0,p.st_uid==getuid(),p.st_mode&S_IFMT==S_IFDIR,p.st_mode&0o077==0,parent.path == (try Self.physicalPath(parent.path)) else{throw LocalStoreFailure.inaccessible}
         if protection == .temporaryTestPOSIX {
@@ -885,6 +904,13 @@ final class LocalSQLiteGameStore {
     }
     private func openNamespaceLock(_ url:URL) throws -> Int32 {
         let fd:Int32
+        if copiedOrigin != nil {
+            fd=Darwin.open(url.path,O_RDWR|O_NOFOLLOW)
+            guard fd>=0 else{throw LocalStoreFailure.inaccessible}
+            var a=stat(),b=stat()
+            guard fstat(fd,&a)==0,lstat(url.path,&b)==0,a.st_dev==b.st_dev,a.st_ino==b.st_ino,a.st_nlink==1,a.st_uid==getuid(),a.st_mode&S_IFMT==S_IFREG,a.st_mode&0o077==0 else{Darwin.close(fd);throw LocalStoreFailure.inaccessible}
+            return fd
+        }
         #if os(iOS)
         if protection == .complete {
             let directory=Darwin.open(namespace.path,O_RDONLY|O_DIRECTORY|O_NOFOLLOW)

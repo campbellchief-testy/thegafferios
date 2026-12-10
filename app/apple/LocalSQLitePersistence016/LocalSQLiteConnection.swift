@@ -14,6 +14,7 @@ enum SQLiteCreationPolicy: Equatable { case createNew, openExisting, readOnlyExi
 enum SQLiteProtectionPolicy: Equatable { case complete, temporaryTestPOSIX }
 enum SQLiteHeadRole: String { case current, predecessor }
 struct SQLiteHead: Equatable { let role: SQLiteHeadRole; let revision: Int64; let hash: String; let canonical: Data }
+struct SQLiteBlobInventory: Equatable { let key:String; let hash:String; let byteCount:Int64 }
 struct SQLiteBlob: Equatable { let key: String; let hash: String; let canonical: Data }
 struct SQLiteMetadata: Equatable {
     let accountKey, genesisID: String
@@ -296,6 +297,17 @@ final class LocalSQLiteConnection {
             try requireWrite(); try validate(blob)
             if let old = try career(blob.key) { guard old == blob else { throw LocalSQLiteFailure.immutableCollision }; return }
             _ = try run("INSERT INTO career_blobs(blob_key,hash,canonical) VALUES(?,?,?)", [.text(blob.key), .text(blob.hash), .blob(blob.canonical)])
+        }
+    }
+    /// Fixed page of harmless inventory metadata. No caller SQL, offset, page size or blob payload.
+    func inventory(afterKey:String? = nil)throws->[SQLiteBlobInventory] {
+        try locked {
+            if let afterKey {guard Self.key(afterKey)else{throw LocalSQLiteFailure.invalidInput}}
+            let rows=try run("SELECT blob_key,hash,length(canonical) FROM career_blobs WHERE blob_key>? ORDER BY blob_key COLLATE BINARY LIMIT 16",[.text(afterKey ?? "")])
+            return try rows.map { row in
+                guard row.count==3,case let .text(key)=row[0],case let .text(hash)=row[1],case let .integer(bytes)=row[2],Self.key(key),Self.hash(hash),bytes>0,bytes<=Int64(LocalSQLiteSchema.blobLimit)else{throw LocalSQLiteFailure.corrupt}
+                return SQLiteBlobInventory(key:key,hash:hash,byteCount:bytes)
+            }
         }
     }
     func career(_ key: String) throws -> SQLiteBlob? {
