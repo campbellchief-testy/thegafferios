@@ -4,7 +4,7 @@ The real `TheGaffer` target compiles the accepted SQLite backend and frontend co
 
 `host-inputs.json` binds the accepted 065 backend/client/dependency inventory and independently verifies the real target membership while preserving the separate `TheGafferBackendDevelopment` target. The preparer never opens a profile, Keychain, claim, pointer, database or career. Its receipt records build inputs and is not runtime or migration evidence.
 
-The composition remains ready-or-blocked for official profiles. This resource cutover does not authorize legacy staging, SQLite activation, account initialization or original-attempt resumption. Only the separately badged DEBUG Simulator disposable provider may offer an explicit initialization action.
+The composition remains ready-or-blocked for official profiles. Slice 079 adds a closed Apple-credential admission proof: cached ready profiles are inspect-only; a genuinely interactive Apple subject may use the existing original SQLite initialization exactly when the claim is absent and both fixed namespaces are empty; an interrupted native original initialization resumes that operation. Legacy staging, origin switching, copied/nonempty unclaimed bytes, incompatible or corrupt state remain blocked. The separately badged DEBUG Simulator disposable provider remains isolated from official storage.
 
 ## Build evidence (10 December 2026)
 

@@ -1,6 +1,7 @@
 import Foundation
 import UniformTypeIdentifiers
 import WebKit
+import Darwin
 
 /// Immutable local-resource host retained after the legacy controller bridge is removed.
 internal enum LocalBundledResourcePolicy {
@@ -111,13 +112,13 @@ internal final class LocalBackendComposition:@unchecked Sendable {
     func invalidateDocument(){lease.invalidate()}
     func isCurrent(_ origin:LocalOrigin)->Bool {lease.isCurrent(origin)}
     func releaseAccount(){lease.invalidate();queue.sync{core=nil}}
-    func open(mode:LocalHostMode,user:String,initializeDisposable:Bool=false,authorize:@escaping()throws->Void)async throws->Document {
+    func open(mode:LocalHostMode,user:String,credential:LocalAppleIdentityAdmission079.CredentialEvidence,initializeDisposable:Bool=false,authorize:@escaping()throws->Void)async throws->Document {
         try await withCheckedThrowingContinuation { continuation in queue.async {
-            do{continuation.resume(returning:try self.openSync(mode:mode,user:user,initializeDisposable:initializeDisposable,authorize:authorize))}
+            do{continuation.resume(returning:try self.openSync(mode:mode,user:user,credential:credential,initializeDisposable:initializeDisposable,authorize:authorize))}
             catch{continuation.resume(throwing:error)}
         }}
     }
-    private func openSync(mode:LocalHostMode,user:String,initializeDisposable:Bool,authorize:()throws->Void)throws->Document {
+    private func openSync(mode:LocalHostMode,user:String,credential:LocalAppleIdentityAdmission079.CredentialEvidence,initializeDisposable:Bool,authorize:()throws->Void)throws->Document {
         try authorize();let loaded:Resources
         if let resources{loaded=resources}else{loaded=try Resources.load();resources=loaded}
         let selected:Core
@@ -126,10 +127,10 @@ internal final class LocalBackendComposition:@unchecked Sendable {
             guard initializeDisposable || disposable.core != nil else{throw LocalBackendCompositionFailure.blocked("disposableInitializationRequired")}
             selected=try disposable.initialize(resources:loaded,authorize:authorize)
         }else {
-            selected=try official(mode:mode,user:user,resources:loaded,authorize:authorize)
+            selected=try official(mode:mode,user:user,credential:credential,resources:loaded,authorize:authorize)
         }
         #else
-        selected=try official(mode:mode,user:user,resources:loaded,authorize:authorize)
+        selected=try official(mode:mode,user:user,credential:credential,resources:loaded,authorize:authorize)
         #endif
         if let core {guard core === selected else{throw LocalBackendCompositionFailure.blocked("profileChanged")}}else{core=selected}
         let capture=try selected.store.captureCurrent();try selected.store.requireCurrent(capture);try authorize()
@@ -137,11 +138,21 @@ internal final class LocalBackendComposition:@unchecked Sendable {
         let controller=try LocalBackendFrontendController(store:selected.store,authority:selected.authority,bundle:loaded.bundle,catalogue:loaded.bootstrap.catalogue,ruleContext:loaded.bootstrap.context,origin:origin,authorize:{try self.lease.require($0)})
         return Document(controller:controller,origin:origin,draftScope:capture.draftScope,webRoot:loaded.webRoot)
     }
-    private func official(mode:LocalHostMode,user:String,resources:Resources,authorize:()throws->Void)throws->Core {
+    private func official(mode:LocalHostMode,user:String,credential:LocalAppleIdentityAdmission079.CredentialEvidence,resources:Resources,authorize:()throws->Void)throws->Core {
         let key=try mode.accountKey(userID:user)
         if let core {guard core.accountKey==key else{throw LocalBackendCompositionFailure.blocked("profileChanged")};return core}
-        guard let root=try LocalGameStoragePolicy.existingApplicationRoot(mode:mode)else{throw LocalBackendCompositionFailure.blocked("sqliteInitializationRequired")}
-        let claims=LocalKeychainAccountClaims(),selection=try LocalNativeStoreDispatcher.inspect(root:root,accountKey:key,claims:claims,authorize:authorize)
+        let claims=LocalKeychainAccountClaims(),existing=try LocalGameStoragePolicy.existingApplicationRoot(mode:mode)
+        if existing == nil {
+            guard try claims.load(accountKey:key)==nil else{throw LocalBackendCompositionFailure.blocked("sqliteRecoveryRequired")}
+            let action=LocalAppleIdentityAdmission079.decide(credential:credential,storage:.emptyWithoutClaim)
+            guard action == .initializeFresh else{throw blocked(action)}
+            let root=try LocalGameStoragePolicy.applicationRoot(mode:mode)
+            return try initializeFresh(root:root,key:key,claims:claims,resources:resources,authorize:authorize)
+        }
+        let root=existing!,selection:LocalNativeStoreDispatcher.Selection
+        do{selection=try LocalNativeStoreDispatcher.inspect(root:root,accountKey:key,claims:claims,authorize:authorize)}
+        catch let error as LocalHostFailure{throw error}
+        catch{throw LocalBackendCompositionFailure.blocked("sqliteRecoveryRequired")}
         let store:LocalSQLiteGameStore
         switch selection {
         case .sqlite(let receipt):store=try receipt.makeStore()
@@ -149,11 +160,47 @@ internal final class LocalBackendComposition:@unchecked Sendable {
         case .legacy:throw LocalBackendCompositionFailure.blocked("sqliteMigrationRequired")
         case .needsOriginalResume(let reason):
             switch reason {
-            case .uninitialized:throw LocalBackendCompositionFailure.blocked("sqliteInitializationRequired")
-            case .initializingFile,.initializingNative:throw LocalBackendCompositionFailure.blocked("sqliteOriginalResumeRequired")
+            case .uninitialized:
+                do{try requireEmptyOrAbsentNamespaces(root:root,key:key)}catch{throw LocalBackendCompositionFailure.blocked("sqliteRecoveryRequired")}
+                let action=LocalAppleIdentityAdmission079.decide(credential:credential,storage:.emptyWithoutClaim)
+                guard action == .initializeFresh else{throw blocked(action)}
+                return try initializeFresh(root:root,key:key,claims:claims,resources:resources,authorize:authorize)
+            case .initializingNative:
+                guard LocalAppleIdentityAdmission079.decide(credential:credential,storage:.initializingNative) == .resumeOriginal else{throw LocalBackendCompositionFailure.blocked("sqliteOriginalResumeRequired")}
+                return try resumeOriginal(root:root,key:key,claims:claims,resources:resources,authorize:authorize)
+            case .initializingFile:throw LocalBackendCompositionFailure.blocked("sqliteOriginalResumeRequired")
             case .switchingOrigin,.missingLegacyHead,.unlatchedSQLite,.conflictingPointer:throw LocalBackendCompositionFailure.blocked("sqliteRecoveryRequired")
             }
         }
         return try Core(accountKey:key,store:store,resources:resources)
+    }
+    private func blocked(_ action:LocalAppleIdentityAdmission079.Action)->LocalBackendCompositionFailure {
+        if case let .blocked(code)=action{return .blocked(code)}
+        return .blocked("sqliteRecoveryRequired")
+    }
+    /// Read-only preflight. Missing fixed namespaces are empty; existing namespaces must be Complete and lock-only.
+    private func requireEmptyOrAbsentNamespaces(root:URL,key:String)throws {
+        try LocalAccountOriginFiles.directory(root)
+        for name in [key,"gaffer-sqlite-"+key] {
+            let url=root.appendingPathComponent(name,isDirectory:true);var info=stat()
+            if lstat(url.path,&info) != 0 {guard errno==ENOENT else{throw LocalStoreFailure.inaccessible};continue}
+            try LocalAccountOriginFiles.requireCompleteDirectory(url);try LocalAccountOriginFiles.requireEmptyNativeDirectory(url)
+        }
+    }
+    private func initializeFresh(root:URL,key:String,claims:LocalKeychainAccountClaims,resources:Resources,authorize:()throws->Void)throws->Core {
+        do {
+            let receipt=try LocalSQLiteOriginActivation(root:root,accountKey:key,claims:claims).initializeFresh(authorize:authorize)
+            return try Core(accountKey:key,store:receipt.makeStore(),resources:resources)
+        }catch let error as LocalHostFailure{throw error}
+        catch{throw LocalBackendCompositionFailure.blocked("sqliteRecoveryRequired")}
+    }
+    private func resumeOriginal(root:URL,key:String,claims:LocalKeychainAccountClaims,resources:Resources,authorize:()throws->Void)throws->Core {
+        do {
+            let completion=try LocalSQLiteOriginActivation(root:root,accountKey:key,claims:claims).resumeOriginal(authorize:authorize)
+            guard case let .native(receipt)=completion else{throw LocalBackendCompositionFailure.blocked("sqliteRecoveryRequired")}
+            return try Core(accountKey:key,store:receipt.makeStore(),resources:resources)
+        }catch let error as LocalHostFailure{throw error}
+        catch let error as LocalBackendCompositionFailure{throw error}
+        catch{throw LocalBackendCompositionFailure.blocked("sqliteOriginalResumeRequired")}
     }
 }

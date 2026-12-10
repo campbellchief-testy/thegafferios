@@ -27,7 +27,7 @@ enum LocalSignOutCommit {
     private let marker:LocalNativeIdentityWorker?
     private let composition=LocalBackendComposition()
     private var apple:LocalAppleAuthorization?,controller:LocalBackendFrontendController?,bridge:LocalBackendWebBridge?
-    private struct ReadRecovery {let user:String,needsMarker:Bool,expectedMarker:LocalNativeIdentityRecord?,code:String}
+    private struct ReadRecovery {let user:String,credential:LocalAppleIdentityAdmission079.CredentialEvidence,needsMarker:Bool,expectedMarker:LocalNativeIdentityRecord?,code:String}
     private var readRecovery:ReadRecovery?
     private var currentUser:String?,ticket:LocalIdentityTicket?,transitionInFlight = false,tombstoneBarrier = false
     private var revocationObserver:NSObjectProtocol?
@@ -83,9 +83,9 @@ enum LocalSignOutCommit {
     private func require(_ expected:LocalIdentityTicket,scene:UUID)throws {
         try authority.require(expected);guard ticket == expected,ownerScene == scene else {throw LocalHostFailure.staleTransition}
     }
-    private func openDocument(user:String,ticket t:LocalIdentityTicket,initializeDisposable:Bool=false)async throws->LocalBackendComposition.Document {
+    private func openDocument(user:String,credential:LocalAppleIdentityAdmission079.CredentialEvidence,ticket t:LocalIdentityTicket,initializeDisposable:Bool=false)async throws->LocalBackendComposition.Document {
         guard let mode else{throw LocalHostFailure.identityUnavailable}
-        return try await composition.open(mode:mode,user:user,initializeDisposable:initializeDisposable,authorize:{try self.authority.require(t)})
+        return try await composition.open(mode:mode,user:user,credential:credential,initializeDisposable:initializeDisposable,authorize:{try self.authority.require(t)})
     }
     /// Offline cached identity only inspects the original account. It NEVER falls back to open/grant.
     func restoreCached(scene:UUID)async {
@@ -96,8 +96,9 @@ enum LocalSignOutCommit {
             guard let saved = try await marker.read(ticket:t),saved.mode == .active,let user = saved.userID else {
                 try require(t,scene:scene);transitionInFlight = false;phase = .signedOut;return
             }
-            do {let document=try await openDocument(user:user,ticket:t);try require(t,scene:scene);try bind(document:document,user:user,ticket:t,scene:scene)}
-            catch LocalBackendCompositionFailure.blocked(let code){retainBlocked(code,user:user,needsMarker:false,expectedMarker:nil)}
+            let credential=LocalAppleIdentityAdmission079.CredentialEvidence.cachedCurrentProfile
+            do {let document=try await openDocument(user:user,credential:credential,ticket:t);try require(t,scene:scene);try bind(document:document,user:user,ticket:t,scene:scene)}
+            catch LocalBackendCompositionFailure.blocked(let code){retainBlocked(code,user:user,credential:credential,needsMarker:false,expectedMarker:nil)}
         } catch {finishFailure(error,ticket:t,scene:scene)}
     }
     /// Official native button (or explicitly badged fixed simulator profile), never a JS credential.
@@ -108,16 +109,16 @@ enum LocalSignOutCommit {
         Task { @MainActor in
             do {
                 let expected = try await marker.read(ticket:t);try self.require(t,scene:scene)
-                let user:String
-                if let fixed = mode.simulatedUserID {user = fixed}
+                let user:String,credential:LocalAppleIdentityAdmission079.CredentialEvidence
+                if let fixed = mode.simulatedUserID {user = fixed;credential = .cachedCurrentProfile}
                 else {
                     let provider = LocalAppleAuthorization(anchor:anchor,ticket:t,authority:self.authority);self.apple = provider
-                    user = try await provider.authorize();self.apple = nil
+                    user = try await provider.authorize();credential = .interactiveAppleSubject;self.apple = nil
                 }
                 try self.require(t,scene:scene)
                 let document:LocalBackendComposition.Document
-                do {document=try await self.openDocument(user:user,ticket:t)}
-                catch LocalBackendCompositionFailure.blocked(let code){self.retainBlocked(code,user:user,needsMarker:true,expectedMarker:expected);return}
+                do {document=try await self.openDocument(user:user,credential:credential,ticket:t)}
+                catch LocalBackendCompositionFailure.blocked(let code){self.retainBlocked(code,user:user,credential:credential,needsMarker:true,expectedMarker:expected);return}
                 try self.require(t,scene:scene)
                 let active = try LocalNativeIdentityRecord(mode:.active,userID:user,transitionID:t.id)
                 do {try await marker.write(active,expected:expected,ticket:t)} catch {
@@ -136,9 +137,9 @@ enum LocalSignOutCommit {
     nonisolated static func coreFailureCode(_ reply:LocalControllerReply)->String {
         reply.wireEnvelope["error"]?["code"]?.string ?? "projectionUnavailable"
     }
-    private func retainBlocked(_ code:String,user:String,needsMarker:Bool,expectedMarker:LocalNativeIdentityRecord?) {
+    private func retainBlocked(_ code:String,user:String,credential:LocalAppleIdentityAdmission079.CredentialEvidence,needsMarker:Bool,expectedMarker:LocalNativeIdentityRecord?) {
         currentUser=user;failure = .readUnavailable(code);transitionInFlight=false
-        readRecovery=ReadRecovery(user:user,needsMarker:needsMarker,expectedMarker:expectedMarker,code:code);phase = .unavailable(code)
+        readRecovery=ReadRecovery(user:user,credential:credential,needsMarker:needsMarker,expectedMarker:expectedMarker,code:code);phase = .unavailable(code)
     }
     /// Valid identity plus blocked local data is a free original-account inspect, not a new sign-in/grant.
     func refreshLocalRead(scene:UUID)async {
@@ -147,8 +148,8 @@ enum LocalSignOutCommit {
         do {
             try require(t,scene:scene)
             let document:LocalBackendComposition.Document
-            do {document=try await openDocument(user:recovery.user,ticket:t)}
-            catch LocalBackendCompositionFailure.blocked(let code){retainBlocked(code,user:recovery.user,needsMarker:recovery.needsMarker,expectedMarker:recovery.expectedMarker);return}
+            do {document=try await openDocument(user:recovery.user,credential:recovery.credential,ticket:t)}
+            catch LocalBackendCompositionFailure.blocked(let code){retainBlocked(code,user:recovery.user,credential:recovery.credential,needsMarker:recovery.needsMarker,expectedMarker:recovery.expectedMarker);return}
             try require(t,scene:scene)
             if recovery.needsMarker {
                 let active = try LocalNativeIdentityRecord(mode:.active,userID:recovery.user,transitionID:t.id)
@@ -164,7 +165,7 @@ enum LocalSignOutCommit {
         transitionInFlight=true;phase = .working
         Task { @MainActor in
             do {
-                let document=try await openDocument(user:recovery.user,ticket:t,initializeDisposable:true);try require(t,scene:scene)
+                let document=try await openDocument(user:recovery.user,credential:recovery.credential,ticket:t,initializeDisposable:true);try require(t,scene:scene)
                 if recovery.needsMarker {
                     let active=try LocalNativeIdentityRecord(mode:.active,userID:recovery.user,transitionID:t.id)
                     try await marker.write(active,expected:recovery.expectedMarker,ticket:t)
