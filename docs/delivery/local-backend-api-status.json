@@ -1,6 +1,6 @@
 {
   "status": "Bounded backend/API progress snapshot, not full-game completion score",
-  "baseline_main": "734108b9c9813aa11ef3c83b3e7a03601aa48476",
+  "baseline_main": "a2f03c23a357785f1e650ab8b8ddd61cc67a3cfb",
   "priority": [
     "Complete backend production implementation and commit cohesive batches",
     "Then port native behavioral test sources",
@@ -398,6 +398,28 @@
       "tests_ported": false,
       "tests_executed": false,
       "PHP_equivalence_measured": false
+    },
+    {
+      "id": "sqliteOrigin045",
+      "production_written": true,
+      "production_commit": "ed8d18330533aba1b10ecf4d34796255871a3f4a",
+      "source_reviewed": true,
+      "compile_checked": true,
+      "tests_ported": false,
+      "tests_executed": false,
+      "PHP_equivalence_measured": false,
+      "stateful_execution": false
+    },
+    {
+      "id": "sqliteActivation046",
+      "production_written": true,
+      "production_commit": "a2f03c23a357785f1e650ab8b8ddd61cc67a3cfb",
+      "source_reviewed": true,
+      "compile_checked": false,
+      "tests_ported": false,
+      "tests_executed": false,
+      "PHP_equivalence_measured": false,
+      "stateful_execution": false
     }
   ],
   "limits": [
@@ -406,18 +428,18 @@
     "Full lower-level families, CPU/season orchestration, copied migration, durability/protection/device and final frontend acceptance remain open."
   ],
   "updated_utc": "2026-12-09T22:20:31.851378+00:00",
-  "current_execution": "Career deletion042 is source-reviewed and committed at `e00f84af`: the final scope is EIGHT paths, superseding the original seven-path proposal through the shared-authority and reference-state addenda. No data has been deleted. Identity043 is committed at `c4d9fc1`; actual generation/check succeeded on accepted042, with116 source inputs and two resources, payload `528acff50eea82f5b1aa6c0b6894060ca674f009b82e88ee1f4217ba675ab1fb`. Copied-import044 is source-reviewed and committed at `734108b9`; it accepts copied temporary roots and copied claim data, not live Keychain authority. No importer, database, claim, pointer or profile action has executed. The actual integrated116-Swift production-only typecheck through044 passed with empty diagnostics; this is not a selected app build, link, unit or functional result. Origin fencing045 is now actually being authored. Its fixed claim/CAS/FileStore gates and dormant selector do not automatically stage, grant, migrate or activate. Full real-root staging/bootstrap and explicit legacy-conversion/archive policies remain separate work or decisions; no ALL-backend-complete or test-phase transition is declared.",
+  "current_execution": "Origin045 is source-reviewed and committed at `ed8d183`; its118-source production-only typecheck passed with empty diagnostics. Activation046 is source-reviewed and committed at `a2f03c2`: dormant real-root staging/resume and distinct native-origin one-grant opening are authored, with no compilation or stateful execution attributed to046. No Keychain, claim, pointer, database, import, deletion, installed-app or profile operation has run. Identity047 has four authored inputs frozen; the old generated pair remains stale and generation waits for accepted048 in the same checkout. Live alias048 is actually assigned in a fresh accepted046 actor, fixing the supported raw engine-name insertion-order seam through an explicit sidecar and authenticated036 adapter. No ALL-backend-complete or test-phase transition is declared. Legacy V1 continuation/conversion and archived-generation removal remain unsupported policy/code modes, not merely tests awaiting execution. Production implementation remains first, native test sources second, test execution later; PHP expected-output comparison requires explicit user approval after backend OR frontend, with no automatic start or frontend blocker.",
   "sqliteS3_preparation": {
     "state": "COPIED_IMPORT044_SOURCE_COMMITTED_UNEXECUTED",
     "scope": "Copied temporary roots/data only; live authority/adoption unavailable",
     "historical_design": "Original S3 read-only design preserved; source044 is its bounded implemented successor"
   },
   "next_leaf_preparation": {
-    "state": "ORIGIN045_SOURCE_ACTIVE_REAL_ROOT_STAGING_DESIGN_NEXT",
+    "state": "SUPPORTED_ALIAS_ORDER_SOURCE_ACTIVE_FINAL_IDENTITY_WAITING",
     "all_backend_complete": false,
     "test_phase_started": false,
     "live_activation": "not authorized",
-    "legacy_mutation_archive_policy": "explicit unresolved adoption/product choices"
+    "legacy_mutation_archive_policy": "unsupported policy/code modes requiring explicit product decisions"
   },
   "acceptance_policy": {
     "current": "Architect-reviewed implementation plus meaningful Swift unit tests and independent unit QA; source equivalence provisional for delivery",
@@ -467,13 +489,21 @@
   },
   "parallel_production_owners": [
     {
-      "id": "sqliteOrigin045",
-      "owner": "iOS/Swift developer",
-      "actor": "gaffer-localsqliteorigin045",
-      "base": "734108b9c9813aa11ef3c83b3e7a03601aa48476",
-      "paths": 6,
-      "protected_count": 621,
+      "id": "liveAlias048",
+      "owner": "backend developer",
+      "base": "a2f03c23a357785f1e650ab8b8ddd61cc67a3cfb",
+      "existing_paths": 4,
+      "protected_count": 626,
       "production_written": "authoring",
+      "compile_checked": false,
+      "tests_executed": false
+    },
+    {
+      "id": "identityRefresh047",
+      "owner": "iOS developer",
+      "production_written": "authored input checkpoint frozen",
+      "generation": "wait accepted048 and same-checkout dependency refresh",
+      "generated_pair": "stale, unchanged",
       "tests_executed": false
     }
   ],

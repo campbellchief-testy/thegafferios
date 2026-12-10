@@ -178,10 +178,31 @@
     },
     {
       "id": "sqliteOrigin045",
-      "production_written": "authoring",
+      "production_written": true,
       "tests_ported": false,
       "tests_executed": false,
-      "debt": "After source phase: origin format/CAS/sticky claims/writer fences/private live receipt/selection tests; no Keychain or profile operations scheduled now."
+      "debt": "Native test sources after backend implementation completion, execution later; no unit or stateful actions scheduled. Comparison to PHP expected output remains explicit-user-approval only."
+    },
+    {
+      "id": "sqliteActivation046",
+      "production_written": true,
+      "tests_ported": false,
+      "tests_executed": false,
+      "debt": "Native test sources after backend implementation completion, execution later; no unit or stateful actions scheduled. Comparison to PHP expected output remains explicit-user-approval only."
+    },
+    {
+      "id": "identityRefresh047",
+      "production_written": "authored or authoring",
+      "tests_ported": false,
+      "tests_executed": false,
+      "debt": "Native test sources after backend implementation completion, execution later; no unit or stateful actions scheduled. Comparison to PHP expected output remains explicit-user-approval only."
+    },
+    {
+      "id": "liveAlias048",
+      "production_written": "authored or authoring",
+      "tests_ported": false,
+      "tests_executed": false,
+      "debt": "Native test sources after backend implementation completion, execution later; no unit or stateful actions scheduled. Comparison to PHP expected output remains explicit-user-approval only."
     }
   ],
   "PHP_parity": "separate explicit user approval only after backend OR frontend, no automatic start or frontend blocker",

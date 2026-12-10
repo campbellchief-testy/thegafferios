@@ -1,0 +1,25 @@
+{
+  "status": "SOURCE_ONLY_DIRECTION_APPROVED_FRESH_DM_FREEZE_REQUIRED",
+  "source_base": "ed8d18330533aba1b10ecf4d34796255871a3f4a",
+  "scope_count": 4,
+  "existing_edits": [
+    "app/apple/LocalLiveMatchManagement034/LocalLiveMatchManagement.swift",
+    "app/apple/LocalLiveMatchManagement034/LocalLiveMatchManagementSupport.swift",
+    "app/apple/LocalLiveMatchManagement034/README.md",
+    "app/apple/LocalBackendAuthority036/LocalBackendComputation.swift"
+  ],
+  "existing_preedit_hashes": {
+    "app/apple/LocalLiveMatchManagement034/LocalLiveMatchManagement.swift": "e927d9aa81cccd3107e6f3f30e7705b0105ae550ebce982e27b8d2001a47d5b7",
+    "app/apple/LocalLiveMatchManagement034/LocalLiveMatchManagementSupport.swift": "70c4297e36bdc1da68d1de79213d00a6776dac2225d0eb2304a85b9485663038",
+    "app/apple/LocalLiveMatchManagement034/README.md": "1f2d169a82a201498e8135067b1594fe90168ba44b1fe7b66be0705bf7fec1ed",
+    "app/apple/LocalBackendAuthority036/LocalBackendComputation.swift": "ed3a359b9ef13e1ba0021829a516dc3b999855497487787286d649e3171c598c"
+  },
+  "actual_source": "web/backend/app/Application/Careers/LiveMatchManagementService.php:145-146 assignment incoming FIRST then unset outgoing",
+  "tests_runtime_PHP_authorized": false,
+  "identity_refresh_debt": true,
+  "source_order_contract": "Explicit engineNameOrder input/output for new general update overload, exact unique keyset; arrays require natural indices, missing/null empty. Preserve arbitrary object insertion order; reject inconsistent list/map representation rather than normalize.",
+  "owned_adapter": "Only036 verified stored/reopened source may derive input order via existing LocalBackendSnapshotAdapter.order on exact management.engine_names; no descriptor schema/index/ref/claim changes.",
+  "existing_convenience": "Existing no-order update may remain as documented narrow legacy adapter with current fail-closed guard; do not silently sort arbitrary raw object inputs.",
+  "output": "Result carries updated engineNameOrder beside existing plan state and presentation; chaining must reuse it.",
+  "mutation": "Assign incoming preserving position if exists else append; then remove outgoing, including same-player behavior. PHP list iff final order exactly natural0..n-1. Empty=>array. Preserve values, missing outgoing=>null, existing incoming position; no generic map/list normalization."
+}

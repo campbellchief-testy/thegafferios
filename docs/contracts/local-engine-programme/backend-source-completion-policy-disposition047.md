@@ -1,0 +1,25 @@
+# Backend source completion and legacy-policy boundary
+
+## Current source status
+
+Accepted main ed8d183 contains the mapped offline gameplay computation and native authority closures through045. The prior backend-post041-family-source-closure inventory/evidence remain the source-family mapping; this note updates their boundary, rather than substituting file or assertion counts for coverage. Full managed/CPU/season/annual/living/economy/live/decision computation, owned operation publication/replay/summary, progression admission, named saves, prepared reads, separate creation and native deletion have written source. These statuses do not imply unit execution, verified PHP equivalence, deployed app integration or an audited100% API/shape guarantee.
+
+046 is ACTIVE implementation, not accepted here: dormant real-root staging/resume, distinct one-grant fresh-native bootstrap and retained-archive deletion guard.047 is the bounded final accepted-source identity refresh, not an additional gameplay framework. Neither may be marked complete from a proposed interface or WIP digest. Existing test evidence stays historical; no new test-source/execution or PHP activity is scheduled by this note.
+
+## Legacy capabilities remain unsupported, not merely untested
+
+1. Imported V1 gameplay continuation under new general authority is rejected. Copying exact bytes/ledger and observing them read-only does not manufacture original operation provenance, current rule identity or a V2 record. A needsPolicy result is not a faithful implementation of V1 continuation or conversion.
+2. Removing all saved generations of an imported old career while original legacy archive files remain is unsupported. The046 needsArchivePolicy guard must prevent false successful deletion.042 native V2 purge must not silently erase those archives or refund/regrant credits.
+3. Automatic switch of a real installed profile, old-app downgrade compatibility, legacy original retention/export/removal and eventual live activation have no authorization. Source-only dormant staging is deliberately separate from running it. The new strict origin marker fences an old decoder from treating a latched claim as a valid schema1 account; this is not a claim that old binaries never touch a directory or that every historical binary obeys a new pointer.
+
+Those are genuine product/adoption choices if full existing-career support is required: retain V1 read-only, define and implement a conversion preserving or explicitly changing historical semantics, or choose another explicitly specified compatibility policy; separately decide archive retention and what delete promises for archived generations. No safe faithful translation can infer those choices. They are deliberately outside the currently approved conversion/deletion authorization; they are NOT secretly complete backend capabilities. Additional implementation follows only after a chosen policy and scoped protocol. Live activation approval is separate even after that source exists.
+
+## Known input-domain caveat
+
+The accepted034 LocalLiveMatchManagementSupport.changedAliases helper explicitly rejects raw object alias mutation whose resulting keyset is contiguous with more than one key, because LocalJSONValue.object does not preserve PHP insertion order/listness. This is a written adapter limitation, not test debt and not fixed by047. Current inspection does not prove every such shape is reachable from admitted owned native reports, so it is not a confirmed ordinary-route defect. Conversely no blanket raw-input completeness claim is justified. Before an unqualified all-backend declaration, preserve this caveat and resolve admitted-input reachability or provide an explicit order-bearing boundary if supported owned inputs can reach it. Do not silently numeric-sort, normalize or claim source equivalence.
+
+## Completion wording and next-phase decision
+
+After046 source acceptance and047 actual generation, the defensible milestone is: mapped new-native offline game backend source is written, with explicit legacy-policy and adapter limitations; tests and PHP equivalence remain separate. This is narrower than all old and new backend modes fully implemented. If the product owner requires unsupported legacy continuation/archive deletion in ALL backend, that milestone remains policy-and-code open. Do not start the held test-source phase by quietly excluding those modes or counting needsPolicy stubs as implementation. DM should expose the supported-mode boundary in the milestone/status and obtain the required policy disposition before an unqualified completion claim. Productive046/047 source work needs no additional user approval.
+
+Remote Laravel transport/session/CSRF/custom email authentication, Stripe/web billing, administrative SQL/catalogue editing and deployment are not offline football computation; Apple platform/store/adoption is a distinct integration scope. Uncalled alternate PHP simulators are not a reason to implement duplicate engines. The backend keeps local authoritative snapshots/credit ledger; no remote authority is introduced.

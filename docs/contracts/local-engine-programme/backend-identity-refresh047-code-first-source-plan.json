@@ -1,0 +1,50 @@
+{
+  "status": "SOURCE_PREPARATION_GO_FINAL_GENERATION_WAITS_ACCEPTED046",
+  "source_base": "ed8d18330533aba1b10ecf4d34796255871a3f4a",
+  "scope_count": 6,
+  "existing_edits": [
+    "app/apple/LocalBackendBootstrap037/LocalBackendBootstrap.swift",
+    "app/apple/LocalBackendBootstrap037/LocalBackendBuildIdentity.swift",
+    "app/apple/LocalBackendBootstrap037/backend-source-inputs.json",
+    "app/apple/LocalBackendBootstrap037/BackendRules-v1.json",
+    "app/apple/LocalBackendBootstrap037/README.md",
+    "app/tools/generate_backend_rule_manifest.py"
+  ],
+  "existing_preedit_hashes": {
+    "app/apple/LocalBackendBootstrap037/LocalBackendBootstrap.swift": "4d66d77b15f25e0f9a4f3c169d90900fc97478842219e7f0da92e2a7c9cf9fb4",
+    "app/apple/LocalBackendBootstrap037/LocalBackendBuildIdentity.swift": "882c796b858b17e15b36f0584307858d78db8575a51776617bf93d1b11649e50",
+    "app/apple/LocalBackendBootstrap037/backend-source-inputs.json": "c6d8fa25137c5c85befe8330640ab5540049dc620f93506b018a4c500c51a1e8",
+    "app/apple/LocalBackendBootstrap037/BackendRules-v1.json": "292ae9a0bdd37b3d31b1eaaabf08e71db35505d6bb4fc5d95fb0e1db422ced83",
+    "app/apple/LocalBackendBootstrap037/README.md": "83ce423f69e947f199fedb591fbe2b099830e792c36d1d51af0cf18e38dce63b",
+    "app/tools/generate_backend_rule_manifest.py": "908ecb7957708c547f39de78ea9bf36ee0d8bc6ec201672f79efe33f9070c41c"
+  },
+  "added_production_source_inputs": [
+    "app/apple/LocalCopiedSQLiteImport044/LocalLegacyCopyVerifier.swift",
+    "app/apple/LocalCopiedSQLiteImport044/LocalCopiedSQLiteImporter.swift",
+    "app/apple/LocalCopiedSQLiteImport044/LocalCopiedStoreFormat.swift",
+    "app/apple/LocalSQLiteOrigin045/LocalSQLiteOrigin.swift",
+    "app/apple/LocalSQLiteOrigin045/LocalNativeStoreDispatcher.swift",
+    "app/apple/LocalSQLiteActivation046/LocalSQLiteOriginActivation.swift",
+    "app/apple/LocalSQLiteActivation046/LocalSQLiteActivationFiles.swift"
+  ],
+  "versions": {
+    "rule_identity": 1,
+    "backend_authority": 1,
+    "backend_operation_codec": 1,
+    "career_record_inner": 2,
+    "world_envelope": 1,
+    "sqlite_schema": 1,
+    "account_head_max": 3,
+    "account_claim_max": 2
+  },
+  "old_input_count": 116,
+  "old_swift_count": 112,
+  "nominal_final_input_count": 123,
+  "nominal_final_swift_count": 119,
+  "final_counts": "MEASURE actual explicit list, paths, hashes, resource sizes; do not force nominal count",
+  "generation_precondition": "Accepted046 commit integrated into SAME isolated actor; verify all accepted-source pins and clean ownership before generate/check; no WIP input or absent-file placeholder",
+  "protected_map": "Fresh DM freeze from actual actor. Accepted046 changes must be explicitly refreshed against git, not represented as old unchanged protection.",
+  "allowed_execution": "Production artifact generator and nonmutating check ONLY after accepted046, no engine/store/Keychain/claims/profile/pointer/import/deletion/tests/PHP execution",
+  "forbidden": "No selected project/build identity adoption, installed rule restamp, new factories/wrappers, source scanning at runtime, fabricated fingerprint, auto legacy conversion/archive deletion",
+  "preserve": "Archive prior generated pair/input/bootstrap/generator bytes and current payload528acff5 context before editing; no retrospective evidence rewrite"
+}
