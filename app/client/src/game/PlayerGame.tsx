@@ -53,7 +53,12 @@ import {
   orderSelectionPlayers,
   playersInFormationOrder,
 } from "./lineupSelection";
-import { continueLabel, type ContinueStep } from "./careerContinue";
+import {
+  continueLabel,
+  nextCareerStep,
+  selectedMatchPlayback,
+  type ContinueStep,
+} from "./careerContinue";
 import {
   currentTablePosition,
   defaultDivisionIndex,
@@ -2378,7 +2383,14 @@ export default function PlayerGame({
     try {
       await runLocalSnapshot((api, origin) =>
         target.kind === "general"
-          ? api.playLocalMatch!(origin, source.career.id, source.accountRevision, target.fixtureIndex, selection, playbackMode)
+          ? api.playLocalMatch!(
+              origin,
+              source.career.id,
+              source.accountRevision,
+              target.fixtureIndex,
+              selection,
+              selectedMatchPlayback(playbackMode, simulateNeutral),
+            )
           : target.kind === "first"
           ? api.playLocalFirstFriendly(
               origin,
@@ -2410,23 +2422,123 @@ export default function PlayerGame({
   const summerTraining = ["close-season", "preseason-weeks"].includes(
     living?.stage ?? "",
   );
-  const canPrepareLocalFriendly = localMatchTarget(snapshot, local ?? undefined) !== null;
-  const pendingJobApproaches=living?.job_search.approaches.filter((item)=>item.status === "pending").length ?? 0;
-  const continueStep: ContinueStep = snapshot?.capabilities.respondJobOffer
-    ? "job-offer"
-    : living?.manager.status === "unemployed" && snapshot?.capabilities.respondApproach && pendingJobApproaches>0
-      ? "job-approach"
-      : snapshot?.capabilities.advanceUnemployedWeek && local?.advanceLocalUnemployedWeek
-        ? "unemployed-week"
-    : snapshot?.capabilities.keepOffersOpen
-    ? "transfer-offers"
-    : snapshot?.continuation === "requiredChoices" || snapshot?.capabilities.renewExpiredPlayer || snapshot?.capabilities.signTrialist || snapshot?.capabilities.releaseTrialist
-      ? "routine-decisions"
-      : snapshot?.schemaVersion === 2 && snapshot.capabilities.advancePreseasonWeek && local?.advanceLocalPreseasonWeek
-        ? "preseason-week"
-      : canPrepareLocalFriendly
-        ? "next-match"
-        : "career";
+  const nextLocalMatchTarget = localMatchTarget(snapshot, local ?? undefined);
+  const canPrepareLocalFriendly = nextLocalMatchTarget !== null;
+  const pendingJobApproaches =
+    living?.job_search.approaches.filter((item) => item.status === "pending")
+      .length ?? 0;
+  const pendingRenewalDecisions =
+    economy?.squad_contracts.filter(
+      (player) => player.is_owned && player.age >= 18 && player.renewal.expired,
+    ).length ?? 0;
+  const pendingTrialistReviews =
+    living?.youth.trialists.filter(
+      (trialist) => trialist.review_pending === true,
+    ).length ?? 0;
+  const canReviewRenewals = Boolean(
+    snapshot &&
+      (snapshot.capabilities.renewExpiredPlayer ||
+        snapshot.capabilities.releaseExpiredPlayer) &&
+      local,
+  );
+  const canReviewTrialists = Boolean(
+    snapshot &&
+      (snapshot.capabilities.signTrialist ||
+        snapshot.capabilities.retainTrialist ||
+        snapshot.capabilities.releaseTrialist) &&
+      local,
+  );
+  const transferContractTalks =
+    economy?.finance.pending_bids.filter((bid) =>
+      bid.status === "contract_pending"
+        ? Boolean(
+            (snapshot?.capabilities.offerTransferContract &&
+              local?.offerLocalTransferContract) ||
+              (snapshot?.capabilities.cancelTransferContract &&
+                local?.cancelLocalTransferContract),
+          )
+        : bid.status === "contract_rejected"
+          ? Boolean(
+              (snapshot?.capabilities.reopenTransferContract &&
+                local?.reopenLocalTransferContract) ||
+                (snapshot?.capabilities.cancelTransferContract &&
+                  local?.cancelLocalTransferContract),
+            )
+          : false,
+    ).length ?? 0;
+  const freeAgentContractTalks =
+    economy?.finance.free_agent_negotiations.filter((talk) =>
+      talk.status === "contract_pending"
+        ? Boolean(
+            (snapshot?.capabilities.offerFreeAgentContract &&
+              local?.offerLocalFreeAgentContract) ||
+              (snapshot?.capabilities.cancelFreeAgentContract &&
+                local?.cancelLocalFreeAgentContract),
+          )
+        : talk.status === "contract_rejected"
+          ? Boolean(
+              (snapshot?.capabilities.reopenFreeAgentContract &&
+                local?.reopenLocalFreeAgentContract) ||
+                (snapshot?.capabilities.cancelFreeAgentContract &&
+                  local?.cancelLocalFreeAgentContract),
+            )
+          : false,
+    ).length ?? 0;
+  const continueStep: ContinueStep = nextCareerStep({
+    hasJobOffer: Boolean(
+      living?.job_search.offer &&
+        snapshot?.capabilities.respondJobOffer &&
+        local?.respondLocalJobOffer,
+    ),
+    hasJobApproach: Boolean(
+      living?.manager.status === "unemployed" &&
+        pendingJobApproaches > 0 &&
+        snapshot?.capabilities.respondApproach &&
+        local?.respondLocalApproach,
+    ),
+    canAdvanceUnemployedWeek: Boolean(
+      snapshot?.capabilities.advanceUnemployedWeek &&
+        local?.advanceLocalUnemployedWeek,
+    ),
+    pendingOffers: snapshot?.capabilities.keepOffersOpen && local ? 1 : 0,
+    pendingRenewals: canReviewRenewals ? pendingRenewalDecisions : 0,
+    pendingTrialistReviews: canReviewTrialists ? pendingTrialistReviews : 0,
+    pendingContracts: transferContractTalks + freeAgentContractTalks,
+    canAdvancePreseason: Boolean(
+      snapshot?.schemaVersion === 2 &&
+        snapshot.capabilities.advancePreseasonWeek &&
+        local?.advanceLocalPreseasonWeek,
+    ),
+    hasFixture: nextLocalMatchTarget !== null,
+  });
+  async function advancePreseasonWeek() {
+    const source = snapshotRef.current;
+    if (
+      !source ||
+      source.schemaVersion !== 2 ||
+      !source.capabilities.advancePreseasonWeek ||
+      !local?.advanceLocalPreseasonWeek ||
+      source.pendingAction ||
+      localBusyRef.current ||
+      localRefreshRequired.current ||
+      processingLivingCommand ||
+      processingEconomyCommand
+    ) {
+      unavailableLocalAction();
+      return;
+    }
+    const week = source.living.close_season_week + 1;
+    setStatus(`Advancing summer preseason training week ${week}…`);
+    const result = await runLocalSnapshot((api, origin) =>
+      api.advanceLocalPreseasonWeek!(
+        origin,
+        source.career.id,
+        source.accountRevision,
+      ),
+    );
+    if (result)
+      setStatus(`Summer preseason training week ${week} complete.`);
+  }
   function continueCareer() {
     if (matchInProgress) return;
     if (continueStep === "job-offer") return;
@@ -2452,10 +2564,13 @@ export default function PlayerGame({
       setStatus("Review renewals and academy decisions together.");
       return;
     }
+    if (continueStep === "contract-talks") {
+      setMarketSection("negotiations");
+      navigate("market");
+      return;
+    }
     if (continueStep === "preseason-week") {
-      const source = snapshotRef.current;
-      if (source?.schemaVersion === 2 && source.capabilities.advancePreseasonWeek && local?.advanceLocalPreseasonWeek)
-        void runLocalSnapshot((api, origin) => api.advanceLocalPreseasonWeek!(origin, source.career.id, source.accountRevision));
+      void advancePreseasonWeek();
       return;
     }
     if (continueStep === "next-match") {
@@ -2829,15 +2944,6 @@ export default function PlayerGame({
     ) ?? false;
   const seasonReviewDestination =
     report && matchCompletedSeason(report) ? "season-review" : "office";
-  const pendingRenewalDecisions =
-    economy?.squad_contracts.filter(
-      (player) => player.is_owned && player.age >= 18 && player.renewal.expired,
-    ).length ?? 0;
-  const pendingTrialistReviews =
-    living?.youth.trialists.filter(
-      (trialist) => trialist.review_pending === true,
-    ).length ?? 0;
-
   const managedClubPlayed =
     report !== null &&
     [report.home_club, report.away_club].includes(football.club.name);
@@ -6362,6 +6468,8 @@ function PreMatchBuildUp({
         <button disabled={processing} onClick={kickOff}>
           {processing
             ? "CONFIRMING TEAMS…"
+            : simulate
+              ? "CONTINUE → WATCH GAME"
             : instantResult
               ? "NEXT >> MATCH >>"
               : "NEXT >> LINE UPS >>"}

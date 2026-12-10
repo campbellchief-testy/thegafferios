@@ -15,31 +15,39 @@ export function nextCareerStep({
   pendingRenewals = 0,
   pendingTrialistReviews = 0,
   hasJobOffer,
-  pendingApproaches,
+  hasJobApproach,
+  canAdvanceUnemployedWeek = false,
   hasFixture,
-  unemployed = false,
-  closeSeason = false,
+  canAdvancePreseason = false,
 }: {
   pendingOffers: number;
   pendingContracts: number;
   pendingRenewals?: number;
   pendingTrialistReviews?: number;
   hasJobOffer: boolean;
-  pendingApproaches: number;
+  hasJobApproach: boolean;
+  canAdvanceUnemployedWeek?: boolean;
   hasFixture: boolean;
-  unemployed?: boolean;
-  closeSeason?: boolean;
+  canAdvancePreseason?: boolean;
 }): ContinueStep {
   if (hasJobOffer) return "job-offer";
-  if (unemployed && pendingApproaches > 0) return "job-approach";
-  if (unemployed) return "unemployed-week";
+  if (hasJobApproach) return "job-approach";
+  if (canAdvanceUnemployedWeek) return "unemployed-week";
   if (pendingOffers > 0) return "transfer-offers";
   if (pendingRenewals > 0 || pendingTrialistReviews > 0)
     return "routine-decisions";
   if (pendingContracts > 0) return "contract-talks";
-  if (closeSeason) return "preseason-week";
+  if (canAdvancePreseason) return "preseason-week";
   if (hasFixture) return "next-match";
   return "career";
+}
+
+export function selectedMatchPlayback(
+  selected: "full" | "critical-only" | "instant",
+  simulateNeutral: boolean,
+) {
+  if (simulateNeutral) return "instant";
+  return selected === "instant" ? "full" : selected;
 }
 
 export function continueLabel(
