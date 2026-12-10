@@ -20,9 +20,14 @@ internal final class LocalBackendAuthority {
     private let context:LocalBackendRuleContext
     private let operationLock=NSRecursiveLock()
     private var uncertainty:SQLiteUncertainAttempt?
+    private let deletionAttempt=LocalCareerDeletionAttemptState()
     private let clock:()->Date
     init(store:LocalSQLiteGameStore,catalogue:LocalCountryCatalogue,factory:LocalWorldFactory,context:LocalBackendRuleContext,clock:@escaping()->Date = {Date()}){self.store=store;self.catalogue=catalogue;self.factory=factory;self.context=context;self.clock=clock}
     private func requireCertain()throws {
+        guard deletionAttempt.value == nil else{throw LocalCareerDeletion.Failure.unresolvedAttempt}
+        try requireGameCertain()
+    }
+    private func requireGameCertain()throws {
         guard let attempt=uncertainty else{return}
         let capture=try store.captureCurrent()
         guard attempt.proves(capture)else{throw LocalBackendFailure.unavailable}
@@ -121,6 +126,7 @@ internal final class LocalBackendAuthority {
     func finishPending(authorize:()throws->Void)throws->LocalBackendReply {
         operationLock.lock();defer{operationLock.unlock()}
         try authorize()
+        guard deletionAttempt.value == nil else{throw LocalCareerDeletion.Failure.unresolvedAttempt}
         let capture=try store.captureCurrent()
         guard let command=capture.account.pending else {
             guard let attempt=uncertainty,case let .mutation(_,original,_,_)=attempt,attempt.proves(capture),let completed=try store.ownedBackendOperation(careerID:original.careerID,operationID:original.candidateKey)else{throw LocalBackendFailure.unavailable}
@@ -135,6 +141,22 @@ internal final class LocalBackendAuthority {
         let result=try LocalBackendComputation.compute(careerID:command.careerID,descriptor:descriptor,source:source?.record,current:source,match:active?.match,weekly:active?.weekly,factory:factory,catalogue:catalogue)
         let prepared=try store.preflightRecoveryBackend(capture:capture,result:result.record,outcome:result.outcome)
         return try publish(prepared,reserve:false,authorize:authorize)
+    }
+    /// Fixed deletion entrypoints share THIS owner, Store and lock with normal game operations.
+    func deleteCareer(careerID:String,expectedAccountRevision:Int64,authorize:()throws->Void)throws->LocalCareerDeletion.Result {
+        operationLock.lock();defer{operationLock.unlock()}
+        try authorize();try requireGameCertain()
+        return try LocalCareerDeletionAuthority.delete(store:store,attempt:deletionAttempt,careerID:careerID,expectedAccountRevision:expectedAccountRevision,authorize:authorize)
+    }
+    func finishDeletion(authorize:()throws->Void)throws->LocalCareerDeletion.Result {
+        operationLock.lock();defer{operationLock.unlock()}
+        try authorize();try requireGameCertain()
+        return try LocalCareerDeletionAuthority.finishPending(store:store,attempt:deletionAttempt,authorize:authorize)
+    }
+    /// Diagnostic read only; it neither clears uncertainties nor starts cleanup.
+    func pendingDeletion(authorize:()throws->Void)throws->LocalCareerDeletion.Receipt? {
+        operationLock.lock();defer{operationLock.unlock()}
+        return try LocalCareerDeletionAuthority.pendingCleanup(store:store,authorize:authorize)
     }
     func readMatchSummary(careerID:String,operationID:String,authorize:()throws->Void)throws->LocalJSONValue {
         operationLock.lock();defer{operationLock.unlock()}

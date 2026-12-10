@@ -16,13 +16,13 @@ enum SQLiteUncertainAttempt {
         case let .mutation(source,command,result,reference):
             guard observed.sameNamespace(as:source) else{return false}
             if observed.sameHead(as:source){return observed.account.pending==nil || (observed.account.pending==command && (observed.stagedRecord==nil || observed.stagedRecord==result))}
-            guard observed.account.balance==source.account.balance,observed.account.ledger==source.account.ledger else{return false}
+            guard observed.sameRetirementState(as:source),observed.account.balance==source.account.balance,observed.account.ledger==source.account.ledger else{return false}
             if observed.account.revision==command.reservedRevision{return observed.sameNamedState(as:source) && observed.account.pending==command && observed.account.careers==source.account.careers && observed.account.currentCareerID==source.account.currentCareerID && (observed.stagedRecord==nil || observed.stagedRecord==result)}
             guard observed.account.revision==command.reservedRevision+1,observed.account.pending==nil,observed.currentReference==reference,observed.currentRecord==result,observed.account.currentCareerID==command.careerID else{return false}
             if LocalBackendOperationCodec.isBackend(command.input) {
                 guard let descriptor=try? LocalBackendOperationCodec.descriptor(command.input)else{return false}
                 if case let .manualSave(name,savedAt)=descriptor.request {
-                    guard let expected=try? LocalNamedManualSaves.replacing(source.manualSlots,name:name,savedAt:savedAt,reference:reference),observed.headSchemaVersion == 2,observed.manualSlots == expected else{return false}
+                    guard let expected=try? LocalNamedManualSaves.replacing(source.manualSlots,name:name,savedAt:savedAt,reference:reference),observed.headSchemaVersion == max(source.headSchemaVersion,2),observed.manualSlots == expected else{return false}
                 }else if !observed.sameNamedState(as:source){return false}
             }else if !observed.sameNamedState(as:source){return false}
             return observed.account.careers==(source.account.careers.filter{$0.careerID != command.careerID}+[reference]).sorted{$0.careerID<$1.careerID}

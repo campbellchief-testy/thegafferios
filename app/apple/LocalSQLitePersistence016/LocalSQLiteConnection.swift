@@ -307,6 +307,29 @@ final class LocalSQLiteConnection {
             let value = SQLiteBlob(key: key, hash: hash, canonical: data); try validate(value); return value
         }
     }
+    /// Fixed exact native prefix only. No caller SQL, LIKE pattern or arbitrary key deletion surface.
+    private static func deletionPrefix(_ careerID:String)throws->String {
+        guard careerID.utf8.count == 36,UUID(uuidString:careerID)?.uuidString.lowercased() == careerID else{throw LocalSQLiteFailure.invalidInput}
+        return "career-"+careerID+"-"
+    }
+    func countCareerBlobs(careerID:String)throws->Int64 {
+        try locked {
+            let prefix=try Self.deletionPrefix(careerID)
+            let rows=try run("SELECT COUNT(*) FROM career_blobs WHERE substr(blob_key,1,44)=?",[.text(prefix)])
+            guard rows.count == 1,rows[0].count == 1,case let .integer(count)=rows[0][0],count>=0 else{throw LocalSQLiteFailure.corrupt}
+            return count
+        }
+    }
+    /// Requires the caller's actual immediate transaction; head rotation and this purge commit or roll back together.
+    @discardableResult func purgeCareerBlobs(careerID:String)throws->Int64 {
+        try locked {
+            try requireWrite();let prefix=try Self.deletionPrefix(careerID),before=try countCareerBlobs(careerID:careerID)
+            _=try run("DELETE FROM career_blobs WHERE substr(blob_key,1,44)=?",[.text(prefix)])
+            let removed=try integer("SELECT changes()")
+            guard removed == before,try countCareerBlobs(careerID:careerID) == 0 else{throw LocalSQLiteFailure.corrupt}
+            return removed
+        }
+    }
     private func validate(_ head: SQLiteHead) throws {
         guard head.revision > 0, head.revision <= 9_007_199_254_740_991, Self.hash(head.hash), !head.canonical.isEmpty, head.canonical.count <= LocalSQLiteSchema.headLimit else { throw LocalSQLiteFailure.invalidInput }
     }

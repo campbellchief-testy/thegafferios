@@ -3,7 +3,7 @@ import Darwin
 
 /// One locked capture. The binding is native-only, not a client revision substitute.
 struct SQLiteStoreCapture {
-    fileprivate init(account:LocalAccountSnapshot,currentReference:LocalCareerReference?,currentRecord:LocalCareerRecord?,stagedRecord:LocalCareerRecord?,draftScope:String,accountKey:String,genesisID:String,headHash:String,headSchemaVersion:Int64,manualSlots:[LocalNamedManualSlot]) { self.headSchemaVersion=headSchemaVersion;self.manualSlots=manualSlots;self.account=account;self.currentReference=currentReference;self.currentRecord=currentRecord;self.stagedRecord=stagedRecord;self.draftScope=draftScope;self.accountKey=accountKey;self.genesisID=genesisID;self.headHash=headHash }
+    fileprivate init(account:LocalAccountSnapshot,currentReference:LocalCareerReference?,currentRecord:LocalCareerRecord?,stagedRecord:LocalCareerRecord?,draftScope:String,accountKey:String,genesisID:String,headHash:String,headSchemaVersion:Int64,manualSlots:[LocalNamedManualSlot],retiredCareers:[String:LocalCareerDeletion.Receipt],pendingCleanup:String?) { self.retiredCareers=retiredCareers;self.pendingCleanup=pendingCleanup; self.headSchemaVersion=headSchemaVersion;self.manualSlots=manualSlots;self.account=account;self.currentReference=currentReference;self.currentRecord=currentRecord;self.stagedRecord=stagedRecord;self.draftScope=draftScope;self.accountKey=accountKey;self.genesisID=genesisID;self.headHash=headHash }
 
     let account: LocalAccountSnapshot
     let currentReference: LocalCareerReference?
@@ -12,7 +12,10 @@ struct SQLiteStoreCapture {
     let draftScope: String
     let headSchemaVersion:Int64
     let manualSlots:[LocalNamedManualSlot]
-    func sameNamedState(as other:SQLiteStoreCapture)->Bool {headSchemaVersion == other.headSchemaVersion && manualSlots == other.manualSlots}
+    let retiredCareers:[String:LocalCareerDeletion.Receipt]
+    let pendingCleanup:String?
+    func sameRetirementState(as other:SQLiteStoreCapture)->Bool {retiredCareers == other.retiredCareers && pendingCleanup == other.pendingCleanup}
+    func sameNamedState(as other:SQLiteStoreCapture)->Bool {headSchemaVersion == other.headSchemaVersion && manualSlots == other.manualSlots && sameRetirementState(as:other)}
     fileprivate let accountKey: String, genesisID: String, headHash: String
     func sameHead(as other:SQLiteStoreCapture) -> Bool { accountKey == other.accountKey && genesisID == other.genesisID && headHash == other.headHash && account.revision == other.account.revision }
     func sameNamespace(as other:SQLiteStoreCapture) -> Bool { accountKey == other.accountKey && genesisID == other.genesisID }
@@ -54,6 +57,25 @@ struct SQLiteOwnedBackendOperation {
     var genesisID:String{capture.genesisID}
     var publishedAccountRevision:Int64{command.reservedRevision+1}
     var observedAccountRevision:Int64{capture.account.revision}
+}
+
+/// Store-only proof of the exact two future heads, not a caller-supplied deleted/owned flag.
+struct SQLitePreparedDeletion {
+    fileprivate init(source:SQLiteStoreCapture,receipt:LocalCareerDeletion.Receipt,logicalHead:SQLiteAccountHead,logicalBytes:Data,completeHead:SQLiteAccountHead,completeBytes:Data){self.source=source;self.receipt=receipt;self.logicalHead=logicalHead;self.logicalBytes=logicalBytes;self.completeHead=completeHead;self.completeBytes=completeBytes}
+    fileprivate let source:SQLiteStoreCapture
+    let receipt:LocalCareerDeletion.Receipt
+    fileprivate let logicalHead:SQLiteAccountHead,completeHead:SQLiteAccountHead
+    fileprivate let logicalBytes:Data,completeBytes:Data
+    fileprivate func matchesLogical(_ observed:SQLiteStoreCapture)->Bool {
+        observed.sameNamespace(as:source) && observed.account.revision == receipt.removedRevision && observed.headHash == GameDataBundle.hash(logicalBytes)
+    }
+    fileprivate func provesCompletedReceipt(_ observed:SQLiteStoreCapture)->Bool {
+        guard observed.sameNamespace(as:source),observed.account.revision>=receipt.cleanupRevision,let completed=try? receipt.completed(),observed.retiredCareers[receipt.careerID] == completed,
+              observed.account.careers.allSatisfy({$0.careerID != receipt.careerID}),observed.account.currentCareerID != receipt.careerID,!observed.manualSlots.contains(where:{$0.reference.careerID == receipt.careerID}),observed.account.ledger.starts(with:source.account.ledger)else{return false}
+        // A matching durable ORIGINAL receipt is causal evidence; merely a later head/read is not.
+        for(id,old)in source.retiredCareers{guard observed.retiredCareers[id] == old else{return false}}
+        return true
+    }
 }
 
 struct SQLitePreparedLoad {
@@ -102,7 +124,7 @@ final class LocalSQLiteGameStore {
             let state = try ready(); try admit(state.head,expected:expectedRevision)
             guard !LocalBackendOperationCodec.isBackend(input) else{throw LocalBackendFailure.unavailable}
             let source: LocalCareerReference?
-            if action == .createCareer { guard state.head.careers[careerID] == nil else { throw LocalStoreFailure.invalidInput }; source = nil }
+            if action == .createCareer { guard state.head.retiredCareers[careerID] == nil else{throw LocalCareerDeletion.Failure.conflict};guard state.head.careers[careerID] == nil else { throw LocalStoreFailure.invalidInput }; source = nil }
             else { guard state.head.current == careerID, let ref = state.head.careers[careerID] else { throw LocalStoreFailure.unknownCareer }; _ = try read(ref,genesis:state.head.genesisID); source = ref;try refuseLegacyTarget(ref) }
             guard state.head.revision <= LocalStoreCodec.maximumRevision-2 else { throw LocalStoreFailure.revisionExhausted }
             let p = try LocalPendingCommand(accountKey:accountKey,careerID:careerID,action:action,input:input,source:source,reservedRevision:state.head.revision+1)
@@ -168,7 +190,7 @@ final class LocalSQLiteGameStore {
             guard !LocalBackendOperationCodec.isBackend(input)else{throw LocalBackendFailure.unavailable}
             guard result.careerID == careerID, state.head.revision <= LocalStoreCodec.maximumRevision-2 else { throw LocalStoreFailure.invalidInput }
             let source: LocalCareerReference?
-            if action == .createCareer { guard state.head.careers[careerID] == nil else { throw LocalStoreFailure.invalidInput }; source = nil }
+            if action == .createCareer { guard state.head.retiredCareers[careerID] == nil else{throw LocalCareerDeletion.Failure.conflict};guard state.head.careers[careerID] == nil else { throw LocalStoreFailure.invalidInput }; source = nil }
             else { guard state.head.current == careerID, let ref = state.head.careers[careerID] else { throw LocalStoreFailure.unknownCareer };try refuseLegacyTarget(ref); source = ref }
             let command = try LocalPendingCommand(accountKey:accountKey,careerID:careerID,action:action,input:input,source:source,reservedRevision:state.head.revision+1)
             var reserved = state.head; reserved.pending = command
@@ -183,6 +205,7 @@ final class LocalSQLiteGameStore {
     func preflightRecovery(capture: SQLiteStoreCapture, result: LocalCareerRecord) throws -> SQLitePreparedCommit {
         try locked {
             let state = try ready(); try match(capture,state:state)
+            guard state.head.pendingCleanup == nil else{throw LocalCareerDeletion.Failure.cleanupPending}
             guard let command = state.head.pending else { throw LocalStoreFailure.pendingCommand };try refuseLegacy(command)
             let data = try preflightCompletion(result,command:command,state:state)
             if let existing = try blob(command.candidateKey) { guard existing == data else { throw LocalStoreFailure.corrupt } }
@@ -238,7 +261,7 @@ final class LocalSQLiteGameStore {
         let record = try ref.map{try read($0,genesis:state.head.genesisID)}
         let staged: LocalCareerRecord?
         if let p = state.head.pending, let data = try blob(p.candidateKey) { staged = try decodeCandidate(data,command:p,genesis:state.head.genesisID) } else { staged = nil }
-        return SQLiteStoreCapture(account:state.head.snapshot,currentReference:ref,currentRecord:record,stagedRecord:staged,draftScope:GameDataBundle.hash(Data(("local-ui-drafts:v1|"+state.head.genesisID).utf8)),accountKey:accountKey,genesisID:state.head.genesisID,headHash:state.hash,headSchemaVersion:state.head.schemaVersion,manualSlots:state.head.manualSlots)
+        return SQLiteStoreCapture(account:state.head.snapshot,currentReference:ref,currentRecord:record,stagedRecord:staged,draftScope:GameDataBundle.hash(Data(("local-ui-drafts:v1|"+state.head.genesisID).utf8)),accountKey:accountKey,genesisID:state.head.genesisID,headHash:state.hash,headSchemaVersion:state.head.schemaVersion,manualSlots:state.head.manualSlots,retiredCareers:state.head.retiredCareers,pendingCleanup:state.head.pendingCleanup)
     }
     private func match(_ capture: SQLiteStoreCapture, state: State) throws {
         guard capture.accountKey == accountKey, capture.genesisID == state.head.genesisID, capture.headHash == state.hash, capture.account.revision == state.head.revision else { throw LocalStoreFailure.staleRevision }
@@ -326,7 +349,7 @@ final class LocalSQLiteGameStore {
                   let prior=actual.predecessor,prior.hash==old.headHash else{throw LocalStoreFailure.corrupt}
             let previous=try LocalSQLiteHeadCodec.decode(prior)
             guard previous.accountKey==accountKey,previous.genesisID==old.genesisID,previous.revision==old.revision else{throw LocalStoreFailure.corrupt}
-            try validateTransition(previous,next:head)
+            try validateTransition(previous,next:head,requirePurgedCleanup:true)
         }
         recordOpening?(SQLiteOpeningWitness(accountKey:accountKey,genesisID:head.genesisID,headHash:hash,revision:head.revision))
         let confirmed=confirmedDurableHead.map{$0.genesis==head.genesisID && $0.revision==head.revision && $0.hash==hash} ?? false
@@ -343,7 +366,7 @@ final class LocalSQLiteGameStore {
                     guard let prior=try db.head(.predecessor),prior.hash==old.headHash else{throw LocalStoreFailure.corrupt}
                     let previous=try LocalSQLiteHeadCodec.decode(prior)
                     guard previous.accountKey==accountKey,previous.genesisID==old.genesisID,previous.revision==old.revision else{throw LocalStoreFailure.corrupt}
-                    try validateTransition(previous,next:head)
+                    try validateTransition(previous,next:head,requirePurgedCleanup:true)
                 }
                 try db.synchronizeRecoveryHead(expected:current)
             }
@@ -364,13 +387,22 @@ final class LocalSQLiteGameStore {
         }
     }
     private func following(_ revision: Int64) throws -> Int64 { guard revision < LocalStoreCodec.maximumRevision else { throw LocalStoreFailure.revisionExhausted }; return revision+1 }
-    private func commit(_ changed:SQLiteAccountHead,after state:State) throws -> SQLiteAccountHead {
+    private func commit(_ changed:SQLiteAccountHead,after state:State,purgeCareerID:String?=nil) throws -> SQLiteAccountHead {
         let encoded=try successor(changed,after:state),next=encoded.head,data=encoded.bytes,db=try database()
+        // No private caller may publish cleanup-complete through the ordinary nonpurging commit path.
+        if let id=state.head.pendingCleanup{guard purgeCareerID == id else{throw LocalStoreFailure.corrupt}}
+        else{guard purgeCareerID == nil else{throw LocalStoreFailure.corrupt}}
         try fault(.beforeHeadTransaction)
         try db.withImmediateTransaction {
             try validateMetadata(db.metadata(),genesis:state.head.genesisID)
             _ = try db.isLogicallyEmptyAndForeignKeysValid()
             try db.advanceHead(expectedRevision:state.head.revision,expectedHash:state.hash,expectedCanonical:state.bytes,next:SQLiteHead(role:.current,revision:next.revision,hash:GameDataBundle.hash(data),canonical:data))
+            if let id=purgeCareerID {
+                guard state.head.pendingCleanup == id,let receipt=next.retiredCareers[id],!receipt.cleanupPending,next.pendingCleanup == nil else{throw LocalStoreFailure.corrupt}
+                guard let prior=try db.head(.predecessor),let current=try db.head(.current)else{throw LocalStoreFailure.corrupt}
+                try noDeletedReferences(LocalSQLiteHeadCodec.decode(prior),careerID:id);try noDeletedReferences(LocalSQLiteHeadCodec.decode(current),careerID:id)
+                _=try db.purgeCareerBlobs(careerID:id)
+            }
             try fault(.headWriteArmed)
         }
         confirmedDurableHead=(next.genesisID,next.revision,GameDataBundle.hash(data))
@@ -383,14 +415,16 @@ final class LocalSQLiteGameStore {
         _ = try SQLiteAccountHead(json:next.json); try validateTransition(state.head,next:next,candidateData:candidateData)
         return (next,try LocalStoreCodec.wrap(next.json))
     }
-    private func validateTransition(_ old: SQLiteAccountHead, next: SQLiteAccountHead, candidateData: Data? = nil) throws {
+    private func validateTransition(_ old: SQLiteAccountHead, next: SQLiteAccountHead, candidateData: Data? = nil,requirePurgedCleanup:Bool=false) throws {
         guard old.accountKey == next.accountKey, old.genesisID == next.genesisID, next.revision == old.revision+1 else { throw LocalStoreFailure.corrupt }
         try validateNamedSlots(next,candidateData:candidateData)
+        if try deletionTransition(old,next:next,requirePurged:requirePurgedCleanup){return}
+        guard old.retiredCareers == next.retiredCareers,old.pendingCleanup == nil,next.pendingCleanup == nil else{throw LocalStoreFailure.corrupt}
         if old.pending == nil, let pending = next.pending {
             guard old.schemaVersion == next.schemaVersion,old.manualSlots == next.manualSlots else{throw LocalStoreFailure.corrupt}
             if LocalBackendOperationCodec.isBackend(pending.input){_=try LocalBackendOperationCodec.descriptor(pending.input)}else{try refuseLegacy(pending)}
             guard next.balance == old.balance, next.ledger == old.ledger, next.careers == old.careers, next.current == old.current,
-                  pending.action == .createCareer ? old.careers[pending.careerID] == nil : (old.current == pending.careerID && pending.source == old.careers[pending.careerID]) else { throw LocalStoreFailure.corrupt }
+                  pending.action == .createCareer ? (old.careers[pending.careerID] == nil && old.retiredCareers[pending.careerID] == nil) : (old.current == pending.careerID && pending.source == old.careers[pending.careerID]) else { throw LocalStoreFailure.corrupt }
         } else if let pending = old.pending, next.pending == nil {
             guard next.balance == old.balance, next.ledger == old.ledger, next.current == pending.careerID,
                   let ref = next.careers[pending.careerID], ref.revision == pending.reservedRevision else { throw LocalStoreFailure.corrupt }
@@ -412,8 +446,106 @@ final class LocalSQLiteGameStore {
             guard next.ledger.last == expected else { throw LocalStoreFailure.corrupt }; _ = try read(old.careers[current]!,genesis:old.genesisID)
         } else { throw LocalStoreFailure.corrupt }
     }
-    private func admit(_ head: SQLiteAccountHead, expected: Int64) throws { guard head.pending == nil else { throw LocalStoreFailure.pendingCommand }; guard head.revision == expected else { throw LocalStoreFailure.staleRevision } }
-    private func require(_ p: LocalPendingCommand, state: SQLiteAccountHead) throws { guard state.pending == p, p.accountKey == accountKey, p.reservedRevision == state.revision else { throw LocalStoreFailure.staleRevision } }
+    private func admit(_ head: SQLiteAccountHead, expected: Int64) throws { guard head.pendingCleanup == nil else{throw LocalCareerDeletion.Failure.cleanupPending};guard head.pending == nil else { throw LocalStoreFailure.pendingCommand }; guard head.revision == expected else { throw LocalStoreFailure.staleRevision } }
+    private func require(_ p: LocalPendingCommand, state: SQLiteAccountHead) throws { guard state.pendingCleanup == nil else{throw LocalCareerDeletion.Failure.cleanupPending};guard state.pending == p, p.accountKey == accountKey, p.reservedRevision == state.revision else { throw LocalStoreFailure.staleRevision } }
+    func preflightDeletion(capture:SQLiteStoreCapture,careerID:String)throws->SQLitePreparedDeletion {
+        try locked {try coherent {state in
+            try match(capture,state:state);try admit(state.head,expected:capture.account.revision)
+            guard state.head.retiredCareers[careerID] == nil else{throw LocalCareerDeletion.Failure.conflict}
+            return try deletionPreparation(state:state,careerID:careerID)
+        }}
+    }
+    /// Reconstruct only the actual outstanding original deletion, never a replacement target or source.
+    func preflightPendingDeletion(capture:SQLiteStoreCapture)throws->SQLitePreparedDeletion {
+        try locked {try coherent {state in
+            try match(capture,state:state)
+            guard state.head.pending == nil,let id=state.head.pendingCleanup,let receipt=state.head.retiredCareers[id],receipt.cleanupPending,
+                  let row=try database().head(.predecessor),row.revision == receipt.expectedRevision,row.hash == state.head.previousHash else{throw LocalCareerDeletion.Failure.unresolvedAttempt}
+            let previous=try LocalSQLiteHeadCodec.decode(row)
+            try validateTransition(previous,next:state.head)
+            let original=State(head:previous,hash:row.hash,claim:state.claim,bytes:row.canonical)
+            let prepared=try deletionPreparation(state:original,careerID:id)
+            guard prepared.logicalBytes == state.bytes else{throw LocalStoreFailure.corrupt};return prepared
+        }}
+    }
+    func beginDeletion(_ prepared:SQLitePreparedDeletion,authorize:()throws->Void)throws {
+        try locked {
+            let state=try ready(),observed=try capture(state)
+            if prepared.matchesLogical(observed) || prepared.provesCompletedReceipt(observed){try authorize();return}
+            guard observed.sameHead(as:prepared.source)else{throw LocalCareerDeletion.Failure.unresolvedAttempt}
+            try admit(state.head,expected:prepared.receipt.expectedRevision)
+            guard try successor(prepared.logicalHead,after:state).bytes == prepared.logicalBytes else{throw LocalStoreFailure.corrupt}
+            try authorize();_=try commit(prepared.logicalHead,after:state)
+            // Commit returned and its witness was updated; this is still only logical deletion.
+            guard prepared.matchesLogical(try capture(ready()))else{throw LocalCareerDeletion.Failure.unresolvedAttempt}
+        }
+    }
+    func finishDeletion(_ prepared:SQLitePreparedDeletion,authorize:()throws->Void)throws->LocalCareerDeletion.Result {
+        try locked {
+            // ready() repairs/verifies the FIRST head witness before any row can be purged.
+            let state=try ready(),observed=try capture(state)
+            if prepared.provesCompletedReceipt(observed){return try completedDeletion(state:state,receipt:prepared.receipt.completed(),already:true,authorize:authorize)}
+            guard prepared.matchesLogical(observed),state.head.pending == nil,state.head.pendingCleanup == prepared.receipt.careerID,
+                  try successor(prepared.completeHead,after:state).bytes == prepared.completeBytes else{throw LocalCareerDeletion.Failure.unresolvedAttempt}
+            try authorize();_=try commit(prepared.completeHead,after:state,purgeCareerID:prepared.receipt.careerID)
+            let completed=try ready()
+            guard prepared.provesCompletedReceipt(try capture(completed))else{throw LocalCareerDeletion.Failure.unresolvedAttempt}
+            return try completedDeletion(state:completed,receipt:prepared.receipt.completed(),already:false,authorize:authorize)
+        }
+    }
+    func readCompletedDeletion(capture:SQLiteStoreCapture,careerID:String,expectedRevision:Int64,authorize:()throws->Void)throws->LocalCareerDeletion.Result {
+        try locked {try coherent {state in
+            try match(capture,state:state)
+            guard let receipt=state.head.retiredCareers[careerID],receipt.expectedRevision == expectedRevision else{throw LocalCareerDeletion.Failure.conflict}
+            return try completedDeletion(state:state,receipt:receipt,already:true,authorize:authorize)
+        }}
+    }
+    private func completedDeletion(state:State,receipt:LocalCareerDeletion.Receipt,already:Bool,authorize:()throws->Void)throws->LocalCareerDeletion.Result {
+        guard !receipt.cleanupPending,state.head.retiredCareers[receipt.careerID] == receipt,state.head.revision>=receipt.cleanupRevision else{throw LocalCareerDeletion.Failure.cleanupPending}
+        try noDeletedReferences(state.head,careerID:receipt.careerID)
+        guard try database().countCareerBlobs(careerID:receipt.careerID) == 0 else{throw LocalStoreFailure.corrupt}
+        try authorize();return LocalCareerDeletion.Result(receipt:receipt,observedAccountRevision:state.head.revision,alreadyCompleted:already)
+    }
+    private func deletionPreparation(state:State,careerID:String)throws->SQLitePreparedDeletion {
+        guard state.head.pending == nil,state.head.pendingCleanup == nil,state.head.retiredCareers[careerID] == nil,let ref=state.head.careers[careerID]else{throw LocalStoreFailure.unknownCareer}
+        _=try read(ref,genesis:state.head.genesisID);try validateNamedSlots(state.head)
+        let receipt=try LocalCareerDeletion.Receipt(careerID:careerID,expectedRevision:state.head.revision,cleanupPending:true)
+        var removal=state.head;removal.schemaVersion=3;removal.careers.removeValue(forKey:careerID);removal.manualSlots.removeAll{$0.reference.careerID == careerID}
+        if removal.current == careerID{removal.current=nil}
+        removal.retiredCareers[careerID]=receipt;removal.pendingCleanup=careerID
+        let logical=try successor(removal,after:state)
+        let logicalState=State(head:logical.head,hash:GameDataBundle.hash(logical.bytes),claim:state.claim,bytes:logical.bytes)
+        var cleanup=logical.head;cleanup.retiredCareers[careerID]=try receipt.completed();cleanup.pendingCleanup=nil
+        let complete=try successor(cleanup,after:logicalState)
+        return SQLitePreparedDeletion(source:try capture(state),receipt:receipt,logicalHead:logical.head,logicalBytes:logical.bytes,completeHead:complete.head,completeBytes:complete.bytes)
+    }
+    /// Head transitions are exact value effects; cleanup validation never needs already-purged target worlds.
+    private func deletionTransition(_ old:SQLiteAccountHead,next:SQLiteAccountHead,requirePurged:Bool)throws->Bool {
+        if let id=old.pendingCleanup {
+            guard let receipt=old.retiredCareers[id],receipt.cleanupPending,old.pending == nil,next.pending == nil,next.revision == receipt.cleanupRevision else{throw LocalStoreFailure.corrupt}
+            var expected=old;expected.retiredCareers[id]=try receipt.completed();expected.pendingCleanup=nil
+            expected.revision=next.revision;expected.previousRevision=old.revision;expected.previousHash=next.previousHash
+            guard expected.json == next.json else{throw LocalStoreFailure.corrupt}
+            try noDeletedReferences(old,careerID:id);try noDeletedReferences(next,careerID:id)
+            if requirePurged{guard try database().countCareerBlobs(careerID:id) == 0 else{throw LocalStoreFailure.corrupt}}
+            return true
+        }
+        if let id=next.pendingCleanup {
+            guard old.pending == nil,next.pending == nil,old.retiredCareers[id] == nil,let ref=old.careers[id],let receipt=next.retiredCareers[id],receipt.cleanupPending,receipt.expectedRevision == old.revision,receipt.removedRevision == next.revision else{throw LocalStoreFailure.corrupt}
+            _=try read(ref,genesis:old.genesisID);try validateNamedSlots(old)
+            var expected=old;expected.schemaVersion=3;expected.careers.removeValue(forKey:id);expected.manualSlots.removeAll{$0.reference.careerID == id}
+            if expected.current == id{expected.current=nil}
+            expected.retiredCareers[id]=receipt;expected.pendingCleanup=id
+            expected.revision=next.revision;expected.previousRevision=old.revision;expected.previousHash=next.previousHash
+            guard expected.json == next.json else{throw LocalStoreFailure.corrupt}
+            try noDeletedReferences(next,careerID:id);return true
+        }
+        return false
+    }
+    private func noDeletedReferences(_ head:SQLiteAccountHead,careerID:String)throws {
+        guard head.careers[careerID] == nil,head.current != careerID,!head.careers.values.contains(where:{$0.careerID == careerID}),!head.manualSlots.contains(where:{$0.reference.careerID == careerID}),head.pending?.careerID != careerID,head.pending?.source?.careerID != careerID else{throw LocalStoreFailure.corrupt}
+    }
+
     // Backend-only admission; the legacy encoder remains schema1 and is never used here.
     func preflightBackend(capture:SQLiteStoreCapture,descriptor:LocalBackendDescriptor,result:LocalCareerRecord,outcome:LocalBackendOutcome)throws->SQLitePreparedCommit {
         try locked {
@@ -433,6 +565,7 @@ final class LocalSQLiteGameStore {
     func preflightRecoveryBackend(capture:SQLiteStoreCapture,result:LocalCareerRecord,outcome:LocalBackendOutcome)throws->SQLitePreparedCommit {
         try locked {
             let state=try ready();try match(capture,state:state)
+            guard state.head.pendingCleanup == nil else{throw LocalCareerDeletion.Failure.cleanupPending}
             guard let command=state.head.pending,LocalBackendOperationCodec.isBackend(command.input)else{throw LocalBackendFailure.unavailable}
             let bytes=try preflightBackendCompletion(result,command:command,outcome:outcome,state:state)
             if let existing=try blob(command.candidateKey){guard existing == bytes else{throw LocalStoreFailure.corrupt}}
@@ -625,7 +758,7 @@ final class LocalSQLiteGameStore {
         var completed=head;completed.pending=nil;completed.current=command.careerID;completed.careers[command.careerID]=reference
         if LocalBackendOperationCodec.isBackend(command.input),case let .manualSave(name,savedAt)=try LocalBackendOperationCodec.descriptor(command.input).request {
             completed.manualSlots=try LocalNamedManualSaves.replacing(head.manualSlots,name:name,savedAt:savedAt,reference:reference)
-            completed.schemaVersion=2
+            completed.schemaVersion=max(head.schemaVersion,2)
         }
         return completed
     }
