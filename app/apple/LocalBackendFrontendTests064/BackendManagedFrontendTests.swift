@@ -53,6 +53,11 @@ import Darwin
         try T.reject("native-only selection flags prohibited"){_=try request("playLocalMatch",malformed)}
         var renewal=base;renewal["selectionKey"] = .integer(0);renewal["weeklyWageMinorUnits"] = .integer(100);renewal["signingFeeMinorUnits"] = .integer(0);renewal["years"] = .integer(6)
         try T.reject("renewal years closed range"){_=try request("renewLocalExpiredPlayer",renewal)}
+        var named=base;named["slotName"] = .string("Before cup final")
+        try check((try request("saveLocalNamedSlot",named)).action == "saveLocalNamedSlot","closed named-save action accepted in v2")
+        try T.reject("version1 cannot unlock named saves"){_=try request("saveLocalNamedSlot",named,version:1)}
+        named["slotName"] = .string(String(repeating:"⚽️",count:41))
+        try T.reject("named save scalar limit"){_=try request("saveLocalNamedSlot",named)}
         cases.append("strict request and neutral structural versus managed selection")
     }
     static func flow(_ assets:T.Assets)async throws {
@@ -66,7 +71,15 @@ import Darwin
         let source=try h.store.captureCurrent(),ledger=source.account.ledger
         try check(LocalContinuationRules.offerKeys(source.currentRecord!.world).isEmpty && source.account.ledger==opening.account.ledger && source.account.balance==opening.account.balance && source.currentRecord!.world.state["calendar"]==opening.currentRecord!.world.state["calendar"],"actual opening flag review removes queue without clocks/credits")
         cases.append("actual opening offer queue and explicit controller review before first match")
+        var namedFields=try args(h);namedFields["slotName"] = .string("Before first match")
+        let namedReply=await c.execute(try request("saveLocalNamedSlot",namedFields),origin:origin)
+        _=try value(namedReply,"snapshot")
         let library=await c.execute(try request("localLibrary",bootstrap:true),origin:origin);record("current-library",library)
+        let libraryValue=try value(library,"library")
+        try check(libraryValue["capabilities"]?["namedSaveSlots"] == .bool(true) && libraryValue["capabilities"]?["deleteCareer"] == .bool(true) && libraryValue["careers"]?.array?.first?["namedSaveSlots"]?.array?.first?["name"] == .string("Before first match"),"named save metadata and retirement capabilities projected from native capture")
+        namedFields=try args(h);namedFields["slotName"] = .string("Before cup final")
+        let secondNamed=await c.execute(try request("saveLocalNamedSlot",namedFields),origin:origin);record("named-saved",secondNamed)
+        _=try value(secondNamed,"snapshot")
         let office=await c.execute(try request("resumeLocalCareer"),origin:origin);record("office",office)
         let officeValue=try value(office,"snapshot")
         try check(officeValue["schemaVersion"] == .integer(2) && officeValue["capabilities"]?.object?.count==17,"actual schema2/cap17")
@@ -126,6 +139,11 @@ import Darwin
         let finished=await c.execute(try request("finishLocalPendingAction",["expectedAccountRevision":.integer(1)]),origin:origin);record("original-finished",finished)
         _=try value(finished,"snapshot");try check(!h.authority.hasUnresolvedFrontendOperation && h.store.library().ledger==ledger,"explicit original Finish ignores replacement echoed revision")
         cases.append("controller unknown read-debt and original-only Finish")
+        let retired=await c.execute(try request("deleteLocalCareer",args(h)),origin:origin)
+        record("retired-library",retired)
+        let retiredLibrary=try value(retired,"library")
+        try check(retired.committed && retiredLibrary["careers"] == .array([]) && retiredLibrary["capabilities"]?["deleteCareer"] == .bool(false),"typed retirement returns archive-safe empty Save Room")
+        cases.append("named manual save metadata and typed career retirement")
         let finalEvidence=try h.evidence();c.invalidate()
         let stale=await c.execute(try request("resumeLocalCareer"),origin:origin);try failure(stale,"contextInvalid","contextInvalid")
         try check(h.evidence()==finalEvidence,"invalid document cannot install a new view or write")

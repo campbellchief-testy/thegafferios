@@ -14,6 +14,7 @@ import {
   type LocalCompact,
   type LocalWeekly,
   type LocalSelection,
+  type CareerID,
 } from "../platform/localGamePlatform";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type {
@@ -1154,6 +1155,7 @@ export default function PlayerGame({
     ? "Working on your local career… Please wait."
     : status;
   const [careerName, setCareerName] = useState("");
+  const [namedSaveName, setNamedSaveName] = useState("");
   const [careerSetup, setCareerSetup] = useState<LocalSetup | null>(null);
   const [careerStartMode, setCareerStartMode] = useState<
     "quick" | "choose" | null
@@ -1783,6 +1785,50 @@ export default function PlayerGame({
       api.saveLocalCareer(origin, item.id, source.accountRevision),
     );
   }
+  function namedSaves(id: CareerID) {
+    return library?.schemaVersion === 2
+      ? library.careers.find((item) => item.id === id)?.namedSaveSlots ?? []
+      : [];
+  }
+  async function namedSave(item: Career) {
+    const source = snapshotRef.current ?? libraryRef.current;
+    if (
+      !source?.capabilities.namedSaveSlots ||
+      !local?.saveLocalNamedSlot ||
+      (snapshotRef.current?.career.id ?? libraryRef.current?.currentCareerID) !== item.id
+    )
+      return;
+    const name = namedSaveName;
+    const saved = await runLocalSnapshot((api, origin) =>
+      api.saveLocalNamedSlot!(origin, item.id, source.accountRevision, name),
+    );
+    if (saved) setNamedSaveName("");
+  }
+  async function retireCareer(item: Career) {
+    const source = libraryRef.current;
+    if (!source?.capabilities.deleteCareer || !local?.deleteLocalCareer || localBusyRef.current)
+      return;
+    if (!window.confirm(`Retire ${item.name}? This permanently removes its local career data. Retained imported archives are never removed.`))
+      return;
+    const generation = careerViewGeneration.current;
+    localBusyRef.current = true;
+    setLocalBusy(true);
+    try {
+      const result = await local.deleteLocalCareer(
+        localOrigin(source),
+        item.id,
+        source.accountRevision,
+      );
+      if (mounted.current && generation === careerViewGeneration.current)
+        applyLocalLibrary(result);
+    } catch (error) {
+      if (mounted.current && generation === careerViewGeneration.current)
+        showLocalFailure(error);
+    } finally {
+      localBusyRef.current = false;
+      if (mounted.current) setLocalBusy(false);
+    }
+  }
   async function returnToSaveRoom() {
     careerViewGeneration.current += 1;
     try {
@@ -1831,10 +1877,22 @@ export default function PlayerGame({
   }
   async function finishLocalPending() {
     const source = snapshotRef.current ?? libraryRef.current;
-    if (!source?.pendingAction?.canFinish) return;
-    await runLocalSnapshot((api, origin) =>
-      api.finishLocalPendingAction(origin, source.accountRevision),
-    );
+    if (!local || !source?.pendingAction?.canFinish || localBusyRef.current) return;
+    localBusyRef.current = true;
+    setLocalBusy(true);
+    try {
+      const result = await local.finishLocalPendingAction(
+        localOrigin(source),
+        source.accountRevision,
+      );
+      if ("career" in result) applyLocalSnapshot(result);
+      else applyLocalLibrary(result);
+    } catch (error) {
+      showLocalFailure(error);
+    } finally {
+      localBusyRef.current = false;
+      if (mounted.current) setLocalBusy(false);
+    }
   }
   function unavailableLocalAction() {
     setStatus("This instruction is unavailable in the current local game.");
@@ -2411,10 +2469,15 @@ export default function PlayerGame({
                     </dd>
                   </div>
                 </dl>
-                <p>
-                  Current-save storage · named slots and deletion are
-                  unavailable.
-                </p>
+                <p>Current save plus up to five named manual saves.</p>
+                {namedSaves(item.id).length > 0 && (
+                  <ul aria-label="Named manual saves">
+                    {namedSaves(item.id).map((slot) => (
+                      <li key={slot.name}>{slot.name} · {slot.savedAt}</li>
+                    ))}
+                  </ul>
+                )}
+                <p>Retiring removes local career data only. Careers with retained imported archives are refused and left unchanged.</p>
                 <div className="career-actions">
                   <button
                     disabled={
@@ -2446,6 +2509,30 @@ export default function PlayerGame({
                     onClick={() => void manualSave(item)}
                   >
                     SAVE CURRENT
+                  </button>
+                  {library?.currentCareerID === item.id && (
+                    <>
+                      <label>
+                        NAMED SAVE
+                        <input
+                          value={namedSaveName}
+                          maxLength={160}
+                          onChange={(event) => setNamedSaveName(event.target.value)}
+                        />
+                      </label>
+                      <button
+                        disabled={!library.capabilities.namedSaveSlots || !namedSaveName || localBusy || localRefreshRequired.current}
+                        onClick={() => void namedSave(item)}
+                      >
+                        SAVE NAMED SLOT
+                      </button>
+                    </>
+                  )}
+                  <button
+                    disabled={!library?.capabilities.deleteCareer || localBusy || localRefreshRequired.current}
+                    onClick={() => void retireCareer(item)}
+                  >
+                    RETIRE CAREER
                   </button>
                 </div>
               </article>

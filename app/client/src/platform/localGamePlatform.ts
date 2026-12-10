@@ -50,6 +50,10 @@ export type LocalCareerSummary = {
   displayedWeek: number;
   careerBlobRevision: number;
 };
+export type LocalNamedManualSave = { name: string; savedAt: string };
+export type BackendLocalCareerSummary = LocalCareerSummary & {
+  namedSaveSlots?: LocalNamedManualSave[];
+};
 export type LocalPending = {
   action: string;
   compatibility: "compatible" | "incompatible" | "unavailable";
@@ -120,7 +124,7 @@ export type LocalLibraryV1 = ContextFields & {
   setup: LocalSetup;
   capabilities: LocalLibraryCapabilities;
 };
-export type BackendLocalLibraryV2 = Omit<LocalLibraryV1, "schemaVersion"> & { schemaVersion: 2 };
+export type BackendLocalLibraryV2 = Omit<LocalLibraryV1, "schemaVersion" | "careers"> & { schemaVersion: 2; careers: BackendLocalCareerSummary[] };
 export type LocalLibrary = LocalLibraryV1 | BackendLocalLibraryV2;
 export type LocalCompact = {
   fixture_index: number;
@@ -218,6 +222,8 @@ function localErrorMessage(code: string, disposition: LocalDisposition) {
     return "The interrupted local action is unavailable. Its original saved inputs have been preserved.";
   if (code === "insufficientCredits")
     return "No local load credit is available.";
+  if (code === "retainedArchive")
+    return "This imported career has retained archives, so it cannot be retired. Its career and archives are unchanged.";
   if (code === "staleRevision")
     return "The local career changed. Refresh for free and choose your instruction again.";
   if (code === "busy")
@@ -244,6 +250,7 @@ const rejectedCodes = [
   "pendingAction",
   "unsupportedSize",
   "domainRejected",
+  "retainedArchive",
   "appleSignInCancelled",
   "appleSignInUnavailable",
 ];
@@ -381,13 +388,12 @@ function credits(x: unknown) {
     x.unlimited === false
   );
 }
-function capabilities(x: unknown, keys: readonly string[]) {
+function capabilities(x: unknown, keys: readonly string[], managedSaves = false) {
   return (
     record(x) &&
     exact(x, keys) &&
     Object.values(x).every((v) => typeof v === "boolean") &&
-    x.namedSaveSlots === false &&
-    x.deleteCareer === false
+    (managedSaves || (x.namedSaveSlots === false && x.deleteCareer === false))
   );
 }
 function pending(x: unknown): boolean {
@@ -885,7 +891,7 @@ function validateSnapshot(x: unknown, version: 1 | 2, capKeys: readonly string[]
       integer(x.careerBlobRevision, 1) &&
       x.careerBlobRevision <= (x.accountRevision as number) &&
       credits(x.credits) &&
-      capabilities(x.capabilities, capKeys) &&
+      capabilities(x.capabilities, capKeys, version === 2) &&
       pendingValue(x.pendingAction) &&
       record(x.career) &&
       exact(x.career, [
@@ -1441,10 +1447,13 @@ export function createLocalGamePlatform(
 type LegacyLocalGamePlatform = ReturnType<typeof createLocalGamePlatform>;
 type ConnectedResult<T> = T extends LocalSnapshotV1 ? LocalSnapshot : T extends LocalLibraryV1 ? LocalLibrary : T extends LocalAdviceV1 ? LocalAdvice : T;
 export type LocalGamePlatform = {
-  [K in keyof LegacyLocalGamePlatform]: LegacyLocalGamePlatform[K] extends (...args: infer A) => Promise<infer R> ? (...args: A) => Promise<ConnectedResult<R>> : LegacyLocalGamePlatform[K];
+  [K in Exclude<keyof LegacyLocalGamePlatform, "finishLocalPendingAction">]: LegacyLocalGamePlatform[K] extends (...args: infer A) => Promise<infer R> ? (...args: A) => Promise<ConnectedResult<R>> : LegacyLocalGamePlatform[K];
 } & {
+  finishLocalPendingAction: (origin: LocalOrigin, revision: number) => Promise<LocalSnapshot | LocalLibrary>;
   playLocalMatch?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, fixtureIndex: number, selection: LocalSelection, playbackMode: string) => Promise<LocalSnapshot>;
   advanceLocalPreseasonWeek?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number) => Promise<LocalSnapshot>;
+  saveLocalNamedSlot?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, slotName: string) => Promise<LocalSnapshot>;
+  deleteLocalCareer?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number) => Promise<LocalLibrary>;
 };
 export function localDraftStorage(storage: Storage, scope?: string) {
   const prefix = scope ? `local-${scope}:` : undefined;

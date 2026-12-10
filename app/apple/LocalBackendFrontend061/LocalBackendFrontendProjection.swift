@@ -48,10 +48,14 @@ internal enum LocalBackendFrontendProjection {
     static func library(_ capture:SQLiteStoreCapture,origin:LocalOrigin,setup:LocalBackendFrontendSetup,pending:LocalJSONValue,canSave:Bool,version:Int=1)throws->LocalJSONValue {
         var d=common(capture,origin:origin,pending:pending,version:version)
         let currentWeek=try capture.currentRecord.map{try LocalCalendarViews.currentWeek($0.world)}
-        d["careers"] = .array(capture.account.careers.map{.object(["id":.string($0.careerID),"name":.string($0.name),"clubName":.string($0.clubName),"season":.integer($0.season),"displayedWeek":.integer($0.careerID == capture.account.currentCareerID ? Int64(currentWeek ?? Int($0.week)):$0.week),"careerBlobRevision":.integer($0.revision)])})
+        d["careers"] = .array(capture.account.careers.map{ career in
+            var row:[String:LocalJSONValue] = ["id":.string(career.careerID),"name":.string(career.name),"clubName":.string(career.clubName),"season":.integer(career.season),"displayedWeek":.integer(career.careerID == capture.account.currentCareerID ? Int64(currentWeek ?? Int(career.week)):career.week),"careerBlobRevision":.integer(career.revision)]
+            if version == 2 {row["namedSaveSlots"] = .array(capture.manualSlots.filter{$0.reference.careerID == career.careerID}.map{.object(["name":.string($0.name),"savedAt":.string($0.savedAt)])})}
+            return .object(row)
+        })
         d["currentCareerID"]=capture.account.currentCareerID.map(LocalJSONValue.string) ?? .null;d["setup"]=setup.value
         var enabled:Set<String>=[]
-        if pending == .null {enabled.insert("createCareer");if capture.account.balance>0 && !capture.account.careers.isEmpty{enabled.insert("loadCareer")};if canSave{enabled.insert("currentSave")}}
+        if pending == .null {enabled.insert("createCareer");if capture.account.balance>0 && !capture.account.careers.isEmpty{enabled.insert("loadCareer")};if canSave{enabled.insert("currentSave");if version == 2{enabled.insert("namedSaveSlots")}};if version == 2 && !capture.account.careers.isEmpty{enabled.insert("deleteCareer")}}
         if capture.currentReference != nil {enabled.insert("resumeCurrent")}
         if pending["canFinish"] == .bool(true){enabled.insert("finishPending")}
         d["capabilities"]=capabilities(libraryCaps,enabled:enabled);return .object(d)

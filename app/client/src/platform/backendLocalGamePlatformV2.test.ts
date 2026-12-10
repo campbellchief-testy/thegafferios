@@ -90,6 +90,17 @@ describe("actual v2 adapter phases and uncertainty", () => {
     expect(request.mock.calls[2][0]).toMatchObject({ fixtureIndex: -4, playbackMode: "instant", selection: advice.selection });
     for (const [message] of request.mock.calls) for (const key of ["source_match", "source_weekly", "operationID", "seed", "world"]) expect(message).not.toHaveProperty(key);
   });
+  it("dispatches the closed named-save action and explains archive-safe retirement refusal", async () => {
+    let calls = 0;
+    const request = vi.fn(async (_message: Record<string, unknown>) => ++calls <= 2 ? stage("office") : { kind: "rejectedBeforeAcceptance", error: { code: "retainedArchive", disposition: "rejectedBeforeAcceptance" } });
+    const api = createBackendLocalGamePlatform({ version: 2, request });
+    const office = await api.resumeLocalCareer(origin);
+    if (!("career" in office)) throw new Error("Expected real Office");
+    await api.saveLocalNamedSlot!(origin, id, office.accountRevision, "Cup final");
+    await expect(api.deleteLocalCareer!(origin, id, office.accountRevision)).rejects.toMatchObject({ code: "retainedArchive", message: expect.stringContaining("retained archives") });
+    expect(request.mock.calls.map(([message]) => message.action)).toEqual(["resumeLocalCareer", "saveLocalNamedSlot", "deleteLocalCareer"]);
+    expect(request.mock.calls[1][0]).toMatchObject({ careerID: id, slotName: "Cup final" });
+  });
   it("managed empty XI fails before dispatch and old wrapper stays unavailable", async () => {
     const { api, request } = transport("office"); const office = await api.resumeLocalCareer(origin);
     const empty = { ...stage("advice").value.selection, starting: [], bench: [], individual_tactics: {}, planned_substitutions: [] };

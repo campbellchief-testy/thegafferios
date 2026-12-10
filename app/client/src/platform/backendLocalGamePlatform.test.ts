@@ -70,6 +70,7 @@ describe("independent backend061 boundary", () => {
     await expect(api.saveLocalCareer(o, read.currentCareerID!, read.accountRevision)).rejects.toMatchObject({ code: "pendingAction" });
     expect(request).toHaveBeenCalledTimes(calls);
     const finished = await api.finishLocalPendingAction(o, read.accountRevision);
+    if (!("career" in finished)) throw new Error("Expected paid-load recovery snapshot");
     expect(finished.continuation).toBe("office");
     expect(request.mock.calls.at(-1)?.[0]).toEqual({ action: "finishLocalPendingAction", ...o, expectedAccountRevision: read.accountRevision });
   });

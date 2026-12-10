@@ -11,6 +11,7 @@ internal struct LocalBackendFrontendReply {
         return .init(wire:.object(["kind":.string(kind),"error":.object(["code":.string(code),"disposition":.string(disposition)])]),committed:disposition == "snapshotUnavailable")
     }
     var conversionFailure:Self {isSuccess ? .failure("projectionUnavailable",committed ? "snapshotUnavailable":"readUnavailable"):self}
+    func withCommitted()->Self {.init(wire:wire,committed:true)}
 }
 
 /// One document-facing serial worker borrowing the SAME native backend owner. No constructor opens an account.
@@ -49,7 +50,7 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
     private func summary(_ action:String,_ compatibility:String,_ finish:Bool)->LocalJSONValue {.object(["action":.string(action),"compatibility":.string(compatibility),"canFinish":.bool(finish)])}
     private func availability(_ capture:SQLiteStoreCapture,version:Int=1)throws->Availability {
         if authority.hasUnresolvedPaidLoad{return Availability(pending:summary("loadLocalCareer","compatible",true),canSave:false)}
-        if capture.pendingCleanup != nil{return Availability(pending:summary("deleteCareer","unavailable",false),canSave:false)}
+        if capture.pendingCleanup != nil{return Availability(pending:summary("deleteCareer","compatible",true),canSave:false)}
         if let p=capture.account.pending {
             let backend=LocalBackendOperationCodec.isBackend(p.input)
             let compatible:Bool
@@ -57,7 +58,7 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
             return Availability(pending:summary("game."+p.action.rawValue,backend ? (compatible ? "compatible":"incompatible"):"unavailable",compatible),canSave:false)
         }
         if authority.hasUnresolvedGameOperation{return Availability(pending:summary("nativeUncertain","compatible",true),canSave:false)}
-        if authority.hasUnresolvedFrontendOperation{return Availability(pending:summary("deleteCareer","unavailable",false),canSave:false)}
+        if authority.hasUnresolvedFrontendOperation{return Availability(pending:summary("deleteCareer","compatible",true),canSave:false)}
         guard let record=capture.currentRecord else{return Availability(pending:.null,canSave:false)}
         let proof:SQLiteOwnedBackendOperation?
         do{proof=try store.currentBackend(capture:capture)}catch LocalBackendFailure.unavailable{return Availability(pending:summary("legacyAdoption","unavailable",false),canSave:false)}
@@ -105,6 +106,19 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
                 let key=try LocalBackendOperationCodec.operationKey(careerID:request.careerID!,reservedRevision:expected+1)
                 let reply=try authority.perform(careerID:request.careerID!,operationID:key,expectedAccountRevision:expected,request:.save,authorize:{try self.authorize(captured)})
                 committed=true;return try afterMutation(reply,origin:captured,version:request.version)
+            case "saveLocalNamedSlot":
+                let expected=request.revision!,capture=try store.readForAction(careerID:request.careerID!,expectedAccountRevision:expected)
+                guard request.version == 2,try availability(capture,version:2).enabled.contains("namedSaveSlots") else{throw LocalBackendFrontendFailure.unsupportedProgression}
+                let key=try LocalBackendOperationCodec.operationKey(careerID:request.careerID!,reservedRevision:expected+1)
+                let reply=try authority.saveNamed(careerID:request.careerID!,operationID:key,expectedAccountRevision:expected,slotName:try LocalBackendFrontendRequest.rawText(request.fields["slotName"],limit:160),authorize:{try self.authorize(captured)})
+                committed=true;return try afterMutation(reply,origin:captured,version:2)
+            case "deleteLocalCareer":
+                guard request.version == 2 else{throw LocalBackendFrontendFailure.unsupportedProgression}
+                let result=try authority.deleteCareer(careerID:request.careerID!,expectedAccountRevision:request.revision!,authorize:{try self.authorize(captured)})
+                committed=true
+                let capture=try store.captureCurrent()
+                guard capture.account.revision == result.observedAccountRevision,!capture.account.careers.contains(where:{$0.careerID == request.careerID!}) else{throw LocalBackendFrontendFailure.projectionUnavailable}
+                return try view(capture,origin:captured,library:true,version:2).withCommitted()
             case "loadLocalCareer":
                 let capture=try store.captureCurrent(expectedAccountRevision:request.revision!)
                 guard try availability(capture,version:request.version).pending == .null else{throw LocalBackendFrontendFailure.unsupportedProgression}
@@ -131,6 +145,11 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
                 if authority.hasUnresolvedPaidLoad {
                     let reply=try authority.finishOriginalPaidLoad(authorize:{try self.authorize(captured)})
                     committed=true;return try view(reply.capture,origin:captured,library:false,mutation:true,version:request.version)
+                }
+                let deletionPending=(try store.captureCurrent()).pendingCleanup != nil
+                if (!authority.hasUnresolvedPaidLoad && !authority.hasUnresolvedGameOperation && authority.hasUnresolvedFrontendOperation) || deletionPending {
+                    _=try authority.finishDeletion(authorize:{try self.authorize(captured)})
+                    committed=true;return try view(store.captureCurrent(),origin:captured,library:true,version:request.version).withCommitted()
                 }
                 let reply=try authority.finishPending(authorize:{try self.authorize(captured)})
                 committed=true;return try afterMutation(reply,origin:captured,version:request.version)
@@ -173,7 +192,8 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
         var result:Set<String>=[]
         let world=record.world,bridge=LocalLegacyContinuation.isBridgeFamily(proof.descriptor.request.family)
         if bridge{try LocalLegacyContinuation.validateLegacy(record)}
-        if !bridge || record.continuation == .office{result.insert("currentSave")}
+        if !bridge || record.continuation == .office{result.formUnion(["currentSave","namedSaveSlots"])}
+        result.insert("deleteCareer")
         if record.continuation == .office {
             let status=world.state["living"]?["manager"]?["status"]?.string ?? "employed"
             if status == "employed"{result.insert("teamAdvice")}
@@ -283,6 +303,8 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
             case .projectionUnavailable:return .failure("projectionUnavailable","readUnavailable")
             }
         }
+        if let error=error as? LocalSQLiteActivationFailure,case .needsArchivePolicy=error{return .failure("retainedArchive","rejectedBeforeAcceptance")}
+        if let error=error as? LocalCareerDeletion.Failure {switch error{case .conflict:return .failure("staleRevision","rejectedBeforeAcceptance");case .cleanupPending,.unresolvedAttempt:return .failure("pendingAction","rejectedBeforeAcceptance");case .invalidEvidence:return .failure("corruptStore","readUnavailable")}}
         if let e=error as? LocalLineupValidator.Failure {if case .malformedWorld=e{return .failure("corruptStore","readUnavailable")};return .failure("invalidSelection","rejectedBeforeAcceptance")}
         if let e=error as? LocalControllerFailure {switch e{case .staleContext:return .failure("contextInvalid","contextInvalid");case .malformedRecord:return .failure("corruptStore","readUnavailable");case .invalidInput:return .failure("invalidSelection","rejectedBeforeAcceptance");default:return .failure("unsupportedProgression","rejectedBeforeAcceptance")}}
         if let e=error as? LocalSeasonSelection.Failure {return .failure(e == .malformedWorld ? "corruptStore":"invalidSelection",e == .malformedWorld ? "readUnavailable":"rejectedBeforeAcceptance")}
