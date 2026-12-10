@@ -88,6 +88,12 @@ import Darwin
         try T.reject("schema1 cannot unlock ordinary contracts"){_=try request("renewLocalPlayer",ordinaryRenew,version:1)}
         try T.reject("ordinary renewal wage upper bound"){_=try request("renewLocalPlayer",ordinaryRenew.merging(["weeklyWageMinorUnits":.integer(1_000_000_000_001)],uniquingKeysWith:{$1}))}
         try T.reject("ordinary release player upper bound"){_=try request("releaseLocalPlayer",base.merging(["selectionKey":.integer(1_000_000_000_001)],uniquingKeysWith:{$1}))}
+        try check((try request("reallocateLocalWageBudget",base)).action=="reallocateLocalWageBudget","closed wage reallocation action")
+        let allocation=base.merging(["allocationDirection":.string("transfer-to-wage"),"weeklyWageMinorUnits":.integer(1)],uniquingKeysWith:{$1})
+        try check((try request("allocateLocalBudget",allocation)).action=="allocateLocalBudget","closed directed allocation action")
+        try T.reject("schema1 cannot unlock finance allocation"){_=try request("allocateLocalBudget",allocation,version:1)}
+        try T.reject("allocation direction vocabulary"){_=try request("allocateLocalBudget",allocation.merging(["allocationDirection":.string("cash-to-wage")],uniquingKeysWith:{$1}))}
+        try T.reject("allocation positive amount"){_=try request("allocateLocalBudget",allocation.merging(["weeklyWageMinorUnits":.integer(0)],uniquingKeysWith:{$1}))}
         cases.append("strict request and neutral structural versus managed selection")
     }
     static func flow(_ assets:T.Assets)async throws {
@@ -112,10 +118,11 @@ import Darwin
         _=try value(secondNamed,"snapshot")
         let office=await c.execute(try request("resumeLocalCareer"),origin:origin);record("office",office)
         let officeValue=try value(office,"snapshot")
-        try check(officeValue["schemaVersion"] == .integer(2) && officeValue["capabilities"]?.object?.count==35,"actual schema2/cap35")
+        try check(officeValue["schemaVersion"] == .integer(2) && officeValue["capabilities"]?.object?.count==37,"actual schema2/cap37")
         try check(["listPlayer","withdrawListing","shortlistPlayer","removeShortlistPlayer","moveToReserves","moveToMainSquad"].allSatisfy{officeValue["capabilities"]?[$0] == .bool(true)} && officeValue["capabilities"]?["acceptIncomingOffer"] == .bool(false) && officeValue["capabilities"]?["rejectIncomingOffer"] == .bool(false),"ordinary employed Office exposes six managed actions but no offer decision without pending offers")
         try check(officeValue["capabilities"]?["bidPlayer"] == .bool(true) && officeValue["capabilities"]?["negotiateFreeAgent"] == .bool(true),"native market collections expose acquisition entry actions")
         try check(officeValue["capabilities"]?["renewPlayer"] == .bool(true) && officeValue["capabilities"]?["releasePlayer"] == .bool(true),"owned non-expired players expose ordinary contract actions")
+        try check(officeValue["capabilities"]?["allocateBudget"] == .bool(true) && officeValue["capabilities"]?["reallocateWageBudget"] == .bool(false),"projected directional headroom enables allocation without inventing a wage shortfall")
         try check(officeValue["capabilities"]?["playMatch"] == .bool(true) && officeValue["capabilities"]?["playFirstFriendly"] == .bool(false),"general gameplay, old first wrapper disabled")
         let world=source.currentRecord!.world,human=Int(world.state["human_club_key"]!.integer!),formation=world.state["clubs"]!.array![human]["default_formation"]!.string!
         let evidence=try h.evidence();var fields=try args(h);fields["formation"] = .string(formation)
