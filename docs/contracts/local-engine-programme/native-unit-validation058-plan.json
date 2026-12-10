@@ -60,5 +60,13 @@
     "053"
   ],
   "storage_performance_status": "NOT_ACCEPTED; observed debug authority39 assertions/979.80s; source repeated-validation note retained, no current mutation or waiver",
-  "storage_performance_source_note": "storage058-repeated-validation-source-assessment.md"
+  "storage_performance_source_note": "storage058-repeated-validation-source-assessment.md",
+  "storage_partial_results": {
+    "authority_cumulative_assertions": 39,
+    "legacy_cumulative_assertions": 74,
+    "counts_not_summed": true,
+    "overall_exit": null,
+    "active_at_snapshot": "named-deletion",
+    "wallet500_started_at_snapshot": false
+  }
 }
