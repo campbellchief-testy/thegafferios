@@ -21,13 +21,24 @@ enum SeasonRolloverAnnualTests {
         }
         print("INPUT actual completed native output to positive rollover")
         let rolled=try LocalSeasonRuntime.rollover(state:completed.state,cupOrder:completed.cupOrder),w=rolled.state.world.state
-        try t.test("028033 positive rollover rebuilds calendar from actual sparse movement") {
+        try t.test("028033 positive rollover rebuilds calendar and retains reset movement tables") {
             try t.check(w["calendar"]?["season"] == .integer(2) && w["calendar"]?["week"] == .integer(1) && w["calendar"]?["stage"] == .string("preseason-weeks"),"new season real phase")
             try t.check(w["divisions"]!.array!.allSatisfy{$0["clubs"]?.array?.count==16},"all five divisions remain16")
             for name in ["Premier League","Euro Super League"]{try t.check(w["fixtures"]!.array!.filter{$0["competition"] == .string(name)}.count==240,"rebuilt240 league schedule")}
-            let promoted=completed.state.world.state["national_exchange"]!["promoted"]!.integer!,relegated=completed.state.world.state["national_exchange"]!["relegated"]!.integer!
-            try t.check(w["tables"]?.object != nil,"actual movement made sparse table map")
-            try t.check(w["tables"]?[String(promoted)] != nil && w["tables"]?[String(relegated)]==nil,"promoted row present, removed row not padded")
+            func rowsByKey(_ value:V?)throws->[String:V] {
+                if let rows=value?.array { return Dictionary(uniqueKeysWithValues:rows.enumerated().map{(String($0.offset),$0.element)}) }
+                if let rows=value?.object { return rows }
+                throw BackendDomainTestFailure(description:"tables must retain a valid array or keyed-map shape")
+            }
+            let oldRows=try rowsByKey(completed.state.world.state["tables"]),newRows=try rowsByKey(w["tables"])
+            let memberKeys=w["divisions"]!.array!.flatMap{$0["clubs"]!.array!}.map{String($0.integer!)}
+            try t.check(Set(newRows.keys)==Set(oldRows.keys).union(memberKeys),"only missing current-division rows are added; all old rows retained")
+            for (key,row) in newRows {
+                let zero:V = .object(["club_key":row["club_key"]!,"played":.integer(0),"won":.integer(0),"drawn":.integer(0),"lost":.integer(0),"goals_for":.integer(0),"goals_against":.integer(0),"points":.integer(0)])
+                try t.check(row==zero && row["club_key"] == .integer(Int64(key)!),"every retained or source-created row reset without stale rank")
+            }
+            let promoted=w["national_exchange"]!["promoted"]!.integer!,relegated=w["national_exchange"]!["relegated"]!.integer!
+            try t.check(newRows[String(promoted)] != nil && newRows[String(relegated)] != nil,"actual promoted and relegated rows both retained")
             try t.check(w["calendar"]?["friendly_opponents"]?.array?.count==4 && w["calendar"]?["friendly_results"] == .array([]),"new preseason programme")
             try t.check(w["match_reports"] == .array([]),"old current reports reset")
             try t.check(rolled.cupOrder==F.cups,"existing reverse domestic order retained")
