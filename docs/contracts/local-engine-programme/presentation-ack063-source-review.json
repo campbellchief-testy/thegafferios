@@ -1,0 +1,144 @@
+{
+  "kind": "Architect063 read-only source design",
+  "checkout": "/Users/lukecampbell/GitHub/thegafferios",
+  "head": "d85b4b74dd7069b88b13f805b6cb52eb4a7f6117",
+  "handoff_sha256": "6c9b53a04867a14a9830fd156aeef9e41c68cd894c463d3e6208277003a9f744",
+  "pins": {
+    "app/client/src/game/PlayerGame.tsx": {
+      "expected": "d2b5e75f1e1b820b13abfd76faa322420f746fd14bf0bad138da447dd8511fa1",
+      "actual": "d2b5e75f1e1b820b13abfd76faa322420f746fd14bf0bad138da447dd8511fa1"
+    },
+    "app/client/src/game/PlayerGame.css": {
+      "expected": "acf1a763f65e154c6679cda36ac074c5fe3178ba6d9c8630e95788495fb934e2",
+      "actual": "acf1a763f65e154c6679cda36ac074c5fe3178ba6d9c8630e95788495fb934e2"
+    },
+    "app/client/src/game/MatchViewer.tsx": {
+      "expected": "ed5e09293d849502df61ef95fd0f8ba00a10f31d93cee0b83e7dc59aaf74cd19",
+      "actual": "ed5e09293d849502df61ef95fd0f8ba00a10f31d93cee0b83e7dc59aaf74cd19"
+    },
+    "app/client/src/game/RetroStadium.tsx": {
+      "expected": "c81acc23172d33b281c8d4ebc1d3a65b866a26cfe3ba7a602f15ded02700debc",
+      "actual": "c81acc23172d33b281c8d4ebc1d3a65b866a26cfe3ba7a602f15ded02700debc"
+    },
+    "app/client/src/game/retroMatchAnimation.ts": {
+      "expected": "cdef69483a6520eb256b7a0810a2e04c7e3d4f96d808b0ebde63cf6d4822744b",
+      "actual": "cdef69483a6520eb256b7a0810a2e04c7e3d4f96d808b0ebde63cf6d4822744b"
+    },
+    "app/client/src/platform/localGamePlatform.ts": {
+      "expected": "0b09a0bd19f99784433ba69b7c5658b4936f464dbcaaeabd3a5a64dbfe699b4e",
+      "actual": "0b09a0bd19f99784433ba69b7c5658b4936f464dbcaaeabd3a5a64dbfe699b4e"
+    },
+    "app/client/src/platform/backendLocalGamePlatform.ts": {
+      "expected": "2e50649b779f2937de113d9bb93fb19f2d23a35f5ff8d51e8ba8e57f10aca609",
+      "actual": "2e50649b779f2937de113d9bb93fb19f2d23a35f5ff8d51e8ba8e57f10aca609"
+    },
+    "app/client/src/NativeApp.tsx": {
+      "expected": "e327dd48e3b3d79ae3608ba5c765d3fccb3ce87ccc93bdc80eb4a3466042f824",
+      "actual": "e327dd48e3b3d79ae3608ba5c765d3fccb3ce87ccc93bdc80eb4a3466042f824"
+    },
+    "app/apple/LocalBackendFrontend061/LocalBackendFrontendController.swift": {
+      "expected": "ecbe14c683edf99b4f032af1a96df28bb7d73b2b763234e8af2e1e032e9c447f",
+      "actual": "ecbe14c683edf99b4f032af1a96df28bb7d73b2b763234e8af2e1e032e9c447f"
+    },
+    "app/apple/LocalBackendFrontend061/LocalBackendFrontendProjection.swift": {
+      "expected": "890873ecf93aeb3354673a11009b4cd6d7ff8da5be56cff1d8919ce93af9d0ce",
+      "actual": "890873ecf93aeb3354673a11009b4cd6d7ff8da5be56cff1d8919ce93af9d0ce"
+    },
+    "app/apple/LocalBackendFrontend061/LocalBackendFrontendRequest.swift": {
+      "expected": "9a652bf24bf6a63ce1bf104f47725ec4ea11a1085a7369bb098feeeaf23dac07",
+      "actual": "9a652bf24bf6a63ce1bf104f47725ec4ea11a1085a7369bb098feeeaf23dac07"
+    },
+    "app/apple/LocalBackendFrontend061/LocalBackendWebBridge.swift": {
+      "expected": "728fc6172e7f4e6b9e14a24d95fb8d2807a968510429e039d30231c394b28fed",
+      "actual": "728fc6172e7f4e6b9e14a24d95fb8d2807a968510429e039d30231c394b28fed"
+    },
+    "app/apple/LocalBackendAuthority036/LocalBackendAuthority.swift": {
+      "expected": "446343b5f6408d9ca36707a8e01847a07be8bbd45a5c9eedad5d422a26b6b04f",
+      "actual": "446343b5f6408d9ca36707a8e01847a07be8bbd45a5c9eedad5d422a26b6b04f"
+    },
+    "app/apple/LocalBackendAuthority036/LocalBackendOperation.swift": {
+      "expected": "9af6c97791f709a53a0407ea9bef2164e32e67490fef78607d5f82081b7d8933",
+      "actual": "9af6c97791f709a53a0407ea9bef2164e32e67490fef78607d5f82081b7d8933"
+    },
+    "app/apple/LocalBackendAuthority036/LocalBackendOperationCodec.swift": {
+      "expected": "f032d8af896f603c17df9c134c6754eb008e5c31f1d7553affbb9e6eb14762aa",
+      "actual": "f032d8af896f603c17df9c134c6754eb008e5c31f1d7553affbb9e6eb14762aa"
+    },
+    "app/apple/LocalBackendAuthority036/LocalBackendComputation.swift": {
+      "expected": "4f4365a4bbcc9a4dd7686fd4e83a2659f069f424695ae4235556b7e6127ee9f7",
+      "actual": "4f4365a4bbcc9a4dd7686fd4e83a2659f069f424695ae4235556b7e6127ee9f7"
+    },
+    "app/apple/LocalBackendAuthority036/LocalOwnedMatchSummary.swift": {
+      "expected": "4849df83b4fb152f4fe0c175f58391eb3d04a732858c62f0f490084fd57dbfd5",
+      "actual": "4849df83b4fb152f4fe0c175f58391eb3d04a732858c62f0f490084fd57dbfd5"
+    },
+    "app/apple/LocalBackendProgression038/LocalBackendProgressionAdmission.swift": {
+      "expected": "197b5758811d756deb325bedd7375214cc52af107b3c43f48ee7946ddfec91a3",
+      "actual": "197b5758811d756deb325bedd7375214cc52af107b3c43f48ee7946ddfec91a3"
+    },
+    "app/apple/LocalLegacyContinuation051/LocalLegacyContinuation.swift": {
+      "expected": "53879c381f4fc2fd3161a4a071371f5c596a9d15ad039b777353b35c1a179189",
+      "actual": "53879c381f4fc2fd3161a4a071371f5c596a9d15ad039b777353b35c1a179189"
+    },
+    "app/apple/LocalIntervalAccounts035/LocalClubDecisionComputation.swift": {
+      "expected": "9a483be237ff53ae08b35234ada47a072d244bc97c269aa59d4ca7e164aefb25",
+      "actual": "9a483be237ff53ae08b35234ada47a072d244bc97c269aa59d4ca7e164aefb25"
+    },
+    "app/apple/LocalIntervalAccounts035/LocalWeeklyIntervalComputation.swift": {
+      "expected": "e2522d3e41ab1194c284cd2f00b9a668186d27adb2effda214186859b6a75fb8",
+      "actual": "e2522d3e41ab1194c284cd2f00b9a668186d27adb2effda214186859b6a75fb8"
+    },
+    "app/apple/LocalEconomyCommands029/LocalEconomyCommands.swift": {
+      "expected": "276a94e139b21c1e271f311ce4614f1fad865b4dd9f3572c196d95bc4dd9fdec",
+      "actual": "276a94e139b21c1e271f311ce4614f1fad865b4dd9f3572c196d95bc4dd9fdec"
+    },
+    "app/apple/LocalGameEngine/LocalSeasonSelection.swift": {
+      "expected": "16d154d9f66669c2f861f391927eadcda0fc4b64605abe3481bee64cb96528a5",
+      "actual": "16d154d9f66669c2f861f391927eadcda0fc4b64605abe3481bee64cb96528a5"
+    },
+    "app/apple/LocalMatchComputation032/LocalManagedMatchComputation.swift": {
+      "expected": "55776968c2ac0956a4e26e2899fd8b02bb83c05344460799faa82e6420eff366",
+      "actual": "55776968c2ac0956a4e26e2899fd8b02bb83c05344460799faa82e6420eff366"
+    },
+    "app/apple/LocalLiveMatchManagement034/LocalLiveMatchManagement.swift": {
+      "expected": "081a65caabc0745b9acbe6abb4b6fce64904b8c3cc68511e97ad6b10211e6c17",
+      "actual": "081a65caabc0745b9acbe6abb4b6fce64904b8c3cc68511e97ad6b10211e6c17"
+    },
+    "app/apple/LocalSQLiteStore017/LocalSQLiteGameStore.swift": {
+      "expected": "c0a40b74d51bbb5e76eb60502d860f84197c8bf062f6725af66fd43ac2a517f1",
+      "actual": "c0a40b74d51bbb5e76eb60502d860f84197c8bf062f6725af66fd43ac2a517f1"
+    },
+    "app/apple/LocalSQLiteOrigin045/LocalNativeStoreDispatcher.swift": {
+      "expected": "e5b66a01212bffb640aeadf6c810cd59d08a0194074317e038eb408ce5e11986",
+      "actual": "e5b66a01212bffb640aeadf6c810cd59d08a0194074317e038eb408ce5e11986"
+    },
+    "app/apple/LocalSQLiteOrigin045/LocalSQLiteOrigin.swift": {
+      "expected": "295efd339cde5e3d24b08c110ead77cf45ebdfea35ea3038038cff41e0b80a58",
+      "actual": "295efd339cde5e3d24b08c110ead77cf45ebdfea35ea3038038cff41e0b80a58"
+    },
+    "app/apple/LocalSQLiteActivation046/LocalSQLiteOriginActivation.swift": {
+      "expected": "396eac3b7558ba56ed31ad9c08ae2ba7176da24abeee8a5a2a1c310d95b1db11",
+      "actual": "396eac3b7558ba56ed31ad9c08ae2ba7176da24abeee8a5a2a1c310d95b1db11"
+    },
+    "app/apple/LocalBackendBootstrap037/LocalBackendBootstrap.swift": {
+      "expected": "5bcabf275d64281a7068d311ac754d81425caed0be3219e6cbb73ddb4d8a14c9",
+      "actual": "5bcabf275d64281a7068d311ac754d81425caed0be3219e6cbb73ddb4d8a14c9"
+    },
+    "app/apple/TheGaffer/LocalNativeConnection.swift": {
+      "expected": "23e416dd830a8b8ad45bc8a455a3887a6719119da83da1a1273dd8ac0852cad8",
+      "actual": "23e416dd830a8b8ad45bc8a455a3887a6719119da83da1a1273dd8ac0852cad8"
+    },
+    "app/apple/TheGaffer/LocalGameWebBridge.swift": {
+      "expected": "8bd7de8888f99f34d557cefb32c5f2f90a8563c8522c3196f9b18dd78c449ae7",
+      "actual": "8bd7de8888f99f34d557cefb32c5f2f90a8563c8522c3196f9b18dd78c449ae7"
+    },
+    "app/apple/TheGaffer/LocalGameStoragePolicy.swift": {
+      "expected": "e265379f096aa39209e6258ba4ff6da9bbf9f41c7792901776141e6d03e535e3",
+      "actual": "e265379f096aa39209e6258ba4ff6da9bbf9f41c7792901776141e6d03e535e3"
+    }
+  },
+  "all_pins_match": true,
+  "source_plan_sha256": "c6c19eb550aa01c1c72ea7e2f1fbc88995eb94332b2fe7502bb7a12bac40df69",
+  "compiler_runtime_database_php_account_actions": false,
+  "repository_source_edited": false
+}
