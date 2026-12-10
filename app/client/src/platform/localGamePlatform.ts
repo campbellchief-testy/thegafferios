@@ -122,6 +122,8 @@ const managedEconomyCapabilityKeys = [
   "releasePlayer",
   "reallocateWageBudget",
   "allocateBudget",
+  "addTrialist",
+  "setDevelopmentPlan",
 ] as const;
 export type LocalLibraryCapabilities = Record<
   (typeof libraryCapabilityKeys)[number],
@@ -1503,6 +1505,8 @@ export type LocalGamePlatform = {
   releaseLocalPlayer?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, selectionKey: number) => Promise<LocalSnapshot>;
   reallocateLocalWageBudget?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number) => Promise<LocalSnapshot>;
   allocateLocalBudget?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, allocationDirection: "transfer-to-wage" | "wage-to-transfer", weeklyWageMinorUnits: number) => Promise<LocalSnapshot>;
+  addLocalTrialist?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, position: string, trialMatches: number) => Promise<LocalSnapshot>;
+  setLocalDevelopmentPlan?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, selectionKey: number, position: string, minutesGoal: number) => Promise<LocalSnapshot>;
 };
 export function localDraftStorage(storage: Storage, scope?: string) {
   const prefix = scope ? `local-${scope}:` : undefined;

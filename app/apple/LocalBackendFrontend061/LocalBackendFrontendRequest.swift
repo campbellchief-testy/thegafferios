@@ -36,6 +36,8 @@ internal struct LocalBackendFrontendRequest {
         "releaseLocalPlayer":["careerID","expectedAccountRevision","selectionKey"],
         "reallocateLocalWageBudget":["careerID","expectedAccountRevision"],
         "allocateLocalBudget":["careerID","expectedAccountRevision","allocationDirection","weeklyWageMinorUnits"],
+        "addLocalTrialist":["careerID","expectedAccountRevision","position","trialMatches"],
+        "setLocalDevelopmentPlan":["careerID","expectedAccountRevision","selectionKey","position","minutesGoal"],
         "signLocalTrialist":["careerID","expectedAccountRevision","trialistKey"],"retainLocalTrialist":["careerID","expectedAccountRevision","trialistKey"],"releaseLocalTrialist":["careerID","expectedAccountRevision","trialistKey"],
         "keepLocalOffersOpen":["careerID","expectedAccountRevision"]],uniquingKeysWith:{$1})
     private static let echoes:Set<String>=["expectedNativeAccountEpoch","expectedViewEpoch"]
@@ -108,6 +110,10 @@ internal struct LocalBackendFrontendRequest {
         case "allocateLocalBudget":
             guard let direction=d["allocationDirection"]?.string,["transfer-to-wage","wage-to-transfer"].contains(direction)else{throw LocalBackendFrontendFailure.invalidRequest}
             let n=try Self.integer(d["weeklyWageMinorUnits"],minimum:1);guard n<=1_000_000_000_000 else{throw LocalBackendFrontendFailure.invalidRequest}
+        case "addLocalTrialist":
+            guard let position=d["position"]?.string,LocalWorldPlayers.positions.contains(position),let matches=d["trialMatches"]?.integer,(1...4).contains(matches)else{throw LocalBackendFrontendFailure.invalidRequest}
+        case "setLocalDevelopmentPlan":
+            let key=try Self.integer(d["selectionKey"],minimum:0);guard key<=1_000_000_000_000,let position=d["position"]?.string,LocalWorldPlayers.positions.contains(position),let minutes=d["minutesGoal"]?.integer,(90...6000).contains(minutes)else{throw LocalBackendFrontendFailure.invalidRequest}
         case "signLocalTrialist","retainLocalTrialist","releaseLocalTrialist":
             let key=try Self.text(d["trialistKey"],limit:50);guard key.range(of:"^[A-Za-z0-9._-]{1,50}$",options:.regularExpression) != nil else{throw LocalBackendFrontendFailure.invalidRequest}
         default:break

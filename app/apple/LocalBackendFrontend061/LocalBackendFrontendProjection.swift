@@ -45,6 +45,7 @@ internal enum LocalBackendFrontendProjection {
     static let acquisitionCaps=["bidPlayer","offerTransferContract","reopenTransferContract","cancelTransferContract","negotiateFreeAgent","offerFreeAgentContract","reopenFreeAgentContract","cancelFreeAgentContract"]
     static let ordinaryContractCaps=["renewPlayer","releasePlayer"]
     static let financeAllocationCaps=["reallocateWageBudget","allocateBudget"]
+    static let youthDevelopmentCaps=["addTrialist","setDevelopmentPlan"]
     static func capabilities(_ keys:[String],enabled:Set<String>)->LocalJSONValue {.object(Dictionary(uniqueKeysWithValues:keys.map{($0,.bool(enabled.contains($0)))}))}
     static func common(_ capture:SQLiteStoreCapture,origin:LocalOrigin,pending:LocalJSONValue,version:Int=1)->[String:LocalJSONValue] {
         ["schemaVersion":.integer(Int64(version)),"accountRevision":.integer(capture.account.revision),"nativeAccountEpoch":.string(origin.nativeAccountEpoch),"viewEpoch":.string(origin.viewEpoch),"draftScope":.string(capture.draftScope),"credits":.object(["balance":.integer(capture.account.balance),"unlimited":.bool(false)]),"pendingAction":pending]
@@ -93,7 +94,7 @@ internal enum LocalBackendFrontendProjection {
             if [.matchPresentation,.weeklyDue].contains(record.continuation),d["presentation"] == .null{throw LocalBackendFrontendFailure.projectionUnavailable}
         }
         d["weekly"]=record.weekly ?? .null;d["continuation"] = .string(record.continuation.rawValue)
-        d["capabilities"]=capabilities(version == 2 ? careerCaps+["playMatch","advancePreseasonWeek"]+managedEconomyCaps+acquisitionCaps+ordinaryContractCaps+financeAllocationCaps:careerCaps,enabled:version == 2 ? enabled:(canSave ? ["currentSave"]:[]))
+        d["capabilities"]=capabilities(version == 2 ? careerCaps+["playMatch","advancePreseasonWeek"]+managedEconomyCaps+acquisitionCaps+ordinaryContractCaps+financeAllocationCaps+youthDevelopmentCaps:careerCaps,enabled:version == 2 ? enabled:(canSave ? ["currentSave"]:[]))
         return .object(d)
     }
     static func advice(_ capture:SQLiteStoreCapture,origin:LocalOrigin,selection:LocalJSONValue)throws->LocalJSONValue {

@@ -2102,6 +2102,10 @@ export default function PlayerGame({
             command.trialist_key as string,
           ),
         );
+      else if (command.operation === "add-trialist" && source.capabilities.addTrialist && local?.addLocalTrialist)
+        result=await runLocalSnapshot((api,origin)=>api.addLocalTrialist!(origin,source.career.id,source.accountRevision,command.position as string,command.trial_matches as number));
+      else if (command.operation === "set-development-plan" && source.capabilities.setDevelopmentPlan && local?.setLocalDevelopmentPlan)
+        result=await runLocalSnapshot((api,origin)=>api.setLocalDevelopmentPlan!(origin,source.career.id,source.accountRevision,command.player_key as number,command.position as string,command.minutes_goal as number));
       else unavailableLocalAction();
       if (result) onCompleted?.(result.living);
     } finally {
@@ -4784,7 +4788,7 @@ function Squad({
           </div>
           <button
             disabled={
-              Boolean(localCapabilities) || trialists.length >= trialistLimit
+              Boolean(localCapabilities && !localCapabilities.addTrialist) || trialists.length >= trialistLimit
             }
             onClick={() => setAddingTrialist(true)}
           >
@@ -13160,7 +13164,7 @@ function LivingCareerScreen({
               key={`${living.manager.club_name}-${living.season}`}
               development={living.development}
               command={command}
-              processing={processing || Boolean(localCapabilities)}
+              processing={processing || Boolean(localCapabilities && !localCapabilities.setDevelopmentPlan)}
             />
           )}
           <div className="youth-trialist-header">
@@ -13172,7 +13176,7 @@ function LivingCareerScreen({
             <button
               disabled={
                 processing ||
-                Boolean(localCapabilities) ||
+                Boolean(localCapabilities && !localCapabilities.addTrialist) ||
                 living.youth.trialists.length >= living.youth.trialist_limit
               }
               onClick={() => setAddingTrialist(true)}
@@ -13196,7 +13200,7 @@ function LivingCareerScreen({
             <AddTrialistDialog
               close={() => setAddingTrialist(false)}
               command={command}
-              processing={processing || Boolean(localCapabilities)}
+              processing={processing || Boolean(localCapabilities && !localCapabilities.addTrialist)}
             />
           )}
         </>

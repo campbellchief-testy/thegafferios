@@ -165,6 +165,7 @@ export function createBackendLocalGamePlatform(bridge: Bridge, onContextInvalid:
   function offer(action: string, origin: LocalOrigin, id: CareerID, r: number, offerKey: string) {input(/^[A-Za-z0-9._-]{1,50}$/.test(offerKey));return general(action,origin,id,r,{offerKey});}
   const bounded = (value: number, minimum = 0) => integer(value, minimum) && value <= 1_000_000_000_000;
   const role = (value: string) => ["Key player", "First team", "Squad player", "Prospect"].includes(value);
+  const position = (value: string) => ["Goalkeeper","Left back","Right back","Centre back","Left midfield","Centre midfield","Defensive midfield","Attacking midfield","Right midfield","Left wing","Right wing","Centre forward","Striker"].includes(value);
   return {
     localLibrary: async (origin?: LocalOrigin) => await perform("localLibrary", origin) as LocalLibrary,
     resumeLocalCareer: async (origin: LocalOrigin) => await perform("resumeLocalCareer", origin) as LocalSnapshot | LocalLibrary,
@@ -209,6 +210,8 @@ export function createBackendLocalGamePlatform(bridge: Bridge, onContextInvalid:
       releaseLocalPlayer:(origin:LocalOrigin,id:CareerID,r:number,selectionKey:number)=>{input(bounded(selectionKey));return general("releaseLocalPlayer",origin,id,r,{selectionKey});},
       reallocateLocalWageBudget:(origin:LocalOrigin,id:CareerID,r:number)=>general("reallocateLocalWageBudget",origin,id,r),
       allocateLocalBudget:(origin:LocalOrigin,id:CareerID,r:number,allocationDirection:"transfer-to-wage"|"wage-to-transfer",weeklyWageMinorUnits:number)=>{input(["transfer-to-wage","wage-to-transfer"].includes(allocationDirection)&&bounded(weeklyWageMinorUnits,1));return general("allocateLocalBudget",origin,id,r,{allocationDirection,weeklyWageMinorUnits});},
+      addLocalTrialist:(origin:LocalOrigin,id:CareerID,r:number,positionValue:string,trialMatches:number)=>{input(position(positionValue)&&integer(trialMatches,1)&&trialMatches<=4);return general("addLocalTrialist",origin,id,r,{position:positionValue,trialMatches});},
+      setLocalDevelopmentPlan:(origin:LocalOrigin,id:CareerID,r:number,selectionKey:number,positionValue:string,minutesGoal:number)=>{input(bounded(selectionKey)&&position(positionValue)&&integer(minutesGoal,90)&&minutesGoal<=6000);return general("setLocalDevelopmentPlan",origin,id,r,{selectionKey,position:positionValue,minutesGoal});},
       playLocalMatch: (origin: LocalOrigin, id: CareerID, r: number, fixtureIndex: number, selection: import("./localGamePlatform").LocalSelection, playbackMode: string) => {
         input(integer(fixtureIndex, -4) && ["full", "key-actions", "critical-only", "instant"].includes(playbackMode));
         const source = lastSnapshot, fixture = source?.football.fixtures.find(f => f.fixture_index === fixtureIndex);

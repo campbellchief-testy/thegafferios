@@ -66,3 +66,9 @@ PlayerGame keeps the established expired-player decision routes unchanged and se
 Schema2 ordinary native Office snapshots expose only `reallocateWageBudget` and `allocateBudget` for the existing finance controls. Reallocation requires the projected shortfall to be eligible, affordable and within the seasonal limit. Directed allocation requires a positive projected maximum in at least one direction; the closed request accepts only `transfer-to-wage` or `wage-to-transfer` and a bounded positive weekly amount. The Swift economy domain remains final authority for the selected direction and amount.
 
 PlayerGame routes the existing `reallocate-wage-budget` and `allocate-budget` payloads to their explicit typed methods. The local Finance view is no longer blanket read-only, but only these two matching controls are enabled by their capabilities. Schema1, backend/domain/store/identity, renderer/CSS, profiles, Keychain, PHP, wallet and live data are unchanged.
+
+# Typed youth and development actions072
+
+Schema2 ordinary native Office snapshots expose `addTrialist` while the projected trialist count is below ten and `setDevelopmentPlan` while the projected development view contains at least one owned candidate aged 23 or younger. Both actions accept only the existing thirteen-position vocabulary. Trial length is bounded to one through four matches; a development plan carries a bounded owned-player key and 90 through 6000 competitive minutes.
+
+PlayerGame routes the existing `add-trialist` and `set-development-plan` payloads to explicit typed living commands and removes only their matching blanket local disables. Existing trial decisions, squad moves, renewals, stadium and promotion behavior remain untouched. Schema1, backend/domain/store/identity, renderer/CSS, profiles, Keychain, PHP, wallet and live data are unchanged.
