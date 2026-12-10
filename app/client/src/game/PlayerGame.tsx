@@ -1,4 +1,5 @@
 import type { PlayerGamePlatform } from "../platform/playerGamePlatform";
+import { validNamedSaveName } from "../platform/backendLocalGamePlatform";
 import {
   LocalGameError,
   isNextFriendlyIndex,
@@ -1795,6 +1796,7 @@ export default function PlayerGame({
     if (
       !source?.capabilities.namedSaveSlots ||
       !local?.saveLocalNamedSlot ||
+      !validNamedSaveName(namedSaveName) ||
       (snapshotRef.current?.career.id ?? libraryRef.current?.currentCareerID) !== item.id
     )
       return;
@@ -2519,9 +2521,10 @@ export default function PlayerGame({
                           maxLength={160}
                           onChange={(event) => setNamedSaveName(event.target.value)}
                         />
+                        <small>1–40 Unicode characters, 160 UTF-8 bytes maximum.</small>
                       </label>
                       <button
-                        disabled={!library.capabilities.namedSaveSlots || !namedSaveName || localBusy || localRefreshRequired.current}
+                        disabled={!library.capabilities.namedSaveSlots || !validNamedSaveName(namedSaveName) || localBusy || localRefreshRequired.current}
                         onClick={() => void namedSave(item)}
                       >
                         SAVE NAMED SLOT

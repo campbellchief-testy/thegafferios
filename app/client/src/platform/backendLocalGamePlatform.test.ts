@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { backendLocalBridge, createBackendLocalGamePlatform, decodeBackendLocalLibrary } from "./backendLocalGamePlatform";
+import { backendLocalBridge, createBackendLocalGamePlatform, decodeBackendLocalLibrary, validNamedSaveName } from "./backendLocalGamePlatform";
 import { localOrigin, type CareerID, type LocalLibrary } from "./localGamePlatform";
 
 type Stage = { id: string; reply: unknown };
@@ -24,6 +24,15 @@ beforeAll(() => {
 });
 
 describe("independent backend061 boundary", () => {
+  it("matches native named-save scalar and UTF-8 limits before dispatch", () => {
+    expect(validNamedSaveName("Before cup final")).toBe(true);
+    expect(validNamedSaveName("")).toBe(false);
+    expect(validNamedSaveName("⚽".repeat(40))).toBe(true);
+    expect(validNamedSaveName("⚽".repeat(41))).toBe(false);
+    expect(validNamedSaveName("é".repeat(40))).toBe(true);
+    expect(validNamedSaveName("😀".repeat(40))).toBe(true);
+    expect(validNamedSaveName("a".repeat(40) + "😀".repeat(30))).toBe(false);
+  });
   it.each([undefined, null, {}, { version: 3, request: vi.fn() }, { version: 1, request: "wrong" }, { version: 1, request: vi.fn(), extra: true }])("rejects malformed present bridge %#", value => {
     expect(backendLocalBridge(value)).toBeNull();
   });

@@ -12,6 +12,7 @@ const text = (v: unknown, limit = 4096): v is string => typeof v === "string" &&
 const integer = (v: unknown, min = 0): v is number => typeof v === "number" && Number.isSafeInteger(v) && v >= min && v <= 9_007_199_254_740_991;
 const uuid = (v: unknown): v is CareerID => typeof v === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(v);
 const option = (v: unknown): v is string => text(v, 128) && /^[A-Za-z0-9._:-]+$/.test(v);
+export const validNamedSaveName = (v: string) => text(v, 160) && Array.from(v).length <= 40;
 const timestamp = (v: unknown): v is string => typeof v === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(v) && Number.isFinite(Date.parse(v)) && new Date(Date.parse(v)).toISOString() === v;
 function valid(ok: unknown): asserts ok { if (!ok) throw new LocalGameError("invalidResponse", "readUnavailable"); }
 const libraryCaps = ["createCareer", "loadCareer", "resumeCurrent", "finishPending", "currentSave", "namedSaveSlots", "deleteCareer"];
@@ -178,7 +179,7 @@ export function createBackendLocalGamePlatform(bridge: Bridge, onContextInvalid:
     keepLocalOffersOpen: (origin, id, r) => general("keepLocalOffersOpen", origin, id, r),
     nativeSignIn: unsupported, nativeSignOut: unsupported,
     ...(version === 2 ? {
-      saveLocalNamedSlot: (origin: LocalOrigin, id: CareerID, r: number, slotName: string) => { input(text(slotName, 160) && Array.from(slotName).length <= 40); return snap("saveLocalNamedSlot", origin, { ...currentArgs(id, r), slotName }); },
+      saveLocalNamedSlot: (origin: LocalOrigin, id: CareerID, r: number, slotName: string) => { input(validNamedSaveName(slotName)); return snap("saveLocalNamedSlot", origin, { ...currentArgs(id, r), slotName }); },
       deleteLocalCareer: async (origin: LocalOrigin, id: CareerID, r: number) => await perform("deleteLocalCareer", origin, currentArgs(id, r)) as LocalLibrary,
       playLocalMatch: (origin: LocalOrigin, id: CareerID, r: number, fixtureIndex: number, selection: import("./localGamePlatform").LocalSelection, playbackMode: string) => {
         input(integer(fixtureIndex, -4) && ["full", "key-actions", "critical-only", "instant"].includes(playbackMode));
