@@ -110,7 +110,7 @@ enum NegotiationBudgetTests {
             try t.check(entries[0]["amount_minor_units"] == .integer(-1234567),"exact explicit compensation")
             try t.check(cash(signed) == cash(opened)+entries.reduce(Int64(0)){$0+$1["amount_minor_units"]!.integer!},"all free-agent charges reconcile")
         }
-        try t.test("029 nonexpired general renewal pays exact fee and leaves calendar unchanged") {
+        try t.test("029 nonexpired general renewal pays exact fee preserves clocks and clears alerts") {
             let own = initial.world.state["players"]!.array!.first{$0["club_key"] == initial.world.state["human_club_key"] && $0["age"]!.integer! >= 18}!, key = Int(own["player_key"]!.integer!)
             let index = initial.world.state["players"]!.array!.firstIndex{$0["player_key"] == own["player_key"]}!
             // Still active, but within its last contract year: this exercises a real nonzero renewal fee.
@@ -121,7 +121,12 @@ enum NegotiationBudgetTests {
             let agreed = try E.applyContractDecision(state:active,decision:.renew(playerKey:key,weeklyWage:wage,years:2,signingFee:fee))
             try t.check(t.player(agreed.world,key)?["contract"]?["renewal_status"] == .string("agreed"),"ordinary not-expired renewal accepted")
             try t.check(cash(agreed) == cash(active)-Int64(fee),"one exact signing fee")
-            try t.check(agreed.world.state["calendar"] == w.state["calendar"],"renewal does not advance time")
+            // Source renewal clears/materializes expired alerts; it must not change any other calendar field.
+            var beforeCalendar = w.state["calendar"]!.object!, afterCalendar = agreed.world.state["calendar"]!.object!
+            try t.check(beforeCalendar["expired_contracts"] == nil,"generated active-contract input has no expired-alert field")
+            beforeCalendar.removeValue(forKey:"expired_contracts"); afterCalendar.removeValue(forKey:"expired_contracts")
+            try t.check(afterCalendar == beforeCalendar,"renewal preserves every non-alert calendar field")
+            try t.check(agreed.world.state["calendar"]?["expired_contracts"] == .array([]),"source cleanup materializes empty expired alerts")
             try t.check(t.player(agreed.world,key)?["contract"]?["expires_tick"] != player["contract"]?["expires_tick"],"new expiry written")
             let poor = try t.economy(t.patch(w,["economy","transfer_budget_minor_units"],.integer(0)))
             try t.expect(E.Failure.business("The club does not have enough available transfer funds to pay the signing-on fee."),"renewal fee funds") { _ = try E.applyContractDecision(state:poor,decision:.renew(playerKey:key,weeklyWage:wage,years:2,signingFee:fee)) }
