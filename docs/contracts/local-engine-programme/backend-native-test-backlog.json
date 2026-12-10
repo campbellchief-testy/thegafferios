@@ -151,10 +151,37 @@
     },
     {
       "id": "careerDeletion042",
-      "production_written": "in progress",
+      "production_commit": "e00f84af8189b2a2e0e0e7ccf16ba9da0299e75b",
+      "production_written": true,
+      "compile_checked": true,
       "tests_ported": false,
       "tests_executed": false,
-      "debt": "After production: native deletion phase/credit/slot/retired-ID/crash/physical purge tests. No actual deletion or test execution during source phase."
+      "debt": "Native behavioral, error and durability test-source port after implementation completion; execute later. No copied import, deletion, live profile or PHP comparison was executed during source acceptance."
+    },
+    {
+      "id": "identityRefresh043",
+      "production_commit": "c4d9fc113735972145b57e9d56d0645f1fd73bab",
+      "production_written": true,
+      "compile_checked": true,
+      "tests_ported": false,
+      "tests_executed": false,
+      "debt": "Native behavioral, error and durability test-source port after implementation completion; execute later. No copied import, deletion, live profile or PHP comparison was executed during source acceptance."
+    },
+    {
+      "id": "copiedSQLiteImport044",
+      "production_commit": "734108b9c9813aa11ef3c83b3e7a03601aa48476",
+      "production_written": true,
+      "compile_checked": true,
+      "tests_ported": false,
+      "tests_executed": false,
+      "debt": "Native behavioral, error and durability test-source port after implementation completion; execute later. No copied import, deletion, live profile or PHP comparison was executed during source acceptance."
+    },
+    {
+      "id": "sqliteOrigin045",
+      "production_written": "authoring",
+      "tests_ported": false,
+      "tests_executed": false,
+      "debt": "After source phase: origin format/CAS/sticky claims/writer fences/private live receipt/selection tests; no Keychain or profile operations scheduled now."
     }
   ],
   "PHP_parity": "separate explicit user approval only after backend OR frontend, no automatic start or frontend blocker",

@@ -1,0 +1,42 @@
+{
+  "status": "IMPLEMENTATION_ONLY_EXACT6_GO_AFTER_FRESH_DM_OWNER_ON_ACCEPTED042",
+  "new_paths": [
+    "app/apple/LocalCopiedSQLiteImport044/LocalLegacyCopyVerifier.swift",
+    "app/apple/LocalCopiedSQLiteImport044/LocalCopiedSQLiteImporter.swift",
+    "app/apple/LocalCopiedSQLiteImport044/LocalCopiedStoreFormat.swift",
+    "app/apple/LocalCopiedSQLiteImport044/README.md"
+  ],
+  "existing_edits": [
+    "app/apple/LocalSQLitePersistence016/LocalSQLiteConnection.swift",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteGameStore.swift"
+  ],
+  "old_history_preserved": [
+    "sqlite-s3-copied-import-design.md",
+    "sqlite-s3-copied-import-source-plan.json"
+  ],
+  "source_policy": "Copy-only owned physically resolved temporary root gaffer-sqlite-import044-*; no live/ApplicationSupport/Keychain providers or real imports",
+  "unit_PHP_profile_claim_or_pointer_execution_authorized": false,
+  "source_only_import_api_authorized_now": "Source authoring after fresh DM owner; NO import/claims/pointer/Keychain/profile/runtime execution",
+  "source_base": "e00f84af8189b2a2e0e0e7ccf16ba9da0299e75b",
+  "existing_preedit_hashes": {
+    "app/apple/LocalSQLitePersistence016/LocalSQLiteConnection.swift": "672dcd74b487b13620db01b75c072bc29744bd2df248acfa04b1484df56b6953",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteGameStore.swift": "13892fa70ca6e63b07522ef35a841cc6a3a01955aa88b621dfba443aa5effc6c"
+  },
+  "native_read_only_pins": {
+    "app/apple/LocalGameEngine/LocalStore/LocalGameStore.swift": "e14f8f4f9d03eeacd4801fbf5f3368d3b26a863e47f559e825a4331391623623",
+    "app/apple/LocalGameEngine/LocalStore/LocalGameFiles.swift": "785c28cf710b93a76d217727cd1bee2fc3c47a176b4fdb078502ca2a96e2b71b",
+    "app/apple/LocalGameEngine/LocalStore/LocalCareerRecord.swift": "f5d758f768debb57f2116394c9b210ada350f1f5cc9649f9a994cc53ae2ac9b8",
+    "app/apple/LocalGameEngine/LocalStore/LocalAccountClaim.swift": "ac886d2139102d364e7ffd6e9fb9479b615b7c7f9c93efa48ce558d4cea5c8da",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteHeadCodec.swift": "d222db9710539edc00c0612b2c75594b0f567992f6a0486fcefbae34c010acc7",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteStoreTypes.swift": "e57639f2f4b517f5969752e159a04ec4d47ed9ec1d5ded8615c53c16bbd912fa",
+    "app/apple/LocalSQLitePersistence016/LocalSQLiteSchema.swift": "9f3ad5bb066e024484d393f60ddf69b59a4eb75f906485385b0380e36aedc39d",
+    "app/apple/LocalNamedManualSaves039/LocalNamedManualSaves.swift": "a5b568212259ffbd8a5e1d3b52e62afcdd9f9509880263bdc1017e0b78f1616d",
+    "app/apple/LocalBackendAuthority036/LocalBackendAuthority.swift": "43caff9a76231099bb5bbcbe806b60c66b441119785a651d2d1e10e41c38b835",
+    "app/apple/TheGaffer/LocalProtectedOpen.c": "9e31ec9d0ffd6c70935b7fcdb8031bf130e9f5c05842d4aae803495ffff59297",
+    "app/apple/TheGaffer/LocalProtectedOpen.h": "26a4ad405b072f317412f4ae6101cfcf70f15ffae8b6db629dafbc1f93226c22",
+    "app/apple/LocalCareerDeletion042/LocalCareerDeletion.swift": "32bede74419cadddd0fe6ba19c41c90a2473d70f457a0cf3788fa7eb50d62a71",
+    "app/apple/LocalCareerDeletion042/LocalCareerDeletionAuthority.swift": "ed1c85a2105320fb86e9cf5292209331258f42f2c1311d2bcdc30530a0a785ab"
+  },
+  "prior_design_plan_sha256": "cc7700528a1058002b17a9eb3f579253f8ce91a06deb0b7d95c8295d58762131",
+  "preedit_disposition": "ALL pre-edit AND read-only pins refreshed against actual accepted042 commit; all independently compared to git bytes. Current head3/slot/retired APIs and reference attempt fix accepted, no WIP pins."
+}

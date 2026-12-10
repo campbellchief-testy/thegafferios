@@ -1,0 +1,52 @@
+{
+  "status": "EXACT6_SOURCE_ONLY_GO_ON_ACCEPTED044_FRESH_DM_OWNER_REQUIRED",
+  "new_paths": [
+    "app/apple/LocalSQLiteOrigin045/LocalSQLiteOrigin.swift",
+    "app/apple/LocalSQLiteOrigin045/LocalNativeStoreDispatcher.swift",
+    "app/apple/LocalSQLiteOrigin045/README.md"
+  ],
+  "scope_count": 6,
+  "accepted_preparation_base": "c4d9fc113735972145b57e9d56d0645f1fd73bab",
+  "selected_graph_constraint": "All added claim/origin data and fixed CAS method implementations stay inside existing selected Claim.swift. FileStore references only those selected types. No unselected imports/types in either selected source.",
+  "no_overlap044": true,
+  "copied_receipt_is_live_authority": false,
+  "full_real_root_staging_packet_included": false,
+  "unit_or_Keychain_claim_pointer_profile_engine_execution_authorized": false,
+  "selected_project_or_rule_restamp_authorized": false,
+  "existing_edits": [
+    "app/apple/LocalGameEngine/LocalStore/LocalAccountClaim.swift",
+    "app/apple/LocalGameEngine/LocalStore/LocalGameStore.swift",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteGameStore.swift"
+  ],
+  "source_base": "734108b9c9813aa11ef3c83b3e7a03601aa48476",
+  "existing_preedit_hashes": {
+    "app/apple/LocalGameEngine/LocalStore/LocalAccountClaim.swift": "ac886d2139102d364e7ffd6e9fb9479b615b7c7f9c93efa48ce558d4cea5c8da",
+    "app/apple/LocalGameEngine/LocalStore/LocalGameStore.swift": "e14f8f4f9d03eeacd4801fbf5f3368d3b26a863e47f559e825a4331391623623",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteGameStore.swift": "7899737e5c1627b7ba664f96eed470a9c00c38cdd4c273ddb4dcc76eca76ac80"
+  },
+  "native_read_only_pins": {
+    "app/apple/LocalCopiedSQLiteImport044/LocalCopiedSQLiteImporter.swift": "ed36f922752a4da76c41fd973f087c012b10fa6517c0749549656efc9fb817cc",
+    "app/apple/LocalCopiedSQLiteImport044/LocalCopiedStoreFormat.swift": "0c2ea33dbd4aed0c37a601860993cd91f1a50d7ac7430839c8c022c4fe403a1d",
+    "app/apple/LocalCopiedSQLiteImport044/LocalLegacyCopyVerifier.swift": "bffb52882dc34ad54643fe3f2fbc89c625ce8ce406d1c55dfaf5928cd53a4199",
+    "app/apple/LocalGameEngine/LocalStore/LocalCareerRecord.swift": "f5d758f768debb57f2116394c9b210ada350f1f5cc9649f9a994cc53ae2ac9b8",
+    "app/apple/LocalGameEngine/LocalStore/LocalGameFiles.swift": "785c28cf710b93a76d217727cd1bee2fc3c47a176b4fdb078502ca2a96e2b71b",
+    "app/apple/LocalSQLitePersistence016/LocalSQLiteConnection.swift": "f0f0e1e261f74a2ebc643d3622fda3bba52d13d38303d6656dbfcda0d80a1ca7",
+    "app/apple/LocalSQLitePersistence016/LocalSQLiteSchema.swift": "9f3ad5bb066e024484d393f60ddf69b59a4eb75f906485385b0380e36aedc39d",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteHeadCodec.swift": "d222db9710539edc00c0612b2c75594b0f567992f6a0486fcefbae34c010acc7",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteStoreTypes.swift": "e57639f2f4b517f5969752e159a04ec4d47ed9ec1d5ded8615c53c16bbd912fa",
+    "app/apple/TheGaffer/LocalProtectedOpen.c": "9e31ec9d0ffd6c70935b7fcdb8031bf130e9f5c05842d4aae803495ffff59297",
+    "app/apple/TheGaffer/LocalProtectedOpen.h": "26a4ad405b072f317412f4ae6101cfcf70f15ffae8b6db629dafbc1f93226c22"
+  },
+  "prior_draft_sha256": "a88158baca2e2da424ce41fc79eb73d34698a04884f826a85ebeee47aaf4d0dd",
+  "accepted044_interfaces": {
+    "source_base": "734108b9c9813aa11ef3c83b3e7a03601aa48476",
+    "copy_initializer": "LocalSQLiteGameStore.init(copiedImport:LocalCopiedSQLiteImportReceipt)",
+    "copy_receipt": "private init plus fileprivate verified only in importer file; binds root/format/pointer/concrete LocalCopiedClaimData044",
+    "copy_claim_provider": "LocalCopiedClaimData044:LocalAccountClaimStore ONLY; fileprivate readyData init, addInitializing rejects, internal in-memory monotone replace/export; NOT new live origin role",
+    "metadata": "copiedOrigin requires importRevision/sourceRevision, importHash/sourceHeadHash,migrationComplete=true; default native rejects all imported metadata",
+    "live_initializer_required": "NEW distinct init(liveOrigin:LocalSQLiteOriginReadReceipt), private receipt produced only by045 published-origin inspector bound actual OriginClaimStore; no copied receipt/provider conversion or boolean mode",
+    "observe": "LocalLegacyCopyVerifier.inspect(LocalCopiedDirectory044,format:LocalCopiedStoreFormat)->Snapshot data-only, source lock held",
+    "inventory": "LocalSQLiteConnection.inventory(afterKey:String?=nil)->[SQLiteBlobInventory], fixed16 metadata",
+    "source_Go": "044 ownership released; all045 paths can be authored after fresh DM freeze. No actual live/CAS/import/pointer operation authorized."
+  }
+}

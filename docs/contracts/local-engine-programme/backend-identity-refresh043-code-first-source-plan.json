@@ -1,0 +1,37 @@
+{
+  "status": "SOURCE_PREPARATION_GO_FINAL_GENERATION_ONLY_AFTER_ACCEPTED042",
+  "existing_edits": [
+    "app/apple/LocalBackendBootstrap037/LocalBackendBootstrap.swift",
+    "app/apple/LocalBackendBootstrap037/LocalBackendBuildIdentity.swift",
+    "app/apple/LocalBackendBootstrap037/backend-source-inputs.json",
+    "app/apple/LocalBackendBootstrap037/BackendRules-v1.json",
+    "app/apple/LocalBackendBootstrap037/README.md",
+    "app/tools/generate_backend_rule_manifest.py"
+  ],
+  "existing_preedit_hashes": {
+    "app/apple/LocalBackendBootstrap037/LocalBackendBootstrap.swift": "d6991b0202e485dc668d5582bd340f61f95602aa5acaba65db489dc173709712",
+    "app/apple/LocalBackendBootstrap037/LocalBackendBuildIdentity.swift": "b3472c26e9458d04791c09acf3eb875a90bff1b36073d484bc64137ceeb43839",
+    "app/apple/LocalBackendBootstrap037/backend-source-inputs.json": "1764cb345e482a80441b8d8de083326b14cd3224ccb5e997901ed7bf53161a6b",
+    "app/apple/LocalBackendBootstrap037/BackendRules-v1.json": "ad56455d8bf08d42f532ae2bae938f179d9ad718f89eb024742f292cb2c72114",
+    "app/apple/LocalBackendBootstrap037/README.md": "75140a37220969ea7dcb609734126ba13cab72e4cd2ef0953e28e40f247263d7",
+    "app/tools/generate_backend_rule_manifest.py": "776588fd2404347f7c0bca3670ca408f136e89b9850f68cd5e6a7e884e79ab62"
+  },
+  "new_paths": [],
+  "accepted_authored_base": "eb2048cc1a03b86e71d30ff033e89b26988c3cba",
+  "add_explicit_source_paths": [
+    "app/apple/LocalBackendProgression038/LocalBackendProgressionAdmission.swift",
+    "app/apple/LocalNamedManualSaves039/LocalNamedManualSaves.swift",
+    "app/apple/LocalPreparedFootballReads040/LocalPreparedFootballReads.swift",
+    "app/apple/LocalCareerDeletion042/LocalCareerDeletion.swift",
+    "app/apple/LocalCareerDeletion042/LocalCareerDeletionAuthority.swift"
+  ],
+  "sources_modified_by038_039_040_041_042": "Existing listed inputs automatically hash actual accepted bytes; do not reuse037 source hash map. All new helpers explicitly added.",
+  "format_version_change": {
+    "account_head_max": 3,
+    "sqlite_schema": 1
+  },
+  "actual_042_dependency": "Not frozen or accepted yet: never generate against its WIP or placeholder code. Must fresh accepted-source FF/protection refresh after042, before generation.",
+  "pure_generator_execution": "Only actual final artifact generation and nonmutating check after accepted042; no synthetic test/unit/PHP/runtime/deletion execution.",
+  "selected_rule_manifest_or_project_change_authorized": false,
+  "make_delete_authority_factory_required": false
+}

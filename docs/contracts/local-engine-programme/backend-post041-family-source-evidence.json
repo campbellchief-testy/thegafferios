@@ -1,0 +1,30 @@
+{
+  "status": "READONLY_METHOD_FAMILY_CLOSURE_MAP_NOT_RUNTIME_OR_PERCENTAGE_AUDIT",
+  "php_revision": "3bb0dc5576841afe3cd68cf4910514b552dc1c67",
+  "php_pins": {
+    "web/backend/app/Application/Careers/CareerService.php": "08ef418bc9f23ebc267c3c7243610b22754a8e6f866343c45994b8dbc982a5bb",
+    "web/backend/app/Http/Controllers/Api/V1/CareerController.php": "63daa122634586c2fd8282dbca24e68e3b9aac22cbf2d3ffb341c0a01fc5c05d",
+    "web/backend/app/Application/Careers/PlayMatchService.php": "b064866477ec315bfcefd90a79d5d4a8e75a584b5bbe809166e8d8bd3501ccd3",
+    "web/backend/app/Application/Careers/LiveMatchManagementService.php": "45ee5abd6560d340b27761cdcd75cef79b4a7da73a6479efa1ae725c18e48832",
+    "web/backend/app/Application/Careers/EconomyService.php": "f78b9a7eaf3d30ecd9d728e7e240805a6ad7ff765f114a2771df711695e541a9",
+    "web/backend/app/Application/Careers/LivingCareerService.php": "1b3085615b2fd9b254b0f6c973fc1a4bb43948fdf1b6a47fb9679f088649580a",
+    "web/backend/app/Application/Careers/CompleteSeasonService.php": "ea7a5000f3f26bc807a9dc70c0657e49d1aaf1fa39abc4f1a02b3f9f06380d2f",
+    "web/backend/app/Application/Careers/WeeklyAccountsService.php": "ccaafe624a296d0ac29bc71bc7840d31bf5b90178a4a462468c4e945b26d7848",
+    "web/backend/app/Application/Careers/ClubDecisionService.php": "243d3808fad9623103f1e6f7372cb44b0c531743f3af1f1d8a868ec5caa34b1a",
+    "web/backend/app/Application/Careers/OfferReviewService.php": "a0d07bc7eb9f624b883bf3e8a9ff388f64f37805039cf04a454d0c9ee912550a",
+    "web/backend/app/Application/Careers/MatchSummaryService.php": "8ad6bd8d7a6ab7d5b7febcea0b36233b3858c83df8c22119d908b6e8496d54c9",
+    "web/backend/app/Application/Careers/SnapshotService.php": "2ba36f22f369ec5e55b3fde86a73a0d95544dae643446698567bf01cae2b7c8c",
+    "web/backend/app/Http/Controllers/Api/V1/FootballWorldController.php": "ab06ea03dffb1e7a76987ad69c16ce300be7e14e9a4060054bba0f93813da092"
+  },
+  "native_source_snapshot": "eb2048cc1a03b86e71d30ff033e89b26988c3cba",
+  "active_unaccepted": [
+    "042 career deletion production",
+    "043 final declared source identity refresh"
+  ],
+  "no_Application_or_HTTP_callers_found_for": [
+    "LegacyReconstructedMatch",
+    "MatchSimulator",
+    "SeasonSimulator"
+  ],
+  "no_execution": true
+}
