@@ -127,7 +127,7 @@ import {
   fitnessRisk,
 } from "./playerFitness";
 import { assistantConfidenceAdvice, confidenceLevel } from "./playerConfidence";
-import { manualSections } from "./manualContent";
+import { appleManualSections } from "./appleManualContent";
 import { savedPlaybackMode } from "./playbackPreference";
 import { careerPeriodLabel } from "./careerPresentation";
 import { buildSeasonLaunchStory } from "./seasonLaunch";
@@ -9167,12 +9167,12 @@ function isEuropeanCompetition(competition: string): boolean {
 }
 export function UserManual() {
   const [activeSection, setActiveSection] = useState(
-    manualSections[0]?.id ?? "",
+    appleManualSections[0]?.id ?? "",
   );
   const [query, setQuery] = useState("");
   const normalizedQuery = query.trim().toLowerCase();
   const visibleSections = normalizedQuery
-    ? manualSections
+    ? appleManualSections
         .map((section) => ({
           ...section,
           topics: section.topics.filter((topic) =>
@@ -9187,7 +9187,7 @@ export function UserManual() {
             section.title.toLowerCase().includes(normalizedQuery) ||
             section.topics.length > 0,
         )
-    : manualSections.filter((section) => section.id === activeSection);
+    : appleManualSections.filter((section) => section.id === activeSection);
 
   return (
     <>
@@ -9207,7 +9207,7 @@ export function UserManual() {
       <div className="manual-layout">
         <nav className="manual-contents" aria-label="Manual contents">
           <small>CONTENTS</small>
-          {manualSections.map((section, index) => (
+          {appleManualSections.map((section, index) => (
             <button
               aria-current={activeSection === section.id ? "page" : undefined}
               key={section.id}

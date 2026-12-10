@@ -23,3 +23,20 @@ for (const width of [320, 402]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   });
 }
+
+test("presentation choices persist before a career and the Apple guide is available", async ({ page }) => {
+  await page.goto("/");
+  await page.getByText("Presentation settings", { exact: true }).click();
+  await page.getByLabel("Camera").selectOption("follow");
+  await page.getByRole("button", { name: /large text off/i }).click();
+  await page.reload();
+  await page.getByText("Presentation settings", { exact: true }).click();
+  await expect(page.getByLabel("Camera")).toHaveValue("follow");
+  await expect(page.getByRole("button", { name: /large text on/i })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Read the game manual" }).click();
+  const input = page.getByLabel("SEARCH THE MANUAL");
+  await input.fill("Apple identity");
+  await expect(page.locator(".manual-page")).toContainText("Apple identity");
+  await input.fill("500 durable load credits");
+  await expect(page.locator(".manual-page")).toContainText("500 durable load credits");
+});
