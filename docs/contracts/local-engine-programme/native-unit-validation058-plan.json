@@ -58,5 +58,7 @@
   "056_status": "final defaultall PASS14/183 exit0; first table-container assertion failure retained, test-only correction200df0e",
   "remaining_native_groups": [
     "053"
-  ]
+  ],
+  "storage_performance_status": "NOT_ACCEPTED; observed debug authority39 assertions/979.80s; source repeated-validation note retained, no current mutation or waiver",
+  "storage_performance_source_note": "storage058-repeated-validation-source-assessment.md"
 }

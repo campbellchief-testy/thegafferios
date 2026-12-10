@@ -1,0 +1,17 @@
+{
+  "read_at_commit": "bcc214700cfea9d365c02efba1de4ac58fce2227",
+  "source_pins": {
+    "app/apple/LocalSQLiteStore017/LocalSQLiteGameStore.swift": "be6513acae02e216e428d25934e2803c5722ccbbcbac5fc4d1d1e6baa68ffc6b",
+    "app/apple/LocalSQLitePersistence016/LocalSQLiteConnection.swift": "f0f0e1e261f74a2ebc643d3622fda3bba52d13d38303d6656dbfcda0d80a1ca7",
+    "app/apple/LocalGameEngine/LocalStore/LocalCareerRecord.swift": "f5d758f768debb57f2116394c9b210ada350f1f5cc9649f9a994cc53ae2ac9b8",
+    "app/apple/LocalGameEngine/LocalWorldState.swift": "723934b1358293e1eeaadbc50836bc1e066e20ae86e50dd84dc72413ea5b3207",
+    "app/apple/LocalBackendAuthority036/LocalBackendComputation.swift": "4f4365a4bbcc9a4dd7686fd4e83a2659f069f424695ae4235556b7e6127ee9f7",
+    "app/apple/LocalBackendAuthority036/LocalBackendSnapshotAdapter.swift": "8a35a8f108dba58d002b32b1e0e8d57d856c4d679d37a9c224ba8eb45bf15bec"
+  },
+  "retained_sample_pins": {
+    "work/native-unit-validation058/storage-all-run-001/liveness-sample.txt": "89e209c5239bca0d0a5e679158e15e7a5ac0c0ce58f1a0259035d123093a5049",
+    "work/native-unit-validation058/storage-all-run-001/liveness-sample-002.txt": "b7328671775177329e798ca3540976361264dd352996a9a31cec83fb08675239"
+  },
+  "observation_only": true,
+  "no_new_runtime_or_source_changes": true
+}
