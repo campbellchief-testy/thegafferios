@@ -101,12 +101,29 @@ const careerCapabilityKeys = [
   "namedSaveSlots",
   "deleteCareer",
 ] as const;
+const managedEconomyCapabilityKeys = [
+  "listPlayer",
+  "withdrawListing",
+  "shortlistPlayer",
+  "removeShortlistPlayer",
+  "acceptIncomingOffer",
+  "rejectIncomingOffer",
+  "moveToReserves",
+  "moveToMainSquad",
+] as const;
 export type LocalLibraryCapabilities = Record<
   (typeof libraryCapabilityKeys)[number],
   boolean
 >;
 export type LocalCareerCapabilities = Record<
   (typeof careerCapabilityKeys)[number],
+  boolean
+> & Partial<Record<(typeof managedEconomyCapabilityKeys)[number], boolean>>;
+type BackendLocalCareerCapabilities = Record<
+  | (typeof careerCapabilityKeys)[number]
+  | (typeof managedEconomyCapabilityKeys)[number]
+  | "playMatch"
+  | "advancePreseasonWeek",
   boolean
 >;
 type ContextFields = {
@@ -183,7 +200,7 @@ export type LocalSnapshotV1 = ContextFields & {
   capabilities: LocalCareerCapabilities;
   pendingAction: LocalPending | null;
 };
-export type BackendLocalSnapshotV2 = Omit<LocalSnapshotV1, "schemaVersion" | "capabilities"> & { schemaVersion: 2; capabilities: LocalCareerCapabilities & { playMatch: boolean; advancePreseasonWeek: boolean } };
+export type BackendLocalSnapshotV2 = Omit<LocalSnapshotV1, "schemaVersion" | "capabilities"> & { schemaVersion: 2; capabilities: BackendLocalCareerCapabilities };
 export type LocalSnapshot = LocalSnapshotV1 | BackendLocalSnapshotV2;
 export type LocalAdviceV1 = ContextFields & {
   careerBlobRevision: number;
@@ -953,7 +970,7 @@ export function decodeLocalSnapshot(x: unknown): LocalSnapshotV1 {
   return validateSnapshot(x, 1, careerCapabilityKeys, pending) as LocalSnapshotV1;
 }
 export function decodeBackendLocalSnapshot(x: unknown, pendingValue: (v: unknown) => boolean): BackendLocalSnapshotV2 {
-  return validateSnapshot(x, 2, [...careerCapabilityKeys, "playMatch", "advancePreseasonWeek"], pendingValue) as BackendLocalSnapshotV2;
+  return validateSnapshot(x, 2, [...careerCapabilityKeys, "playMatch", "advancePreseasonWeek", ...managedEconomyCapabilityKeys], pendingValue) as BackendLocalSnapshotV2;
 }
 function validateAdvice(x: unknown, version: 1 | 2): LocalAdvice {
   requireValid(
@@ -1454,6 +1471,14 @@ export type LocalGamePlatform = {
   advanceLocalPreseasonWeek?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number) => Promise<LocalSnapshot>;
   saveLocalNamedSlot?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, slotName: string) => Promise<LocalSnapshot>;
   deleteLocalCareer?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number) => Promise<LocalLibrary>;
+  listLocalPlayer?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, selectionKey: number) => Promise<LocalSnapshot>;
+  withdrawLocalPlayerListing?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, selectionKey: number) => Promise<LocalSnapshot>;
+  shortlistLocalPlayer?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, shortlistKey: string) => Promise<LocalSnapshot>;
+  removeLocalShortlistPlayer?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, shortlistKey: string) => Promise<LocalSnapshot>;
+  acceptLocalIncomingOffer?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, offerKey: string) => Promise<LocalSnapshot>;
+  rejectLocalIncomingOffer?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, offerKey: string) => Promise<LocalSnapshot>;
+  moveLocalPlayerToReserves?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, selectionKey: number) => Promise<LocalSnapshot>;
+  moveLocalPlayerToMainSquad?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, selectionKey: number) => Promise<LocalSnapshot>;
 };
 export function localDraftStorage(storage: Storage, scope?: string) {
   const prefix = scope ? `local-${scope}:` : undefined;

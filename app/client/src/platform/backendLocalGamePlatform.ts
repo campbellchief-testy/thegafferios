@@ -157,6 +157,12 @@ export function createBackendLocalGamePlatform(bridge: Bridge, onContextInvalid:
   const unsupported = async (): Promise<never> => reject("unsupportedProgression");
   function general(action: string, origin: LocalOrigin, id: CareerID, r: number, args: ObjectValue = {}) { if (version !== 2) return unsupported(); return snap(action, origin, { ...currentArgs(id, r), ...args }); }
   function trial(action: string, origin: LocalOrigin, id: CareerID, r: number, trialistKey: string) { input(/^[A-Za-z0-9._-]{1,50}$/.test(trialistKey)); return general(action, origin, id, r, { trialistKey }); }
+  function selection(action: string, origin: LocalOrigin, id: CareerID, r: number, selectionKey: number) { input(integer(selectionKey)); return general(action, origin, id, r, { selectionKey }); }
+  function shortlist(action: string, origin: LocalOrigin, id: CareerID, r: number, shortlistKey: string) {
+    const player=/^player-(0|[1-9][0-9]*)$/.test(shortlistKey) && Number.isSafeInteger(Number(shortlistKey.slice(7)));
+    input(player || (shortlistKey.startsWith("free-") && text(shortlistKey,4096) && shortlistKey.length>5));return general(action,origin,id,r,{shortlistKey});
+  }
+  function offer(action: string, origin: LocalOrigin, id: CareerID, r: number, offerKey: string) {input(/^[A-Za-z0-9._-]{1,50}$/.test(offerKey));return general(action,origin,id,r,{offerKey});}
   return {
     localLibrary: async (origin?: LocalOrigin) => await perform("localLibrary", origin) as LocalLibrary,
     resumeLocalCareer: async (origin: LocalOrigin) => await perform("resumeLocalCareer", origin) as LocalSnapshot | LocalLibrary,
@@ -181,6 +187,14 @@ export function createBackendLocalGamePlatform(bridge: Bridge, onContextInvalid:
     ...(version === 2 ? {
       saveLocalNamedSlot: (origin: LocalOrigin, id: CareerID, r: number, slotName: string) => { input(validNamedSaveName(slotName)); return snap("saveLocalNamedSlot", origin, { ...currentArgs(id, r), slotName }); },
       deleteLocalCareer: async (origin: LocalOrigin, id: CareerID, r: number) => await perform("deleteLocalCareer", origin, currentArgs(id, r)) as LocalLibrary,
+      listLocalPlayer:(origin:LocalOrigin,id:CareerID,r:number,key:number)=>selection("listLocalPlayer",origin,id,r,key),
+      withdrawLocalPlayerListing:(origin:LocalOrigin,id:CareerID,r:number,key:number)=>selection("withdrawLocalPlayerListing",origin,id,r,key),
+      shortlistLocalPlayer:(origin:LocalOrigin,id:CareerID,r:number,key:string)=>shortlist("shortlistLocalPlayer",origin,id,r,key),
+      removeLocalShortlistPlayer:(origin:LocalOrigin,id:CareerID,r:number,key:string)=>shortlist("removeLocalShortlistPlayer",origin,id,r,key),
+      acceptLocalIncomingOffer:(origin:LocalOrigin,id:CareerID,r:number,key:string)=>offer("acceptLocalIncomingOffer",origin,id,r,key),
+      rejectLocalIncomingOffer:(origin:LocalOrigin,id:CareerID,r:number,key:string)=>offer("rejectLocalIncomingOffer",origin,id,r,key),
+      moveLocalPlayerToReserves:(origin:LocalOrigin,id:CareerID,r:number,key:number)=>selection("moveLocalPlayerToReserves",origin,id,r,key),
+      moveLocalPlayerToMainSquad:(origin:LocalOrigin,id:CareerID,r:number,key:number)=>selection("moveLocalPlayerToMainSquad",origin,id,r,key),
       playLocalMatch: (origin: LocalOrigin, id: CareerID, r: number, fixtureIndex: number, selection: import("./localGamePlatform").LocalSelection, playbackMode: string) => {
         input(integer(fixtureIndex, -4) && ["full", "key-actions", "critical-only", "instant"].includes(playbackMode));
         const source = lastSnapshot, fixture = source?.football.fixtures.find(f => f.fixture_index === fixtureIndex);

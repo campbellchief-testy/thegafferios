@@ -133,9 +133,9 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
                 let selection=LocalJSONValue.object(selected);_=try LocalGameAction.selection(selection)
                 let value=try LocalBackendFrontendProjection.advice(capture,origin:captured,selection:selection)
                 try authorize(captured);try store.requireCurrent(capture);try authorize(captured);return .success("advice",value)
-            case "playLocalMatch","advanceLocalPreseasonWeek","processLocalWeekly","acknowledgeLocalWeekly","renewLocalExpiredPlayer","releaseLocalExpiredPlayer","signLocalTrialist","retainLocalTrialist","releaseLocalTrialist","keepLocalOffersOpen":
+            case "playLocalMatch","advanceLocalPreseasonWeek","processLocalWeekly","acknowledgeLocalWeekly","renewLocalExpiredPlayer","releaseLocalExpiredPlayer","signLocalTrialist","retainLocalTrialist","releaseLocalTrialist","keepLocalOffersOpen","listLocalPlayer","withdrawLocalPlayerListing","shortlistLocalPlayer","removeLocalShortlistPlayer","acceptLocalIncomingOffer","rejectLocalIncomingOffer","moveLocalPlayerToReserves","moveLocalPlayerToMainSquad":
                 let capture=try store.readForAction(careerID:request.careerID!,expectedAccountRevision:request.revision!),state=try availability(capture,version:2)
-                let caps=["playLocalMatch":"playMatch","advanceLocalPreseasonWeek":"advancePreseasonWeek","processLocalWeekly":"processWeekly","acknowledgeLocalWeekly":"acknowledgeWeekly","renewLocalExpiredPlayer":"renewExpiredPlayer","releaseLocalExpiredPlayer":"releaseExpiredPlayer","signLocalTrialist":"signTrialist","retainLocalTrialist":"retainTrialist","releaseLocalTrialist":"releaseTrialist","keepLocalOffersOpen":"keepOffersOpen"]
+                let caps=["playLocalMatch":"playMatch","advanceLocalPreseasonWeek":"advancePreseasonWeek","processLocalWeekly":"processWeekly","acknowledgeLocalWeekly":"acknowledgeWeekly","renewLocalExpiredPlayer":"renewExpiredPlayer","releaseLocalExpiredPlayer":"releaseExpiredPlayer","signLocalTrialist":"signTrialist","retainLocalTrialist":"retainTrialist","releaseLocalTrialist":"releaseTrialist","keepLocalOffersOpen":"keepOffersOpen","listLocalPlayer":"listPlayer","withdrawLocalPlayerListing":"withdrawListing","shortlistLocalPlayer":"shortlistPlayer","removeLocalShortlistPlayer":"removeShortlistPlayer","acceptLocalIncomingOffer":"acceptIncomingOffer","rejectLocalIncomingOffer":"rejectIncomingOffer","moveLocalPlayerToReserves":"moveToReserves","moveLocalPlayerToMainSquad":"moveToMainSquad"]
                 guard state.pending == .null,let cap=caps[request.action],state.enabled.contains(cap)else{throw LocalBackendFrontendFailure.unsupportedProgression}
                 let action=try generalRequest(request,capture:capture,state:state),key=try LocalBackendOperationCodec.operationKey(careerID:request.careerID!,reservedRevision:request.revision!+1)
                 let reply=try authority.perform(careerID:request.careerID!,operationID:key,expectedAccountRevision:request.revision!,request:action,authorize:{try self.authorize(captured)})
@@ -196,6 +196,10 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
         result.insert("deleteCareer")
         if record.continuation == .office {
             let status=world.state["living"]?["manager"]?["status"]?.string ?? "employed"
+            if !bridge && status == "employed" {
+                result.formUnion(["listPlayer","withdrawListing","shortlistPlayer","removeShortlistPlayer","moveToReserves","moveToMainSquad"])
+                if world.state["economy"]?["incoming_offers"]?.array?.contains(where:{$0["status"] == .string("pending")}) == true{result.formUnion(["acceptIncomingOffer","rejectIncomingOffer"])}
+            }
             if status == "employed"{result.insert("teamAdvice")}
             if status == "employed",try !LocalContinuationRules.requiresChoices(world),try progressionAllowed(capture,state) {
                 let stage=world.state["calendar"]?["stage"]?.string ?? ""
@@ -227,8 +231,17 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
     }
     private func generalRequest(_ request:LocalBackendFrontendRequest,capture:SQLiteStoreCapture,state:Availability)throws->LocalBackendRequest {
         guard let record=capture.currentRecord,let proof=state.current else{throw LocalBackendFrontendFailure.unsupportedProgression}
-        let bridge=LocalLegacyContinuation.isBridgeFamily(proof.descriptor.request.family)
+        let bridge=LocalLegacyContinuation.isBridgeFamily(proof.descriptor.request.family),d=request.fields
+        func n(_ key:String)throws->Int {Int(try LocalBackendFrontendRequest.integer(d[key],minimum:0))}
         switch request.action {
+        case "listLocalPlayer":return .economy(.listPlayer(playerKey:n("selectionKey")))
+        case "withdrawLocalPlayerListing":return .economy(.withdrawListing(playerKey:n("selectionKey")))
+        case "shortlistLocalPlayer":return .economy(.shortlistPlayer(key:try LocalBackendFrontendRequest.rawText(d["shortlistKey"],limit:4096)))
+        case "removeLocalShortlistPlayer":return .economy(.removeShortlistPlayer(key:try LocalBackendFrontendRequest.rawText(d["shortlistKey"],limit:4096)))
+        case "acceptLocalIncomingOffer":return .economy(.acceptOffer(key:try LocalBackendFrontendRequest.rawText(d["offerKey"],limit:50)))
+        case "rejectLocalIncomingOffer":return .economy(.rejectOffer(key:try LocalBackendFrontendRequest.rawText(d["offerKey"],limit:50)))
+        case "moveLocalPlayerToReserves":return .economy(.moveToReserves(playerKey:n("selectionKey")))
+        case "moveLocalPlayerToMainSquad":return .economy(.moveToMainSquad(playerKey:n("selectionKey")))
         case "playLocalMatch":
             guard let target=try nextFixture(record),request.fields["fixtureIndex"] == .integer(Int64(target.index)),let raw=request.fields["selection"],let mode=request.fields["playbackMode"]?.string,let playback=LocalPlaybackMode(rawValue:mode)else{throw LocalBackendFrontendFailure.unsupportedProgression}
             let selection=try LocalBackendFrontendRequest.selection(raw,requiresXI:target.managed)
@@ -254,8 +267,6 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
             }
             return .economy(.reviewOffers(keys:keys))
         default:
-            let d=request.fields
-            func n(_ key:String)throws->Int {Int(try LocalBackendFrontendRequest.integer(d[key],minimum:0))}
             let decision:LocalPendingClubDecision
             switch request.action {
             case "renewLocalExpiredPlayer":decision=try .renew(playerKey:n("selectionKey"),weeklyWage:n("weeklyWageMinorUnits"),years:n("years"),signingFee:n("signingFeeMinorUnits"))

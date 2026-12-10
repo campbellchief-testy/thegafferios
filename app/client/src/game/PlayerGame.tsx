@@ -1942,6 +1942,22 @@ export default function PlayerGame({
             command.player_key as number,
           ),
         );
+      else if (command.operation === "list-player" && source.capabilities.listPlayer && local?.listLocalPlayer)
+        result=await runLocalSnapshot((api,origin)=>api.listLocalPlayer!(origin,source.career.id,source.accountRevision,command.player_key as number));
+      else if (command.operation === "withdraw-listing" && source.capabilities.withdrawListing && local?.withdrawLocalPlayerListing)
+        result=await runLocalSnapshot((api,origin)=>api.withdrawLocalPlayerListing!(origin,source.career.id,source.accountRevision,command.player_key as number));
+      else if (command.operation === "shortlist-player" && source.capabilities.shortlistPlayer && local?.shortlistLocalPlayer)
+        result=await runLocalSnapshot((api,origin)=>api.shortlistLocalPlayer!(origin,source.career.id,source.accountRevision,command.shortlist_key as string));
+      else if (command.operation === "remove-shortlist-player" && source.capabilities.removeShortlistPlayer && local?.removeLocalShortlistPlayer)
+        result=await runLocalSnapshot((api,origin)=>api.removeLocalShortlistPlayer!(origin,source.career.id,source.accountRevision,command.shortlist_key as string));
+      else if (command.operation === "accept-offer" && source.capabilities.acceptIncomingOffer && local?.acceptLocalIncomingOffer)
+        result=await runLocalSnapshot((api,origin)=>api.acceptLocalIncomingOffer!(origin,source.career.id,source.accountRevision,command.offer_key as string));
+      else if (command.operation === "reject-offer" && source.capabilities.rejectIncomingOffer && local?.rejectLocalIncomingOffer)
+        result=await runLocalSnapshot((api,origin)=>api.rejectLocalIncomingOffer!(origin,source.career.id,source.accountRevision,command.offer_key as string));
+      else if (command.operation === "move-to-reserves" && source.capabilities.moveToReserves && local?.moveLocalPlayerToReserves)
+        result=await runLocalSnapshot((api,origin)=>api.moveLocalPlayerToReserves!(origin,source.career.id,source.accountRevision,command.player_key as number));
+      else if (command.operation === "move-to-main-squad" && source.capabilities.moveToMainSquad && local?.moveLocalPlayerToMainSquad)
+        result=await runLocalSnapshot((api,origin)=>api.moveLocalPlayerToMainSquad!(origin,source.career.id,source.accountRevision,command.player_key as number));
       else {
         unavailableLocalAction();
         onError?.("This instruction is unavailable in the current local game.");
@@ -4642,6 +4658,8 @@ function Squad({
   );
   const movingReservePlayerToFullMainSquad =
     openPlayer?.squad_status === "reserve" && mainSquadCount >= mainSquadLimit;
+  const movingAllowed=!localCapabilities || (openPlayer?.squad_status === "reserve" ? localCapabilities.moveToMainSquad:localCapabilities.moveToReserves);
+  const listingAllowed=!localCapabilities || (openPlayerContract?.listed ? localCapabilities.withdrawListing:localCapabilities.listPlayer);
   const visiblePlayers = players.filter(
     (player) => (player.squad_status ?? "main") === squadSection,
   );
@@ -4840,7 +4858,7 @@ function Squad({
             close={() => setOpenPlayerKey(null)}
             command={command}
             contractPlayer={openPlayerContract}
-            readOnly={Boolean(localCapabilities)}
+            readOnly={!listingAllowed}
             player={openPlayer}
             withdrawalLocked={withdrawalLocked}
             actions={
@@ -4848,7 +4866,7 @@ function Squad({
                 <button
                   className="secondary"
                   disabled={
-                    Boolean(localCapabilities) ||
+                    !movingAllowed ||
                     movingPlayer ||
                     movingReservePlayerToFullMainSquad
                   }
@@ -9971,12 +9989,14 @@ function TransferShortlist({
   command,
   processing,
   pendingKey,
+  removeAllowed=true,
 }: {
   economy: Economy;
   formation: string;
   command: (command: Record<string, unknown>) => Promise<Economy | null>;
   processing: boolean;
   pendingKey: unknown;
+  removeAllowed?:boolean;
 }) {
   const roles = [
     ...new Set(formationSlots(formation).map((slot) => slot.role)),
@@ -10041,7 +10061,7 @@ function TransferShortlist({
                     <button
                       className="market-quiet-action"
                       aria-label={`Remove ${player.name} from shortlist`}
-                      disabled={processing}
+                      disabled={processing || !removeAllowed}
                       aria-busy={pendingKey === player.key}
                       onClick={() =>
                         void command({
@@ -10174,7 +10194,7 @@ function Market({
         aria-label={`Shortlist ${name}`}
         aria-pressed={shortlisted}
         aria-busy={saving}
-        disabled={processing}
+        disabled={processing || Boolean(localCapabilities && !(shortlisted ? localCapabilities.removeShortlistPlayer:localCapabilities.shortlistPlayer))}
         onClick={() =>
           void command({
             operation: shortlisted
@@ -10270,7 +10290,8 @@ function Market({
     offerKey: string,
     operation: "accept-offer" | "reject-offer",
   ) {
-    if (localCapabilities || respondingOfferKeysRef.current.has(offerKey))
+    const allowed=!localCapabilities || (operation === "accept-offer" ? localCapabilities.acceptIncomingOffer:localCapabilities.rejectIncomingOffer);
+    if (!allowed || respondingOfferKeysRef.current.has(offerKey))
       return;
     respondingOfferKeysRef.current.add(offerKey);
     setRespondingOfferKeys((current) => new Set(current).add(offerKey));
@@ -10588,8 +10609,7 @@ function Market({
               key={item}
               aria-pressed={section === item}
               disabled={
-                Boolean(localCapabilities) &&
-                !["contracts", "offers"].includes(item)
+                Boolean(localCapabilities) && item === "negotiations"
               }
               onClick={() => setSection(item)}
             >
@@ -10605,6 +10625,7 @@ function Market({
           command={command}
           processing={processing}
           pendingKey={pendingCommand?.shortlist_key}
+          removeAllowed={!localCapabilities || localCapabilities.removeShortlistPlayer}
         />
       )}
       {renewalPlayer && (
@@ -12358,7 +12379,7 @@ function Market({
                           </button>
                           <button
                             disabled={
-                              Boolean(localCapabilities) ||
+                              Boolean(localCapabilities && !(player.listed ? localCapabilities.withdrawListing:localCapabilities.listPlayer)) ||
                               (player.listed && listingWithdrawalLocked)
                             }
                             onClick={() =>
@@ -12521,7 +12542,7 @@ function Market({
                     )}
                     <button
                       disabled={
-                        Boolean(localCapabilities) ||
+                        Boolean(localCapabilities && !localCapabilities.acceptIncomingOffer) ||
                         respondingOfferKeys.has(offer.offer_key) ||
                         resolvedOfferKeys.has(offer.offer_key)
                       }
@@ -12533,7 +12554,7 @@ function Market({
                     </button>
                     <button
                       disabled={
-                        Boolean(localCapabilities) ||
+                        Boolean(localCapabilities && !localCapabilities.rejectIncomingOffer) ||
                         respondingOfferKeys.has(offer.offer_key) ||
                         resolvedOfferKeys.has(offer.offer_key)
                       }

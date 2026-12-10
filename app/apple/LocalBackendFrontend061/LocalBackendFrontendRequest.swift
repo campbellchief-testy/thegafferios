@@ -22,6 +22,10 @@ internal struct LocalBackendFrontendRequest {
         "processLocalWeekly":["careerID","expectedAccountRevision"],"acknowledgeLocalWeekly":["careerID","expectedAccountRevision"],
         "renewLocalExpiredPlayer":["careerID","expectedAccountRevision","selectionKey","weeklyWageMinorUnits","years","signingFeeMinorUnits"],
         "releaseLocalExpiredPlayer":["careerID","expectedAccountRevision","selectionKey"],
+        "listLocalPlayer":["careerID","expectedAccountRevision","selectionKey"],"withdrawLocalPlayerListing":["careerID","expectedAccountRevision","selectionKey"],
+        "shortlistLocalPlayer":["careerID","expectedAccountRevision","shortlistKey"],"removeLocalShortlistPlayer":["careerID","expectedAccountRevision","shortlistKey"],
+        "acceptLocalIncomingOffer":["careerID","expectedAccountRevision","offerKey"],"rejectLocalIncomingOffer":["careerID","expectedAccountRevision","offerKey"],
+        "moveLocalPlayerToReserves":["careerID","expectedAccountRevision","selectionKey"],"moveLocalPlayerToMainSquad":["careerID","expectedAccountRevision","selectionKey"],
         "signLocalTrialist":["careerID","expectedAccountRevision","trialistKey"],"retainLocalTrialist":["careerID","expectedAccountRevision","trialistKey"],"releaseLocalTrialist":["careerID","expectedAccountRevision","trialistKey"],
         "keepLocalOffersOpen":["careerID","expectedAccountRevision"]],uniquingKeysWith:{$1})
     private static let echoes:Set<String>=["expectedNativeAccountEpoch","expectedViewEpoch"]
@@ -70,7 +74,13 @@ internal struct LocalBackendFrontendRequest {
         case "renewLocalExpiredPlayer":
             _=try Self.integer(d["selectionKey"],minimum:0);_=try Self.integer(d["weeklyWageMinorUnits"]);_=try Self.integer(d["signingFeeMinorUnits"],minimum:0)
             guard let years=d["years"]?.integer,(1...5).contains(years)else{throw LocalBackendFrontendFailure.invalidRequest}
-        case "releaseLocalExpiredPlayer":_=try Self.integer(d["selectionKey"],minimum:0)
+        case "releaseLocalExpiredPlayer","listLocalPlayer","withdrawLocalPlayerListing","moveLocalPlayerToReserves","moveLocalPlayerToMainSquad":_=try Self.integer(d["selectionKey"],minimum:0)
+        case "shortlistLocalPlayer","removeLocalShortlistPlayer":
+            let key=try Self.rawText(d["shortlistKey"],limit:4096)
+            if key.hasPrefix("player-"){let suffix=String(key.dropFirst(7));guard let n=Int64(suffix),n>=0,n<=LocalStoreCodec.maximumRevision,String(n)==suffix else{throw LocalBackendFrontendFailure.invalidRequest}}
+            else{guard key.hasPrefix("free-"),key.utf8.count>5 else{throw LocalBackendFrontendFailure.invalidRequest}}
+        case "acceptLocalIncomingOffer","rejectLocalIncomingOffer":
+            let key=try Self.rawText(d["offerKey"],limit:50);guard key.range(of:"^[A-Za-z0-9._-]{1,50}$",options:.regularExpression) != nil else{throw LocalBackendFrontendFailure.invalidRequest}
         case "signLocalTrialist","retainLocalTrialist","releaseLocalTrialist":
             let key=try Self.text(d["trialistKey"],limit:50);guard key.range(of:"^[A-Za-z0-9._-]{1,50}$",options:.regularExpression) != nil else{throw LocalBackendFrontendFailure.invalidRequest}
         default:break
