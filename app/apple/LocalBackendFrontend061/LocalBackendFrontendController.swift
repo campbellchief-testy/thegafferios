@@ -126,7 +126,8 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
                 committed=true;return try view(reply.capture,origin:captured,library:false,mutation:true,version:request.version)
             case "localTeamAdvice":
                 let capture=try store.readForAction(careerID:request.careerID!,expectedAccountRevision:request.revision!),state=try availability(capture,version:2)
-                guard state.pending == .null,state.enabled.contains("teamAdvice"),var world=capture.currentRecord?.world,let human=world.state["human_club_key"]?.integer,let clubs=world.state["clubs"]?.array,human>=0,human<Int64(clubs.count),let formation=request.fields["formation"]?.string,clubs[Int(human)]["default_formation"] == .string(formation)else{throw LocalBackendFrontendFailure.unsupportedProgression}
+                guard state.pending == .null,state.enabled.contains("teamAdvice"),let record=capture.currentRecord,let human=record.world.state["human_club_key"]?.integer,let clubs=record.world.state["clubs"]?.array,human>=0,human<Int64(clubs.count),let formation=request.fields["formation"]?.string,clubs[Int(human)]["default_formation"] == .string(formation)else{throw LocalBackendFrontendFailure.unsupportedProgression};var world=record.world
+                if let target=try nextFixture(record),target.managed,target.index>=0 {var root=world.state.object!;root["active_fixture_index"] = .integer(Int64(target.index));world=try LocalWorldState(state:.object(root))}
                 guard var selected=try LocalSeasonSelection.selection(world:&world,clubKey:Int(human)).object else{throw LocalBackendFrontendFailure.projectionUnavailable}
                 if selected["individual_tactics"] == .array([]){selected["individual_tactics"] = .object([:])}
                 if selected["planned_substitutions"] == nil{selected["planned_substitutions"] = .array([])}
