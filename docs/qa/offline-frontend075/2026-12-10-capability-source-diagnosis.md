@@ -1,0 +1,9 @@
+# Stadium capability source diagnosis
+
+On accepted `ada880f`, the false value is produced in `LocalBackendFrontendController.generalCapabilities(_:_: )`. Inside the ordinary employed Office branch, `requestStadium` is inserted only by the single compound guard that reads `capacity` and `project` directly from `world.state["living"]["stadium"]` and cash directly from `world.state["economy"]["cash_minor_units"]`.
+
+The same function has already computed normalized public `economyView`/`finance` and `livingView`. Fresh native evidence shows those exact snapshot values satisfy the contract while the raw-world compound guard does not insert the capability. The operation proof is ordinary (`create`, followed by `economy`), so the bridge guard is not the cause. The inconsistency is the capability’s use of raw optional fields while the UI contract and the living command operate on ensured/projected state.
+
+Smallest safe product correction: keep the existing Office/employed/non-legacy gates and numeric bounds, but derive the capability’s stadium object from `livingView["stadium"]` and cash from `finance["cash_minor_units"]`, both already computed in that branch. Do not bypass the real living command: it must still recompute exact `(target-current) * 85,000`, affordability and duplicate-project rules before publication.
+
+Focused regression belongs in `app/apple/LocalBackendFrontendTests075/BackendRecoveryStadiumLiveTests.swift`: create the same genuine disposable native career, resolve its opening offer, obtain a fresh same-revision snapshot, assert all predicates and `requestStadium == true`, then issue `current+1`, verify one publication/project/ledger debit, and prove a second request is rejected without a write. A small source-level capability test may supplement it, but the disposable Controller/authority test is the acceptance gate because client request-shape tests cannot detect native capability derivation.
