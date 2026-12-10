@@ -25,9 +25,28 @@ enum AuthorityStoreTests053 {
         try h.unchanged("native admission denial"){let revision=try h.store.library().revision;_=try h.authority.perform(careerID:T.career,operationID:LocalBackendOperationCodec.operationKey(careerID:T.career,reservedRevision:revision+1),expectedAccountRevision:revision,request:.save,authorize:{throw T.Failure.injected})}
         let wrong=LocalBackendAuthority(store:h.store,catalogue:assets.bootstrap.catalogue,factory:assets.bootstrap.factory,context:try LocalBackendRuleContext(fingerprint:String(repeating:"b",count:64)))
         try h.unchanged("incompatible rule descriptor cannot relabel current result"){let revision=try h.store.library().revision;_=try wrong.perform(careerID:T.career,operationID:LocalBackendOperationCodec.operationKey(careerID:T.career,reservedRevision:revision+1),expectedAccountRevision:revision,request:.save,authorize:{})}
+        try freshBytesAfterWarmReturn(assets)
         try concurrency(h)
         try recovery(h)
         try actualInterval(h)
+    }
+    static func freshBytesAfterWarmReturn(_ assets:T.Assets)throws {
+        let h=try T.Harness(assets);defer{h.close()}
+        _=try h.create()
+        let named=try h.named("Warm referenced slot")
+        _=try h.perform(.save) // slot is now a historical immutable root, not an alias for current.
+        let warm=try h.store.captureCurrent()
+        try T.check(warm.manualSlots.count==1 && warm.manualSlots[0].reference==named.reference && warm.currentReference != named.reference,"real current and historical slot rows to warm")
+        _=try h.store.currentBackend(capture:warm)
+        let account=try h.store.library(),claim=try h.claims.exported()
+        try T.check(account.balance==500 && account.ledger.count==1 && account.pending==nil,"warm-return input has one grant and no pending/debit")
+        // All Store/connection calls above have returned. Tamper only our disposable SQL row, then reuse SAME instance.
+        try T.corruptReferencedCandidateAfterWarmReturn(h,reference:named.reference)
+        let corrupt:(Error)->Bool={($0 as? LocalStoreFailure) == .corrupt}
+        try h.unchanged("fresh library rejects post-warm slot bytes",accept:corrupt){_=try h.store.library()}
+        try h.unchanged("fresh capture rejects post-warm slot bytes",accept:corrupt){_=try h.store.captureCurrent()}
+        try h.unchanged("fresh resume rejects post-warm slot bytes",accept:corrupt){_=try h.store.resumeCurrent()}
+        try T.check(h.claims.exported()==claim,"tampered read cannot replace claim or silently grant again")
     }
     final class Replies {
         private let lock=NSLock()

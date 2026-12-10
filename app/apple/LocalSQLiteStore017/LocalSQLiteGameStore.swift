@@ -97,6 +97,28 @@ final class LocalSQLiteGameStore {
     private let nativeOrigin:LocalNativeSQLiteOriginReceipt?
     private let fault:(SQLiteStoreFaultPoint)throws->Void
     private var connection:LocalSQLiteConnection?
+    /// Pure syntax/value results only. Ownership, links, rows, heads and witnesses are never cached.
+    private struct ParsedCandidate {
+        let fields:[String:LocalJSONValue]
+        // Schema1 schema-only peeks retain their original behavior; record validation stays at read/decode.
+        let validatedRecord:LocalCareerRecord?
+    }
+    private struct CandidateParseEntry { let bytes:Data, parsed:ParsedCandidate }
+    private var candidateParses:[CandidateParseEntry]=[]
+    private var candidateParseBytes=0
+    private func clearCandidateParses() { candidateParses.removeAll(keepingCapacity:true);candidateParseBytes=0 }
+    /// Fixed FIFO: at most8 entries/32MiB actual RAW bytes, not a total parsed-value heap claim.
+    private func rememberCandidate(_ parsed:ParsedCandidate,bytes:Data) {
+        let limit=32*1024*1024
+        guard bytes.count<=limit else{return}
+        while !candidateParses.isEmpty && (candidateParses.count>=8 || candidateParseBytes>limit-bytes.count) {
+            candidateParseBytes-=candidateParses.removeFirst().bytes.count
+        }
+        candidateParses.append(CandidateParseEntry(bytes:bytes,parsed:parsed));candidateParseBytes+=bytes.count
+    }
+    private func invalidatingCandidateParses<T>(_ body:()throws->T) rethrows -> T {
+        clearCandidateParses();defer{clearCandidateParses()};return try body()
+    }
     // Positive evidence only from THIS instance observing a successful normal EXTRA commit return.
     // A reopened/read-only successor is NOT evidence the rollback-journal/directory barrier completed.
     private var confirmedDurableHead:(genesis:String,revision:Int64,hash:String)?
@@ -361,10 +383,12 @@ final class LocalSQLiteGameStore {
             recordOpening?(SQLiteOpeningWitness(accountKey:accountKey,genesisID:old.genesisID,headHash:row.hash,revision:1))
             let db=try database(create:snapshot==nil)
             try fault(.beforeGenesisCommit)
-            try db.withImmediateTransaction {
-                guard try db.isLogicallyEmptyAndForeignKeysValid() else{throw LocalStoreFailure.corrupt}
-                try db.insertMetadata(accountKey:accountKey,genesisID:old.genesisID)
-                try db.insertHead(row);try fault(.genesisWriteArmed)
+            try invalidatingCandidateParses {
+                try db.withImmediateTransaction {
+                    guard try db.isLogicallyEmptyAndForeignKeysValid() else{throw LocalStoreFailure.corrupt}
+                    try db.insertMetadata(accountKey:accountKey,genesisID:old.genesisID)
+                    try db.insertHead(row);try fault(.genesisWriteArmed)
+                }
             }
             confirmedDurableHead=(old.genesisID,row.revision,row.hash)
             try fault(.afterGenesisCommit);snapshot=try databaseSnapshot()
@@ -428,17 +452,19 @@ final class LocalSQLiteGameStore {
         if let id=state.head.pendingCleanup{guard purgeCareerID == id else{throw LocalStoreFailure.corrupt}}
         else{guard purgeCareerID == nil else{throw LocalStoreFailure.corrupt}}
         try fault(.beforeHeadTransaction)
-        try db.withImmediateTransaction {
-            try validateMetadata(db.metadata(),genesis:state.head.genesisID)
-            _ = try db.isLogicallyEmptyAndForeignKeysValid()
-            try db.advanceHead(expectedRevision:state.head.revision,expectedHash:state.hash,expectedCanonical:state.bytes,next:SQLiteHead(role:.current,revision:next.revision,hash:GameDataBundle.hash(data),canonical:data))
-            if let id=purgeCareerID {
-                guard state.head.pendingCleanup == id,let receipt=next.retiredCareers[id],!receipt.cleanupPending,next.pendingCleanup == nil else{throw LocalStoreFailure.corrupt}
-                guard let prior=try db.head(.predecessor),let current=try db.head(.current)else{throw LocalStoreFailure.corrupt}
-                try noDeletedReferences(LocalSQLiteHeadCodec.decode(prior),careerID:id);try noDeletedReferences(LocalSQLiteHeadCodec.decode(current),careerID:id)
-                _=try db.purgeCareerBlobs(careerID:id)
+        try invalidatingCandidateParses {
+            try db.withImmediateTransaction {
+                try validateMetadata(db.metadata(),genesis:state.head.genesisID)
+                _ = try db.isLogicallyEmptyAndForeignKeysValid()
+                try db.advanceHead(expectedRevision:state.head.revision,expectedHash:state.hash,expectedCanonical:state.bytes,next:SQLiteHead(role:.current,revision:next.revision,hash:GameDataBundle.hash(data),canonical:data))
+                if let id=purgeCareerID {
+                    guard state.head.pendingCleanup == id,let receipt=next.retiredCareers[id],!receipt.cleanupPending,next.pendingCleanup == nil else{throw LocalStoreFailure.corrupt}
+                    guard let prior=try db.head(.predecessor),let current=try db.head(.current)else{throw LocalStoreFailure.corrupt}
+                    try noDeletedReferences(LocalSQLiteHeadCodec.decode(prior),careerID:id);try noDeletedReferences(LocalSQLiteHeadCodec.decode(current),careerID:id)
+                    _=try db.purgeCareerBlobs(careerID:id)
+                }
+                try fault(.headWriteArmed)
             }
-            try fault(.headWriteArmed)
         }
         confirmedDurableHead=(next.genesisID,next.revision,GameDataBundle.hash(data))
         try fault(.afterHeadCommit)
@@ -639,10 +665,10 @@ final class LocalSQLiteGameStore {
             let parts=try LocalBackendOperationCodec.operationParts(operationID)
             guard parts.career == careerID else{throw LocalBackendFailure.invalidRequest}
             guard let data=try blob(operationID)else{return nil}
-            let found=try candidateFields(data)
-            guard found["schema_version"] == .integer(2)else{throw LocalBackendFailure.unavailable}
+            let found=try parsedCandidate(data),foundFields=found.fields
+            guard foundFields["schema_version"] == .integer(2)else{throw LocalBackendFailure.unavailable}
             if state.head.pending?.candidateKey == operationID{throw LocalStoreFailure.pendingCommand}
-            let original=try LocalPendingCommand(json:found["command"]!)
+            let original=try LocalPendingCommand(json:foundFields["command"]!)
             if case let .manualSave(name,_)=try LocalBackendOperationCodec.descriptor(original.input).request {
                 guard let slot=state.head.manualSlots.first(where:{LocalNamedManualSaves.sameName($0.name,name)}),slot.reference.blobKey == operationID else{throw LocalBackendFailure.conflict}
                 try validateNamedSlot(slot,head:state.head)
@@ -652,13 +678,13 @@ final class LocalSQLiteGameStore {
             var bytesRead=0,visited=0
             while true {
                 visited += 1;guard visited<=4096 else{throw LocalStoreFailure.unsupportedSize}
-                let fields=try backendFields(ref,genesis:state.head.genesisID)
-                let record=try LocalCareerRecord(json:fields["record"]!),command=try LocalPendingCommand(json:fields["command"]!)
+                let parsed=try backendFields(ref,genesis:state.head.genesisID),fields=parsed.fields
+                let record=parsed.validatedRecord!,command=try LocalPendingCommand(json:fields["command"]!)
                 bytesRead += try LocalStoreCodec.bytes(record.json,maximumBytes:Self.blobLimit).count
                 guard bytesRead<=128*1024*1024 else{throw LocalStoreFailure.unsupportedSize}
                 if ref.blobKey == operationID {
                     guard ref.blobHash == GameDataBundle.hash(data)else{throw LocalStoreFailure.corrupt}
-                    return try owned(ref,fields:fields,state:state)
+                    return try owned(ref,fields:parsed,state:state)
                 }
                 if case let .adoptLegacy(expected)=try LocalBackendOperationCodec.descriptor(command.input).request {
                     guard command.source == expected else{throw LocalStoreFailure.corrupt}
@@ -730,15 +756,15 @@ final class LocalSQLiteGameStore {
         }}
     }
     func requireOwnedBackendCurrent(_ proof:SQLiteOwnedBackendOperation)throws {try requireCurrent(proof.capture)}
-    private func owned(_ ref:LocalCareerReference,fields:[String:LocalJSONValue],state:State)throws->SQLiteOwnedBackendOperation {
-        let command=try LocalPendingCommand(json:fields["command"]!),record=try LocalCareerRecord(json:fields["record"]!),descriptor=try LocalBackendOperationCodec.descriptor(command.input),outcome=try LocalBackendOutcome(fields["outcome"]!)
+    private func owned(_ ref:LocalCareerReference,fields parsed:ParsedCandidate,state:State)throws->SQLiteOwnedBackendOperation {
+        let fields=parsed.fields,record=parsed.validatedRecord!
+        let command=try LocalPendingCommand(json:fields["command"]!),descriptor=try LocalBackendOperationCodec.descriptor(command.input),outcome=try LocalBackendOutcome(fields["outcome"]!)
         guard command.reservedRevision<state.head.revision,descriptor.operationID == ref.blobKey else{throw LocalStoreFailure.corrupt}
         return SQLiteOwnedBackendOperation(record:record,descriptor:descriptor,outcome:outcome,command:command,reference:ref,capture:try capture(state))
     }
-    private func backendFields(_ ref:LocalCareerReference,genesis:String)throws->[String:LocalJSONValue] {
-        _=try read(ref,genesis:genesis)
-        guard let data=try blob(ref.blobKey)else{throw LocalStoreFailure.corrupt}
-        let fields=try candidateFields(data);guard fields["schema_version"] == .integer(2)else{throw LocalBackendFailure.unavailable};return fields
+    private func backendFields(_ ref:LocalCareerReference,genesis:String)throws->ParsedCandidate {
+        let parsed=try readCandidate(ref,genesis:genesis)
+        guard parsed.fields["schema_version"] == .integer(2)else{throw LocalBackendFailure.unavailable};return parsed
     }
     private func preflightBackendCompletion(_ record:LocalCareerRecord,command:LocalPendingCommand,outcome:LocalBackendOutcome,state:State)throws->Data {
         guard record.careerID == command.careerID else{throw LocalStoreFailure.invalidInput}
@@ -768,7 +794,7 @@ final class LocalSQLiteGameStore {
         let previousRecord:LocalCareerRecord?,previousDescriptor:LocalBackendDescriptor?
         if let ref=command.source {
             guard command.action == .saveCareer,ref.careerID == command.careerID,ref.revision<command.reservedRevision else{throw LocalStoreFailure.corrupt}
-            let fields=try backendFields(ref,genesis:genesis),sourceRecord=try LocalCareerRecord(json:fields["record"]!)
+            let parsed=try backendFields(ref,genesis:genesis),fields=parsed.fields,sourceRecord=parsed.validatedRecord!
             let previousCommand=try LocalPendingCommand(json:fields["command"]!)
             previousDescriptor=try LocalBackendOperationCodec.descriptor(previousCommand.input);previousRecord=sourceRecord
             guard previousDescriptor?.context == descriptor.context,record.name == sourceRecord.name,try LocalBackendOperationCodec.descriptor(LocalBackendComputation.descriptor(operationID:descriptor.operationID,request:descriptor.request,context:descriptor.context,source:sourceRecord)) == command.input else{throw LocalStoreFailure.corrupt}
@@ -795,8 +821,8 @@ final class LocalSQLiteGameStore {
                     guard let previousRecord,let previousDescriptor,let previous else{throw LocalStoreFailure.corrupt}
                     return (previousRecord,try LocalBackendOutcome(.object(previous)),ref,previousDescriptor.request)
                 }
-                let fields=try backendFields(ref,genesis:genesis),originalCommand=try LocalPendingCommand(json:fields["command"]!)
-                return try (LocalCareerRecord(json:fields["record"]!),LocalBackendOutcome(fields["outcome"]!),ref,LocalBackendOperationCodec.descriptor(originalCommand.input).request)
+                let parsed=try backendFields(ref,genesis:genesis),fields=parsed.fields,originalCommand=try LocalPendingCommand(json:fields["command"]!)
+                return try (parsed.validatedRecord!,LocalBackendOutcome(fields["outcome"]!),ref,LocalBackendOperationCodec.descriptor(originalCommand.input).request)
             }
             try LocalBackendProgressionAdmission.require(request:descriptor.request,currentRecord:previousRecord,activeMatch:interval(prior("active_match")),activeWeekly:interval(prior("active_weekly")))
         }
@@ -818,7 +844,7 @@ final class LocalSQLiteGameStore {
         }
         if family == "weekly" || family == "decision" || family == "offer-review" {
             guard let previousRecord else{throw LocalStoreFailure.corrupt}
-            let matchRef=try LocalCareerReference(json:m),matchFields=try backendFields(matchRef,genesis:genesis),matchRecord=try LocalCareerRecord(json:matchFields["record"]!),matchOutcome=try LocalBackendOutcome(matchFields["outcome"]!)
+            let matchRef=try LocalCareerReference(json:m),matchParsed=try backendFields(matchRef,genesis:genesis),matchFields=matchParsed.fields,matchRecord=matchParsed.validatedRecord!,matchOutcome=try LocalBackendOutcome(matchFields["outcome"]!)
             guard matchOutcome.value["family"] == .string("match"),matchOutcome.value["season_advanced"] == .bool(false)else{throw LocalStoreFailure.corrupt}
             _=try LocalOwnedMatchSummary.validateMatch(record:matchRecord,outcome:matchOutcome)
             let identity=matchOutcome.value["report_identity"]!,index=try LocalOwnedMatchSummary.integer(identity["fixture_index"],-4)
@@ -827,7 +853,7 @@ final class LocalSQLiteGameStore {
                 try LocalIntervalEffectSupport.assertIntervalWorld(previousRecord.world)
                 guard LocalIntervalEffectSupport.sameInterval(previousRecord.world,matchRecord.world,includeMarket:true),previousRecord.world.state["living"]?["manager"]?["status"] == .string("employed"),try LocalWeeklyIntervalComputation.projectLedger(world:record.world,originalMatchWorld:matchRecord.world,sourceMatchOperationID:matchRef.blobKey) == outcome.value["detail"]else{throw LocalStoreFailure.corrupt}
             }else{
-                let weeklyRef=try LocalCareerReference(json:w),weeklyFields=try backendFields(weeklyRef,genesis:genesis),weeklyRecord=try LocalCareerRecord(json:weeklyFields["record"]!),weeklyOutcome=try LocalBackendOutcome(weeklyFields["outcome"]!)
+                let weeklyRef=try LocalCareerReference(json:w),weeklyParsed=try backendFields(weeklyRef,genesis:genesis),weeklyFields=weeklyParsed.fields,weeklyRecord=weeklyParsed.validatedRecord!,weeklyOutcome=try LocalBackendOutcome(weeklyFields["outcome"]!)
                 guard weeklyOutcome.value["family"] == .string("weekly"),weeklyOutcome.value["source_match"] == .string(matchRef.blobKey),try LocalWeeklyIntervalComputation.projectLedger(world:weeklyRecord.world,originalMatchWorld:matchRecord.world,sourceMatchOperationID:matchRef.blobKey) == weeklyOutcome.value["detail"]else{throw LocalStoreFailure.corrupt}
                 try LocalIntervalEffectSupport.decisionContext(previousRecord.world,weeklyRecord.world)
                 if case let .decision(_,_,decision)=descriptor.request {
@@ -881,18 +907,22 @@ final class LocalSQLiteGameStore {
 
     private func candidate(_ record: LocalCareerRecord, command: LocalPendingCommand, genesis: String) throws -> LocalJSONValue { .object(["schema_version":.integer(1),"account_key":.string(accountKey),"genesis_id":.string(genesis),"command_digest":.string(try command.digest),"source_hash":command.source.map{.string($0.blobHash)} ?? .null,"reserved_revision":.integer(command.reservedRevision),"record":record.json]) }
     private func decodeCandidate(_ data: Data, command: LocalPendingCommand, genesis: String) throws -> LocalCareerRecord {
-        let d = try candidateFields(data)
+        let parsed=try parsedCandidate(data),d=parsed.fields
         if d["schema_version"] == .integer(2){guard try LocalPendingCommand(json:d["command"]!) == command else{throw LocalStoreFailure.corrupt}}
         else{guard !LocalBackendOperationCodec.isBackend(command.input)else{throw LocalStoreFailure.corrupt}}
         guard d["account_key"] == .string(accountKey), d["genesis_id"] == .string(genesis), d["command_digest"] == .string(try command.digest), d["source_hash"] == (command.source.map{.string($0.blobHash)} ?? .null), d["reserved_revision"] == .integer(command.reservedRevision) else { throw LocalStoreFailure.corrupt }
-        let record = try LocalCareerRecord(json:d["record"]!); guard record.careerID == command.careerID else { throw LocalStoreFailure.corrupt }; return record
+        let record = try parsed.validatedRecord ?? LocalCareerRecord(json:d["record"]!); guard record.careerID == command.careerID else { throw LocalStoreFailure.corrupt }; return record
     }
-    private func candidateFields(_ data: Data) throws -> [String:LocalJSONValue] {
+    private func candidateFields(_ data: Data) throws -> [String:LocalJSONValue] {try parsedCandidate(data).fields}
+    private func parsedCandidate(_ data:Data)throws->ParsedCandidate {
+        // The fetched row/digest and caller ref/context checks remain outside this pure exact-byte lookup.
+        if let entry=candidateParses.first(where:{$0.bytes == data}){return entry.parsed}
         let raw=try LocalStoreCodec.unwrap(data,maximumBytes:Self.blobLimit)
         let keys:Set<String>=["schema_version","account_key","genesis_id","command_digest","source_hash","reserved_revision","record"]
         let backend=raw["schema_version"] == .integer(2)
         let d=try LocalStoreCodec.object(raw,keys:backend ? keys.union(["command","outcome"]):keys)
         guard d["schema_version"] == .integer(1) || backend,LocalStoreCodec.isHash(try LocalStoreCodec.string(d,"command_digest")),d["source_hash"] == .null || d["source_hash"]?.string.map(LocalStoreCodec.isHash) == true else{throw LocalStoreFailure.corrupt}
+        var validatedRecord:LocalCareerRecord?
         if backend {
             let command=try LocalPendingCommand(json:d["command"]!),descriptor=try LocalBackendOperationCodec.descriptor(command.input),outcome=try LocalBackendOutcome(d["outcome"]!),record=try LocalCareerRecord(json:d["record"]!)
             guard d["account_key"] == .string(command.accountKey),d["command_digest"] == .string(try command.digest),d["source_hash"] == (command.source.map{.string($0.blobHash)} ?? .null),d["reserved_revision"] == .integer(command.reservedRevision),descriptor.operationID == command.candidateKey,record.careerID == command.careerID,outcome.value["family"] == .string(descriptor.request.family)else{throw LocalStoreFailure.corrupt}
@@ -913,16 +943,21 @@ final class LocalSQLiteGameStore {
             if LocalLegacyContinuation.isBridgeFamily(descriptor.request.family) {
                 guard let source=command.source,outcome.value["detail"]?["source_reference"] == source.json else{throw LocalStoreFailure.corrupt}
             }
+            validatedRecord=record
         }
-        return d
+        let parsed=ParsedCandidate(fields:d,validatedRecord:validatedRecord)
+        rememberCandidate(parsed,bytes:data);return parsed
     }
     private func read(_ ref: LocalCareerReference, genesis: String) throws -> LocalCareerRecord {
+        try readCandidate(ref,genesis:genesis).validatedRecord!
+    }
+    private func readCandidate(_ ref:LocalCareerReference,genesis:String)throws->ParsedCandidate {
         guard let data = try blob(ref.blobKey), GameDataBundle.hash(data) == ref.blobHash else { throw LocalStoreFailure.corrupt }
-        let d = try candidateFields(data)
+        let parsed=try parsedCandidate(data),d=parsed.fields
         if nativeOrigin != nil {guard d["schema_version"] == .integer(2)else{throw LocalStoreFailure.corrupt}}
         guard d["account_key"] == .string(accountKey), d["genesis_id"] == .string(genesis), d["reserved_revision"] == .integer(ref.revision) else { throw LocalStoreFailure.corrupt }
-        let record = try LocalCareerRecord(json:d["record"]!), verified = try LocalCareerReference(record:record,revision:ref.revision,blobHash:ref.blobHash)
-        guard verified == ref else { throw LocalStoreFailure.corrupt }; return record
+        let record = try parsed.validatedRecord ?? LocalCareerRecord(json:d["record"]!), verified = try LocalCareerReference(record:record,revision:ref.revision,blobHash:ref.blobHash)
+        guard verified == ref else { throw LocalStoreFailure.corrupt }; return ParsedCandidate(fields:d,validatedRecord:record)
     }
     private func blob(_ key:String) throws -> Data? {
         guard let row=try database().career(key) else{return nil}
@@ -931,9 +966,11 @@ final class LocalSQLiteGameStore {
     }
     private func stageBlob(_ key:String,data:Data) throws {
         let db=try database();try fault(.beforeCandidateTransaction)
-        try db.withImmediateTransaction {
-            try db.storeImmutable(SQLiteBlob(key:key,hash:GameDataBundle.hash(data),canonical:data))
-            try fault(.candidateWriteArmed)
+        try invalidatingCandidateParses {
+            try db.withImmediateTransaction {
+                try db.storeImmutable(SQLiteBlob(key:key,hash:GameDataBundle.hash(data),canonical:data))
+                try fault(.candidateWriteArmed)
+            }
         }
         try fault(.afterCandidateCommit)
     }
@@ -959,6 +996,8 @@ final class LocalSQLiteGameStore {
             confirmedDurableHead=nil
             defer{confirmedDurableHead=nil}
             defer{try? connection?.close();connection=nil}
+            clearCandidateParses()
+            defer{clearCandidateParses()}
             return try body()
         } catch let error as LocalSQLiteFailure {throw Self.classify(error)}
     }

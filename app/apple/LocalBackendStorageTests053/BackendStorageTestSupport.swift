@@ -1,5 +1,6 @@
 import Foundation
 import Darwin
+import SQLite3
 
 /// TEST SOURCES ONLY. No Keychain provider is instantiated/called; no real profile or live receipt is created.
 enum Storage053 {
@@ -108,6 +109,31 @@ enum Storage053 {
             while true {let page=try db.inventory(afterKey:cursor);if page.isEmpty{break};rows += page.map{.object(["key":.string($0.key),"hash":.string($0.hash),"bytes":.integer($0.byteCount)])};cursor=page.last!.key}
             return try GameDataBundle.hash(LocalStoreCodec.bytes(.object(["head":.string(head.hash),"predecessor":try db.head(.predecessor).map{.string($0.hash)} ?? .null,"claim":.string(GameDataBundle.hash(claimData)),"blobs":.array(rows)]),maximumBytes:4*1024*1024))
         }
+    }
+    /// Fixed TEST-ONLY corruption fixture. Called only after all Store calls returned/closed their handles.
+    /// No caller SQL, bytes, root option, production seam or real account/Keychain provider is accepted.
+    static func corruptReferencedCandidateAfterWarmReturn(_ harness:Harness,reference:LocalCareerReference)throws {
+        let tmp=try physical(NSTemporaryDirectory()),root=harness.root,url=harness.store.databaseURL
+        guard root.path.hasPrefix(tmp+"/"),root.lastPathComponent.hasPrefix("gaffer-backend-storage053-"),
+              root.path == (try physical(root.path)),url.deletingLastPathComponent().lastPathComponent == "gaffer-sqlite-"+account,
+              url.deletingLastPathComponent().deletingLastPathComponent().path == root.path,
+              url.lastPathComponent == "game.sqlite",url.path == (try physical(url.path)) else{throw Failure.assertion("test corruption root")}
+        var db:OpaquePointer?
+        guard sqlite3_open_v2(url.path,&db,SQLITE_OPEN_READWRITE|SQLITE_OPEN_NOFOLLOW,nil)==SQLITE_OK,let db else {
+            if let db{sqlite3_close(db)};throw Failure.assertion("test corruption open")
+        }
+        var closed=false
+        defer{if !closed{sqlite3_close(db)}}
+        try reference.blobKey.withCString { key in
+            var statement:OpaquePointer?
+            // Preserve the stored digest/reference, but replace actual immutable bytes with a different nonempty BLOB.
+            guard sqlite3_prepare_v2(db,"UPDATE career_blobs SET canonical=X'00' WHERE blob_key=?",-1,&statement,nil)==SQLITE_OK,let statement else{throw Failure.assertion("fixed corruption prepare")}
+            defer{sqlite3_finalize(statement)}
+            guard sqlite3_bind_text(statement,1,key,-1,nil)==SQLITE_OK,sqlite3_step(statement)==SQLITE_DONE,sqlite3_changes(db)==1 else{throw Failure.assertion("fixed corruption update")}
+        }
+        // withCString has exited and its statement-finalize defer has completed before this successful close.
+        guard sqlite3_close(db)==SQLITE_OK else{throw Failure.assertion("fixed corruption close")}
+        closed=true
     }
     static func archiveDigest(_ root:URL)throws->String {
         let folder=root.appendingPathComponent(account,isDirectory:true)
