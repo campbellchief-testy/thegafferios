@@ -48,6 +48,7 @@ internal enum LocalBackendFrontendProjection {
     static let youthDevelopmentCaps=["addTrialist","setDevelopmentPlan"]
     static let employmentCaps=["advanceUnemployedWeek","acknowledgeAppointment","setJobInterest","applyJob","respondJobOffer","respondApproach"]
     static let stadiumCaps=["requestStadium"]
+    static let liveManagementCaps=["setLiveFormation","makeLiveSubstitution"]
     static func capabilities(_ keys:[String],enabled:Set<String>)->LocalJSONValue {.object(Dictionary(uniqueKeysWithValues:keys.map{($0,.bool(enabled.contains($0)))}))}
     static func common(_ capture:SQLiteStoreCapture,origin:LocalOrigin,pending:LocalJSONValue,version:Int=1)->[String:LocalJSONValue] {
         ["schemaVersion":.integer(Int64(version)),"accountRevision":.integer(capture.account.revision),"nativeAccountEpoch":.string(origin.nativeAccountEpoch),"viewEpoch":.string(origin.viewEpoch),"draftScope":.string(capture.draftScope),"credits":.object(["balance":.integer(capture.account.balance),"unlimited":.bool(false)]),"pendingAction":pending]
@@ -83,6 +84,7 @@ internal enum LocalBackendFrontendProjection {
             d["selection"] = .object(selection)
         }else{d["selection"] = .null}
         d["presentation"] = version == 2 ? try presentation(record:record,current:current,match:match):.null
+        if version == 2 {d["liveManagement"] = try liveManagement(record:record,match:match,enabled:enabled,version:ref.revision)}
         if version == 2 {
             guard let current else{throw LocalBackendFrontendFailure.projectionUnavailable}
             if LocalLegacyContinuation.isBridgeFamily(current.descriptor.request.family){try LocalLegacyContinuation.validateLegacy(record)}
@@ -96,8 +98,14 @@ internal enum LocalBackendFrontendProjection {
             if [.matchPresentation,.weeklyDue].contains(record.continuation),d["presentation"] == .null{throw LocalBackendFrontendFailure.projectionUnavailable}
         }
         d["weekly"]=record.weekly ?? .null;d["continuation"] = .string(record.continuation.rawValue)
-        d["capabilities"]=capabilities(version == 2 ? careerCaps+["playMatch","advancePreseasonWeek"]+managedEconomyCaps+acquisitionCaps+ordinaryContractCaps+financeAllocationCaps+youthDevelopmentCaps+employmentCaps+stadiumCaps:careerCaps,enabled:version == 2 ? enabled:(canSave ? ["currentSave"]:[]))
+        d["capabilities"]=capabilities(version == 2 ? careerCaps+["playMatch","advancePreseasonWeek"]+managedEconomyCaps+acquisitionCaps+ordinaryContractCaps+financeAllocationCaps+youthDevelopmentCaps+employmentCaps+stadiumCaps+liveManagementCaps:careerCaps,enabled:version == 2 ? enabled:(canSave ? ["currentSave"]:[]))
         return .object(d)
+    }
+    private static func liveManagement(record:LocalCareerRecord,match:SQLiteOwnedBackendOperation?,enabled:Set<String>,version:Int64)throws->LocalJSONValue {
+        guard enabled.contains("setLiveFormation"),let match,let raw=match.outcome.value["report_identity"]?["fixture_index"]?.integer,let fixture=Int(exactly:raw),let management=try LocalLiveMatchManagementSupport.report(record.world,fixtureIndex:fixture)["live_management"]?.object,let formation=management["formation"]?.string else{return .null}
+        let lineup=try LocalLiveMatchManagementSupport.lineup(management["lineup"]),tactics=try LocalTeamTactics.normalize(LocalLiveMatchManagementSupport.tactics(management["tactics"])),players=try LocalLiveMatchManagementSupport.players(record.world),publicLineup=try LocalLiveMatchManagementSupport.publicLineup(players:players,management:management,lineup:lineup,formation:formation,tactics:tactics),used=try LocalLiveMatchManagementSupport.integer(management["substitutions_used"])
+        guard (0...3).contains(used)else{throw LocalBackendFrontendFailure.projectionUnavailable}
+        return .object(["version":.integer(version),"fixture_index":.integer(raw),"formation":.string(formation),"tactics":.object(tactics.mapValues(LocalJSONValue.string)),"substitutions_used":.integer(Int64(used)),"lineup":.array(publicLineup)])
     }
     static func advice(_ capture:SQLiteStoreCapture,origin:LocalOrigin,selection:LocalJSONValue)throws->LocalJSONValue {
         guard let ref=capture.currentReference else{throw LocalBackendFrontendFailure.projectionUnavailable}

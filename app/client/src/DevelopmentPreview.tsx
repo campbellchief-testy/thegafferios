@@ -75,7 +75,7 @@ export default function DevelopmentPreview() {
     </> : <section className="window" aria-labelledby="replay-title"><header className="window-title"><span>2</span><h2 id="replay-title">Match replay</h2><i /></header>
       {reports.length ? <><label>Reference match <select value={selectedReport} onChange={(event) => setSelectedReport(event.target.value)}>{reports.map(({ id }) => <option key={id} value={id}>{id}</option>)}</select></label>
         {!activeReport && <p role="status">{reportError ? "The reference match could not be loaded. Choose another match to retry." : "Loading reference match…"}</p>}
-        {activeReport && <MatchViewer key={selectedReport} report={activeReport} playbackKey={`apple-spike-${selectedReport}`} reducedMotion={reducedMotion} managedClub={activeReport.home_club} substitutes={[]} squadPlayers={[]} initialFormation={activeReport.formations?.home ?? "4-4-2-standard"} initialTactics={defaultTeamTactics} replayOnly onLiveManagementChange={async () => { throw new Error("This reference replay cannot change a saved career."); }} />}</>
+        {activeReport && <MatchViewer key={selectedReport} report={activeReport} playbackKey={`apple-spike-${selectedReport}`} reducedMotion={reducedMotion} managedClub={activeReport.home_club} substitutes={[]} squadPlayers={[]} initialFormation={activeReport.formations?.home ?? "4-4-2-standard"} initialTactics={defaultTeamTactics} liveManagement={null} replayOnly onLiveManagementChange={async () => { throw new Error("This reference replay cannot change a saved career."); }} />}</>
         : <p role="status">No reference matches are available yet.</p>}
     </section>}
     </main>

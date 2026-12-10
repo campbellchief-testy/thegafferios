@@ -131,6 +131,8 @@ const managedEconomyCapabilityKeys = [
   "respondJobOffer",
   "respondApproach",
   "requestStadium",
+  "setLiveFormation",
+  "makeLiveSubstitution",
 ] as const;
 export type LocalLibraryCapabilities = Record<
   (typeof libraryCapabilityKeys)[number],
@@ -221,7 +223,8 @@ export type LocalSnapshotV1 = ContextFields & {
   capabilities: LocalCareerCapabilities;
   pendingAction: LocalPending | null;
 };
-export type BackendLocalSnapshotV2 = Omit<LocalSnapshotV1, "schemaVersion" | "capabilities"> & { schemaVersion: 2; capabilities: BackendLocalCareerCapabilities };
+export type BackendLiveManagement = {version:number;fixture_index:number;formation:string;tactics:TeamTactics;substitutions_used:number;lineup:{selection_key:number;name:string;engine_name:string;position:string;assigned_role:string;suitability:string;skill:string;frame_anchor:{x:number;y:number}}[]};
+export type BackendLocalSnapshotV2 = Omit<LocalSnapshotV1, "schemaVersion" | "capabilities"> & { schemaVersion: 2; capabilities: BackendLocalCareerCapabilities;liveManagement:BackendLiveManagement|null };
 export type LocalSnapshot = LocalSnapshotV1 | BackendLocalSnapshotV2;
 export type LocalAdviceV1 = ContextFields & {
   careerBlobRevision: number;
@@ -924,6 +927,7 @@ function validateSnapshot(x: unknown, version: 1 | 2, capKeys: readonly string[]
         "continuation",
         "capabilities",
         "pendingAction",
+        ...(version === 2 ? ["liveManagement"] : []),
       ]) &&
       context(x, version) &&
       integer(x.careerBlobRevision, 1) &&
@@ -959,6 +963,7 @@ function validateSnapshot(x: unknown, version: 1 | 2, capKeys: readonly string[]
       finiteTree(x),
   );
   const v = x as Record<string, unknown>;
+  if(version===2) requireValid(v.liveManagement===null || liveManagement(v.liveManagement));
   if (v.selection !== null) version === 2 ? validateBackendLocalSelection(v.selection, false) : validateLocalSelection(v.selection);
   requireValid(v.weekly === null || weekly(v.weekly));
   requireValid(
@@ -992,6 +997,12 @@ export function decodeLocalSnapshot(x: unknown): LocalSnapshotV1 {
 }
 export function decodeBackendLocalSnapshot(x: unknown, pendingValue: (v: unknown) => boolean): BackendLocalSnapshotV2 {
   return validateSnapshot(x, 2, [...careerCapabilityKeys, "playMatch", "advancePreseasonWeek", ...managedEconomyCapabilityKeys], pendingValue) as BackendLocalSnapshotV2;
+}
+function liveManagement(value:unknown):value is BackendLiveManagement {
+  const tactics=(candidate:unknown)=>record(candidate)&&exact(candidate,tacticOptions.map(item=>item.key))&&tacticOptions.every(item=>item.options.some(([option])=>candidate[item.key]===option));
+  if(!record(value)||!exact(value,["version","fixture_index","formation","tactics","substitutions_used","lineup"])||!integer(value.version,1)||!signed(value.fixture_index)||value.fixture_index<(-4)||!formations.includes(value.formation as typeof formations[number])||!tactics(value.tactics)||!integer(value.substitutions_used)||value.substitutions_used>3||!Array.isArray(value.lineup)||value.lineup.length!==11)return false;
+  const keys=new Set<number>();
+  return value.lineup.every(player=>record(player)&&exact(player,["selection_key","name","engine_name","position","assigned_role","suitability","skill","frame_anchor"])&&integer(player.selection_key)&&!keys.has(player.selection_key)&&(keys.add(player.selection_key),true)&&[player.name,player.engine_name,player.position,player.assigned_role,player.suitability,player.skill].every(text)&&record(player.frame_anchor)&&exact(player.frame_anchor,["x","y"])&&integer(player.frame_anchor.x)&&player.frame_anchor.x<=100&&integer(player.frame_anchor.y)&&player.frame_anchor.y<=100);
 }
 function validateAdvice(x: unknown, version: 1 | 2): LocalAdvice {
   requireValid(
@@ -1521,6 +1532,8 @@ export type LocalGamePlatform = {
   respondLocalJobOffer?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, offerID: string, accept: boolean) => Promise<LocalSnapshot>;
   respondLocalApproach?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, approachID: string, accept: boolean) => Promise<LocalSnapshot>;
   requestLocalStadium?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, capacity: number) => Promise<LocalSnapshot>;
+  setLocalLiveFormation?: (origin:LocalOrigin,careerID:CareerID,expectedAccountRevision:number,fixtureIndex:number,minute:number,formation:string,lineup:number[],tactics:TeamTactics)=>Promise<LocalSnapshot>;
+  makeLocalLiveSubstitution?: (origin:LocalOrigin,careerID:CareerID,expectedAccountRevision:number,fixtureIndex:number,minute:number,formation:string,lineup:number[],tactics:TeamTactics,outgoingPlayerKey:number,incomingPlayerKey:number)=>Promise<LocalSnapshot>;
 };
 export function localDraftStorage(storage: Storage, scope?: string) {
   const prefix = scope ? `local-${scope}:` : undefined;

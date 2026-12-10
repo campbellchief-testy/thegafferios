@@ -1727,6 +1727,9 @@ export default function PlayerGame({
     } else window.location.hash = `/career/${value.career.id}/dashboard`;
     setStatus("Local career ready.");
   }
+  function applyLocalLiveSnapshot(value:LocalSnapshot){
+    snapshotRef.current=value;setSnapshot(value);careerRef.current=value.career;footballRef.current=value.football;setCareer(value.career);setFootball(value.football);setEconomy(value.economy);setLiving(value.living);setCredits(value.credits);setLocalFailure(null);localRefreshRequired.current=false;
+  }
   function applyLocalSelection(value: LocalSelection) {
     setStarting(value.starting);
     setBench(value.bench);
@@ -1740,6 +1743,7 @@ export default function PlayerGame({
       api: LocalGamePlatform,
       origin: ReturnType<typeof localOrigin>,
     ) => Promise<LocalSnapshot>,
+    install:(value:LocalSnapshot)=>void=applyLocalSnapshot,
   ) {
     const source = snapshotRef.current ?? libraryRef.current;
     if (
@@ -1763,7 +1767,7 @@ export default function PlayerGame({
         localRefreshRequired.current = true;
         return null;
       }
-      applyLocalSnapshot(result);
+      install(result);
       return result;
     } catch (error) {
       if (live()) showLocalFailure(error);
@@ -2133,9 +2137,17 @@ export default function PlayerGame({
     }
   }
   async function updateLiveMatchManagement(
-    _command: LiveManagementCommand,
+    command: LiveManagementCommand,
   ): Promise<LiveManagementUpdate> {
-    throw new LocalGameError("unsupportedAction", "rejectedBeforeAcceptance");
+    const source=snapshotRef.current;
+    if(!source||source.schemaVersion!==2||source.liveManagement===null)throw new LocalGameError("unsupportedAction","rejectedBeforeAcceptance");
+    const result=await runLocalSnapshot((api,origin)=>{
+      if(command.operation==="set-formation"&&source.capabilities.setLiveFormation&&api.setLocalLiveFormation)return api.setLocalLiveFormation(origin,source.career.id,source.accountRevision,command.fixture_index,command.minute,command.formation,command.lineup,command.tactics);
+      if(command.operation==="substitution"&&source.capabilities.makeLiveSubstitution&&api.makeLocalLiveSubstitution&&command.outgoing_player_key!==undefined&&command.incoming_player_key!==undefined)return api.makeLocalLiveSubstitution(origin,source.career.id,source.accountRevision,command.fixture_index,command.minute,command.formation,command.lineup,command.tactics,command.outgoing_player_key,command.incoming_player_key);
+      throw new LocalGameError("unsupportedAction","rejectedBeforeAcceptance");
+    },applyLocalLiveSnapshot);
+    if(!result||result.schemaVersion!==2||result.liveManagement===null)throw new LocalGameError("projectionUnavailable","readUnavailable");
+    return result.liveManagement;
   }
   function enterManagerOfficeAfterAppointment() {
     if (!appointmentAnnouncement || !career) return;
@@ -3948,7 +3960,8 @@ export default function PlayerGame({
                     }))}
                     formation={formation}
                     tactics={teamTactics}
-                    replayOnly={true}
+                    liveManagement={snapshot?.schemaVersion===2 ? snapshot.liveManagement:null}
+                    replayOnly={replayReturnStage!==null || !snapshot?.capabilities.setLiveFormation}
                     onLiveManagementChange={updateLiveMatchManagement}
                     onFinished={() => {
                       setMatchInProgress(false);
@@ -9139,6 +9152,7 @@ function Report({
   squadPlayers,
   formation,
   tactics,
+  liveManagement,
   replayOnly,
   onFinished,
   onLiveManagementChange,
@@ -9161,6 +9175,7 @@ function Report({
   }[];
   formation: string;
   tactics: TeamTactics;
+  liveManagement: import("../platform/localGamePlatform").BackendLiveManagement | null;
   replayOnly: boolean;
   onFinished: () => void;
   onLiveManagementChange: (
@@ -9187,6 +9202,7 @@ function Report({
         squadPlayers={squadPlayers}
         initialFormation={formation}
         initialTactics={tactics}
+        liveManagement={liveManagement}
         replayOnly={replayOnly}
         onFinished={onFinished}
         onLiveManagementChange={onLiveManagementChange}

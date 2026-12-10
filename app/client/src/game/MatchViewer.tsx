@@ -45,6 +45,7 @@ import RetroMatchPlayer from "./RetroMatchPlayer";
 import { retroFacingFromDegrees } from "./retroMatchAnimation";
 import RetroStadium from "./RetroStadium";
 import RetroGoalCelebration from "./RetroGoalCelebration";
+import type { BackendLiveManagement } from "../platform/localGamePlatform";
 import RetroPenaltyCutaway from "./RetroPenaltyCutaway";
 import {
   goalCelebrationPresentation,
@@ -123,13 +124,7 @@ export type LiveManagementCommand = {
   outgoing_player_key?: number;
   incoming_player_key?: number;
 };
-export type LiveManagementUpdate = {
-  version: number;
-  formation: string;
-  tactics: TeamTactics;
-  substitutions_used: number;
-  lineup: MatchSquadPlayer[];
-};
+export type LiveManagementUpdate = BackendLiveManagement;
 
 const speeds = [2, 3, 16] as const;
 const matchFormations = [
@@ -524,6 +519,7 @@ export default function MatchViewer({
   squadPlayers,
   initialFormation,
   initialTactics,
+  liveManagement,
   replayOnly,
   onFinished,
   onLiveManagementChange,
@@ -532,10 +528,11 @@ export default function MatchViewer({
   playbackKey: string;
   reducedMotion: boolean;
   managedClub: string;
-  substitutes: (LineupPlayer & { skill: string })[];
+  substitutes: MatchSquadPlayer[];
   squadPlayers: MatchSquadPlayer[];
   initialFormation: string;
   initialTactics: TeamTactics;
+  liveManagement: BackendLiveManagement | null;
   replayOnly: boolean;
   onFinished?: () => void;
   onLiveManagementChange: (
@@ -550,8 +547,8 @@ export default function MatchViewer({
   );
   const isManagedMatch = matchSide !== null && !replayOnly;
   const managedSide = matchSide ?? "home";
-  const selectedMatchFormation =
-    report.formations?.[managedSide] ?? initialFormation;
+  const selectedMatchFormation = liveManagement?.formation ?? report.formations?.[managedSide] ?? initialFormation;
+  const hydratedLineups=liveManagement ? {...report.lineups,[managedSide]:liveManagement.lineup}:report.lineups;
   const [current, setCurrent] = useState(() => {
     try {
       const storedProgress = sessionStorage.getItem(storageKey);
@@ -591,19 +588,20 @@ export default function MatchViewer({
   const [music, setMusic] = useState(false);
   const [liveFormation, setLiveFormation] = useState(selectedMatchFormation);
   const [draftFormation, setDraftFormation] = useState(selectedMatchFormation);
-  const [liveTactics, setLiveTactics] = useState(initialTactics);
-  const [draftTactics, setDraftTactics] = useState(initialTactics);
+  const [liveTactics, setLiveTactics] = useState(liveManagement?.tactics ?? initialTactics);
+  const [draftTactics, setDraftTactics] = useState(liveManagement?.tactics ?? initialTactics);
   const [activePanel, setActivePanel] = useState<"tactics" | "subs" | null>(
     null,
   );
-  const [liveLineups, setLiveLineups] = useState(report.lineups);
+  const [liveLineups, setLiveLineups] = useState(hydratedLineups);
   const [draftManagedLineup, setDraftManagedLineup] = useState(
-    report.lineups[managedSide],
+    hydratedLineups[managedSide],
   );
-  const [availableSubs, setAvailableSubs] = useState(substitutes);
+  const [availableSubs, setAvailableSubs] = useState(()=>substitutes.filter(player=>!new Set(liveManagement?.lineup.map(item=>item.selection_key) ?? []).has(player.selection_key)));
   const [outgoing, setOutgoing] = useState("");
   const [incoming, setIncoming] = useState("");
   const [substitutionLog, setSubstitutionLog] = useState<string[]>([]);
+  const [nativeSubstitutionsUsed,setNativeSubstitutionsUsed]=useState(liveManagement?.substitutions_used ?? 0);
   const [savingManagement, setSavingManagement] = useState(false);
   const [managementError, setManagementError] = useState("");
   const [injuryNotice, setInjuryNotice] = useState<{
@@ -617,6 +615,10 @@ export default function MatchViewer({
   const finalWhistleSent = useRef(false);
   const resumeAfterPanel = useRef(false);
   const action = report.timeline[current];
+  useEffect(()=>{
+    if(!liveManagement)return;
+    setLiveFormation(liveManagement.formation);setDraftFormation(liveManagement.formation);setLiveTactics(liveManagement.tactics);setDraftTactics(liveManagement.tactics);setLiveLineups(current=>({...current,[managedSide]:liveManagement.lineup}));setDraftManagedLineup(liveManagement.lineup);const active=new Set(liveManagement.lineup.map(player=>player.selection_key));setAvailableSubs(substitutes.filter(player=>!active.has(player.selection_key)));setNativeSubstitutionsUsed(liveManagement.substitutions_used);
+  },[liveManagement?.version,managedSide]);
   const actionId = action?.action_id ?? "";
   const actionOutcome = action?.outcome ?? "";
   const actionImportance = action?.importance ?? "routine";
@@ -1087,6 +1089,9 @@ export default function MatchViewer({
         ...current,
         [managedSide]: confirmed.lineup,
       }));
+      setDraftManagedLineup(confirmed.lineup);
+      setNativeSubstitutionsUsed(confirmed.substitutions_used);
+      {const active=new Set(confirmed.lineup.map(player=>player.selection_key));setAvailableSubs(substitutes.filter(player=>!active.has(player.selection_key)));}
       returnToMatch();
     } catch (error) {
       setManagementError(
@@ -1098,7 +1103,7 @@ export default function MatchViewer({
   }
 
   async function makeSubstitution() {
-    if (!outgoing || !incoming || substitutionLog.length >= substitutionLimit)
+    if (!outgoing || !incoming || nativeSubstitutionsUsed >= substitutionLimit)
       return;
     const replacement = availableSubs.find(
       (player) => player.name === incoming,
@@ -1144,9 +1149,8 @@ export default function MatchViewer({
         ...currentLineups,
         [managedSide]: confirmed.lineup,
       }));
-      setAvailableSubs((current) =>
-        current.filter((player) => player.name !== incoming),
-      );
+      setLiveFormation(confirmed.formation);setDraftFormation(confirmed.formation);setLiveTactics(confirmed.tactics);setDraftTactics(confirmed.tactics);setDraftManagedLineup(confirmed.lineup);setNativeSubstitutionsUsed(confirmed.substitutions_used);
+      {const active=new Set(confirmed.lineup.map(player=>player.selection_key));setAvailableSubs(substitutes.filter(player=>!active.has(player.selection_key)));}
       setSubstitutionLog((current) => [
         ...current,
         `${incoming} ON · ${outgoing} OFF`,
@@ -1276,7 +1280,7 @@ export default function MatchViewer({
           </header>
           {activePanel === "tactics" ? (
             <div className="match-tactics-panel">
-              {injuryNotice && substitutionLog.length >= substitutionLimit && (
+              {injuryNotice && nativeSubstitutionsUsed >= substitutionLimit && (
                 <p className="match-injury-alert" role="alert">
                   INJURY · {injuryNotice.playerName} cannot be replaced because
                   all three substitutions have been used. Reorganise the
@@ -1373,18 +1377,18 @@ export default function MatchViewer({
               {injuryNotice && (
                 <p className="match-injury-alert" role="alert">
                   INJURY · {injuryNotice.message}{" "}
-                  {substitutionLog.length >= substitutionLimit
+                  {nativeSubstitutionsUsed >= substitutionLimit
                     ? "All three substitutions have been used. Open tactics to reorganise the players who remain."
                     : "Select their replacement below."}
                 </p>
               )}
-              {injuryNotice && substitutionLog.length >= substitutionLimit && (
+              {injuryNotice && nativeSubstitutionsUsed >= substitutionLimit && (
                 <button className="injury-open-tactics" onClick={openTactics}>
                   OPEN TACTICS TO REORGANISE
                 </button>
               )}
               <p>
-                {Math.max(0, substitutionLimit - substitutionLog.length)}{" "}
+                {Math.max(0, substitutionLimit - nativeSubstitutionsUsed)}{" "}
                 substitutions remaining
               </p>
               <label>
@@ -1443,7 +1447,7 @@ export default function MatchViewer({
                   !outgoing ||
                   !incoming ||
                   savingManagement ||
-                  substitutionLog.length >= substitutionLimit ||
+                  nativeSubstitutionsUsed >= substitutionLimit ||
                   availableSubs.length === 0
                 }
                 onClick={makeSubstitution}
@@ -1810,7 +1814,7 @@ export default function MatchViewer({
           <div id="match-team">
             <strong>TEAM / SUBSTITUTIONS</strong>
             <p>
-              {substitutionLog.length} of {substitutionLimit} substitutions
+              {nativeSubstitutionsUsed} of {substitutionLimit} substitutions
               used.
             </p>
             <button

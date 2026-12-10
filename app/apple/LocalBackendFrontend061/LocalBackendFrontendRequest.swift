@@ -45,6 +45,8 @@ internal struct LocalBackendFrontendRequest {
         "respondLocalJobOffer":["careerID","expectedAccountRevision","offerID","accept"],
         "respondLocalApproach":["careerID","expectedAccountRevision","approachID","accept"],
         "requestLocalStadium":["careerID","expectedAccountRevision","capacity"],
+        "setLocalLiveFormation":["careerID","expectedAccountRevision","fixtureIndex","minute","formation","lineup","tactics"],
+        "makeLocalLiveSubstitution":["careerID","expectedAccountRevision","fixtureIndex","minute","formation","lineup","tactics","outgoingPlayerKey","incomingPlayerKey"],
         "signLocalTrialist":["careerID","expectedAccountRevision","trialistKey"],"retainLocalTrialist":["careerID","expectedAccountRevision","trialistKey"],"releaseLocalTrialist":["careerID","expectedAccountRevision","trialistKey"],
         "keepLocalOffersOpen":["careerID","expectedAccountRevision"]],uniquingKeysWith:{$1})
     private static let echoes:Set<String>=["expectedNativeAccountEpoch","expectedViewEpoch"]
@@ -128,6 +130,12 @@ internal struct LocalBackendFrontendRequest {
         case "setLocalJobInterest":guard d["consideringMoves"]?.bool != nil else{throw LocalBackendFrontendFailure.invalidRequest}
         case "applyLocalJob":_=try Self.text(d["clubName"],limit:4096)
         case "requestLocalStadium":guard let capacity=d["capacity"]?.integer,capacity>=1,Int(exactly:capacity) != nil else{throw LocalBackendFrontendFailure.invalidRequest}
+        case "setLocalLiveFormation","makeLocalLiveSubstitution":
+            guard let fixture=d["fixtureIndex"]?.integer,fixture>=(-4),Int(exactly:fixture) != nil,let minute=d["minute"]?.integer,(0...120).contains(minute),let formation=d["formation"]?.string,LocalMatchRules.supportedFormations.contains(formation),let rows=d["lineup"]?.array,rows.count==11 else{throw LocalBackendFrontendFailure.invalidRequest}
+            let lineup=try rows.map{try Self.integer($0,minimum:0)};guard Set(lineup).count==11,lineup.allSatisfy({$0<=Int64((Int.max-11)/37)})else{throw LocalBackendFrontendFailure.invalidRequest}
+            guard let tactics=d["tactics"]?.object,Set(tactics.keys)==Set(["positioning","possession","passing","aggression","defence","offside","marking"])else{throw LocalBackendFrontendFailure.invalidRequest}
+            do{_=try LocalTeamTactics.normalize(try tactics.mapValues{value in guard let s=value.string else{throw LocalBackendFrontendFailure.invalidRequest};return s})}catch{throw LocalBackendFrontendFailure.invalidRequest}
+            if action == "makeLocalLiveSubstitution"{let outgoing=try Self.integer(d["outgoingPlayerKey"],minimum:0),incoming=try Self.integer(d["incomingPlayerKey"],minimum:0);guard outgoing != incoming else{throw LocalBackendFrontendFailure.invalidRequest}}
         case "signLocalTrialist","retainLocalTrialist","releaseLocalTrialist":
             let key=try Self.text(d["trialistKey"],limit:50);guard key.range(of:"^[A-Za-z0-9._-]{1,50}$",options:.regularExpression) != nil else{throw LocalBackendFrontendFailure.invalidRequest}
         default:break

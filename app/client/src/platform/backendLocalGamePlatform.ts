@@ -3,6 +3,7 @@ import {
   type CareerID, type LocalDisposition, type LocalGamePlatform,
   type LocalLibrary, type LocalOrigin, type LocalPending, type LocalSnapshot, type LocalAdvice,
 } from "./localGamePlatform";
+import { tacticOptions, type TeamTactics } from "../game/teamTactics";
 
 type Bridge = { version?: 1 | 2; request(message: Record<string, unknown>): Promise<unknown> };
 type ObjectValue = Record<string, unknown>;
@@ -167,6 +168,8 @@ export function createBackendLocalGamePlatform(bridge: Bridge, onContextInvalid:
   const bounded = (value: number, minimum = 0) => integer(value, minimum) && value <= 1_000_000_000_000;
   const role = (value: string) => ["Key player", "First team", "Squad player", "Prospect"].includes(value);
   const position = (value: string) => ["Goalkeeper","Left back","Right back","Centre back","Left midfield","Centre midfield","Defensive midfield","Attacking midfield","Right midfield","Left wing","Right wing","Centre forward","Striker"].includes(value);
+  const liveFormations=["4-4-2","4-4-2-standard","4-4-2-diamond","4-4-2-wingers","4-4-2-cf","4-4-2-dm","4-4-2-am","4-3-3","3-4-3-standard","3-4-3-diamond","3-5-2","3-5-2-cf","4-5-1","4-2-3-1","4-2-3-1-cf","4-3-2-1","4-3-2-1-cf","5-3-2","5-4-1"];
+  function live(fixtureIndex:number,minute:number,formation:string,lineup:number[],tactics:TeamTactics){const keys=tacticOptions.map(item=>item.key);input(integer(fixtureIndex,-4)&&integer(minute)&&minute<=120&&liveFormations.includes(formation)&&Array.isArray(lineup)&&lineup.length===11&&new Set(lineup).size===11&&lineup.every(value=>integer(value)&&value<=(Number.MAX_SAFE_INTEGER-11)/37)&&object(tactics)&&exact(tactics,keys)&&tacticOptions.every(item=>item.options.some(([value])=>value===tactics[item.key])));return {fixtureIndex,minute,formation,lineup,tactics};}
   return {
     localLibrary: async (origin?: LocalOrigin) => await perform("localLibrary", origin) as LocalLibrary,
     resumeLocalCareer: async (origin: LocalOrigin) => await perform("resumeLocalCareer", origin) as LocalSnapshot | LocalLibrary,
@@ -220,6 +223,8 @@ export function createBackendLocalGamePlatform(bridge: Bridge, onContextInvalid:
       respondLocalJobOffer:(origin:LocalOrigin,id:CareerID,r:number,offerID:string,accept:boolean)=>{input(typeof accept === "boolean");return general("respondLocalJobOffer",origin,id,r,{offerID:employmentID(offerID),accept});},
       respondLocalApproach:(origin:LocalOrigin,id:CareerID,r:number,approachID:string,accept:boolean)=>{input(typeof accept === "boolean");return general("respondLocalApproach",origin,id,r,{approachID:employmentID(approachID),accept});},
       requestLocalStadium:(origin:LocalOrigin,id:CareerID,r:number,capacity:number)=>{input(integer(capacity,1));return general("requestLocalStadium",origin,id,r,{capacity});},
+      setLocalLiveFormation:(origin:LocalOrigin,id:CareerID,r:number,fixtureIndex:number,minute:number,formation:string,lineup:number[],tactics:TeamTactics)=>general("setLocalLiveFormation",origin,id,r,live(fixtureIndex,minute,formation,lineup,tactics)),
+      makeLocalLiveSubstitution:(origin:LocalOrigin,id:CareerID,r:number,fixtureIndex:number,minute:number,formation:string,lineup:number[],tactics:TeamTactics,outgoingPlayerKey:number,incomingPlayerKey:number)=>{input(integer(outgoingPlayerKey)&&integer(incomingPlayerKey)&&outgoingPlayerKey!==incomingPlayerKey);return general("makeLocalLiveSubstitution",origin,id,r,{...live(fixtureIndex,minute,formation,lineup,tactics),outgoingPlayerKey,incomingPlayerKey});},
       playLocalMatch: (origin: LocalOrigin, id: CareerID, r: number, fixtureIndex: number, selection: import("./localGamePlatform").LocalSelection, playbackMode: string) => {
         input(integer(fixtureIndex, -4) && ["full", "key-actions", "critical-only", "instant"].includes(playbackMode));
         const source = lastSnapshot, fixture = source?.football.fixtures.find(f => f.fixture_index === fixtureIndex);
