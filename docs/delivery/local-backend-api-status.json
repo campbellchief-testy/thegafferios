@@ -481,11 +481,34 @@
   ],
   "updated_utc": "2026-12-09T22:20:31.851378+00:00",
   "current_execution": {
-    "phase": "frontend061 implementation and independent QA",
-    "storage_baseline": "PASS153/500paidloads/exit0/exact138inputposthash",
-    "source_owner": "delivery/local-offline-frontend061",
-    "scope": 8,
-    "selected_host_live_migration_adoption": false,
+    "phase": "full-phase frontend064 source active; focused063 native QA coordinated",
+    "frontend061": {
+      "source": "48ba196",
+      "identity": "d85b4b7",
+      "QA_source": "2d3a10c",
+      "QA_evidence": "a8ee60d",
+      "native_cases": 9,
+      "native_checks": 90,
+      "TS_passed": 76,
+      "TS_skipped": 1,
+      "browser_passed": 6,
+      "real_WK_device": false
+    },
+    "ack063": {
+      "source": "63227f5",
+      "identity": "75cf4b8",
+      "source_ASTs": "Mac/device/simulator137+header0",
+      "runtime": "pending focusedQA"
+    },
+    "frontend064": {
+      "state": "actual isolated source owner active",
+      "paths": 8,
+      "protected": 677,
+      "base": "75cf4b8",
+      "source_owner_sha256": "2e29c2203b3b0ad2edd3b1d5e1c87f59b45cd5c48d59164c26338bc1a0cf8fc3"
+    },
+    "controlled_development_host_WK_UI_restart_authorized": true,
+    "real_user_migration_production_Keychain_profile_adoption_authorized": false,
     "PHP_comparison_authorized": false
   },
   "sqliteS3_preparation": {

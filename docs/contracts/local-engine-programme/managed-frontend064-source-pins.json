@@ -1,0 +1,21 @@
+{
+  "kind": "Architect064 source-only interface design",
+  "head": "3ca8d69f2c5c992339851a807fd460e657e9dfde",
+  "checkout": "/Users/lukecampbell/GitHub/thegafferios",
+  "source_pins": {
+    "app/apple/LocalBackendFrontend061/LocalBackendFrontendRequest.swift": "9a652bf24bf6a63ce1bf104f47725ec4ea11a1085a7369bb098feeeaf23dac07",
+    "app/apple/LocalBackendFrontend061/LocalBackendFrontendController.swift": "ecbe14c683edf99b4f032af1a96df28bb7d73b2b763234e8af2e1e032e9c447f",
+    "app/apple/LocalBackendFrontend061/LocalBackendFrontendProjection.swift": "890873ecf93aeb3354673a11009b4cd6d7ff8da5be56cff1d8919ce93af9d0ce",
+    "app/apple/LocalBackendFrontend061/LocalBackendWebBridge.swift": "728fc6172e7f4e6b9e14a24d95fb8d2807a968510429e039d30231c394b28fed",
+    "app/client/src/platform/localGamePlatform.ts": "0b09a0bd19f99784433ba69b7c5658b4936f464dbcaaeabd3a5a64dbfe699b4e",
+    "app/client/src/platform/backendLocalGamePlatform.ts": "2e50649b779f2937de113d9bb93fb19f2d23a35f5ff8d51e8ba8e57f10aca609",
+    "app/client/src/game/PlayerGame.tsx": "d2b5e75f1e1b820b13abfd76faa322420f746fd14bf0bad138da447dd8511fa1",
+    "app/client/src/NativeApp.tsx": "e327dd48e3b3d79ae3608ba5c765d3fccb3ce87ccc93bdc80eb4a3466042f824",
+    "app/client/src/platform/playerGamePlatform.ts": "a765c844b2d01427ec9af0a3ac59fef93e542210ab2e6126034ca7d7324254ee",
+    "app/client/src/game/fixtureSchedule.ts": "4cb96091a5beb8a0b595913532399ad1917feb9a6be8af468369936720377b48",
+    "app/apple/LocalBackendFrontend061/README.md": "dc7e9e377fa2fce79be9cf4b22963bd6c8625aa5734cd2248d01fe1e305ba34b"
+  },
+  "proposal_sha256": "a36d6a3f97e169f151dd985637779f4d61f7a09213fa75e8c1b6efec78517c9f",
+  "source_modified": false,
+  "compiler_runtime_database_php_account_project_actions": false
+}
