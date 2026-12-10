@@ -1,0 +1,13 @@
+{
+  "status": "CORRECTED_TEST_SOURCE_ONLY_NO_CONFIRMED_BLOCKER_COMPILER_AND_RUNTIME_UNPROVEN",
+  "candidate_sha256": "2bde04405848f34fe8b2ed977b2557a34e6c8052f1d52cf40885826fbca564ea",
+  "scope": 8,
+  "protected": 634,
+  "independent_review": "Architect bounded source review de4f5034, DM exact correction closure",
+  "correction": "Only adds required refusing origin protocol method, transition count increment then injected failure; other7 exact",
+  "preserved_limits": "Actual live Keychain/Complete activation and positive live retained-archive refusal remain unported DEVICE/INTEGRATION gates; no private proof factory or production seam added",
+  "compiler": false,
+  "runtime": false,
+  "packaging_correction": "One trailing-space byte removed after source handoff; original2bde and runner archived; no semantic/runtime change",
+  "final_candidate_sha256": "1fde14a9d27f3205d921d3f0be799ca6f33f3bc846bc0c82792a2d7a7223c9c9"
+}

@@ -1,6 +1,6 @@
 {
   "status": "Bounded backend/API progress snapshot, not full-game completion score",
-  "baseline_main": "be680da1547078047e75c7002a7617bb3ae91d7d",
+  "baseline_main": "ca1329bd5564213dd7ec94be642091828f272b54",
   "priority": [
     "Complete backend production implementation and commit cohesive batches",
     "Then port native behavioral test sources",
@@ -480,7 +480,7 @@
     "Full lower-level families, CPU/season orchestration, copied migration, durability/protection/device and final frontend acceptance remain open."
   ],
   "updated_utc": "2026-12-09T22:20:31.851378+00:00",
-  "current_execution": "Supported backend production SOURCE implementation is complete at `be680da1547078047e75c7002a7617bb3ae91d7d`: new-native careers plus the supported original V1 native-save format continuing through explicit new-engine descendants, with original archives retained and full deletion blocked while they remain. Setup049 is committed at `2477baf`; corrected continuation051 at `b5bf0ca`; final identity050 at `be680da`. The bounded actual family/API inventory found no further required production batch, not an exhaustive100% correctness or PHP-equivalence audit.050 generation/check passed on accepted source:127 production inputs/123Swift plus two resources, payload `a793437ff1cae047f54420078d5fbafcfe39ab9e91ed61c60283a46d3f8392b7`. The corrected051 production-only AST check passed124 files (123 production Swift plus generated identity), with empty diagnostics and the prior generated literal snapshot; this is not a selected build/link or runtime result. The initial051 dangling-else finding and its original-byte compiler pass remain historical; the conditional-only correction was source-reviewed and separately typechecked. No actual migration, engine, database, Keychain, claim, pointer, profile or app operation ran. CURRENT PHASE: port accompanying NATIVE UNIT-TEST SOURCES. Source-only domain052 and storage/authority053 owners are actually active in isolated be680 checkouts, eight new files each with634 protected app paths. Existing production source/test evidence stays unchanged. Test execution and even compiler invocation are held in these assignments; future runners may be authored but must not run now. PHP expected-output comparisons, including old Swift golden-oracle runners without a PHP process, still require explicit later product-owner approval after backend OR frontend. No live adoption is authorized.",
+  "current_execution": "Native domain052 test SOURCE is committed at `8ab1edb` (41 named authored cases, not executed checks). Native authority/storage053 test SOURCE is committed at `ca1329b`; its refusing origin mock was corrected after independent source review, and a single trailing whitespace byte was removed during packaging with originals retained. Neither batch has been compiled or run. Production code remains unchanged from the accepted supported source milestone. Actual native test-source owners now write054 primitive/core/factory/kernel/competition/development cases and055 positive negotiation/budget/job/appointment/advance cases.052/053 README coverage gaps remain explicit; this is not all unit tests ported or validated. Live Keychain/Complete activation and positive live archive-refusal device gates remain unported integration work, not fabricated unit positives. Earlier Swift suites that consume captured PHP expected outputs remain comparison work requiring explicit product-owner approval even when no PHP executable runs.",
   "sqliteS3_preparation": {
     "state": "COPIED_IMPORT044_SOURCE_COMMITTED_UNEXECUTED",
     "scope": "Copied temporary roots/data only; live authority/adoption unavailable",
@@ -580,22 +580,41 @@
   "current_phase": "NATIVE_TEST_SOURCE_PORTING_EXECUTION_HELD",
   "parallel_test_source_owners": [
     {
-      "id": "domain052",
+      "id": "primitive054",
       "owner": "backend developer",
-      "base": "be680da1547078047e75c7002a7617bb3ae91d7d",
-      "new_paths": 8,
+      "new_paths": 7,
       "protected": 634,
       "state": "actually authoring",
       "execution": false
     },
     {
-      "id": "storage053",
+      "id": "commands055",
       "owner": "iOS developer",
-      "base": "be680da1547078047e75c7002a7617bb3ae91d7d",
-      "new_paths": 8,
-      "protected": 634,
-      "state": "actually authoring",
+      "new_paths": 5,
+      "protected": 642,
+      "state": "actually activated",
       "execution": false
     }
+  ],
+  "native_test_source_commits": {
+    "domain052": {
+      "commit": "8ab1edbdfc3c5512836f4eba1495232508473d7d",
+      "named_source_cases": 41,
+      "compiled": false,
+      "executed": false,
+      "coverage": "initial, remaining branches documented"
+    },
+    "storage053": {
+      "commit": "ca1329bd5564213dd7ec94be642091828f272b54",
+      "compiled": false,
+      "executed": false,
+      "test_pass_count": null,
+      "device_integration_gaps": "explicitly unported"
+    }
+  },
+  "next_test_source_debt": [
+    "Remaining positive full-season completion/rollover, annual-specific branches, managed competitive/final routes and interval positive projections from052 coverage matrix",
+    "Private/concrete live authority device integration remains separate; do not weaken production seams",
+    "Historical PHP-golden/mixed suites are not substitutes for native units"
   ]
 }

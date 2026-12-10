@@ -1,0 +1,54 @@
+{
+  "main": "b599b715769e49c9313303e202756f78ad0cd49f",
+  "kind": "bounded read-only native-test-source eligibility inventory; not test execution or exhaustive suite audit",
+  "comparative_or_mixed_held": {
+    "app/apple/LocalGameEngineTests/CoreTests.swift": {
+      "sha256": "dd8991d940ce17654cd49ce4a899131d906b091a3d4c67a012f384b412de3ee6",
+      "source_anchor": "15-45 actual PHP RNG/catalogue oracle",
+      "execution_policy": "PHP expected-output comparison; held for explicit user approval even if runner launches Swift only"
+    },
+    "app/apple/LocalGameEngineTests/WorldFactoryTests.swift": {
+      "sha256": "04e941e8cc71ace1164e93a69f432b6fee5c13134487b4df8a5b73b09b22fdbf",
+      "source_anchor": "24-46 actual PHP complete expected_world",
+      "execution_policy": "PHP expected-output comparison; held for explicit user approval even if runner launches Swift only"
+    },
+    "app/apple/LocalGameEngineTests/CompatibilityMatchTests.swift": {
+      "sha256": "e5ee1574a46d8e8dbd5745ff35c6154ea90e116061215ab5a5946121436f83f5",
+      "source_anchor": "35 onward oracle worlds/cases",
+      "execution_policy": "PHP expected-output comparison; held for explicit user approval even if runner launches Swift only"
+    },
+    "app/apple/LocalGameEngineTests/SpatialMatchTests.swift": {
+      "sha256": "0724f09dceb5eafdd1d91cffba8c5bcd4dd7e429f710394a9fde1a3141177b38",
+      "source_anchor": "35 onward oracle worlds/cases",
+      "execution_policy": "PHP expected-output comparison; held for explicit user approval even if runner launches Swift only"
+    },
+    "app/apple/LocalGameEngineTests/SeasonSelectionTests.swift": {
+      "sha256": "cc38cc9e7822c019cc0c4fc091e432f430523e5c06caf46af1e313d386f73057",
+      "source_anchor": "42-64 source fixture expected_world",
+      "execution_policy": "PHP expected-output comparison; held for explicit user approval even if runner launches Swift only"
+    },
+    "app/apple/LocalGameEngineTests/MatchSupportTests.swift": {
+      "sha256": "234b44d0c6f3492f9ad0eb2c4f90a3144ef793c8e8b5e0ea9be574b5a707d6bb",
+      "source_anchor": "44 actual expected helper values",
+      "execution_policy": "PHP expected-output comparison; held for explicit user approval even if runner launches Swift only"
+    },
+    "app/apple/LocalGameEngineTests/AftermathHelperTests.swift": {
+      "sha256": "9b425ae6c89c8e8d5624fc7c891b799a188ad24c25592c1897f42495794e2a15",
+      "source_anchor": "21-52 country/aftermath actual PHP oracle",
+      "execution_policy": "PHP expected-output comparison; held for explicit user approval even if runner launches Swift only"
+    },
+    "app/apple/LocalGameEngineTests/WeeklyEconomyTests.swift": {
+      "sha256": "330a907f11169aaa470dd6849a3d59344b32f4a4226e4f2e9e615640bf267302",
+      "source_anchor": "25 onward actual source oracle",
+      "execution_policy": "PHP expected-output comparison; held for explicit user approval even if runner launches Swift only"
+    }
+  },
+  "active_native_source_batches": {
+    "052": "domain orchestration/commands/annual/reads/live/setup",
+    "053": "authority/storage/legacy/provenance/credit/slot/delete/bootstrap"
+  },
+  "remaining_native_unit_source_debt": "Direct low-level core/factory/selection/kernel/support/competition/development native behavior and adapter units independent of captured PHP outputs. Do not count mixed comparator assertions as native units. Cohesive054 after free owner; no production source gap reopened.",
+  "execution": false,
+  "compiler": false,
+  "PHP": false
+}
