@@ -463,7 +463,7 @@
     "app/client/src/game/weeklyFinanceRecovery.ts": "70de4b44eb45ca2481c73d1c4a53edc37c54c3c9a697c55e8be7025256b8e986",
     "app/client/src/main.tsx": "293bf4a8b3a657585b994a72dcc642f95cf43549da781d74bba7c0a0b3400749",
     "app/client/src/platform/README.md": "f8a3d1fe25c5ac431c964089685115973b37d6595e0160d630c1789acf905b44",
-    "app/client/src/platform/backendLocalGamePlatform.test.ts": "0dd1d162cf6853aae31be72705f082e99594378ae6ffbc6f3def4ff97bb69aea",
+    "app/client/src/platform/backendLocalGamePlatform.test.ts": "2f2a4685a5ea9084208004075d7a53a34ade073e61d317c201b4d1782411c9fa",
     "app/client/src/platform/backendLocalGamePlatform.ts": "0a279b877c17f974f83ada4485fb7a71c38914b18fb8bc05bdb55ba0405b1ed8",
     "app/client/src/platform/careerTransport.test.ts": "f65df528989d84c5ebca552f04cb6f8622ed255c2abc958d36c759bd04f1b4b5",
     "app/client/src/platform/careerTransport.ts": "c861e1bae9ee05852c82ec80fca04b422214e240af2759fbf0773e2f7eefa474",
