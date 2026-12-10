@@ -71,6 +71,17 @@ import Darwin
         try T.reject("noncanonical player shortlist key"){_=try request("shortlistLocalPlayer",base.merging(["shortlistKey":.string("player-01")],uniquingKeysWith:{$1}))}
         try T.reject("empty free shortlist key"){_=try request("shortlistLocalPlayer",base.merging(["shortlistKey":.string("free-")],uniquingKeysWith:{$1}))}
         try T.reject("offer key alphabet"){_=try request("acceptLocalIncomingOffer",base.merging(["offerKey":.string("bad offer")],uniquingKeysWith:{$1}))}
+        let bid=base.merging(["selectionKey":.integer(2),"amountMinorUnits":.integer(100_000_000)],uniquingKeysWith:{$1})
+        try check((try request("submitLocalTransferBid",bid)).action=="submitLocalTransferBid","closed transfer bid")
+        let terms:[String:V]=["weeklyWageMinorUnits":.integer(1_000_000),"years":.integer(3),"signingFeeMinorUnits":.integer(0),"agentFeeMinorUnits":.integer(0),"promisedRole":.string("First team")]
+        try check((try request("offerLocalTransferContract",base.merging(terms.merging(["selectionKey":.integer(2)],uniquingKeysWith:{$1}),uniquingKeysWith:{$1}))).action=="offerLocalTransferContract","closed transfer contract")
+        try check((try request("offerLocalFreeAgentContract",base.merging(terms.merging(["freeAgentKey":.string("fa-1")],uniquingKeysWith:{$1}),uniquingKeysWith:{$1}))).action=="offerLocalFreeAgentContract","closed free-agent contract")
+        for action in ["reopenLocalTransferContract","cancelLocalTransferContract"]{try check((try request(action,base.merging(["selectionKey":.integer(2)],uniquingKeysWith:{$1}))).action==action,"closed transfer decision \(action)")}
+        for action in ["negotiateLocalFreeAgent","reopenLocalFreeAgentContract","cancelLocalFreeAgentContract"]{try check((try request(action,base.merging(["freeAgentKey":.string("fa-1")],uniquingKeysWith:{$1}))).action==action,"closed free-agent decision \(action)")}
+        try T.reject("schema1 cannot unlock acquisition"){_=try request("submitLocalTransferBid",bid,version:1)}
+        try T.reject("bid upper bound"){_=try request("submitLocalTransferBid",base.merging(["selectionKey":.integer(2),"amountMinorUnits":.integer(1_000_000_000_001)],uniquingKeysWith:{$1}))}
+        try T.reject("contract role vocabulary"){_=try request("offerLocalTransferContract",base.merging(terms.merging(["selectionKey":.integer(2),"promisedRole":.string("Captain")],uniquingKeysWith:{$1}),uniquingKeysWith:{$1}))}
+        try T.reject("empty free-agent key"){_=try request("negotiateLocalFreeAgent",base.merging(["freeAgentKey":.string("")],uniquingKeysWith:{$1}))}
         cases.append("strict request and neutral structural versus managed selection")
     }
     static func flow(_ assets:T.Assets)async throws {
@@ -95,8 +106,9 @@ import Darwin
         _=try value(secondNamed,"snapshot")
         let office=await c.execute(try request("resumeLocalCareer"),origin:origin);record("office",office)
         let officeValue=try value(office,"snapshot")
-        try check(officeValue["schemaVersion"] == .integer(2) && officeValue["capabilities"]?.object?.count==25,"actual schema2/cap25")
+        try check(officeValue["schemaVersion"] == .integer(2) && officeValue["capabilities"]?.object?.count==33,"actual schema2/cap33")
         try check(["listPlayer","withdrawListing","shortlistPlayer","removeShortlistPlayer","moveToReserves","moveToMainSquad"].allSatisfy{officeValue["capabilities"]?[$0] == .bool(true)} && officeValue["capabilities"]?["acceptIncomingOffer"] == .bool(false) && officeValue["capabilities"]?["rejectIncomingOffer"] == .bool(false),"ordinary employed Office exposes six managed actions but no offer decision without pending offers")
+        try check(officeValue["capabilities"]?["bidPlayer"] == .bool(true) && officeValue["capabilities"]?["negotiateFreeAgent"] == .bool(true),"native market collections expose acquisition entry actions")
         try check(officeValue["capabilities"]?["playMatch"] == .bool(true) && officeValue["capabilities"]?["playFirstFriendly"] == .bool(false),"general gameplay, old first wrapper disabled")
         let world=source.currentRecord!.world,human=Int(world.state["human_club_key"]!.integer!),formation=world.state["clubs"]!.array![human]["default_formation"]!.string!
         let evidence=try h.evidence();var fields=try args(h);fields["formation"] = .string(formation)
