@@ -3,6 +3,17 @@ import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 type Stage = { id: string; reply: any };
 let stages: Stage[];
+function inflate(capture: any): Stage[] {
+  expect(capture.fragments).toBeTypeOf("object");
+  return capture.stages.map((row: any) => {
+    if (!row.reply.valueRefs) return row;
+    const value = Object.fromEntries(Object.entries(row.reply.valueRefs).map(([key, hash]) => {
+      expect(hash).toMatch(/^[0-9a-f]{64}$/); expect(capture.fragments).toHaveProperty(hash as string);
+      return [key, capture.fragments[hash as string]];
+    }));
+    return { id: row.id, reply: { kind: row.reply.kind, value } };
+  });
+}
 test.beforeAll(() => {
   const bytes = readFileSync(new URL("./fixtures/backend-managed064-public.json", import.meta.url));
   const provenance = JSON.parse(readFileSync(new URL("./fixtures/backend-managed064-provenance.json", import.meta.url), "utf8"));
@@ -10,7 +21,7 @@ test.beforeAll(() => {
   expect(createHash("sha256").update(bytes).digest("hex")).toBe(provenance.fixture_sha256);
   expect(provenance.private_world_exported).toBe(false);
   expect(provenance.owned_final_or_neutral_acceptance).toBe(false);
-  const capture = JSON.parse(bytes.toString()); expect(capture.format).toBe("frontend064-native-public-v2"); stages = capture.stages;
+  const capture = JSON.parse(bytes.toString()); expect(capture.format).toBe("frontend064-native-public-v2"); stages = inflate(capture);
 });
 async function open(page: Page, resume = "office", unknown = false) {
   await page.addInitScript(({ stages, resume, unknown }) => {

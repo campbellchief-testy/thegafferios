@@ -137,12 +137,27 @@ import Darwin
         let requested=URL(fileURLWithPath:path),base=try T.physical(NSTemporaryDirectory()),parent=try T.physical(requested.deletingLastPathComponent().path)
         guard parent != base,parent.hasPrefix(base+"/"),requested.lastPathComponent=="backend-managed064-public.json" else{throw T.Failure.assertion("fixed physical disposable export")}
         let url=URL(fileURLWithPath:parent,isDirectory:true).appendingPathComponent("backend-managed064-public.json")
-        let bytes=try V.object(["format":.string("frontend064-native-public-v2"),"stages":.array(stages)]).encoded(maximumBytes:32*1024*1024)
+        var fragments:[String:V]=[:],packed:[V]=[],inflated:[V]=[]
+        for stage in stages {
+            guard let row=stage.object,let id=row["id"],let reply=row["reply"]?.object else{throw T.Failure.assertion("exact public stage")}
+            if let value=reply["value"]?.object,let kind=reply["kind"] {
+                var refs:[String:V]=[:],restored:[String:V]=[:]
+                for (key,field) in value {
+                    let hash=GameDataBundle.hash(try field.encoded(maximumBytes:32*1024*1024))
+                    if let prior=fragments[hash]{try check(prior==field,"public fragment hash collision")}
+                    fragments[hash]=field;refs[key] = .string(hash);restored[key]=field
+                }
+                packed.append(.object(["id":id,"reply":.object(["kind":kind,"valueRefs":.object(refs)])]))
+                inflated.append(.object(["id":id,"reply":.object(["kind":kind,"value":.object(restored)])]))
+            } else {packed.append(stage);inflated.append(stage)}
+        }
+        try check(inflated==stages,"lossless public fragment round trip")
+        let bytes=try V.object(["format":.string("frontend064-native-public-v2"),"fragments":.object(fragments),"stages":.array(packed)]).encoded(maximumBytes:32*1024*1024)
         let paths=["app/apple/LocalBackendFrontendTests064/BackendManagedFrontendTests.swift","app/apple/LocalBackendFrontend061/LocalBackendFrontendController.swift","app/apple/LocalBackendFrontend061/LocalBackendFrontendProjection.swift","app/apple/LocalBackendFrontend061/LocalBackendFrontendRequest.swift","app/apple/LocalBackendFrontend061/LocalBackendWebBridge.swift","app/apple/LocalBackendAuthority036/LocalBackendAuthority.swift"]
         var pins:[String:V]=[:];for path in paths{pins[path] = .string(GameDataBundle.hash(try Data(contentsOf:repo.appendingPathComponent(path))))}
         let provenance:V = .object(["format":.string("frontend064-native-public-provenance-v1"),"fixture_sha256":.string(GameDataBundle.hash(bytes)),"fixture_bytes":.integer(Int64(bytes.count)),"source_pins":.object(pins),"backend_manifest_sha256":.string(GameDataBundle.hash(try Data(contentsOf:repo.appendingPathComponent("app/apple/LocalBackendBootstrap037/BackendRules-v1.json")))),"private_world_exported":.bool(false),"PHP_comparison":.bool(false),"producer":.string("BackendManagedFrontendTests064"),"cases":.array(cases.map(V.string)),"owned_final_or_neutral_acceptance":.bool(false)])
         try bytes.write(to:url,options:.atomic);try provenance.encoded().write(to:url.deletingLastPathComponent().appendingPathComponent("backend-managed064-provenance.json"),options:.atomic)
-        print("EXPORT064 bytes=\(bytes.count) sha256=\(GameDataBundle.hash(bytes)) stages=\(stages.count)")
+        print("EXPORT064 bytes=\(bytes.count) sha256=\(GameDataBundle.hash(bytes)) stages=\(stages.count) fragments=\(fragments.count)")
     }
     static func main()async throws {
         setbuf(stdout,nil);let args=CommandLine.arguments

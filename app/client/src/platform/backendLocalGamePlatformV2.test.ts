@@ -10,6 +10,17 @@ const id = "20000000-0000-4000-8000-000000000001" as CareerID;
 const origin = { expectedNativeAccountEpoch: "qa064-account", expectedViewEpoch: "qa064-document" };
 const pending = (p: unknown) => p === null;
 function stage(name: string): any { const found = stages.find(s => s.id === name); if (!found) throw new Error(`Missing genuine native064 stage ${name}`); return structuredClone(found.reply); }
+function inflate(capture: any): Stage[] {
+  expect(capture.fragments).toBeTypeOf("object");
+  return capture.stages.map((row: any) => {
+    if (!row.reply.valueRefs) return row;
+    const value = Object.fromEntries(Object.entries(row.reply.valueRefs).map(([key, hash]) => {
+      expect(hash).toMatch(/^[0-9a-f]{64}$/); expect(capture.fragments).toHaveProperty(hash as string);
+      return [key, capture.fragments[hash as string]];
+    }));
+    return { id: row.id, reply: { kind: row.reply.kind, value } };
+  });
+}
 function transport(...names: string[]) {
   const request = vi.fn(async (_message: Record<string, unknown>) => { const name = names.shift(); if (!name) throw new Error("Unexpected dispatch"); return stage(name); });
   return { request, api: createBackendLocalGamePlatform({ version: 2, request }) };
@@ -22,7 +33,7 @@ beforeAll(() => {
   expect(provenance.fixture_bytes).toBe(bytes.length);
   expect(provenance.private_world_exported).toBe(false); expect(provenance.PHP_comparison).toBe(false);
   expect(provenance.owned_final_or_neutral_acceptance).toBe(false);
-  const fixture = JSON.parse(bytes.toString()); expect(fixture.format).toBe("frontend064-native-public-v2"); stages = fixture.stages;
+  const fixture = JSON.parse(bytes.toString()); expect(fixture.format).toBe("frontend064-native-public-v2"); stages = inflate(fixture);
 });
 
 describe("strict actual schema2 public envelopes", () => {
