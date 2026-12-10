@@ -110,6 +110,9 @@ import Darwin
         try T.reject("schema1 cannot unlock employment"){_=try request("advanceLocalUnemployedWeek",base,version:1)}
         try T.reject("employment identifiers use closed ASCII alphabet"){_=try request("respondLocalApproach",base.merging(["approachID":.string("approach 1"),"accept":.bool(true)],uniquingKeysWith:{$1}))}
         try T.reject("employment booleans are not numeric"){_=try request("setLocalJobInterest",base.merging(["consideringMoves":.integer(1)],uniquingKeysWith:{$1}))}
+        try check((try request("requestLocalStadium",base.merging(["capacity":.integer(12_345)],uniquingKeysWith:{$1}))).action=="requestLocalStadium","closed stadium request")
+        try T.reject("schema1 cannot unlock stadium request"){_=try request("requestLocalStadium",base.merging(["capacity":.integer(12_345)],uniquingKeysWith:{$1}),version:1)}
+        for bad in [V.integer(0),.number(12_345.5),.bool(true)]{try T.reject("stadium capacity positive integer"){_=try request("requestLocalStadium",base.merging(["capacity":bad],uniquingKeysWith:{$1}))}}
         cases.append("strict request and neutral structural versus managed selection")
     }
     static func flow(_ assets:T.Assets)async throws {
@@ -134,13 +137,14 @@ import Darwin
         _=try value(secondNamed,"snapshot")
         let office=await c.execute(try request("resumeLocalCareer"),origin:origin);record("office",office)
         let officeValue=try value(office,"snapshot")
-        try check(officeValue["schemaVersion"] == .integer(2) && officeValue["capabilities"]?.object?.count==45,"actual schema2/cap45")
+        try check(officeValue["schemaVersion"] == .integer(2) && officeValue["capabilities"]?.object?.count==46,"actual schema2/cap46")
         try check(["listPlayer","withdrawListing","shortlistPlayer","removeShortlistPlayer","moveToReserves","moveToMainSquad"].allSatisfy{officeValue["capabilities"]?[$0] == .bool(true)} && officeValue["capabilities"]?["acceptIncomingOffer"] == .bool(false) && officeValue["capabilities"]?["rejectIncomingOffer"] == .bool(false),"ordinary employed Office exposes six managed actions but no offer decision without pending offers")
         try check(officeValue["capabilities"]?["bidPlayer"] == .bool(true) && officeValue["capabilities"]?["negotiateFreeAgent"] == .bool(true),"native market collections expose acquisition entry actions")
         try check(officeValue["capabilities"]?["renewPlayer"] == .bool(true) && officeValue["capabilities"]?["releasePlayer"] == .bool(true),"owned non-expired players expose ordinary contract actions")
         try check(officeValue["capabilities"]?["allocateBudget"] == .bool(true) && officeValue["capabilities"]?["reallocateWageBudget"] == .bool(false),"projected directional headroom enables allocation without inventing a wage shortfall")
         try check(officeValue["capabilities"]?["addTrialist"] == .bool(true) && officeValue["capabilities"]?["setDevelopmentPlan"] == .bool(true),"projected youth capacity and owned prospects expose typed youth actions")
         try check(officeValue["capabilities"]?["setJobInterest"] == .bool(true) && officeValue["capabilities"]?["applyJob"] == .bool(true) && officeValue["capabilities"]?["advanceUnemployedWeek"] == .bool(false),"employed Office exposes only applicable employment actions")
+        try check(officeValue["capabilities"]?["requestStadium"] == .bool(true),"valid project-free stadium with cash exposes typed request")
         try check(officeValue["capabilities"]?["playMatch"] == .bool(true) && officeValue["capabilities"]?["playFirstFriendly"] == .bool(false),"general gameplay, old first wrapper disabled")
         let world=source.currentRecord!.world,human=Int(world.state["human_club_key"]!.integer!),formation=world.state["clubs"]!.array![human]["default_formation"]!.string!
         let evidence=try h.evidence();var fields=try args(h);fields["formation"] = .string(formation)

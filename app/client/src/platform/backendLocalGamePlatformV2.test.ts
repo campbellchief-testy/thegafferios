@@ -41,7 +41,7 @@ describe("strict actual schema2 public envelopes", () => {
     expect(decodeBackendLocalLibrary(stage("current-library").value, 2).schemaVersion).toBe(2);
     for (const name of ["office", "match", "weekly", "ack", "offers-reviewed", "original-finished"]) {
       const value = decodeBackendLocalSnapshot(stage(name).value, pending);
-      expect(value.schemaVersion).toBe(2); expect(Object.keys(value.capabilities)).toHaveLength(45);
+      expect(value.schemaVersion).toBe(2); expect(Object.keys(value.capabilities)).toHaveLength(46);
       expect(value.capabilities.playFirstFriendly).toBe(false); expect(value.capabilities.playNextFriendly).toBe(false);
     }
     const advice = decodeBackendLocalAdvice(stage("advice").value);
