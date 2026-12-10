@@ -1,6 +1,18 @@
-# Backend bootstrap037 / identity refresh047 — declared build identity
+# Backend bootstrap037 / identity refresh050 — declared build identity
 
-## Accepted046/048 generation047
+## Accepted049/051 generation050
+
+The actual generator ran ONCE with exit0, then its actual nonmutating `--check` ran with exit0, against this single accepted checkout at `b5bf0ca6a37c125d662e9ebdeb3db2f453bca16c`. Accepted051 source actor is `e1380d9ff302732c27f03d5d9e3bed4883f293a0`, including the reviewed source/create-else correction. No WIP, placeholder, copied hash map or old fingerprint override was used.
+
+Payload SHA256: `a793437ff1cae047f54420078d5fbafcfe39ab9e91ed61c60283a46d3f8392b7`. The17439-byte `BackendRules-v1.json` SHA256 is `ab2d374b6ec3df6f84dab2c4a1c38f40c6f533140e447e6fdc216c4bdf37294e`. Actual inputs:127 paths/123 Swift, one C, one header, generator and input JSON, plus two unchanged pinned resources. Exactly four paths were added to the explicit preimage:049 setup,051 legacy continuation and the newly reached existing `LocalController/LocalContinuationRules.swift`/`LocalActionPlan.swift`. No old controller/host/snapshotassembler directory was swept in. Generated outputs remain excluded from their own preimage.
+
+The SAME completed047 checkout was placed on the separate050 branch and safely fast-forwarded before activation; original047 branch/history and oldpair are retained. Owner evidence preserves the earlier624 baseline:619 unchanged, FIVE admitted existing051 source amendments and FOUR new049/051 source/doc files produce628 protected paths. All628 were verified exact before input authoring and after generation; do not describe the admitted refresh as all old624 unchanged. All six pre-edit owned files are separately archived.
+
+Bootstrap/generator format code is UNCHANGED: claimmax2/headmax3/SQLschema1, all other fields as before. The four approved source additions are code dependencies, not save-data migration. The new051 fingerprint labels actual new adoption/continuation operations only; it never retroactively restamps a historical V1 simulation or bypasses archive retention/deletion guards.
+
+Current050 status: six-file package complete with actual generation/check success. Only input description, generated pair and this excluded README changed; bootstrap/generator code stayed byte-exact. No compiler, synthetic/unit checks, test authoring/execution, PHP/engine/database/Keychain/claim/pointer/migration/profile/app or selected Rule/project action occurred. Build-utility evidence is not runtime binary attestation or whole-program acceptance. Test-source porting, later execution and explicit PO-authorized PHP equivalence remain separate phases.
+
+## Historical accepted046/048 generation047
 
 The actual generator ran ONCE with exit0, followed by its actual nonmutating `--check` with exit0, in the SAME checkpoint-preserving checkout after safe fast-forward to accepted046/048/docs commit `8da5ac22d807c8e9cc449dad6b9dd8c5c44ed044`. Accepted046 source is `a2f03c23a357785f1e650ab8b8ddd61cc67a3cfb`;048 source actor is `3b1fbc5f950577a0cdf8f7b96118ac9e4c35dfad`. No WIP, absent producer, placeholder or old fingerprint override was used. Actual source counts are123 inputs/119 Swift, one C, one header, generator and input JSON; the two pinned resources remain unchanged.
 
@@ -45,4 +57,4 @@ python3 app/tools/generate_backend_rule_manifest.py --check
 
 The production utility rejects duplicate/missing/nonregular/symlink/escaped paths, unexpected kinds/versions and wrong resources; it rereads the full snapshot before accepting outputs. Outputs are bounded128KiB, staged/fsynced and atomically replaced with shared-directory sync. Two files are not a filesystem transaction: interruption between replacements yields a mismatched pair rejected by compiled digest checks and nonzero check/build status. Generation failure invalidates only its two declared outputs, with explicit failure if invalidation fails. `--check` is nonmutating and rejects absent/stale outputs. Callers must honor failure, not accept the preserved historical pair.
 
-Current047 status: all SIX authored/generated files are complete against the accepted046/048 source snapshot; actual generator/check both passed. No047 compilation has run. Historical043 evidence remains distinct from this actual047 artifact evidence. No tests authored/executed, PHP execution, engine/database/account/profile operations, selected project/xcfilelist/LocalRules changes or live adoption. Optional production-only static feedback, unit sources/execution and PHP equivalence remain separate evidence. Later S3/S4 existing-save adoption and platform/device policy remain explicit source decisions.
+Historical047 status: all SIX authored/generated files were complete against the accepted046/048 source snapshot; actual generator/check both passed. No047 compilation has run. Historical043 evidence remains distinct from this actual047 artifact evidence. No tests authored/executed, PHP execution, engine/database/account/profile operations, selected project/xcfilelist/LocalRules changes or live adoption. Optional production-only static feedback, unit sources/execution and PHP equivalence remain separate evidence. Later S3/S4 existing-save adoption and platform/device policy remain explicit source decisions.
