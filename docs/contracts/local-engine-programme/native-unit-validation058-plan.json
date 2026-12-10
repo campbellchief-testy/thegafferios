@@ -33,8 +33,14 @@
       "cases": 41,
       "checks": 160,
       "exit": 0
+    },
+    {
+      "suite": "055all",
+      "cases": 22,
+      "checks": 132,
+      "exit": 0
     }
   ],
   "054core_included_in_054all": true,
-  "055_status": "first test assertion failure retained; test-only alert correction committed b7d8cb4; corrected full result pending"
+  "055_status": "final defaultall PASS22/132 exit0; first failure and cancelled setup retained; test-only fixes b7d8cb4 and5b92db8"
 }
