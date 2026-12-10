@@ -45,13 +45,18 @@
       "cases": 14,
       "checks": 183,
       "exit": 0
+    },
+    {
+      "suite": "057all",
+      "cases": 22,
+      "checks": 10480,
+      "exit": 0
     }
   ],
   "054core_included_in_054all": true,
   "055_status": "final defaultall PASS22/132 exit0; first failure and cancelled setup retained; test-only fixes b7d8cb4 and5b92db8",
   "056_status": "final defaultall PASS14/183 exit0; first table-container assertion failure retained, test-only correction200df0e",
   "remaining_native_groups": [
-    "057",
     "053"
   ]
 }
