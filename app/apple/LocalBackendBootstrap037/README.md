@@ -1,4 +1,4 @@
-# Backend bootstrap037 / identity refresh050 — declared build identity
+# Backend bootstrap037 / identity refresh062 — declared build identity
 
 ## Accepted049/051 generation050
 
@@ -65,3 +65,14 @@ Historical047 status: all SIX authored/generated files were complete against the
 Generated from accepted checkout `372c3d6b55d4e23eb2cb18e35487191cb5690aaa` after source059. The only semantic input hash changed from identity050 is `LocalSQLiteGameStore.swift` (`c0a40b74d51bbb5e76eb60502d860f84197c8bf062f6725af66fd43ac2a517f1`). Declared input paths remain127 (123 Swift), both resources and all format versions are unchanged. Generator, descriptor and bootstrap implementation are byte-identical. Test/support/README changes are excluded from this declared source payload.
 
 Payload `23ff532acc8ad2c44b294dd9746f826953a7cac5b046dba16ba8a0e2ef662711`; manifest `e7279574b7ed191cdcda00908851bc7dc9ecbadce3ae9cfc0725a9a099f631aa`. One successful generation and same-checkout nonmutating `--check` exited0. The preceding permission-only attempt could not create its atomic temporary file and the existing generator invalidated its outputs; old bytes and that failure are retained in workspace evidence before the successful retry. No generator or business source correction was made. This is build metadata, not runtime attestation or an app/profile/save/claim restamp. No compiler, unit, engine, PHP, storage, account, Keychain or profile action was run by this refresh. Earlier interrupted053 validation remains historical partial evidence, not current-source acceptance.
+
+
+## Identity refresh062 — accepted061 same-owner paid Load
+
+Generated ONCE from the single accepted checkout `48ba196f8eca31bb322b97f5caf3c06726383d9a` after source061 (source actor commit `c97368f`). The only rule-preimage delta from identity060 is the already-listed036 `LocalBackendAuthority.swift`, from `59ba10edcab020f5c7e80b7bc95f9cc219cec377307d145db2fb1f4192122363` to `446343b5f6408d9ca36707a8e01847a07be8bbd45a5c9eedad5d422a26b6b04f`. This source adds original opaque prepared paid-load retention/reconciliation within the SAME authority and operation lock. It does not create a second financial authority.
+
+Actual source paths remain127 (123 Swift, one C, one header, generator and descriptor), with both pinned resources unchanged. Input descriptor, generator, bootstrap code, versions and all other126 source hashes remain byte-identical to identity060. The four new061 Swift frontend/transport sources are separately pinned app provenance and are not added to this backend rule list. This excluded README does not affect the digest. All675 owner-protected paths were verified before and after generation. Old generated pair and README are retained separately in delivery evidence.
+
+Actual payload SHA256: `637b784b03e8a02fe6bb52c1b2c63cedd4dc6cc2efc88c2d238908a91ac39c42`. The17439-byte manifest SHA256 is `b9e8af0c768a258bdc6f66bd21790631a82064fc6c6cdc6e5576c09d34db11df`. Generated Swift declares that payload, manifest digest and sourceCount127. Scoped parent-directory write permission was obtained BEFORE the generator so its atomic temporary creation/replacement could complete. Actual generation PID61642 exited0; the subsequent nonmutating `--check` PID61643 exited0. Both commands, exact source/resource hashes, output bytes and times are archived in delivery evidence.
+
+This is accepted-source build metadata only: no compiler, synthetic/unit checks, PHP, engine, database, Store, account, claims, Keychain, pointer, profile, migration, app lifecycle or selected project/Rule restamp ran in062. No old save is relabelled compatible merely because the generated pair changed. Strict bootstrap/unit and frontend runtime acceptance remain separate; actual live activation and device protection retain their own gates. Earlier identity050/060 and061 compiler evidence remain separately attributed.
