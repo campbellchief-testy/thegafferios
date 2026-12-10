@@ -588,6 +588,24 @@
       },
       "production_or_test_source_change_required": false,
       "account_database_or_Keychain_or_live_migration": false
+    },
+    {
+      "suite": "053 current-source storage",
+      "checks": 153,
+      "groups": 5,
+      "counts_cumulative_not_summed": true,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "executed_inputs": 138,
+      "all_posthash_exact": true,
+      "actual_paid_loads": 500,
+      "wallet_final_balance": 0,
+      "wallet_ledger_rows": 501,
+      "load501_denied_free_reopen_no_regrant": true,
+      "source_Store_sha256": "c0a40b74d51bbb5e76eb60502d860f84197c8bf062f6725af66fd43ac2a517f1",
+      "identity_payload": "23ff532acc8ad2c44b294dd9746f826953a7cac5b046dba16ba8a0e2ef662711",
+      "evidence": "storage059-final-results.json",
+      "account_database_scope": "actual disposable temporary SQLite/FileStore/data claims, no real Keychain/live profiles"
     }
   ],
   "earlier_054core_included_in_054all": true,
@@ -603,5 +621,7 @@
     "production_change": false,
     "corrected_full_suite_result": "PASS22cases/132checks EXIT0, empty stderr after source-faithful test assertion correction and equivalent one-pass fixture construction",
     "fixture_optimization_main": "5b92db8c0b161587863feb2e43565bfba7bcfff9"
-  }
+  },
+  "current_native_baseline": "ALL_SIX_052_TO_057_DEFAULT_SUITES_PASSED_BOUNDED_NATIVE_ONLY",
+  "real_Keychain_device_live_profile_migration_acceptance": false
 }

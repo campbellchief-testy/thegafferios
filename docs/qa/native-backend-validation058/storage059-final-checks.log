@@ -1,0 +1,21 @@
+START053 authority
+END053 authority assertions=49 elapsed=568.4584920406342
+START053 legacy
+END053 legacy assertions=84 elapsed=819.3057500123978
+START053 named-deletion
+END053 named-deletion assertions=113 elapsed=5017.079804062843
+START053 origin-bootstrap
+END053 origin-bootstrap assertions=147 elapsed=15.57378602027893
+START053 wallet
+wallet committed 50/500
+wallet committed 100/500
+wallet committed 150/500
+wallet committed 200/500
+wallet committed 250/500
+wallet committed 300/500
+wallet committed 350/500
+wallet committed 400/500
+wallet committed 450/500
+wallet committed 500/500
+END053 wallet assertions=153 elapsed=1547.7340610027313
+PASS053 assertions=153 mode=--all disposable-Mac-native-only

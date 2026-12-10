@@ -169,3 +169,26 @@ CASE 020 post-fixed-loop cup append remains unplayed despite already eligible da
 INPUT next native CPU call plays scheduler-appended due cup round
 CASE 020 next call plays same appended fixture index and identity then advances cup
 {"cases":["015 real initialization appends three complete opening rounds and is idempotent","015 existing raw order retained while incomplete stage does not advance","015 unplayed knockout date repaired but played arbitrary date retained","015 actual round completion resolves aggregate away goals and supplied penalty winner","015 repeat with unplayed next round cannot append a second round two","015 round two actually creates two four-club six-day groups","015 group date repair respects matchday and leaves played row unchanged","015 equal group sporting keys use supplied group order not club-key sort","015 European neutral final records supplied winner while other cups continue","015 Cup Winners final and UEFA final close without duplicate schedules","015 holders lead next fields uniquely and real prepared entrants are consumed","020 managed cutoff excludes future human pending and watchable final","020 managed date sort and equal-date index order witnessed by emergency allocations","020 managed fitness settled while nonparticipant club and human fitness retained","020 repeated managed catch-up does not recompute scored fixtures","020 no played human cutoff still performs real cup entry refresh","020 unmanaged earliest league date includes human but excludes cups future and played","020 unmanaged keeps original fixture order witnessed by real emergency player IDs","020 unmanaged omits fitness cup and clock phases while records change","020 unmanaged with no pending league fixture returns nil date and exact input","020 post-fixed-loop cup append remains unplayed despite already eligible date","020 next call plays same appended fixture index and identity then advances cup"],"checks":10480,"group":"all","live_storage":false,"PHP_comparison":false,"status":"PASS"}
+
+CURRENT SOURCE059 / IDENTITY060 STORAGE053 FINAL (cumulative counters, not summed)
+START053 authority
+END053 authority assertions=49 elapsed=568.4584920406342
+START053 legacy
+END053 legacy assertions=84 elapsed=819.3057500123978
+START053 named-deletion
+END053 named-deletion assertions=113 elapsed=5017.079804062843
+START053 origin-bootstrap
+END053 origin-bootstrap assertions=147 elapsed=15.57378602027893
+START053 wallet
+wallet committed 50/500
+wallet committed 100/500
+wallet committed 150/500
+wallet committed 200/500
+wallet committed 250/500
+wallet committed 300/500
+wallet committed 350/500
+wallet committed 400/500
+wallet committed 450/500
+wallet committed 500/500
+END053 wallet assertions=153 elapsed=1547.7340610027313
+PASS053 assertions=153 mode=--all disposable-Mac-native-only
