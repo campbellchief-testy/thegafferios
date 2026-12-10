@@ -9,6 +9,8 @@ let stages: Stage[];
 const id = "20000000-0000-4000-8000-000000000001" as CareerID;
 const origin = { expectedNativeAccountEpoch: "qa064-account", expectedViewEpoch: "qa064-document" };
 const pending = (p: unknown) => p === null;
+// Test-only schema adaptation for the genuine pre-069..075 capture. False/null asserts no new native
+// evidence; the next heavy native064 regeneration must replace this historical compatibility shim.
 const postCaptureCapabilities = ["listPlayer","withdrawListing","shortlistPlayer","removeShortlistPlayer","acceptIncomingOffer","rejectIncomingOffer","moveToReserves","moveToMainSquad","bidPlayer","offerTransferContract","reopenTransferContract","cancelTransferContract","negotiateFreeAgent","offerFreeAgentContract","reopenFreeAgentContract","cancelFreeAgentContract","renewPlayer","releasePlayer","reallocateWageBudget","allocateBudget","addTrialist","setDevelopmentPlan","advanceUnemployedWeek","acknowledgeAppointment","setJobInterest","applyJob","respondJobOffer","respondApproach","requestStadium","setLiveFormation","makeLiveSubstitution"];
 function stage(name: string): any {
   const found = stages.find(s => s.id === name); if (!found) throw new Error(`Missing genuine native064 stage ${name}`);

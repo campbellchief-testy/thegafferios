@@ -11,7 +11,7 @@ const rejected = { kind: "rejectedBeforeAcceptance", error: { code: "unsupported
 
 describe("typed live match management adapter", () => {
   it("dispatches only the two closed schema2 live actions", async () => {
-    const request = vi.fn(async () => rejected), api = createBackendLocalGamePlatform({ version: 2, request });
+    const request = vi.fn(async (_message: Record<string, unknown>) => rejected), api = createBackendLocalGamePlatform({ version: 2, request });
     await expect(api.setLocalLiveFormation!(origin, careerID, 7, -4, 22, "4-4-2-standard", lineup, defaultTeamTactics)).rejects.toMatchObject({ code: "unsupportedProgression" });
     await expect(api.makeLocalLiveSubstitution!(origin, careerID, 7, -4, 61, "4-4-2-standard", lineup, defaultTeamTactics, 4, 14)).rejects.toMatchObject({ code: "unsupportedProgression" });
     expect(request.mock.calls.map(([message]) => message)).toEqual([
@@ -27,7 +27,7 @@ describe("typed live match management adapter", () => {
     ["duplicate lineup", -4, 22, [...lineup.slice(0, 10), 9], defaultTeamTactics, 4, 14],
     ["same substitution", -4, 22, lineup, defaultTeamTactics, 4, 4],
   ])("rejects %s before dispatch", async (_label, fixtureIndex, minute, players, tactics, outgoing, incoming) => {
-    const request = vi.fn(async () => rejected), api = createBackendLocalGamePlatform({ version: 2, request });
+    const request = vi.fn(async (_message: Record<string, unknown>) => rejected), api = createBackendLocalGamePlatform({ version: 2, request });
     expect(() => api.makeLocalLiveSubstitution!(origin, careerID, 7, fixtureIndex as number, minute as number, "4-4-2-standard", players as number[], tactics, outgoing as number, incoming as number)).toThrow();
     expect(request).not.toHaveBeenCalled();
   });
