@@ -109,7 +109,15 @@ enum LivingProgressionTests {
             w = try t.patch(w,["calendar","stage"],.string("preseason-weeks")); w = try t.patch(w,["calendar","close_season_week"],.integer(0))
             let human = w.state["human_club_key"]!, players = w.state["players"]!.array!, own = players.firstIndex{$0["club_key"] == human}!, other = players.firstIndex{$0["club_key"] != human}!
             // Derive precise retirement candidates, not precomputed future world outputs.
-            for i in players.indices { w = try t.patch(w,["players",String(i),"age"],.integer(i == own || i == other ? 37:25)) }
+            w = try t.edit(w) { root in
+                var updated = players
+                for i in updated.indices {
+                    var player = updated[i].object!
+                    player["age"] = .integer(i == own || i == other ? 37:25)
+                    updated[i] = .object(player)
+                }
+                root["players"] = .array(updated)
+            }
             var state = try t.living(w)
             let first = try apply(t,state,.advancePreseasonWeek); state = first.state
             try t.check(state.world.state["living"]?["retirement_news"]?["players"] == .array([players[own]["name"]!]),"week one own retirement only")
