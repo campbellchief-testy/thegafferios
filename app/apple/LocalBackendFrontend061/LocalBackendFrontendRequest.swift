@@ -126,8 +126,8 @@ internal struct LocalBackendFrontendRequest {
         case "acknowledgeLocalAppointment","respondLocalJobOffer","respondLocalApproach":
             let field=action == "acknowledgeLocalAppointment" ? "appointmentID":action == "respondLocalJobOffer" ? "offerID":"approachID"
             let id=try Self.rawText(d[field],limit:128);guard id.range(of:"^[A-Za-z0-9._-]{1,128}$",options:.regularExpression) != nil else{throw LocalBackendFrontendFailure.invalidRequest}
-            if action != "acknowledgeLocalAppointment"{guard d["accept"]?.bool != nil else{throw LocalBackendFrontendFailure.invalidRequest}}
-        case "setLocalJobInterest":guard d["consideringMoves"]?.bool != nil else{throw LocalBackendFrontendFailure.invalidRequest}
+            if action != "acknowledgeLocalAppointment"{_=try Self.boolean(d["accept"])}
+        case "setLocalJobInterest":_=try Self.boolean(d["consideringMoves"])
         case "applyLocalJob":_=try Self.text(d["clubName"],limit:4096)
         case "requestLocalStadium":guard let capacity=d["capacity"]?.integer,capacity>=1,Int(exactly:capacity) != nil else{throw LocalBackendFrontendFailure.invalidRequest}
         case "setLocalLiveFormation","makeLocalLiveSubstitution":
@@ -145,6 +145,7 @@ internal struct LocalBackendFrontendRequest {
     static func integer(_ value:LocalJSONValue?,minimum:Int64=1)throws->Int64 {guard let n=value?.integer,n>=minimum,n<=LocalStoreCodec.maximumRevision else{throw LocalBackendFrontendFailure.invalidRequest};return n}
     static func text(_ value:LocalJSONValue?,limit:Int)throws->String {guard let s=value?.string,!s.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty,s.utf8.count<=limit else{throw LocalBackendFrontendFailure.invalidRequest};return s}
     static func rawText(_ value:LocalJSONValue?,limit:Int)throws->String {guard let s=value?.string,!s.isEmpty,s.utf8.count<=limit else{throw LocalBackendFrontendFailure.invalidRequest};return s}
+    static func boolean(_ value:LocalJSONValue?)throws->Bool {guard case let .bool(result)?=value else{throw LocalBackendFrontendFailure.invalidRequest};return result}
     static func option(_ value:LocalJSONValue?)throws->String {let s=try text(value,limit:128);guard s.range(of:"^[A-Za-z0-9._:-]+$",options:.regularExpression) != nil else{throw LocalBackendFrontendFailure.invalidRequest};return s}
     /// Structural public selection first; managed XI/ownership validation remains mandatory after native fixture admission.
     static func selection(_ value:LocalJSONValue,requiresXI:Bool)throws->LocalMatchSelection {

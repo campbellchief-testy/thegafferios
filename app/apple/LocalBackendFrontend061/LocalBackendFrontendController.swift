@@ -237,9 +237,9 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
                 }
             }
         }
-        if !bridge,status == "employed",record.continuation == .matchPresentation,record.weekly == nil,state.weekly == nil,["match","live"].contains(proof.descriptor.request.family),let match=state.match,match.outcome.value["season_advanced"] == .bool(false),record.report?["playback_mode"] == .string("full"),let raw=match.outcome.value["report_identity"]?["fixture_index"]?.integer,let fixture=Int(exactly:raw),let management=try? LocalLiveMatchManagementSupport.report(world,fixtureIndex:fixture)["live_management"]?.object,management != nil {
+        if !bridge,status == "employed",record.continuation == .matchPresentation,record.weekly == nil,state.weekly == nil,["match","live"].contains(proof.descriptor.request.family),let match=state.match,match.outcome.value["season_advanced"] == .bool(false),record.report?["playback_mode"] == .string("full"),let raw=match.outcome.value["report_identity"]?["fixture_index"]?.integer,let fixture=Int(exactly:raw),let management=try? LocalLiveMatchManagementSupport.report(world,fixtureIndex:fixture)["live_management"]?.object {
             result.insert("setLiveFormation")
-            if (management?["substitutions_used"]?.integer ?? 3)<3,management?["bench"]?.array?.isEmpty == false{result.insert("makeLiveSubstitution")}
+            if (management["substitutions_used"]?.integer ?? 3)<3,management["bench"]?.array?.isEmpty == false{result.insert("makeLiveSubstitution")}
         }
         if [.matchPresentation,.weeklyDue].contains(record.continuation),record.weekly == nil {
             if bridge{result.insert("processWeekly")}
@@ -302,7 +302,8 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
             guard record.world.state["living"]?["manager"]?["status"] == .string("employed"),record.world.state["living"]?["job_search"]?["appointment_announcement"]?["appointment_id"] == .string(id)else{throw LocalBackendFrontendFailure.unsupportedProgression}
             return .living(.acknowledgeAppointment(id:id))
         case "setLocalJobInterest":
-            guard record.world.state["living"]?["manager"]?["status"] == .string("employed"),let considering=d["consideringMoves"]?.bool else{throw LocalBackendFrontendFailure.unsupportedProgression}
+            guard record.world.state["living"]?["manager"]?["status"] == .string("employed")else{throw LocalBackendFrontendFailure.unsupportedProgression}
+            let considering=try LocalBackendFrontendRequest.boolean(d["consideringMoves"])
             return .living(.setJobInterest(consideringMoves:considering))
         case "applyLocalJob":
             let name=try LocalBackendFrontendRequest.text(d["clubName"],limit:4096),world=record.world.state
@@ -310,11 +311,13 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
             return .living(.applyJob(clubName:name))
         case "respondLocalJobOffer":
             let id=try LocalBackendFrontendRequest.rawText(d["offerID"],limit:128)
-            guard record.world.state["living"]?["job_search"]?["offer"]?["offer_id"] == .string(id),let accept=d["accept"]?.bool else{throw LocalBackendFrontendFailure.unsupportedProgression}
+            guard record.world.state["living"]?["job_search"]?["offer"]?["offer_id"] == .string(id)else{throw LocalBackendFrontendFailure.unsupportedProgression}
+            let accept=try LocalBackendFrontendRequest.boolean(d["accept"])
             return .living(.respondJobOffer(id:id,accept:accept))
         case "respondLocalApproach":
             let id=try LocalBackendFrontendRequest.rawText(d["approachID"],limit:128)
-            guard (record.world.state["living"]?["job_search"]?["approaches"]?.array ?? []).contains(where:{$0["approach_id"] == .string(id) && $0["status"] == .string("pending")}),let accept=d["accept"]?.bool else{throw LocalBackendFrontendFailure.unsupportedProgression}
+            guard (record.world.state["living"]?["job_search"]?["approaches"]?.array ?? []).contains(where:{$0["approach_id"] == .string(id) && $0["status"] == .string("pending")})else{throw LocalBackendFrontendFailure.unsupportedProgression}
+            let accept=try LocalBackendFrontendRequest.boolean(d["accept"])
             return .living(.respondApproach(idOrClubName:id,accept:accept))
         case "requestLocalStadium":
             guard let raw=d["capacity"]?.integer,let target=Int(exactly:raw),let currentRaw=record.world.state["living"]?["stadium"]?["capacity"]?.integer,let current=Int(exactly:currentRaw),target>current,current<=Int.max-20_000,target<=current+20_000 else{throw LocalBackendFrontendFailure.unsupportedProgression}
