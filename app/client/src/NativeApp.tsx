@@ -4,6 +4,7 @@ import {
   createLocalGamePlatform,
   localBridge,
 } from "./platform/localGamePlatform";
+import { backendLocalBridge, createBackendLocalGamePlatform } from "./platform/backendLocalGamePlatform";
 import {
   disconnectedPlayerGame,
   type PlayerGamePlatform,
@@ -11,6 +12,7 @@ import {
 declare global {
   interface Window {
     readonly gafferLocal?: unknown;
+    readonly gafferBackend061?: unknown;
   }
 }
 export default function NativeApp() {
@@ -20,9 +22,11 @@ export default function NativeApp() {
   const [generation, setGeneration] = useState(0);
   useEffect(() => {
     let active = true;
-    const bridge = localBridge(window.gafferLocal);
+    const backendPresent = "gafferBackend061" in window;
+    const bridge = backendPresent ? backendLocalBridge(window.gafferBackend061) : localBridge(window.gafferLocal);
     if (!bridge) return;
-    const local = createLocalGamePlatform(bridge, () => {
+    const create = backendPresent ? createBackendLocalGamePlatform : createLocalGamePlatform;
+    const local = create(bridge, () => {
       if (active) {
         setPlatform(disconnectedPlayerGame);
         setGeneration((n) => n + 1);

@@ -12,6 +12,16 @@ internal struct LocalBackendReply {
     let observedAccountRevision:Int64
 }
 
+/// Paid Load observation, not a game/weekly receipt or reconstructed ownership proof.
+internal struct LocalBackendPaidLoadReply {
+    enum Status {case completed,alreadyCompleted}
+    let status:Status
+    let capture:SQLiteStoreCapture
+    let record:LocalCareerRecord
+    let originalExpectedAccountRevision:Int64
+    let completedAccountRevision:Int64
+}
+
 /// Native session-owned coordinator; authorize is supplied by that session at every publication boundary.
 internal final class LocalBackendAuthority {
     private let store:LocalSQLiteGameStore
@@ -22,12 +32,30 @@ internal final class LocalBackendAuthority {
     private var uncertainty:SQLiteUncertainAttempt?
     private let deletionAttempt=LocalCareerDeletionAttemptState()
     private let clock:()->Date
-    init(store:LocalSQLiteGameStore,catalogue:LocalCountryCatalogue,factory:LocalWorldFactory,context:LocalBackendRuleContext,clock:@escaping()->Date = {Date()}){self.store=store;self.catalogue=catalogue;self.factory=factory;self.context=context;self.clock=clock}
-    private func requireCertain()throws {
-        guard deletionAttempt.value == nil else{throw LocalCareerDeletion.Failure.unresolvedAttempt}
-        try requireGameCertain()
+    private final class PaidLoadAttempt {
+        let source:SQLiteStoreCapture,target:LocalCareerReference,prepared:SQLitePreparedLoad
+        init(source:SQLiteStoreCapture,target:LocalCareerReference,prepared:SQLitePreparedLoad){self.source=source;self.target=target;self.prepared=prepared}
     }
-    private func requireGameCertain()throws {
+    private var paidLoadAttempt:PaidLoadAttempt?
+    private var executingPaidLoad=false
+    var hasUnresolvedPaidLoad:Bool {
+        operationLock.lock();defer{operationLock.unlock()};return paidLoadAttempt != nil || executingPaidLoad
+    }
+    var hasUnresolvedGameOperation:Bool {
+        operationLock.lock();defer{operationLock.unlock()};return uncertainty != nil
+    }
+    /// Capability/error disposition only; it neither proves completion nor clears any attempt.
+    var hasUnresolvedFrontendOperation:Bool {
+        operationLock.lock();defer{operationLock.unlock()}
+        return uncertainty != nil || deletionAttempt.value != nil || paidLoadAttempt != nil || executingPaidLoad
+    }
+    init(store:LocalSQLiteGameStore,catalogue:LocalCountryCatalogue,factory:LocalWorldFactory,context:LocalBackendRuleContext,clock:@escaping()->Date = {Date()}){self.store=store;self.catalogue=catalogue;self.factory=factory;self.context=context;self.clock=clock}
+    private func requireCertain(allowExecutingLoad:Bool=false)throws {
+        guard deletionAttempt.value == nil else{throw LocalCareerDeletion.Failure.unresolvedAttempt}
+        try requireGameCertain(allowExecutingLoad:allowExecutingLoad)
+    }
+    private func requireGameCertain(allowExecutingLoad:Bool=false)throws {
+        guard paidLoadAttempt == nil,allowExecutingLoad || !executingPaidLoad else{throw LocalBackendFailure.unavailable}
         guard let attempt=uncertainty else{return}
         let capture=try store.captureCurrent()
         guard attempt.proves(capture)else{throw LocalBackendFailure.unavailable}
@@ -140,6 +168,7 @@ internal final class LocalBackendAuthority {
     func finishPending(authorize:()throws->Void)throws->LocalBackendReply {
         operationLock.lock();defer{operationLock.unlock()}
         try authorize()
+        guard paidLoadAttempt == nil,!executingPaidLoad else{throw LocalBackendFailure.unavailable}
         guard deletionAttempt.value == nil else{throw LocalCareerDeletion.Failure.unresolvedAttempt}
         let capture=try store.captureCurrent()
         guard let command=capture.account.pending else {
@@ -161,6 +190,47 @@ internal final class LocalBackendAuthority {
         let result=try LocalBackendComputation.compute(careerID:command.careerID,descriptor:descriptor,source:sourceRecord,current:source,match:active?.match,weekly:active?.weekly,factory:factory,catalogue:catalogue)
         let prepared=try store.preflightRecoveryBackend(capture:capture,result:result.record,outcome:result.outcome)
         return try publish(prepared,reserve:false,authorize:authorize)
+    }
+    /// Ordinary explicit paid Load. No account open, new proof on retry, or second owner.
+    func beginPaidLoad(careerID:String,expectedAccountRevision:Int64,authorize:()throws->Void)throws->LocalBackendPaidLoadReply {
+        operationLock.lock();defer{operationLock.unlock()}
+        guard !executingPaidLoad,paidLoadAttempt == nil else{throw LocalBackendFailure.unavailable}
+        executingPaidLoad=true;defer{executingPaidLoad=false}
+        try authorize();try requireCertain(allowExecutingLoad:true)
+        let source=try store.captureCurrent(expectedAccountRevision:expectedAccountRevision)
+        guard source.account.pending == nil,source.pendingCleanup == nil else{throw LocalStoreFailure.pendingCommand}
+        guard let target=source.account.careers.first(where:{$0.careerID == careerID}),source.retiredCareers[careerID] == nil else{throw LocalStoreFailure.unknownCareer}
+        let prepared=try store.preflightLoad(capture:source,careerID:careerID)
+        let original=PaidLoadAttempt(source:source,target:target,prepared:prepared)
+        // Retain the exact opaque preparation before the first potentially charging callback/write.
+        paidLoadAttempt=original
+        _=try store.loadPrepared(original.prepared,authorize:authorize)
+        return try completePaidLoad(original,observed:store.captureCurrent(),status:.completed,authorize:authorize)
+    }
+    /// Explicit Check/Continue of ONLY the native retained original. No replacement parameters.
+    func finishOriginalPaidLoad(authorize:()throws->Void)throws->LocalBackendPaidLoadReply {
+        operationLock.lock();defer{operationLock.unlock()}
+        guard !executingPaidLoad,let original=paidLoadAttempt,uncertainty == nil,deletionAttempt.value == nil else{throw LocalBackendFailure.unavailable}
+        executingPaidLoad=true;defer{executingPaidLoad=false}
+        try authorize()
+        let observed=try store.captureCurrent()
+        guard observed.sameRetirementState(as:original.source)else{throw LocalBackendFailure.unavailable}
+        if observed.sameHead(as:original.source) {
+            // Unchanged head is NOT completed. Only this explicit original check retries the SAME prepared value.
+            _=try store.loadPrepared(original.prepared,authorize:authorize)
+            return try completePaidLoad(original,observed:store.captureCurrent(),status:.completed,authorize:authorize)
+        }
+        return try completePaidLoad(original,observed:observed,status:.alreadyCompleted,authorize:authorize)
+    }
+    private func completePaidLoad(_ original:PaidLoadAttempt,observed:SQLiteStoreCapture,status:LocalBackendPaidLoadReply.Status,authorize:()throws->Void)throws->LocalBackendPaidLoadReply {
+        guard observed.account.revision == original.source.account.revision+1,
+              observed.sameRetirementState(as:original.source),
+              SQLiteUncertainAttempt.load(source:original.source,target:original.target).proves(observed),
+              observed.currentReference == original.target,let record=observed.currentRecord else{throw LocalBackendFailure.unavailable}
+        try authorize();try store.requireCurrent(observed)
+        // Only exact completed proof and final admission clear the original, never an arbitrary successful read.
+        paidLoadAttempt=nil
+        return LocalBackendPaidLoadReply(status:status,capture:observed,record:record,originalExpectedAccountRevision:original.source.account.revision,completedAccountRevision:observed.account.revision)
     }
     /// Fixed deletion entrypoints share THIS owner, Store and lock with normal game operations.
     func deleteCareer(careerID:String,expectedAccountRevision:Int64,authorize:()throws->Void)throws->LocalCareerDeletion.Result {

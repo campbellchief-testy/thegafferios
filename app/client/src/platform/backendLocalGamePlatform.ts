@@ -1,0 +1,157 @@
+import {
+  decodeLocalSnapshot, LocalGameError,
+  type CareerID, type LocalDisposition, type LocalGamePlatform,
+  type LocalLibrary, type LocalOrigin, type LocalPending, type LocalSnapshot,
+} from "./localGamePlatform";
+
+type Bridge = { request(message: Record<string, unknown>): Promise<unknown> };
+type ObjectValue = Record<string, unknown>;
+const object = (v: unknown): v is ObjectValue => v !== null && typeof v === "object" && !Array.isArray(v);
+const exact = (v: ObjectValue, keys: readonly string[]) => Object.keys(v).length === keys.length && keys.every(k => Object.hasOwn(v, k));
+const text = (v: unknown, limit = 4096): v is string => typeof v === "string" && v.length > 0 && new TextEncoder().encode(v).length <= limit;
+const integer = (v: unknown, min = 0): v is number => typeof v === "number" && Number.isSafeInteger(v) && v >= min && v <= 9_007_199_254_740_991;
+const uuid = (v: unknown): v is CareerID => typeof v === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(v);
+const option = (v: unknown): v is string => text(v, 128) && /^[A-Za-z0-9._:-]+$/.test(v);
+function valid(ok: unknown): asserts ok { if (!ok) throw new LocalGameError("invalidResponse", "readUnavailable"); }
+const libraryCaps = ["createCareer", "loadCareer", "resumeCurrent", "finishPending", "currentSave", "namedSaveSlots", "deleteCareer"];
+const pendingActions = new Set([
+  "loadLocalCareer", "deleteCareer", "nativeUncertain", "legacyAdoption", "incompatibleContext",
+  ...["matchPresentation", "weeklyDue", "weeklyPresentation", "requiredChoices"].map(v => `required.${v}`),
+  ...["createCareer", "playFirstFriendly", "playNextFriendly", "processWeekly", "renewPlayer", "releasePlayer", "signTrialist", "retainTrialist", "releaseTrialist", "saveCareer", "reviewOffers", "acknowledgeWeekly"].map(v => `game.${v}`),
+]);
+/** New protocol has truthful backend pending families, independent of the historical local pending decoder. */
+export function decodeBackendLocalLibrary(value: unknown): LocalLibrary {
+  valid(object(value) && exact(value, ["schemaVersion", "accountRevision", "nativeAccountEpoch", "viewEpoch", "draftScope", "credits", "careers", "currentCareerID", "pendingAction", "setup", "capabilities"]));
+  valid(value.schemaVersion === 1 && integer(value.accountRevision, 1) && text(value.nativeAccountEpoch, 128) && text(value.viewEpoch, 128) && typeof value.draftScope === "string" && /^[0-9a-f]{64}$/.test(value.draftScope));
+  valid(object(value.credits) && exact(value.credits, ["balance", "unlimited"]) && integer(value.credits.balance) && value.credits.unlimited === false);
+  valid(Array.isArray(value.careers) && value.careers.length <= 1024);
+  const ids = new Set<string>();
+  for (const c of value.careers) {
+    valid(object(c) && exact(c, ["id", "name", "clubName", "season", "displayedWeek", "careerBlobRevision"]) && uuid(c.id) && !ids.has(c.id) && text(c.name, 128) && text(c.clubName) && integer(c.season, 1) && integer(c.displayedWeek, 1) && integer(c.careerBlobRevision, 1) && c.careerBlobRevision <= value.accountRevision);
+    ids.add(c.id);
+  }
+  valid(value.currentCareerID === null || (uuid(value.currentCareerID) && ids.has(value.currentCareerID)));
+  const p = value.pendingAction;
+  valid(p === null || (object(p) && exact(p, ["action", "compatibility", "canFinish"]) && typeof p.action === "string" && pendingActions.has(p.action) && ["compatible", "incompatible", "unavailable"].includes(String(p.compatibility)) && typeof p.canFinish === "boolean" && (!p.canFinish || p.compatibility === "compatible")));
+  const caps = value.capabilities;
+  valid(object(caps) && exact(caps, libraryCaps) && Object.values(caps).every(v => typeof v === "boolean") && caps.namedSaveSlots === false && caps.deleteCareer === false && caps.finishPending === Boolean((p as LocalPending | null)?.canFinish));
+  valid(!p || Object.entries(caps).every(([k, v]) => k === "resumeCurrent" || k === "finishPending" || v === false));
+  valid(!caps.resumeCurrent || value.currentCareerID !== null);
+  const setup = value.setup;
+  valid(object(setup) && exact(setup, ["countryOptions", "clubOptions"]) && Array.isArray(setup.countryOptions) && setup.countryOptions.length <= 1024 && Array.isArray(setup.clubOptions) && setup.clubOptions.length <= 1024);
+  const countries = new Set<string>(), clubs = new Set<string>();
+  for (const c of setup.countryOptions) {
+    valid(object(c) && exact(c, ["optionID", "label", "code", "playable"]) && option(c.optionID) && !countries.has(c.optionID) && text(c.label) && text(c.code, 16) && typeof c.playable === "boolean");
+    countries.add(c.optionID);
+  }
+  for (const c of setup.clubOptions) {
+    valid(object(c) && exact(c, ["optionID", "label", "division", "countryOptionID", "playable", "kind"]) && option(c.optionID) && !clubs.has(c.optionID) && text(c.label) && text(c.division) && typeof c.playable === "boolean" && ["club", "customName"].includes(String(c.kind)) && (c.kind === "customName" ? c.countryOptionID === null : typeof c.countryOptionID === "string" && countries.has(c.countryOptionID)));
+    clubs.add(c.optionID);
+  }
+  return value as LocalLibrary;
+}
+export function backendLocalBridge(value: unknown): Bridge | null {
+  return object(value) && exact(value, ["version", "request"]) && value.version === 1 && typeof value.request === "function" ? value as unknown as Bridge : null;
+}
+const errorCodes: Record<LocalDisposition, readonly string[]> = {
+  rejectedBeforeAcceptance: ["invalidRequest", "unsupportedSchema", "unsupportedAction", "invalidSetupOption", "invalidSelection", "invalidTerms", "unsupportedProgression", "staleRevision", "busy", "insufficientCredits", "unknownCareer", "noCurrentCareer", "pendingAction", "unsupportedSize", "domainRejected", "appleSignInCancelled", "appleSignInUnavailable"],
+  outcomeUnknown: ["persistenceUnknown"],
+  readUnavailable: ["protectedDataUnavailable", "claimUnavailable", "corruptStore", "uninitializedStore", "busy", "staleRevision", "noCurrentCareer", "projectionUnavailable", "incompatibleRecovery", "recoveryFailed"],
+  snapshotUnavailable: ["projectionUnavailable", "protectedDataUnavailable", "staleRevision"],
+  recoveryUnavailable: ["incompatibleRecovery", "recoveryFailed", "corruptStore", "protectedDataUnavailable", "claimUnavailable"],
+  contextInvalid: ["contextInvalid", "nativeIdentityRequired"],
+};
+function wireError(value: ObjectValue): LocalGameError | null {
+  if (!Object.hasOwn(value, "error")) return null;
+  valid(exact(value, ["kind", "error"]) && object(value.error) && exact(value.error, ["code", "disposition"]));
+  const e = value.error, d = e.disposition as LocalDisposition;
+  valid(Object.hasOwn(errorCodes, d) && typeof e.code === "string" && errorCodes[d].includes(e.code));
+  valid(value.kind === (d === "rejectedBeforeAcceptance" ? d : d === "outcomeUnknown" ? d : "unavailableRead"));
+  return new LocalGameError(e.code, d);
+}
+
+/** Transport state is not transaction authority. Only explicit original recovery can release an unknown write. */
+export function createBackendLocalGamePlatform(bridge: Bridge, onContextInvalid: () => void = () => {}): LocalGamePlatform {
+  let bound: { origin: LocalOrigin; draftScope: string } | undefined;
+  let invalid = false, busy = false, unknownWrite = false, refreshRequired = false, revision = 0;
+  const blobRevisions = new Map<string, number>();
+  const reject = (code = "invalidRequest", disposition: LocalDisposition = "rejectedBeforeAcceptance"): never => { throw new LocalGameError(code, disposition); };
+  const input = (ok: unknown) => { if (!ok) reject(); };
+  const checkOrigin = (origin?: LocalOrigin) => {
+    if (invalid) reject("contextInvalid", "contextInvalid");
+    if (origin) input(exact(origin, ["expectedNativeAccountEpoch", "expectedViewEpoch"]) && text(origin.expectedNativeAccountEpoch, 128) && text(origin.expectedViewEpoch, 128));
+    if (bound && (!origin || origin.expectedNativeAccountEpoch !== bound.origin.expectedNativeAccountEpoch || origin.expectedViewEpoch !== bound.origin.expectedViewEpoch)) reject("contextInvalid", "contextInvalid");
+  };
+  async function perform(action: string, origin: LocalOrigin | undefined, args: ObjectValue = {}): Promise<LocalLibrary | LocalSnapshot> {
+    checkOrigin(origin);
+    const read = action === "localLibrary" || action === "resumeLocalCareer", finish = action === "finishLocalPendingAction";
+    if (!origin && (bound || action !== "localLibrary")) reject();
+    if (busy) reject("busy");
+    if (!read && !finish && (unknownWrite || refreshRequired)) reject("pendingAction");
+    const message = { action, ...origin, ...args };
+    input(new TextEncoder().encode(JSON.stringify(message)).length <= 32768);
+    busy = true;
+    let receivedFixedFailure = false;
+    try {
+      const wire = await bridge.request(message);
+      valid(object(wire));
+      const failure = wireError(wire);
+      if (failure) {
+        receivedFixedFailure = true;
+        if (failure.disposition === "outcomeUnknown") unknownWrite = true;
+        if (failure.disposition === "snapshotUnavailable") {
+          refreshRequired = true;
+          if (finish) unknownWrite = false; // Fixed original recovery proved a commit, only its view is missing.
+        }
+        throw failure;
+      }
+      valid(exact(wire, ["kind", "value"]));
+      const value = wire.kind === "library" ? decodeBackendLocalLibrary(wire.value) : wire.kind === "snapshot" ? decodeLocalSnapshot(wire.value) : reject("invalidResponse", "readUnavailable");
+      valid(action === "localLibrary" ? wire.kind === "library" : action === "resumeLocalCareer" || wire.kind === "snapshot");
+      if (wire.kind === "snapshot") {
+        const s = value as LocalSnapshot;
+        valid(s.continuation === "office" && s.pendingAction === null && s.presentation === null && Object.entries(s.capabilities).every(([k, v]) => k === "currentSave" || v === false));
+        if (action === "loadLocalCareer") valid(s.career.id === args.ownedCareerID);
+        if (action === "saveLocalCareer") valid(s.career.id === args.careerID);
+      }
+      const expected = bound?.origin ?? origin;
+      if (expected && (value.nativeAccountEpoch !== expected.expectedNativeAccountEpoch || value.viewEpoch !== expected.expectedViewEpoch)) reject("contextInvalid", "contextInvalid");
+      if (bound && value.draftScope !== bound.draftScope) reject("contextInvalid", "contextInvalid");
+      valid(value.accountRevision >= revision);
+      const refs = "careers" in value ? value.careers.map(c => [c.id, c.careerBlobRevision] as const) : [[value.career.id, value.careerBlobRevision] as const];
+      for (const [id, r] of refs) valid(r >= (blobRevisions.get(id) ?? 0));
+      for (const [id, r] of refs) blobRevisions.set(id, r);
+      bound = { origin: { expectedNativeAccountEpoch: value.nativeAccountEpoch, expectedViewEpoch: value.viewEpoch }, draftScope: value.draftScope };
+      revision = value.accountRevision;
+      if (read) refreshRequired = false; // A read never releases unknownWrite or substitutes for original recovery.
+      if (finish) { unknownWrite = false; refreshRequired = false; }
+      return value;
+    } catch (e) {
+      if (!read && !receivedFixedFailure) unknownWrite = true;
+      if (e instanceof LocalGameError) {
+        if (e.disposition === "contextInvalid") { invalid = true; onContextInvalid(); throw e; }
+        if (!read && !receivedFixedFailure) throw new LocalGameError("persistenceUnknown", "outcomeUnknown");
+        throw e;
+      }
+      throw new LocalGameError(!read ? "persistenceUnknown" : "projectionUnavailable", !read ? "outcomeUnknown" : "readUnavailable");
+    } finally { busy = false; }
+  }
+  const snap = async (action: string, origin: LocalOrigin, args: ObjectValue) => await perform(action, origin, args) as LocalSnapshot;
+  const currentArgs = (id: CareerID, r: number) => { input(uuid(id) && integer(r, 1)); return { careerID: id, expectedAccountRevision: r }; };
+  const unsupported = async (): Promise<never> => reject("unsupportedProgression");
+  return {
+    localLibrary: async (origin?: LocalOrigin) => await perform("localLibrary", origin) as LocalLibrary,
+    resumeLocalCareer: (origin: LocalOrigin) => perform("resumeLocalCareer", origin),
+    createLocalCareer: async (origin, args) => {
+      input(exact(args, ["expectedAccountRevision", "careerName", "clubOptionID", "countryOptionID", ...(Object.hasOwn(args, "customClubName") ? ["customClubName"] : [])]) && integer(args.expectedAccountRevision, 1) && text(args.careerName, 128) && args.careerName.trim().length > 0 && option(args.clubOptionID) && option(args.countryOptionID) && (args.customClubName === undefined || (text(args.customClubName, 128) && args.customClubName.trim().length > 0)));
+      return snap("createLocalCareer", origin, args);
+    },
+    loadLocalCareer: (origin, r, id) => { input(integer(r, 1) && uuid(id)); return snap("loadLocalCareer", origin, { expectedAccountRevision: r, ownedCareerID: id }); },
+    saveLocalCareer: (origin, id, r) => snap("saveLocalCareer", origin, currentArgs(id, r)),
+    finishLocalPendingAction: (origin, r) => { input(integer(r, 1)); return snap("finishLocalPendingAction", origin, { expectedAccountRevision: r }); },
+    localTeamAdvice: unsupported, playLocalFirstFriendly: unsupported, playLocalNextFriendly: unsupported,
+    processLocalWeekly: unsupported, acknowledgeLocalWeekly: unsupported, renewLocalExpiredPlayer: unsupported,
+    releaseLocalExpiredPlayer: unsupported, signLocalTrialist: unsupported, retainLocalTrialist: unsupported,
+    releaseLocalTrialist: unsupported, keepLocalOffersOpen: unsupported, nativeSignIn: unsupported, nativeSignOut: unsupported,
+  };
+}
