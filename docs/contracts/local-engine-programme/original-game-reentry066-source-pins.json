@@ -1,0 +1,14 @@
+{
+  "head": "6294b840b2919819c75ac7e4e3842e2b9356c33d",
+  "source_pins": {
+    "app/apple/LocalBackendAuthority036/LocalBackendAuthority.swift": "446343b5f6408d9ca36707a8e01847a07be8bbd45a5c9eedad5d422a26b6b04f",
+    "app/apple/LocalBackendAuthority036/README.md": "6e57c2b91c9bedb077cb18d93e4d5cfc213eb6eb7adbacebe566341357b882b7",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteStoreTypes.swift": "e57639f2f4b517f5969752e159a04ec4d47ed9ec1d5ded8615c53c16bbd912fa",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteGameStore.swift": "6d8e8d2f5f9e6249014b933b30c74822de559159eb46772dc912a8eea251ae7e",
+    "app/apple/LocalBackendStorageTests053/AuthorityStoreTests.swift": "5a200670115738196d0f92ad54ae4cf99eb9eda546475e7061ce53900f59b63e",
+    "app/apple/LocalBackendStorageTests053/BackendStorageTests.swift": "8fdf842967326d628ddb63834ff3a1e764961a81e8f36bd35e10d4e3afb61779",
+    "app/apple/LocalBackendStorageTests053/test-native-backend-storage.sh": "697df7c5a7b8109be4d7b9d03cac379a6a0c228fbe9fec35c4aeac9f1d7de1de"
+  },
+  "verdict_sha256": "b4ac1e401ba86e3c6d65083ae2a1e6596b56937dd5bded9f041bf51f158409fa",
+  "source_compiler_runtime_actions": false
+}
