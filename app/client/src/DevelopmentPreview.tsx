@@ -1,18 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import MatchViewer from "./game/MatchViewer";
 import { defaultTeamTactics } from "./game/teamTactics";
+import type { PresentationPreferences, UpdatePresentationPreferences } from "./presentationPreferences";
 
 type ViewerReport = Parameters<typeof MatchViewer>[0]["report"];
 const reports = Object.entries(import.meta.glob<{ default: ViewerReport }>("../../../fixtures/reports/*.json"))
   .map(([path, load]) => ({ id: path.split("/").at(-1)!.replace(/\.json$/, ""), load }));
 const states = ["Ready", "Loading", "Empty", "Error", "Saving", "Saved", "Stale"] as const;
 
-export default function DevelopmentPreview() {
+export default function DevelopmentPreview({ presentationPreferences, updatePresentationPreferences }: {
+  presentationPreferences: PresentationPreferences;
+  updatePresentationPreferences: UpdatePresentationPreferences;
+}) {
   const [view, setView] = useState<"foundation" | "match">("foundation");
   const [state, setState] = useState<(typeof states)[number]>("Ready");
   const [selectedReport, setSelectedReport] = useState(reports.find((entry) => entry.id === "seed-36896")?.id ?? reports[0]?.id ?? "");
-  const [largeText, setLargeText] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const { largeText, reducedMotion } = presentationPreferences;
   const [dossier, setDossier] = useState(false);
   const closeButton = useRef<HTMLButtonElement>(null);
   const dossierButton = useRef<HTMLButtonElement>(null);
@@ -50,8 +53,8 @@ export default function DevelopmentPreview() {
       <button type="button" aria-pressed={view === "match"} onClick={() => setView("match")}>2 Match replay</button>
     </nav>
     <div className="foundation-preferences">
-      <label><input type="checkbox" checked={largeText} onChange={(event) => setLargeText(event.target.checked)} /> Large text</label>
-      <label><input type="checkbox" checked={reducedMotion} onChange={(event) => setReducedMotion(event.target.checked)} /> Reduced motion</label>
+      <label><input type="checkbox" checked={largeText} onChange={(event) => updatePresentationPreferences({ largeText: event.target.checked })} /> Large text</label>
+      <label><input type="checkbox" checked={reducedMotion} onChange={(event) => updatePresentationPreferences({ reducedMotion: event.target.checked })} /> Reduced motion</label>
     </div>
     {view === "foundation" ? <>
       <section className="window" aria-labelledby="foundation-title">
@@ -75,7 +78,7 @@ export default function DevelopmentPreview() {
     </> : <section className="window" aria-labelledby="replay-title"><header className="window-title"><span>2</span><h2 id="replay-title">Match replay</h2><i /></header>
       {reports.length ? <><label>Reference match <select value={selectedReport} onChange={(event) => setSelectedReport(event.target.value)}>{reports.map(({ id }) => <option key={id} value={id}>{id}</option>)}</select></label>
         {!activeReport && <p role="status">{reportError ? "The reference match could not be loaded. Choose another match to retry." : "Loading reference match…"}</p>}
-        {activeReport && <MatchViewer key={selectedReport} report={activeReport} playbackKey={`apple-spike-${selectedReport}`} reducedMotion={reducedMotion} managedClub={activeReport.home_club} substitutes={[]} squadPlayers={[]} initialFormation={activeReport.formations?.home ?? "4-4-2-standard"} initialTactics={defaultTeamTactics} liveManagement={null} replayOnly onLiveManagementChange={async () => { throw new Error("This reference replay cannot change a saved career."); }} />}</>
+        {activeReport && <MatchViewer key={selectedReport} report={activeReport} playbackKey={`apple-spike-${selectedReport}`} presentationPreferences={presentationPreferences} updatePresentationPreferences={updatePresentationPreferences} managedClub={activeReport.home_club} substitutes={[]} squadPlayers={[]} initialFormation={activeReport.formations?.home ?? "4-4-2-standard"} initialTactics={defaultTeamTactics} liveManagement={null} replayOnly onLiveManagementChange={async () => { throw new Error("This reference replay cannot change a saved career."); }} />}</>
         : <p role="status">No reference matches are available yet.</p>}
     </section>}
     </main>

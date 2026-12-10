@@ -30,6 +30,7 @@ import "./PlayerGame.css";
 import { shortlistBudgetAfter, type ShortlistCosts } from "./transferShortlist";
 import { buildRecoveryPlans, type RecoveryPlan } from "./recoveryBriefing";
 import MatchViewer from "./MatchViewer";
+import type { PresentationPreferences, UpdatePresentationPreferences } from "../presentationPreferences";
 import type {
   LiveManagementCommand,
   LiveManagementUpdate,
@@ -1105,8 +1106,12 @@ function localMatchTarget(source: LocalSnapshot | null, api: LocalGamePlatform |
 
 export default function PlayerGame({
   platform,
+  presentationPreferences,
+  updatePresentationPreferences,
 }: {
   platform: PlayerGamePlatform;
+  presentationPreferences: PresentationPreferences;
+  updatePresentationPreferences: UpdatePresentationPreferences;
 }) {
   const local = platform.connection === "local" ? platform.local : undefined;
   const [library, setLibrary] = useState<LocalLibrary | null>(null);
@@ -1255,8 +1260,7 @@ export default function PlayerGame({
   const [clubBrowserTarget, setClubBrowserTarget] = useState<string | null>(
     null,
   );
-  const [largeText, setLargeText] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const { largeText, reducedMotion } = presentationPreferences;
   const compactPostMatch =
     report !== null &&
     (report.playback_mode === "instant" ||
@@ -4048,7 +4052,8 @@ export default function PlayerGame({
                         : report
                     }
                     playbackKey={`${career.id}-${career.season}-${report?.match_week ?? displayedGameWeek}`}
-                    reducedMotion={reducedMotion}
+                    presentationPreferences={presentationPreferences}
+                    updatePresentationPreferences={updatePresentationPreferences}
                     managedClub={football.club.name}
                     substitutes={football.squad.players
                       .filter((player) => bench.includes(player.selection_key))
@@ -4186,13 +4191,13 @@ export default function PlayerGame({
         <section className="accessibility-strip" aria-label="Display settings">
           <button
             aria-pressed={largeText}
-            onClick={() => setLargeText(!largeText)}
+            onClick={() => updatePresentationPreferences({ largeText: !largeText })}
           >
             Large text
           </button>
           <button
             aria-pressed={reducedMotion}
-            onClick={() => setReducedMotion(!reducedMotion)}
+            onClick={() => updatePresentationPreferences({ reducedMotion: !reducedMotion })}
           >
             Reduced motion
           </button>
@@ -9254,7 +9259,8 @@ export function UserManual() {
 function Report({
   report,
   playbackKey,
-  reducedMotion,
+  presentationPreferences,
+  updatePresentationPreferences,
   managedClub,
   substitutes,
   squadPlayers,
@@ -9267,7 +9273,8 @@ function Report({
 }: {
   report: MatchReport | null;
   playbackKey: string;
-  reducedMotion: boolean;
+  presentationPreferences: PresentationPreferences;
+  updatePresentationPreferences: UpdatePresentationPreferences;
   managedClub: string;
   substitutes: {
     selection_key: number;
@@ -9304,7 +9311,8 @@ function Report({
         key={playbackKey}
         report={report}
         playbackKey={playbackKey}
-        reducedMotion={reducedMotion}
+        presentationPreferences={presentationPreferences}
+        updatePresentationPreferences={updatePresentationPreferences}
         managedClub={managedClub}
         substitutes={substitutes}
         squadPlayers={squadPlayers}

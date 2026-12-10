@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
+import type { PresentationPreferences, UpdatePresentationPreferences } from "../presentationPreferences";
 import {
   actionDelay,
   actionMovementProgress,
@@ -513,7 +514,8 @@ function useRetroMusic(enabled: boolean) {
 export default function MatchViewer({
   report,
   playbackKey,
-  reducedMotion,
+  presentationPreferences,
+  updatePresentationPreferences,
   managedClub,
   substitutes,
   squadPlayers,
@@ -526,7 +528,8 @@ export default function MatchViewer({
 }: {
   report: ViewerReport;
   playbackKey: string;
-  reducedMotion: boolean;
+  presentationPreferences: PresentationPreferences;
+  updatePresentationPreferences: UpdatePresentationPreferences;
   managedClub: string;
   substitutes: MatchSquadPlayer[];
   squadPlayers: MatchSquadPlayer[];
@@ -539,6 +542,7 @@ export default function MatchViewer({
     command: LiveManagementCommand,
   ) => Promise<LiveManagementUpdate>;
 }) {
+  const { speed, camera, playerStyle, filter, textOnly, effects, crowd, music, reducedMotion } = presentationPreferences;
   const storageKey = `gaffer-playback-${playbackKey}`;
   const matchSide = managedMatchSide(
     report.home_club,
@@ -572,20 +576,6 @@ export default function MatchViewer({
   const [playbackComplete, setPlaybackComplete] = useState(
     report.playback_mode === "instant" || startsAtFullTime(report.timeline),
   );
-  const [speed, setSpeed] = useState<1 | (typeof speeds)[number]>(1);
-  const [camera, setCamera] = useState<"whole" | "follow">("whole");
-  const [playerStyle, setPlayerStyle] = useState<"retro" | "classic">(() =>
-    localStorage.getItem("gaffer-match-player-style") === "classic"
-      ? "classic"
-      : "retro",
-  );
-  const [filter, setFilter] = useState<
-    "all" | "promising" | "major" | "critical"
-  >("all");
-  const [textOnly, setTextOnly] = useState(false);
-  const [effects, setEffects] = useState(false);
-  const [crowd, setCrowd] = useState(false);
-  const [music, setMusic] = useState(false);
   const [liveFormation, setLiveFormation] = useState(selectedMatchFormation);
   const [draftFormation, setDraftFormation] = useState(selectedMatchFormation);
   const [liveTactics, setLiveTactics] = useState(liveManagement?.tactics ?? initialTactics);
@@ -740,10 +730,6 @@ export default function MatchViewer({
       // small session-storage allowance with the compact match report.
     }
   }, [current, storageKey]);
-
-  useEffect(() => {
-    localStorage.setItem("gaffer-match-player-style", playerStyle);
-  }, [playerStyle]);
 
   useEffect(() => {
     if (!actionId) return;
@@ -1215,7 +1201,7 @@ export default function MatchViewer({
                     (value) => value === Number(event.target.value),
                   );
                   if (next !== undefined) {
-                    setSpeed(next);
+                    updatePresentationPreferences({ speed: next });
                   }
                 }}
               >
@@ -1765,7 +1751,7 @@ export default function MatchViewer({
             <button
               aria-pressed={speed === value}
               key={value}
-              onClick={() => setSpeed(value)}
+              onClick={() => updatePresentationPreferences({ speed: value })}
             >
               {value === 16 ? "MAX SPEED" : `${value}×`}
             </button>
@@ -1782,7 +1768,7 @@ export default function MatchViewer({
               <select
                 value={filter}
                 onChange={(event) =>
-                  setFilter(event.target.value as typeof filter)
+                  updatePresentationPreferences({ filter: event.target.value as typeof filter })
                 }
               >
                 <option value="all">All</option>
@@ -1831,31 +1817,31 @@ export default function MatchViewer({
           </div>
           <hr />
           <button
-            onClick={() => setCamera(camera === "whole" ? "follow" : "whole")}
+            onClick={() => updatePresentationPreferences({ camera: camera === "whole" ? "follow" : "whole" })}
           >
             CAMERA: {camera.toUpperCase()}
           </button>
           <button
             aria-pressed={playerStyle === "retro"}
             onClick={() =>
-              setPlayerStyle(playerStyle === "retro" ? "classic" : "retro")
+              updatePresentationPreferences({ playerStyle: playerStyle === "retro" ? "classic" : "retro" })
             }
           >
             PLAYERS: {playerStyle === "retro" ? "PIXEL" : "CLASSIC"}
           </button>
           <button
             aria-pressed={textOnly}
-            onClick={() => setTextOnly(!textOnly)}
+            onClick={() => updatePresentationPreferences({ textOnly: !textOnly })}
           >
             TEXT-ONLY {textOnly ? "ON" : "OFF"}
           </button>
-          <button aria-pressed={effects} onClick={() => setEffects(!effects)}>
+          <button aria-pressed={effects} onClick={() => updatePresentationPreferences({ effects: !effects })}>
             EFFECTS {effects ? "ON" : "OFF"}
           </button>
-          <button aria-pressed={crowd} onClick={() => setCrowd(!crowd)}>
+          <button aria-pressed={crowd} onClick={() => updatePresentationPreferences({ crowd: !crowd })}>
             CROWD {crowd ? "ON" : "OFF"}
           </button>
-          <button aria-pressed={music} onClick={() => setMusic(!music)}>
+          <button aria-pressed={music} onClick={() => updatePresentationPreferences({ music: !music })}>
             MUSIC {music ? "ON" : "OFF"}
           </button>
         </aside>
