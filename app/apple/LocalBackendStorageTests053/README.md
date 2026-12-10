@@ -1,3 +1,5 @@
+> **Current QA checkpoint:** the 130-Swift native source graph passed an actual AST typecheck with empty diagnostics. This proves source typing, not linking or unit values. Initial source-only authoring statements below are historical. Coordinated native-only validation is now active after backend completion; actual outcomes are recorded in [the QA phase](../../../docs/contracts/local-engine-programme/native-unit-validation058-plan.md). PHP comparators and live/device/profile actions remain excluded.
+
 # Backend storage053 — native test SOURCES, execution held
 
 Exactly eight new files; every production source and existing test remains protected. No production seam/visibility change, private proof factory, rule input/identity update, golden-world oracle or PHP comparator is added. This packet authors tests and a FUTURE runner only. Nothing has been compiled or executed, including syntax/negative probes, native factory/engine/DB calls, generator, import, claims or Keychain. A written assertion is not a passed result; future first failures must remain honest.

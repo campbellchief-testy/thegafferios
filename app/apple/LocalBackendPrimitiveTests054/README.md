@@ -1,3 +1,5 @@
+> **Current QA checkpoint:** the 97-Swift native source graph passed an actual AST typecheck with empty diagnostics. This proves source typing, not linking or unit values. Initial source-only authoring statements below are historical. Coordinated native-only validation is now active after backend completion; actual outcomes are recorded in [the QA phase](../../../docs/contracts/local-engine-programme/native-unit-validation058-plan.md). PHP comparators and live/device/profile actions remain excluded.
+
 # Independent native primitive unit sources054
 
 **AUTHORED ONLY — not compiled or executed.** 41 named source cases use concrete unit vectors, static behavioral specifications and independent invariants. There is no PHP expected-world/report/RNG/frame loader, comparator, capture tool or golden fixture argument. Earlier mixed/golden test suites are not imported or relabelled native-unit coverage. No production/test file outside this new directory changed, including052's separate source port. No compiler, test, engine, generator, PHP, database, Keychain, app or profile operation ran while authoring.

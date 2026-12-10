@@ -1,5 +1,5 @@
 {
-  "current_phase": "NATIVE_TEST_SOURCE_PORTING_PARTIAL_EXECUTION_HELD",
+  "current_phase": "SERIAL_NATIVE_ONLY_UNIT_VALIDATION",
   "test_source_porting": "after backend production implementation complete",
   "test_execution": "HELD until backend code complete; no suite scheduled now",
   "historical_execution": "Preserve existing actual results under original source hashes; do not restamp onto later changed source",
@@ -231,15 +231,21 @@
   "known_native_composition_debt": "033 cup order source fix committed. Native behavioral regression coverage is deferred; old014/020 comparative evidence does not cover amended bytes.",
   "comparison_approval_clarification": "Existing Swift runners that compare against captured PHP expected outputs are PHP comparative tests even when PHP itself is not launched. They remain subject to explicit user approval and must not be automatically included in the later native unit-execution phase. Future native behavioral tests may reuse pinned worlds as input without comparing PHP oracle expectations.",
   "supported_production_source_complete_at": "be680da1547078047e75c7002a7617bb3ae91d7d",
-  "active_test_source_batches": {
-    "054": "Independent native primitive/core/factory/selection/kernel/competition/development source, no PHP expected-output corpus",
-    "055": "Remaining positive negotiation/renewal/budget and living job/appointment/advance/stadium source"
-  },
+  "active_test_source_batches": {},
   "committed_test_source_batches": {
     "052": "8ab1edbdfc3c5512836f4eba1495232508473d7d;41 named authored cases, not executed",
     "053": "ca1329bd5564213dd7ec94be642091828f272b54; safe authority/storage cases, no compiler/run"
   },
-  "execution_started": false,
+  "execution_started": true,
   "source_coverage_complete": false,
-  "comparison_runner_rule": "Any runner comparing captured PHP output is held for explicit user approval, even if implemented entirely in Swift"
+  "comparison_runner_rule": "Any runner comparing captured PHP output is held for explicit user approval, even if implemented entirely in Swift",
+  "initial_native_unit_source_baseline_ported": true,
+  "actual_unit_results": {
+    "054core": {
+      "cases": 12,
+      "checks": 153,
+      "exit": 0
+    }
+  },
+  "native_execution_rule": "Completed implementation condition is met; serialized coordinated native-only validation may run now. PHP comparisons and live/device/profile actions are not included."
 }

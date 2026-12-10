@@ -1,0 +1,24 @@
+{
+  "phase": "SERIAL_NATIVE_ONLY_UNIT_VALIDATION",
+  "backend_source_condition_met_at": "be680da1547078047e75c7002a7617bb3ae91d7d",
+  "initial_native_source_batches": [
+    52,
+    53,
+    54,
+    55,
+    56,
+    57
+  ],
+  "all_six_ASTs_passed": true,
+  "unit_execution_started": true,
+  "first_actual_result": {
+    "suite": "054core",
+    "cases": 12,
+    "checks": 153,
+    "exit": 0
+  },
+  "PHP_comparison_authorized": false,
+  "live_Keychain_profile_migration_adoption_authorized": false,
+  "native_validation_scope": "one frozen native-only group at a time; in-memory or disposable temporary/data-only stores; stop first failure",
+  "source_coverage": "bounded baseline, remaining README branch/device gaps retained"
+}

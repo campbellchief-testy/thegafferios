@@ -1,0 +1,24 @@
+{
+  "status": "ACTUAL NATIVE CORE UNIT PASS",
+  "group": "core",
+  "cases": 12,
+  "checks": 153,
+  "exit": 0,
+  "stderr_bytes": 0,
+  "PID": 36050,
+  "result": {
+    "exit_code": 0,
+    "runner_executed": true,
+    "units_requested": [
+      "core"
+    ],
+    "PHP_expected_output_comparison": false,
+    "live_account_profile_or_migration": false,
+    "ended_utc": "2026-12-10T10:00:54.313025+00:00"
+  },
+  "input_manifest_sha256": "af376e8e627a4d3110b01990dfff88ef3880e2594ef271451769c90619b8c53b",
+  "command_sha256": "8fc411c6f39a29fb5810d14fb1ca59abc4f05739f9a527c9843dae7caa52b307",
+  "stdout_sha256": "9f11eaf3c18d0652d0f9e5b884a7d5660030a8612e21bfbfff4ed51c8a564ab6",
+  "local_evidence": "work/native-unit-validation058/primitive-core-run-001",
+  "limits": "In-memory RNG/numeric/JSON/resource/factory only. No PHP expected-output comparison, account database, Keychain, migration, profile, selected-target or device acceptance. Checks are executed assertions, not unique coverage criteria."
+}

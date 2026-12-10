@@ -1,3 +1,5 @@
+> **Current QA checkpoint:** the 98-Swift native source graph passed an actual AST typecheck with empty diagnostics. This proves source typing, not linking or unit values. Initial source-only authoring statements below are historical. Coordinated native-only validation is now active after backend completion; actual outcomes are recorded in [the QA phase](../../../docs/contracts/local-engine-programme/native-unit-validation058-plan.md). PHP comparators and live/device/profile actions remain excluded.
+
 # Backend domain unit sources052
 
 **AUTHORED, UNCOMPILED, UNEXECUTED.** This is a native test-source port, not validation, PHP parity or an ALL-mode acceptance claim. No engine, compiler, unit runner, generator, database, profile or application was executed while authoring. All production sources remain unchanged. Existing tests and captured artifacts remain unchanged and are not consumed as expected outputs.

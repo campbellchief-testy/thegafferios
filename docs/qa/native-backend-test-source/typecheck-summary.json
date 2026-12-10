@@ -1,0 +1,71 @@
+{
+  "kind": "ACTUAL NATIVE TEST SOURCE TYPECHECKS, NOT UNIT VALUE RESULTS",
+  "unit_bodies_executed_by_typechecks": false,
+  "PHP_comparison": false,
+  "graphs": {
+    "052": {
+      "Swift_sources": 98,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "result_sha256": "5f11be76dada3e815b44fa04bd731a3f1d84e3820a9b4607428fb9fad4490868",
+      "command_sha256": "8a8e36fd2ed0ab409fe42951e0163761f59c878b186d3b03ad383ce415d98616",
+      "local_evidence": "work/native-test-source-typechecks/052/typecheck-001",
+      "scope": "AST only, no link or executable"
+    },
+    "053": {
+      "Swift_sources": 130,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "result_sha256": "a207fb0624633c749630fd2e4d34268a352e48f30cf1e5ddc04b2bf94bf7b212",
+      "command_sha256": "3dbc9992d69440d0324382a89c4ff9fab6ac6b02e2b67e75fc2fe827a4b7b95d",
+      "local_evidence": "work/native-test-source-typechecks/053/typecheck-003",
+      "scope": "AST only, no link or executable"
+    },
+    "054": {
+      "Swift_sources": 97,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "result_sha256": "4004eabbdd5f3d6bb9e7fb528272e0526baf0c0640f730d44dddaeedf6432be9",
+      "command_sha256": "b7975d771fb19a74ac83bafd55790960519e062172dedaf5b9f7e03590c17191",
+      "local_evidence": "work/local-primitive054/typecheck-003",
+      "scope": "AST only, no link or executable"
+    },
+    "055": {
+      "Swift_sources": 86,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "result_sha256": "a9554358ec91b30b3861071b4063475d94e9b5d39ab8489b7b2d8166089d90bc",
+      "command_sha256": "6616c1f0f1288adda6a3937e5abb8e135113faf17607131977aa44c68c2b82ae",
+      "local_evidence": "work/native-test-source-typechecks/055/typecheck-001",
+      "scope": "AST only, no link or executable"
+    },
+    "056": {
+      "Swift_sources": 96,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "result_sha256": "3d833b211013190c8f7ec59b17a837a2fe79b9b7c21c6faee4952bdca523677d",
+      "command_sha256": "02134df854a3633421385ff6bcbef493345d59980db66fd8d9240a106995fac8",
+      "local_evidence": "work/native-test-source-typechecks/056/typecheck-001",
+      "scope": "AST only, no link or executable"
+    },
+    "057": {
+      "Swift_sources": 86,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "result_sha256": "9a5292d4e1cc42a7e210031804d06d3a9f00b9e7ce18f0cd8cff2ff76373726a",
+      "command_sha256": "bdef52fe8bc718848c125085d23714224c7604d1b519fe2dee074bf2ef9cca7d",
+      "local_evidence": "work/native-test-source-typechecks/057/typecheck-001",
+      "scope": "AST only, no link or executable"
+    }
+  },
+  "retained_initial_failures": {
+    "054": [
+      "missing fixture bracket and compound row inference in001",
+      "compound semifinal row inference in002"
+    ],
+    "053": [
+      "three FileStore fixture stage labels in001",
+      "two SQLite fixture stage labels in002"
+    ]
+  }
+}
