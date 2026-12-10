@@ -187,6 +187,11 @@ internal enum LocalBackendOperationCodec {
         case let .live(index,c):return .object(["family":.string("live"),"fixture_index":.integer(Int64(index)),"command":live(c)])
         case .completeSeason:return .object(["family":.string("complete-season")])
         case let .weekly(match):return .object(["family":.string("weekly"),"source_match":.string(match)])
+        case let .acknowledgePresentation(action):
+            switch action {
+            case let .weekly(match,weekly):return .object(["family":.string("presentation-acknowledgement"),"mode":.string("weekly"),"source_match":.string(match),"source_weekly":.string(weekly)])
+            case let .seasonAdvancedMatch(match):return .object(["family":.string("presentation-acknowledgement"),"mode":.string("season-advanced-match"),"source_match":.string(match)])
+            }
         case let .decision(match,weekly,c):return .object(["family":.string("decision"),"source_match":.string(match),"source_weekly":.string(weekly),"command":decision(c)])
         case let .keepOffersOpen(keys):return .object(["family":.string("offer-review"),"keys":.array(keys.map(V.string))])
         }
@@ -216,6 +221,12 @@ internal enum LocalBackendOperationCodec {
         case "live":let d=try fields(v,["family","fixture_index","command"]);return try .live(fixtureIndex:integer(d,"fixture_index"),command:live(d["command"]!))
         case "complete-season":_=try fields(v,["family"]);return .completeSeason
         case "weekly":let d=try fields(v,["family","source_match"]);return try .weekly(sourceMatch:operation(d,"source_match"))
+        case "presentation-acknowledgement":
+            switch try text(raw,"mode") {
+            case "weekly":let d=try fields(v,["family","mode","source_match","source_weekly"]);return try .acknowledgePresentation(.weekly(sourceMatch:operation(d,"source_match"),sourceWeekly:operation(d,"source_weekly")))
+            case "season-advanced-match":let d=try fields(v,["family","mode","source_match"]);return try .acknowledgePresentation(.seasonAdvancedMatch(sourceMatch:operation(d,"source_match")))
+            default:throw LocalBackendFailure.invalidRequest
+            }
         case "decision":let d=try fields(v,["family","source_match","source_weekly","command"]);return try .decision(sourceMatch:operation(d,"source_match"),sourceWeekly:operation(d,"source_weekly"),decision:decision(d["command"]!))
         case "offer-review":let d=try fields(v,["family","keys"]);return try .keepOffersOpen(keys:strings(d,"keys"))
         default:throw LocalBackendFailure.invalidRequest

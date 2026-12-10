@@ -30,6 +30,10 @@ internal enum LocalBackendComputation {
             let outcome=try LocalBackendOutcome(.object(["family":.string("legacy-continuation"),"fixture_index":.null,"report_identity":.null,"source_match":.null,"source_weekly":.null,"season_advanced":.bool(false),"detail":detail,"active_match":.null,"active_weekly":.null]))
             return Result(record:result.record,outcome:outcome)
         }
+        if case let .acknowledgePresentation(action)=d.request {
+            guard let source,let current,let match,current.record == source,current.descriptor.context == d.context else{throw LocalBackendFailure.invalidEvidence}
+            return try acknowledgePresentation(source:presentationSource(current),action:action,match:presentationSource(match),weekly:weekly.map(presentationSource))
+        }
         try LocalBackendProgressionAdmission.require(request:d.request,currentRecord:source,activeMatch:match.map{LocalBackendProgressionAdmission.projection($0)},activeWeekly:weekly.map{LocalBackendProgressionAdmission.projection($0)})
         var world:LocalWorldState
         var name=source?.name ?? "",selection=source?.selection,report=source?.report,compact=source?.compact,finance=source?.weekly,continuation=source?.continuation ?? .office
@@ -70,7 +74,7 @@ internal enum LocalBackendComputation {
         }
         switch d.request {
         case .create,.createNamed:guard source == nil,current == nil else{throw LocalBackendFailure.invalidRequest};activeMatch = .null;activeWeekly = .null
-        case .adoptLegacy,.legacyContinuation:throw LocalBackendFailure.invalidRequest // handled without ordinary game recomputation above
+        case .adoptLegacy,.legacyContinuation,.acknowledgePresentation:throw LocalBackendFailure.invalidRequest // handled without ordinary game recomputation above
         case .manualSave:throw LocalBackendFailure.invalidRequest // handled without game computation above
         case .save:guard source != nil else{throw LocalBackendFailure.invalidRequest}
         case let .match(fixtureIndex,s,mode):
@@ -109,7 +113,10 @@ internal enum LocalBackendComputation {
         case let .keepOffersOpen(keys):
             guard let current else{throw LocalBackendFailure.unavailable}
             if current.descriptor.request.family == "offer-review"{throw LocalBackendFailure.alreadyReviewed}
-            guard ["weekly","decision"].contains(current.descriptor.request.family),let match,let weekly else{throw LocalBackendFailure.unavailable}
+            guard let match,let weekly else{throw LocalBackendFailure.unavailable}
+            if !["weekly","decision"].contains(current.descriptor.request.family) {
+                try requireFinancialAcknowledgement(presentationSource(current),match:presentationSource(match),weekly:presentationSource(weekly))
+            }
             _=try verifyWeekly(weekly.descriptor.operationID,match.descriptor.operationID)
             let before=world
             world=try LocalOfferReview.keepOpen(world:world,offerKeys:keys)
@@ -133,6 +140,73 @@ internal enum LocalBackendComputation {
                   try LocalOwnedMatchSummary.identity(report:compact,home:identity["home_club_key"]!,away:identity["away_club_key"]!) == identity else{throw LocalBackendFailure.invalidEvidence}
         }
         return Result(record:record,outcome:outcome)
+    }
+    /// Computational projections of already authenticated sources, NOT owned-proof constructors.
+    typealias PresentationSource = (record:LocalCareerRecord,reference:LocalCareerReference,descriptor:LocalBackendDescriptor,outcome:LocalBackendOutcome,command:LocalPendingCommand,accountKey:String,genesisID:String)
+    static func presentationSource(_ proof:SQLiteOwnedBackendOperation)->PresentationSource {
+        (proof.record,proof.reference,proof.descriptor,proof.outcome,proof.command,proof.accountKey,proof.genesisID)
+    }
+    private static func active(_ source:PresentationSource,_ key:String)->V {
+        let value=source.outcome.value[key]!
+        return value == .string("self") ? source.reference.json:value
+    }
+    /// Exact phase-only successor. No reopen, ensure, settlement, season work or proof minting.
+    static func acknowledgePresentation(source:PresentationSource,action:LocalBackendPresentationAcknowledgement,match:PresentationSource,weekly:PresentationSource?)throws->Result {
+        guard !LocalLegacyContinuation.isBridgeFamily(source.descriptor.request.family),
+              match.descriptor.request.family == "match",match.outcome.value["family"] == .string("match"),
+              source.record.careerID == match.record.careerID,source.reference.careerID == source.record.careerID,
+              match.reference.careerID == source.record.careerID,source.accountKey == match.accountKey,source.genesisID == match.genesisID,
+              source.descriptor.context == match.descriptor.context,source.reference.revision>=match.reference.revision,
+              active(source,"active_match") == match.reference.json else{throw LocalBackendFailure.invalidEvidence}
+        _=try LocalOwnedMatchSummary.validateMatch(record:match.record,outcome:match.outcome)
+        let matchID:String,weeklyID:V,mode:String
+        switch action {
+        case let .weekly(requestedMatch,requestedWeekly):
+            guard let weekly,source.record.continuation == .weeklyPresentation,let payload=source.record.weekly,
+                  requestedMatch == match.descriptor.operationID,requestedWeekly == weekly.descriptor.operationID,
+                  match.reference.blobKey == requestedMatch,weekly.reference.blobKey == requestedWeekly,
+                  match.outcome.value["season_advanced"] == .bool(false),
+                  weekly.record.careerID == source.record.careerID,weekly.reference.careerID == source.record.careerID,
+                  weekly.accountKey == source.accountKey,weekly.genesisID == source.genesisID,weekly.descriptor.context == source.descriptor.context,
+                  weekly.reference.revision>match.reference.revision,weekly.reference.revision<=source.reference.revision,
+                  weekly.descriptor.request.family == "weekly",weekly.outcome.value["family"] == .string("weekly"),
+                  case let .weekly(originalMatch)=weekly.descriptor.request,originalMatch == requestedMatch,
+                  weekly.outcome.value["source_match"] == .string(requestedMatch),
+                  active(weekly,"active_match") == match.reference.json,active(source,"active_weekly") == weekly.reference.json,
+                  let originalPayload=weekly.record.weekly else{throw LocalBackendFailure.invalidEvidence}
+            let identity=match.outcome.value["report_identity"]!,index=try LocalOwnedMatchSummary.integer(identity["fixture_index"],-4)
+            guard let slot=Int(exactly:index),try LocalOwnedMatchSummary.identity(report:LocalOwnedMatchSummary.retained(source.record,slot),home:identity["home_club_key"]!,away:identity["away_club_key"]!) == identity,
+                  try LocalWeeklyIntervalComputation.projectLedger(world:weekly.record.world,originalMatchWorld:match.record.world,sourceMatchOperationID:requestedMatch) == weekly.outcome.value["detail"],
+                  try LocalStoreCodec.bytes(payload,maximumBytes:LocalCareerRecord.detailLimit) == LocalStoreCodec.bytes(originalPayload,maximumBytes:LocalCareerRecord.detailLimit)else{throw LocalBackendFailure.invalidEvidence}
+            try LocalIntervalEffectSupport.decisionContext(source.record.world,weekly.record.world)
+            matchID=requestedMatch;weeklyID = .string(requestedWeekly);mode="weekly"
+        case let .seasonAdvancedMatch(requestedMatch):
+            guard source.record.continuation == .matchPresentation,source.record.weekly == nil,weekly == nil,
+                  requestedMatch == match.descriptor.operationID,match.reference.blobKey == requestedMatch,
+                  match.outcome.value["season_advanced"] == .bool(true),active(source,"active_weekly") == .null,
+                  match.record.report?["season_advanced"] == .bool(true),match.record.report?["season_completed"] == .bool(true),
+                  match.record.report?["season_finance"]?.object != nil,let compact=source.record.compact,
+                  LocalIntervalEffectSupport.sameInterval(source.record.world,match.record.world,includeMarket:true)else{throw LocalBackendFailure.invalidEvidence}
+            let identity=match.outcome.value["report_identity"]!
+            guard try LocalOwnedMatchSummary.identity(report:compact,home:identity["home_club_key"]!,away:identity["away_club_key"]!) == identity else{throw LocalBackendFailure.invalidEvidence}
+            matchID=requestedMatch;weeklyID = .null;mode="season-advanced-match"
+        }
+        let old=source.record,phase:LocalCareerContinuation=try LocalContinuationRules.requiresChoices(old.world) ? .requiredChoices:.office
+        let record=try LocalCareerRecord(careerID:old.careerID,name:old.name,world:old.world,selection:old.selection,report:old.report,compact:old.compact,weekly:old.weekly,continuation:phase)
+        let detail:V = .object(["acknowledgement_version":.integer(1),"mode":.string(mode),"continuation":.string(phase.rawValue)])
+        let outcome=try LocalBackendOutcome(.object(["family":.string("presentation-acknowledgement"),"fixture_index":.null,"report_identity":.null,"source_match":.string(matchID),"source_weekly":weeklyID,"season_advanced":.bool(false),"detail":detail,"active_match":match.reference.json,"active_weekly":weekly.map{$0.reference.json} ?? .null]))
+        return Result(record:record,outcome:outcome)
+    }
+    /// ONLY immediate original WEEKLY -> validated normal ACK qualifies, never saved/history provenance.
+    static func requireFinancialAcknowledgement(_ acknowledgement:PresentationSource,match:PresentationSource,weekly:PresentationSource)throws {
+        guard case let .acknowledgePresentation(action)=acknowledgement.descriptor.request,
+              case .weekly=action,acknowledgement.command.source == weekly.reference,
+              acknowledgement.accountKey == weekly.accountKey,acknowledgement.genesisID == weekly.genesisID,
+              acknowledgement.descriptor.context == weekly.descriptor.context,acknowledgement.reference.revision>weekly.reference.revision,
+              weekly.record.continuation == .weeklyPresentation else{throw LocalBackendFailure.unavailable}
+        let expected=try acknowledgePresentation(source:weekly,action:action,match:match,weekly:weekly)
+        guard try LocalStoreCodec.bytes(acknowledgement.record.json,maximumBytes:LocalSQLiteGameStore.blobLimit) == LocalStoreCodec.bytes(expected.record.json,maximumBytes:LocalSQLiteGameStore.blobLimit),
+              acknowledgement.outcome.value == expected.outcome.value else{throw LocalBackendFailure.invalidEvidence}
     }
     static func offerReviewEffect(before:LocalWorldState,after:LocalWorldState,keys:[String],matchID:String,weeklyID:String)throws->V {
         let expected=try LocalOfferReview.keepOpen(world:before,offerKeys:keys)

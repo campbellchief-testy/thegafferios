@@ -811,6 +811,23 @@ final class LocalSQLiteGameStore {
             return
         }
         func prior(_ key:String)->LocalJSONValue {let v=previous?[key] ?? .null;return v == .string("self") ? command.source!.json:v}
+        // Rehydrate authenticated fields privately under THIS lock; no public Store call or proof construction.
+        func presentationSource(_ ref:LocalCareerReference)throws->LocalBackendComputation.PresentationSource {
+            guard let source=command.source,ref.careerID == command.careerID,ref.revision<=source.revision else{throw LocalStoreFailure.corrupt}
+            let parsed=try backendFields(ref,genesis:genesis),fields=parsed.fields,original=try LocalPendingCommand(json:fields["command"]!)
+            let originalDescriptor=try LocalBackendOperationCodec.descriptor(original.input)
+            guard originalDescriptor.context == descriptor.context else{throw LocalStoreFailure.corrupt}
+            return try (parsed.validatedRecord!,ref,originalDescriptor,LocalBackendOutcome(fields["outcome"]!),original,accountKey,genesis)
+        }
+        if case let .acknowledgePresentation(action)=descriptor.request {
+            guard let ref=command.source,prior("active_match").object != nil else{throw LocalStoreFailure.corrupt}
+            let source=try presentationSource(ref),match=try presentationSource(LocalCareerReference(json:prior("active_match")))
+            let weekly:LocalBackendComputation.PresentationSource?
+            if prior("active_weekly") == .null{weekly=nil}else{weekly=try presentationSource(LocalCareerReference(json:prior("active_weekly")))}
+            let expected=try LocalBackendComputation.acknowledgePresentation(source:source,action:action,match:match,weekly:weekly)
+            guard try LocalStoreCodec.bytes(record.json,maximumBytes:Self.blobLimit) == LocalStoreCodec.bytes(expected.record.json,maximumBytes:Self.blobLimit),outcome.value == expected.outcome.value else{throw LocalStoreFailure.corrupt}
+            return // Explicit exact bindings/result checked BEFORE generic carry-or-clear handling.
+        }
         if LocalBackendProgressionAdmission.progresses(descriptor.request) {
             // Resolve ORIGINAL source bindings, not the new result's replaced/cleared active fields.
             func interval(_ value:LocalJSONValue)throws->LocalBackendProgressionAdmission.Interval? {
@@ -862,7 +879,13 @@ final class LocalSQLiteGameStore {
                     effect["source_match_operation_id"] = .string(matchRef.blobKey);effect["weekly_operation_id"] = .string(weeklyRef.blobKey)
                     guard outcome.value["detail"] == .object(effect)else{throw LocalStoreFailure.corrupt}
                 }else if case let .keepOffersOpen(keys)=descriptor.request {
-                    guard let previousDescriptor,["weekly","decision"].contains(previousDescriptor.request.family),try LocalBackendComputation.offerReviewEffect(before:previousRecord.world,after:record.world,keys:keys,matchID:matchRef.blobKey,weeklyID:weeklyRef.blobKey) == outcome.value["detail"]else{throw LocalStoreFailure.corrupt}
+                    guard let previousDescriptor else{throw LocalStoreFailure.corrupt}
+                    if !["weekly","decision"].contains(previousDescriptor.request.family) {
+                        guard let source=command.source else{throw LocalStoreFailure.corrupt}
+                        // Independently authenticate ACK's original command/source and the original interval.
+                        try LocalBackendComputation.requireFinancialAcknowledgement(presentationSource(source),match:presentationSource(matchRef),weekly:presentationSource(weeklyRef))
+                    }
+                    guard try LocalBackendComputation.offerReviewEffect(before:previousRecord.world,after:record.world,keys:keys,matchID:matchRef.blobKey,weeklyID:weeklyRef.blobKey) == outcome.value["detail"]else{throw LocalStoreFailure.corrupt}
                 }else{throw LocalStoreFailure.corrupt}
             }
         }

@@ -1,6 +1,10 @@
 import Foundation
 
 internal enum LocalBackendFailure: Error { case unavailable, conflict, incompatibleContext, invalidRequest, invalidEvidence, alreadySettled, alreadyReviewed }
+internal enum LocalBackendPresentationAcknowledgement {
+    case weekly(sourceMatch:String,sourceWeekly:String)
+    case seasonAdvancedMatch(sourceMatch:String)
+}
 internal enum LocalBackendRequest {
     case create(seed:Int64,name:String,country:String)
     case createNamed(seed:Int64,careerName:String,clubName:String,country:String)
@@ -13,6 +17,7 @@ internal enum LocalBackendRequest {
     case live(fixtureIndex:Int,command:LocalLiveMatchCommand)
     case completeSeason
     case weekly(sourceMatch:String)
+    case acknowledgePresentation(LocalBackendPresentationAcknowledgement)
     case decision(sourceMatch:String,sourceWeekly:String,decision:LocalPendingClubDecision)
     case keepOffersOpen(keys:[String])
     /// Closed typed projection: source=nil is legal for these two creation variants ONLY.
@@ -24,7 +29,7 @@ internal enum LocalBackendRequest {
         }
     }
     var family:String {
-        switch self {case .create,.createNamed:return "create";case .save:return "save";case .adoptLegacy:return "legacy-adoption";case .legacyContinuation:return "legacy-continuation";case .manualSave:return "manual-save";case .match:return "match";case .economy:return "economy";case .living:return "living";case .live:return "live";case .completeSeason:return "complete-season";case .weekly:return "weekly";case .decision:return "decision";case .keepOffersOpen:return "offer-review"}
+        switch self {case .create,.createNamed:return "create";case .save:return "save";case .adoptLegacy:return "legacy-adoption";case .legacyContinuation:return "legacy-continuation";case .manualSave:return "manual-save";case .match:return "match";case .economy:return "economy";case .living:return "living";case .live:return "live";case .completeSeason:return "complete-season";case .weekly:return "weekly";case .acknowledgePresentation:return "presentation-acknowledgement";case .decision:return "decision";case .keepOffersOpen:return "offer-review"}
     }
 }
 /// Computational arguments, not an account/ownership proof or a new creation framework.
@@ -60,7 +65,7 @@ internal struct LocalBackendOutcome {
     let value:LocalJSONValue
     init(_ value:LocalJSONValue) throws {
         let d=try LocalStoreCodec.object(value,keys:["family","fixture_index","report_identity","source_match","source_weekly","season_advanced","detail","active_match","active_weekly"])
-        guard let family=d["family"]?.string,["create","save","manual-save","legacy-adoption","legacy-continuation","match","economy","living","live","complete-season","weekly","decision","offer-review"].contains(family),case .bool(_)?=d["season_advanced"],d["detail"]?.object != nil else{throw LocalBackendFailure.invalidEvidence}
+        guard let family=d["family"]?.string,["create","save","manual-save","legacy-adoption","legacy-continuation","match","economy","living","live","complete-season","weekly","decision","offer-review","presentation-acknowledgement"].contains(family),case .bool(_)?=d["season_advanced"],d["detail"]?.object != nil else{throw LocalBackendFailure.invalidEvidence}
         for key in ["source_match","source_weekly"] {guard d[key] == .null || d[key]?.string != nil else{throw LocalBackendFailure.invalidEvidence}}
         for key in ["source_match","source_weekly"] {if let value=d[key]?.string{_=try LocalBackendOperationCodec.operationParts(value)}}
         for key in ["active_match","active_weekly"] {
@@ -84,6 +89,22 @@ internal struct LocalBackendOutcome {
         }
         if family == "weekly"{guard d["source_match"] != .null,d["source_weekly"] == .null else{throw LocalBackendFailure.invalidEvidence}}
         else if ["decision","offer-review"].contains(family){guard d["source_match"] != .null,d["source_weekly"] != .null else{throw LocalBackendFailure.invalidEvidence}}
+        else if family == "presentation-acknowledgement" {
+            let detail=try LocalStoreCodec.object(d["detail"]!,keys:["acknowledgement_version","mode","continuation"])
+            guard detail["acknowledgement_version"] == .integer(1),["office","requiredChoices"].contains(detail["continuation"]?.string ?? ""),
+                  d["source_match"] != .null,activeMatch.object != nil else{throw LocalBackendFailure.invalidEvidence}
+            let match=try LocalCareerReference(json:activeMatch)
+            guard d["source_match"] == .string(match.blobKey)else{throw LocalBackendFailure.invalidEvidence}
+            switch detail["mode"] {
+            case .string("weekly"):
+                guard d["source_weekly"] != .null,activeWeekly.object != nil else{throw LocalBackendFailure.invalidEvidence}
+                let weekly=try LocalCareerReference(json:activeWeekly)
+                guard d["source_weekly"] == .string(weekly.blobKey),weekly.careerID == match.careerID,weekly.revision>match.revision else{throw LocalBackendFailure.invalidEvidence}
+            case .string("season-advanced-match"):
+                guard d["source_weekly"] == .null,activeWeekly == .null else{throw LocalBackendFailure.invalidEvidence}
+            default:throw LocalBackendFailure.invalidEvidence
+            }
+        }
         else{guard d["source_match"] == .null,d["source_weekly"] == .null else{throw LocalBackendFailure.invalidEvidence}}
         if family == "manual-save" {
             let detail=try LocalStoreCodec.object(d["detail"]!,keys:["slot_name","saved_at"])
