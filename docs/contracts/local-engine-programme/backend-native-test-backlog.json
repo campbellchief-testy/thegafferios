@@ -115,10 +115,46 @@
     },
     {
       "id": "progression038",
-      "production_written": false,
+      "production_commit": "d1030a2b41047081e31f958c8655a8aab9fed926",
+      "production_written": true,
+      "compile_checked": true,
       "tests_ported": false,
       "tests_executed": false,
-      "debt": "Port meaningful native behavioral/error/storage tests after backend production implementation; execute only after completion. PHP expected-output comparison is separately approval-only."
+      "debt": "Port meaningful native behavioral/error tests after production completion; execution later. Preserve pre-correction source/static history and do not run old PHP-output comparators without explicit user approval."
+    },
+    {
+      "id": "namedManualSaves039",
+      "production_commit": "ffe8a86248a07ad884a487ea706734129ae43a26",
+      "production_written": true,
+      "compile_checked": true,
+      "tests_ported": false,
+      "tests_executed": false,
+      "debt": "Port meaningful native behavioral/error tests after production completion; execution later. Preserve pre-correction source/static history and do not run old PHP-output comparators without explicit user approval."
+    },
+    {
+      "id": "preparedFootballReads040",
+      "production_commit": "27ea740d0ca6fcfd8b5f327ec2864609f3cbc4f6",
+      "production_written": true,
+      "compile_checked": true,
+      "tests_ported": false,
+      "tests_executed": false,
+      "debt": "Port meaningful native behavioral/error tests after production completion; execution later. Preserve pre-correction source/static history and do not run old PHP-output comparators without explicit user approval."
+    },
+    {
+      "id": "careerCreation041",
+      "production_commit": "eb2048cc1a03b86e71d30ff033e89b26988c3cba",
+      "production_written": true,
+      "compile_checked": true,
+      "tests_ported": false,
+      "tests_executed": false,
+      "debt": "Port meaningful native behavioral/error tests after production completion; execution later. Preserve pre-correction source/static history and do not run old PHP-output comparators without explicit user approval."
+    },
+    {
+      "id": "careerDeletion042",
+      "production_written": "in progress",
+      "tests_ported": false,
+      "tests_executed": false,
+      "debt": "After production: native deletion phase/credit/slot/retired-ID/crash/physical purge tests. No actual deletion or test execution during source phase."
     }
   ],
   "PHP_parity": "separate explicit user approval only after backend OR frontend, no automatic start or frontend blocker",

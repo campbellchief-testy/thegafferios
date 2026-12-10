@@ -1,0 +1,7 @@
+# Named saves039 corrected final source closure
+
+Corrected8c19dfeaadb1b66bbe21872a33d6b1c5b260698399d075bff7ee7d9b9bfd3be2 exact9/605 protected hashes independently verified. Direct old2aaf archive comparisons confirm only two production replacements: [weekly,decision,manual-save] becomes [weekly,decision] in computation and private Store validation; README records the source limitation. Other six hashes remain exact.
+
+The sole19897 review finding is closed: a named save no longer launders otherwise-ineligible financial offer-review provenance. Strict immediate weekly/decision-only admission is retained, with honest manual-save interruption limitation instead of a transparent ancestry framework. Remaining prior core source review carries forward: schema1 serialization retained until first completion; max5 accountwide schema2 named roots, immutable exact-source record, original captured timestamps and current-root-only replay; overwritten names conflict; shared preflight/finish head patch; strict restart/read/uncertainty slot verification; unchanged SQL schema/credit/claim authority and no historical-slot load.
+
+Source closure APPROVED; no further architecture/test gate. This source review executed no unit/runtime/database/PHP or compiler. Optional static diagnostics remain separately source-attributed, not behavioral or equivalence evidence.037 identity refresh/adoption remains later coordinated work.

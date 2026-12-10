@@ -1,0 +1,42 @@
+{
+  "status": "PRODUCTION_ONLY_SOURCE_GO_AFTER_FRESH_DM_OWNER_FREEZE",
+  "new_paths": [
+    "app/apple/LocalPreparedFootballReads040/LocalPreparedFootballReads.swift",
+    "app/apple/LocalPreparedFootballReads040/README.md"
+  ],
+  "existing_edits": {
+    "app/apple/LocalGameEngine/Projection/LocalFootballViews.swift": "squad requires actually needed domestic initialization only; no global Europe initialization or projection rewrite",
+    "app/apple/LocalGameEngine/Projection/LocalCalendarViews.swift": "bounded split of initialized predicate domestic-only vs complete; calendar accepts explicit validated cup and European traversal order while existing world-only callers remain canonical-reopen convenience"
+  },
+  "existing_preedit_hashes": {
+    "app/apple/LocalGameEngine/Projection/LocalFootballViews.swift": "88ef3bce6516227c1125f334f316e19443c5677efc7846c0a906141ebe7768dd",
+    "app/apple/LocalGameEngine/Projection/LocalCalendarViews.swift": "712f57922d518aa0ae5e6263dc362e92756bf934ac92e4e812e75e5cc4e3dd82"
+  },
+  "php_pins": {
+    "web/backend/app/Http/Controllers/Api/V1/FootballWorldController.php": "ab06ea03dffb1e7a76987ad69c16ce300be7e14e9a4060054bba0f93813da092",
+    "web/backend/app/Domain/Football/CupScheduler.php": "abaaa63d45d634bd2dfe97e1942fb5378e5efb1b52f39f7150a508ef4d156b68",
+    "web/backend/app/Domain/Football/EuropeanCompetitionScheduler.php": "e2205f20ebe99ad556fa6434516eba667ab6dbcd5f3360661c374df66bac740d",
+    "web/backend/app/Domain/Football/ContractClock.php": "8d416e7e82957a89454689c5222ecfc1ee494f2b0c535a67c197cebf29fa6551",
+    "web/backend/app/Domain/Football/ClubRecords.php": "6fd1c23d14bd038f4d06287cd6323ac3942ce7d5a541ffdf3fbd9d9903ff534f"
+  },
+  "native_readonly_pins": {
+    "app/apple/LocalGameEngine/Projection/LocalPublicViews.swift": "b1a52942da5615c6ea58171057109c9efc9cfd9882e223c9ad65ec5ccbbe0ba7",
+    "app/apple/LocalGameEngine/Projection/LocalClubRecordViews.swift": "0e4f832aa742cac8ee6c412be4d194fd569cf43b577efb24f4175beac0c28c21",
+    "app/apple/LocalGameEngine/LocalContractClock.swift": "6636febb861a1c18d3961adf0b57dae6a6024878ed84e67ba0c7a8759ff09447",
+    "app/apple/LocalDomesticCup014/LocalDomesticCupRuntime.swift": "5843cfaf9d22526f1155e32ef0a6a7eea2ffbb9ca6553ed4fbf48be31367a275",
+    "app/apple/LocalDomesticCup014/LocalDomesticCupSupport.swift": "2986c4068d32b6d37ffa3df228da7c55724f9a679880f262829c3ceb69253c1e",
+    "app/apple/LocalSeasonRuntime028/LocalSeasonRuntime.swift": "76fc351def14ac310cffe6f4ea978a76c28235adbd335a3271e7529fde322e46",
+    "app/apple/LocalGameEngine/Projection/LocalEconomyViews.swift": "edd24abf5228d36dd1b67c3c58525a8e6756fd2c1b38a3e88f0eb3930833406e",
+    "app/apple/LocalGameEngine/Projection/LocalLivingViews.swift": "a31150d137b7f9d83aaf52450f6295591e91a22aebf6818841b244ae8e564add",
+    "app/apple/LocalEuropeanCup015/LocalEuropeanCompetitionRuntime.swift": "93a18d31f827026885b73e078b099b837066556062221266121c4d8fed394f4e",
+    "app/apple/LocalEuropeanCup015/LocalEuropeanCompetitionSupport.swift": "400d02596c6d49f2a05ab40192101e7954e2971e4059b20f3321b13ecaf7792a"
+  },
+  "source_base": "d1030a2b41047081e31f958c8655a8aab9fed926",
+  "no_039_overlap": true,
+  "selected_source_exception": [
+    "app/apple/LocalGameEngine/Projection/LocalFootballViews.swift",
+    "app/apple/LocalGameEngine/Projection/LocalCalendarViews.swift"
+  ],
+  "selected_project_or_app_adoption": false,
+  "unit_or_PHP_execution_authorized": false
+}

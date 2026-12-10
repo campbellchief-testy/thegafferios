@@ -1,6 +1,6 @@
 {
   "status": "Bounded backend/API progress snapshot, not full-game completion score",
-  "baseline_main": "0799fe109b290af621e158819125b1e96a45ffd0",
+  "baseline_main": "eb2048cc1a03b86e71d30ff033e89b26988c3cba",
   "priority": [
     "Complete backend production implementation and commit cohesive batches",
     "Then port native behavioral test sources",
@@ -321,6 +321,50 @@
       "tests_ported": false,
       "tests_executed": false,
       "PHP_equivalence_measured": false
+    },
+    {
+      "id": "progression038",
+      "production_written": true,
+      "production_commit": "d1030a2b41047081e31f958c8655a8aab9fed926",
+      "source_reviewed": true,
+      "compile_checked": true,
+      "compile_note": "Actual integrated111-source production-only check through041; no selected target/link/runtime or test claim",
+      "tests_ported": false,
+      "tests_executed": false,
+      "PHP_equivalence_measured": false
+    },
+    {
+      "id": "namedManualSaves039",
+      "production_written": true,
+      "production_commit": "ffe8a86248a07ad884a487ea706734129ae43a26",
+      "source_reviewed": true,
+      "compile_checked": true,
+      "compile_note": "Actual integrated111-source production-only check through041; no selected target/link/runtime or test claim",
+      "tests_ported": false,
+      "tests_executed": false,
+      "PHP_equivalence_measured": false
+    },
+    {
+      "id": "preparedFootballReads040",
+      "production_written": true,
+      "production_commit": "27ea740d0ca6fcfd8b5f327ec2864609f3cbc4f6",
+      "source_reviewed": true,
+      "compile_checked": true,
+      "compile_note": "Actual integrated111-source production-only check through041; no selected target/link/runtime or test claim",
+      "tests_ported": false,
+      "tests_executed": false,
+      "PHP_equivalence_measured": false
+    },
+    {
+      "id": "careerCreation041",
+      "production_written": true,
+      "production_commit": "eb2048cc1a03b86e71d30ff033e89b26988c3cba",
+      "source_reviewed": true,
+      "compile_checked": true,
+      "compile_note": "Actual integrated111-source production-only check through041; no selected target/link/runtime or test claim",
+      "tests_ported": false,
+      "tests_executed": false,
+      "PHP_equivalence_measured": false
     }
   ],
   "limits": [
@@ -329,16 +373,17 @@
     "Full lower-level families, CPU/season orchestration, copied migration, durability/protection/device and final frontend acceptance remain open."
   ],
   "updated_utc": "2026-12-09T22:20:31.851378+00:00",
-  "current_execution": "Bootstrap037 is now committed at `0799fe1`: actual build generation and nonmutating artifact check succeeded on the accepted036 snapshot, with111 declared source inputs and two pinned resources. Its optional108-source production typecheck passed with one redundant-try warning. No unit, engine, database, PHP or installed execution occurred. The resulting fingerprint is a declared-source snapshot, not executable attestation; later relevant source changes require an explicit refresh before adoption. General progression admission038 is now source-active to prevent replacing an owned unsettled interval before required weekly/contract/youth/offer closure. Named manual-save slots remain a genuine separate implementation gap. Backend production is not yet complete.",
+  "current_execution": "Progression038 (`d1030a2`), named manual saves039 (`ffe8a862`), endpoint-specific football reads040 (`27ea740`) and distinct career/club creation041 (`eb2048cc`) are source-reviewed and committed. The actual integrated production-only111-source typecheck through041 passed with the prior bootstrap redundant-try warning; this is neither a selected app build nor functional execution. Named-save admission was corrected to keep weekly/decision-only offer-review provenance. Football calendar selected dependencies were corrected without adding unselected runtime/state symbols to the target. Original source snapshots and earlier static evidence retain their own attribution. Career deletion042 is now actually source-active under the reviewed ledger-safe two-head/purge protocol; no deletion, database opening or tests have occurred. Source implementation is not yet declared complete; final build identity refresh, remaining source-inventory decisions and separately scoped migration/adoption gates remain open.",
   "sqliteS3_preparation": {
     "state": "read_only_design_proposal_no_code_or_runtime_GO",
     "design_sha256": "ab6899856d63e309affc4123ff6b2dfd2e05cb3e8300a8f493a636ec344497b1",
     "scope": "Controlled copied-importer/pointer proposal only; no live migration, old-writer fence, selected adoption or profile operations."
   },
   "next_leaf_preparation": {
-    "state": "PROGRESSION038_PRODUCTION_ACTIVE",
-    "missing_feature": "Named manual save slots require separate source architecture",
-    "current_acceptance": "implementation first; native test source then execution later; PHP comparison user-approval only"
+    "state": "DELETION042_SOURCE_ACTIVE_FINAL_BACKEND_INVENTORY_AND_IDENTITY_REFRESH_OPEN",
+    "current_acceptance": "production source first; no unit gate",
+    "migration_adoption": "S3/S4 remain separate source/adoption disposition; no live-profile action authorized",
+    "completion_claim": false
   },
   "acceptance_policy": {
     "current": "Architect-reviewed implementation plus meaningful Swift unit tests and independent unit QA; source equivalence provisional for delivery",
@@ -388,12 +433,12 @@
   },
   "parallel_production_owners": [
     {
-      "id": "progression038",
+      "id": "careerDeletion042",
       "owner": "backend/domain developer",
-      "actor": "gaffer-localprogression038",
-      "base": "0799fe109b290af621e158819125b1e96a45ffd0",
-      "scope_paths": 4,
-      "protected_count": 608,
+      "actor": "gaffer-localdeletion042",
+      "base": "eb2048cc1a03b86e71d30ff033e89b26988c3cba",
+      "paths": 7,
+      "protected_count": 613,
       "production_written": "authoring",
       "tests_executed": false
     }

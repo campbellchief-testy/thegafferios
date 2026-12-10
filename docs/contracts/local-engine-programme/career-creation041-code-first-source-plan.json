@@ -1,0 +1,35 @@
+{
+  "status": "PRODUCTION_ONLY_SCOPE_FROZEN_ON_ACCEPTED039_FRESH_OWNER_MAY_ACTIVATE",
+  "new_paths": [
+    "app/apple/LocalCareerCreation041/README.md"
+  ],
+  "existing_edits": [
+    "app/apple/LocalBackendAuthority036/LocalBackendOperation.swift",
+    "app/apple/LocalBackendAuthority036/LocalBackendOperationCodec.swift",
+    "app/apple/LocalBackendAuthority036/LocalBackendComputation.swift",
+    "app/apple/LocalBackendAuthority036/LocalBackendAuthority.swift",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteGameStore.swift"
+  ],
+  "preedit_pin_disposition": "Actual accepted039 source bytes at ffe8a862 independently compared to git commit. Fresh DM owner freezes these exact baselines; no concurrent039 ownership.",
+  "php_pins": {
+    "web/backend/app/Application/Careers/CareerService.php": "08ef418bc9f23ebc267c3c7243610b22754a8e6f866343c45994b8dbc982a5bb",
+    "web/backend/app/Http/Requests/StoreCareerRequest.php": "1fbf002c2f7061c9b80f8dc0dedf2da38a0964bc4905b5d9d51a8106703e85a0",
+    "web/backend/app/Domain/Football/WorldFactory.php": "b474f87023d7a14995d13d18eb153b2f12222349d68d7aaa2e960bbc110f80d6"
+  },
+  "read_only_native_pins": {
+    "app/apple/LocalGameEngine/LocalWorldFactory.swift": "d010f9377a98d6602de5de6f1a7ad197315fd02105f5f392f7e5b6b02b566da1",
+    "app/apple/LocalGameEngine/LocalCountryCatalogue.swift": "181190ff7d64d26d2dc53c1b4638060829da6f0eba9c5d2d2d59c446680baa0f",
+    "app/apple/LocalGameEngine/LocalStore/LocalCareerRecord.swift": "f5d758f768debb57f2116394c9b210ada350f1f5cc9649f9a994cc53ae2ac9b8"
+  },
+  "tests_or_PHP_execution_authorized": false,
+  "selected_adoption_authorized": false,
+  "source_base": "ffe8a86248a07ad884a487ea706734129ae43a26",
+  "existing_preedit_hashes": {
+    "app/apple/LocalBackendAuthority036/LocalBackendOperation.swift": "d10f532932c9439ef4c75290cdbdc549c77d2322ac7a14ed33c159428a01fb06",
+    "app/apple/LocalBackendAuthority036/LocalBackendOperationCodec.swift": "5eabadffdccbcc32f4b61079c948ee6ec1421b3764190f5e7726997f1c89f53d",
+    "app/apple/LocalBackendAuthority036/LocalBackendComputation.swift": "7b52a957eee3413cfffce0c7a566fe7c59a69366c366f16e023319895b20e4be",
+    "app/apple/LocalBackendAuthority036/LocalBackendAuthority.swift": "a4c01874a054e73ed6f3227f71a5274ad27da809dede84ff6a63c449ad465c0a",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteGameStore.swift": "fbc5c29635b0c649dcab714e96c1247cf4b5184138af1087ae75973e7ccd7455"
+  },
+  "prior_context_snapshot_manifest_sha256": "4d1d5c0a81cb4d38de790f727d4533c2d7fb0b2703d59c914255b451c7f696f9"
+}

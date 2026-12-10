@@ -1,0 +1,46 @@
+{
+  "status": "IMPLEMENTATION_ONLY_EXACT7_APPROVED_FRESH_DM_OWNER_ON_ACCEPTED041_REQUIRED",
+  "new_paths": [
+    "app/apple/LocalCareerDeletion042/LocalCareerDeletion.swift",
+    "app/apple/LocalCareerDeletion042/LocalCareerDeletionAuthority.swift",
+    "app/apple/LocalCareerDeletion042/README.md"
+  ],
+  "existing_edits": [
+    "app/apple/LocalSQLiteStore017/LocalSQLiteGameStore.swift",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteHeadCodec.swift",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteStoreTypes.swift",
+    "app/apple/LocalSQLitePersistence016/LocalSQLiteConnection.swift"
+  ],
+  "preedit_disposition": "Actual accepted041 Store and remaining fixed primitive/head/type bytes independently compared with eb2048. Shared041 ownership released. Fresh DM owner may activate exact7 source writing; no actual deletion/test/runtime permitted.",
+  "php_pins": {
+    "web/backend/app/Http/Controllers/Api/V1/CareerController.php": "63daa122634586c2fd8282dbca24e68e3b9aac22cbf2d3ffb341c0a01fc5c05d",
+    "web/backend/database/migrations/2026_10_19_073118_create_career_persistence_tables.php": "f5ed8a24397f1c75b732e6a5b3adc9252e62c99c4ca46b5e29ef98911a4327bc",
+    "web/backend/app/Application/Credits/CreditService.php": "2a527af5ca03b58d259d18fdd406046b262350842e8235f6d04dc30b12c1d6a9"
+  },
+  "native_read_only_pins": {
+    "app/apple/LocalGameEngine/LocalStore/LocalCareerRecord.swift": "f5d758f768debb57f2116394c9b210ada350f1f5cc9649f9a994cc53ae2ac9b8",
+    "app/apple/LocalSQLitePersistence016/LocalSQLiteSchema.swift": "9f3ad5bb066e024484d393f60ddf69b59a4eb75f906485385b0380e36aedc39d",
+    "app/apple/LocalBackendAuthority036/LocalBackendAuthority.swift": "8837e38b7546b53b0d82103582b42ee3c6bde6d7542e45bad1391a08d8d0506f",
+    "app/apple/LocalNamedManualSaves039/LocalNamedManualSaves.swift": "a5b568212259ffbd8a5e1d3b52e62afcdd9f9509880263bdc1017e0b78f1616d"
+  },
+  "S1_SQL_schema_changed": false,
+  "selected_store_or_controller_changes": false,
+  "actual_profile_deletion_authorized": false,
+  "test_or_PHP_execution_authorized": false,
+  "source_base": "eb2048cc1a03b86e71d30ff033e89b26988c3cba",
+  "existing_preedit_hashes": {
+    "app/apple/LocalSQLiteStore017/LocalSQLiteGameStore.swift": "081ddf13ae33a4c34b5ca32b2e67f13385c1ad1da36e102433f0a0d12fd850fe",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteHeadCodec.swift": "9c59962d6f2c95df8ec3394eb3ac97797a5d6a6cac922e8b91643ca789fb16be",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteStoreTypes.swift": "4ee9a9bae7d7bd9619f0be0def7dae27f2d2cbb07f03fed94d6876614ffe9021",
+    "app/apple/LocalSQLitePersistence016/LocalSQLiteConnection.swift": "c79317411169650699b7d66e11e300bac9713ceae8545519bc7b2edc2c47d185"
+  },
+  "prior_readonly_plan_sha256": "c9c838017c97018de6f57a6bb3a43feb60c72c175a06e388763df5693b9b777f",
+  "accepted_readonly_pin_refresh": {
+    "path": "app/apple/LocalBackendAuthority036/LocalBackendAuthority.swift",
+    "old": "a4c01874a054e73ed6f3227f71a5274ad27da809dede84ff6a63c449ad465c0a",
+    "accepted": "8837e38b7546b53b0d82103582b42ee3c6bde6d7542e45bad1391a08d8d0506f",
+    "source_commit": "eb2048cc1a03b86e71d30ff033e89b26988c3cba",
+    "reason": "041 accepted creationArguments authority change; read-only dependency refresh, no042design expansion",
+    "prior_plan_sha256": "be1b02434a671b06776492987ecc8afb58a8ceec497a1d21c307b5d277d479a8"
+  }
+}

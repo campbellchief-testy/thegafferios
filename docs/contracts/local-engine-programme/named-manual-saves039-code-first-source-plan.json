@@ -1,0 +1,46 @@
+{
+  "status": "PRODUCTION_ONLY_SOURCE_GO_AFTER_DM_FRESH_OWNER_FREEZE",
+  "new_paths": [
+    "app/apple/LocalNamedManualSaves039/LocalNamedManualSaves.swift",
+    "app/apple/LocalNamedManualSaves039/README.md"
+  ],
+  "existing_edits": [
+    "app/apple/LocalBackendAuthority036/LocalBackendOperation.swift",
+    "app/apple/LocalBackendAuthority036/LocalBackendOperationCodec.swift",
+    "app/apple/LocalBackendAuthority036/LocalBackendComputation.swift",
+    "app/apple/LocalBackendAuthority036/LocalBackendAuthority.swift",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteGameStore.swift",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteHeadCodec.swift",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteStoreTypes.swift"
+  ],
+  "existing_preedit_hashes": {
+    "app/apple/LocalBackendAuthority036/LocalBackendOperation.swift": "68ba43c5d98f97598fa89848a0752054424af2038f07eb8810ad02703b4c3066",
+    "app/apple/LocalBackendAuthority036/LocalBackendOperationCodec.swift": "4120cea9f7e8287d88ab48562692fda720fa180c8841c998dbe2f405a88fe7cb",
+    "app/apple/LocalBackendAuthority036/LocalBackendComputation.swift": "0337f0c2aef72864120e0f4556020dfe6709fe8da96fa35a4b99a04cb486b2a4",
+    "app/apple/LocalBackendAuthority036/LocalBackendAuthority.swift": "5a8acdd9f1b358b6c86c6b988a44d9d9b66edf168449513132e7cbba79c934ea",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteGameStore.swift": "76ea0867e60c70aae41cb3bafd34fc89c9533dfb0c0bb9d72987a84f85647a12",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteHeadCodec.swift": "fefe6096f787c01e81e66fdfc96ab3e4d94a57470d50991bab3c00ee46864e2b",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteStoreTypes.swift": "5d70e06ad861b3840b1f48147cca7f3b805e529b10db0de005f51da9b0f3d001"
+  },
+  "native_readonly_pins": {
+    "app/apple/LocalGameEngine/LocalStore/LocalCareerRecord.swift": "f5d758f768debb57f2116394c9b210ada350f1f5cc9649f9a994cc53ae2ac9b8",
+    "app/apple/LocalSQLitePersistence016/LocalSQLiteSchema.swift": "9f3ad5bb066e024484d393f60ddf69b59a4eb75f906485385b0380e36aedc39d",
+    "app/apple/LocalSQLitePersistence016/LocalSQLiteConnection.swift": "c79317411169650699b7d66e11e300bac9713ceae8545519bc7b2edc2c47d185",
+    "app/apple/LocalBackendAuthority036/LocalOwnedMatchSummary.swift": "4849df83b4fb152f4fe0c175f58391eb3d04a732858c62f0f490084fd57dbfd5",
+    "app/apple/LocalBackendProgression038/LocalBackendProgressionAdmission.swift": "197b5758811d756deb325bedd7375214cc52af107b3c43f48ee7946ddfec91a3"
+  },
+  "php_pins": {
+    "web/backend/app/Application/Careers/CareerService.php": "08ef418bc9f23ebc267c3c7243610b22754a8e6f866343c45994b8dbc982a5bb",
+    "web/backend/app/Http/Requests/StoreManualSaveRequest.php": "7ac1a5e4545d9ba5c7d228d185d6f40ed486a79f5c703f98bcf9763ccfad4a7b",
+    "web/backend/app/Http/Controllers/Api/V1/ManualSaveController.php": "de509de75691862bf2c90261032f2db1ef1cffb3607b8d4a0c65671362103cce",
+    "web/backend/app/Http/Controllers/Api/V1/CareerController.php": "63daa122634586c2fd8282dbca24e68e3b9aac22cbf2d3ffb341c0a01fc5c05d",
+    "web/backend/app/Models/CareerManualSlot.php": "4baab9fe256450f2ce34b3a84f7c6f97911da57c406129f4de154fc5a8d2c41c",
+    "web/backend/database/migrations/2026_10_19_073118_create_career_persistence_tables.php": "f5ed8a24397f1c75b732e6a5b3adc9252e62c99c4ca46b5e29ef98911a4327bc"
+  },
+  "source_base": "d1030a2b41047081e31f958c8655a8aab9fed926",
+  "old_schema1_writer_bytes_preserved": true,
+  "S1_SQL_schema_change": false,
+  "named_slot_load_or_rewind": false,
+  "unit_or_PHP_execution_authorized": false,
+  "current_app_profile_adoption_authorized": false
+}

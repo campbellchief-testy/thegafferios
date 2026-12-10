@@ -1,0 +1,9 @@
+# Career creation041 final source closure
+
+Candidate133c4531af327cb491fd42f4b6e3269e1cc9cb810ffdeb08a73772fef0a7d540 source closure APPROVED. Exact6 plus609 protected hashes independently verified. Actual original create serializer and decoder clause literal remain unchanged in the new source; named creation uses a disjoint strict keyset, not optional field coercion or rewrite of retained inputs.
+
+Shared typed creationArguments covers authority fresh capture, nil-source descriptor/compute, preflight and candidate/restart validation. New createNamed sets LocalCareerRecord.name from independent careerName and passes only clubName to genuine existing factory. Existing source seed/native IDs/CAS/pending intent and actual500 account policy stay intact; retry binds both original labels/context/seed/country, with byte-based intent comparison for the named case. New display labels validate source scalar bounds plus honest existing128-byte native record cap before heavy factory; actual playable catalogue country validation is explicit. Native custom club setup remains the existing factory policy, not a false HTTP catalogue-equivalence claim.
+
+All noncreation commands retain original record name and actual club metadata continues to derive from world/current reference. No new world engine, metadata registry, generic rename, account-open/grant fallback, source schema/slot/SQL or claim change is introduced. Existing named-save and offer-review limitations remain.037 generated identity is not refreshed/restamped by this packet; deletion is separate proposed architecture.
+
+No new source blocker or per-slice unit gate. This review ran no compiler/unit/database/runtime/PHP and makes no measured equivalence assertion. Fresh042 baselines must be refreshed AFTER actual041 commit, never from this WIP freeze.
