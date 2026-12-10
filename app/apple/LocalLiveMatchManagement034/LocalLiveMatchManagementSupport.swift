@@ -73,6 +73,27 @@ internal enum LocalLiveMatchManagementSupport {
         if let rows = value.array { return Dictionary(uniqueKeysWithValues:rows.enumerated().map{(String($0.offset),$0.element)}) }
         throw Failure.unsupportedShape
     }
+    static func validateAliasOrder(_ value:V?,order:[String])throws {
+        let rows=try aliases(value),natural=(0..<rows.count).map(String.init)
+        guard Set(order).count==order.count,Set(order)==Set(rows.keys)else{throw Failure.unsupportedShape}
+        if value==nil || value == .null {guard order.isEmpty else{throw Failure.unsupportedShape}}
+        else if value?.array != nil {guard order==natural else{throw Failure.unsupportedShape}}
+        else {
+            // A PHP array with precisely these integer keys in natural order is a list, not a map.
+            guard order != natural else{throw Failure.unsupportedShape}
+        }
+    }
+    static func changedAliases(_ original:V?,order inputOrder:[String],outgoing:Int,incoming:Int)throws->(value:V,order:[String]) {
+        try validateAliasOrder(original,order:inputOrder)
+        var rows=try aliases(original),order=inputOrder
+        let incomingKey=String(incoming),outgoingKey=String(outgoing),alias=rows[outgoingKey] ?? .null
+        // Source assignment first: retain incoming position if present, otherwise append it.
+        if rows[incomingKey]==nil {order.append(incomingKey)}
+        rows[incomingKey]=alias
+        rows.removeValue(forKey:outgoingKey);order.removeAll{$0==outgoingKey}
+        let natural=(0..<rows.count).map(String.init)
+        return (order==natural ? .array(order.map{rows[$0]!}):.object(rows),order)
+    }
     static func changedAliases(_ original: V?, outgoing: Int, incoming: Int) throws -> V {
         var rows = try aliases(original), knownOrder: [String]?
         if let list = original?.array { knownOrder = list.indices.map(String.init) }
@@ -89,14 +110,17 @@ internal enum LocalLiveMatchManagementSupport {
         }
         return .object(rows)
     }
-    static func substitute(_ management: inout Fields, lineup: [Int], outgoing: Int, incoming: Int) throws {
+    static func substitute(_ management: inout Fields, lineup: [Int], outgoing: Int, incoming: Int, engineNameOrder:inout [String]?) throws {
         let used = try integer(management["substitutions_used"])
         guard used < 3 else { throw Failure.business("All three substitutions have already been used.") }
         let current = try self.lineup(management["lineup"]), bench = try self.lineup(management["bench"])
         guard current.contains(outgoing), bench.contains(incoming) else { throw Failure.business("Choose an active player and an unused substitute.") }
         let expected = current.map{$0 == outgoing ? incoming:$0}; try assertSamePlayers(expected,lineup)
         management["bench"] = .array(bench.filter{$0 != incoming}.map{.integer(Int64($0))})
-        management["engine_names"] = try changedAliases(management["engine_names"],outgoing:outgoing,incoming:incoming)
+        if let order=engineNameOrder {
+            let updated=try changedAliases(management["engine_names"],order:order,outgoing:outgoing,incoming:incoming)
+            management["engine_names"]=updated.value;engineNameOrder=updated.order
+        }else{management["engine_names"] = try changedAliases(management["engine_names"],outgoing:outgoing,incoming:incoming)}
         let (next,overflow) = used.addingReportingOverflow(1); guard !overflow else { throw Failure.arithmeticOverflow }; management["substitutions_used"] = .integer(Int64(next))
     }
     static func tactics(_ value: V?) throws -> [String:String] {

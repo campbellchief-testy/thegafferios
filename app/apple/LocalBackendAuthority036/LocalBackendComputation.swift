@@ -71,7 +71,10 @@ internal enum LocalBackendComputation {
             world=result.state.world;continuation = .office
             detail = .object(["club_name":result.careerMetadataChanges.clubName.map(V.string) ?? .null,"season":result.careerMetadataChanges.season.map{.integer(Int64($0))} ?? .null,"game_week":result.careerMetadataChanges.gameWeek.map{.integer(Int64($0))} ?? .null])
         case let .live(fixtureIndex,command):
-            let result=try LocalLiveMatchManagement.update(state:LocalPlayerDevelopmentPlanState(world:world,planOrder:d.planOrder),fixtureIndex:fixtureIndex,command:command)
+            // This world comes from the authenticated stored snapshot/reopen boundary, not a raw caller map.
+            let management=try LocalLiveMatchManagementSupport.report(world,fixtureIndex:fixtureIndex)["live_management"]
+            let engineNameOrder=try LocalBackendSnapshotAdapter.order(management?["engine_names"])
+            let result=try LocalLiveMatchManagement.update(state:LocalPlayerDevelopmentPlanState(world:world,planOrder:d.planOrder),engineNameOrder:engineNameOrder,fixtureIndex:fixtureIndex,command:command)
             world=result.state.world;detail=result.presentation;index = .integer(Int64(fixtureIndex));continuation = .matchPresentation
             compact=try LocalOwnedMatchSummary.retained(try LocalCareerRecord(careerID:careerID,name:name,world:world),fixtureIndex)
         case .completeSeason:
