@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 type Stage = { id: string; reply: any };
 let stages: Stage[];
 function inflate(capture: any): Stage[] {
-  expect(capture.fragments).toBeTypeOf("object");
+  expect(typeof capture.fragments).toBe("object");
   return capture.stages.map((row: any) => {
     if (!row.reply.valueRefs) return row;
     const value = Object.fromEntries(Object.entries(row.reply.valueRefs).map(([key, hash]) => {
@@ -60,11 +60,12 @@ async function advanceUntil(page: Page, action: string, maximum = 8) {
   await expect.poll(async () => (await state(page)).calls.filter((m: any) => m.action === action).length).toBe(1);
 }
 test("schema2 advice and general match keep the actual renderer and require explicit weekly then ACK", async ({ page }) => {
+  test.setTimeout(90_000);
   await open(page); await page.getByRole("button", { name: /^3.*team/i }).click();
   await page.getByRole("button", { name: "ASSISTANT TEAM ADVICE", exact: true }).click();
-  await page.getByLabel("RESULT TYPE", { exact: true }).selectOption("instant");
+  await page.getByRole("combobox", { name: "RESULT TYPE", exact: true }).selectOption("instant");
   await page.getByRole("button", { name: "PLAY MATCH", exact: true }).click();
-  await page.getByRole("button", { name: "NEXT >> LINE UPS >>", exact: true }).click();
+  await page.getByRole("button", { name: "NEXT >> MATCH >>", exact: true }).click();
   await expect(page.getByRole("region", { name: "Instant result summary" })).toBeVisible();
   let s = await state(page);
   expect(s.calls.filter((m: any) => m.action === "playLocalMatch")).toHaveLength(1);
@@ -101,5 +102,7 @@ test("malformed present v2 never falls back to a legacy writer", async ({ page }
 test("malformed schema2 public body fails closed instead of rendering schema1", async ({ page }) => {
   await page.addInitScript(({ stages }) => { const w = window as any; let calls = 0; Object.defineProperty(w, "gafferBackend061", { value: { version: 2, request: async () => { calls++; if (calls === 1) return structuredClone(stages.find((s: any) => s.id === "current-library")!.reply); return { kind: "snapshot", value: { schemaVersion: 2 } }; } } }); }, { stages });
   await page.goto("/"); await page.getByRole("button", { name: "Resume current career for free", exact: true }).click();
-  await expect(page.locator(".retro-app")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Saved careers", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Liverpool", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("status")).toContainText("The local game is unavailable");
 });

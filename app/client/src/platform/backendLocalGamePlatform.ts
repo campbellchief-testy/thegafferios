@@ -185,7 +185,8 @@ export function createBackendLocalGamePlatform(bridge: Bridge, onContextInvalid:
         input(integer(fixtureIndex, -4) && ["full", "key-actions", "critical-only", "instant"].includes(playbackMode));
         const source = lastSnapshot, fixture = source?.football.fixtures.find(f => f.fixture_index === fixtureIndex);
         const neutral = source?.schemaVersion === 2 && source.career.id === id && source.accountRevision === r && source.capabilities.playMatch && fixture?.watchable_final === true && fixture.playable !== false && fixture.home_goals === null && ![fixture.home_club, fixture.away_club].includes(source.career.club_name);
-        validateBackendLocalSelection(selection, !neutral);
+        try { validateBackendLocalSelection(selection, !neutral); }
+        catch { reject("invalidSelection"); }
         return general("playLocalMatch", origin, id, r, { fixtureIndex, selection, playbackMode });
       },
       advanceLocalPreseasonWeek: (origin: LocalOrigin, id: CareerID, r: number) => general("advanceLocalPreseasonWeek", origin, id, r),

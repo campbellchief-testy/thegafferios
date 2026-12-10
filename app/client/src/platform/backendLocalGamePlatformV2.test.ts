@@ -11,7 +11,7 @@ const origin = { expectedNativeAccountEpoch: "qa064-account", expectedViewEpoch:
 const pending = (p: unknown) => p === null;
 function stage(name: string): any { const found = stages.find(s => s.id === name); if (!found) throw new Error(`Missing genuine native064 stage ${name}`); return structuredClone(found.reply); }
 function inflate(capture: any): Stage[] {
-  expect(capture.fragments).toBeTypeOf("object");
+  expect(typeof capture.fragments).toBe("object");
   return capture.stages.map((row: any) => {
     if (!row.reply.valueRefs) return row;
     const value = Object.fromEntries(Object.entries(row.reply.valueRefs).map(([key, hash]) => {
@@ -104,7 +104,8 @@ describe("actual v2 adapter phases and uncertainty", () => {
   it("managed empty XI fails before dispatch and old wrapper stays unavailable", async () => {
     const { api, request } = transport("office"); const office = await api.resumeLocalCareer(origin);
     const empty = { ...stage("advice").value.selection, starting: [], bench: [], individual_tactics: {}, planned_substitutions: [] };
-    await expect(api.playLocalMatch!(origin, id, office.accountRevision, -4, empty, "instant")).rejects.toMatchObject({ code: "invalidResponse" });
+    let selectionError: unknown; try { api.playLocalMatch!(origin, id, office.accountRevision, -4, empty, "instant"); } catch (error) { selectionError = error; }
+    expect(selectionError).toMatchObject({ code: "invalidSelection", disposition: "rejectedBeforeAcceptance" });
     await expect(api.playLocalFirstFriendly(origin, id, office.accountRevision, empty, "instant")).rejects.toMatchObject({ code: "unsupportedProgression" });
     expect(request).toHaveBeenCalledTimes(1);
   });
