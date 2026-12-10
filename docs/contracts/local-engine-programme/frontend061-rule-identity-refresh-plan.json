@@ -1,0 +1,27 @@
+{
+  "status": "ARTIFACT_REFRESH_PREPARATION_ONLY_WAITS_ACCEPTED061",
+  "scope_count": 3,
+  "existing_edits": [
+    "app/apple/LocalBackendBootstrap037/LocalBackendBuildIdentity.swift",
+    "app/apple/LocalBackendBootstrap037/BackendRules-v1.json",
+    "app/apple/LocalBackendBootstrap037/README.md"
+  ],
+  "current_preedit_hashes": {
+    "app/apple/LocalBackendBootstrap037/LocalBackendBuildIdentity.swift": "968340785e0b121d2a507fbeca90b6fc50fad64dc390855e0fec7ac4cf75eb61",
+    "app/apple/LocalBackendBootstrap037/BackendRules-v1.json": "e7279574b7ed191cdcda00908851bc7dc9ecbadce3ae9cfc0725a9a099f631aa",
+    "app/apple/LocalBackendBootstrap037/README.md": "4c219e2ea338ffe42a124e8e4892b22ba9aa20bd688fc4aedb93aaa6a84c83c7"
+  },
+  "input_list_edit": false,
+  "frontend_new_swift_inputs": [],
+  "mandatory_existing_input_changed": "app/apple/LocalBackendAuthority036/LocalBackendAuthority.swift",
+  "expected_input_count": 127,
+  "expected_swift_count": 123,
+  "counts": "measure actual accepted list/resources",
+  "protected": [
+    "app/apple/LocalBackendBootstrap037/backend-source-inputs.json",
+    "app/tools/generate_backend_rule_manifest.py",
+    "app/apple/LocalBackendBootstrap037/LocalBackendBootstrap.swift"
+  ],
+  "generate_only": "Accepted061 actual same-checkout refresh then actual generator+check, no WIP/current-save restamp",
+  "frontend_source_provenance": "Separately pinned frontend owner/build manifest; not claimed by backend fingerprint"
+}
