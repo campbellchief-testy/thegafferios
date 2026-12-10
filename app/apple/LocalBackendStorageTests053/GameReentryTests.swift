@@ -149,6 +149,11 @@ enum GameReentryTests053 {
         try T.reject("retain original for pending conflict",accept:injected){_=try h.authority.perform(careerID:id,operationID:next,expectedAccountRevision:source.account.revision,request:.save,authorize:{calls+=1;if calls==2{throw T.Failure.injected}})}
         let competitor=try h.assets.bootstrap.makeAuthority(store:h.store);h.fault.point = .afterHeadCommit
         try T.reject("different actual pending intent",accept:injected){_=try competitor.saveNamed(careerID:id,operationID:next,expectedAccountRevision:source.account.revision,slotName:"066 competing",authorize:{})}
+        // The injected durable head may still need its ordinary witness repair. Establish a
+        // coherent pending baseline before asserting that rejecting another intent writes nothing.
+        let coherentPending=try h.store.captureCurrent()
+        guard let pending=coherentPending.account.pending,case .manualSave=try LocalBackendOperationCodec.descriptor(pending.input).request else{throw T.Failure.assertion("coherent competing pending fixture")}
+        try T.check(h.authority.hasUnresolvedGameOperation,"coherent witness repair preserves the original native attempt")
         let pendingEvidence=try h.evidence()
         try T.reject("different pending cannot replace native original",accept:unavailable){_=try h.authority.finishPending(authorize:{})}
         try T.check(h.authority.hasUnresolvedGameOperation && h.evidence()==pendingEvidence,"original pending conflict has no writes")
