@@ -58,6 +58,19 @@ import Darwin
         try T.reject("version1 cannot unlock named saves"){_=try request("saveLocalNamedSlot",named,version:1)}
         named["slotName"] = .string(String(repeating:"⚽️",count:41))
         try T.reject("named save scalar limit"){_=try request("saveLocalNamedSlot",named)}
+        for action in ["listLocalPlayer","withdrawLocalPlayerListing","moveLocalPlayerToReserves","moveLocalPlayerToMainSquad"] {
+            try check((try request(action,base.merging(["selectionKey":.integer(0)],uniquingKeysWith:{$1}))).action==action,"closed player-key action \(action)")
+        }
+        for action in ["shortlistLocalPlayer","removeLocalShortlistPlayer"] {
+            try check((try request(action,base.merging(["shortlistKey":.string("player-0")],uniquingKeysWith:{$1}))).action==action,"closed shortlist action \(action)")
+        }
+        for action in ["acceptLocalIncomingOffer","rejectLocalIncomingOffer"] {
+            try check((try request(action,base.merging(["offerKey":.string("offer-1")],uniquingKeysWith:{$1}))).action==action,"closed offer action \(action)")
+        }
+        try T.reject("schema1 cannot unlock managed economy"){_=try request("listLocalPlayer",base.merging(["selectionKey":.integer(0)],uniquingKeysWith:{$1}),version:1)}
+        try T.reject("noncanonical player shortlist key"){_=try request("shortlistLocalPlayer",base.merging(["shortlistKey":.string("player-01")],uniquingKeysWith:{$1}))}
+        try T.reject("empty free shortlist key"){_=try request("shortlistLocalPlayer",base.merging(["shortlistKey":.string("free-")],uniquingKeysWith:{$1}))}
+        try T.reject("offer key alphabet"){_=try request("acceptLocalIncomingOffer",base.merging(["offerKey":.string("bad offer")],uniquingKeysWith:{$1}))}
         cases.append("strict request and neutral structural versus managed selection")
     }
     static func flow(_ assets:T.Assets)async throws {
@@ -82,7 +95,8 @@ import Darwin
         _=try value(secondNamed,"snapshot")
         let office=await c.execute(try request("resumeLocalCareer"),origin:origin);record("office",office)
         let officeValue=try value(office,"snapshot")
-        try check(officeValue["schemaVersion"] == .integer(2) && officeValue["capabilities"]?.object?.count==17,"actual schema2/cap17")
+        try check(officeValue["schemaVersion"] == .integer(2) && officeValue["capabilities"]?.object?.count==25,"actual schema2/cap25")
+        try check(["listPlayer","withdrawListing","shortlistPlayer","removeShortlistPlayer","moveToReserves","moveToMainSquad"].allSatisfy{officeValue["capabilities"]?[$0] == .bool(true)} && officeValue["capabilities"]?["acceptIncomingOffer"] == .bool(false) && officeValue["capabilities"]?["rejectIncomingOffer"] == .bool(false),"ordinary employed Office exposes six managed actions but no offer decision without pending offers")
         try check(officeValue["capabilities"]?["playMatch"] == .bool(true) && officeValue["capabilities"]?["playFirstFriendly"] == .bool(false),"general gameplay, old first wrapper disabled")
         let world=source.currentRecord!.world,human=Int(world.state["human_club_key"]!.integer!),formation=world.state["clubs"]!.array![human]["default_formation"]!.string!
         let evidence=try h.evidence();var fields=try args(h);fields["formation"] = .string(formation)
