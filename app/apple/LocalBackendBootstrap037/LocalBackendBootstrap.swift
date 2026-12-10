@@ -17,7 +17,7 @@ internal struct LocalBackendBootstrap {
               Set(fields.keys) == Set(["format","versions","sources","resources","provenance"]), fields["format"] == .string("local-backend-rules-v1"),
               wrapper["sha256"] == .string(LocalBackendBuildIdentity.payloadSHA256),
               GameDataBundle.hash(try payload.encoded(maximumBytes:128*1024)) == LocalBackendBuildIdentity.payloadSHA256 else { throw Failure.invalidManifest }
-        let versions: [String:LocalJSONValue] = ["rule_identity":.integer(1),"backend_authority":.integer(1),"backend_operation_codec":.integer(1),"career_record_inner":.integer(2),"world_envelope":.integer(1),"sqlite_schema":.integer(1),"account_head_max":.integer(3)]
+        let versions: [String:LocalJSONValue] = ["rule_identity":.integer(1),"backend_authority":.integer(1),"backend_operation_codec":.integer(1),"career_record_inner":.integer(2),"world_envelope":.integer(1),"sqlite_schema":.integer(1),"account_head_max":.integer(3),"account_claim_max":.integer(2)]
         guard fields["versions"] == .object(versions) else { throw Failure.incompatibleFormat }
         guard let sources = fields["sources"]?.object, !sources.isEmpty, sources.count <= 512, sources.count == LocalBackendBuildIdentity.sourceCount else { throw Failure.invalidManifest }
         let generatorPath = "app/tools/generate_backend_rule_manifest.py", inputPath = "app/apple/LocalBackendBootstrap037/backend-source-inputs.json"

@@ -1,7 +1,7 @@
 // Generated from the explicit backend source payload. Do not edit.
 // Declared build identity, not runtime executable attestation.
 internal enum LocalBackendBuildIdentity {
-    static let payloadSHA256 = "528acff50eea82f5b1aa6c0b6894060ca674f009b82e88ee1f4217ba675ab1fb"
-    static let manifestSHA256 = "292ae9a0bdd37b3d31b1eaaabf08e71db35505d6bb4fc5d95fb0e1db422ced83"
-    static let sourceCount = 116
+    static let payloadSHA256 = "c4e348d59e00198f8acbcd3c94c48084c72ee631f2cd931d6efdd0a341aa1b99"
+    static let manifestSHA256 = "447aa38fae9dbd02ba5ade68ffe3355b9aec3a32096404a441c52ad839e8da03"
+    static let sourceCount = 123
 }

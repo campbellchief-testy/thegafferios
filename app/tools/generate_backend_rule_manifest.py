@@ -16,7 +16,7 @@ IDENTITY = 'app/apple/LocalBackendBootstrap037/LocalBackendBuildIdentity.swift'
 MANIFEST = 'app/apple/LocalBackendBootstrap037/BackendRules-v1.json'
 OUTPUTS = (IDENTITY, MANIFEST)
 VERSIONS = {'rule_identity': 1, 'backend_authority': 1, 'backend_operation_codec': 1,
-            'career_record_inner': 2, 'world_envelope': 1, 'sqlite_schema': 1, 'account_head_max': 3}
+            'career_record_inner': 2, 'world_envelope': 1, 'sqlite_schema': 1, 'account_head_max': 3, 'account_claim_max': 2}
 RESOURCES = {
     'world': ('app/apple/LocalGameEngine/Resources/next-world-v1.json',
               '81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d', 1287434),
