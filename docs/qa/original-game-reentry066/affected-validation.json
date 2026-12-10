@@ -1,0 +1,73 @@
+{
+  "status": "PASS_WITH_EXPLICIT_COVERAGE_LIMITS",
+  "executed": true,
+  "accepted_main": "a45b1579ae70ef73813fa0b03b5fb168c1e8569e",
+  "qa_revision": "d67b92b3544b65fdb168346fa76634ed633b5420",
+  "executed_tree": "56e21b68e8457ded40a6b383642fa6f54a285bcc",
+  "command": "app/apple/LocalBackendStorageTests053/test-native-backend-storage.sh --game-reentry",
+  "snapshot": {
+    "kind": "physical read-only git archive",
+    "source": "qa_revision",
+    "retried": false
+  },
+  "environment": {
+    "os": "macOS 26.5 (25F71)",
+    "architecture": "arm64",
+    "kernel": "Darwin 25.5.0",
+    "xcode": "27.0 (27A5218g)",
+    "swift": "Apple Swift 6.4 (swiftlang-6.4.0.25.4 clang-2100.3.25.1)",
+    "developer_dir": "/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer"
+  },
+  "result": {
+    "cases": 7,
+    "assertions": 88,
+    "runner_start_utc": "2026-12-10T19:00:10Z",
+    "runner_end_utc": "2026-12-10T19:48:53Z",
+    "runner_exit": 0,
+    "clang_exit": 0,
+    "compile_link_exit": 0,
+    "runtime_exit": 0,
+    "runtime_elapsed_seconds": 2848.513263940811,
+    "compiler_stdout_bytes": 0,
+    "compiler_stderr_bytes": 0,
+    "runtime_stderr_bytes": 0,
+    "private_constructor_controls": 5
+  },
+  "hashes": {
+    "accepted_input_count": 131,
+    "accepted_input_manifest_sha256": "4cd26cad3c6f02615d671fce412ad15c3dfe7c5e724ce8eb44c935dd3e5b815e",
+    "post_input_manifest_sha256": "4cd26cad3c6f02615d671fce412ad15c3dfe7c5e724ce8eb44c935dd3e5b815e",
+    "test_runner_c_postpins_count": 10,
+    "test_runner_c_postpins_sha256": "aea47ff5da8668d28d4973819e174e6f84ecad464a45fea4d0b386c210d4f619",
+    "authority_sha256": "9bad5d129b7a18d80f01f171c9ac088f6782f93c2ee89f7c7926b0c84ab92aae",
+    "rules_manifest_sha256": "ab9b3d254a0ef8675b07dba59e93a25c727e7e8b02c9ce40dc4c9022a94f6f2e",
+    "game_reentry_test_sha256": "f895d409eca2cc8a1a617886e3830f8a86aad233ba42b267bafc99362b9668cc",
+    "runtime_stdout_sha256": "3f862a95a2edd4c9110ea166bd77d2ddea38fd6218d0bd60a3e3bea10c2800f4",
+    "empty_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "executable_sha256": "d2573480fc062d3e76dfff314dee805c1bddc796e7929700bfa392067805c810"
+  },
+  "history": [
+    {
+      "attempt": "selected001",
+      "runtime_exit": 133,
+      "scope": "test-baseline ordering mismatch before coherent Store witness capture; preserved in prior workspace evidence"
+    },
+    {
+      "attempt": "corrected002",
+      "runtime_exit": 0,
+      "assertions": 88,
+      "scope": "focused game-reentry suite after test-only coherent-witness correction"
+    }
+  ],
+  "limits": [
+    "Disposable Mac SQLite and DATA claims only",
+    "No match kernel, weekly or AI engine execution",
+    "No wallet500 repeat or PHP comparison",
+    "No live profile, Keychain, migration, app UI, WK lifecycle or device action",
+    "No frontend064, linked host065, restart or release acceptance"
+  ],
+  "production_changed": false,
+  "PHP_executed": false,
+  "duplicate500_wallet": false,
+  "live_profile_Keychain_migration_app_device_actions": false
+}

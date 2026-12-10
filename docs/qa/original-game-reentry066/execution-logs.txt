@@ -1,0 +1,41 @@
+## command
+cwd: physical read-only archive of d67b92b (tree 56e21b68)
+argv: app/apple/LocalBackendStorageTests053/test-native-backend-storage.sh --game-reentry
+DEVELOPER_DIR: /Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer
+
+## phase results
+runner: 2026-12-10T19:00:10Z to 2026-12-10T19:48:53Z, exit 0
+clang: 2026-12-10T19:00:10Z to 2026-12-10T19:00:10Z, exit 0
+compile/link: 2026-12-10T19:00:10Z to 2026-12-10T19:01:21Z, exit 0
+runtime: 2026-12-10T19:01:23Z to 2026-12-10T19:48:53Z, exit 0
+
+## compile stdout
+
+## compile stderr
+
+## private-constructor controls
+SQLitePreparedCommit: rejected as fileprivate, stderr sha256 ea0cea792ff91eeee97efa6acc80dfa5d2ee805718861d3097cac5b7bd4c68a4
+SQLiteOwnedBackendOperation: rejected as fileprivate, stderr sha256 8492b3be99e2066e30e4821f1f70b5006093ce75bc5e3ad3e9ce4da5556a208b
+LocalCopiedSQLiteImportReceipt: rejected as private, stderr sha256 38a9e8ca2a726ce19205cdc6510012cec09cdaae974d2538010381be32c6388b
+LocalSQLiteOriginReadReceipt: rejected as private, stderr sha256 3f38119d1210e383d35b69ab143291ce04a1e3a8d144f832a3e5ae14d6ccd445
+LocalNativeSQLiteOriginReceipt: rejected as private, stderr sha256 9446ce9f88366ed334ac7859288aadb598d25bc8648604362a45404c4b9f2a6e
+
+## runtime stdout
+START053 game-reentry
+GAME066 create original survives pre-reserve denial
+GAME066 unchanged original save survives reads and blocked replacement commands
+GAME066 completed but final reply revoked retains original
+GAME066 retained pending and staged; cold pending and staged recovery
+GAME066 saveNamed legitimate nesting captures clock once
+GAME066 competing head/different pending fail closed
+GAME066 authorize mutation reentry rejected before effects
+END053 game-reentry assertions=88 elapsed=2848.513263940811
+PASS053 assertions=88 mode=--game-reentry disposable-Mac-native-only
+
+## runtime stderr
+
+## exact hashes
+accepted/pre and independently recomputed post input manifest: 4cd26cad3c6f02615d671fce412ad15c3dfe7c5e724ce8eb44c935dd3e5b815e
+runtime stdout: 3f862a95a2edd4c9110ea166bd77d2ddea38fd6218d0bd60a3e3bea10c2800f4
+empty compile stdout/stderr and runtime stderr: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+compiled executable: d2573480fc062d3e76dfff314dee805c1bddc796e7929700bfa392067805c810
