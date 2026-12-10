@@ -3,11 +3,11 @@
   "format": "backend-development-host-inputs-v1",
   "bundle_id": "uk.co.thegafferfootballgame.backend-development",
   "accepted_backend_payload_sha256_meaning": "Backend declared source/resource identity; host and transport are separate provenance.",
-  "backend_payload_sha256": "f017834453b002eb13c17e4e42dbbaf5e20f0b204b381beb83bdb4bc82f9f0da",
+  "backend_payload_sha256": "ce5ec15010145d580d789cc97356c83b486b6c3cd8a684c9aa6a2ffb16ba3a6f",
   "backend_manifest": "app/apple/LocalBackendBootstrap037/BackendRules-v1.json",
   "backend_identity": "app/apple/LocalBackendBootstrap037/LocalBackendBuildIdentity.swift",
   "accepted_source_hashes": {
-    "app/apple/LocalBackendAuthority036/LocalBackendAuthority.swift": "446343b5f6408d9ca36707a8e01847a07be8bbd45a5c9eedad5d422a26b6b04f",
+    "app/apple/LocalBackendAuthority036/LocalBackendAuthority.swift": "9bad5d129b7a18d80f01f171c9ac088f6782f93c2ee89f7c7926b0c84ab92aae",
     "app/apple/LocalBackendAuthority036/LocalBackendComputation.swift": "31ebf0e185e735379d2a79ea3f0572b3ddf547fbb800a5581cd261197f6507a8",
     "app/apple/LocalBackendAuthority036/LocalBackendOperation.swift": "677bb93cf2feee0bc964f5ccef8317e140719b7100347240e31237102b451340",
     "app/apple/LocalBackendAuthority036/LocalBackendOperationCodec.swift": "0a7ee03aba00ce30fba409ced03d069c6008e4764ab7b2eb5e1d569553fbc282",
@@ -130,7 +130,7 @@
     "app/apple/LocalSeasonRuntime028/LocalClubSeasonRecords.swift": "10a52c3d353b6feef440df286a3c81a5b0f0433ed00b4ad6c7c8db99c36999d6",
     "app/apple/LocalSeasonRuntime028/LocalSeasonRuntime.swift": "76fc351def14ac310cffe6f4ea978a76c28235adbd335a3271e7529fde322e46",
     "app/apple/LocalSelectionResponse025/LocalSelectionConfidenceResponse.swift": "62622c4e720db0b168551c24d140a952bff3ab290ce4f050fc571fc573971d5b",
-    "app/apple/LocalBackendBootstrap037/LocalBackendBuildIdentity.swift": "9f5cdf0ef17b27922460108e2f0f5461f703a31cfe2920961f678fd5dd92c109",
+    "app/apple/LocalBackendBootstrap037/LocalBackendBuildIdentity.swift": "1abf9d7beba8c8de04dc4150f530aeeb13ad4f735afb2b5756f5791fff13725b",
     "app/apple/LocalBackendFrontend061/LocalBackendFrontendController.swift": "1ca083187865766a93c14cee02b8427b71fcfc3166250b020021850c46b644a6",
     "app/apple/LocalBackendFrontend061/LocalBackendFrontendProjection.swift": "1c96a9266ddc20b590d153742f0d3590b022d096a5e884fbf7ad732e911fdcf5",
     "app/apple/LocalBackendFrontend061/LocalBackendFrontendRequest.swift": "0d4159b4cf60de4951fc0cde2dfb62885b568cfa2df64d353753ef938fe83ec7",
@@ -302,7 +302,7 @@
   ],
   "resources": {
     "app/apple/LocalBackendBootstrap037/BackendRules-v1.json": {
-      "sha256": "d846f8a8c3ba0e177123b12f43554e5b1e902036ceeaa35134daa45db0084a0e",
+      "sha256": "ab9b3d254a0ef8675b07dba59e93a25c727e7e8b02c9ce40dc4c9022a94f6f2e",
       "bytes": 17439,
       "bundle_name": "BackendRules-v1.json"
     },
