@@ -58,7 +58,14 @@ import Darwin
     static func flow(_ assets:T.Assets)async throws {
         let h=try T.Harness(assets);defer{h.close()}
         _=try h.create(name:"QA064 Native Career",seed:18241)
-        let c=try controller(h),source=try h.store.captureCurrent(),ledger=source.account.ledger
+        let c=try controller(h),opening=try h.store.captureCurrent()
+        let openingReply=await c.execute(try request("resumeLocalCareer"),origin:origin),openingView=try value(openingReply,"snapshot")
+        try check(!LocalContinuationRules.offerKeys(opening.currentRecord!.world).isEmpty && openingView["capabilities"]?["keepOffersOpen"] == .bool(true) && openingView["capabilities"]?["playMatch"] == .bool(false),"genuine opening queue blocks match capability")
+        let reviewedOpening=await c.execute(try request("keepLocalOffersOpen",args(h)),origin:origin)
+        _=try value(reviewedOpening,"snapshot")
+        let source=try h.store.captureCurrent(),ledger=source.account.ledger
+        try check(LocalContinuationRules.offerKeys(source.currentRecord!.world).isEmpty && source.account.ledger==opening.account.ledger && source.account.balance==opening.account.balance && source.currentRecord!.world.state["calendar"]==opening.currentRecord!.world.state["calendar"],"actual opening flag review removes queue without clocks/credits")
+        cases.append("actual opening offer queue and explicit controller review before first match")
         let library=await c.execute(try request("localLibrary",bootstrap:true),origin:origin);record("current-library",library)
         let office=await c.execute(try request("resumeLocalCareer"),origin:origin);record("office",office)
         let officeValue=try value(office,"snapshot")
