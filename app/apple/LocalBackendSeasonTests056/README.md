@@ -1,6 +1,10 @@
-> **Current QA checkpoint:** the 96-Swift native source graph passed an actual AST typecheck with empty diagnostics. This proves source typing, not linking or unit values. Initial source-only authoring statements below are historical. Coordinated native-only validation is now active after backend completion; actual outcomes are recorded in [the QA phase](../../../docs/contracts/local-engine-programme/native-unit-validation058-plan.md). PHP comparators and live/device/profile actions remain excluded.
+> **Current native QA (10 December 2026):** the actual standalone suite passed **14 named cases / 183 checks**, exit0 with empty runtime stderr. Its 96-Swift graph compiled and linked. Retained first failures, corrections and executed-input pins are recorded in [native QA058](../../../docs/qa/native-backend-validation058/native-review.md). These bounded native checks do not establish exhaustive coverage, device acceptance or PHP equivalence.
 
 # Native season and managed-flow unit sources 056
+
+PHP comparison remains deferred until explicit product-owner approval. No live profile, Keychain, migration or app-adoption acceptance is implied.
+
+## Historical source-authoring snapshot (superseded by current QA above)
 
 Source port only. **Uncompiled and unexecuted.** No acceptance, score, runtime performance or PHP equivalence result is claimed. The future runner must not be invoked until separately authorized.
 

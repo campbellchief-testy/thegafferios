@@ -1,6 +1,10 @@
-> **Current QA checkpoint:** the 130-Swift native source graph passed an actual AST typecheck with empty diagnostics. This proves source typing, not linking or unit values. Initial source-only authoring statements below are historical. Coordinated native-only validation is now active after backend completion; actual outcomes are recorded in [the QA phase](../../../docs/contracts/local-engine-programme/native-unit-validation058-plan.md). PHP comparators and live/device/profile actions remain excluded.
+> **Current native QA (10 December 2026):** current Store059 / identity060 compiled and linked the 130-Swift graph; five private-constructor probes passed. The frozen default run has passed authority49 and legacy84 **cumulative** checks, including the warm-return/tampered-row regression; named-save/deletion is active and origin/bootstrap plus wallet500 remain pending. This is not a full-suite PASS. Prior-source74 checks and its deliberate performance abort remain historical. See [current storage evidence](../../../docs/qa/native-backend-validation058/storage059-current-partial-review.md).
 
-# Backend storage053 — native test SOURCES, execution held
+# Backend storage053 — native tests and current validation
+
+PHP comparison remains deferred until explicit product-owner approval. No live profile, Keychain, migration or app-adoption acceptance is implied.
+
+## Historical source-authoring snapshot (superseded by current QA above)
 
 Exactly eight new files; every production source and existing test remains protected. No production seam/visibility change, private proof factory, rule input/identity update, golden-world oracle or PHP comparator is added. This packet authors tests and a FUTURE runner only. Nothing has been compiled or executed, including syntax/negative probes, native factory/engine/DB calls, generator, import, claims or Keychain. A written assertion is not a passed result; future first failures must remain honest.
 
