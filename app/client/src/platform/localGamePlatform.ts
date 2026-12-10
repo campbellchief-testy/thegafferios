@@ -124,6 +124,12 @@ const managedEconomyCapabilityKeys = [
   "allocateBudget",
   "addTrialist",
   "setDevelopmentPlan",
+  "advanceUnemployedWeek",
+  "acknowledgeAppointment",
+  "setJobInterest",
+  "applyJob",
+  "respondJobOffer",
+  "respondApproach",
 ] as const;
 export type LocalLibraryCapabilities = Record<
   (typeof libraryCapabilityKeys)[number],
@@ -1507,6 +1513,12 @@ export type LocalGamePlatform = {
   allocateLocalBudget?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, allocationDirection: "transfer-to-wage" | "wage-to-transfer", weeklyWageMinorUnits: number) => Promise<LocalSnapshot>;
   addLocalTrialist?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, position: string, trialMatches: number) => Promise<LocalSnapshot>;
   setLocalDevelopmentPlan?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, selectionKey: number, position: string, minutesGoal: number) => Promise<LocalSnapshot>;
+  advanceLocalUnemployedWeek?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number) => Promise<LocalSnapshot>;
+  acknowledgeLocalAppointment?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, appointmentID: string) => Promise<LocalSnapshot>;
+  setLocalJobInterest?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, consideringMoves: boolean) => Promise<LocalSnapshot>;
+  applyLocalJob?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, clubName: string) => Promise<LocalSnapshot>;
+  respondLocalJobOffer?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, offerID: string, accept: boolean) => Promise<LocalSnapshot>;
+  respondLocalApproach?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, approachID: string, accept: boolean) => Promise<LocalSnapshot>;
 };
 export function localDraftStorage(storage: Storage, scope?: string) {
   const prefix = scope ? `local-${scope}:` : undefined;

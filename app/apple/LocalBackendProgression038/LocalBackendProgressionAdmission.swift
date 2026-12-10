@@ -9,7 +9,7 @@ internal enum LocalBackendProgressionAdmission {
     }
     static func progresses(_ request:LocalBackendRequest)->Bool {
         switch request {
-        case .match,.completeSeason,.living(.advancePreseasonWeek),.economy(.marketTick):return true
+        case .match,.completeSeason,.living(.advanceUnemployedWeek),.living(.advancePreseasonWeek),.economy(.marketTick):return true
         default:return false
         }
     }

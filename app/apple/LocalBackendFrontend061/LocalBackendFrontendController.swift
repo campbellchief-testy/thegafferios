@@ -133,9 +133,9 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
                 let selection=LocalJSONValue.object(selected);_=try LocalGameAction.selection(selection)
                 let value=try LocalBackendFrontendProjection.advice(capture,origin:captured,selection:selection)
                 try authorize(captured);try store.requireCurrent(capture);try authorize(captured);return .success("advice",value)
-            case "playLocalMatch","advanceLocalPreseasonWeek","processLocalWeekly","acknowledgeLocalWeekly","renewLocalExpiredPlayer","releaseLocalExpiredPlayer","signLocalTrialist","retainLocalTrialist","releaseLocalTrialist","keepLocalOffersOpen","listLocalPlayer","withdrawLocalPlayerListing","shortlistLocalPlayer","removeLocalShortlistPlayer","acceptLocalIncomingOffer","rejectLocalIncomingOffer","moveLocalPlayerToReserves","moveLocalPlayerToMainSquad","submitLocalTransferBid","offerLocalTransferContract","reopenLocalTransferContract","cancelLocalTransferContract","negotiateLocalFreeAgent","offerLocalFreeAgentContract","reopenLocalFreeAgentContract","cancelLocalFreeAgentContract","renewLocalPlayer","releaseLocalPlayer","reallocateLocalWageBudget","allocateLocalBudget","addLocalTrialist","setLocalDevelopmentPlan":
+            case "playLocalMatch","advanceLocalPreseasonWeek","processLocalWeekly","acknowledgeLocalWeekly","renewLocalExpiredPlayer","releaseLocalExpiredPlayer","signLocalTrialist","retainLocalTrialist","releaseLocalTrialist","keepLocalOffersOpen","listLocalPlayer","withdrawLocalPlayerListing","shortlistLocalPlayer","removeLocalShortlistPlayer","acceptLocalIncomingOffer","rejectLocalIncomingOffer","moveLocalPlayerToReserves","moveLocalPlayerToMainSquad","submitLocalTransferBid","offerLocalTransferContract","reopenLocalTransferContract","cancelLocalTransferContract","negotiateLocalFreeAgent","offerLocalFreeAgentContract","reopenLocalFreeAgentContract","cancelLocalFreeAgentContract","renewLocalPlayer","releaseLocalPlayer","reallocateLocalWageBudget","allocateLocalBudget","addLocalTrialist","setLocalDevelopmentPlan","advanceLocalUnemployedWeek","acknowledgeLocalAppointment","setLocalJobInterest","applyLocalJob","respondLocalJobOffer","respondLocalApproach":
                 let capture=try store.readForAction(careerID:request.careerID!,expectedAccountRevision:request.revision!),state=try availability(capture,version:2)
-                let caps=["playLocalMatch":"playMatch","advanceLocalPreseasonWeek":"advancePreseasonWeek","processLocalWeekly":"processWeekly","acknowledgeLocalWeekly":"acknowledgeWeekly","renewLocalExpiredPlayer":"renewExpiredPlayer","releaseLocalExpiredPlayer":"releaseExpiredPlayer","signLocalTrialist":"signTrialist","retainLocalTrialist":"retainTrialist","releaseLocalTrialist":"releaseTrialist","keepLocalOffersOpen":"keepOffersOpen","listLocalPlayer":"listPlayer","withdrawLocalPlayerListing":"withdrawListing","shortlistLocalPlayer":"shortlistPlayer","removeLocalShortlistPlayer":"removeShortlistPlayer","acceptLocalIncomingOffer":"acceptIncomingOffer","rejectLocalIncomingOffer":"rejectIncomingOffer","moveLocalPlayerToReserves":"moveToReserves","moveLocalPlayerToMainSquad":"moveToMainSquad","submitLocalTransferBid":"bidPlayer","offerLocalTransferContract":"offerTransferContract","reopenLocalTransferContract":"reopenTransferContract","cancelLocalTransferContract":"cancelTransferContract","negotiateLocalFreeAgent":"negotiateFreeAgent","offerLocalFreeAgentContract":"offerFreeAgentContract","reopenLocalFreeAgentContract":"reopenFreeAgentContract","cancelLocalFreeAgentContract":"cancelFreeAgentContract","renewLocalPlayer":"renewPlayer","releaseLocalPlayer":"releasePlayer","reallocateLocalWageBudget":"reallocateWageBudget","allocateLocalBudget":"allocateBudget","addLocalTrialist":"addTrialist","setLocalDevelopmentPlan":"setDevelopmentPlan"]
+                let caps=["playLocalMatch":"playMatch","advanceLocalPreseasonWeek":"advancePreseasonWeek","processLocalWeekly":"processWeekly","acknowledgeLocalWeekly":"acknowledgeWeekly","renewLocalExpiredPlayer":"renewExpiredPlayer","releaseLocalExpiredPlayer":"releaseExpiredPlayer","signLocalTrialist":"signTrialist","retainLocalTrialist":"retainTrialist","releaseLocalTrialist":"releaseTrialist","keepLocalOffersOpen":"keepOffersOpen","listLocalPlayer":"listPlayer","withdrawLocalPlayerListing":"withdrawListing","shortlistLocalPlayer":"shortlistPlayer","removeLocalShortlistPlayer":"removeShortlistPlayer","acceptLocalIncomingOffer":"acceptIncomingOffer","rejectLocalIncomingOffer":"rejectIncomingOffer","moveLocalPlayerToReserves":"moveToReserves","moveLocalPlayerToMainSquad":"moveToMainSquad","submitLocalTransferBid":"bidPlayer","offerLocalTransferContract":"offerTransferContract","reopenLocalTransferContract":"reopenTransferContract","cancelLocalTransferContract":"cancelTransferContract","negotiateLocalFreeAgent":"negotiateFreeAgent","offerLocalFreeAgentContract":"offerFreeAgentContract","reopenLocalFreeAgentContract":"reopenFreeAgentContract","cancelLocalFreeAgentContract":"cancelFreeAgentContract","renewLocalPlayer":"renewPlayer","releaseLocalPlayer":"releasePlayer","reallocateLocalWageBudget":"reallocateWageBudget","allocateLocalBudget":"allocateBudget","addLocalTrialist":"addTrialist","setLocalDevelopmentPlan":"setDevelopmentPlan","advanceLocalUnemployedWeek":"advanceUnemployedWeek","acknowledgeLocalAppointment":"acknowledgeAppointment","setLocalJobInterest":"setJobInterest","applyLocalJob":"applyJob","respondLocalJobOffer":"respondJobOffer","respondLocalApproach":"respondApproach"]
                 guard state.pending == .null,let cap=caps[request.action],state.enabled.contains(cap)else{throw LocalBackendFrontendFailure.unsupportedProgression}
                 let action=try generalRequest(request,capture:capture,state:state),key=try LocalBackendOperationCodec.operationKey(careerID:request.careerID!,reservedRevision:request.revision!+1)
                 let reply=try authority.perform(careerID:request.careerID!,operationID:key,expectedAccountRevision:request.revision!,request:action,authorize:{try self.authorize(captured)})
@@ -217,6 +217,15 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
                 if (livingView["youth"]?["trialists"]?.array?.count ?? 10)<10{result.insert("addTrialist")}
                 if livingView["development"]?["candidates"]?.array?.isEmpty == false{result.insert("setDevelopmentPlan")}
             }
+            if !bridge,let search=world.state["living"]?["job_search"]?.object {
+                let offer=search["offer"]?.object,pendingApproach=(search["approaches"]?.array ?? []).contains(where:{$0["status"] == .string("pending")})
+                if status == "unemployed",offer == nil,!pendingApproach{result.insert("advanceUnemployedWeek")}
+                if status == "employed",search["appointment_announcement"]?.object != nil{result.insert("acknowledgeAppointment")}
+                if status == "employed"{result.insert("setJobInterest")}
+                if ["employed","unemployed"].contains(status),offer == nil{result.insert("applyJob")}
+                if ["employed","unemployed"].contains(status),offer != nil{result.insert("respondJobOffer")}
+                if ["employed","unemployed"].contains(status),pendingApproach{result.insert("respondApproach")}
+            }
             if status == "employed"{result.insert("teamAdvice")}
             if status == "employed",try !LocalContinuationRules.requiresChoices(world),try progressionAllowed(capture,state) {
                 let stage=world.state["calendar"]?["stage"]?.string ?? ""
@@ -231,7 +240,7 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
             if bridge{result.insert("processWeekly")}
             else if let match=state.match {
                 if match.outcome.value["season_advanced"] == .bool(true){result.insert("acknowledgeWeekly")}
-                else if state.weekly == nil,world.state["living"]?["manager"]?["status"] == .string("employed"){result.insert("processWeekly")}
+                else if state.weekly == nil{result.insert("processWeekly")}
             }
         }
         if record.continuation == .weeklyPresentation,record.weekly != nil,bridge || state.weekly != nil{result.insert("acknowledgeWeekly")}
@@ -280,6 +289,28 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
             return .economy(.allocateBudget(direction:direction,weeklyAmount:try n("weeklyWageMinorUnits")))
         case "addLocalTrialist":return .living(.addTrialist(position:try LocalBackendFrontendRequest.rawText(d["position"],limit:64),trialMatches:try n("trialMatches")))
         case "setLocalDevelopmentPlan":return .living(.setDevelopmentPlan(playerKey:try n("selectionKey"),position:try LocalBackendFrontendRequest.rawText(d["position"],limit:64),minutesGoal:try n("minutesGoal")))
+        case "advanceLocalUnemployedWeek":
+            guard record.world.state["living"]?["manager"]?["status"] == .string("unemployed"),record.world.state["living"]?["job_search"]?["offer"] == .null,(record.world.state["living"]?["job_search"]?["approaches"]?.array ?? []).contains(where:{$0["status"] == .string("pending")}) == false else{throw LocalBackendFrontendFailure.unsupportedProgression}
+            return .living(.advanceUnemployedWeek)
+        case "acknowledgeLocalAppointment":
+            let id=try LocalBackendFrontendRequest.rawText(d["appointmentID"],limit:128)
+            guard record.world.state["living"]?["manager"]?["status"] == .string("employed"),record.world.state["living"]?["job_search"]?["appointment_announcement"]?["appointment_id"] == .string(id)else{throw LocalBackendFrontendFailure.unsupportedProgression}
+            return .living(.acknowledgeAppointment(id:id))
+        case "setLocalJobInterest":
+            guard record.world.state["living"]?["manager"]?["status"] == .string("employed"),let considering=d["consideringMoves"]?.bool else{throw LocalBackendFrontendFailure.unsupportedProgression}
+            return .living(.setJobInterest(consideringMoves:considering))
+        case "applyLocalJob":
+            let name=try LocalBackendFrontendRequest.text(d["clubName"],limit:4096),world=record.world.state
+            guard let status=world["living"]?["manager"]?["status"]?.string,["employed","unemployed"].contains(status),world["living"]?["job_search"]?["offer"] == .null,world["living"]?["manager"]?["club_name"] != .string(name),let club=world["clubs"]?.array?.first(where:{$0["name"] == .string(name)}),world["divisions"]?.array?.contains(where:{$0["name"] == club["division"]}) == true else{throw LocalBackendFrontendFailure.unsupportedProgression}
+            return .living(.applyJob(clubName:name))
+        case "respondLocalJobOffer":
+            let id=try LocalBackendFrontendRequest.rawText(d["offerID"],limit:128)
+            guard record.world.state["living"]?["job_search"]?["offer"]?["offer_id"] == .string(id),let accept=d["accept"]?.bool else{throw LocalBackendFrontendFailure.unsupportedProgression}
+            return .living(.respondJobOffer(id:id,accept:accept))
+        case "respondLocalApproach":
+            let id=try LocalBackendFrontendRequest.rawText(d["approachID"],limit:128)
+            guard (record.world.state["living"]?["job_search"]?["approaches"]?.array ?? []).contains(where:{$0["approach_id"] == .string(id) && $0["status"] == .string("pending")}),let accept=d["accept"]?.bool else{throw LocalBackendFrontendFailure.unsupportedProgression}
+            return .living(.respondApproach(idOrClubName:id,accept:accept))
         case "playLocalMatch":
             guard let target=try nextFixture(record),request.fields["fixtureIndex"] == .integer(Int64(target.index)),let raw=request.fields["selection"],let mode=request.fields["playbackMode"]?.string,let playback=LocalPlaybackMode(rawValue:mode)else{throw LocalBackendFrontendFailure.unsupportedProgression}
             let selection=try LocalBackendFrontendRequest.selection(raw,requiresXI:target.managed)

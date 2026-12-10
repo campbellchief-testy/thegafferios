@@ -1546,6 +1546,7 @@ export default function PlayerGame({
     setEconomy(null);
     setLiving(null);
     setReport(null);
+    setAppointmentAnnouncement(null);
     setSavedMatchSummary(null);
     setWeeklyFinanceReport(null);
     setSavedAssistantReport(null);
@@ -1683,6 +1684,13 @@ export default function PlayerGame({
       setStatus(
         "An interrupted local instruction needs explicit recovery. Nothing will run automatically.",
       );
+      return;
+    }
+    if (value.living.job_search.appointment_announcement) {
+      setAppointmentAnnouncement(value.living.job_search.appointment_announcement);
+      setMatchDayStage("appointment");
+      window.location.hash = `/career/${value.career.id}/report`;
+      setStatus("New appointment · read the board announcement.");
       return;
     }
     if (
@@ -2106,6 +2114,16 @@ export default function PlayerGame({
         result=await runLocalSnapshot((api,origin)=>api.addLocalTrialist!(origin,source.career.id,source.accountRevision,command.position as string,command.trial_matches as number));
       else if (command.operation === "set-development-plan" && source.capabilities.setDevelopmentPlan && local?.setLocalDevelopmentPlan)
         result=await runLocalSnapshot((api,origin)=>api.setLocalDevelopmentPlan!(origin,source.career.id,source.accountRevision,command.player_key as number,command.position as string,command.minutes_goal as number));
+      else if (command.operation === "acknowledge-appointment" && source.capabilities.acknowledgeAppointment && local?.acknowledgeLocalAppointment)
+        result=await runLocalSnapshot((api,origin)=>api.acknowledgeLocalAppointment!(origin,source.career.id,source.accountRevision,command.appointment_id as string));
+      else if (command.operation === "set-job-interest" && source.capabilities.setJobInterest && local?.setLocalJobInterest)
+        result=await runLocalSnapshot((api,origin)=>api.setLocalJobInterest!(origin,source.career.id,source.accountRevision,command.considering_moves as boolean));
+      else if (command.operation === "apply-job" && source.capabilities.applyJob && local?.applyLocalJob)
+        result=await runLocalSnapshot((api,origin)=>api.applyLocalJob!(origin,source.career.id,source.accountRevision,command.club_name as string));
+      else if (command.operation === "respond-job-offer" && source.capabilities.respondJobOffer && local?.respondLocalJobOffer)
+        result=await runLocalSnapshot((api,origin)=>api.respondLocalJobOffer!(origin,source.career.id,source.accountRevision,command.offer_id as string,command.accept as boolean));
+      else if (command.operation === "respond-approach" && source.capabilities.respondApproach && local?.respondLocalApproach)
+        result=await runLocalSnapshot((api,origin)=>api.respondLocalApproach!(origin,source.career.id,source.accountRevision,command.approach_id as string,command.accept as boolean));
       else unavailableLocalAction();
       if (result) onCompleted?.(result.living);
     } finally {
@@ -2379,7 +2397,14 @@ export default function PlayerGame({
     living?.stage ?? "",
   );
   const canPrepareLocalFriendly = localMatchTarget(snapshot, local ?? undefined) !== null;
-  const continueStep: ContinueStep = snapshot?.capabilities.keepOffersOpen
+  const pendingJobApproaches=living?.job_search.approaches.filter((item)=>item.status === "pending").length ?? 0;
+  const continueStep: ContinueStep = snapshot?.capabilities.respondJobOffer
+    ? "job-offer"
+    : living?.manager.status === "unemployed" && snapshot?.capabilities.respondApproach && pendingJobApproaches>0
+      ? "job-approach"
+      : snapshot?.capabilities.advanceUnemployedWeek && local?.advanceLocalUnemployedWeek
+        ? "unemployed-week"
+    : snapshot?.capabilities.keepOffersOpen
     ? "transfer-offers"
     : snapshot?.continuation === "requiredChoices" || snapshot?.capabilities.renewExpiredPlayer || snapshot?.capabilities.signTrialist || snapshot?.capabilities.releaseTrialist
       ? "routine-decisions"
@@ -2390,6 +2415,19 @@ export default function PlayerGame({
         : "career";
   function continueCareer() {
     if (matchInProgress) return;
+    if (continueStep === "job-offer") return;
+    if (continueStep === "job-approach") {
+      setLivingSection("manager");
+      setCareerAttention("approach");
+      navigate("career");
+      return;
+    }
+    if (continueStep === "unemployed-week") {
+      const source=snapshotRef.current;
+      if (source?.capabilities.advanceUnemployedWeek && local?.advanceLocalUnemployedWeek)
+        void runLocalSnapshot((api,origin)=>api.advanceLocalUnemployedWeek!(origin,source.career.id,source.accountRevision));
+      return;
+    }
     if (continueStep === "transfer-offers") {
       setMarketSection("offers");
       navigate("market");
@@ -3728,7 +3766,7 @@ export default function PlayerGame({
                     localRefreshRequired.current ||
                     !canPrepareLocalFriendly
                   }
-                  jobsDisabled
+                  jobsDisabled={Boolean(snapshot?.capabilities && !snapshot.capabilities.applyJob)}
                   onPlay={() => void playNextMatch()}
                 />
               )}
@@ -9755,7 +9793,6 @@ function ClubBrowser({
                     void respondToApproach({
                       operation: "respond-approach",
                       approach_id: pendingApproach.approach_id,
-                      approach_club_name: pendingApproach.club_name,
                       accept: true,
                     })
                   }
@@ -9768,7 +9805,6 @@ function ClubBrowser({
                     void respondToApproach({
                       operation: "respond-approach",
                       approach_id: pendingApproach.approach_id,
-                      approach_club_name: pendingApproach.club_name,
                       accept: false,
                     })
                   }
@@ -13284,7 +13320,7 @@ function LivingCareerScreen({
                 <input
                   type="checkbox"
                   checked={living.job_search.considering_moves !== false}
-                  disabled={processing || Boolean(localCapabilities)}
+                  disabled={processing || Boolean(localCapabilities && !localCapabilities.setJobInterest)}
                   onChange={(event) =>
                     void command({
                       operation: "set-job-interest",
@@ -13333,12 +13369,11 @@ function LivingCareerScreen({
                   VIEW CLUB
                 </button>
                 <button
-                  disabled={Boolean(localCapabilities)}
+                  disabled={Boolean(localCapabilities && !localCapabilities.respondApproach)}
                   onClick={() =>
                     void command({
                       operation: "respond-approach",
                       approach_id: approach.approach_id,
-                      approach_club_name: approach.club_name,
                       accept: true,
                     })
                   }
@@ -13347,12 +13382,11 @@ function LivingCareerScreen({
                 </button>
                 <button
                   className="secondary"
-                  disabled={Boolean(localCapabilities)}
+                  disabled={Boolean(localCapabilities && !localCapabilities.respondApproach)}
                   onClick={() =>
                     void command({
                       operation: "respond-approach",
                       approach_id: approach.approach_id,
-                      approach_club_name: approach.club_name,
                       accept: false,
                     })
                   }
@@ -13365,7 +13399,7 @@ function LivingCareerScreen({
             <AvailableJobs
               living={living}
               viewClub={viewClub}
-              disabled={Boolean(localCapabilities)}
+              disabled={Boolean(localCapabilities && !localCapabilities.applyJob)}
               applyForJob={(club) =>
                 void command({ operation: "apply-job", club_name: club })
               }
