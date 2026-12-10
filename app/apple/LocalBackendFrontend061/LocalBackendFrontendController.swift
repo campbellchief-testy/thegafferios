@@ -216,7 +216,7 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
                 let livingView=try LocalPublicViews.living(world:world,catalogue:catalogue)
                 if (livingView["youth"]?["trialists"]?.array?.count ?? 10)<10{result.insert("addTrialist")}
                 if livingView["development"]?["candidates"]?.array?.isEmpty == false{result.insert("setDevelopmentPlan")}
-                if let stadium=world.state["living"]?["stadium"]?.object,let capacity=stadium["capacity"]?.integer,capacity>=1,Int(exactly:capacity) != nil,capacity<=Int64(Int.max-20_000),(stadium["project"] == nil || stadium["project"] == .null),let cash=world.state["economy"]?["cash_minor_units"]?.integer,cash>=85_000{result.insert("requestStadium")}
+                if let stadium=livingView["stadium"]?.object,let capacity=stadium["capacity"]?.integer,capacity>=1,Int(exactly:capacity) != nil,capacity<=Int64(Int.max-20_000),(stadium["project"] == nil || stadium["project"] == .null),let cash=finance?["cash_minor_units"]?.integer,cash>=85_000{result.insert("requestStadium")}
             }
             if !bridge,let search=world.state["living"]?["job_search"]?.object {
                 let offer=search["offer"]?.object,pendingApproach=(search["approaches"]?.array ?? []).contains(where:{$0["status"] == .string("pending")})
@@ -320,7 +320,8 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
             let accept=try LocalBackendFrontendRequest.boolean(d["accept"])
             return .living(.respondApproach(idOrClubName:id,accept:accept))
         case "requestLocalStadium":
-            guard let raw=d["capacity"]?.integer,let target=Int(exactly:raw),let currentRaw=record.world.state["living"]?["stadium"]?["capacity"]?.integer,let current=Int(exactly:currentRaw),target>current,current<=Int.max-20_000,target<=current+20_000 else{throw LocalBackendFrontendFailure.unsupportedProgression}
+            let livingView=try LocalPublicViews.living(world:record.world,catalogue:catalogue)
+            guard let raw=d["capacity"]?.integer,let target=Int(exactly:raw),let currentRaw=livingView["stadium"]?["capacity"]?.integer,let current=Int(exactly:currentRaw),target>current,current<=Int.max-20_000,target<=current+20_000 else{throw LocalBackendFrontendFailure.unsupportedProgression}
             return .living(.requestStadium(capacity:target))
         case "setLocalLiveFormation","makeLocalLiveSubstitution":
             guard let match=state.match,match.outcome.value["season_advanced"] == .bool(false),state.weekly == nil,let fixtureRaw=d["fixtureIndex"]?.integer,match.outcome.value["report_identity"]?["fixture_index"] == .integer(fixtureRaw),let fixture=Int(exactly:fixtureRaw),let minuteRaw=d["minute"]?.integer,let minute=Int(exactly:minuteRaw),let formation=d["formation"]?.string,let rows=d["lineup"]?.array,let tacticsRaw=d["tactics"]?.object else{throw LocalBackendFrontendFailure.unsupportedProgression}
