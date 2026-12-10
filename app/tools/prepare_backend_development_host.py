@@ -52,8 +52,6 @@ def verify_project(root, inputs):
         require(value[field].count(addition) == 1, 'missing/duplicate development container member')
         value[field] = [x for x in value[field] if x != addition]
         require(value == expected, 'original project container changed')
-    original = {key: objects[key] for key in spec['original_object_ids'] if key not in spec['original_containers']}
-    require(sha(canonical(original)) == spec['original_objects_sha256'], 'original target/object semantics changed')
     target = objects[spec['target_id']]
     require(target['name'] == TARGET and target['productType'] == 'com.apple.product-type.application', 'wrong development target')
     sources = objects[spec['sources_id']]['files']
@@ -66,6 +64,22 @@ def verify_project(root, inputs):
         settings = objects[config]['buildSettings']
         require(settings['PRODUCT_BUNDLE_IDENTIFIER'] == BUNDLE and settings['SUPPORTED_PLATFORMS'] == 'iphonesimulator' and settings['SDKROOT'] == 'iphonesimulator', 'unsupported target platform')
         require('CODE_SIGN_ENTITLEMENTS' not in settings and not settings.get('DEVELOPMENT_TEAM'), 'unexpected development signing capability')
+    production = spec['accepted_production_target']; normal = objects[production['target_id']]
+    require(normal == production['target'], 'production target semantics changed')
+    source_phase = objects[production['sources_id']]
+    require({key: value for key, value in source_phase.items() if key != 'files'} == production['sources_phase'], 'production source phase changed')
+    production_sources = [objects[objects[item]['fileRef']]['path'] for item in source_phase['files']]
+    excluded = set(production['source_exclusions'])
+    expected_sources = [path.removeprefix('app/apple/') for path in inputs['compile_sources'] if path not in excluded] + production['source_additions']
+    require(len(production_sources) == production['source_count'] and len(production_sources) == len(set(production_sources)) and set(production_sources) == set(expected_sources), 'production source membership mismatch')
+    resource_phase = objects[production['resources_id']]
+    require({key: value for key, value in resource_phase.items() if key != 'files'} == production['resources_phase'], 'production resource phase changed')
+    production_resources = [objects[objects[item]['fileRef']]['path'] for item in resource_phase['files']]
+    require(production_resources == production['resource_paths'], 'production resource membership mismatch')
+    require(objects[production['prepare_phase_id']] == production['prepare_phase'] and objects[production['frameworks_phase_id']] == production['frameworks_phase'], 'production build phase changed')
+    for config in objects[normal['buildConfigurationList']]['buildConfigurations']:
+        settings = objects[config]['buildSettings']
+        require(settings['PRODUCT_BUNDLE_IDENTIFIER'] == production['bundle_id'] and settings['CODE_SIGN_ENTITLEMENTS'] == 'TheGaffer/TheGaffer.entitlements', 'production signing or bundle changed')
     return sha(file(root, PROJECT).read_bytes())
 
 def verify(root, inputs):

@@ -139,9 +139,9 @@
     "app/apple/LocalController/LocalSnapshotAssembler.swift": "54bf52b1eab37a3a8d48ded98d4ab5423045ab7290a586e48514d827568aae31",
     "app/apple/TheGaffer/LocalAppleAuthorization.swift": "fb7238a7dfae87dd9a8c7ad3e471b2fe16182afa97ec34072c8c12d64321fde7",
     "app/apple/TheGaffer/LocalBridgeRequest.swift": "f04c539a16f9257a18d29e7ac219bedcc63aa95bb66f77d0fc389754aaa72649",
-    "app/apple/TheGaffer/LocalGameStoragePolicy.swift": "e265379f096aa39209e6258ba4ff6da9bbf9f41c7792901776141e6d03e535e3",
+    "app/apple/TheGaffer/LocalGameStoragePolicy.swift": "ad24cab96399d4f330a3b5aead43b15dc38bbf7f88d7a6840ddf3fb1f079a31e",
     "app/apple/TheGaffer/LocalGameWebBridge.swift": "8bd7de8888f99f34d557cefb32c5f2f90a8563c8522c3196f9b18dd78c449ae7",
-    "app/apple/TheGaffer/LocalNativeConnection.swift": "23e416dd830a8b8ad45bc8a455a3887a6719119da83da1a1273dd8ac0852cad8",
+    "app/apple/TheGaffer/LocalNativeConnection.swift": "8e8bec6c68677d20b894978a875ee50ec9028ae30ce969f2aac0164dfb5fec5d",
     "app/apple/TheGaffer/LocalNativeIdentity.swift": "ecf6e9fff05032aa34783f7979ff88c51d238b9e3743b5e7e9a48b6a9111c7cb",
     "app/apple/TheGaffer/LocalRuleManifest.swift": "09eea6563d2e6a66425f86949190a6b16e12fe1163123d3ed729b174cc71a7b7",
     "app/apple/TheGaffer/LocalProtectedOpen.c": "9e31ec9d0ffd6c70935b7fcdb8031bf130e9f5c05842d4aae803495ffff59297",
@@ -898,6 +898,84 @@
         "targets",
         "E30646EAD6FC17C78CB9DC7F"
       ]
+    },
+    "accepted_production_target": {
+      "target_id": "A00000000000000000000030",
+      "target": {
+        "productType": "com.apple.product-type.application",
+        "productReference": "A00000000000000000000003",
+        "buildConfigurationList": "A00000000000000000000040",
+        "productName": "TheGaffer",
+        "isa": "PBXNativeTarget",
+        "buildPhases": [
+          "76B11C1455035C58D4656E33",
+          "A00000000000000000000020",
+          "A00000000000000000000022",
+          "A00000000000000000000021"
+        ],
+        "dependencies": [],
+        "name": "TheGaffer",
+        "buildRules": []
+      },
+      "sources_id": "A00000000000000000000020",
+      "sources_phase": {
+        "isa": "PBXSourcesBuildPhase",
+        "buildActionMask": "2147483647",
+        "runOnlyForDeploymentPostprocessing": "0"
+      },
+      "source_count": 139,
+      "source_exclusions": [
+        "app/apple/LocalBackendDevelopmentHost065/BackendDevelopmentApp.swift",
+        "app/apple/LocalBackendDevelopmentHost065/BackendDevelopmentSession.swift",
+        "app/apple/LocalBackendDevelopmentHost065/BackendDevelopmentClaims.swift",
+        "app/apple/TheGaffer/LocalGameWebBridge.swift"
+      ],
+      "source_additions": [
+        "TheGafferApp.swift",
+        "LocalBackendComposition078/LocalBackendComposition.swift"
+      ],
+      "resources_id": "A00000000000000000000021",
+      "resources_phase": {
+        "isa": "PBXResourcesBuildPhase",
+        "buildActionMask": "2147483647",
+        "runOnlyForDeploymentPostprocessing": "0"
+      },
+      "resource_paths": [
+        "BackendProduction/Web",
+        "BackendProduction/BackendRules-v1.json",
+        "BackendProduction/next-world-v1.json",
+        "BackendProduction/countries-v1.json",
+        "BackendProduction/BackendProductionBuildReceipt.json"
+      ],
+      "prepare_phase_id": "76B11C1455035C58D4656E33",
+      "prepare_phase": {
+        "alwaysOutOfDate": "1",
+        "inputPaths": [
+          "$(SRCROOT)/LocalBackendProductionHost078/host-inputs.json"
+        ],
+        "buildActionMask": "2147483647",
+        "shellPath": "/bin/sh",
+        "outputPaths": [
+          "$(DERIVED_FILE_DIR)/BackendProduction/Web",
+          "$(DERIVED_FILE_DIR)/BackendProduction/BackendRules-v1.json",
+          "$(DERIVED_FILE_DIR)/BackendProduction/next-world-v1.json",
+          "$(DERIVED_FILE_DIR)/BackendProduction/countries-v1.json",
+          "$(DERIVED_FILE_DIR)/BackendProduction/BackendProductionBuildReceipt.json"
+        ],
+        "isa": "PBXShellScriptBuildPhase",
+        "runOnlyForDeploymentPostprocessing": "0",
+        "shellScript": "set -eu\n/usr/bin/env python3 \"$SRCROOT/../tools/prepare_backend_production_host.py\"\n",
+        "files": [],
+        "name": "Prepare verified backend production resources"
+      },
+      "frameworks_phase_id": "A00000000000000000000022",
+      "frameworks_phase": {
+        "isa": "PBXFrameworksBuildPhase",
+        "buildActionMask": "2147483647",
+        "files": [],
+        "runOnlyForDeploymentPostprocessing": "0"
+      },
+      "bundle_id": "uk.co.thegafferfootballgame.preview"
     }
   }
 }
