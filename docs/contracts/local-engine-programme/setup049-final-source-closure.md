@@ -1,0 +1,3 @@
+# Setup049 source closure
+
+SOURCE APPROVED finalf20ae49bef6dc40d6e4d8de161f91023fd8be412c4509f1fc9db6fc169a0150a. Exact2/630 independently rehashed. Actual projection keeps countries fulljsonValue/order, explicit source Euro/Premier/Championship/LeagueOne/LeagueTwo order, original club names/positions, first11 actual maximum_ability integer mean and rankindex+1 through existing reputation primitive. No factory clamp/admin/display override or new transport/account/world side effect. Typed checked sum/rank adapter avoids traps without inventing normal rule values. Source commit can proceed now; no compiler/tests/PHP/storage/engine execution. Identity refresh must include this accepted new Swift file.

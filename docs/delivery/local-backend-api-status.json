@@ -1,6 +1,6 @@
 {
   "status": "Bounded backend/API progress snapshot, not full-game completion score",
-  "baseline_main": "66f6c6aa47c4e653daad71456c572951107b1857",
+  "baseline_main": "2477baf30884f35ca801711078c211c5c6b5a38b",
   "priority": [
     "Complete backend production implementation and commit cohesive batches",
     "Then port native behavioral test sources",
@@ -440,6 +440,16 @@
       "tests_ported": false,
       "tests_executed": false,
       "PHP_equivalence_measured": false
+    },
+    {
+      "id": "careerSetup049",
+      "production_commit": "2477baf30884f35ca801711078c211c5c6b5a38b",
+      "production_written": true,
+      "source_reviewed": true,
+      "compile_checked": false,
+      "tests_ported": false,
+      "tests_executed": false,
+      "PHP_equivalence_measured": false
     }
   ],
   "limits": [
@@ -448,22 +458,22 @@
     "Full lower-level families, CPU/season orchestration, copied migration, durability/protection/device and final frontend acceptance remain open."
   ],
   "updated_utc": "2026-12-09T22:20:31.851378+00:00",
-  "current_execution": "Live alias048 is source-reviewed and committed at `8da5ac2`; the general API now carries exact engine-name order and036 derives it only from authenticated reopened input. Identity047 is source/artifact-reviewed and committed at `66f6c6a`; actual generator and nonmutating check passed on the same accepted046+048 checkout. The declared preimage is123 production inputs/119Swift plus two resources, payload `c4e348d59e00198f8acbcd3c94c48084c72ee631f2cd931d6efdd0a341aa1b99`. This is declared-source identity, not runtime binary attestation or selected-app adoption. Neither048 nor047 has Swift compilation, unit or gameplay execution attributed to its current bytes. No stateful storage, Keychain, profile or app action occurred. The bounded family inventory identifies no other concrete missing core new-native gameplay family; this is not an exhaustive100% audit. Legacy V1 continuation/conversion and full deletion of retained archived generations remain policy-and-code open. No ALL-backend-complete or native test-source/execution phase is declared until that supported-scope decision is explicit. PHP comparison remains held for explicit user approval after backend OR frontend.",
+  "current_execution": "The bounded read-only route/API audit found and corrected a real omission: CareerSetupController countries/league/source-club/initial-reputation computation. Setup049 is source-reviewed and committed at `2477baf`; its bytes remain uncompiled/unexecuted. The through048120-file production-only typecheck passed with empty diagnostics, using119 declared Swift inputs plus generated identity; this excludes049 and is not a test, link or runtime result. The product decision in `3cc4e87` RESOLVES the older question: implement legacyV1 continuation under the new engine, retain original archives and block full deletion while archives remain. Archived-generation erasure is deliberately outside the first scope. Continuation CODE remains open and its bounded protocol is actively being designed; no current-save migration is authorized. Final identity refresh is held until accepted049 AND continuation source. Test-source porting/execution and PHP comparison remain held under the current policies.",
   "sqliteS3_preparation": {
     "state": "COPIED_IMPORT044_SOURCE_COMMITTED_UNEXECUTED",
     "scope": "Copied temporary roots/data only; live authority/adoption unavailable",
     "historical_design": "Original S3 read-only design preserved; source044 is its bounded implemented successor"
   },
   "next_leaf_preparation": {
-    "state": "SETUP049_SOURCE_ACTIVE_LEGACY_CONTINUATION_PROTOCOL_ACTIVE",
+    "state": "CHOSEN_LEGACY_CONTINUATION_PROTOCOL_ACTIVE",
     "all_backend_complete": false,
     "test_phase_started": false,
-    "open_source": [
-      "setup projection049",
-      "chosen V1 continuation protocol"
+    "source_open": [
+      "legacyV1 continuation under newSwift",
+      "final coherent identity refresh"
     ],
     "archive_full_erasure": "deliberately out of first scope",
-    "live_activation": "not authorized"
+    "actual_migration": "not authorized"
   },
   "acceptance_policy": {
     "current": "Architect-reviewed implementation plus meaningful Swift unit tests and independent unit QA; source equivalence provisional for delivery",
@@ -530,5 +540,15 @@
     "production_protocol": "Architect source design active",
     "setup049": "source authoring active",
     "tests": "held"
+  },
+  "cumulative_typecheck_through048": {
+    "main": "2d82225fd8a9d9768991a35d418aed2f8246c4c8",
+    "declaredSwift": 119,
+    "generatedIdentityExtra": 1,
+    "ASTfiles": 120,
+    "exit": 0,
+    "stderr_bytes": 0,
+    "includes049": false,
+    "unit_tests_executed": false
   }
 }

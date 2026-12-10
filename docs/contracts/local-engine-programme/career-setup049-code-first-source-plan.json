@@ -1,0 +1,35 @@
+{
+  "status": "IMPLEMENTATION_ONLY_EXACT2_GO_AFTER_FRESH_DM_OWNER_FREEZE",
+  "source_base": "2d82225fd8a9d9768991a35d418aed2f8246c4c8",
+  "scope_count": 2,
+  "new_paths": [
+    "app/apple/LocalCareerSetup049/LocalCareerSetup.swift",
+    "app/apple/LocalCareerSetup049/README.md"
+  ],
+  "existing_edits": [],
+  "php_revision": "3bb0dc5576841afe3cd68cf4910514b552dc1c67",
+  "php_pins": {
+    "web/backend/app/Http/Controllers/Api/V1/CareerSetupController.php": "072bfeec35a56b588f99263afb696a1fe3f28b9d2acaaab0aac82166825c3631",
+    "web/backend/app/Domain/Football/ClubReputation.php": "6ffbd40e0f402f6a4220dcf8404b2d22fa7cc773621e192b4c4c8dc8e9d2057c",
+    "web/backend/app/Domain/Football/CountryCatalog.php": "beae980ec160ce749da61fa4e09d79807c09189c013f4857996d8357250b9af5"
+  },
+  "native_readonly_pins": {
+    "app/apple/LocalGameEngine/GameDataBundle.swift": "93d2f47bf8b682c4f948bd4804d5e080b2c18fde5e9403cecc77a5a236c8c3b3",
+    "app/apple/LocalGameEngine/LocalCountryCatalogue.swift": "181190ff7d64d26d2dc53c1b4638060829da6f0eba9c5d2d2d59c446680baa0f",
+    "app/apple/LocalGameEngine/LocalWorldClubRules.swift": "a6d0ddc1b39ba204fd29aa2eaa464396aa8520de3585813e85e8e30ca71dad1a",
+    "app/apple/LocalController/LocalSnapshotAssembler.swift": "54bf52b1eab37a3a8d48ded98d4ab5423045ab7290a586e48514d827568aae31"
+  },
+  "resources": {
+    "app/apple/LocalGameEngine/Resources/next-world-v1.json": {
+      "sha256": "81366671db5ccd260d14199fa7c6d43fb89684a9573900e505b35d3b7dc2297d",
+      "bytes": 1287434
+    },
+    "app/apple/LocalGameEngine/Resources/countries-v1.json": {
+      "sha256": "4ef4425fdc1ffe09860135f4ffc0eb0a3cb9e51c684ae8a65be1d585cf644ad2",
+      "bytes": 13634
+    }
+  },
+  "public_interface": "LocalCareerSetup.project(bundle:GameDataBundle,catalogue:LocalCountryCatalogue) throws -> LocalJSONValue",
+  "identity_refresh_required_after_accepted_source": true,
+  "tests_PHP_engine_storage_profile_execution_authorized": false
+}

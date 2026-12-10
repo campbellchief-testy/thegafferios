@@ -1,0 +1,318 @@
+{
+  "native_commit": "2d82225fd8a9d9768991a35d418aed2f8246c4c8",
+  "php_revision": "3bb0dc5576841afe3cd68cf4910514b552dc1c67",
+  "php_public_api_anchors": {
+    "web/backend/app/Application/Careers/CareerService.php": [
+      {
+        "method": "create",
+        "line": 24
+      },
+      {
+        "method": "manualSave",
+        "line": 39
+      },
+      {
+        "method": "loadReceipt",
+        "line": 71
+      },
+      {
+        "method": "consumeLoad",
+        "line": 110
+      }
+    ],
+    "web/backend/app/Application/Careers/ClubDecisionConflict.php": [],
+    "web/backend/app/Application/Careers/ClubDecisionReceiptService.php": [
+      {
+        "method": "key",
+        "line": 17
+      },
+      {
+        "method": "row",
+        "line": 22
+      },
+      {
+        "method": "show",
+        "line": 27
+      },
+      {
+        "method": "source",
+        "line": 40
+      },
+      {
+        "method": "context",
+        "line": 54
+      },
+      {
+        "method": "metadata",
+        "line": 69
+      },
+      {
+        "method": "completed",
+        "line": 76
+      }
+    ],
+    "web/backend/app/Application/Careers/ClubDecisionService.php": [
+      {
+        "method": "decide",
+        "line": 19
+      }
+    ],
+    "web/backend/app/Application/Careers/CompleteSeasonService.php": [
+      {
+        "method": "complete",
+        "line": 17
+      }
+    ],
+    "web/backend/app/Application/Careers/EconomyService.php": [
+      {
+        "method": "view",
+        "line": 49
+      },
+      {
+        "method": "processWeeklyTick",
+        "line": 60
+      },
+      {
+        "method": "command",
+        "line": 93
+      },
+      {
+        "method": "applyContractDecision",
+        "line": 162
+      },
+      {
+        "method": "applyOfferReview",
+        "line": 994
+      }
+    ],
+    "web/backend/app/Application/Careers/FirstLeagueAdmission.php": [
+      {
+        "method": "state",
+        "line": 17
+      },
+      {
+        "method": "original",
+        "line": 33
+      }
+    ],
+    "web/backend/app/Application/Careers/LiveMatchManagementService.php": [
+      {
+        "method": "update",
+        "line": 25
+      }
+    ],
+    "web/backend/app/Application/Careers/LivingCareerService.php": [
+      {
+        "method": "view",
+        "line": 22
+      },
+      {
+        "method": "command",
+        "line": 33
+      }
+    ],
+    "web/backend/app/Application/Careers/MatchOperationConflict.php": [],
+    "web/backend/app/Application/Careers/MatchReceiptService.php": [
+      {
+        "method": "key",
+        "line": 19
+      },
+      {
+        "method": "row",
+        "line": 24
+      },
+      {
+        "method": "metadata",
+        "line": 29
+      },
+      {
+        "method": "show",
+        "line": 41
+      },
+      {
+        "method": "completed",
+        "line": 55
+      }
+    ],
+    "web/backend/app/Application/Careers/MatchSummaryService.php": [
+      {
+        "method": "show",
+        "line": 16
+      }
+    ],
+    "web/backend/app/Application/Careers/NextFriendlyAdmission.php": [
+      {
+        "method": "state",
+        "line": 18
+      },
+      {
+        "method": "fourthState",
+        "line": 55
+      },
+      {
+        "method": "fourthSnapshot",
+        "line": 61
+      }
+    ],
+    "web/backend/app/Application/Careers/OfferReviewConflict.php": [],
+    "web/backend/app/Application/Careers/OfferReviewReceiptService.php": [
+      {
+        "method": "key",
+        "line": 17
+      },
+      {
+        "method": "row",
+        "line": 22
+      },
+      {
+        "method": "show",
+        "line": 27
+      },
+      {
+        "method": "state",
+        "line": 38
+      },
+      {
+        "method": "beforeRow",
+        "line": 46
+      },
+      {
+        "method": "financial",
+        "line": 57
+      },
+      {
+        "method": "metadata",
+        "line": 107
+      },
+      {
+        "method": "completed",
+        "line": 114
+      }
+    ],
+    "web/backend/app/Application/Careers/OfferReviewService.php": [
+      {
+        "method": "review",
+        "line": 18
+      }
+    ],
+    "web/backend/app/Application/Careers/PlayMatchService.php": [
+      {
+        "method": "play",
+        "line": 51
+      }
+    ],
+    "web/backend/app/Application/Careers/SnapshotService.php": [
+      {
+        "method": "commit",
+        "line": 20
+      },
+      {
+        "method": "load",
+        "line": 90
+      }
+    ],
+    "web/backend/app/Application/Careers/WeeklyAccountsConflict.php": [],
+    "web/backend/app/Application/Careers/WeeklyAccountsReceiptService.php": [
+      {
+        "method": "key",
+        "line": 21
+      },
+      {
+        "method": "row",
+        "line": 26
+      },
+      {
+        "method": "show",
+        "line": 31
+      },
+      {
+        "method": "source",
+        "line": 44
+      },
+      {
+        "method": "state",
+        "line": 63
+      },
+      {
+        "method": "assertIntervalWorld",
+        "line": 77
+      },
+      {
+        "method": "metadata",
+        "line": 94
+      },
+      {
+        "method": "completed",
+        "line": 101
+      },
+      {
+        "method": "effect",
+        "line": 138
+      }
+    ],
+    "web/backend/app/Application/Careers/WeeklyAccountsService.php": [
+      {
+        "method": "settle",
+        "line": 17
+      }
+    ]
+  },
+  "php_source_hashes": {
+    "web/backend/app/Application/Careers/CareerService.php": "08ef418bc9f23ebc267c3c7243610b22754a8e6f866343c45994b8dbc982a5bb",
+    "web/backend/app/Application/Careers/ClubDecisionConflict.php": "4e78c7542700b2c809f188c39bbf264a1a915628a15433938e98e8baac69dedd",
+    "web/backend/app/Application/Careers/ClubDecisionReceiptService.php": "b879c569592b2aa770079f31f0107d000a4bc926fe8d472608a556016797a7ff",
+    "web/backend/app/Application/Careers/ClubDecisionService.php": "243d3808fad9623103f1e6f7372cb44b0c531743f3af1f1d8a868ec5caa34b1a",
+    "web/backend/app/Application/Careers/CompleteSeasonService.php": "ea7a5000f3f26bc807a9dc70c0657e49d1aaf1fa39abc4f1a02b3f9f06380d2f",
+    "web/backend/app/Application/Careers/EconomyService.php": "f78b9a7eaf3d30ecd9d728e7e240805a6ad7ff765f114a2771df711695e541a9",
+    "web/backend/app/Application/Careers/FirstLeagueAdmission.php": "6467292fdcf7e35163ac5bb8631ec221378e18dae359febf74d6a890c97da869",
+    "web/backend/app/Application/Careers/LiveMatchManagementService.php": "45ee5abd6560d340b27761cdcd75cef79b4a7da73a6479efa1ae725c18e48832",
+    "web/backend/app/Application/Careers/LivingCareerService.php": "1b3085615b2fd9b254b0f6c973fc1a4bb43948fdf1b6a47fb9679f088649580a",
+    "web/backend/app/Application/Careers/MatchOperationConflict.php": "2ce4204ab17a9121ad23009820460cf10e96a82d95c28c8496d118a62268f5f2",
+    "web/backend/app/Application/Careers/MatchReceiptService.php": "bb2e030c219b6183b39ab05b3731343ef00c95264de9e53ee51b04072cba1771",
+    "web/backend/app/Application/Careers/MatchSummaryService.php": "8ad6bd8d7a6ab7d5b7febcea0b36233b3858c83df8c22119d908b6e8496d54c9",
+    "web/backend/app/Application/Careers/NextFriendlyAdmission.php": "d46fd4bcae58be66b6764bab979902efc25fa0c56a52142a3ba7355f3649c59d",
+    "web/backend/app/Application/Careers/OfferReviewConflict.php": "305b316bbbba7eb20f26ce96e350e5c0c396e3873786dd7fc1f9e27bc6f3ad92",
+    "web/backend/app/Application/Careers/OfferReviewReceiptService.php": "63d3d9af1f3ced3626a45722f875c101a21b6902c6495ede0656875442c71b9e",
+    "web/backend/app/Application/Careers/OfferReviewService.php": "a0d07bc7eb9f624b883bf3e8a9ff388f64f37805039cf04a454d0c9ee912550a",
+    "web/backend/app/Application/Careers/PlayMatchService.php": "b064866477ec315bfcefd90a79d5d4a8e75a584b5bbe809166e8d8bd3501ccd3",
+    "web/backend/app/Application/Careers/SnapshotService.php": "2ba36f22f369ec5e55b3fde86a73a0d95544dae643446698567bf01cae2b7c8c",
+    "web/backend/app/Application/Careers/WeeklyAccountsConflict.php": "fc13514969a0293818bed4a6b654c66ee4ce0891e0a7d54c4d82b1c2b6919556",
+    "web/backend/app/Application/Careers/WeeklyAccountsReceiptService.php": "6fb1d239988c19dc34398c64a1766c42af07bd5b58d37344155b9003ea209c24",
+    "web/backend/app/Application/Careers/WeeklyAccountsService.php": "ccaafe624a296d0ac29bc71bc7840d31bf5b90178a4a462468c4e945b26d7848"
+  },
+  "native_source_pins": {
+    "app/apple/LocalBackendAuthority036/LocalBackendAuthority.swift": "43caff9a76231099bb5bbcbe806b60c66b441119785a651d2d1e10e41c38b835",
+    "app/apple/LocalBackendAuthority036/LocalBackendComputation.swift": "ee4125b21259da41fd9a8d99c9e729fc4291b64902cbb21ce57b9a8bbd794289",
+    "app/apple/LocalBackendAuthority036/LocalOwnedMatchSummary.swift": "4849df83b4fb152f4fe0c175f58391eb3d04a732858c62f0f490084fd57dbfd5",
+    "app/apple/LocalBackendProgression038/LocalBackendProgressionAdmission.swift": "197b5758811d756deb325bedd7375214cc52af107b3c43f48ee7946ddfec91a3",
+    "app/apple/LocalCareerDeletion042/LocalCareerDeletion.swift": "32bede74419cadddd0fe6ba19c41c90a2473d70f457a0cf3788fa7eb50d62a71",
+    "app/apple/LocalCareerDeletion042/LocalCareerDeletionAuthority.swift": "ed1c85a2105320fb86e9cf5292209331258f42f2c1311d2bcdc30530a0a785ab",
+    "app/apple/LocalEconomyCommands029/LocalEconomyCommandSupport.swift": "66469783734cff4db532b748da89e0a24b2548f09c71f329f848a1879454e901",
+    "app/apple/LocalEconomyCommands029/LocalEconomyCommands.swift": "276a94e139b21c1e271f311ce4614f1fad865b4dd9f3572c196d95bc4dd9fdec",
+    "app/apple/LocalIntervalAccounts035/LocalClubDecisionComputation.swift": "9a483be237ff53ae08b35234ada47a072d244bc97c269aa59d4ca7e164aefb25",
+    "app/apple/LocalIntervalAccounts035/LocalIntervalEffectSupport.swift": "ed23f7291b9f546cef1f0e9e472be9aca9b5a34d9678704980a12c25b849d92b",
+    "app/apple/LocalIntervalAccounts035/LocalWeeklyIntervalComputation.swift": "e2522d3e41ab1194c284cd2f00b9a668186d27adb2effda214186859b6a75fb8",
+    "app/apple/LocalLiveMatchManagement034/LocalLiveMatchManagement.swift": "081a65caabc0745b9acbe6abb4b6fce64904b8c3cc68511e97ad6b10211e6c17",
+    "app/apple/LocalLiveMatchManagement034/LocalLiveMatchManagementSupport.swift": "0c2498073211c925ed42c888ae0ce7847257f8353a2ea6b7ae2c32a3aa89b0d7",
+    "app/apple/LocalLivingAnnual030/LocalLivingAnnualLifecycle.swift": "a63acd2108bec61b326115845dffe3aaa1ac6fe55882448eca99cb88b6556284",
+    "app/apple/LocalLivingAnnual030/LocalLivingAnnualSupport.swift": "b6c5553851f93ae5cba4122e63994716111b91efee938f2e60a2dbf93c5a4a5d",
+    "app/apple/LocalLivingCommands031/LocalLivingCommandSupport.swift": "fcd7cafa68dc03e43c6b2e8a24576075af05082b1c7697a529ea7c5bdbf84a76",
+    "app/apple/LocalLivingCommands031/LocalLivingCommands.swift": "4af43b62d520c13837aecff7e39d08c9be626c0faa3ea9090762776cd5a0c603",
+    "app/apple/LocalLivingCommands031/LocalLivingJobChanges.swift": "8af0a123f6b16f31515da67b30e6b88f017f3843b945f06761d9b4e0491590ba",
+    "app/apple/LocalMatchComputation032/LocalCompleteSeasonComputation.swift": "c03b1f32724fab7ed5264ee8c7a15525708a457aadfe2e78f926e46d017f7ce2",
+    "app/apple/LocalMatchComputation032/LocalManagedMatchComputation.swift": "55776968c2ac0956a4e26e2899fd8b02bb83c05344460799faa82e6420eff366",
+    "app/apple/LocalMatchComputation032/LocalManagedMatchSupport.swift": "123db2f010ae493c3f2baf804440a7dd8f4e0b65ad32dddc1f6f924314a53f91",
+    "app/apple/LocalNamedManualSaves039/LocalNamedManualSaves.swift": "a5b568212259ffbd8a5e1d3b52e62afcdd9f9509880263bdc1017e0b78f1616d",
+    "app/apple/LocalPreparedFootballReads040/LocalPreparedFootballReads.swift": "bea1f021df4c3a2eeb736796f9b410a1713914111d001f7c5326484cfe6bd4ff",
+    "app/apple/LocalSQLiteActivation046/LocalSQLiteActivationFiles.swift": "5473b44ba7129e48fb7942794924799ef2158a9c970847afd2aeb966b2bd4add",
+    "app/apple/LocalSQLiteActivation046/LocalSQLiteOriginActivation.swift": "396eac3b7558ba56ed31ad9c08ae2ba7176da24abeee8a5a2a1c310d95b1db11",
+    "app/apple/LocalSQLiteOrigin045/LocalNativeStoreDispatcher.swift": "e5b66a01212bffb640aeadf6c810cd59d08a0194074317e038eb408ce5e11986",
+    "app/apple/LocalSQLiteOrigin045/LocalSQLiteOrigin.swift": "295efd339cde5e3d24b08c110ead77cf45ebdfea35ea3038038cff41e0b80a58",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteGameStore.swift": "a690a1c5d38b659f71205d266193d34364deb4a64c9912304ce9d73e73bdc156",
+    "app/apple/LocalSeasonRuntime028/LocalClubSeasonRecords.swift": "10a52c3d353b6feef440df286a3c81a5b0f0433ed00b4ad6c7c8db99c36999d6",
+    "app/apple/LocalSeasonRuntime028/LocalSeasonRuntime.swift": "76fc351def14ac310cffe6f4ea978a76c28235adbd335a3271e7529fde322e46"
+  },
+  "inspection_only": true,
+  "execution": false,
+  "finding": "No additional concrete overlooked core computation family confirmed in bounded current career-application/public-route inspection; legacy policy/code gaps remain separately open."
+}

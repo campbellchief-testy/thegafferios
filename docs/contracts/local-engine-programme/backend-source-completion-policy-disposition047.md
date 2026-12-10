@@ -1,37 +1,23 @@
-# Backend source completion — accepted046/048 boundary
+# Backend source completion — product scope resolved; continuation code open
 
-## Evidence and supported source closure
+The product-owner question in the earlier version is **SUPERSEDED AND RESOLVED** by decision commit `3cc4e8747ef449c8d2dee6535f7aefcd3f07ea39`. See [the explicit decision](legacy-continuation-retained-archives-decision.md). Do not ask it again or substitute read-only legacy support.
 
-Accepted main8da5ac22d807c8e9cc449dad6b9dd8c5c44ed044 includes046 dormant activation and048 explicit alias order. The earlier disposition cf207d40 is archived unchanged as superseded history.047 actual identity generation is active separately; its generated result is not presumed here. No new compiler, unit, PHP, engine, profile, Keychain, claim, pointer, import or deletion action was performed for this update.
+## Current supported scope
 
-The existing backend-post041-family-source-closure mapping, subsequent accepted source packets and actual public interfaces account for the mapped core offline game families: factory/resources/determinism; selection/compatibility/match kernels; domestic/European/CPU scheduling; managed match and distinct complete-season routes; annual lifecycle/season movement/club records; economy/transfer/contract commands; living/academy/job commands; board/narrative/AI/development; calendar/selection response; live match management; interval/club decisions; prepared football/living/economy read projections; owned immutable publication/replay/summary/progression; account creation/credits/paid load; named saves and native career deletion. No additional concrete missing core gameplay family is established by that bounded mapping. This is source inventory evidence, not a new exhaustive audit or100% correctness/equivalence assertion.
+Implement old V1 career continuation under the new Swift engine, preserving progress, exact original evidence/archives and unchanged grant/credit/debit economics. This continuation CODE is still open; Architect is defining the bounded new-descendant protocol before its source owner is activated. Old evidence must not be silently restamped, replayed or reset. Pending commands and uncertain outcomes need explicit original recovery and ancestry handling.
 
-048 closes the known supported raw alias-order gap: the general live update carries explicit order and returns it; incoming assignment precedes outgoing unset; list shape follows actual order; the owned computation derives order only from authenticated canonical-reopened input. The old no-order convenience remains intentionally narrower. This caveat no longer blocks the GENERAL supported source API.
+Retain original archives and BLOCK full deletion while archives remain. Full archived-generation erasure is deliberately outside the first supported scope. The retained-archive refusal is the selected behavior, not a missing erasure feature. No actual migration, import, deletion, claim, Keychain, database, profile or app action is authorized by source implementation.
 
-046 writes the safe dormant real-origin staging/resume and separate native birth protocols, including marker-before-existing-one500 and retained-original recovery. Its imported-career archive guard deliberately refuses a deletion promise it cannot fulfil. None of this activates a real existing profile, converts V1 gameplay or removes old archives.
+## Bounded inventory correction
 
-## Unsupported legacy modes requiring a policy before more code
+The earlier family mapping missed CareerSetupController's countries/leagues/clubs/initial-reputation READ computation. That is a concrete source omission, not frontend layout: factory output and old SnapshotAssembler options are not substitutes. Setup049 now implements the exact pure projection and is source-reviewed/committed at `2477baf30884f35ca801711078c211c5c6b5a38b`; no compiler or runtime result is attributed to its bytes. The prior no-gap verdict is expressly superseded by this correction. No exhaustive100% audit claim follows.
 
-**V1 continuation/conversion.** Imported legacy V1 worlds remain historical read-only evidence. New general authority does not mutate them or manufacture missing operation ancestry/current-rule provenance. If continued play is required, additional code must implement an expressly chosen transition: for example a NEW V2 continuation descended from preserved legacy evidence with defined rule-context adoption, owned receipts, pending-operation disposition and unchanged credit ledger. Replaying old commands under new rules or simply relabelling old records is not authorized. Maintaining a second complete legacy writer is also a real compatibility feature, not an automatic implication of copying bytes.
+046 dormant activation and048 explicit live alias ordering are source-committed.047 declared identity was generated/checked on accepted046+048; it predates049 and the forthcoming continuation source. A single final accepted-source refresh must follow both additions before identity adoption. The actual current120-file production-only Swift typecheck through048 passed with empty diagnostics; that is AST evidence, not unit, link, selected-target or functional validation.
 
-**Legacy archived-generation deletion.** Retained old source career files mean042 cannot truthfully report all generations removed for that career.046 returns needsArchivePolicy. If such deletion is required, additional source must implement the chosen archive-retention/export/removal contract and its crash-safe cleanup. Native-only V2 deletion is written. No refund/regrant or automatic old-file erasure may be inferred.
+## Remaining gates
 
-These two are POLICY-AND-CODE open, not merely untested. They sit outside currently authorized conversion/archive-removal behavior, but cannot be silently excluded from a user requirement for ALL old-and-new backend modes. Safe needsPolicy/needsArchivePolicy branches implement the refusal, not the requested continuation/removal feature.
+Production implementation remains first. Native unit-test source porting follows backend source completion; unit execution is still held. No automatic transition occurs while the chosen continuation source is missing. PHP expected-output comparison remains held until explicit product-owner approval after backend OR frontend, and never blocks frontend progression automatically.
 
-## Minimal product-owner decision
+Selected installed-target integration, actual migration timing, real device Keychain/protection/durability, frontend wiring and release remain separate adoption gates. Web HTTP/session/CSRF/custom authentication, Stripe billing/admin tooling and uncalled alternate simulators are outside offline football computation; Apple platform services remain separate.
 
-Ask one concrete supported-scope question before declaring source completion or starting the held test-source phase:
-
-> Should the first backend release support new native careers with imported old careers kept read-only (and deletion blocked while their archives remain), or must it also let old careers continue and be fully deleted?
-
-If the owner chooses **new-native plus read-only legacy**, record that explicit supported-mode boundary. The mapped source milestone can then close after the actual047 identity artifact, subject to normal honest source-review limitations; live adoption is still disabled. No extra conversion/deletion implementation should be invented.
-
-If the owner requires **legacy continuation/full deletion**, backend source completion remains open. First obtain the exact conversion rule-context/pending/credit semantics and archive retention/export/erase contract, then scope and write that source before moving to test-source work. The owner may choose continuation and archive deletion independently. Do not auto-pick destructive behavior or an unproven old-writer path.
-
-## Platform/adoption gates are separate
-
-Permission and timing for invoking dormant migration/native bootstrap on real profiles, installed selected-target integration/build identity, real Keychain/protection/durability device verification, old-version compatibility/rollout policy, frontend integration and release are platform/adoption gates. Written dormant source does not satisfy their execution evidence. These gates do not themselves identify another missing core PHP computation family; they must remain open without being conflated with the two unsupported legacy code modes.
-
-Laravel HTTP/session/CSRF/custom web authentication, Stripe/web billing, administrative SQL/data override tooling and server deployment are intentionally outside offline football computation. Apple sign-in/store services are separate platform work. Uncalled alternate PHP simulators do not require duplicate native engines.
-
-Current wording: **mapped new-native offline game backend production source is written; final identity refresh is in progress; legacy continuation and archived-generation deletion require an explicit scope/policy disposition and are not implemented.** Source-written, static-checked, test-source-ported, tests-executed and measured PHP-equivalence remain separate. No automatic switch to test-source work or PHP comparison follows this document; PHP comparison still needs explicit product-owner approval after the chosen backend OR frontend milestone.
+The original pre-decision disposition and its question are preserved as superseded history, not current instructions. Track source written, compile checked, tests ported, tests executed and measured PHP equivalence independently. Current milestone: mapped new-native computations plus setup are written; chosen legacy continuation CODE and final coherent identity refresh remain open. No ALL-backend-complete or test-phase declaration.
