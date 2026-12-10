@@ -18,10 +18,11 @@
     {
       "path": "MatchViewer.tsx",
       "sha256": "c738f97e9bf7f1264e90e684d0af64acddfa7dbaa6d87e0c8e988e34103aaffa",
-      "runtime_sha256": "ed5e09293d849502df61ef95fd0f8ba00a10f31d93cee0b83e7dc59aaf74cd19",
+      "runtime_sha256": "265d2241f508d992818120b9c33369a233fe1661604471dca4d664ddb69066a2",
       "status": "adapted",
       "adaptations": [
-        "LOCAL-PLAYBACK-UX014: both existing playback toggles change only shared playing and retain selected speed; mobile/desktop speed selectors change only speed and preserve paused/playing state; both toggle labels reflect playing alone. Report frames, timing rules, CSS/Retro children, domain/native actions and existing guarded completion remain unchanged."
+        "LOCAL-PLAYBACK-UX014: both existing playback toggles change only shared playing and retain selected speed; mobile/desktop speed selectors change only speed and preserve paused/playing state; both toggle labels reflect playing alone. Report frames, timing rules, CSS/Retro children, domain/native actions and existing guarded completion remain unchanged.",
+        "APPLE-PRESENTATION-077: consume the app-owned strict device-global presentation preferences for playback speed, camera, commentary filter, text-only mode, player style, audio and motion instead of module-local choices. Match report, timeline, frames, seed and live-management authority remain unchanged."
       ]
     },
     {
@@ -36,7 +37,7 @@
     {
       "path": "PlayerGame.tsx",
       "sha256": "c650687fed7d1d5e9c4933efabb0028c1a61dfd09a2ba6788ab4f02ed49d86d1",
-      "runtime_sha256": "d2b5e75f1e1b820b13abfd76faa322420f746fd14bf0bad138da447dd8511fa1",
+      "runtime_sha256": "676042e4f470c032b2873770623f9961c89f30b5a22e07f71224af76f6757232",
       "status": "adapted",
       "adaptations": [
         "Replace module-local fetch/CSRF/document.cookie with an injected request boundary and enforce read-only routing inside the actual component even for a raw provider.",
@@ -58,6 +59,7 @@
         "LOCAL-CONTROLLER010 actual-capture follow-up: native keepOffersOpen eligibility opens the real inbox from opening Office as well as required-choice continuation, without a write on navigation. Actual public club finances remains the existing Record model. Shared local adapter rejects requested-career reply mismatch before revisions/UI adoption; no create/resume/finish target is invented.",
         "LOCAL-CLIENT-UX013: derive waiting status text directly from existing localBusy for both current StatusLine instances; new-career form exposes aria-busy and generic PLEASE WAIT button label. No new action/state/timer/progress/acceptance claim or retry.",
         "LOCAL-SAVEROOM-UX015: explicit Save Room transition strips only the current fragment with same-document history.replaceState, preserving exact path/query/history state so its own hashchange cannot invalidate the free Library reply. One explicit generation increment and all existing mount/generation/hash/native-origin/revision fences remain. History exceptions preserve current view, show failure and issue no Library read or fallback.",
+        "APPLE-PRESENTATION-MANUAL-077: consume app-owned large-text/reduced-motion preferences and render a separate Apple manual adaptation over the unchanged captured manual. Gameplay actions, native authority, account identity and imported manual bytes remain unchanged.",
         "LOCAL-FRIENDLY012 R4: use one native-capability/actual next-fixture exact-pair target across Continue/Office/team/preview; original explicit kickoff chooses unchanged first-only action or separate bounded next action. Preserve real XI/report/weekly/choices/restart and every view/origin/revision guard. No scheduling, charge, implicit weekly/advice/ack, renderer/CSS or league activation."
       ]
     },
@@ -144,8 +146,11 @@
     {
       "path": "careerContinue.ts",
       "sha256": "51bcfed573aea794e21e920e477a95e0ca0652d980f170c256654f9bdb2ce781",
-      "runtime_sha256": "51bcfed573aea794e21e920e477a95e0ca0652d980f170c256654f9bdb2ce781",
-      "status": "unchanged"
+      "runtime_sha256": "7c01edf53d5e9a1a47a706cc629c405d76b3828fcaeaa9407eb52a88183ef7f5",
+      "status": "adapted",
+      "adaptations": [
+        "LOCAL-CONTINUE-076: classify the next career step using the closed native capability order for employment recovery, offers, routine decisions, contract talks, preseason, exact fixtures and ordinary career progression. No bulk season completion or generic backend route is added."
+      ]
     },
     {
       "path": "careerPresentation.ts",
@@ -412,7 +417,8 @@
     {
       "path": "careerContinue.test.ts",
       "source": "pinned web git object",
-      "sha256": "a294027045372ddeabbcd00272d4f8eb4eb7b52cc2cd16a6faf7f72817bafd0d"
+      "sha256": "a294027045372ddeabbcd00272d4f8eb4eb7b52cc2cd16a6faf7f72817bafd0d",
+      "runtime_sha256": "41f163e581c456b8a8e405cafcce9e3c76e6bc5ece4f3de7aa2f13f97daa5e25"
     },
     {
       "path": "goalCelebration.test.ts",

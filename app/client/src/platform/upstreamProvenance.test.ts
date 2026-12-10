@@ -19,7 +19,12 @@ describe("captured player-client provenance", () => {
       provenance.files
         .filter((file) => file.status === "adapted")
         .map((file) => file.path),
-    ).toEqual(["MatchViewer.tsx", "PlayerGame.css", "PlayerGame.tsx"]);
+    ).toEqual([
+      "MatchViewer.tsx",
+      "PlayerGame.css",
+      "PlayerGame.tsx",
+      "careerContinue.ts",
+    ]);
   });
 
   it("preserves source hashes and verifies every runtime file against its declared current bytes", () => {
@@ -35,10 +40,10 @@ describe("captured player-client provenance", () => {
     }
   });
 
-  it("keeps reused upstream regression files unchanged", () => {
+  it("verifies reused and explicitly adapted regression files", () => {
     for (const file of provenance.tests)
       expect(hash(readFileSync(runtimeFile(file.path))), file.path).toBe(
-        file.sha256,
+        "runtime_sha256" in file ? file.runtime_sha256 : file.sha256,
       );
   });
 
