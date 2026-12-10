@@ -20,5 +20,21 @@
   "PHP_comparison_authorized": false,
   "live_Keychain_profile_migration_adoption_authorized": false,
   "native_validation_scope": "one frozen native-only group at a time; in-memory or disposable temporary/data-only stores; stop first failure",
-  "source_coverage": "bounded baseline, remaining README branch/device gaps retained"
+  "source_coverage": "bounded baseline, remaining README branch/device gaps retained",
+  "completed_full_results": [
+    {
+      "suite": "054all",
+      "cases": 41,
+      "checks": 11988,
+      "exit": 0
+    },
+    {
+      "suite": "052all",
+      "cases": 41,
+      "checks": 160,
+      "exit": 0
+    }
+  ],
+  "054core_included_in_054all": true,
+  "055_status": "first test assertion failure retained; test-only alert correction committed b7d8cb4; corrected full result pending"
 }

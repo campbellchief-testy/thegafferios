@@ -1,0 +1,9 @@
+# Native backend validation058: completed primitive and domain suites
+
+The final frozen primitive054 suite passed 41 cases / 11,988 checks. The domain052 suite passed 41 cases / 160 checks. Both actual native compile/link/run commands exited 0 with empty stderr. The earlier primitive core run (12 cases / 153 checks) is included within the full 41 cases and is not an additional unique result.
+
+The primitive suite exercised native RNG/JSON/numeric/resource/factory controls, selection, compatibility/spatial match computations, report modes, aftermath, domestic and European helpers, and development behavior. The domain suite exercised economy/living basics, annual records, native friendly reports, interval/settled decisions, prepared views, live aliases and setup projections. Bundled worlds were inputs; no captured PHP expected-output loader or comparator ran. These runs used in-memory worlds and did not open an account database or use Keychain, claims, migration or profiles.
+
+The first command055 run stopped after five completed cases at a whole-calendar equality assertion following renewal. Actual source inspection showed that both PHP and Swift deliberately clear expired-contract alerts, materializing an empty list when absent. The test now compares every other calendar field exactly and separately asserts alert cleanup; original input and production code are unchanged. The one-test correction is committed as `b7d8cb4`. Original failed inputs/logs remain retained. Corrected full055 acceptance is pending and is not included in these completed results.
+
+These are actual bounded native unit results, not exhaustive backend correctness, performance, PHP equivalence, device protection or live adoption evidence. All remaining README branch and device/integration gaps stay open. PHP comparison still requires explicit product-owner approval.

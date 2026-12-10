@@ -1,0 +1,94 @@
+Native-only unit validation058
+
+054 primitives
+INPUT native factory from accepted resources; no PHP expected outputs
+CASE RNG explicit 16-bit constructor and first-step unit vectors
+CASE RNG equal bounds draw while invalid and overflow intervals do not
+CASE RNG reproducible Unicode named streams and independent value copies
+CASE numeric half-away ties negative zero and decimal precision
+CASE numeric canonical scalar uses explicit native syntax boundaries
+CASE JSON bool integer decimal and noncanonical map keys remain distinct
+CASE JSON duplicate trailing invalid bytes and bounded encoding reject exactly
+CASE JSON depth limit Unicode roundtrip and value envelope admission
+CASE bundle and country byte guards reject corrupt resources without mutation
+CASE factory same inputs reproduce complete native world and source identity
+CASE factory existing nonzero European and lower-league clubs keep actual identities
+CASE factory preserves interleaved fixture calendar and rejects nonplayable override inputs
+CASE selection gives legal distinct source XI and at most five bench players
+CASE lineup count formation duplicate and stale errors are exact
+CASE lineup injury registration reserve and ownership gates preserve input
+CASE human shortage throws but AI shortage appends real emergency profiles
+CASE formation tactics confidence and strength expose real support contracts
+CASE skill profiles retain partial overrides and distinguish real exceptional talent
+CASE international windows use actual competition rounds and missing active fixture is no-op
+CASE attempt resolver invalid attempts never award goals and overflow does not draw
+CASE goal assist excludes scorer and direct attempts do not draw an assist
+INPUT actual compatibility kernel; no expected score or trace
+CASE compatibility fixed seed determinism and internal score possession identity
+INPUT actual spatial kernel full capture; no canned replay
+CASE spatial full frames keep ten ticks per second and actual score
+CASE spatial full frame ball and active players stay inside authoritative pitch
+CASE spatial packed capture preserves actual simulation and five-field player tuples
+CASE report public modes retain score while stored report keeps private identities
+CASE fitness actual conditional precedence covers used sub new existing injury and rest
+CASE U18 development refreshes old attributes and adult friendly stays unchanged
+CASE domestic raw order preserved and missing competitions append FA then League
+CASE domestic order admission and exact final watchability booleans
+CASE domestic actual semifinal winners append final then record supplied final winner
+CASE European qualification allocates unique fields and explicit existing order survives
+CASE European source-only tie aggregates away goals and checked overflow
+CASE deciding leg context reads only actual played first leg and rejects order mismatch
+CASE development set order eligibility and minimum target have exact boundaries
+CASE development substitute60 and30 minutes deduplicate then review after four
+CASE development red card and extra time bound entries to37 and15 minutes
+CASE development live correction is idempotent and friendly correction is no-op
+CASE development rating false null and missing do not accidentally select player0
+CASE development malformed empty report and array order reject exact adapter cases
+CASE development retention drops oldest historical plan and appends current plan
+{"cases":["RNG explicit 16-bit constructor and first-step unit vectors","RNG equal bounds draw while invalid and overflow intervals do not","RNG reproducible Unicode named streams and independent value copies","numeric half-away ties negative zero and decimal precision","numeric canonical scalar uses explicit native syntax boundaries","JSON bool integer decimal and noncanonical map keys remain distinct","JSON duplicate trailing invalid bytes and bounded encoding reject exactly","JSON depth limit Unicode roundtrip and value envelope admission","bundle and country byte guards reject corrupt resources without mutation","factory same inputs reproduce complete native world and source identity","factory existing nonzero European and lower-league clubs keep actual identities","factory preserves interleaved fixture calendar and rejects nonplayable override inputs","selection gives legal distinct source XI and at most five bench players","lineup count formation duplicate and stale errors are exact","lineup injury registration reserve and ownership gates preserve input","human shortage throws but AI shortage appends real emergency profiles","formation tactics confidence and strength expose real support contracts","skill profiles retain partial overrides and distinguish real exceptional talent","international windows use actual competition rounds and missing active fixture is no-op","attempt resolver invalid attempts never award goals and overflow does not draw","goal assist excludes scorer and direct attempts do not draw an assist","compatibility fixed seed determinism and internal score possession identity","spatial full frames keep ten ticks per second and actual score","spatial full frame ball and active players stay inside authoritative pitch","spatial packed capture preserves actual simulation and five-field player tuples","report public modes retain score while stored report keeps private identities","fitness actual conditional precedence covers used sub new existing injury and rest","U18 development refreshes old attributes and adult friendly stays unchanged","domestic raw order preserved and missing competitions append FA then League","domestic order admission and exact final watchability booleans","domestic actual semifinal winners append final then record supplied final winner","European qualification allocates unique fields and explicit existing order survives","European source-only tie aggregates away goals and checked overflow","deciding leg context reads only actual played first leg and rejects order mismatch","development set order eligibility and minimum target have exact boundaries","development substitute60 and30 minutes deduplicate then review after four","development red card and extra time bound entries to37 and15 minutes","development live correction is idempotent and friendly correction is no-op","development rating false null and missing do not accidentally select player0","development malformed empty report and array order reject exact adapter cases","development retention drops oldest historical plan and appends current plan"],"checks":11988,"group":"all","PHP_comparison":false,"status":"PASS"}
+
+052 domains
+INPUT native WorldFactory from accepted resources; no expected-output corpus
+CASE 029 shortlist add duplicate remove preserves explicit selection
+CASE 029 listing and main reserve membership are explicit
+CASE 029 foreign listing and zero allocation reject exactly
+CASE 029 ordered rejection history rejects duplicate sidecar
+CASE 029 Keep open changes only reviewed flags and duplicate keys are harmless
+CASE 029 late review failure discards partial flag edits
+CASE 029 expired release registers free agent without charging cash
+CASE 029 rejected renewals preserve terms until third expired rejection releases player
+CASE 031 job interest changes flag without weekly advancement
+CASE 031 employed and phase guards are not silent advances
+CASE 031 academy explicit add and release preserve other trialists
+CASE 031 trialist capacity and unreviewed signing have exact guards
+CASE 031 invalid academy request is typed and immutable
+CASE 028 completed marker is exact value no-op with reversed cup order
+CASE 028 rollover refuses an unfinished season without repairing stage
+CASE 033 cup refresh preserves existing order and appends only missing competitions
+CASE 028 league honour idempotence is season and division specific
+CASE 028 season history ranks concrete standings without inventing league honours
+CASE 028 annual history retains newest hundred and checks numeric bounds
+CASE 030 retirement threshold and explicit flag are independently observable
+CASE 030 annual advances player history and age without season rollover
+CASE 030 malformed order fails before annual mutation
+CASE 032 admission rejects missing fixture duplicate cup order and foreign interactive match
+INPUT real native friendly computation; score is not specified by the test
+CASE 032 actual friendly keeps public private and world report identities aligned
+CASE 032 already scored friendly cannot be computed twice
+CASE 035 actual weekly interval is separate and settles exactly one market tick
+CASE 035 actual settled expired-senior release projects its real effect
+CASE 035 concrete ledger chain and corrupted row have independent expectations
+CASE 035 contract pending gate excludes youth and stale current intervals
+CASE 032 CompleteSeason summary is sparse report count and not annual rollover
+CASE 049 countries source order and concrete playable-league examples
+CASE 040 football endpoints are independent ephemeral reads
+CASE 040 squad can prepare domestic without global Europe normalization
+CASE 040 sparse division tables require actual keys not dense padding
+CASE 040 malformed read input fails its exact public-view admission
+CASE 034048 explicit sparse alias assignment becomes natural list
+CASE 034 formation edit retains alias order and newest twenty adjustments
+CASE 034 substitution limit and goalkeeper role reject before publication
+CASE 048 existing incoming retains position and null alias uses player fallback
+CASE 048 adapter negatives preserve genuine array order and exact input shape
+CASE 048 lexical numeric keys and noncanonical string keys do not become lists
+{"cases":["029 shortlist add duplicate remove preserves explicit selection","029 listing and main reserve membership are explicit","029 foreign listing and zero allocation reject exactly","029 ordered rejection history rejects duplicate sidecar","029 Keep open changes only reviewed flags and duplicate keys are harmless","029 late review failure discards partial flag edits","029 expired release registers free agent without charging cash","029 rejected renewals preserve terms until third expired rejection releases player","031 job interest changes flag without weekly advancement","031 employed and phase guards are not silent advances","031 academy explicit add and release preserve other trialists","031 trialist capacity and unreviewed signing have exact guards","031 invalid academy request is typed and immutable","028 completed marker is exact value no-op with reversed cup order","028 rollover refuses an unfinished season without repairing stage","033 cup refresh preserves existing order and appends only missing competitions","028 league honour idempotence is season and division specific","028 season history ranks concrete standings without inventing league honours","028 annual history retains newest hundred and checks numeric bounds","030 retirement threshold and explicit flag are independently observable","030 annual advances player history and age without season rollover","030 malformed order fails before annual mutation","032 admission rejects missing fixture duplicate cup order and foreign interactive match","032 actual friendly keeps public private and world report identities aligned","032 already scored friendly cannot be computed twice","035 actual weekly interval is separate and settles exactly one market tick","035 actual settled expired-senior release projects its real effect","035 concrete ledger chain and corrupted row have independent expectations","035 contract pending gate excludes youth and stale current intervals","032 CompleteSeason summary is sparse report count and not annual rollover","049 countries source order and concrete playable-league examples","040 football endpoints are independent ephemeral reads","040 squad can prepare domestic without global Europe normalization","040 sparse division tables require actual keys not dense padding","040 malformed read input fails its exact public-view admission","034048 explicit sparse alias assignment becomes natural list","034 formation edit retains alias order and newest twenty adjustments","034 substitution limit and goalkeeper role reject before publication","048 existing incoming retains position and null alias uses player fallback","048 adapter negatives preserve genuine array order and exact input shape","048 lexical numeric keys and noncanonical string keys do not become lists"],"checks":160,"group":"all","PHP_comparison":false,"status":"PASS"}
