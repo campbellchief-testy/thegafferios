@@ -1,0 +1,65 @@
+## command
+{
+  "argv": [
+    "/bin/bash",
+    "<workspace>/work/local-presentation063-qa/native-full-003/inputs/app/apple/LocalBackendAcknowledgementTests063/test-native-acknowledgement.sh"
+  ],
+  "cwd": "<workspace>/work/local-presentation063-qa/native-full-003/inputs",
+  "started_utc": "2026-12-10T17:21:32.297104+00:00",
+  "diagnostic_environment": "EXPLICITLY_UNSET",
+  "minor_parallel_source_AST_permitted": true
+}
+
+
+## result
+{
+  "PID": 69053,
+  "start": "2026-12-10T17:21:32.297104+00:00",
+  "end": "2026-12-10T17:42:54.935156+00:00",
+  "exit": 0
+}
+
+
+## compile-exit
+0
+
+
+## runtime-stdout
+CASE strict two-mode request and outcome cardinality
+INPUT actual normal match kernel; no captured expected result
+CASE prospective altered ACK record and outcome fail Store source validation
+STEP positive ACK compute
+DONE positive ACK compute
+STEP positive ACK prospective preflight
+DONE positive ACK prospective preflight
+STEP mutated record negative
+DONE mutated record negative
+STEP mutated outcome negative
+DONE mutated outcome negative
+STEP swapped source IDs
+DONE swapped source IDs
+STEP foreign source ID
+DONE foreign source ID
+STEP stale source ID
+DONE stale source ID
+STEP fork fresh Store baseline
+DONE fork fresh Store baseline
+STEP fork ordinary save wrapper
+DONE fork ordinary save wrapper
+STEP fork ACK after wrapper
+DONE fork ACK after wrapper
+CASE save-wrapper weekly ACK allowed without laundering financial authority
+STEP fork fresh Store baseline
+DONE fork fresh Store baseline
+STEP fork ACK after wrapper
+DONE fork ACK after wrapper
+CASE manual-wrapper weekly ACK allowed without laundering financial authority
+CASE original pending ACK recovers after Store restart without replacement intent
+CASE actual weekly ACK changes only phase and ordinary publication revision
+CASE immediate owned weekly ACK permits flag-only financial KeepOpen
+INPUT real032 European final includes finance/completion/playoffs/annual/rollover; no opaque Store-owned-final claim
+CASE genuine032 already-financed final plain-helper ACK retains result without another finance
+PASS acknowledgement063 cases=8 assertions=108 noPHP/no-live-profile
+
+
+## runtime-stderr

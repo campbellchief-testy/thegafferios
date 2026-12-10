@@ -1,0 +1,66 @@
+{
+  "status": "PASS_WITH_EXPLICIT_COVERAGE_LIMITS",
+  "executed": true,
+  "source_base": "75cf4b8d24ddcd244d68fead54a24602342eaf60",
+  "accepted_backend_payload": "f017834453b002eb13c17e4e42dbbaf5e20f0b204b381beb83bdb4bc82f9f0da",
+  "source_manifest_sha256": "20cc5f69e1b311319a2c2145dacae75d6dceb090372fcf51d8656b14b82b91a8",
+  "files": {
+    "app/apple/LocalBackendAcknowledgementTests063/BackendAcknowledgementTests.swift": "27e56a81e6cefdc117c0c82c02bd411a479b2a1dd1e99057fb072b2835fe456e",
+    "app/apple/LocalBackendAcknowledgementTests063/README.md": "a6d849c3ff1b02869e667db582070fecabdca746dd73eb9dea62dbe002eea856",
+    "app/apple/LocalBackendAcknowledgementTests063/test-native-acknowledgement.sh": "d890d1159bfff92a30ccc3a3699af84113ce605358ee1c5826c6b77548a75cbf"
+  },
+  "full003": {
+    "cases": 8,
+    "assertions": 108,
+    "compile_link_exit": 0,
+    "runtime_exit": 0,
+    "compiler_stderr_bytes": 0,
+    "runtime_stderr_bytes": 0,
+    "diagnostic_environment": "EXPLICITLY_UNSET",
+    "result": {
+      "PID": 69053,
+      "start": "2026-12-10T17:21:32.297104+00:00",
+      "end": "2026-12-10T17:42:54.935156+00:00",
+      "exit": 0
+    },
+    "executed_input_count": 148,
+    "all_executed_postpins_exact": true,
+    "actor_protected_count": 685,
+    "all_actor_protected_exact": true
+  },
+  "history": [
+    {
+      "attempt": "full001",
+      "compile_exit": 0,
+      "runtime_exit": 133,
+      "scope": "original full attempt; generic corrupt before exact localization"
+    },
+    {
+      "attempt": "diagnostic002",
+      "compile_exit": 0,
+      "runtime_exit": 133,
+      "scope": "diagnostic only, exact fork baseline path failure; no acceptance"
+    },
+    {
+      "attempt": "full003",
+      "compile_exit": 0,
+      "runtime_exit": 0,
+      "cases": 8,
+      "assertions": 108,
+      "scope": "default full suite; fixture-only Store-derived DB path corrected"
+    }
+  ],
+  "source_attribution": "Full003 accepted75cf/f017 graph, including old061 transport; later064 transport NOT executed here. Backend ACK/Store063 current source matchesf017.",
+  "limits": [
+    "No Store-owned-final traversal/next-weekly refusal acceptance; final units use explicitly derived plain PresentationSource values only",
+    "No opaque proof construction, SQL seam, legacy final adoption or live account import",
+    "Duplicated weekly INPUT branches are not independent generation/grant/unique operation-count acceptance",
+    "Two top-level managed computations include real final nested playoff kernels; no exhaustive season claim",
+    "Uncompiled/unexecuted; no PHP/500repeat/Keychain/profile/migration actions"
+  ],
+  "production_changed": false,
+  "PHP_executed": false,
+  "duplicate500_wallet": false,
+  "live_profile_Keychain_migration_app_device_actions": false,
+  "cpu_released": true
+}
