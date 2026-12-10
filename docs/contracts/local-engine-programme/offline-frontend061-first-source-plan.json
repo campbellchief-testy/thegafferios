@@ -1,5 +1,5 @@
 {
-  "status": "READ_ONLY_PROPOSAL_IMPLEMENTATION_WAITS_CURRENT053_FINAL_AND_FRESH_DM_OWNER",
+  "status": "ACTUAL_IMPLEMENTATION_ACTIVE_NO_WALLET_SOURCE_PREREQUISITE",
   "source_base": "f5018f4e162d996f882385c990ad539de030ee6b",
   "scope_count": 8,
   "new_paths": [
@@ -40,5 +40,11 @@
   "interface": "Injected existing S2Store +LocalBackendAuthority+validated bootstrap resources, owner/session authorize closure and explicit epochs. No initializer opens account.",
   "paid_load_contract": "SAME036 owner private reference-held original prepared load+source capture+target; beginPaidLoad / finishOriginalPaidLoad; fixed original only, mutual exclusion with game/deletion, no proof visibility or Store edit.",
   "preparation_execution_prohibition": "Only this READ-ONLY preparation. After053 final, affected native compiler/tests for implementedfrontend are permitted by existing execution authority; scheduling remains serialized. No permanent frontend test hold.",
-  "future_identity": "036 authority source hash changes; separate actual accepted-source identity generation/check required before new bootstrap use, never old profile restamp."
+  "future_identity": "036 authority source hash changes; separate actual accepted-source identity generation/check required before new bootstrap use, never old profile restamp.",
+  "historical_preparation_status": "READ_ONLY_PROPOSAL_IMPLEMENTATION_WAITS_CURRENT053_FINAL_AND_FRESH_DM_OWNER",
+  "current_user_scheduling_override": {
+    "frontend_source_waits_for_storage_wallet": false,
+    "runtime_compiler_unit_checks": "appropriate affected checks authorized through coordinator; preparation-only prohibition is historical",
+    "PHP_comparison_and_live_adoption_authorized": false
+  }
 }

@@ -1,5 +1,9 @@
 # First offline frontend packet061 — existing retro UI, new backend owner
 
+CURRENT SCHEDULING: frontend source implementation and independent QA authoring are ACTUALLY ACTIVE and do not depend on wallet/storage runtime completion. The previous wait053 wording below is preserved as historical preparation policy, superseded by the user. Storage053 has independently completed PASS153/500 actual loads. Coherent source commits, accepted036 identity refresh and affected compiler/native/TS/browser QA proceed; no PHP/live adoption is implied.
+
+## Historical preparation contract (scope/interface still apply; wallet wait superseded)
+
 READ-ONLY SOURCE PROPOSAL. Implementation waits current053/wallet500 final outcome and fresh ownership. This packet executes nothing and changes no production/project/source list. Exact7 paths/pins are in the paired plan; accepted059/060 completion requires refreshing these pins before actual implementation.
 
 ## Actual existing source boundary
