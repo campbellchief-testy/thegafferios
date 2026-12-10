@@ -15,6 +15,7 @@ import {
   type LocalCompact,
   type LocalWeekly,
   type LocalSelection,
+  type LocalCareerCapabilities,
   type CareerID,
 } from "../platform/localGamePlatform";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -1959,6 +1960,10 @@ export default function PlayerGame({
         );
       else if (command.operation === "release-player" && contractPlayer && !contractPlayer.renewal.expired && source.capabilities.releasePlayer && local?.releaseLocalPlayer)
         result=await runLocalSnapshot((api,origin)=>api.releaseLocalPlayer!(origin,source.career.id,source.accountRevision,command.player_key as number));
+      else if (command.operation === "reallocate-wage-budget" && source.capabilities.reallocateWageBudget && local?.reallocateLocalWageBudget)
+        result=await runLocalSnapshot((api,origin)=>api.reallocateLocalWageBudget!(origin,source.career.id,source.accountRevision));
+      else if (command.operation === "allocate-budget" && source.capabilities.allocateBudget && local?.allocateLocalBudget)
+        result=await runLocalSnapshot((api,origin)=>api.allocateLocalBudget!(origin,source.career.id,source.accountRevision,command.allocation_direction as "transfer-to-wage"|"wage-to-transfer",command.weekly_wage_minor_units as number));
       else if (command.operation === "list-player" && source.capabilities.listPlayer && local?.listLocalPlayer)
         result=await runLocalSnapshot((api,origin)=>api.listLocalPlayer!(origin,source.career.id,source.accountRevision,command.player_key as number));
       else if (command.operation === "withdraw-listing" && source.capabilities.withdrawListing && local?.withdrawLocalPlayerListing)
@@ -3963,7 +3968,7 @@ export default function PlayerGame({
                 />
               )}
               {view === "finance" && economy && (
-                <Finance economy={economy} command={economyCommand} readOnly />
+                <Finance economy={economy} command={economyCommand} localCapabilities={snapshot?.capabilities} />
               )}
               {view === "career" && living && (
                 <LivingCareerScreen
@@ -9218,12 +9223,14 @@ function SpendingPower({ finance }: { finance: Economy["finance"] }) {
 function MarketSpendingPower({
   economy,
   command,
+  reallocateAllowed=true,
 }: {
   economy: Economy;
   command: (
     command: Record<string, unknown>,
     onError?: (message: string) => void,
   ) => Promise<Economy | null>;
+  reallocateAllowed?:boolean;
 }) {
   const reallocation = economy.finance.wage_budget_reallocation;
   return (
@@ -9256,7 +9263,7 @@ function MarketSpendingPower({
           </p>
           <button
             type="button"
-            disabled={!reallocation.affordable}
+            disabled={!reallocateAllowed || !reallocation.affordable}
             onClick={() =>
               void command({ operation: "reallocate-wage-budget" })
             }
@@ -11089,7 +11096,7 @@ function Market({
       )}
       {section === "scouting" && (
         <>
-          <MarketSpendingPower economy={economy} command={command} />
+          <MarketSpendingPower economy={economy} command={command} reallocateAllowed={!localCapabilities || localCapabilities.reallocateWageBudget} />
           <section className="scouting-filters" aria-label="Scouting filters">
             <label>
               POSITION
@@ -11255,7 +11262,7 @@ function Market({
           <AssistantAdvicePanel
             needs={assessSquadNeeds(economy.squad_contracts)}
           />
-          <MarketSpendingPower economy={economy} command={command} />
+          <MarketSpendingPower economy={economy} command={command} reallocateAllowed={!localCapabilities || localCapabilities.reallocateWageBudget} />
           <div
             className="filter-bar transfer-position-filter"
             aria-label="Listed player position filters"
@@ -11530,7 +11537,7 @@ function Market({
       )}
       {section === "free" && (
         <>
-          <MarketSpendingPower economy={economy} command={command} />
+          <MarketSpendingPower economy={economy} command={command} reallocateAllowed={!localCapabilities || localCapabilities.reallocateWageBudget} />
           <section className="scouting-filters" aria-label="Free-agent filters">
             <label>
               POSITION
@@ -12616,16 +12623,16 @@ function Market({
 }
 
 function Finance({
-  readOnly = false,
   economy,
   command,
+  localCapabilities,
 }: {
-  readOnly?: boolean;
   economy: Economy;
   command: (
     command: Record<string, unknown>,
     onError?: (message: string) => void,
   ) => Promise<Economy | null>;
+  localCapabilities?:LocalCareerCapabilities;
 }) {
   const finance = economy.finance;
   const [allocationDirection, setAllocationDirection] = useState<
@@ -12656,7 +12663,7 @@ function Finance({
 
   async function submitAllocation(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (readOnly) return;
+    if (localCapabilities && !localCapabilities.allocateBudget) return;
     setAllocationError("");
     const updated = await command(
       {
@@ -12779,7 +12786,7 @@ function Finance({
             {allocationError}
           </p>
         )}
-        <button disabled={readOnly || !allocationValid} type="submit">
+        <button disabled={Boolean(localCapabilities && !localCapabilities.allocateBudget) || !allocationValid} type="submit">
           {allocationDirection === "transfer-to-wage"
             ? "INCREASE WAGE BUDGET"
             : "INCREASE TRANSFER BUDGET"}

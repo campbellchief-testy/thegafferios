@@ -60,3 +60,9 @@ Bid and free-agent opening capabilities reflect the presence of their native mar
 Schema2 ordinary native Office snapshots expose separate `renewPlayer` and `releasePlayer` capabilities when the employed manager owns at least one non-expired player. The closed actions carry only a bounded player key and, for renewal, bounded wage, term and signing fee. Before routing to the existing typed economy commands, the controller proves the selected player belongs to the managed club and is not expired.
 
 PlayerGame keeps the established expired-player decision routes unchanged and selects the ordinary or expired action from the projected row state. The two action families are not overloaded or aliased. Schema1, backend/domain/store/identity, renderer/CSS, profiles, Keychain, PHP, wallet and live data are unchanged.
+
+# Typed finance allocation071
+
+Schema2 ordinary native Office snapshots expose only `reallocateWageBudget` and `allocateBudget` for the existing finance controls. Reallocation requires the projected shortfall to be eligible, affordable and within the seasonal limit. Directed allocation requires a positive projected maximum in at least one direction; the closed request accepts only `transfer-to-wage` or `wage-to-transfer` and a bounded positive weekly amount. The Swift economy domain remains final authority for the selected direction and amount.
+
+PlayerGame routes the existing `reallocate-wage-budget` and `allocate-budget` payloads to their explicit typed methods. The local Finance view is no longer blanket read-only, but only these two matching controls are enabled by their capabilities. Schema1, backend/domain/store/identity, renderer/CSS, profiles, Keychain, PHP, wallet and live data are unchanged.

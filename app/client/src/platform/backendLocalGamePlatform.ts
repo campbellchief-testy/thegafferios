@@ -207,6 +207,8 @@ export function createBackendLocalGamePlatform(bridge: Bridge, onContextInvalid:
       cancelLocalFreeAgentContract:(origin:LocalOrigin,id:CareerID,r:number,freeAgentKey:string)=>{input(text(freeAgentKey,4096));return general("cancelLocalFreeAgentContract",origin,id,r,{freeAgentKey});},
       renewLocalPlayer:(origin:LocalOrigin,id:CareerID,r:number,selectionKey:number,weeklyWageMinorUnits:number,years:number,signingFeeMinorUnits:number)=>{input(bounded(selectionKey)&&bounded(weeklyWageMinorUnits,1)&&bounded(years,1)&&years<=5&&bounded(signingFeeMinorUnits));return general("renewLocalPlayer",origin,id,r,{selectionKey,weeklyWageMinorUnits,years,signingFeeMinorUnits});},
       releaseLocalPlayer:(origin:LocalOrigin,id:CareerID,r:number,selectionKey:number)=>{input(bounded(selectionKey));return general("releaseLocalPlayer",origin,id,r,{selectionKey});},
+      reallocateLocalWageBudget:(origin:LocalOrigin,id:CareerID,r:number)=>general("reallocateLocalWageBudget",origin,id,r),
+      allocateLocalBudget:(origin:LocalOrigin,id:CareerID,r:number,allocationDirection:"transfer-to-wage"|"wage-to-transfer",weeklyWageMinorUnits:number)=>{input(["transfer-to-wage","wage-to-transfer"].includes(allocationDirection)&&bounded(weeklyWageMinorUnits,1));return general("allocateLocalBudget",origin,id,r,{allocationDirection,weeklyWageMinorUnits});},
       playLocalMatch: (origin: LocalOrigin, id: CareerID, r: number, fixtureIndex: number, selection: import("./localGamePlatform").LocalSelection, playbackMode: string) => {
         input(integer(fixtureIndex, -4) && ["full", "key-actions", "critical-only", "instant"].includes(playbackMode));
         const source = lastSnapshot, fixture = source?.football.fixtures.find(f => f.fixture_index === fixtureIndex);
