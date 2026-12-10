@@ -24,7 +24,7 @@ beforeAll(() => {
 });
 
 describe("independent backend061 boundary", () => {
-  it.each([undefined, null, {}, { version: 2, request: vi.fn() }, { version: 1, request: "wrong" }, { version: 1, request: vi.fn(), extra: true }])("rejects malformed present bridge %#", value => {
+  it.each([undefined, null, {}, { version: 3, request: vi.fn() }, { version: 1, request: "wrong" }, { version: 1, request: vi.fn(), extra: true }])("rejects malformed present bridge %#", value => {
     expect(backendLocalBridge(value)).toBeNull();
   });
   it("construction and unwired actions cannot dispatch gameplay or identity", async () => {
