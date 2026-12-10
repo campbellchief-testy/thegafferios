@@ -112,7 +112,7 @@ type ContextFields = {
   viewEpoch: string;
   draftScope: string;
 };
-export type LocalLibrary = ContextFields & {
+export type LocalLibraryV1 = ContextFields & {
   credits: Credits;
   careers: LocalCareerSummary[];
   currentCareerID: CareerID | null;
@@ -120,6 +120,8 @@ export type LocalLibrary = ContextFields & {
   setup: LocalSetup;
   capabilities: LocalLibraryCapabilities;
 };
+export type BackendLocalLibraryV2 = Omit<LocalLibraryV1, "schemaVersion"> & { schemaVersion: 2 };
+export type LocalLibrary = LocalLibraryV1 | BackendLocalLibraryV2;
 export type LocalCompact = {
   fixture_index: number;
   fixture_date: string;
@@ -155,7 +157,7 @@ export type LocalWeekly = {
     to_club: string;
   }[];
 };
-export type LocalSnapshot = ContextFields & {
+export type LocalSnapshotV1 = ContextFields & {
   careerBlobRevision: number;
   career: LocalCareer;
   credits: Credits;
@@ -177,11 +179,15 @@ export type LocalSnapshot = ContextFields & {
   capabilities: LocalCareerCapabilities;
   pendingAction: LocalPending | null;
 };
-export type LocalAdvice = ContextFields & {
+export type BackendLocalSnapshotV2 = Omit<LocalSnapshotV1, "schemaVersion" | "capabilities"> & { schemaVersion: 2; capabilities: LocalCareerCapabilities & { playMatch: boolean; advancePreseasonWeek: boolean } };
+export type LocalSnapshot = LocalSnapshotV1 | BackendLocalSnapshotV2;
+export type LocalAdviceV1 = ContextFields & {
   careerBlobRevision: number;
   careerID: CareerID;
   selection: LocalSelection;
 };
+export type BackendLocalAdviceV2 = Omit<LocalAdviceV1, "schemaVersion"> & { schemaVersion: 2 };
+export type LocalAdvice = LocalAdviceV1 | BackendLocalAdviceV2;
 export type LocalDisposition =
   | "rejectedBeforeAcceptance"
   | "outcomeUnknown"
@@ -358,9 +364,9 @@ function fields(
     )
   );
 }
-function context(x: Record<string, unknown>) {
+function context(x: Record<string, unknown>, version: 1 | 2 = 1) {
   return (
-    x.schemaVersion === 1 &&
+    x.schemaVersion === version &&
     integer(x.accountRevision, 1) &&
     text(x.nativeAccountEpoch, 128) &&
     text(x.viewEpoch, 128) &&
@@ -440,7 +446,7 @@ function setup(x: unknown): boolean {
     new Set(clubs.map((v) => v.optionID)).size === clubs.length
   );
 }
-export function validateLocalSelection(x: unknown): LocalSelection {
+function validateSelection(x: unknown, requiresXI: boolean): LocalSelection {
   requireValid(
     record(x) &&
       exact(x, [
@@ -468,7 +474,7 @@ export function validateLocalSelection(x: unknown): LocalSelection {
     );
   requireValid(
     Array.isArray(v.starting) &&
-      v.starting.length === 11 &&
+      (requiresXI ? v.starting.length === 11 : v.starting.length <= 11) &&
       v.starting.every((k) => integer(k)) &&
       Array.isArray(v.bench) &&
       v.bench.length <= 5 &&
@@ -516,6 +522,8 @@ export function validateLocalSelection(x: unknown): LocalSelection {
   );
   return x as LocalSelection;
 }
+export function validateLocalSelection(x: unknown): LocalSelection { return validateSelection(x, true); }
+export function validateBackendLocalSelection(x: unknown, requiresXI = true): LocalSelection { return validateSelection(x, requiresXI); }
 function compact(x: unknown): x is LocalCompact {
   if (
     !record(x) ||
@@ -786,7 +794,7 @@ function publicViews(x: Record<string, unknown>): boolean {
     stage: text,
   });
 }
-export function decodeLocalLibrary(x: unknown): LocalLibrary {
+export function decodeLocalLibrary(x: unknown): LocalLibraryV1 {
   requireValid(
     record(x) &&
       exact(x, [
@@ -837,7 +845,7 @@ export function decodeLocalLibrary(x: unknown): LocalLibrary {
           list.some((c) => c.id === v.currentCareerID))),
   );
   validatePendingCapabilities(v);
-  return x as LocalLibrary;
+  return x as LocalLibraryV1;
 }
 function validatePendingCapabilities(v: Record<string, unknown>) {
   const caps = v.capabilities as Record<string, boolean>,
@@ -851,7 +859,7 @@ function validatePendingCapabilities(v: Record<string, unknown>) {
       ),
     );
 }
-export function decodeLocalSnapshot(x: unknown): LocalSnapshot {
+function validateSnapshot(x: unknown, version: 1 | 2, capKeys: readonly string[], pendingValue: (v: unknown) => boolean): LocalSnapshot {
   requireValid(
     record(x) &&
       exact(x, [
@@ -873,12 +881,12 @@ export function decodeLocalSnapshot(x: unknown): LocalSnapshot {
         "capabilities",
         "pendingAction",
       ]) &&
-      context(x) &&
+      context(x, version) &&
       integer(x.careerBlobRevision, 1) &&
       x.careerBlobRevision <= (x.accountRevision as number) &&
       credits(x.credits) &&
-      capabilities(x.capabilities, careerCapabilityKeys) &&
-      pending(x.pendingAction) &&
+      capabilities(x.capabilities, capKeys) &&
+      pendingValue(x.pendingAction) &&
       record(x.career) &&
       exact(x.career, [
         "id",
@@ -907,7 +915,7 @@ export function decodeLocalSnapshot(x: unknown): LocalSnapshot {
       finiteTree(x),
   );
   const v = x as Record<string, unknown>;
-  if (v.selection !== null) validateLocalSelection(v.selection);
+  if (v.selection !== null) version === 2 ? validateBackendLocalSelection(v.selection, false) : validateLocalSelection(v.selection);
   requireValid(v.weekly === null || weekly(v.weekly));
   requireValid(
     v.presentation === null ||
@@ -922,6 +930,7 @@ export function decodeLocalSnapshot(x: unknown): LocalSnapshot {
   validatePendingCapabilities(v);
   const caps = v.capabilities as LocalCareerCapabilities;
   requireValid(!(caps.playFirstFriendly && caps.playNextFriendly));
+  if (version === 2) requireValid(!caps.playFirstFriendly && !caps.playNextFriendly);
   if (v.pendingAction === null) {
     requireValid(v.continuation !== "weeklyPresentation" || v.weekly !== null);
     requireValid(
@@ -934,7 +943,13 @@ export function decodeLocalSnapshot(x: unknown): LocalSnapshot {
   );
   return x as LocalSnapshot;
 }
-function decodeAdvice(x: unknown): LocalAdvice {
+export function decodeLocalSnapshot(x: unknown): LocalSnapshotV1 {
+  return validateSnapshot(x, 1, careerCapabilityKeys, pending) as LocalSnapshotV1;
+}
+export function decodeBackendLocalSnapshot(x: unknown, pendingValue: (v: unknown) => boolean): BackendLocalSnapshotV2 {
+  return validateSnapshot(x, 2, [...careerCapabilityKeys, "playMatch", "advancePreseasonWeek"], pendingValue) as BackendLocalSnapshotV2;
+}
+function validateAdvice(x: unknown, version: 1 | 2): LocalAdvice {
   requireValid(
     record(x) &&
       exact(x, [
@@ -947,7 +962,7 @@ function decodeAdvice(x: unknown): LocalAdvice {
         "careerID",
         "selection",
       ]) &&
-      context(x) &&
+      context(x, version) &&
       integer(x.careerBlobRevision, 1) &&
       x.careerBlobRevision <= (x.accountRevision as number) &&
       uuid(x.careerID),
@@ -955,6 +970,8 @@ function decodeAdvice(x: unknown): LocalAdvice {
   validateLocalSelection(x.selection);
   return x as LocalAdvice;
 }
+function decodeAdvice(x: unknown): LocalAdviceV1 { return validateAdvice(x, 1) as LocalAdviceV1; }
+export function decodeBackendLocalAdvice(x: unknown): BackendLocalAdviceV2 { return validateAdvice(x, 2) as BackendLocalAdviceV2; }
 export function localOrigin(value: {
   nativeAccountEpoch: string;
   viewEpoch: string;
@@ -1193,7 +1210,7 @@ export function createLocalGamePlatform(
     args: Record<string, unknown>,
     origin: LocalOrigin,
   ) =>
-    (await perform("snapshot", literal, args, origin, true)) as LocalSnapshot;
+    (await perform("snapshot", literal, args, origin, true)) as LocalSnapshotV1;
   return {
     localLibrary: async (origin?: LocalOrigin) =>
       (await perform(
@@ -1203,10 +1220,10 @@ export function createLocalGamePlatform(
         origin,
         false,
         !origin,
-      )) as LocalLibrary,
+      )) as LocalLibraryV1,
     resumeLocalCareer: async (origin: LocalOrigin) =>
       (await perform("resume", "resumeLocalCareer", {}, origin)) as
-        LocalSnapshot | LocalLibrary,
+        LocalSnapshotV1 | LocalLibraryV1,
     createLocalCareer: async (
       origin: LocalOrigin,
       args: {
@@ -1421,7 +1438,14 @@ export function createLocalGamePlatform(
       perform("identityTransition", "nativeSignOut", {}, origin),
   };
 }
-export type LocalGamePlatform = ReturnType<typeof createLocalGamePlatform>;
+type LegacyLocalGamePlatform = ReturnType<typeof createLocalGamePlatform>;
+type ConnectedResult<T> = T extends LocalSnapshotV1 ? LocalSnapshot : T extends LocalLibraryV1 ? LocalLibrary : T extends LocalAdviceV1 ? LocalAdvice : T;
+export type LocalGamePlatform = {
+  [K in keyof LegacyLocalGamePlatform]: LegacyLocalGamePlatform[K] extends (...args: infer A) => Promise<infer R> ? (...args: A) => Promise<ConnectedResult<R>> : LegacyLocalGamePlatform[K];
+} & {
+  playLocalMatch?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, fixtureIndex: number, selection: LocalSelection, playbackMode: string) => Promise<LocalSnapshot>;
+  advanceLocalPreseasonWeek?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number) => Promise<LocalSnapshot>;
+};
 export function localDraftStorage(storage: Storage, scope?: string) {
   const prefix = scope ? `local-${scope}:` : undefined;
   return {

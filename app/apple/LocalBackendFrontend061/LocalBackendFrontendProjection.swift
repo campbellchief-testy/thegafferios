@@ -42,11 +42,11 @@ internal enum LocalBackendFrontendProjection {
     static let libraryCaps=["createCareer","loadCareer","resumeCurrent","finishPending","currentSave","namedSaveSlots","deleteCareer"]
     static let careerCaps=["teamAdvice","playFirstFriendly","playNextFriendly","processWeekly","acknowledgeWeekly","renewExpiredPlayer","releaseExpiredPlayer","signTrialist","retainTrialist","releaseTrialist","keepOffersOpen","currentSave","finishPending","namedSaveSlots","deleteCareer"]
     static func capabilities(_ keys:[String],enabled:Set<String>)->LocalJSONValue {.object(Dictionary(uniqueKeysWithValues:keys.map{($0,.bool(enabled.contains($0)))}))}
-    static func common(_ capture:SQLiteStoreCapture,origin:LocalOrigin,pending:LocalJSONValue)->[String:LocalJSONValue] {
-        ["schemaVersion":.integer(1),"accountRevision":.integer(capture.account.revision),"nativeAccountEpoch":.string(origin.nativeAccountEpoch),"viewEpoch":.string(origin.viewEpoch),"draftScope":.string(capture.draftScope),"credits":.object(["balance":.integer(capture.account.balance),"unlimited":.bool(false)]),"pendingAction":pending]
+    static func common(_ capture:SQLiteStoreCapture,origin:LocalOrigin,pending:LocalJSONValue,version:Int=1)->[String:LocalJSONValue] {
+        ["schemaVersion":.integer(Int64(version)),"accountRevision":.integer(capture.account.revision),"nativeAccountEpoch":.string(origin.nativeAccountEpoch),"viewEpoch":.string(origin.viewEpoch),"draftScope":.string(capture.draftScope),"credits":.object(["balance":.integer(capture.account.balance),"unlimited":.bool(false)]),"pendingAction":pending]
     }
-    static func library(_ capture:SQLiteStoreCapture,origin:LocalOrigin,setup:LocalBackendFrontendSetup,pending:LocalJSONValue,canSave:Bool)throws->LocalJSONValue {
-        var d=common(capture,origin:origin,pending:pending)
+    static func library(_ capture:SQLiteStoreCapture,origin:LocalOrigin,setup:LocalBackendFrontendSetup,pending:LocalJSONValue,canSave:Bool,version:Int=1)throws->LocalJSONValue {
+        var d=common(capture,origin:origin,pending:pending,version:version)
         let currentWeek=try capture.currentRecord.map{try LocalCalendarViews.currentWeek($0.world)}
         d["careers"] = .array(capture.account.careers.map{.object(["id":.string($0.careerID),"name":.string($0.name),"clubName":.string($0.clubName),"season":.integer($0.season),"displayedWeek":.integer($0.careerID == capture.account.currentCareerID ? Int64(currentWeek ?? Int($0.week)):$0.week),"careerBlobRevision":.integer($0.revision)])})
         d["currentCareerID"]=capture.account.currentCareerID.map(LocalJSONValue.string) ?? .null;d["setup"]=setup.value
@@ -58,11 +58,11 @@ internal enum LocalBackendFrontendProjection {
     }
     /// Only a genuinely Office-ready record uses the existing Snapshot surface in this first subset.
     /// Other actual continuations stay in a required-step Library, never relabelled Office.
-    static func snapshot(_ capture:SQLiteStoreCapture,origin:LocalOrigin,catalogue:LocalCountryCatalogue,canSave:Bool)throws->LocalJSONValue {
-        guard capture.account.pending==nil,let record=capture.currentRecord,let ref=capture.currentReference,record.continuation == .office else{throw LocalBackendFrontendFailure.projectionUnavailable}
+    static func snapshot(_ capture:SQLiteStoreCapture,origin:LocalOrigin,catalogue:LocalCountryCatalogue,canSave:Bool,version:Int=1,current:SQLiteOwnedBackendOperation?=nil,match:SQLiteOwnedBackendOperation?=nil,weekly:SQLiteOwnedBackendOperation?=nil,enabled:Set<String>=[])throws->LocalJSONValue {
+        guard capture.account.pending==nil,let record=capture.currentRecord,let ref=capture.currentReference,(version == 2 || record.continuation == .office) else{throw LocalBackendFrontendFailure.projectionUnavailable}
         let football=try LocalPreparedFootballReads.football(world:record.world)
         guard let club=football["club"]?["club"],let divisions=football["divisions"]?["divisions"],let fixtures=football["fixtures"]?["fixtures"],let squad=football["squad"],let calendar=football["calendar"],let week=calendar["calendar"]?["week"]?.integer else{throw LocalBackendFrontendFailure.projectionUnavailable}
-        var d=common(capture,origin:origin,pending:.null)
+        var d=common(capture,origin:origin,pending:.null,version:version)
         d["careerBlobRevision"] = .integer(ref.revision)
         d["career"] = .object(["id":.string(record.careerID),"name":.string(record.name),"club_name":.string(ref.clubName),"season":.integer(ref.season),"game_week":.integer(week),"last_saved_at":.null,"save_mode":.string("current-only")])
         d["football"] = .object(["club":club,"squad":squad,"divisions":divisions,"fixtures":fixtures,"calendar":calendar])
@@ -71,8 +71,55 @@ internal enum LocalBackendFrontendProjection {
             selection.removeValue(forKey:"user_controlled");selection.removeValue(forKey:"compact_frames")
             d["selection"] = .object(selection)
         }else{d["selection"] = .null}
-        d["presentation"] = .null;d["weekly"]=record.weekly ?? .null;d["continuation"] = .string(record.continuation.rawValue)
-        d["capabilities"]=capabilities(careerCaps,enabled:canSave ? ["currentSave"]:[])
+        d["presentation"] = version == 2 ? try presentation(record:record,current:current,match:match):.null
+        if version == 2 {
+            guard let current else{throw LocalBackendFrontendFailure.projectionUnavailable}
+            if LocalLegacyContinuation.isBridgeFamily(current.descriptor.request.family){try LocalLegacyContinuation.validateLegacy(record)}
+            if record.continuation == .weeklyPresentation {
+                guard let saved=record.weekly else{throw LocalBackendFrontendFailure.projectionUnavailable}
+                if !LocalLegacyContinuation.isBridgeFamily(current.descriptor.request.family) {
+                    guard let match,let weekly,try LocalStoreCodec.bytes(saved,maximumBytes:LocalCareerRecord.detailLimit) == LocalStoreCodec.bytes(weekly.record.weekly ?? .null,maximumBytes:LocalCareerRecord.detailLimit),try LocalWeeklyIntervalComputation.projectLedger(world:weekly.record.world,originalMatchWorld:match.record.world,sourceMatchOperationID:match.descriptor.operationID) == weekly.outcome.value["detail"]else{throw LocalBackendFrontendFailure.projectionUnavailable}
+                    try LocalIntervalEffectSupport.decisionContext(record.world,weekly.record.world)
+                }
+            }
+            if [.matchPresentation,.weeklyDue].contains(record.continuation),d["presentation"] == .null{throw LocalBackendFrontendFailure.projectionUnavailable}
+        }
+        d["weekly"]=record.weekly ?? .null;d["continuation"] = .string(record.continuation.rawValue)
+        d["capabilities"]=capabilities(version == 2 ? careerCaps+["playMatch","advancePreseasonWeek"]:careerCaps,enabled:version == 2 ? enabled:(canSave ? ["currentSave"]:[]))
         return .object(d)
     }
+    static func advice(_ capture:SQLiteStoreCapture,origin:LocalOrigin,selection:LocalJSONValue)throws->LocalJSONValue {
+        guard let ref=capture.currentReference else{throw LocalBackendFrontendFailure.projectionUnavailable}
+        var d=common(capture,origin:origin,pending:.null,version:2);d.removeValue(forKey:"credits");d.removeValue(forKey:"pendingAction")
+        d["careerID"] = .string(ref.careerID);d["careerBlobRevision"] = .integer(ref.revision);d["selection"]=selection;return .object(d)
+    }
+    private static func compact(_ report:LocalJSONValue,timeline:[LocalJSONValue])->LocalJSONValue {
+        let keys=["fixture_index","fixture_date","competition","competition_round","home_club","away_club","home_goals","away_goals","penalties"]
+        var d=Dictionary(uniqueKeysWithValues:keys.map{($0,report[$0] ?? .null)});d["timeline"] = .array(timeline);return .object(d)
+    }
+    private static func full(_ report:LocalJSONValue?,identity:LocalJSONValue)->LocalJSONValue? {
+        guard let report,report.object != nil,report["frames"]?.array != nil,report["timeline"]?.array != nil,report["lineups"]?.object != nil,let mode=report["playback_mode"]?.string,LocalPlaybackMode(rawValue:mode) != nil else{return nil}
+        for key in ["fixture_index","fixture_date","competition","competition_round","home_club","away_club","home_goals","away_goals","penalties"] {guard report[key] == identity[key]else{return nil}}
+        return report
+    }
+    private static func presentation(record:LocalCareerRecord,current:SQLiteOwnedBackendOperation?,match:SQLiteOwnedBackendOperation?)throws->LocalJSONValue {
+        guard let current else{throw LocalBackendFrontendFailure.projectionUnavailable}
+        if LocalLegacyContinuation.isBridgeFamily(current.descriptor.request.family) {
+            try LocalLegacyContinuation.validateLegacy(record)
+            guard let retained=record.compact else{return .null}
+            if let report=full(record.report,identity:retained){return .object(["kind":.string("full"),"report":report])}
+            guard let actions=retained["timeline"]?.array else{throw LocalBackendFrontendFailure.projectionUnavailable}
+            let rows=try actions.enumerated().map{index,action->LocalJSONValue in guard action["action_id"] == .string(String(format:"A%03d",index+1)),let minute=action["minute"]?.integer,(0...180).contains(minute)else{throw LocalBackendFrontendFailure.projectionUnavailable};return .object(["action_id":action["action_id"]!,"minute":.integer(minute),"commentary":.string(LocalTimelineProjector.commentary(action))])}
+            return .object(["kind":.string("compact"),"summary":compact(retained,timeline:rows)])
+        }
+        guard let match else{return .null}
+        _=try LocalOwnedMatchSummary.validateMatch(match)
+        let identity=match.outcome.value["report_identity"]!
+        if let report=full(match.record.report,identity:identity){return .object(["kind":.string("full"),"report":report])}
+        let summary=try LocalOwnedMatchSummary.project(match)
+        guard let timeline=summary["timeline"]?.array else{throw LocalBackendFrontendFailure.projectionUnavailable}
+        // Whitelist public effect/timeline only; account/genesis/operation/reference envelope stays native.
+        return .object(["kind":.string("compact"),"summary":compact(identity,timeline:timeline)])
+    }
+
 }

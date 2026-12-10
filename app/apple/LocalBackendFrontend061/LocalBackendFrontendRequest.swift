@@ -3,6 +3,7 @@ import Foundation
 internal enum LocalBackendFrontendFailure:Error {case invalidRequest,contextInvalid,unsupportedProgression,projectionUnavailable}
 /// Closed first-slice protocol. Version/binding/epochs fence a native document, never select an account.
 internal struct LocalBackendFrontendRequest {
+    let version:Int
     let action:String,origin:LocalOrigin?,revision:Int64?,careerID:String?
     let fields:[String:LocalJSONValue]
     let validatedData:Data,nativeBinding:String
@@ -12,6 +13,15 @@ internal struct LocalBackendFrontendRequest {
         "saveLocalCareer":["expectedAccountRevision","careerID"],
         "loadLocalCareer":["expectedAccountRevision","ownedCareerID"],
         "finishLocalPendingAction":["expectedAccountRevision"]]
+    static let generalActions:[String:Set<String>] = actions.merging([
+        "localTeamAdvice":["careerID","expectedAccountRevision","formation"],
+        "playLocalMatch":["careerID","expectedAccountRevision","fixtureIndex","selection","playbackMode"],
+        "advanceLocalPreseasonWeek":["careerID","expectedAccountRevision"],
+        "processLocalWeekly":["careerID","expectedAccountRevision"],"acknowledgeLocalWeekly":["careerID","expectedAccountRevision"],
+        "renewLocalExpiredPlayer":["careerID","expectedAccountRevision","selectionKey","weeklyWageMinorUnits","years","signingFeeMinorUnits"],
+        "releaseLocalExpiredPlayer":["careerID","expectedAccountRevision","selectionKey"],
+        "signLocalTrialist":["careerID","expectedAccountRevision","trialistKey"],"retainLocalTrialist":["careerID","expectedAccountRevision","trialistKey"],"releaseLocalTrialist":["careerID","expectedAccountRevision","trialistKey"],
+        "keepLocalOffersOpen":["careerID","expectedAccountRevision"]],uniquingKeysWith:{$1})
     private static let echoes:Set<String>=["expectedNativeAccountEpoch","expectedViewEpoch"]
     /// Bound traversal precedes Foundation serialization on MainActor.
     init(body:Any,binding:String)throws {
@@ -30,7 +40,8 @@ internal struct LocalBackendFrontendRequest {
         try self.init(data:data,binding:binding)
     }
     init(data:Data,binding:String)throws {
-        guard let d=try LocalJSONValue.decode(data,maximumBytes:32768).object,d["version"] == .integer(1),d["binding"] == .string(binding),let action=d["action"]?.string,let required=Self.actions[action] else{throw LocalBackendFrontendFailure.invalidRequest}
+        guard let d=try LocalJSONValue.decode(data,maximumBytes:32768).object,let rawVersion=d["version"]?.integer,[1,2].contains(rawVersion),d["binding"] == .string(binding),let action=d["action"]?.string,let required=(rawVersion == 1 ? Self.actions:Self.generalActions)[action] else{throw LocalBackendFrontendFailure.invalidRequest}
+        version=Int(rawVersion)
         let present=Set(d.keys).intersection(Self.echoes)
         if present.isEmpty {guard action == "localLibrary" else{throw LocalBackendFrontendFailure.contextInvalid};origin=nil}
         else {
@@ -48,9 +59,38 @@ internal struct LocalBackendFrontendRequest {
             for key in ["clubOptionID","countryOptionID"] {_=try Self.option(d[key])}
             if let custom=d["customClubName"]{_=try Self.text(custom,limit:128)}
         }
+        switch action {
+        case "localTeamAdvice":guard LocalMatchRules.supportedFormations.contains(try Self.text(d["formation"],limit:128))else{throw LocalBackendFrontendFailure.invalidRequest}
+        case "playLocalMatch":
+            guard let index=d["fixtureIndex"]?.integer,index>=(-4),index<=LocalStoreCodec.maximumRevision,let mode=d["playbackMode"]?.string,LocalPlaybackMode(rawValue:mode) != nil,let selection=d["selection"] else{throw LocalBackendFrontendFailure.invalidRequest}
+            _=try Self.selection(selection,requiresXI:false)
+        case "renewLocalExpiredPlayer":
+            _=try Self.integer(d["selectionKey"],minimum:0);_=try Self.integer(d["weeklyWageMinorUnits"]);_=try Self.integer(d["signingFeeMinorUnits"],minimum:0)
+            guard let years=d["years"]?.integer,(1...5).contains(years)else{throw LocalBackendFrontendFailure.invalidRequest}
+        case "releaseLocalExpiredPlayer":_=try Self.integer(d["selectionKey"],minimum:0)
+        case "signLocalTrialist","retainLocalTrialist","releaseLocalTrialist":
+            let key=try Self.text(d["trialistKey"],limit:50);guard key.range(of:"^[A-Za-z0-9._-]{1,50}$",options:.regularExpression) != nil else{throw LocalBackendFrontendFailure.invalidRequest}
+        default:break
+        }
         self.action=action;fields=d;validatedData=data;nativeBinding=binding
     }
-    static func integer(_ value:LocalJSONValue?)throws->Int64 {guard let n=value?.integer,n>=1,n<=LocalStoreCodec.maximumRevision else{throw LocalBackendFrontendFailure.invalidRequest};return n}
+    static func integer(_ value:LocalJSONValue?,minimum:Int64=1)throws->Int64 {guard let n=value?.integer,n>=minimum,n<=LocalStoreCodec.maximumRevision else{throw LocalBackendFrontendFailure.invalidRequest};return n}
     static func text(_ value:LocalJSONValue?,limit:Int)throws->String {guard let s=value?.string,!s.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty,s.utf8.count<=limit else{throw LocalBackendFrontendFailure.invalidRequest};return s}
     static func option(_ value:LocalJSONValue?)throws->String {let s=try text(value,limit:128);guard s.range(of:"^[A-Za-z0-9._:-]+$",options:.regularExpression) != nil else{throw LocalBackendFrontendFailure.invalidRequest};return s}
+    /// Structural public selection first; managed XI/ownership validation remains mandatory after native fixture admission.
+    static func selection(_ value:LocalJSONValue,requiresXI:Bool)throws->LocalMatchSelection {
+        if requiresXI {let s=try LocalGameAction.selection(value);return LocalMatchSelection(starting:s.starting,bench:s.bench,formation:s.formation,mentality:s.mentality,tactics:s.tactics,individualTactics:s.individualTactics,plannedSubstitutions:s.plannedSubstitutions,userControlled:true,compactFrames:true)}
+        let d=try LocalStoreCodec.object(value,keys:["starting","bench","formation","mentality","tactics","individual_tactics","planned_substitutions"])
+        func keys(_ field:String,_ maximum:Int)throws->[Int] {guard let rows=d[field]?.array,rows.count<=maximum else{throw LocalBackendFrontendFailure.invalidRequest};return try rows.map{Int(try integer($0,minimum:0))}}
+        let starting=try keys("starting",11),bench=try keys("bench",5),formation=try text(d["formation"],limit:128),mentality=try text(d["mentality"],limit:32)
+        let choices=["positioning":["stay-back","push-forward"],"possession":["keep-ball","pass-quickly"],"passing":["short-passes","long-passes"],"aggression":["avoid-injury","go-in-hard"],"defence":["half-pitch","full-pitch"],"offside":["play-safe","offside-trap"],"marking":["zonal","man-to-man"]]
+        func tactics(_ value:LocalJSONValue?,complete:Bool)throws->[String:String] {guard let rows=value?.object,(!complete || Set(rows.keys)==Set(choices.keys)) else{throw LocalBackendFrontendFailure.invalidRequest};return try rows.mapValues{v in guard let s=v.string else{throw LocalBackendFrontendFailure.invalidRequest};return s}.reduce(into:[:]){ result,row in guard choices[row.key]?.contains(row.value)==true else{throw LocalBackendFrontendFailure.invalidRequest};result[row.key]=row.value}}
+        guard Set(starting+bench).count==starting.count+bench.count,LocalMatchRules.supportedFormations.contains(formation),["defensive","cautious","balanced","attacking","all-out"].contains(mentality),let individual=d["individual_tactics"]?.object,let plans=d["planned_substitutions"]?.array,plans.count<=3 else{throw LocalBackendFrontendFailure.invalidRequest}
+        var perPlayer:[Int:[String:String]]=[:]
+        for(key,value)in individual {guard let n=Int(key),n>=0,Int64(n)<=LocalStoreCodec.maximumRevision,String(n)==key else{throw LocalBackendFrontendFailure.invalidRequest};perPlayer[n]=try tactics(value,complete:false)}
+        var outgoing=Set<Int>(),incoming=Set<Int>()
+        for plan in plans {guard let row=plan.object,Set(row.keys).isSubset(of:["outgoing_player_key","incoming_player_key","earliest_minute","new_formation","new_slot_index"]),let out=row["outgoing_player_key"]?.integer,let inc=row["incoming_player_key"]?.integer,let minute=row["earliest_minute"]?.integer,out>=0,out<=LocalStoreCodec.maximumRevision,inc>=0,inc<=LocalStoreCodec.maximumRevision,out != inc,(1...120).contains(minute),outgoing.insert(Int(out)).inserted,incoming.insert(Int(inc)).inserted else{throw LocalBackendFrontendFailure.invalidRequest};if let f=row["new_formation"]{guard let text=f.string,LocalMatchRules.supportedFormations.contains(text)else{throw LocalBackendFrontendFailure.invalidRequest}};if let slot=row["new_slot_index"]{guard let n=slot.integer,(0...10).contains(n)else{throw LocalBackendFrontendFailure.invalidRequest}}}
+        return try LocalMatchSelection(starting:starting,bench:bench,formation:formation,mentality:mentality,tactics:tactics(d["tactics"],complete:true),individualTactics:perPlayer,plannedSubstitutions:plans,userControlled:false,compactFrames:true)
+    }
+
 }

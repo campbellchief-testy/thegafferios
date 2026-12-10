@@ -1,10 +1,10 @@
 import {
-  decodeLocalSnapshot, LocalGameError,
+  decodeLocalSnapshot, decodeBackendLocalSnapshot, decodeBackendLocalAdvice, validateBackendLocalSelection, LocalGameError,
   type CareerID, type LocalDisposition, type LocalGamePlatform,
-  type LocalLibrary, type LocalOrigin, type LocalPending, type LocalSnapshot,
+  type LocalLibrary, type LocalOrigin, type LocalPending, type LocalSnapshot, type LocalAdvice,
 } from "./localGamePlatform";
 
-type Bridge = { request(message: Record<string, unknown>): Promise<unknown> };
+type Bridge = { version?: 1 | 2; request(message: Record<string, unknown>): Promise<unknown> };
 type ObjectValue = Record<string, unknown>;
 const object = (v: unknown): v is ObjectValue => v !== null && typeof v === "object" && !Array.isArray(v);
 const exact = (v: ObjectValue, keys: readonly string[]) => Object.keys(v).length === keys.length && keys.every(k => Object.hasOwn(v, k));
@@ -20,9 +20,9 @@ const pendingActions = new Set([
   ...["createCareer", "playFirstFriendly", "playNextFriendly", "processWeekly", "renewPlayer", "releasePlayer", "signTrialist", "retainTrialist", "releaseTrialist", "saveCareer", "reviewOffers", "acknowledgeWeekly"].map(v => `game.${v}`),
 ]);
 /** New protocol has truthful backend pending families, independent of the historical local pending decoder. */
-export function decodeBackendLocalLibrary(value: unknown): LocalLibrary {
+export function decodeBackendLocalLibrary(value: unknown, version: 1 | 2 = 1): LocalLibrary {
   valid(object(value) && exact(value, ["schemaVersion", "accountRevision", "nativeAccountEpoch", "viewEpoch", "draftScope", "credits", "careers", "currentCareerID", "pendingAction", "setup", "capabilities"]));
-  valid(value.schemaVersion === 1 && integer(value.accountRevision, 1) && text(value.nativeAccountEpoch, 128) && text(value.viewEpoch, 128) && typeof value.draftScope === "string" && /^[0-9a-f]{64}$/.test(value.draftScope));
+  valid(value.schemaVersion === version && integer(value.accountRevision, 1) && text(value.nativeAccountEpoch, 128) && text(value.viewEpoch, 128) && typeof value.draftScope === "string" && /^[0-9a-f]{64}$/.test(value.draftScope));
   valid(object(value.credits) && exact(value.credits, ["balance", "unlimited"]) && integer(value.credits.balance) && value.credits.unlimited === false);
   valid(Array.isArray(value.careers) && value.careers.length <= 1024);
   const ids = new Set<string>();
@@ -32,7 +32,7 @@ export function decodeBackendLocalLibrary(value: unknown): LocalLibrary {
   }
   valid(value.currentCareerID === null || (uuid(value.currentCareerID) && ids.has(value.currentCareerID)));
   const p = value.pendingAction;
-  valid(p === null || (object(p) && exact(p, ["action", "compatibility", "canFinish"]) && typeof p.action === "string" && pendingActions.has(p.action) && ["compatible", "incompatible", "unavailable"].includes(String(p.compatibility)) && typeof p.canFinish === "boolean" && (!p.canFinish || p.compatibility === "compatible")));
+  valid(backendPending(p, version));
   const caps = value.capabilities;
   valid(object(caps) && exact(caps, libraryCaps) && Object.values(caps).every(v => typeof v === "boolean") && caps.namedSaveSlots === false && caps.deleteCareer === false && caps.finishPending === Boolean((p as LocalPending | null)?.canFinish));
   valid(!p || Object.entries(caps).every(([k, v]) => k === "resumeCurrent" || k === "finishPending" || v === false));
@@ -50,8 +50,11 @@ export function decodeBackendLocalLibrary(value: unknown): LocalLibrary {
   }
   return value as LocalLibrary;
 }
+function backendPending(p: unknown, version: 1 | 2): boolean {
+  return p === null || (object(p) && exact(p, ["action", "compatibility", "canFinish"]) && typeof p.action === "string" && pendingActions.has(p.action) && (version === 1 || !p.action.startsWith("required.")) && ["compatible", "incompatible", "unavailable"].includes(String(p.compatibility)) && typeof p.canFinish === "boolean" && (!p.canFinish || p.compatibility === "compatible"));
+}
 export function backendLocalBridge(value: unknown): Bridge | null {
-  return object(value) && exact(value, ["version", "request"]) && value.version === 1 && typeof value.request === "function" ? value as unknown as Bridge : null;
+  return object(value) && exact(value, ["version", "request"]) && (value.version === 1 || value.version === 2) && typeof value.request === "function" ? value as unknown as Bridge : null;
 }
 const errorCodes: Record<LocalDisposition, readonly string[]> = {
   rejectedBeforeAcceptance: ["invalidRequest", "unsupportedSchema", "unsupportedAction", "invalidSetupOption", "invalidSelection", "invalidTerms", "unsupportedProgression", "staleRevision", "busy", "insufficientCredits", "unknownCareer", "noCurrentCareer", "pendingAction", "unsupportedSize", "domainRejected", "appleSignInCancelled", "appleSignInUnavailable"],
@@ -72,6 +75,8 @@ function wireError(value: ObjectValue): LocalGameError | null {
 
 /** Transport state is not transaction authority. Only explicit original recovery can release an unknown write. */
 export function createBackendLocalGamePlatform(bridge: Bridge, onContextInvalid: () => void = () => {}): LocalGamePlatform {
+  const version = bridge.version === 2 ? 2 : 1;
+  let lastSnapshot: LocalSnapshot | undefined;
   let bound: { origin: LocalOrigin; draftScope: string } | undefined;
   let invalid = false, busy = false, unknownWrite = false, refreshRequired = false, revision = 0;
   const blobRevisions = new Map<string, number>();
@@ -82,9 +87,9 @@ export function createBackendLocalGamePlatform(bridge: Bridge, onContextInvalid:
     if (origin) input(exact(origin, ["expectedNativeAccountEpoch", "expectedViewEpoch"]) && text(origin.expectedNativeAccountEpoch, 128) && text(origin.expectedViewEpoch, 128));
     if (bound && (!origin || origin.expectedNativeAccountEpoch !== bound.origin.expectedNativeAccountEpoch || origin.expectedViewEpoch !== bound.origin.expectedViewEpoch)) reject("contextInvalid", "contextInvalid");
   };
-  async function perform(action: string, origin: LocalOrigin | undefined, args: ObjectValue = {}): Promise<LocalLibrary | LocalSnapshot> {
+  async function perform(action: string, origin: LocalOrigin | undefined, args: ObjectValue = {}): Promise<LocalLibrary | LocalSnapshot | LocalAdvice> {
     checkOrigin(origin);
-    const read = action === "localLibrary" || action === "resumeLocalCareer", finish = action === "finishLocalPendingAction";
+    const read = action === "localLibrary" || action === "resumeLocalCareer" || action === "localTeamAdvice", finish = action === "finishLocalPendingAction";
     if (!origin && (bound || action !== "localLibrary")) reject();
     if (busy) reject("busy");
     if (!read && !finish && (unknownWrite || refreshRequired)) reject("pendingAction");
@@ -106,11 +111,14 @@ export function createBackendLocalGamePlatform(bridge: Bridge, onContextInvalid:
         throw failure;
       }
       valid(exact(wire, ["kind", "value"]));
-      const value = wire.kind === "library" ? decodeBackendLocalLibrary(wire.value) : wire.kind === "snapshot" ? decodeLocalSnapshot(wire.value) : reject("invalidResponse", "readUnavailable");
-      valid(action === "localLibrary" ? wire.kind === "library" : action === "resumeLocalCareer" || wire.kind === "snapshot");
+      const value = wire.kind === "library" ? decodeBackendLocalLibrary(wire.value, version) : wire.kind === "snapshot" ? (version === 2 ? decodeBackendLocalSnapshot(wire.value, p => backendPending(p, 2)) : decodeLocalSnapshot(wire.value)) : wire.kind === "advice" && version === 2 ? decodeBackendLocalAdvice(wire.value) : reject("invalidResponse", "readUnavailable");
+      valid(action === "localLibrary" ? wire.kind === "library" : action === "localTeamAdvice" ? wire.kind === "advice" : action === "resumeLocalCareer" ? wire.kind === "library" || wire.kind === "snapshot" : wire.kind === "snapshot");
+      const expectedCareer = args.careerID ?? args.ownedCareerID;
+      if (expectedCareer !== undefined && wire.kind === "advice") valid((value as LocalAdvice).careerID === expectedCareer);
       if (wire.kind === "snapshot") {
         const s = value as LocalSnapshot;
-        valid(s.continuation === "office" && s.pendingAction === null && s.presentation === null && Object.entries(s.capabilities).every(([k, v]) => k === "currentSave" || v === false));
+        if (version === 1) valid(s.continuation === "office" && s.pendingAction === null && s.presentation === null && Object.entries(s.capabilities).every(([k, v]) => k === "currentSave" || v === false));
+        if (expectedCareer !== undefined) valid(s.career.id === expectedCareer);
         if (action === "loadLocalCareer") valid(s.career.id === args.ownedCareerID);
         if (action === "saveLocalCareer") valid(s.career.id === args.careerID);
       }
@@ -118,11 +126,12 @@ export function createBackendLocalGamePlatform(bridge: Bridge, onContextInvalid:
       if (expected && (value.nativeAccountEpoch !== expected.expectedNativeAccountEpoch || value.viewEpoch !== expected.expectedViewEpoch)) reject("contextInvalid", "contextInvalid");
       if (bound && value.draftScope !== bound.draftScope) reject("contextInvalid", "contextInvalid");
       valid(value.accountRevision >= revision);
-      const refs = "careers" in value ? value.careers.map(c => [c.id, c.careerBlobRevision] as const) : [[value.career.id, value.careerBlobRevision] as const];
+      const refs = "careers" in value ? value.careers.map(c => [c.id, c.careerBlobRevision] as const) : "career" in value ? [[value.career.id, value.careerBlobRevision] as const] : [[value.careerID, value.careerBlobRevision] as const];
       for (const [id, r] of refs) valid(r >= (blobRevisions.get(id) ?? 0));
       for (const [id, r] of refs) blobRevisions.set(id, r);
       bound = { origin: { expectedNativeAccountEpoch: value.nativeAccountEpoch, expectedViewEpoch: value.viewEpoch }, draftScope: value.draftScope };
       revision = value.accountRevision;
+      if (wire.kind === "snapshot") lastSnapshot = value as LocalSnapshot;
       if (read) refreshRequired = false; // A read never releases unknownWrite or substitutes for original recovery.
       if (finish) { unknownWrite = false; refreshRequired = false; }
       return value;
@@ -139,9 +148,11 @@ export function createBackendLocalGamePlatform(bridge: Bridge, onContextInvalid:
   const snap = async (action: string, origin: LocalOrigin, args: ObjectValue) => await perform(action, origin, args) as LocalSnapshot;
   const currentArgs = (id: CareerID, r: number) => { input(uuid(id) && integer(r, 1)); return { careerID: id, expectedAccountRevision: r }; };
   const unsupported = async (): Promise<never> => reject("unsupportedProgression");
+  function general(action: string, origin: LocalOrigin, id: CareerID, r: number, args: ObjectValue = {}) { if (version !== 2) return unsupported(); return snap(action, origin, { ...currentArgs(id, r), ...args }); }
+  function trial(action: string, origin: LocalOrigin, id: CareerID, r: number, trialistKey: string) { input(/^[A-Za-z0-9._-]{1,50}$/.test(trialistKey)); return general(action, origin, id, r, { trialistKey }); }
   return {
     localLibrary: async (origin?: LocalOrigin) => await perform("localLibrary", origin) as LocalLibrary,
-    resumeLocalCareer: (origin: LocalOrigin) => perform("resumeLocalCareer", origin),
+    resumeLocalCareer: async (origin: LocalOrigin) => await perform("resumeLocalCareer", origin) as LocalSnapshot | LocalLibrary,
     createLocalCareer: async (origin, args) => {
       input(exact(args, ["expectedAccountRevision", "careerName", "clubOptionID", "countryOptionID", ...(Object.hasOwn(args, "customClubName") ? ["customClubName"] : [])]) && integer(args.expectedAccountRevision, 1) && text(args.careerName, 128) && args.careerName.trim().length > 0 && option(args.clubOptionID) && option(args.countryOptionID) && (args.customClubName === undefined || (text(args.customClubName, 128) && args.customClubName.trim().length > 0)));
       return snap("createLocalCareer", origin, args);
@@ -149,9 +160,26 @@ export function createBackendLocalGamePlatform(bridge: Bridge, onContextInvalid:
     loadLocalCareer: (origin, r, id) => { input(integer(r, 1) && uuid(id)); return snap("loadLocalCareer", origin, { expectedAccountRevision: r, ownedCareerID: id }); },
     saveLocalCareer: (origin, id, r) => snap("saveLocalCareer", origin, currentArgs(id, r)),
     finishLocalPendingAction: (origin, r) => { input(integer(r, 1)); return snap("finishLocalPendingAction", origin, { expectedAccountRevision: r }); },
-    localTeamAdvice: unsupported, playLocalFirstFriendly: unsupported, playLocalNextFriendly: unsupported,
-    processLocalWeekly: unsupported, acknowledgeLocalWeekly: unsupported, renewLocalExpiredPlayer: unsupported,
-    releaseLocalExpiredPlayer: unsupported, signLocalTrialist: unsupported, retainLocalTrialist: unsupported,
-    releaseLocalTrialist: unsupported, keepLocalOffersOpen: unsupported, nativeSignIn: unsupported, nativeSignOut: unsupported,
+    localTeamAdvice: async (origin, id, r, formation) => { if (version !== 2) return unsupported(); input(text(formation, 128)); return await perform("localTeamAdvice", origin, { ...currentArgs(id, r), formation }) as LocalAdvice; },
+    playLocalFirstFriendly: unsupported, playLocalNextFriendly: unsupported,
+    processLocalWeekly: (origin, id, r) => general("processLocalWeekly", origin, id, r),
+    acknowledgeLocalWeekly: (origin, id, r) => general("acknowledgeLocalWeekly", origin, id, r),
+    renewLocalExpiredPlayer: (origin, id, r, selectionKey, weeklyWageMinorUnits, years, signingFeeMinorUnits) => { input(integer(selectionKey) && integer(weeklyWageMinorUnits, 1) && integer(years, 1) && years <= 5 && integer(signingFeeMinorUnits)); return general("renewLocalExpiredPlayer", origin, id, r, { selectionKey, weeklyWageMinorUnits, years, signingFeeMinorUnits }); },
+    releaseLocalExpiredPlayer: (origin, id, r, selectionKey) => { input(integer(selectionKey)); return general("releaseLocalExpiredPlayer", origin, id, r, { selectionKey }); },
+    signLocalTrialist: (origin, id, r, trialistKey) => trial("signLocalTrialist", origin, id, r, trialistKey),
+    retainLocalTrialist: (origin, id, r, trialistKey) => trial("retainLocalTrialist", origin, id, r, trialistKey),
+    releaseLocalTrialist: (origin, id, r, trialistKey) => trial("releaseLocalTrialist", origin, id, r, trialistKey),
+    keepLocalOffersOpen: (origin, id, r) => general("keepLocalOffersOpen", origin, id, r),
+    nativeSignIn: unsupported, nativeSignOut: unsupported,
+    ...(version === 2 ? {
+      playLocalMatch: (origin: LocalOrigin, id: CareerID, r: number, fixtureIndex: number, selection: import("./localGamePlatform").LocalSelection, playbackMode: string) => {
+        input(integer(fixtureIndex, -4) && ["full", "key-actions", "critical-only", "instant"].includes(playbackMode));
+        const source = lastSnapshot, fixture = source?.football.fixtures.find(f => f.fixture_index === fixtureIndex);
+        const neutral = source?.schemaVersion === 2 && source.career.id === id && source.accountRevision === r && source.capabilities.playMatch && fixture?.watchable_final === true && fixture.playable !== false && fixture.home_goals === null && ![fixture.home_club, fixture.away_club].includes(source.career.club_name);
+        validateBackendLocalSelection(selection, !neutral);
+        return general("playLocalMatch", origin, id, r, { fixtureIndex, selection, playbackMode });
+      },
+      advanceLocalPreseasonWeek: (origin: LocalOrigin, id: CareerID, r: number) => general("advanceLocalPreseasonWeek", origin, id, r),
+    } : {}),
   };
 }

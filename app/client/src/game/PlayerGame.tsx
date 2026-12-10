@@ -5,6 +5,7 @@ import {
   localOrigin,
   localDraftStorage,
   validateLocalSelection,
+  validateBackendLocalSelection,
   type LocalGamePlatform,
   type LocalLibrary,
   type LocalSnapshot,
@@ -1052,7 +1053,7 @@ function ordinal(value: number) {
 }
 
 function localFriendlyTarget(source: LocalSnapshot | null) {
-  if (!source || source.pendingAction || source.continuation !== "office")
+  if (!source || source.schemaVersion !== 1 || source.pendingAction || source.continuation !== "office")
     return null;
   const fixture = nextClubFixture(
     source.football.fixtures,
@@ -1083,6 +1084,15 @@ function localFriendlyTarget(source: LocalSnapshot | null) {
       fixture,
     };
   return null;
+}
+
+function localMatchTarget(source: LocalSnapshot | null, api: LocalGamePlatform | undefined) {
+  if (source?.schemaVersion !== 2) return localFriendlyTarget(source);
+  if (source.pendingAction || source.continuation !== "office" || !source.capabilities.playMatch || !api?.playLocalMatch) return null;
+  const fixture = nextClubFixture(source.football.fixtures, source.career.club_name);
+  if (!fixture || !Number.isSafeInteger(fixture.fixture_index) || fixture.fixture_index < -4) return null;
+  return { kind: "general" as const, fixtureIndex: fixture.fixture_index, fixture,
+    neutral: fixture.watchable_final === true && ![fixture.home_club, fixture.away_club].includes(source.career.club_name) };
 }
 
 export default function PlayerGame({
@@ -1832,6 +1842,9 @@ export default function PlayerGame({
   const uncertainWrite = localRefreshRequired.current
     ? "Refresh the native saved state for free before another instruction."
     : null;
+  const localPresentationUnavailable = snapshot?.schemaVersion === 2 &&
+    ["matchPresentation", "weeklyDue"].includes(snapshot.continuation) &&
+    !snapshot.capabilities.processWeekly && !snapshot.capabilities.acknowledgeWeekly;
   const recoveringCareer = localBusy;
   async function economyCommand(
     command: Record<string, unknown>,
@@ -1883,6 +1896,11 @@ export default function PlayerGame({
   ) {
     const source = snapshotRef.current;
     if (!source || source.pendingAction) return;
+    if (source.schemaVersion === 2 && source.continuation === "matchPresentation" && source.capabilities.acknowledgeWeekly && !source.capabilities.processWeekly) {
+      if (report?.season_review) { setMatchDayStage("season-review"); setView("report"); }
+      else await runLocalSnapshot((api, origin) => api.acknowledgeLocalWeekly(origin, source.career.id, source.accountRevision));
+      return;
+    }
     if (source.continuation === "weeklyPresentation") {
       await continueFromFinance();
       return;
@@ -2162,14 +2180,14 @@ export default function PlayerGame({
   }
   async function playNextMatch(kickOff = false, simulateNeutral = false) {
     const source = snapshotRef.current;
-    const target = localFriendlyTarget(source);
+    const target = localMatchTarget(source, local ?? undefined);
     if (
       !source ||
       !football ||
       !target ||
       source.pendingAction ||
       localRefreshRequired.current ||
-      simulateNeutral
+      (simulateNeutral && !(target?.kind === "general" && target.neutral))
     ) {
       unavailableLocalAction();
       return;
@@ -2180,7 +2198,7 @@ export default function PlayerGame({
       bench,
       formation,
     );
-    if (issues.length) {
+    if (issues.length && !(target.kind === "general" && target.neutral)) {
       setStatus(issues.join(" "));
       navigate("team");
       return;
@@ -2200,7 +2218,8 @@ export default function PlayerGame({
       planned_substitutions: [],
     };
     try {
-      validateLocalSelection(selection);
+      if (target.kind === "general") validateBackendLocalSelection(selection, !target.neutral);
+      else validateLocalSelection(selection);
     } catch (error) {
       showLocalFailure(error);
       return;
@@ -2208,7 +2227,9 @@ export default function PlayerGame({
     setProcessingMatchSubmission(true);
     try {
       await runLocalSnapshot((api, origin) =>
-        target.kind === "first"
+        target.kind === "general"
+          ? api.playLocalMatch!(origin, source.career.id, source.accountRevision, target.fixtureIndex, selection, playbackMode)
+          : target.kind === "first"
           ? api.playLocalFirstFriendly(
               origin,
               source.career.id,
@@ -2239,11 +2260,13 @@ export default function PlayerGame({
   const summerTraining = ["close-season", "preseason-weeks"].includes(
     living?.stage ?? "",
   );
-  const canPrepareLocalFriendly = localFriendlyTarget(snapshot) !== null;
+  const canPrepareLocalFriendly = localMatchTarget(snapshot, local ?? undefined) !== null;
   const continueStep: ContinueStep = snapshot?.capabilities.keepOffersOpen
     ? "transfer-offers"
-    : snapshot?.continuation === "requiredChoices"
+    : snapshot?.continuation === "requiredChoices" || snapshot?.capabilities.renewExpiredPlayer || snapshot?.capabilities.signTrialist || snapshot?.capabilities.releaseTrialist
       ? "routine-decisions"
+      : snapshot?.schemaVersion === 2 && snapshot.capabilities.advancePreseasonWeek && local?.advanceLocalPreseasonWeek
+        ? "preseason-week"
       : canPrepareLocalFriendly
         ? "next-match"
         : "career";
@@ -2257,6 +2280,12 @@ export default function PlayerGame({
     if (continueStep === "routine-decisions") {
       navigate("decisions");
       setStatus("Review renewals and academy decisions together.");
+      return;
+    }
+    if (continueStep === "preseason-week") {
+      const source = snapshotRef.current;
+      if (source?.schemaVersion === 2 && source.capabilities.advancePreseasonWeek && local?.advanceLocalPreseasonWeek)
+        void runLocalSnapshot((api, origin) => api.advanceLocalPreseasonWeek!(origin, source.career.id, source.accountRevision));
       return;
     }
     if (continueStep === "next-match") {
@@ -2639,6 +2668,11 @@ export default function PlayerGame({
       localBusyRef.current
     )
       return;
+    if (source.schemaVersion === 2 && source.continuation === "matchPresentation" && !source.capabilities.processWeekly) {
+      if (weeklyFinanceReport && weeklyFinanceReport.computerTransfers.length > 0) { setMatchDayStage("transfers"); setView("report"); }
+      else await continueAfterFinance("season-review");
+      return;
+    }
     const ledger = source.weekly ? mapLocalWeekly(source.weekly) : null;
     const result = await runLocalSnapshot((api, origin) =>
       api.acknowledgeLocalWeekly(
@@ -2733,6 +2767,16 @@ export default function PlayerGame({
   }
 
   function continueFromMatchReview() {
+    const source = snapshotRef.current;
+    if (source?.schemaVersion === 2 && ["matchPresentation", "weeklyDue"].includes(source.continuation) && !source.capabilities.processWeekly && !source.capabilities.acknowledgeWeekly) {
+      setStatus("Saved match review retained. Employment continuation is not connected in this version.");
+      return;
+    }
+    if (source?.schemaVersion === 2 && source.continuation === "matchPresentation" && source.capabilities.acknowledgeWeekly && !source.capabilities.processWeekly) {
+      if (report?.season_finance) { setWeeklyFinanceReport(mapLocalWeekly(report.season_finance)); setMatchDayStage("finance"); setView("report"); }
+      else void runLocalSnapshot((api, origin) => api.acknowledgeLocalWeekly(origin, source.career.id, source.accountRevision));
+      return;
+    }
     if (playerManagerDismissed) {
       void processWeeklyFinances("dismissal-office");
     } else if (postMatchAccountsProcessed) {
@@ -2766,6 +2810,11 @@ export default function PlayerGame({
   }
 
   function continueFromSeasonLaunch() {
+    const source = snapshotRef.current;
+    if (source?.schemaVersion === 2 && source.continuation === "matchPresentation" && source.capabilities.acknowledgeWeekly && !source.capabilities.processWeekly) {
+      void runLocalSnapshot((api, origin) => api.acknowledgeLocalWeekly(origin, source.career.id, source.accountRevision));
+      return;
+    }
     localStorage.setItem(
       `gaffer-season-launch-${activeCareerId}-${activeCareerSeason}`,
       "seen",
@@ -2806,7 +2855,9 @@ export default function PlayerGame({
     : "WEEKLY FINANCES";
   const seasonReviewMovements = report?.season_review?.movements ?? [];
   const matchReviewAction = {
-    label: processingWeeklyFinances
+    label: localPresentationUnavailable
+      ? "EMPLOYMENT CONTINUATION UNAVAILABLE"
+      : processingWeeklyFinances
       ? "BALANCING THE BOOKS…"
       : snapshot?.capabilities.processWeekly
         ? "CONTINUE · WEEKLY ACCOUNTS →"
@@ -2817,6 +2868,7 @@ export default function PlayerGame({
           : `CONTINUE · ${performanceDestinationLabel} →`,
     onContinue: continueFromMatchReview,
     disabled:
+      localPresentationUnavailable ||
       localBusy ||
       localRefreshRequired.current ||
       processingWeeklyFinances ||
@@ -2897,7 +2949,7 @@ export default function PlayerGame({
                     label: processingWeeklyFinances
                       ? "BALANCING THE BOOKS…"
                       : "CONTINUE · WEEKLY FINANCES →",
-                    onContinue: () => void processWeeklyFinances(),
+                    onContinue: () => snapshot?.schemaVersion === 2 && snapshot.capabilities.acknowledgeWeekly && !snapshot.capabilities.processWeekly ? continueFromMatchReview() : void processWeeklyFinances(),
                     disabled: processingWeeklyFinances,
                   }
                 : matchDayStage === "finance" && weeklyFinanceReport

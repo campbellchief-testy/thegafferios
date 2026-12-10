@@ -32,8 +32,8 @@ import WebKit
         let source="""
         (()=>{'use strict';
         const binding=\(token), native=window.webkit.messageHandlers.gafferBackend061;
-        const request=(message)=>native.postMessage(Object.assign({},message,{version:1,binding}));
-        Object.defineProperty(window,'gafferBackend061',{value:Object.freeze({version:1,request}),writable:false,configurable:false});
+        const request=(message)=>native.postMessage(Object.assign({},message,{version:2,binding}));
+        Object.defineProperty(window,'gafferBackend061',{value:Object.freeze({version:2,request}),writable:false,configurable:false});
         const blocked=()=>{try{window.webkit.messageHandlers.gafferBackend061Blocked.postMessage({});}catch(_){}};
         const denied=()=>{blocked();throw new Error('Network access is unavailable in the local game');};
         window.fetch=denied;window.XMLHttpRequest=function(){this.open=denied;this.send=denied;};

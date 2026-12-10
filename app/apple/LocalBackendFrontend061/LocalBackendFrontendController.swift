@@ -4,7 +4,7 @@ import Dispatch
 internal struct LocalBackendFrontendReply {
     let wire:LocalJSONValue
     let committed:Bool
-    var isSuccess:Bool {wire["kind"] == .string("library") || wire["kind"] == .string("snapshot")}
+    var isSuccess:Bool {wire["kind"] == .string("library") || wire["kind"] == .string("snapshot") || wire["kind"] == .string("advice")}
     static func success(_ kind:String,_ value:LocalJSONValue,committed:Bool=false)->Self {.init(wire:.object(["kind":.string(kind),"value":value]),committed:committed)}
     static func failure(_ code:String,_ disposition:String)->Self {
         let kind=disposition == "rejectedBeforeAcceptance" ? "rejectedBeforeAcceptance":disposition == "outcomeUnknown" ? "outcomeUnknown":"unavailableRead"
@@ -45,9 +45,9 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
             }
         }
     }
-    private struct Availability {let pending:LocalJSONValue,canSave:Bool}
+    private struct Availability {let pending:LocalJSONValue,canSave:Bool;var current:SQLiteOwnedBackendOperation?=nil,match:SQLiteOwnedBackendOperation?=nil,weekly:SQLiteOwnedBackendOperation?=nil,enabled:Set<String>=[]}
     private func summary(_ action:String,_ compatibility:String,_ finish:Bool)->LocalJSONValue {.object(["action":.string(action),"compatibility":.string(compatibility),"canFinish":.bool(finish)])}
-    private func availability(_ capture:SQLiteStoreCapture)throws->Availability {
+    private func availability(_ capture:SQLiteStoreCapture,version:Int=1)throws->Availability {
         if authority.hasUnresolvedPaidLoad{return Availability(pending:summary("loadLocalCareer","compatible",true),canSave:false)}
         if capture.pendingCleanup != nil{return Availability(pending:summary("deleteCareer","unavailable",false),canSave:false)}
         if let p=capture.account.pending {
@@ -62,17 +62,23 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
         let proof:SQLiteOwnedBackendOperation?
         do{proof=try store.currentBackend(capture:capture)}catch LocalBackendFailure.unavailable{return Availability(pending:summary("legacyAdoption","unavailable",false),canSave:false)}
         guard let proof,proof.descriptor.context == ruleContext else{return Availability(pending:summary("incompatibleContext","incompatible",false),canSave:false)}
-        guard record.continuation == .office else{return Availability(pending:summary("required."+record.continuation.rawValue,"unavailable",false),canSave:false)}
-        try LocalLegacyContinuation.requireOrdinaryAdmission(request:.save,record:record,currentFamily:proof.descriptor.request.family)
-        return Availability(pending:.null,canSave:true)
+        if version == 1 {
+            guard record.continuation == .office else{return Availability(pending:summary("required."+record.continuation.rawValue,"unavailable",false),canSave:false)}
+            try LocalLegacyContinuation.requireOrdinaryAdmission(request:.save,record:record,currentFamily:proof.descriptor.request.family)
+            return Availability(pending:.null,canSave:true)
+        }
+        let active=try store.activeBackendSources(proof)
+        var state=Availability(pending:.null,canSave:false,current:proof,match:active.match,weekly:active.weekly)
+        state.enabled=try generalCapabilities(capture,state)
+        return Availability(pending:.null,canSave:state.enabled.contains("currentSave"),current:proof,match:active.match,weekly:active.weekly,enabled:state.enabled)
     }
-    private func view(_ capture:SQLiteStoreCapture,origin:LocalOrigin,library:Bool,mutation:Bool=false)throws->LocalBackendFrontendReply {
-        let state=try availability(capture)
+    private func view(_ capture:SQLiteStoreCapture,origin:LocalOrigin,library:Bool,mutation:Bool=false,version:Int=1)throws->LocalBackendFrontendReply {
+        let state=try availability(capture,version:version)
         let kind:String,value:LocalJSONValue
         if library || capture.currentRecord==nil || state.pending != .null {
             guard !mutation else{throw LocalBackendFrontendFailure.projectionUnavailable}
-            kind="library";value=try LocalBackendFrontendProjection.library(capture,origin:origin,setup:setup,pending:state.pending,canSave:state.canSave)
-        }else{kind="snapshot";value=try LocalBackendFrontendProjection.snapshot(capture,origin:origin,catalogue:catalogue,canSave:state.canSave)}
+            kind="library";value=try LocalBackendFrontendProjection.library(capture,origin:origin,setup:setup,pending:state.pending,canSave:state.canSave,version:version)
+        }else{kind="snapshot";value=try LocalBackendFrontendProjection.snapshot(capture,origin:origin,catalogue:catalogue,canSave:state.canSave,version:version,current:state.current,match:state.match,weekly:state.weekly,enabled:state.enabled)}
         try authorize(origin);try store.requireCurrent(capture);try authorize(origin)
         return .success(kind,value,committed:mutation)
     }
@@ -82,50 +88,174 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
             try authorize(captured)
             guard request.origin == captured || (request.action == "localLibrary" && request.origin == nil)else{throw LocalBackendFrontendFailure.contextInvalid}
             switch request.action {
-            case "localLibrary":return try view(store.captureCurrent(),origin:captured,library:true)
-            case "resumeLocalCareer":return try view(store.captureCurrent(),origin:captured,library:false)
+            case "localLibrary":return try view(store.captureCurrent(),origin:captured,library:true,version:request.version)
+            case "resumeLocalCareer":return try view(store.captureCurrent(),origin:captured,library:false,version:request.version)
             case "createLocalCareer":
                 let expected=request.revision!,capture=try store.captureCurrent(expectedAccountRevision:expected)
-                guard try availability(capture).pending == .null else{throw LocalBackendFrontendFailure.unsupportedProgression}
+                guard try availability(capture,version:request.version).pending == .null else{throw LocalBackendFrontendFailure.unsupportedProgression}
                 let options=try setup.resolve(request.fields)
                 // One actual native intent: immutable identifiers/seed are chosen once before this authority call.
                 let careerID=UUID().uuidString.lowercased(),seed=Int64(UInt16.random(in:UInt16.min...UInt16.max))
                 let key=try LocalBackendOperationCodec.operationKey(careerID:careerID,reservedRevision:expected+1)
                 let reply=try authority.createNamed(careerID:careerID,operationID:key,expectedAccountRevision:expected,seed:seed,careerName:options.career,clubName:options.club,country:options.country,authorize:{try self.authorize(captured)})
-                committed=true;return try afterMutation(reply,origin:captured)
+                committed=true;return try afterMutation(reply,origin:captured,version:request.version)
             case "saveLocalCareer":
                 let expected=request.revision!,capture=try store.readForAction(careerID:request.careerID!,expectedAccountRevision:expected)
-                guard try availability(capture).canSave else{throw LocalBackendFrontendFailure.unsupportedProgression}
+                guard try availability(capture,version:request.version).canSave else{throw LocalBackendFrontendFailure.unsupportedProgression}
                 let key=try LocalBackendOperationCodec.operationKey(careerID:request.careerID!,reservedRevision:expected+1)
                 let reply=try authority.perform(careerID:request.careerID!,operationID:key,expectedAccountRevision:expected,request:.save,authorize:{try self.authorize(captured)})
-                committed=true;return try afterMutation(reply,origin:captured)
+                committed=true;return try afterMutation(reply,origin:captured,version:request.version)
             case "loadLocalCareer":
                 let capture=try store.captureCurrent(expectedAccountRevision:request.revision!)
-                guard try availability(capture).pending == .null else{throw LocalBackendFrontendFailure.unsupportedProgression}
+                guard try availability(capture,version:request.version).pending == .null else{throw LocalBackendFrontendFailure.unsupportedProgression}
                 let reply=try authority.beginPaidLoad(careerID:request.careerID!,expectedAccountRevision:request.revision!,authorize:{try self.authorize(captured)})
-                committed=true;return try view(reply.capture,origin:captured,library:false,mutation:true)
+                committed=true;return try view(reply.capture,origin:captured,library:false,mutation:true,version:request.version)
+            case "localTeamAdvice":
+                let capture=try store.readForAction(careerID:request.careerID!,expectedAccountRevision:request.revision!),state=try availability(capture,version:2)
+                guard state.pending == .null,state.enabled.contains("teamAdvice"),var world=capture.currentRecord?.world,let human=world.state["human_club_key"]?.integer,let clubs=world.state["clubs"]?.array,human>=0,human<Int64(clubs.count),let formation=request.fields["formation"]?.string,clubs[Int(human)]["default_formation"] == .string(formation)else{throw LocalBackendFrontendFailure.unsupportedProgression}
+                guard var selected=try LocalSeasonSelection.selection(world:&world,clubKey:Int(human)).object else{throw LocalBackendFrontendFailure.projectionUnavailable}
+                if selected["individual_tactics"] == .array([]){selected["individual_tactics"] = .object([:])}
+                if selected["planned_substitutions"] == nil{selected["planned_substitutions"] = .array([])}
+                let selection=LocalJSONValue.object(selected);_=try LocalGameAction.selection(selection)
+                let value=try LocalBackendFrontendProjection.advice(capture,origin:captured,selection:selection)
+                try authorize(captured);try store.requireCurrent(capture);try authorize(captured);return .success("advice",value)
+            case "playLocalMatch","advanceLocalPreseasonWeek","processLocalWeekly","acknowledgeLocalWeekly","renewLocalExpiredPlayer","releaseLocalExpiredPlayer","signLocalTrialist","retainLocalTrialist","releaseLocalTrialist","keepLocalOffersOpen":
+                let capture=try store.readForAction(careerID:request.careerID!,expectedAccountRevision:request.revision!),state=try availability(capture,version:2)
+                let caps=["playLocalMatch":"playMatch","advanceLocalPreseasonWeek":"advancePreseasonWeek","processLocalWeekly":"processWeekly","acknowledgeLocalWeekly":"acknowledgeWeekly","renewLocalExpiredPlayer":"renewExpiredPlayer","releaseLocalExpiredPlayer":"releaseExpiredPlayer","signLocalTrialist":"signTrialist","retainLocalTrialist":"retainTrialist","releaseLocalTrialist":"releaseTrialist","keepLocalOffersOpen":"keepOffersOpen"]
+                guard state.pending == .null,let cap=caps[request.action],state.enabled.contains(cap)else{throw LocalBackendFrontendFailure.unsupportedProgression}
+                let action=try generalRequest(request,capture:capture,state:state),key=try LocalBackendOperationCodec.operationKey(careerID:request.careerID!,reservedRevision:request.revision!+1)
+                let reply=try authority.perform(careerID:request.careerID!,operationID:key,expectedAccountRevision:request.revision!,request:action,authorize:{try self.authorize(captured)})
+                committed=true;return try afterMutation(reply,origin:captured,version:request.version)
             case "finishLocalPendingAction":
                 // The echoed revision cannot replace the retained operation/source/paid target. No new intent is assembled.
                 if authority.hasUnresolvedPaidLoad {
                     let reply=try authority.finishOriginalPaidLoad(authorize:{try self.authorize(captured)})
-                    committed=true;return try view(reply.capture,origin:captured,library:false,mutation:true)
+                    committed=true;return try view(reply.capture,origin:captured,library:false,mutation:true,version:request.version)
                 }
                 let reply=try authority.finishPending(authorize:{try self.authorize(captured)})
-                committed=true;return try afterMutation(reply,origin:captured)
+                committed=true;return try afterMutation(reply,origin:captured,version:request.version)
             default:throw LocalBackendFrontendFailure.unsupportedProgression
             }
         }catch {
             if !isCurrent(captured) || (error as? LocalBackendFrontendFailure).map({if case .contextInvalid=$0{return true};return false}) == true{return .failure("contextInvalid","contextInvalid")}
             if committed{return .failure("projectionUnavailable","snapshotUnavailable")}
-            let mutation = !["localLibrary","resumeLocalCareer"].contains(request.action)
+            let mutation = !["localLibrary","resumeLocalCareer","localTeamAdvice"].contains(request.action)
             if mutation && authority.hasUnresolvedFrontendOperation{return .failure("persistenceUnknown","outcomeUnknown")}
             return classify(error,mutation:mutation,recovery:request.action == "finishLocalPendingAction")
         }
     }
-    private func afterMutation(_ reply:LocalBackendReply,origin:LocalOrigin)throws->LocalBackendFrontendReply {
+    private func afterMutation(_ reply:LocalBackendReply,origin:LocalOrigin,version:Int=1)throws->LocalBackendFrontendReply {
         let capture=try store.captureCurrent()
         guard capture.currentReference == reply.reference,capture.account.revision == reply.observedAccountRevision else{throw LocalBackendFrontendFailure.projectionUnavailable}
-        return try view(capture,origin:origin,library:false,mutation:true)
+        return try view(capture,origin:origin,library:false,mutation:true,version:version)
+    }
+    private func progressionAllowed(_ capture:SQLiteStoreCapture,_ state:Availability)throws->Bool {
+        do {
+            //038 uses the request only to select its common read-only progression guard; no completeSeason computation runs.
+            try LocalBackendProgressionAdmission.require(request:.completeSeason,currentRecord:capture.currentRecord,activeMatch:state.match.map{LocalBackendProgressionAdmission.projection($0)},activeWeekly:state.weekly.map{LocalBackendProgressionAdmission.projection($0)})
+            return true
+        }catch LocalBackendProgressionAdmission.Failure.priorCycleUnsettled{return false}
+        catch LocalBackendProgressionAdmission.Failure.requiredDecisionsPending{return false}
+        catch{throw error}
+    }
+    private func nextFixture(_ record:LocalCareerRecord)throws->(index:Int,managed:Bool)? {
+        let world=record.world
+        guard let human=world.state["human_club_key"]?.integer,let clubs=world.state["clubs"]?.array,human>=0,human<Int64(clubs.count),let name=clubs[Int(human)]["name"]?.string,let rows=try LocalCalendarViews.fixtures(world)["fixtures"]?.array else{throw LocalBackendFrontendFailure.projectionUnavailable}
+        let candidates=rows.filter{$0["playable"] == .bool(true) && $0["home_goals"] == .null && ($0["home_club"] == .string(name) || $0["away_club"] == .string(name) || $0["watchable_final"] == .bool(true))}.sorted{a,b in
+            let left=a["date"]?.string ?? "",right=b["date"]?.string ?? "";return left == right ? (a["fixture_index"]?.integer ?? 0)<(b["fixture_index"]?.integer ?? 0):left.utf8.lexicographicallyPrecedes(right.utf8)
+        }
+        guard let fixture=candidates.first,let n=fixture["fixture_index"]?.integer,let index=Int(exactly:n),index>=(-4)else{return nil}
+        try LocalMatchCalendar.assertFixtureSequence(world:world,fixtureIndex:index,isFriendly:index<0)
+        return(index,fixture["home_club"] == .string(name) || fixture["away_club"] == .string(name))
+    }
+    private func generalCapabilities(_ capture:SQLiteStoreCapture,_ state:Availability)throws->Set<String> {
+        guard let record=capture.currentRecord,let proof=state.current else{throw LocalBackendFrontendFailure.projectionUnavailable}
+        var result:Set<String>=[]
+        let world=record.world,bridge=LocalLegacyContinuation.isBridgeFamily(proof.descriptor.request.family)
+        if bridge{try LocalLegacyContinuation.validateLegacy(record)}
+        if !bridge || record.continuation == .office{result.insert("currentSave")}
+        if record.continuation == .office {
+            let status=world.state["living"]?["manager"]?["status"]?.string ?? "employed"
+            if status == "employed"{result.insert("teamAdvice")}
+            if status == "employed",try !LocalContinuationRules.requiresChoices(world),try progressionAllowed(capture,state) {
+                let stage=world.state["calendar"]?["stage"]?.string ?? ""
+                if status == "employed",["close-season","preseason-weeks"].contains(stage){result.insert("advancePreseasonWeek")}
+                else {
+                    do{if try nextFixture(record) != nil{result.insert("playMatch")}}
+                    catch let e as LocalMatchCalendar.Failure {switch e{case .summerTrainingRequired,.preseasonFinished,.nextFriendlyRequired,.fourFriendliesRequired:break;default:throw e}}
+                }
+            }
+        }
+        if [.matchPresentation,.weeklyDue].contains(record.continuation),record.weekly == nil {
+            if bridge{result.insert("processWeekly")}
+            else if let match=state.match {
+                if match.outcome.value["season_advanced"] == .bool(true){result.insert("acknowledgeWeekly")}
+                else if state.weekly == nil,world.state["living"]?["manager"]?["status"] == .string("employed"){result.insert("processWeekly")}
+            }
+        }
+        if record.continuation == .weeklyPresentation,record.weekly != nil,bridge || state.weekly != nil{result.insert("acknowledgeWeekly")}
+        if [.office,.requiredChoices].contains(record.continuation) {
+            if let human=world.state["human_club_key"]?.integer,let players=world.state["players"]?.array {
+                for player in players where player["club_key"] == .integer(human) {
+                    if try LocalContractClock.isExpired(world,player:player){result.formUnion(["renewExpiredPlayer","releaseExpiredPlayer"]);break}
+                }
+            }
+            if let trials=world.state["living"]?["youth"]?["trialists"]?.array,trials.contains(where:{$0["review_pending"] == .bool(true)}){result.formUnion(["signTrialist","releaseTrialist"]);if trials.contains(where:{$0["review_pending"] == .bool(true) && ($0["trial_matches_remaining"]?.integer ?? 0)>0}){result.insert("retainTrialist")}}
+            if try !LocalContinuationRules.offerKeys(world).isEmpty{result.insert("keepOffersOpen")}
+        }
+        return result
+    }
+    private func generalRequest(_ request:LocalBackendFrontendRequest,capture:SQLiteStoreCapture,state:Availability)throws->LocalBackendRequest {
+        guard let record=capture.currentRecord,let proof=state.current else{throw LocalBackendFrontendFailure.unsupportedProgression}
+        let bridge=LocalLegacyContinuation.isBridgeFamily(proof.descriptor.request.family)
+        switch request.action {
+        case "playLocalMatch":
+            guard let target=try nextFixture(record),request.fields["fixtureIndex"] == .integer(Int64(target.index)),let raw=request.fields["selection"],let mode=request.fields["playbackMode"]?.string,let playback=LocalPlaybackMode(rawValue:mode)else{throw LocalBackendFrontendFailure.unsupportedProgression}
+            let selection=try LocalBackendFrontendRequest.selection(raw,requiresXI:target.managed)
+            if target.managed {guard let human=record.world.state["human_club_key"]?.integer else{throw LocalBackendFrontendFailure.projectionUnavailable};try LocalLineupValidator.validate(world:record.world,clubKey:Int(human),starting:selection.starting,bench:selection.bench,formation:selection.formation)}
+            return .match(fixtureIndex:target.index,selection:selection,mode:playback)
+        case "advanceLocalPreseasonWeek":return .living(.advancePreseasonWeek)
+        case "processLocalWeekly":
+            if bridge{return .legacyContinuation(action:.settleWeekly)}
+            guard let match=state.match,match.outcome.value["season_advanced"] == .bool(false),state.weekly == nil else{throw LocalBackendFrontendFailure.unsupportedProgression}
+            return .weekly(sourceMatch:match.descriptor.operationID)
+        case "acknowledgeLocalWeekly":
+            if bridge{return .legacyContinuation(action:.acknowledgeWeekly)}
+            guard let match=state.match else{throw LocalBackendFrontendFailure.unsupportedProgression}
+            if let weekly=state.weekly{return .acknowledgePresentation(.weekly(sourceMatch:match.descriptor.operationID,sourceWeekly:weekly.descriptor.operationID))}
+            guard match.outcome.value["season_advanced"] == .bool(true)else{throw LocalBackendFrontendFailure.unsupportedProgression}
+            return .acknowledgePresentation(.seasonAdvancedMatch(sourceMatch:match.descriptor.operationID))
+        case "keepLocalOffersOpen":
+            let keys=try LocalContinuationRules.offerKeys(record.world);guard !keys.isEmpty else{throw LocalBackendFrontendFailure.unsupportedProgression}
+            if bridge{return .legacyContinuation(action:.keepOffersOpen(keys))}
+            if let match=state.match,let weekly=state.weekly {
+                if ["weekly","decision"].contains(proof.descriptor.request.family){return .keepOffersOpen(keys:keys)}
+                do{try LocalBackendComputation.requireFinancialAcknowledgement(LocalBackendComputation.presentationSource(proof),match:LocalBackendComputation.presentationSource(match),weekly:LocalBackendComputation.presentationSource(weekly));return .keepOffersOpen(keys:keys)}catch LocalBackendFailure.unavailable{}
+            }
+            return .economy(.reviewOffers(keys:keys))
+        default:
+            let d=request.fields
+            func n(_ key:String)throws->Int {Int(try LocalBackendFrontendRequest.integer(d[key],minimum:0))}
+            let decision:LocalPendingClubDecision
+            switch request.action {
+            case "renewLocalExpiredPlayer":decision=try .renew(playerKey:n("selectionKey"),weeklyWage:n("weeklyWageMinorUnits"),years:n("years"),signingFee:n("signingFeeMinorUnits"))
+            case "releaseLocalExpiredPlayer":decision=try .releaseExpired(playerKey:n("selectionKey"))
+            case "signLocalTrialist":decision=try .signTrialist(key:LocalBackendFrontendRequest.text(d["trialistKey"],limit:50))
+            case "retainLocalTrialist":decision=try .retainTrialist(key:LocalBackendFrontendRequest.text(d["trialistKey"],limit:50))
+            case "releaseLocalTrialist":decision=try .releaseTrialist(key:LocalBackendFrontendRequest.text(d["trialistKey"],limit:50))
+            default:throw LocalBackendFrontendFailure.unsupportedProgression
+            }
+            _=try LocalClubDecisionComputation.pendingTarget(world:record.world,decision:decision)
+            if bridge{return .legacyContinuation(action:.resolve(decision))}
+            if let match=state.match,let weekly=state.weekly,match.outcome.value["season_advanced"] == .bool(false){return .decision(sourceMatch:match.descriptor.operationID,sourceWeekly:weekly.descriptor.operationID,decision:decision)}
+            switch decision {
+            case let .renew(key,wage,years,fee):return .economy(.renew(playerKey:key,weeklyWage:wage,years:years,signingFee:fee))
+            case let .releaseExpired(key):return .economy(.releaseExpiredPlayer(playerKey:key))
+            case let .signTrialist(key):return .living(.signTrialist(key:key))
+            case let .retainTrialist(key):return .living(.retainTrialist(key:key))
+            case let .releaseTrialist(key):return .living(.releaseTrialist(key:key))
+            }
+        }
     }
     private func classify(_ error:Error,mutation:Bool,recovery:Bool)->LocalBackendFrontendReply {
         if let error=error as? LocalStoreFailure {
@@ -153,7 +283,15 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
             case .projectionUnavailable:return .failure("projectionUnavailable","readUnavailable")
             }
         }
-        if error is LocalBackendFailure || error is LocalLegacyContinuation.Failure {return .failure(recovery ? "recoveryFailed":"incompatibleRecovery",recovery ? "recoveryUnavailable":"readUnavailable")}
+        if let e=error as? LocalLineupValidator.Failure {if case .malformedWorld=e{return .failure("corruptStore","readUnavailable")};return .failure("invalidSelection","rejectedBeforeAcceptance")}
+        if let e=error as? LocalControllerFailure {switch e{case .staleContext:return .failure("contextInvalid","contextInvalid");case .malformedRecord:return .failure("corruptStore","readUnavailable");case .invalidInput:return .failure("invalidSelection","rejectedBeforeAcceptance");default:return .failure("unsupportedProgression","rejectedBeforeAcceptance")}}
+        if let e=error as? LocalSeasonSelection.Failure {return .failure(e == .malformedWorld ? "corruptStore":"invalidSelection",e == .malformedWorld ? "readUnavailable":"rejectedBeforeAcceptance")}
+        if let e=error as? LocalBackendProgressionAdmission.Failure {return .failure(e == .invalidEvidence ? "corruptStore":"unsupportedProgression",e == .invalidEvidence ? "readUnavailable":"rejectedBeforeAcceptance")}
+        if let e=error as? LocalIntervalComputationFailure {switch e{case .notCurrent:return .failure("unsupportedProgression","rejectedBeforeAcceptance");case .invalidInput:return .failure("invalidTerms","rejectedBeforeAcceptance");default:return .failure("corruptStore","readUnavailable")}}
+        if let e=error as? LocalEconomyCommands.Failure {switch e{case .business:return .failure("domainRejected","rejectedBeforeAcceptance");case .invalidArgument:return .failure("invalidTerms","rejectedBeforeAcceptance");default:return .failure("corruptStore","readUnavailable")}}
+        if let e=error as? LocalLivingCommands.Failure {switch e{case .business:return .failure("domainRejected","rejectedBeforeAcceptance");case .invalidArgument:return .failure("invalidTerms","rejectedBeforeAcceptance");default:return .failure("corruptStore","readUnavailable")}}
+        if let e=error as? LocalBackendFailure {switch e{case .invalidEvidence:return .failure("corruptStore",recovery ? "recoveryUnavailable":"readUnavailable");case .invalidRequest:return .failure("invalidRequest","rejectedBeforeAcceptance");case .conflict:return .failure("staleRevision","rejectedBeforeAcceptance");case .incompatibleContext:return .failure("incompatibleRecovery",recovery ? "recoveryUnavailable":"readUnavailable");default:return .failure(recovery ? "recoveryFailed":"unsupportedProgression",recovery ? "recoveryUnavailable":"rejectedBeforeAcceptance")}}
+        if error is LocalLegacyContinuation.Failure {return .failure(recovery ? "recoveryFailed":"incompatibleRecovery",recovery ? "recoveryUnavailable":"readUnavailable")}
         return .failure("projectionUnavailable","readUnavailable")
     }
 }
