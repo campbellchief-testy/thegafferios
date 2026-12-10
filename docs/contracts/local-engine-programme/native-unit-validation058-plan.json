@@ -79,6 +79,13 @@
     "fresh_default_all": "ACTIVE",
     "functional_performance_RSS_acceptance": "PENDING",
     "wallet500_runs_planned": 1,
-    "frozen_physical_execution_inputs": true
+    "frozen_physical_execution_inputs": true,
+    "partial_authority": {
+      "cumulative_assertions": 49,
+      "elapsed_seconds": 568.4584920406342,
+      "runtime_diagnostics_bytes": 0,
+      "active_next": "legacy",
+      "overall_exit": null
+    }
   }
 }
