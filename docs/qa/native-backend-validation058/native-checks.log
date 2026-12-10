@@ -118,3 +118,25 @@ CASE 031 reviewed trial retained once then signed with unique reserve youth cont
 CASE 031 development command preserves player attributes and explicit plan traversal
 CASE 031 stadium commitment spends once and rejects second overlapping project
 {"cases":["029 accepted bid reserves cash without spending and duplicate bid rejects","029 transfer reject reopen cancel then fresh bid and actual signing","029 transfer covenant and insufficient all-in cash reject without caller mutation","029 free agent talks counter cancel reopen and sign new unique player","029 free agent compensation paid only on completed signing and poor caller unchanged","029 nonexpired general renewal pays exact fee preserves clocks and clears alerts","029 bidirectional allocations conserve cash and retain last twenty entries","029 wage shortfall reallocation fixes review without cash debit","029 allocation covenant payroll floor and unfunded reallocation are typed and pure","029 rejection reinserts colliding key and retains insertion suffix not lexical keys","029 accepted incoming sale credits exact offer and removes squad ownership","029 overdraft tick exposes actual embargo and chairman-sale ledger without altering caller","031 application creates offer without appointing then decline rejects stale reply","031 acceptance switches club finances roster board history and real announcement","031 recent employer rejects application without creating offer","031 unsolicited approach accepts actual pending item and duplicate accept fails","031 unemployed recovery application appointments preserve nil metadata semantics","031 unemployed advance actually plays earliest league date and increments clocks once","031 positive preseason five weeks emits own retirement news then opens friendlies","031 reviewed trial retained once then signed with unique reserve youth contract","031 development command preserves player attributes and explicit plan traversal","031 stadium commitment spends once and rejects second overlapping project"],"checks":132,"group":"all","live_storage":false,"PHP_comparison":false,"status":"PASS"}
+
+056 season/annual/managed
+INPUT real complete call with one unplayed league fixture plus real playoff tournaments
+CASE 028 positive complete computes remaining fixture playoffs honours and end marker
+INPUT actual completed native output to positive rollover
+CASE 028033 positive rollover rebuilds calendar and retains reset movement tables
+CASE 030 annual real honour grace history and funded allocation branches
+CASE 030 own retirement snapshot and actual AI goalkeeper regeneration are nonvacuous
+CASE 030 mandatory annual dismissal restores finances replacement news and recovery
+INPUT actual competitive spatial computation and earlier CPU catchup
+CASE 032033 real competitive computation catches up CPU and preserves explicit order
+CASE 032 playback projection cannot change computed competitive world or score
+CASE 032 real neutral FA final uses AI selections without human match or weekly advance
+INPUT real managed European final → one weekly → completion → annual → rollover
+CASE 032 European final performs one finance and keeps retained result after rollover reset
+INPUT real native friendly and actual settled interval for decision projections
+CASE 035 accepted explicit renewal projects real fee terms ledger and immutable input
+CASE 035 valid low offer records rejection rather than charge or exception
+CASE 035 sign retain release project distinct actual academy effects
+CASE 035 strict clock market and numeric mismatches cannot be normalized away
+CASE 035 actual ledger corrupt chain extra key and cash fail exact evidence checks
+{"cases":["028 positive complete computes remaining fixture playoffs honours and end marker","028033 positive rollover rebuilds calendar and retains reset movement tables","030 annual real honour grace history and funded allocation branches","030 own retirement snapshot and actual AI goalkeeper regeneration are nonvacuous","030 mandatory annual dismissal restores finances replacement news and recovery","032033 real competitive computation catches up CPU and preserves explicit order","032 playback projection cannot change computed competitive world or score","032 real neutral FA final uses AI selections without human match or weekly advance","032 European final performs one finance and keeps retained result after rollover reset","035 accepted explicit renewal projects real fee terms ledger and immutable input","035 valid low offer records rejection rather than charge or exception","035 sign retain release project distinct actual academy effects","035 strict clock market and numeric mismatches cannot be normalized away","035 actual ledger corrupt chain extra key and cash fail exact evidence checks"],"checks":183,"group":"all","PHP_comparison":false,"status":"PASS"}
