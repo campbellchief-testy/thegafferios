@@ -1,0 +1,5 @@
+# Alias048 owner boundary
+
+Owner890ead226d49b3e0217e6022ff22a25c0daa45b1186bc2ddfb9b83a690c00f8b APPROVED for existing source-only directioned52af83 / plan0107ab96. Actual isolated actor HEADa2f03c23a357785f1e650ab8b8ddd61cc67a3cfb and delivery/local-live-alias048 branch verified. Exact four existing paths match plan; no new paths. All four accepted git pre-edit hashes equal the prior plan and626 protected actual file hashes independently exact.
+
+General raw input receives explicit alias order and returns updated order; only the existing authenticated canonical-source computation derives lexical order. Preserve incoming assignment then outgoing unset, existing positions, same-player behavior and true order-based list shape. No operation-schema/proof/claim/project changes, no default sorting of raw objects, no test/runtime gate. Final source review occurs on coherent freeze; this owner check does not imply WIP source approval.047 generation waits accepted048 actual integration. No compiler/tests/PHP or engine/storage operation performed.

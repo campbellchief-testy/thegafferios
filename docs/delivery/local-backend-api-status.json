@@ -1,6 +1,6 @@
 {
   "status": "Bounded backend/API progress snapshot, not full-game completion score",
-  "baseline_main": "a2f03c23a357785f1e650ab8b8ddd61cc67a3cfb",
+  "baseline_main": "66f6c6aa47c4e653daad71456c572951107b1857",
   "priority": [
     "Complete backend production implementation and commit cohesive batches",
     "Then port native behavioral test sources",
@@ -420,6 +420,26 @@
       "tests_executed": false,
       "PHP_equivalence_measured": false,
       "stateful_execution": false
+    },
+    {
+      "id": "liveAlias048",
+      "production_commit": "8da5ac22d807c8e9cc449dad6b9dd8c5c44ed044",
+      "production_written": true,
+      "source_reviewed": true,
+      "compile_checked": false,
+      "tests_ported": false,
+      "tests_executed": false,
+      "PHP_equivalence_measured": false
+    },
+    {
+      "id": "identityRefresh047",
+      "production_commit": "66f6c6aa47c4e653daad71456c572951107b1857",
+      "production_written": true,
+      "source_reviewed": true,
+      "compile_checked": false,
+      "tests_ported": false,
+      "tests_executed": false,
+      "PHP_equivalence_measured": false
     }
   ],
   "limits": [
@@ -428,18 +448,22 @@
     "Full lower-level families, CPU/season orchestration, copied migration, durability/protection/device and final frontend acceptance remain open."
   ],
   "updated_utc": "2026-12-09T22:20:31.851378+00:00",
-  "current_execution": "Origin045 is source-reviewed and committed at `ed8d183`; its118-source production-only typecheck passed with empty diagnostics. Activation046 is source-reviewed and committed at `a2f03c2`: dormant real-root staging/resume and distinct native-origin one-grant opening are authored, with no compilation or stateful execution attributed to046. No Keychain, claim, pointer, database, import, deletion, installed-app or profile operation has run. Identity047 has four authored inputs frozen; the old generated pair remains stale and generation waits for accepted048 in the same checkout. Live alias048 is actually assigned in a fresh accepted046 actor, fixing the supported raw engine-name insertion-order seam through an explicit sidecar and authenticated036 adapter. No ALL-backend-complete or test-phase transition is declared. Legacy V1 continuation/conversion and archived-generation removal remain unsupported policy/code modes, not merely tests awaiting execution. Production implementation remains first, native test sources second, test execution later; PHP expected-output comparison requires explicit user approval after backend OR frontend, with no automatic start or frontend blocker.",
+  "current_execution": "Live alias048 is source-reviewed and committed at `8da5ac2`; the general API now carries exact engine-name order and036 derives it only from authenticated reopened input. Identity047 is source/artifact-reviewed and committed at `66f6c6a`; actual generator and nonmutating check passed on the same accepted046+048 checkout. The declared preimage is123 production inputs/119Swift plus two resources, payload `c4e348d59e00198f8acbcd3c94c48084c72ee631f2cd931d6efdd0a341aa1b99`. This is declared-source identity, not runtime binary attestation or selected-app adoption. Neither048 nor047 has Swift compilation, unit or gameplay execution attributed to its current bytes. No stateful storage, Keychain, profile or app action occurred. The bounded family inventory identifies no other concrete missing core new-native gameplay family; this is not an exhaustive100% audit. Legacy V1 continuation/conversion and full deletion of retained archived generations remain policy-and-code open. No ALL-backend-complete or native test-source/execution phase is declared until that supported-scope decision is explicit. PHP comparison remains held for explicit user approval after backend OR frontend.",
   "sqliteS3_preparation": {
     "state": "COPIED_IMPORT044_SOURCE_COMMITTED_UNEXECUTED",
     "scope": "Copied temporary roots/data only; live authority/adoption unavailable",
     "historical_design": "Original S3 read-only design preserved; source044 is its bounded implemented successor"
   },
   "next_leaf_preparation": {
-    "state": "SUPPORTED_ALIAS_ORDER_SOURCE_ACTIVE_FINAL_IDENTITY_WAITING",
+    "state": "KNOWN_SUPPORTED_NATIVE_CORE_WRITTEN_POLICY_CODE_MODES_OPEN",
     "all_backend_complete": false,
     "test_phase_started": false,
-    "live_activation": "not authorized",
-    "legacy_mutation_archive_policy": "unsupported policy/code modes requiring explicit product decisions"
+    "open_modes": [
+      "legacyV1 continuation/conversion",
+      "retained archived-generation full deletion"
+    ],
+    "inventory_limit": "Bounded source mapping; no exhaustive100% claim",
+    "live_activation": "not authorized"
   },
   "acceptance_policy": {
     "current": "Architect-reviewed implementation plus meaningful Swift unit tests and independent unit QA; source equivalence provisional for delivery",
@@ -487,25 +511,15 @@
     },
     "no_live_adoption": true
   },
-  "parallel_production_owners": [
-    {
-      "id": "liveAlias048",
-      "owner": "backend developer",
-      "base": "a2f03c23a357785f1e650ab8b8ddd61cc67a3cfb",
-      "existing_paths": 4,
-      "protected_count": 626,
-      "production_written": "authoring",
-      "compile_checked": false,
-      "tests_executed": false
-    },
-    {
-      "id": "identityRefresh047",
-      "owner": "iOS developer",
-      "production_written": "authored input checkpoint frozen",
-      "generation": "wait accepted048 and same-checkout dependency refresh",
-      "generated_pair": "stale, unchanged",
-      "tests_executed": false
-    }
-  ],
-  "comparison_approval_clarification": "Existing Swift runners that compare against captured PHP expected outputs are PHP comparative tests even when PHP itself is not launched. They remain subject to explicit user approval and must not be automatically included in the later native unit-execution phase. Future native behavioral tests may reuse pinned worlds as input without comparing PHP oracle expectations."
+  "parallel_production_owners": [],
+  "comparison_approval_clarification": "Existing Swift runners that compare against captured PHP expected outputs are PHP comparative tests even when PHP itself is not launched. They remain subject to explicit user approval and must not be automatically included in the later native unit-execution phase. Future native behavioral tests may reuse pinned worlds as input without comparing PHP oracle expectations.",
+  "current_declared_identity": {
+    "source_inputs": 123,
+    "swift_inputs": 119,
+    "resources": 2,
+    "payload_sha256": "c4e348d59e00198f8acbcd3c94c48084c72ee631f2cd931d6efdd0a341aa1b99",
+    "generation_exit": 0,
+    "check_exit": 0,
+    "runtime_attestation": false
+  }
 }

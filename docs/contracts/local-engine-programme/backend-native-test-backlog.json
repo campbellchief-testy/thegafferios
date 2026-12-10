@@ -192,14 +192,14 @@
     },
     {
       "id": "identityRefresh047",
-      "production_written": "authored or authoring",
+      "production_written": true,
       "tests_ported": false,
       "tests_executed": false,
       "debt": "Native test sources after backend implementation completion, execution later; no unit or stateful actions scheduled. Comparison to PHP expected output remains explicit-user-approval only."
     },
     {
       "id": "liveAlias048",
-      "production_written": "authored or authoring",
+      "production_written": true,
       "tests_ported": false,
       "tests_executed": false,
       "debt": "Native test sources after backend implementation completion, execution later; no unit or stateful actions scheduled. Comparison to PHP expected output remains explicit-user-approval only."
