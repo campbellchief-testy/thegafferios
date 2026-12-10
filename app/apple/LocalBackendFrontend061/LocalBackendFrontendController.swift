@@ -234,14 +234,14 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
         let bridge=LocalLegacyContinuation.isBridgeFamily(proof.descriptor.request.family),d=request.fields
         func n(_ key:String)throws->Int {Int(try LocalBackendFrontendRequest.integer(d[key],minimum:0))}
         switch request.action {
-        case "listLocalPlayer":return .economy(.listPlayer(playerKey:n("selectionKey")))
-        case "withdrawLocalPlayerListing":return .economy(.withdrawListing(playerKey:n("selectionKey")))
+        case "listLocalPlayer":return .economy(.listPlayer(playerKey:try n("selectionKey")))
+        case "withdrawLocalPlayerListing":return .economy(.withdrawListing(playerKey:try n("selectionKey")))
         case "shortlistLocalPlayer":return .economy(.shortlistPlayer(key:try LocalBackendFrontendRequest.rawText(d["shortlistKey"],limit:4096)))
         case "removeLocalShortlistPlayer":return .economy(.removeShortlistPlayer(key:try LocalBackendFrontendRequest.rawText(d["shortlistKey"],limit:4096)))
         case "acceptLocalIncomingOffer":return .economy(.acceptOffer(key:try LocalBackendFrontendRequest.rawText(d["offerKey"],limit:50)))
         case "rejectLocalIncomingOffer":return .economy(.rejectOffer(key:try LocalBackendFrontendRequest.rawText(d["offerKey"],limit:50)))
-        case "moveLocalPlayerToReserves":return .economy(.moveToReserves(playerKey:n("selectionKey")))
-        case "moveLocalPlayerToMainSquad":return .economy(.moveToMainSquad(playerKey:n("selectionKey")))
+        case "moveLocalPlayerToReserves":return .economy(.moveToReserves(playerKey:try n("selectionKey")))
+        case "moveLocalPlayerToMainSquad":return .economy(.moveToMainSquad(playerKey:try n("selectionKey")))
         case "playLocalMatch":
             guard let target=try nextFixture(record),request.fields["fixtureIndex"] == .integer(Int64(target.index)),let raw=request.fields["selection"],let mode=request.fields["playbackMode"]?.string,let playback=LocalPlaybackMode(rawValue:mode)else{throw LocalBackendFrontendFailure.unsupportedProgression}
             let selection=try LocalBackendFrontendRequest.selection(raw,requiresXI:target.managed)
