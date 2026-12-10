@@ -94,6 +94,14 @@ import Darwin
         try T.reject("schema1 cannot unlock finance allocation"){_=try request("allocateLocalBudget",allocation,version:1)}
         try T.reject("allocation direction vocabulary"){_=try request("allocateLocalBudget",allocation.merging(["allocationDirection":.string("cash-to-wage")],uniquingKeysWith:{$1}))}
         try T.reject("allocation positive amount"){_=try request("allocateLocalBudget",allocation.merging(["weeklyWageMinorUnits":.integer(0)],uniquingKeysWith:{$1}))}
+        let trial=base.merging(["position":.string("Centre midfield"),"trialMatches":.integer(2)],uniquingKeysWith:{$1})
+        try check((try request("addLocalTrialist",trial)).action=="addLocalTrialist","closed add-trialist action")
+        let plan=base.merging(["selectionKey":.integer(2),"position":.string("Centre midfield"),"minutesGoal":.integer(900)],uniquingKeysWith:{$1})
+        try check((try request("setLocalDevelopmentPlan",plan)).action=="setLocalDevelopmentPlan","closed development-plan action")
+        try T.reject("schema1 cannot unlock youth actions"){_=try request("addLocalTrialist",trial,version:1)}
+        try T.reject("trial position vocabulary"){_=try request("addLocalTrialist",trial.merging(["position":.string("Sweeper")],uniquingKeysWith:{$1}))}
+        try T.reject("trial length range"){_=try request("addLocalTrialist",trial.merging(["trialMatches":.integer(5)],uniquingKeysWith:{$1}))}
+        try T.reject("development minutes range"){_=try request("setLocalDevelopmentPlan",plan.merging(["minutesGoal":.integer(89)],uniquingKeysWith:{$1}))}
         cases.append("strict request and neutral structural versus managed selection")
     }
     static func flow(_ assets:T.Assets)async throws {
@@ -118,11 +126,12 @@ import Darwin
         _=try value(secondNamed,"snapshot")
         let office=await c.execute(try request("resumeLocalCareer"),origin:origin);record("office",office)
         let officeValue=try value(office,"snapshot")
-        try check(officeValue["schemaVersion"] == .integer(2) && officeValue["capabilities"]?.object?.count==37,"actual schema2/cap37")
+        try check(officeValue["schemaVersion"] == .integer(2) && officeValue["capabilities"]?.object?.count==39,"actual schema2/cap39")
         try check(["listPlayer","withdrawListing","shortlistPlayer","removeShortlistPlayer","moveToReserves","moveToMainSquad"].allSatisfy{officeValue["capabilities"]?[$0] == .bool(true)} && officeValue["capabilities"]?["acceptIncomingOffer"] == .bool(false) && officeValue["capabilities"]?["rejectIncomingOffer"] == .bool(false),"ordinary employed Office exposes six managed actions but no offer decision without pending offers")
         try check(officeValue["capabilities"]?["bidPlayer"] == .bool(true) && officeValue["capabilities"]?["negotiateFreeAgent"] == .bool(true),"native market collections expose acquisition entry actions")
         try check(officeValue["capabilities"]?["renewPlayer"] == .bool(true) && officeValue["capabilities"]?["releasePlayer"] == .bool(true),"owned non-expired players expose ordinary contract actions")
         try check(officeValue["capabilities"]?["allocateBudget"] == .bool(true) && officeValue["capabilities"]?["reallocateWageBudget"] == .bool(false),"projected directional headroom enables allocation without inventing a wage shortfall")
+        try check(officeValue["capabilities"]?["addTrialist"] == .bool(true) && officeValue["capabilities"]?["setDevelopmentPlan"] == .bool(true),"projected youth capacity and owned prospects expose typed youth actions")
         try check(officeValue["capabilities"]?["playMatch"] == .bool(true) && officeValue["capabilities"]?["playFirstFriendly"] == .bool(false),"general gameplay, old first wrapper disabled")
         let world=source.currentRecord!.world,human=Int(world.state["human_club_key"]!.integer!),formation=world.state["clubs"]!.array![human]["default_formation"]!.string!
         let evidence=try h.evidence();var fields=try args(h);fields["formation"] = .string(formation)
