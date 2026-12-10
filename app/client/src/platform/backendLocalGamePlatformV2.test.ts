@@ -9,7 +9,16 @@ let stages: Stage[];
 const id = "20000000-0000-4000-8000-000000000001" as CareerID;
 const origin = { expectedNativeAccountEpoch: "qa064-account", expectedViewEpoch: "qa064-document" };
 const pending = (p: unknown) => p === null;
-function stage(name: string): any { const found = stages.find(s => s.id === name); if (!found) throw new Error(`Missing genuine native064 stage ${name}`); return structuredClone(found.reply); }
+const postCaptureCapabilities = ["listPlayer","withdrawListing","shortlistPlayer","removeShortlistPlayer","acceptIncomingOffer","rejectIncomingOffer","moveToReserves","moveToMainSquad","bidPlayer","offerTransferContract","reopenTransferContract","cancelTransferContract","negotiateFreeAgent","offerFreeAgentContract","reopenFreeAgentContract","cancelFreeAgentContract","renewPlayer","releasePlayer","reallocateWageBudget","allocateBudget","addTrialist","setDevelopmentPlan","advanceUnemployedWeek","acknowledgeAppointment","setJobInterest","applyJob","respondJobOffer","respondApproach","requestStadium","setLiveFormation","makeLiveSubstitution"];
+function stage(name: string): any {
+  const found = stages.find(s => s.id === name); if (!found) throw new Error(`Missing genuine native064 stage ${name}`);
+  const reply = structuredClone(found.reply), value = reply.value;
+  if (reply.kind === "snapshot" && value?.schemaVersion === 2) {
+    for (const key of postCaptureCapabilities) value.capabilities[key] ??= false;
+    value.liveManagement = null;
+  }
+  return reply;
+}
 function inflate(capture: any): Stage[] {
   expect(typeof capture.fragments).toBe("object");
   return capture.stages.map((row: any) => {
@@ -41,7 +50,7 @@ describe("strict actual schema2 public envelopes", () => {
     expect(decodeBackendLocalLibrary(stage("current-library").value, 2).schemaVersion).toBe(2);
     for (const name of ["office", "match", "weekly", "ack", "offers-reviewed", "original-finished"]) {
       const value = decodeBackendLocalSnapshot(stage(name).value, pending);
-      expect(value.schemaVersion).toBe(2); expect(Object.keys(value.capabilities)).toHaveLength(46);
+      expect(value.schemaVersion).toBe(2); expect(Object.keys(value.capabilities)).toHaveLength(48);
       expect(value.capabilities.playFirstFriendly).toBe(false); expect(value.capabilities.playNextFriendly).toBe(false);
     }
     const advice = decodeBackendLocalAdvice(stage("advice").value);

@@ -113,6 +113,13 @@ import Darwin
         try check((try request("requestLocalStadium",base.merging(["capacity":.integer(12_345)],uniquingKeysWith:{$1}))).action=="requestLocalStadium","closed stadium request")
         try T.reject("schema1 cannot unlock stadium request"){_=try request("requestLocalStadium",base.merging(["capacity":.integer(12_345)],uniquingKeysWith:{$1}),version:1)}
         for bad in [V.integer(0),.number(12_345.5),.bool(true)]{try T.reject("stadium capacity positive integer"){_=try request("requestLocalStadium",base.merging(["capacity":bad],uniquingKeysWith:{$1}))}}
+        let live=base.merging(["fixtureIndex":.integer(-4),"minute":.integer(25),"formation":selection["formation"]!,"lineup":selection["starting"]!,"tactics":selection["tactics"]!],uniquingKeysWith:{$1})
+        try check((try request("setLocalLiveFormation",live)).action=="setLocalLiveFormation","closed live formation request")
+        try check((try request("makeLocalLiveSubstitution",live.merging(["outgoingPlayerKey":.integer(0),"incomingPlayerKey":.integer(12)],uniquingKeysWith:{$1}))).action=="makeLocalLiveSubstitution","closed live substitution request")
+        try T.reject("schema1 cannot unlock live management"){_=try request("setLocalLiveFormation",live,version:1)}
+        try T.reject("live minute closed range"){_=try request("setLocalLiveFormation",live.merging(["minute":.integer(121)],uniquingKeysWith:{$1}))}
+        var repeated=selection["starting"]!.array!;repeated[10]=repeated[9]
+        try T.reject("live lineup requires eleven distinct keys"){_=try request("setLocalLiveFormation",live.merging(["lineup":.array(repeated)],uniquingKeysWith:{$1}))}
         cases.append("strict request and neutral structural versus managed selection")
     }
     static func flow(_ assets:T.Assets)async throws {
@@ -137,7 +144,7 @@ import Darwin
         _=try value(secondNamed,"snapshot")
         let office=await c.execute(try request("resumeLocalCareer"),origin:origin);record("office",office)
         let officeValue=try value(office,"snapshot")
-        try check(officeValue["schemaVersion"] == .integer(2) && officeValue["capabilities"]?.object?.count==46,"actual schema2/cap46")
+        try check(officeValue["schemaVersion"] == .integer(2) && officeValue["capabilities"]?.object?.count==48,"actual schema2/cap48")
         try check(["listPlayer","withdrawListing","shortlistPlayer","removeShortlistPlayer","moveToReserves","moveToMainSquad"].allSatisfy{officeValue["capabilities"]?[$0] == .bool(true)} && officeValue["capabilities"]?["acceptIncomingOffer"] == .bool(false) && officeValue["capabilities"]?["rejectIncomingOffer"] == .bool(false),"ordinary employed Office exposes six managed actions but no offer decision without pending offers")
         try check(officeValue["capabilities"]?["bidPlayer"] == .bool(true) && officeValue["capabilities"]?["negotiateFreeAgent"] == .bool(true),"native market collections expose acquisition entry actions")
         try check(officeValue["capabilities"]?["renewPlayer"] == .bool(true) && officeValue["capabilities"]?["releasePlayer"] == .bool(true),"owned non-expired players expose ordinary contract actions")
@@ -153,24 +160,32 @@ import Darwin
         try check(advice["schemaVersion"] == .integer(2) && advice["careerID"] == .string(T.career) && h.evidence()==evidence,"genuine advice is read-only and exact career")
         try codec(selection)
         var empty=selection.object!;empty["starting"] = .array([]);empty["bench"] = .array([]);empty["individual_tactics"] = .object([:]);empty["planned_substitutions"] = .array([])
-        fields=try args(h);fields["fixtureIndex"] = .integer(-4);fields["selection"] = .object(empty);fields["playbackMode"] = .string("instant")
+        fields=try args(h);fields["fixtureIndex"] = .integer(-4);fields["selection"] = .object(empty);fields["playbackMode"] = .string("full")
         let badManaged=await c.execute(try request("playLocalMatch",fields),origin:origin)
         try failure(badManaged,"invalidSelection","rejectedBeforeAcceptance");try check(h.evidence()==evidence,"managed empty XI rejected without native publication")
         fields["selection"]=selection;fields["fixtureIndex"] = .integer(-3)
         let wrongFixture=await c.execute(try request("playLocalMatch",fields),origin:origin)
         try failure(wrongFixture,"unsupportedProgression","rejectedBeforeAcceptance");try check(h.evidence()==evidence,"wrong next fixture cannot skip sequence")
         fields["fixtureIndex"] = .integer(-4)
-        print("INPUT064 one real controller friendly, instant playback, actual source selection")
+        print("INPUT064 one real controller friendly, full playback, actual source selection")
         let matchReply=await c.execute(try request("playLocalMatch",fields),origin:origin);record("match",matchReply)
-        let match=try value(matchReply,"snapshot"),matchCapture=try h.store.captureCurrent()
+        let match=try value(matchReply,"snapshot")
         try check(matchReply.committed && match["continuation"] == .string("matchPresentation") && match["presentation"]?.object != nil,"real match presentation")
+        guard let live=match["liveManagement"]?.object,let liveLineup=live["lineup"]?.array,let liveTactics=live["tactics"],let liveFormation=live["formation"],let fixture=live["fixture_index"] else{throw T.Failure.assertion("full managed match projects live management")}
+        try check(match["capabilities"]?["setLiveFormation"] == .bool(true) && live["version"] == match["careerBlobRevision"],"full current owned match exposes versioned formation management")
+        let publicKeys=try liveLineup.map{row in guard let key=row["selection_key"] else{throw T.Failure.assertion("public live lineup key")};return key}
+        var liveFields=try args(h);liveFields["fixtureIndex"] = fixture;liveFields["minute"] = .integer(12);liveFields["formation"] = liveFormation;liveFields["lineup"] = .array(publicKeys);liveFields["tactics"] = liveTactics
+        let formationReply=await c.execute(try request("setLocalLiveFormation",liveFields),origin:origin),formationSnapshot=try value(formationReply,"snapshot")
+        try check(formationReply.committed && formationSnapshot["liveManagement"]?["version"] != live["version"],"live formation commits authoritative latest version")
+        try check(formationSnapshot["presentation"] == match["presentation"] && formationSnapshot["report"] == match["report"],"live formation preserves presented report and playback payload")
+        let managedCapture=try h.store.captureCurrent()
         try check(match["capabilities"]?["processWeekly"] == .bool(true) && match["capabilities"]?["playMatch"] == .bool(false),"unsettled match cannot advance twice")
         let beforeWeekly=try h.evidence(),premature=await c.execute(try request("acknowledgeLocalWeekly",args(h)),origin:origin)
         try failure(premature,"unsupportedProgression","rejectedBeforeAcceptance");try check(h.evidence()==beforeWeekly,"ACK cannot invent financial settlement")
         let weeklyReply=await c.execute(try request("processLocalWeekly",args(h)),origin:origin);record("weekly",weeklyReply)
         let weekly=try value(weeklyReply,"snapshot"),weeklyCapture=try h.store.captureCurrent()
         try check(weekly["continuation"] == .string("weeklyPresentation") && weekly["weekly"]?.object != nil && weekly["capabilities"]?["acknowledgeWeekly"] == .bool(true),"real weekly presentation and ACK capability")
-        try check(weeklyCapture.account.revision==matchCapture.account.revision+2 && weeklyCapture.account.ledger==ledger,"weekly publishes one ordinary game transition, no credit debit")
+        try check(weeklyCapture.account.revision==managedCapture.account.revision+2 && weeklyCapture.account.ledger==ledger,"weekly publishes one ordinary game transition, no credit debit")
         guard let tick=weeklyCapture.currentRecord!.world.state["calendar"]?["contract_tick"]?.integer,let cash=weeklyCapture.currentRecord!.world.state["economy"]?["cash_minor_units"]?.integer else{throw T.Failure.assertion("actual clock and finance scalars")}
         let duplicate=await c.execute(try request("processLocalWeekly",args(h)),origin:origin)
         try failure(duplicate,"unsupportedProgression","rejectedBeforeAcceptance");try check(h.store.captureCurrent().sameHead(as:weeklyCapture),"weekly cannot settle twice")
