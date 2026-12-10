@@ -1,0 +1,51 @@
+{
+  "status": "IMPLEMENTATION_ONLY_EXACT7_GO_FRESH_DM_OWNER_FREEZE",
+  "source_base": "8ec0a41412b7d125a0a59900b252936fb7b06b90",
+  "scope_count": 7,
+  "new_paths": [
+    "app/apple/LocalLegacyContinuation051/LocalLegacyContinuation.swift",
+    "app/apple/LocalLegacyContinuation051/README.md"
+  ],
+  "existing_edits": [
+    "app/apple/LocalBackendAuthority036/LocalBackendAuthority.swift",
+    "app/apple/LocalBackendAuthority036/LocalBackendComputation.swift",
+    "app/apple/LocalBackendAuthority036/LocalBackendOperation.swift",
+    "app/apple/LocalBackendAuthority036/LocalBackendOperationCodec.swift",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteGameStore.swift"
+  ],
+  "existing_preedit_hashes": {
+    "app/apple/LocalBackendAuthority036/LocalBackendAuthority.swift": "43caff9a76231099bb5bbcbe806b60c66b441119785a651d2d1e10e41c38b835",
+    "app/apple/LocalBackendAuthority036/LocalBackendComputation.swift": "ee4125b21259da41fd9a8d99c9e729fc4291b64902cbb21ce57b9a8bbd794289",
+    "app/apple/LocalBackendAuthority036/LocalBackendOperation.swift": "4b140574d06419b2dfbf9ea63d8c155183469f36563724b372341d603716a888",
+    "app/apple/LocalBackendAuthority036/LocalBackendOperationCodec.swift": "05c1e553463c52a8c4d3d4d3d0de602de5e31650b0a474036452fb1f5160b73d",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteGameStore.swift": "a690a1c5d38b659f71205d266193d34364deb4a64c9912304ce9d73e73bdc156"
+  },
+  "readonly_native_pins": {
+    "app/apple/LocalGameEngine/LocalStore/LocalCareerRecord.swift": "f5d758f768debb57f2116394c9b210ada350f1f5cc9649f9a994cc53ae2ac9b8",
+    "app/apple/LocalController/LocalContinuationRules.swift": "c38fb747b5538de57b1e39b2153c4bc1fbe83f138bcf9a1ca8bdb17fa98eb76f",
+    "app/apple/LocalController/LocalActionPlan.swift": "525eca40f34755aa9d44931a381e29efca23f6289922379fb55c3a6ad4d83be8",
+    "app/apple/LocalGameEngine/LocalWeeklyEconomy.swift": "1b4e38a168dfcaa0456dc5ea3591650c907363a740710c24fbe9a4bb7a243ffc",
+    "app/apple/LocalIntervalAccounts035/LocalClubDecisionComputation.swift": "9a483be237ff53ae08b35234ada47a072d244bc97c269aa59d4ca7e164aefb25",
+    "app/apple/LocalIntervalAccounts035/LocalIntervalEffectSupport.swift": "ed23f7291b9f546cef1f0e9e472be9aca9b5a34d9678704980a12c25b849d92b",
+    "app/apple/LocalEconomyCommands029/LocalEconomyCommands.swift": "276a94e139b21c1e271f311ce4614f1fad865b4dd9f3572c196d95bc4dd9fdec",
+    "app/apple/LocalLivingCommands031/LocalLivingCommandSupport.swift": "fcd7cafa68dc03e43c6b2e8a24576075af05082b1c7697a529ea7c5bdbf84a76",
+    "app/apple/LocalSQLiteOrigin045/LocalSQLiteOrigin.swift": "295efd339cde5e3d24b08c110ead77cf45ebdfea35ea3038038cff41e0b80a58",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteHeadCodec.swift": "d222db9710539edc00c0612b2c75594b0f567992f6a0486fcefbae34c010acc7",
+    "app/apple/LocalSQLiteStore017/LocalSQLiteStoreTypes.swift": "e57639f2f4b517f5969752e159a04ec4d47ed9ec1d5ded8615c53c16bbd912fa"
+  },
+  "PO_decision": "Continue actual supported V1 careers with NEW Swift engine; preserve original archives; block full deletion while archives exist. No actual migration execution.",
+  "request_extension": [
+    "adoptLegacy(sourceReference:LocalCareerReference)",
+    "legacyContinuation(action:LocalLegacyContinuationAction)"
+  ],
+  "bridge_actions": [
+    "settleWeekly",
+    "acknowledgeWeekly",
+    "resolve(LocalPendingClubDecision)",
+    "keepOffersOpen([String])"
+  ],
+  "new_runtime_or_proof_framework": false,
+  "native_tests_PHP_profile_DB_claim_pointer_migration_execution_authorized": false,
+  "identity_refresh_required_after_acceptance": true,
+  "existing_formats": "Existing V1/V2 descriptors/candidates/head bytes stay exact for old families; strict new request/family variants only, no schema mutation of historic evidence."
+}

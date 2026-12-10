@@ -1,6 +1,6 @@
 {
   "status": "Bounded backend/API progress snapshot, not full-game completion score",
-  "baseline_main": "2477baf30884f35ca801711078c211c5c6b5a38b",
+  "baseline_main": "be680da1547078047e75c7002a7617bb3ae91d7d",
   "priority": [
     "Complete backend production implementation and commit cohesive batches",
     "Then port native behavioral test sources",
@@ -450,6 +450,28 @@
       "tests_ported": false,
       "tests_executed": false,
       "PHP_equivalence_measured": false
+    },
+    {
+      "id": "legacyContinuation051",
+      "production_commit": "b5bf0ca6a37c125d662e9ebdeb3db2f453bca16c",
+      "production_written": true,
+      "source_reviewed": true,
+      "compile_checked": true,
+      "compile_note": "corrected124-file production-only AST; no test/link/runtime",
+      "tests_ported": false,
+      "tests_executed": false,
+      "PHP_equivalence_measured": false
+    },
+    {
+      "id": "identityRefresh050",
+      "production_commit": "be680da1547078047e75c7002a7617bb3ae91d7d",
+      "production_written": true,
+      "source_reviewed": true,
+      "compile_checked": false,
+      "compile_note": "generator/check only; generated literal snapshot not separately compiled",
+      "tests_ported": false,
+      "tests_executed": false,
+      "PHP_equivalence_measured": false
     }
   ],
   "limits": [
@@ -458,22 +480,19 @@
     "Full lower-level families, CPU/season orchestration, copied migration, durability/protection/device and final frontend acceptance remain open."
   ],
   "updated_utc": "2026-12-09T22:20:31.851378+00:00",
-  "current_execution": "The bounded read-only route/API audit found and corrected a real omission: CareerSetupController countries/league/source-club/initial-reputation computation. Setup049 is source-reviewed and committed at `2477baf`; its bytes remain uncompiled/unexecuted. The through048120-file production-only typecheck passed with empty diagnostics, using119 declared Swift inputs plus generated identity; this excludes049 and is not a test, link or runtime result. The product decision in `3cc4e87` RESOLVES the older question: implement legacyV1 continuation under the new engine, retain original archives and block full deletion while archives remain. Archived-generation erasure is deliberately outside the first scope. Continuation CODE remains open and its bounded protocol is actively being designed; no current-save migration is authorized. Final identity refresh is held until accepted049 AND continuation source. Test-source porting/execution and PHP comparison remain held under the current policies.",
+  "current_execution": "Supported backend production SOURCE implementation is complete at `be680da1547078047e75c7002a7617bb3ae91d7d`: new-native careers plus the supported original V1 native-save format continuing through explicit new-engine descendants, with original archives retained and full deletion blocked while they remain. Setup049 is committed at `2477baf`; corrected continuation051 at `b5bf0ca`; final identity050 at `be680da`. The bounded actual family/API inventory found no further required production batch, not an exhaustive100% correctness or PHP-equivalence audit.050 generation/check passed on accepted source:127 production inputs/123Swift plus two resources, payload `a793437ff1cae047f54420078d5fbafcfe39ab9e91ed61c60283a46d3f8392b7`. The corrected051 production-only AST check passed124 files (123 production Swift plus generated identity), with empty diagnostics and the prior generated literal snapshot; this is not a selected build/link or runtime result. The initial051 dangling-else finding and its original-byte compiler pass remain historical; the conditional-only correction was source-reviewed and separately typechecked. No actual migration, engine, database, Keychain, claim, pointer, profile or app operation ran. CURRENT PHASE: port accompanying NATIVE UNIT-TEST SOURCES. Source-only domain052 and storage/authority053 owners are actually active in isolated be680 checkouts, eight new files each with634 protected app paths. Existing production source/test evidence stays unchanged. Test execution and even compiler invocation are held in these assignments; future runners may be authored but must not run now. PHP expected-output comparisons, including old Swift golden-oracle runners without a PHP process, still require explicit later product-owner approval after backend OR frontend. No live adoption is authorized.",
   "sqliteS3_preparation": {
     "state": "COPIED_IMPORT044_SOURCE_COMMITTED_UNEXECUTED",
     "scope": "Copied temporary roots/data only; live authority/adoption unavailable",
     "historical_design": "Original S3 read-only design preserved; source044 is its bounded implemented successor"
   },
   "next_leaf_preparation": {
-    "state": "CHOSEN_LEGACY_CONTINUATION_PROTOCOL_ACTIVE",
-    "all_backend_complete": false,
-    "test_phase_started": false,
-    "source_open": [
-      "legacyV1 continuation under newSwift",
-      "final coherent identity refresh"
-    ],
-    "archive_full_erasure": "deliberately out of first scope",
-    "actual_migration": "not authorized"
+    "state": "SUPPORTED_SOURCE_PHASE_COMPLETE_TEST_SOURCE_PORTING_ACTIVE",
+    "supported_source_complete": true,
+    "test_source_phase_started": true,
+    "unit_execution_started": false,
+    "archive_erasure": "out of first supported scope",
+    "live_migration": "not authorized"
   },
   "acceptance_policy": {
     "current": "Architect-reviewed implementation plus meaningful Swift unit tests and independent unit QA; source equivalence provisional for delivery",
@@ -524,10 +543,10 @@
   "parallel_production_owners": [],
   "comparison_approval_clarification": "Existing Swift runners that compare against captured PHP expected outputs are PHP comparative tests even when PHP itself is not launched. They remain subject to explicit user approval and must not be automatically included in the later native unit-execution phase. Future native behavioral tests may reuse pinned worlds as input without comparing PHP oracle expectations.",
   "current_declared_identity": {
-    "source_inputs": 123,
-    "swift_inputs": 119,
+    "source_inputs": 127,
+    "swift_inputs": 123,
     "resources": 2,
-    "payload_sha256": "c4e348d59e00198f8acbcd3c94c48084c72ee631f2cd931d6efdd0a341aa1b99",
+    "payload_sha256": "a793437ff1cae047f54420078d5fbafcfe39ab9e91ed61c60283a46d3f8392b7",
     "generation_exit": 0,
     "check_exit": 0,
     "runtime_attestation": false
@@ -550,5 +569,33 @@
     "stderr_bytes": 0,
     "includes049": false,
     "unit_tests_executed": false
-  }
+  },
+  "supported_source_phase": {
+    "complete": true,
+    "main": "be680da1547078047e75c7002a7617bb3ae91d7d",
+    "scope": "new-native plus supported actualV1 native-save continuation; retained archives/full deletion blocked",
+    "bounded_inventory": "no further concrete required source batch; not exhaustive correctness audit",
+    "all_modes_or_runtime_validated": false
+  },
+  "current_phase": "NATIVE_TEST_SOURCE_PORTING_EXECUTION_HELD",
+  "parallel_test_source_owners": [
+    {
+      "id": "domain052",
+      "owner": "backend developer",
+      "base": "be680da1547078047e75c7002a7617bb3ae91d7d",
+      "new_paths": 8,
+      "protected": 634,
+      "state": "actually authoring",
+      "execution": false
+    },
+    {
+      "id": "storage053",
+      "owner": "iOS developer",
+      "base": "be680da1547078047e75c7002a7617bb3ae91d7d",
+      "new_paths": 8,
+      "protected": 634,
+      "state": "actually authoring",
+      "execution": false
+    }
+  ]
 }

@@ -1,5 +1,5 @@
 {
-  "current_phase": "BACKEND_PRODUCTION_IMPLEMENTATION_FIRST",
+  "current_phase": "TEST_SOURCE_PORTING_ACTIVE_EXECUTION_HELD",
   "test_source_porting": "after backend production implementation complete",
   "test_execution": "HELD until backend code complete; no suite scheduled now",
   "historical_execution": "Preserve existing actual results under original source hashes; do not restamp onto later changed source",
@@ -203,10 +203,36 @@
       "tests_ported": false,
       "tests_executed": false,
       "debt": "Native test sources after backend implementation completion, execution later; no unit or stateful actions scheduled. Comparison to PHP expected output remains explicit-user-approval only."
+    },
+    {
+      "id": "careerSetup049",
+      "production_written": true,
+      "tests_ported": false,
+      "tests_executed": false,
+      "debt": "Meaningful native unit source coverage now being ported in052/053; execution held; no PHP golden comparison."
+    },
+    {
+      "id": "legacyContinuation051",
+      "production_written": true,
+      "tests_ported": false,
+      "tests_executed": false,
+      "debt": "Meaningful native unit source coverage now being ported in052/053; execution held; no PHP golden comparison."
+    },
+    {
+      "id": "identityRefresh050",
+      "production_written": true,
+      "tests_ported": false,
+      "tests_executed": false,
+      "debt": "Meaningful native unit source coverage now being ported in052/053; execution held; no PHP golden comparison."
     }
   ],
   "PHP_parity": "separate explicit user approval only after backend OR frontend, no automatic start or frontend blocker",
   "historical_source_identity_note": "Old AI77/Human145/Narrative166 unit results retain exact old source context. Later selected/helper/amended sources do not inherit those executed outcomes.",
   "known_native_composition_debt": "033 cup order source fix committed. Native behavioral regression coverage is deferred; old014/020 comparative evidence does not cover amended bytes.",
-  "comparison_approval_clarification": "Existing Swift runners that compare against captured PHP expected outputs are PHP comparative tests even when PHP itself is not launched. They remain subject to explicit user approval and must not be automatically included in the later native unit-execution phase. Future native behavioral tests may reuse pinned worlds as input without comparing PHP oracle expectations."
+  "comparison_approval_clarification": "Existing Swift runners that compare against captured PHP expected outputs are PHP comparative tests even when PHP itself is not launched. They remain subject to explicit user approval and must not be automatically included in the later native unit-execution phase. Future native behavioral tests may reuse pinned worlds as input without comparing PHP oracle expectations.",
+  "supported_production_source_complete_at": "be680da1547078047e75c7002a7617bb3ae91d7d",
+  "active_test_source_batches": {
+    "domain052": "028-035/040/048/049 computations; eight new source/doc/runner files",
+    "storage053": "036-039/041-047/050/051 authority/storage/bootstrap; eight new source/doc/runner files"
+  }
 }
