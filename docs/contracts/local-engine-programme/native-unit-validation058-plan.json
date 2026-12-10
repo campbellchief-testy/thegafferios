@@ -108,6 +108,11 @@
     "PHP_or_alternate_equivalence_experiments_authorized": false,
     "PHP_requires_explicit_product_owner_approval": true,
     "PHP_blocks_frontend": false,
-    "live_migration_Keychain_profile_automatic_adoption_authorized": false
+    "live_migration_Keychain_profile_automatic_adoption_authorized": false,
+    "architect_consultation": {
+      "mode": "as needed, not automatic",
+      "required_for": "material architecture/trust/lifecycle/interface/adoption trade-offs",
+      "routine_implementation_fixes_QA_commits_wait_for_Architect": false
+    }
   }
 }
