@@ -1,4 +1,4 @@
-# Backend bootstrap037 / identity refresh062 — declared build identity
+# Backend bootstrap037 / identity refresh063 — declared build identity
 
 ## Accepted049/051 generation050
 
@@ -76,3 +76,14 @@ Actual source paths remain127 (123 Swift, one C, one header, generator and descr
 Actual payload SHA256: `637b784b03e8a02fe6bb52c1b2c63cedd4dc6cc2efc88c2d238908a91ac39c42`. The17439-byte manifest SHA256 is `b9e8af0c768a258bdc6f66bd21790631a82064fc6c6cdc6e5576c09d34db11df`. Generated Swift declares that payload, manifest digest and sourceCount127. Scoped parent-directory write permission was obtained BEFORE the generator so its atomic temporary creation/replacement could complete. Actual generation PID61642 exited0; the subsequent nonmutating `--check` PID61643 exited0. Both commands, exact source/resource hashes, output bytes and times are archived in delivery evidence.
 
 This is accepted-source build metadata only: no compiler, synthetic/unit checks, PHP, engine, database, Store, account, claims, Keychain, pointer, profile, migration, app lifecycle or selected project/Rule restamp ran in062. No old save is relabelled compatible merely because the generated pair changed. Strict bootstrap/unit and frontend runtime acceptance remain separate; actual live activation and device protection retain their own gates. Earlier identity050/060 and061 compiler evidence remain separately attributed.
+
+
+## Identity refresh063 — accepted ordinary presentation acknowledgement
+
+Generated ONCE from accepted checkout `63227f523d9ceb90faa3d0c65550a008b51d48fb`, after source063 actor `ab10150`. The only rule-preimage deltas from062 are the FOUR already-listed files: LocalBackendOperation.swift, LocalBackendOperationCodec.swift, LocalBackendComputation.swift and LocalSQLiteGameStore.swift. They implement the closed ordinary weekly/season-advanced acknowledgement, exact phase-only successor and narrow validated normal-ACK financial-review provenance. All other123 declared input hashes are unchanged.
+
+The descriptor remains127 inputs /123 Swift plus one C, one header, generator and descriptor, with both pinned resources unchanged. Generator, input list, bootstrap code and versions remain byte-identical. The four061 transport Swift files remain separately pinned app provenance, not new backend inputs. All682 owner-protected files stayed exact before/after generation; the prior062 pair and README are archived. No older675 baseline is restamped as this new682 baseline. This excluded README does not affect the payload.
+
+Payload SHA256: `f017834453b002eb13c17e4e42dbbaf5e20f0b204b381beb83bdb4bc82f9f0da`. The17439-byte manifest SHA256 is `d846f8a8c3ba0e177123b12f43554e5b1e902036ceeaa35134daa45db0084a0e`. Its generated Swift declares the same payload/manifest and sourceCount127. Scoped parent-directory atomic-write permission was obtained first. Actual generation PID65706 exited0; the following nonmutating --check PID65707 exited0. Commands, source/resource preimages, output bytes, PIDs/times/logs/exits are retained in delivery evidence.
+
+This refresh runs build metadata only: no compiler, tests, engine, database, Store/account/claim/Keychain/pointer/profile/migration/PHP/app action or selected Rule/project activation. Source063 compiler-only evidence and061 native/client/browser evidence remain separately attributed. New-rule runtime validation requires its separately owned native packet; this pair neither silently adopts existing profiles nor relabels older pending operations or archives compatible. The next full-phase frontend source packet is064.
