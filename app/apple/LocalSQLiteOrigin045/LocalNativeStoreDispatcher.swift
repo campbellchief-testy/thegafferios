@@ -3,13 +3,17 @@ import Darwin
 
 /// Dormant existing-account choice. Does not construct/open/grant a new account or start a switch.
 internal enum LocalNativeStoreDispatcher {
-    enum ResumeReason {case uninitialized,initializingFile,switchingOrigin,missingLegacyHead,unlatchedSQLite,conflictingPointer}
-    enum Selection {case needsOriginalResume(ResumeReason),legacy,sqlite(LocalSQLiteOriginReadReceipt)}
+    enum ResumeReason {case uninitialized,initializingFile,initializingNative,switchingOrigin,missingLegacyHead,unlatchedSQLite,conflictingPointer}
+    enum Selection {case needsOriginalResume(ResumeReason),legacy,sqlite(LocalSQLiteOriginReadReceipt),nativeSQLite(LocalNativeSQLiteOriginReceipt)}
     static func inspect(root:URL,accountKey:String,claims:LocalAccountOriginClaimStore,authorize:()throws->Void)throws->Selection {
         func needs(_ reason:ResumeReason)throws->Selection {try authorize();return .needsOriginalResume(reason)}
         try authorize();try LocalAccountOriginFiles.directory(root)
         guard LocalStoreCodec.isHash(accountKey),let liveClaims=claims as? LocalKeychainAccountClaims else{throw LocalStoreFailure.claimUnavailable}
         guard let claim=try liveClaims.load(accountKey:accountKey)else{return try needs(.uninitialized)}
+        if claim.origin == .nativeSQLite {
+            guard claim.phase == .ready else{return try needs(.initializingNative)}
+            return .nativeSQLite(try LocalNativeSQLiteOriginReceipt.inspectReady(root:root,accountKey:accountKey,claims:liveClaims,authorize:authorize))
+        }
         if claim.origin == .switchingToSQLite{return try needs(.switchingOrigin)}
         if claim.origin == .sqlite {
             return .sqlite(try LocalSQLiteOriginReadReceipt.inspectPublished(root:root,accountKey:accountKey,claims:liveClaims,authorize:authorize))

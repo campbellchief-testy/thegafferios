@@ -3,7 +3,7 @@ import Security
 import Darwin
 
 /// Syntax values only; neither construction nor a pointer digest proves a verified import.
-public enum LocalAccountOrigin:String {case file, switchingToSQLite = "switching-to-sqlite", sqlite}
+public enum LocalAccountOrigin:String {case file, switchingToSQLite = "switching-to-sqlite", sqlite, nativeSQLite = "native-sqlite"}
 public struct LocalSQLiteOriginAnchor:Equatable {
     public let revision:Int64
     public let headHash:String
@@ -28,7 +28,7 @@ public struct LocalAccountClaim: Equatable {
     public init(accountKey: String, genesisID: String, phase: Phase, revision: Int64, headHash: String?,origin:LocalAccountOrigin = .file,sqliteAnchor:LocalSQLiteOriginAnchor? = nil) throws {
         guard LocalStoreCodec.isHash(accountKey), LocalStoreCodec.isID(genesisID), revision >= 0, revision <= LocalStoreCodec.maximumRevision,
               (phase == .initializing && revision == 0 && headHash == nil) || (phase == .ready && revision > 0 && headHash.map(LocalStoreCodec.isHash) == true) else { throw LocalStoreFailure.claimUnavailable }
-        if origin == .file {guard sqliteAnchor == nil else{throw LocalStoreFailure.claimUnavailable}}
+        if origin == .file || origin == .nativeSQLite {guard sqliteAnchor == nil else{throw LocalStoreFailure.claimUnavailable}}
         else {
             guard phase == .ready,let anchor=sqliteAnchor,revision>=anchor.revision,
                   (revision != anchor.revision || headHash == anchor.headHash),
@@ -40,6 +40,7 @@ public struct LocalAccountClaim: Equatable {
     }
     var json: LocalJSONValue {
         var d:[String:LocalJSONValue] = ["schema_version":.integer(1),"account_key":.string(accountKey),"genesis_id":.string(genesisID),"phase":.string(phase.rawValue),"revision":.integer(revision),"head_hash":headHash.map(LocalJSONValue.string) ?? .null]
+        if origin == .nativeSQLite {d["schema_version"] = .integer(2);d["origin"] = .string(origin.rawValue)}
         if let anchor=sqliteAnchor {
             d["schema_version"] = .integer(2);d["origin"] = .string(origin.rawValue)
             d["import_revision"] = .integer(anchor.revision);d["import_head_hash"] = .string(anchor.headHash);d["pointer_sha256"] = .string(anchor.pointerSHA256)
@@ -51,13 +52,16 @@ public struct LocalAccountClaim: Equatable {
         let oldKeys:Set<String>=["schema_version","account_key","genesis_id","phase","revision","head_hash"]
         let schema=value["schema_version"]
         guard schema == .integer(1) || schema == .integer(2)else{throw LocalStoreFailure.claimUnavailable}
-        let d=try LocalStoreCodec.object(value,keys:schema == .integer(1) ? oldKeys:oldKeys.union(["origin","import_revision","import_head_hash","pointer_sha256"]))
+        let native=value["origin"] == .string(LocalAccountOrigin.nativeSQLite.rawValue)
+        let d=try LocalStoreCodec.object(value,keys:schema == .integer(1) ? oldKeys:(native ? oldKeys.union(["origin"]):oldKeys.union(["origin","import_revision","import_head_hash","pointer_sha256"])))
         guard let phase=Phase(rawValue:try LocalStoreCodec.string(d,"phase")),d["head_hash"] == .null || d["head_hash"]?.string != nil else{throw LocalStoreFailure.claimUnavailable}
         let origin:LocalAccountOrigin,anchor:LocalSQLiteOriginAnchor?
         if schema == .integer(1){origin = .file;anchor=nil}
         else {
             guard let parsed=LocalAccountOrigin(rawValue:try LocalStoreCodec.string(d,"origin")),parsed != .file else{throw LocalStoreFailure.claimUnavailable}
-            origin=parsed;anchor=try LocalSQLiteOriginAnchor(revision:LocalStoreCodec.integer(d,"import_revision",minimum:1),headHash:LocalStoreCodec.string(d,"import_head_hash"),pointerSHA256:LocalStoreCodec.string(d,"pointer_sha256"))
+            origin=parsed
+            if parsed == .nativeSQLite {anchor=nil}
+            else{anchor=try LocalSQLiteOriginAnchor(revision:LocalStoreCodec.integer(d,"import_revision",minimum:1),headHash:LocalStoreCodec.string(d,"import_head_hash"),pointerSHA256:LocalStoreCodec.string(d,"pointer_sha256"))}
         }
         try self.init(accountKey:LocalStoreCodec.string(d,"account_key"),genesisID:LocalStoreCodec.string(d,"genesis_id"),phase:phase,revision:LocalStoreCodec.integer(d,"revision"),headHash:d["head_hash"]?.string,origin:origin,sqliteAnchor:anchor)
     }
@@ -77,6 +81,7 @@ public protocol LocalAccountClaimStore {
 /// Borrowed descriptors must remain open/locked through the caller's entire switch protocol.
 /// Methods reassert the SAME lock descriptions in legacy→target order, never open a substitute lock.
 internal protocol LocalAccountOriginClaimStore:LocalAccountClaimStore {
+    func addNativeSQLiteInitializing(claim:LocalAccountClaim,root:URL,legacyLockFD:Int32,targetLockFD:Int32)throws
     func beginSQLiteOrigin(expectedReadyFile:LocalAccountClaim,anchor:LocalSQLiteOriginAnchor,root:URL,legacyLockFD:Int32,targetLockFD:Int32)throws->LocalAccountClaim
     func completeSQLiteOrigin(expectedSwitching:LocalAccountClaim,root:URL,legacyLockFD:Int32,targetLockFD:Int32)throws->LocalAccountClaim
 }
@@ -104,6 +109,17 @@ public final class LocalKeychainAccountClaims: LocalAccountClaimStore,LocalAccou
         let attributes = [kSecValueData as String:try next.json.encoded(maximumBytes:4096)]
         guard SecItemUpdate(query(expected.accountKey) as CFDictionary,attributes as CFDictionary) == errSecSuccess,
               try load(accountKey:next.accountKey) == next else { throw LocalStoreFailure.claimUnavailable }
+    }
+    /// Explicit native birth only; ordinary addInitializing retains historical file semantics.
+    func addNativeSQLiteInitializing(claim:LocalAccountClaim,root:URL,legacyLockFD:Int32,targetLockFD:Int32)throws {
+        guard claim.origin == .nativeSQLite,claim.phase == .initializing,claim.revision==0,claim.headHash==nil else{throw LocalStoreFailure.claimUnavailable}
+        try LocalAccountOriginFiles.validateLocks(root:root,accountKey:claim.accountKey,legacy:legacyLockFD,target:targetLockFD)
+        guard try load(accountKey:claim.accountKey)==nil else{throw LocalStoreFailure.claimUnavailable}
+        try LocalAccountOriginFiles.requireCompleteDirectory(root)
+        try LocalAccountOriginFiles.requireEmptyNativeNamespaces(root:root,accountKey:claim.accountKey)
+        var q=query(claim.accountKey);q[kSecAttrAccessible as String]=kSecAttrAccessibleWhenUnlockedThisDeviceOnly;q[kSecValueData as String]=try claim.json.encoded(maximumBytes:4096)
+        guard SecItemAdd(q as CFDictionary,nil)==errSecSuccess,try load(accountKey:claim.accountKey)==claim else{throw LocalStoreFailure.claimUnavailable}
+        try LocalAccountOriginFiles.validateLocks(root:root,accountKey:claim.accountKey,legacy:legacyLockFD,target:targetLockFD)
     }
     func beginSQLiteOrigin(expectedReadyFile expected:LocalAccountClaim,anchor:LocalSQLiteOriginAnchor,root:URL,legacyLockFD:Int32,targetLockFD:Int32)throws->LocalAccountClaim {
         guard expected.origin == .file,expected.phase == .ready,expected.revision == anchor.revision,expected.headHash == anchor.headHash else{throw LocalStoreFailure.claimUnavailable}
@@ -164,6 +180,34 @@ internal enum LocalAccountOriginFiles {
         guard flock(targetFD,LOCK_EX|LOCK_NB)==0 else{throw LocalStoreFailure.busy}
         try lockIdentity(legacyFD,a);try lockIdentity(targetFD,b)
         try directory(root);try directory(a.deletingLastPathComponent());try directory(b.deletingLastPathComponent())
+    }
+    /// Self-contained selected guard: nil claim is insufficient if either namespace contains data.
+    static func requireEmptyNativeNamespaces(root:URL,accountKey:String)throws {
+        for namespace in [try legacy(root:root,accountKey:accountKey),try target(root:root,accountKey:accountKey)] {
+            try requireCompleteDirectory(namespace)
+            try requireEmptyNativeDirectory(namespace)
+        }
+    }
+    static func requireCompleteDirectory(_ namespace:URL)throws {
+        try directory(namespace)
+        #if os(iOS)
+        let a=try FileManager.default.attributesOfItem(atPath:namespace.path)
+        let protectionName=(a[.protectionKey] as? FileProtectionType)?.rawValue ?? a[.protectionKey] as? String
+        guard protectionName == FileProtectionType.complete.rawValue,try namespace.resourceValues(forKeys:[.isExcludedFromBackupKey]).isExcludedFromBackup == true else{throw LocalStoreFailure.inaccessible}
+        #else
+        throw LocalStoreFailure.inaccessible
+        #endif
+    }
+    static func requireEmptyNativeDirectory(_ namespace:URL)throws {
+            try directory(namespace)
+            let names=try FileManager.default.contentsOfDirectory(atPath:namespace.path)
+            guard names.count<=100_000 else{throw LocalStoreFailure.unsupportedSize}
+            for name in names {
+                let probe=name.hasPrefix(".protection-") && name.hasSuffix(".tmp") && UUID(uuidString:String(name.dropFirst(12).dropLast(4))) != nil
+                guard name=="account.lock" || probe else{throw LocalStoreFailure.corrupt}
+                var a=stat();guard lstat(namespace.appendingPathComponent(name).path,&a)==0,a.st_mode&S_IFMT==S_IFREG,a.st_uid==getuid(),a.st_mode&0o077==0,a.st_nlink==1,a.st_size==0 else{throw LocalStoreFailure.corrupt}
+            }
+            try directory(namespace)
     }
     private static func same(_ a:stat,_ b:stat)->Bool {
         a.st_dev==b.st_dev && a.st_ino==b.st_ino && a.st_size==b.st_size && a.st_mode==b.st_mode && a.st_uid==b.st_uid && a.st_nlink==b.st_nlink && a.st_mtimespec.tv_sec==b.st_mtimespec.tv_sec && a.st_mtimespec.tv_nsec==b.st_mtimespec.tv_nsec && a.st_ctimespec.tv_sec==b.st_ctimespec.tv_sec && a.st_ctimespec.tv_nsec==b.st_ctimespec.tv_nsec

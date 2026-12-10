@@ -94,6 +94,7 @@ final class LocalSQLiteGameStore {
     private let accountKey:String,claims:LocalAccountClaimStore,namespace:URL,protection:SQLiteProtectionPolicy
     private let copiedOrigin:LocalCopiedSQLiteImportReceipt?
     private let liveOrigin:LocalSQLiteOriginReadReceipt?
+    private let nativeOrigin:LocalNativeSQLiteOriginReceipt?
     private let fault:(SQLiteStoreFaultPoint)throws->Void
     private var connection:LocalSQLiteConnection?
     // Positive evidence only from THIS instance observing a successful normal EXTRA commit return.
@@ -111,23 +112,27 @@ final class LocalSQLiteGameStore {
     init(root:URL,accountKey:String,claims:LocalAccountClaimStore,protection:SQLiteProtectionPolicy,fault:@escaping(SQLiteStoreFaultPoint)throws->Void = {_ in}) throws {
         guard root.isFileURL,LocalStoreCodec.isHash(accountKey),root.path == (try Self.physicalPath(root.path)) else{throw LocalStoreFailure.invalidInput}
         if let claim=try claims.load(accountKey:accountKey){guard claim.origin == .file else{throw LocalStoreFailure.claimUnavailable}}
-        self.accountKey=accountKey;self.claims=claims;self.protection=protection;self.fault=fault;copiedOrigin=nil;liveOrigin=nil
+        self.accountKey=accountKey;self.claims=claims;self.protection=protection;self.fault=fault;copiedOrigin=nil;liveOrigin=nil;nativeOrigin=nil
         namespace=root.appendingPathComponent("gaffer-sqlite-"+accountKey,isDirectory:true)
     }
     /// Only an actual verified copy receipt selects imported metadata and the fixed copied-data provider.
     init(copiedImport receipt:LocalCopiedSQLiteImportReceipt)throws {
         _=try LocalCopiedDirectory044.copyRoot(receipt.root)
         accountKey=receipt.format.accountKey;claims=receipt.claims;namespace=receipt.format.targetNamespace(root:receipt.root)
-        protection = .temporaryTestPOSIX;fault={_ in};copiedOrigin=receipt;liveOrigin=nil
+        protection = .temporaryTestPOSIX;fault={_ in};copiedOrigin=receipt;liveOrigin=nil;nativeOrigin=nil
     }
     /// Distinct privately inspected LIVE receipt; never a copied-data provider or import permission flag.
     init(liveOrigin receipt:LocalSQLiteOriginReadReceipt)throws {
         accountKey=receipt.format.accountKey;claims=receipt.claims;namespace=receipt.format.targetNamespace(root:receipt.root)
-        protection = .complete;fault={_ in};copiedOrigin=nil;liveOrigin=receipt
+        protection = .complete;fault={_ in};copiedOrigin=nil;liveOrigin=receipt;nativeOrigin=nil
+    }
+    init(nativeOrigin receipt:LocalNativeSQLiteOriginReceipt)throws {
+        accountKey=receipt.accountKey;claims=receipt.claims;namespace=try LocalAccountOriginFiles.target(root:receipt.root,accountKey:receipt.accountKey)
+        protection = .complete;fault={_ in};copiedOrigin=nil;liveOrigin=nil;nativeOrigin=receipt
     }
     /// Called only for the initial native account step, never as a fallback from Load/resume.
     func openAccount(authorize: () throws -> Void = {}, recordOpening: ((SQLiteOpeningWitness) -> Void)? = nil) throws -> LocalAccountSnapshot {
-        guard copiedOrigin==nil,liveOrigin==nil else{throw LocalStoreFailure.claimUnavailable}
+        guard copiedOrigin==nil,liveOrigin==nil,nativeOrigin==nil || nativeOrigin?.permitsOriginalOpening==true else{throw LocalStoreFailure.claimUnavailable}
         return try locked(allowCreate:true) { try authorize(); return try ready(allowInitialize:true,recordOpening:recordOpening).head.snapshot }
     }
     func library() throws -> LocalAccountSnapshot { try locked { try coherent { $0.head.snapshot } } }
@@ -137,7 +142,7 @@ final class LocalSQLiteGameStore {
     func reserve(action: LocalStoredAction, careerID: String, expectedRevision: Int64, input: LocalJSONValue, authorize: () throws -> Void = {}) throws -> LocalPendingCommand {
         try locked {
             let state = try ready(); try admit(state.head,expected:expectedRevision)
-            guard copiedOrigin==nil,liveOrigin==nil else{throw LocalBackendFailure.unavailable}
+            guard copiedOrigin==nil,liveOrigin==nil,nativeOrigin==nil else{throw LocalBackendFailure.unavailable}
             guard !LocalBackendOperationCodec.isBackend(input) else{throw LocalBackendFailure.unavailable}
             let source: LocalCareerReference?
             if action == .createCareer { guard state.head.retiredCareers[careerID] == nil else{throw LocalCareerDeletion.Failure.conflict};guard state.head.careers[careerID] == nil else { throw LocalStoreFailure.invalidInput }; source = nil }
@@ -203,7 +208,7 @@ final class LocalSQLiteGameStore {
     func preflight(capture: SQLiteStoreCapture, action: LocalStoredAction, careerID: String, input: LocalJSONValue, result: LocalCareerRecord) throws -> SQLitePreparedCommit {
         try locked {
             let state = try ready(); try match(capture,state:state); try admit(state.head,expected:capture.account.revision)
-            guard copiedOrigin==nil,liveOrigin==nil else{throw LocalBackendFailure.unavailable}
+            guard copiedOrigin==nil,liveOrigin==nil,nativeOrigin==nil else{throw LocalBackendFailure.unavailable}
             guard !LocalBackendOperationCodec.isBackend(input)else{throw LocalBackendFailure.unavailable}
             guard result.careerID == careerID, state.head.revision <= LocalStoreCodec.maximumRevision-2 else { throw LocalStoreFailure.invalidInput }
             let source: LocalCareerReference?
@@ -298,6 +303,7 @@ final class LocalSQLiteGameStore {
     }
     private func database(create:Bool = false) throws -> LocalSQLiteConnection {
         guard !create || (copiedOrigin==nil && liveOrigin==nil) else{throw LocalStoreFailure.claimUnavailable}
+        if create,let native=nativeOrigin {guard native.permitsOriginalOpening,let claim=try claims.load(accountKey:accountKey),native.accepts(claim),claim.phase == .initializing else{throw LocalStoreFailure.claimUnavailable}}
         if let connection{return connection}
         let opened=try LocalSQLiteConnection(atTrustedURL:databaseURL,creationPolicy:create ? .createNew : .openExisting,protection:protection)
         #if GAFFER_SQLITE_S2_TESTING && GAFFER_SQLITE_S1_TESTING
@@ -337,6 +343,7 @@ final class LocalSQLiteGameStore {
         }
         var claim=try claims.load(accountKey:accountKey)
         if let origin=liveOrigin {guard let actual=claim,origin.accepts(actual),!allowInitialize else{throw LocalStoreFailure.claimUnavailable}}
+        else if let native=nativeOrigin {guard let actual=claim,native.accepts(actual),(!allowInitialize ? actual.phase == .ready:native.permitsOriginalOpening) else{throw LocalStoreFailure.claimUnavailable}}
         else{guard claim == nil || claim?.origin == .file else{throw LocalStoreFailure.claimUnavailable}}
         var snapshot=try databaseSnapshot()
         if claim==nil {
@@ -498,6 +505,7 @@ final class LocalSQLiteGameStore {
     }
     func beginDeletion(_ prepared:SQLitePreparedDeletion,authorize:()throws->Void)throws {
         try locked {
+            try requireDeletionOrigin(prepared.receipt.careerID)
             let state=try ready(),observed=try capture(state)
             if prepared.matchesLogical(observed) || prepared.provesCompletedReceipt(observed){try authorize();return}
             guard observed.sameHead(as:prepared.source)else{throw LocalCareerDeletion.Failure.unresolvedAttempt}
@@ -510,6 +518,7 @@ final class LocalSQLiteGameStore {
     }
     func finishDeletion(_ prepared:SQLitePreparedDeletion,authorize:()throws->Void)throws->LocalCareerDeletion.Result {
         try locked {
+            try requireDeletionOrigin(prepared.receipt.careerID)
             // ready() repairs/verifies the FIRST head witness before any row can be purged.
             let state=try ready(),observed=try capture(state)
             if prepared.provesCompletedReceipt(observed){return try completedDeletion(state:state,receipt:prepared.receipt.completed(),already:true,authorize:authorize)}
@@ -529,12 +538,14 @@ final class LocalSQLiteGameStore {
         }}
     }
     private func completedDeletion(state:State,receipt:LocalCareerDeletion.Receipt,already:Bool,authorize:()throws->Void)throws->LocalCareerDeletion.Result {
+        try requireDeletionOrigin(receipt.careerID)
         guard !receipt.cleanupPending,state.head.retiredCareers[receipt.careerID] == receipt,state.head.revision>=receipt.cleanupRevision else{throw LocalCareerDeletion.Failure.cleanupPending}
         try noDeletedReferences(state.head,careerID:receipt.careerID)
         guard try database().countCareerBlobs(careerID:receipt.careerID) == 0 else{throw LocalStoreFailure.corrupt}
         try authorize();return LocalCareerDeletion.Result(receipt:receipt,observedAccountRevision:state.head.revision,alreadyCompleted:already)
     }
     private func deletionPreparation(state:State,careerID:String)throws->SQLitePreparedDeletion {
+        try requireDeletionOrigin(careerID)
         guard state.head.pending == nil,state.head.pendingCleanup == nil,state.head.retiredCareers[careerID] == nil,let ref=state.head.careers[careerID]else{throw LocalStoreFailure.unknownCareer}
         _=try read(ref,genesis:state.head.genesisID);try validateNamedSlots(state.head)
         let receipt=try LocalCareerDeletion.Receipt(careerID:careerID,expectedRevision:state.head.revision,cleanupPending:true)
@@ -809,7 +820,7 @@ final class LocalSQLiteGameStore {
         try backendLinks(command:command,outcome:outcome,record:record,genesis:head.genesisID)
     }
     private func refuseLegacy(_ command:LocalPendingCommand)throws {
-        guard copiedOrigin==nil,liveOrigin==nil else{throw LocalBackendFailure.unavailable}
+        guard copiedOrigin==nil,liveOrigin==nil,nativeOrigin==nil else{throw LocalBackendFailure.unavailable}
         guard !LocalBackendOperationCodec.isBackend(command.input)else{throw LocalBackendFailure.unavailable}
         if let ref=command.source{try refuseLegacyTarget(ref)}
     }
@@ -854,6 +865,7 @@ final class LocalSQLiteGameStore {
     private func read(_ ref: LocalCareerReference, genesis: String) throws -> LocalCareerRecord {
         guard let data = try blob(ref.blobKey), GameDataBundle.hash(data) == ref.blobHash else { throw LocalStoreFailure.corrupt }
         let d = try candidateFields(data)
+        if nativeOrigin != nil {guard d["schema_version"] == .integer(2)else{throw LocalStoreFailure.corrupt}}
         guard d["account_key"] == .string(accountKey), d["genesis_id"] == .string(genesis), d["reserved_revision"] == .integer(ref.revision) else { throw LocalStoreFailure.corrupt }
         let record = try LocalCareerRecord(json:d["record"]!), verified = try LocalCareerReference(record:record,revision:ref.revision,blobHash:ref.blobHash)
         guard verified == ref else { throw LocalStoreFailure.corrupt }; return record
@@ -881,12 +893,13 @@ final class LocalSQLiteGameStore {
             defer{Darwin.close(fd)}
             guard flock(fd,LOCK_EX|LOCK_NB)==0 else{throw LocalStoreFailure.busy}
             defer{flock(fd,LOCK_UN)}
-            if liveOrigin != nil {
+            if liveOrigin != nil || nativeOrigin != nil {
                 var held=stat(),path=stat()
                 guard fstat(fd,&held)==0,lstat(lockURL.path,&path)==0,held.st_dev==path.st_dev,held.st_ino==path.st_ino,held.st_mode==path.st_mode,held.st_uid==getuid(),held.st_nlink==1,path.st_nlink==1,held.st_mode&S_IFMT==S_IFREG,held.st_mode&0o077==0 else{throw LocalStoreFailure.inaccessible}
             }
             try copiedOrigin?.validatePointer()
             try liveOrigin?.validateUnderTargetLock()
+            try nativeOrigin?.validateUnderTargetLock()
             try requireClaimOrigin()
             // Only this acquired namespace operation may use its own confirmed normal COMMIT return.
             confirmedDurableHead=nil
@@ -895,12 +908,18 @@ final class LocalSQLiteGameStore {
             return try body()
         } catch let error as LocalSQLiteFailure {throw Self.classify(error)}
     }
+    private func requireDeletionOrigin(_ careerID:String)throws {
+        try liveOrigin?.requireNoLegacyArchive(careerID:careerID)
+        if let native=nativeOrigin {try native.validateUnderTargetLock()}
+    }
     private func requireClaimOrigin()throws {
         let claim=try claims.load(accountKey:accountKey)
         if let live=liveOrigin {guard let claim,live.accepts(claim)else{throw LocalStoreFailure.claimUnavailable}}
+        else if let native=nativeOrigin {guard let claim,native.accepts(claim)else{throw LocalStoreFailure.claimUnavailable}}
         else{guard claim == nil || claim?.origin == .file else{throw LocalStoreFailure.claimUnavailable}}
     }
     private func ensureNamespace(allowCreate:Bool) throws {
+        if let native=nativeOrigin {try LocalAccountOriginFiles.requireCompleteDirectory(native.root);_=try LocalAccountOriginFiles.target(root:native.root,accountKey:accountKey);guard !allowCreate || native.permitsOriginalOpening else{throw LocalStoreFailure.claimUnavailable}}
         if let origin=copiedOrigin {guard !allowCreate else{throw LocalStoreFailure.claimUnavailable};_=try LocalCopiedDirectory044.copyRoot(origin.root)}
         if let origin=liveOrigin {guard !allowCreate else{throw LocalStoreFailure.claimUnavailable};try LocalAccountOriginFiles.directory(origin.root);_=try LocalAccountOriginFiles.target(root:origin.root,accountKey:accountKey)}
         let parent=namespace.deletingLastPathComponent()
@@ -929,7 +948,7 @@ final class LocalSQLiteGameStore {
     }
     private func openNamespaceLock(_ url:URL) throws -> Int32 {
         let fd:Int32
-        if copiedOrigin != nil || liveOrigin != nil {
+        if copiedOrigin != nil || liveOrigin != nil || nativeOrigin != nil {
             fd=Darwin.open(url.path,O_RDWR|O_NOFOLLOW)
             guard fd>=0 else{throw LocalStoreFailure.inaccessible}
             var a=stat(),b=stat()
