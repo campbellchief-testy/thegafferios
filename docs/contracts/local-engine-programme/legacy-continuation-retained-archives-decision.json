@@ -1,0 +1,14 @@
+{
+  "status": "EXPLICIT_PRODUCT_OWNER_DECISION",
+  "continue_legacy_V1_under_Swift": true,
+  "retain_original_archives": true,
+  "block_full_deletion_while_archives_remain": true,
+  "full_archived_generation_erasure": "OUT_OF_FIRST_SUPPORTED_SCOPE",
+  "current_save_migration_authorized": false,
+  "runtime_authorized": false,
+  "tests_phase_authorized": false,
+  "source_implementation_authorized": true,
+  "credits_grants_debits": "unchanged",
+  "ancestry": "preserve progress and exact old evidence; explicit new-rule descendant, no restamp/replay/reset",
+  "PHP_comparison": "only later explicit user approval"
+}

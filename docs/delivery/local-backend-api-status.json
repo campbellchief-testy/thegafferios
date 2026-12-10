@@ -455,14 +455,14 @@
     "historical_design": "Original S3 read-only design preserved; source044 is its bounded implemented successor"
   },
   "next_leaf_preparation": {
-    "state": "KNOWN_SUPPORTED_NATIVE_CORE_WRITTEN_POLICY_CODE_MODES_OPEN",
+    "state": "SETUP049_SOURCE_ACTIVE_LEGACY_CONTINUATION_PROTOCOL_ACTIVE",
     "all_backend_complete": false,
     "test_phase_started": false,
-    "open_modes": [
-      "legacyV1 continuation/conversion",
-      "retained archived-generation full deletion"
+    "open_source": [
+      "setup projection049",
+      "chosen V1 continuation protocol"
     ],
-    "inventory_limit": "Bounded source mapping; no exhaustive100% claim",
+    "archive_full_erasure": "deliberately out of first scope",
     "live_activation": "not authorized"
   },
   "acceptance_policy": {
@@ -521,5 +521,14 @@
     "generation_exit": 0,
     "check_exit": 0,
     "runtime_attestation": false
+  },
+  "legacy_policy_decision": {
+    "continuation": "IMPLEMENT_UNDER_NEW_SWIFT_ENGINE",
+    "archives": "RETAIN_AND_BLOCK_FULL_DELETION",
+    "archived_erasure": "OUT_OF_FIRST_SCOPE",
+    "actual_migration": "not authorized",
+    "production_protocol": "Architect source design active",
+    "setup049": "source authoring active",
+    "tests": "held"
   }
 }
