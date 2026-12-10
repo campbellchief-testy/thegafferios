@@ -94,5 +94,20 @@
       "active_next": "named-deletion",
       "overall_exit": null
     }
+  },
+  "delivery_sequence_2026_12_10": {
+    "current": "finish existing immutable storage053 --all, including500 paid loads once; fix concrete issues and commit bounded evidence",
+    "next": "frontend port connected to actual offline Swift backend after storage result",
+    "parallel_preparation": "read-only existing PlayerGame/NativeApp/gafferLocal and green-terminal/Retro-renderer interface plan",
+    "preserve": [
+      "saves",
+      "retained archives",
+      "credits/grants/debits",
+      "existing renderer and styles"
+    ],
+    "PHP_or_alternate_equivalence_experiments_authorized": false,
+    "PHP_requires_explicit_product_owner_approval": true,
+    "PHP_blocks_frontend": false,
+    "live_migration_Keychain_profile_automatic_adoption_authorized": false
   }
 }
