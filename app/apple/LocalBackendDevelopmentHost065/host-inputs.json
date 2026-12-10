@@ -141,7 +141,7 @@
     "app/apple/TheGaffer/LocalBridgeRequest.swift": "f04c539a16f9257a18d29e7ac219bedcc63aa95bb66f77d0fc389754aaa72649",
     "app/apple/TheGaffer/LocalGameStoragePolicy.swift": "ad24cab96399d4f330a3b5aead43b15dc38bbf7f88d7a6840ddf3fb1f079a31e",
     "app/apple/TheGaffer/LocalGameWebBridge.swift": "8bd7de8888f99f34d557cefb32c5f2f90a8563c8522c3196f9b18dd78c449ae7",
-    "app/apple/TheGaffer/LocalNativeConnection.swift": "8e8bec6c68677d20b894978a875ee50ec9028ae30ce969f2aac0164dfb5fec5d",
+    "app/apple/TheGaffer/LocalNativeConnection.swift": "07a181fc2d89d43120d2bae3f4826bd36cacea114037733a92097fd683731afb",
     "app/apple/TheGaffer/LocalNativeIdentity.swift": "ecf6e9fff05032aa34783f7979ff88c51d238b9e3743b5e7e9a48b6a9111c7cb",
     "app/apple/TheGaffer/LocalRuleManifest.swift": "09eea6563d2e6a66425f86949190a6b16e12fe1163123d3ed729b174cc71a7b7",
     "app/apple/TheGaffer/LocalProtectedOpen.c": "9e31ec9d0ffd6c70935b7fcdb8031bf130e9f5c05842d4aae803495ffff59297",
@@ -923,7 +923,7 @@
         "buildActionMask": "2147483647",
         "runOnlyForDeploymentPostprocessing": "0"
       },
-      "source_count": 139,
+      "source_count": 140,
       "source_exclusions": [
         "app/apple/LocalBackendDevelopmentHost065/BackendDevelopmentApp.swift",
         "app/apple/LocalBackendDevelopmentHost065/BackendDevelopmentSession.swift",
@@ -932,7 +932,8 @@
       ],
       "source_additions": [
         "TheGafferApp.swift",
-        "LocalBackendComposition078/LocalBackendComposition.swift"
+        "LocalBackendComposition078/LocalBackendComposition.swift",
+        "LocalAppleIdentity079/LocalAppleIdentityAdmission.swift"
       ],
       "resources_id": "A00000000000000000000021",
       "resources_phase": {

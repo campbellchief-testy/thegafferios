@@ -3,21 +3,21 @@
   "format": "backend-production-host-inputs-v1",
   "bundle_id": "uk.co.thegafferfootballgame.preview",
   "shared_inputs": "app/apple/LocalBackendDevelopmentHost065/host-inputs.json",
-  "shared_inputs_sha256": "ca8373b593532c2b2b6702da264736bdeb5f9015124222cd1c6d84418aa2c194",
+  "shared_inputs_sha256": "9a648f880e88b0ccd295b999e8277ccbb1db6418c9795692bb80ab8be1a43d91",
   "target": {
     "name": "TheGaffer",
     "id": "A00000000000000000000030",
     "phase_ids": ["76B11C1455035C58D4656E33", "A00000000000000000000020", "A00000000000000000000022", "A00000000000000000000021"],
     "source_phase_id": "A00000000000000000000020",
     "resource_phase_id": "A00000000000000000000021",
-    "source_count": 139,
+    "source_count": 140,
     "source_exclusions": [
       "app/apple/LocalBackendDevelopmentHost065/BackendDevelopmentApp.swift",
       "app/apple/LocalBackendDevelopmentHost065/BackendDevelopmentSession.swift",
       "app/apple/LocalBackendDevelopmentHost065/BackendDevelopmentClaims.swift",
       "app/apple/TheGaffer/LocalGameWebBridge.swift"
     ],
-    "source_additions": ["TheGafferApp.swift", "LocalBackendComposition078/LocalBackendComposition.swift"],
+    "source_additions": ["TheGafferApp.swift", "LocalBackendComposition078/LocalBackendComposition.swift", "LocalAppleIdentity079/LocalAppleIdentityAdmission.swift"],
     "resource_paths": [
       "BackendProduction/Web",
       "BackendProduction/BackendRules-v1.json",
@@ -31,9 +31,10 @@
     "app/tools/prepare_backend_production_host.py"
   ],
   "source_overrides": {
-    "app/apple/LocalBackendComposition078/LocalBackendComposition.swift": "c36d282738077217be746bd89ff85beea8e6e81ebb9cd26629de420f2bc1a2f0",
+    "app/apple/LocalAppleIdentity079/LocalAppleIdentityAdmission.swift": "171f80d8f964f96b4c0f9b04b756d4ca9f3c7f65bb632fef1b29b2e0fd61b177",
+    "app/apple/LocalBackendComposition078/LocalBackendComposition.swift": "df1f2a475006b93be7b26d1c2f41ec63082e2d2c33b71b419e7492fd5d79cc4f",
     "app/apple/TheGaffer/LocalGameStoragePolicy.swift": "ad24cab96399d4f330a3b5aead43b15dc38bbf7f88d7a6840ddf3fb1f079a31e",
-    "app/apple/TheGaffer/LocalNativeConnection.swift": "8e8bec6c68677d20b894978a875ee50ec9028ae30ce969f2aac0164dfb5fec5d",
+    "app/apple/TheGaffer/LocalNativeConnection.swift": "07a181fc2d89d43120d2bae3f4826bd36cacea114037733a92097fd683731afb",
     "app/apple/TheGaffer/TheGafferApp.swift": "c8d2fae4d136d7445c5c19e122b62ac257f731944fb61e18f61f9337b7b73eae"
   }
 }
