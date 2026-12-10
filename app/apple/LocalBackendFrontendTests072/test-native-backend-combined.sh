@@ -1,0 +1,19 @@
+#!/bin/bash
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)";repo="$(cd "$here/../../.." && pwd)";[[ "$#" == 0 ]] || exit 2
+export DEVELOPER_DIR="${DEVELOPER_DIR:-/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer}";swift="$DEVELOPER_DIR/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc";clang="$DEVELOPER_DIR/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang";sdk="$DEVELOPER_DIR/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk"
+output="$(mktemp -d "${TMPDIR:-/tmp}/gaffer-backend-frontend072-build.XXXXXX")";output="$(cd "$output" && pwd -P)";echo "$output";trap 'r=$?;echo "$r">"$output/runner-exit.txt";date -u>"$output/runner-end.txt"' EXIT;date -u>"$output/runner-start.txt"
+phase(){ n="$1";shift;date -u>"$output/$n-start.txt";printf '%q ' "$@">"$output/$n-command.txt";printf '\n'>>"$output/$n-command.txt";"$@">"$output/$n.stdout" 2>"$output/$n.stderr" & p=$!;echo "$p">"$output/$n-pid.txt";r=0;wait "$p"||r=$?;echo "$r">"$output/$n-exit.txt";date -u>"$output/$n-end.txt";[[ "$r" == 0 ]]||{ cat "$output/$n.stderr" >&2;exit "$r";};}
+python3 - "$repo" "$output" <<'PY'
+import json,sys,hashlib
+from pathlib import Path
+r,o=map(Path,sys.argv[1:]);h=lambda p:hashlib.sha256((r/p).read_bytes()).hexdigest();d=json.loads((r/'app/apple/LocalBackendBootstrap037/backend-source-inputs.json').read_text());m=json.loads((r/'app/apple/LocalBackendBootstrap037/BackendRules-v1.json').read_text());assert {p:h(p) for p in d['sources']}==m['payload']['sources'];x=['app/apple/LocalBackendBootstrap037/LocalBackendBuildIdentity.swift','app/apple/LocalBackendFrontend061/LocalBackendFrontendController.swift','app/apple/LocalBackendFrontend061/LocalBackendFrontendProjection.swift','app/apple/LocalBackendFrontend061/LocalBackendFrontendRequest.swift','app/apple/LocalBackendFrontend061/LocalBackendWebBridge.swift','app/apple/LocalController/LocalGameController.swift','app/apple/LocalController/LocalSnapshotAssembler.swift','app/apple/TheGaffer/LocalAppleAuthorization.swift','app/apple/TheGaffer/LocalBridgeRequest.swift','app/apple/TheGaffer/LocalGameStoragePolicy.swift','app/apple/TheGaffer/LocalGameWebBridge.swift','app/apple/TheGaffer/LocalNativeConnection.swift','app/apple/TheGaffer/LocalNativeIdentity.swift','app/apple/TheGaffer/LocalRuleManifest.swift'];p=[q for q in d['sources'] if q.endswith('.swift')]+x;(o/'production-swift.txt').write_text(''.join(str(r/q)+'\n' for q in p));t=['app/apple/LocalBackendStorageTests053/BackendStorageTestSupport.swift','app/apple/LocalBackendFrontendTests072/BackendCombinedFrontendTests.swift'];i=set(d['sources'])|set(p)|set(t)|set(d['resources'].values())|{'app/apple/LocalBackendBootstrap037/BackendRules-v1.json','app/apple/TheGaffer/LocalProtectedOpen.h','app/apple/TheGaffer/LocalProtectedOpen.c'};(o/'actual-input-pins.json').write_text(json.dumps({q:h(q) for q in sorted(i)},indent=2)+'\n')
+PY
+production=();while IFS= read -r p;do production+=("$p");done<"$output/production-swift.txt";common=(-swift-version 5 -parse-as-library -sdk "$sdk" -target arm64-apple-macosx14.0 -module-cache-path "$output/modules" -import-objc-header "$repo/app/apple/TheGaffer/LocalProtectedOpen.h")
+phase clang "$clang" -isysroot "$sdk" -target arm64-apple-macosx14.0 -c "$repo/app/apple/TheGaffer/LocalProtectedOpen.c" -o "$output/protected-open.o";phase compile "$swift" "${common[@]}" "${production[@]}" "$repo/app/apple/LocalBackendStorageTests053/BackendStorageTestSupport.swift" "$here/BackendCombinedFrontendTests.swift" "$output/protected-open.o" -lsqlite3 -o "$output/combined072";phase runtime "$output/combined072" "$repo"
+python3 - "$repo" "$output" <<'PY'
+import json,sys,hashlib
+from pathlib import Path
+r,o=map(Path,sys.argv[1:]);p=json.loads((o/'actual-input-pins.json').read_text());assert all(hashlib.sha256((r/k).read_bytes()).hexdigest()==v for k,v in p.items());(o/'postpins-exact.txt').write_text('ALL EXACT\n')
+PY
+cat "$output/runtime.stdout"
