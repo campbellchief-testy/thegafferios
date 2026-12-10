@@ -32,6 +32,8 @@ internal struct LocalBackendFrontendRequest {
         "negotiateLocalFreeAgent":["careerID","expectedAccountRevision","freeAgentKey"],
         "offerLocalFreeAgentContract":["careerID","expectedAccountRevision","freeAgentKey","weeklyWageMinorUnits","years","signingFeeMinorUnits","agentFeeMinorUnits","promisedRole"],
         "reopenLocalFreeAgentContract":["careerID","expectedAccountRevision","freeAgentKey"],"cancelLocalFreeAgentContract":["careerID","expectedAccountRevision","freeAgentKey"],
+        "renewLocalPlayer":["careerID","expectedAccountRevision","selectionKey","weeklyWageMinorUnits","years","signingFeeMinorUnits"],
+        "releaseLocalPlayer":["careerID","expectedAccountRevision","selectionKey"],
         "signLocalTrialist":["careerID","expectedAccountRevision","trialistKey"],"retainLocalTrialist":["careerID","expectedAccountRevision","trialistKey"],"releaseLocalTrialist":["careerID","expectedAccountRevision","trialistKey"],
         "keepLocalOffersOpen":["careerID","expectedAccountRevision"]],uniquingKeysWith:{$1})
     private static let echoes:Set<String>=["expectedNativeAccountEpoch","expectedViewEpoch"]
@@ -97,6 +99,10 @@ internal struct LocalBackendFrontendRequest {
         case "reopenLocalTransferContract","cancelLocalTransferContract":
             let n=try Self.integer(d["selectionKey"],minimum:0);guard n<=1_000_000_000_000 else{throw LocalBackendFrontendFailure.invalidRequest}
         case "negotiateLocalFreeAgent","reopenLocalFreeAgentContract","cancelLocalFreeAgentContract":_=try Self.rawText(d["freeAgentKey"],limit:4096)
+        case "renewLocalPlayer":
+            for(key,minimum)in [("selectionKey",Int64(0)),("weeklyWageMinorUnits",Int64(1)),("signingFeeMinorUnits",Int64(0))]{let n=try Self.integer(d[key],minimum:minimum);guard n<=1_000_000_000_000 else{throw LocalBackendFrontendFailure.invalidRequest}}
+            guard let years=d["years"]?.integer,(1...5).contains(years)else{throw LocalBackendFrontendFailure.invalidRequest}
+        case "releaseLocalPlayer":let n=try Self.integer(d["selectionKey"],minimum:0);guard n<=1_000_000_000_000 else{throw LocalBackendFrontendFailure.invalidRequest}
         case "signLocalTrialist","retainLocalTrialist","releaseLocalTrialist":
             let key=try Self.text(d["trialistKey"],limit:50);guard key.range(of:"^[A-Za-z0-9._-]{1,50}$",options:.regularExpression) != nil else{throw LocalBackendFrontendFailure.invalidRequest}
         default:break

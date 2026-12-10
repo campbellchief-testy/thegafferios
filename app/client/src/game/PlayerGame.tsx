@@ -1912,11 +1912,15 @@ export default function PlayerGame({
   ): Promise<Economy | null> {
     const source = snapshotRef.current;
     if (!source || source.pendingAction) return null;
+    const contractPlayer = typeof command.player_key === "number"
+      ? source.economy.squad_contracts.find((player) => player.selection_key === command.player_key)
+      : undefined;
     setPendingEconomyCommand(command);
     try {
       let result: LocalSnapshot | null = null;
       if (
         command.operation === "renew" &&
+        contractPlayer?.renewal.expired &&
         source.capabilities.renewExpiredPlayer
       )
         result = await runLocalSnapshot((api, origin) =>
@@ -1931,7 +1935,18 @@ export default function PlayerGame({
           ),
         );
       else if (
+        command.operation === "renew" &&
+        contractPlayer &&
+        !contractPlayer.renewal.expired &&
+        source.capabilities.renewPlayer &&
+        local?.renewLocalPlayer
+      )
+        result = await runLocalSnapshot((api, origin) =>
+          api.renewLocalPlayer!(origin,source.career.id,source.accountRevision,command.player_key as number,command.weekly_wage_minor_units as number,command.years as number,command.signing_fee_minor_units as number),
+        );
+      else if (
         command.operation === "release-expired-player" &&
+        contractPlayer?.renewal.expired &&
         source.capabilities.releaseExpiredPlayer
       )
         result = await runLocalSnapshot((api, origin) =>
@@ -1942,6 +1957,8 @@ export default function PlayerGame({
             command.player_key as number,
           ),
         );
+      else if (command.operation === "release-player" && contractPlayer && !contractPlayer.renewal.expired && source.capabilities.releasePlayer && local?.releaseLocalPlayer)
+        result=await runLocalSnapshot((api,origin)=>api.releaseLocalPlayer!(origin,source.career.id,source.accountRevision,command.player_key as number));
       else if (command.operation === "list-player" && source.capabilities.listPlayer && local?.listLocalPlayer)
         result=await runLocalSnapshot((api,origin)=>api.listLocalPlayer!(origin,source.career.id,source.accountRevision,command.player_key as number));
       else if (command.operation === "withdraw-listing" && source.capabilities.withdrawListing && local?.withdrawLocalPlayerListing)
@@ -10338,8 +10355,9 @@ function Market({
       !renewalPlayer ||
       renewalSubmitting ||
       (localCapabilities &&
-        (!localCapabilities.renewExpiredPlayer ||
-          !renewalPlayer.renewal.expired))
+        !(renewalPlayer.renewal.expired
+          ? localCapabilities.renewExpiredPlayer
+          : localCapabilities.renewPlayer))
     )
       return;
     setRenewalSubmitting(true);
@@ -10372,13 +10390,14 @@ function Market({
       !releasePlayer ||
       releaseSubmitting ||
       (localCapabilities &&
-        (!localCapabilities.releaseExpiredPlayer ||
-          !releasePlayer.renewal.expired))
+        !(releasePlayer.renewal.expired
+          ? localCapabilities.releaseExpiredPlayer
+          : localCapabilities.releasePlayer))
     )
       return;
     setReleaseSubmitting(true);
     const updated = await command({
-      operation: localCapabilities
+      operation: releasePlayer.renewal.expired
         ? "release-expired-player"
         : "release-player",
       player_key: releasePlayer.selection_key,
@@ -10796,8 +10815,9 @@ function Market({
                 renewalSubmitting ||
                 Boolean(
                   localCapabilities &&
-                  (!localCapabilities.renewExpiredPlayer ||
-                    !renewalPlayer.renewal.expired),
+                  !(renewalPlayer.renewal.expired
+                    ? localCapabilities.renewExpiredPlayer
+                    : localCapabilities.renewPlayer),
                 ) ||
                 renewalOutcome?.status === "agreed" ||
                 renewalOutcome?.status === "failed" ||
@@ -10914,8 +10934,9 @@ function Market({
                 releaseSubmitting ||
                 Boolean(
                   localCapabilities &&
-                  (!localCapabilities.releaseExpiredPlayer ||
-                    !releasePlayer.renewal.expired),
+                  !(releasePlayer.renewal.expired
+                    ? localCapabilities.releaseExpiredPlayer
+                    : localCapabilities.releasePlayer),
                 ) ||
                 releasePlayer.release_cost_minor_units >
                   economy.finance.available_transfer_funds_minor_units
@@ -12377,8 +12398,9 @@ function Market({
                               processing ||
                               Boolean(
                                 localCapabilities &&
-                                (!localCapabilities.renewExpiredPlayer ||
-                                  !player.renewal.expired),
+                                !(player.renewal.expired
+                                  ? localCapabilities.renewExpiredPlayer
+                                  : localCapabilities.renewPlayer),
                               )
                             }
                             onClick={() => {
@@ -12422,8 +12444,9 @@ function Market({
                           processing ||
                           Boolean(
                             localCapabilities &&
-                            (!localCapabilities.releaseExpiredPlayer ||
-                              !player.renewal.expired),
+                            !(player.renewal.expired
+                              ? localCapabilities.releaseExpiredPlayer
+                              : localCapabilities.releasePlayer),
                           )
                         }
                         onClick={() => setReleasePlayer(player)}

@@ -54,3 +54,9 @@ The six non-offer capabilities require an employed ordinary backend Office with 
 Schema2 ordinary native Office snapshots add eight closed acquisition capabilities: submit a transfer bid; offer, reopen or cancel a transfer contract; open free-agent talks; and offer, reopen or cancel a free-agent contract. The request boundary accepts only the action-specific player/free-agent identity and bounded bid or contract terms, including the four existing promised roles. Each action routes through the existing typed economy command and retained authority; the Swift domain remains final authority for row eligibility, finance, negotiation status and signing rules.
 
 Bid and free-agent opening capabilities reflect the presence of their native market collections. Contract capabilities reflect actual pending or rejected transfer/free-agent negotiation rows. They remain false outside an employed, non-legacy, pending-free Office. PlayerGame enables only the matching acquisition controls and keeps every unrelated local operation closed. Schema1, backend/domain/store/identity, renderer/CSS, profiles, Keychain, PHP, wallet and live data are unchanged.
+
+# Typed ordinary own-player contracts070B
+
+Schema2 ordinary native Office snapshots expose separate `renewPlayer` and `releasePlayer` capabilities when the employed manager owns at least one non-expired player. The closed actions carry only a bounded player key and, for renewal, bounded wage, term and signing fee. Before routing to the existing typed economy commands, the controller proves the selected player belongs to the managed club and is not expired.
+
+PlayerGame keeps the established expired-player decision routes unchanged and selects the ordinary or expired action from the projected row state. The two action families are not overloaded or aliased. Schema1, backend/domain/store/identity, renderer/CSS, profiles, Keychain, PHP, wallet and live data are unchanged.
