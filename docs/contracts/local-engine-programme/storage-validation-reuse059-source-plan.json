@@ -1,0 +1,35 @@
+{
+  "status": "BOUNDED_SOURCE_DESIGN_READY_DM_CONTROLS_FROZEN_RUN_AND_NEW_OWNER",
+  "source_base": "ded484c1e4b2d2399198addbff14697d6127f70b",
+  "scope_count": 4,
+  "existing_edits": [
+    "app/apple/LocalSQLiteStore017/LocalSQLiteGameStore.swift",
+    "app/apple/LocalBackendStorageTests053/AuthorityStoreTests.swift",
+    "app/apple/LocalBackendStorageTests053/BackendStorageTestSupport.swift",
+    "app/apple/LocalBackendStorageTests053/README.md"
+  ],
+  "existing_preedit_hashes": {
+    "app/apple/LocalSQLiteStore017/LocalSQLiteGameStore.swift": "be6513acae02e216e428d25934e2803c5722ccbbcbac5fc4d1d1e6baa68ffc6b",
+    "app/apple/LocalBackendStorageTests053/AuthorityStoreTests.swift": "f787be2e9f0e5b7173f593223c617cf6fbdd057026a8d491f0342a68a4e39924",
+    "app/apple/LocalBackendStorageTests053/BackendStorageTestSupport.swift": "093c19cd20902f20c8972a41fe39019b27218f0e869add207316d7210142b21f",
+    "app/apple/LocalBackendStorageTests053/README.md": "aa7cf354b489b4e645f718ee8e1e1a99a6ead1f1618440c02477fa4e35ede647"
+  },
+  "production_scope": "S2 Store private candidate parsed-value reuse and operation-local bounded syntax cache ONLY",
+  "limits": {
+    "maximum_entries": 8,
+    "maximum_aggregate_raw_canonical_bytes": 33554432,
+    "oversized": "skip cache; ordinary strict validation still succeeds or fails normally",
+    "eviction": "fixed FIFO; pure values only; no semantic change"
+  },
+  "cache_key": "exact actual canonical Data equality + lookup identity; row/hash/digest/account/genesis/ref/command checked outside cache every relevant boundary",
+  "lifetime": "after successful namespace flock only, entry fresh/exit defer cleared before unlock; reset before and after SQL writes/purge, including throw",
+  "forbidden": [
+    "backendLinks/proof/account-state caching",
+    "persistent cross-call/cache/dbhandles",
+    "new production/public seam or test flag",
+    "weakened named slot/head/claim/hash/integrity/durability checks",
+    "modifying/waiving/restarting active run without explicit coordinator decision"
+  ],
+  "identity_refresh": "SEPARATE accepted-source artifact batch: same source input list; regenerate actual manifest/buildidentity after accepted Store diff, README factual evidence; no context-restamp for live saves",
+  "execution_policy": "This packet executes nothing; DM/root controls exact future functional/performance runs and deliberate bounded restart."
+}

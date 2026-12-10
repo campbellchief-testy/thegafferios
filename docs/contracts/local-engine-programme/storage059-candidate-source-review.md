@@ -1,0 +1,9 @@
+# Storage059 source review
+
+Storec0a40b74 from candidated579bf67 pure reuse/lifetime architecture APPROVED at source level. Owned Store/AuthorityTests/README hashes match candidate; protected map independently exact. TestSupport changed during review after the reported one-line root-guard correction, so final exact4 closure waits corrected manifest (do not restamp d579 as exactcurrent4). No compiler/test/SQL/profile/PHP action performed by review; no measured speedup.
+
+ParsedCandidate retains schema2 validated record; schema1 optionalnil preserves prior schema-only rejection order. readCandidate freshly fetches SQL blob, verifies digest/ref/account/genesis/revision/reference, reusing V2 record or constructing V1 at its original boundary. backendFields carries that freshly validated value. Descriptor/context/outcome/backendLinks/slot checks remain outside cache; no account-dependent proof cached.
+
+Exact-Data FIFO bounds8entries/32MiB aggregate raw bytes, skipping larger inputs; not total heap bound. Cache resets AFTER successful flock/origin checks, clears defer before connection close/unlock; busy/reentrant calls cannot clear active cache. All three actual write transactions genesis/head-purge/candidate are precleared/defercleared including failures. Named-slot/head/claim/CAS/integrity/quick_check/VFS/directory barrier checks are preserved.
+
+The only confirmed issue was TEST-ONLY root guard expecting parent account rather than actual gaffer-sqlite-account. Current source now contains correct fixed S2 namespace and retains physical TMP/root checks. Final corrected exact4 manifest is needed for byte attribution; no new broad architecture/runtime gate. Fixed one-row UPDATE/handle-close-before-Store/exact corruption/no-write regression structure is appropriate. Old partial053 timing remains old-code evidence; future AST/identity/functional/timing results remain separate.

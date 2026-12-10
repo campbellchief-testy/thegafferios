@@ -1,0 +1,41 @@
+{
+  "source_main": "372c3d6b55d4e23eb2cb18e35487191cb5690aaa",
+  "source_candidate_sha256": "c0133eecde132dcf00b65260114a81933c6736acfbe4a9445159a2383e94b37f",
+  "source_files": {
+    "app/apple/LocalSQLiteStore017/LocalSQLiteGameStore.swift": "c0a40b74d51bbb5e76eb60502d860f84197c8bf062f6725af66fd43ac2a517f1",
+    "app/apple/LocalBackendStorageTests053/AuthorityStoreTests.swift": "5a200670115738196d0f92ad54ae4cf99eb9eda546475e7061ce53900f59b63e",
+    "app/apple/LocalBackendStorageTests053/BackendStorageTestSupport.swift": "4b9666c0214b1cb512132e4f24ea0ecdeeacefc2ceda3ef80b8a4047df1bb9be",
+    "app/apple/LocalBackendStorageTests053/README.md": "add3fdbd12e97bda0efdcae597641b988c2ba420aa7954090ad0c5eb1ecf020e"
+  },
+  "protected_paths_verified": 668,
+  "AST": {
+    "exit_code": 0,
+    "Swift_source_count": 130,
+    "compiler_only": true,
+    "executable_linked": false,
+    "units_executed": false,
+    "PHP_engine_DB_claim_profile_calls": false,
+    "ended_utc": "2026-12-10T12:59:31.576626+00:00"
+  },
+  "AST_stderr_bytes": 0,
+  "AST_first_failures": "test-only missingSQLite3import andmissingtry; exactinputs/logs retained",
+  "architecture_review_sha256": "4e186575ee3a9772d2dfaa7fb3100354889f41620612718e58a5aa41c69270e3",
+  "identity_main": "d5e49987c30fa812fa95e43ba17b494bec0b52ec",
+  "identity_payload": "23ff532acc8ad2c44b294dd9746f826953a7cac5b046dba16ba8a0e2ef662711",
+  "identity_files": {
+    "app/apple/LocalBackendBootstrap037/BackendRules-v1.json": "e7279574b7ed191cdcda00908851bc7dc9ecbadce3ae9cfc0725a9a099f631aa",
+    "app/apple/LocalBackendBootstrap037/LocalBackendBuildIdentity.swift": "968340785e0b121d2a507fbeca90b6fc50fad64dc390855e0fec7ac4cf75eb61",
+    "app/apple/LocalBackendBootstrap037/README.md": "4c219e2ea338ffe42a124e8e4892b22ba9aa20bd688fc4aedb93aaa6a84c83c7"
+  },
+  "identity_source_count": 127,
+  "identity_Swift_count": 123,
+  "identity_resources": 2,
+  "identity_Store_only_semantic_delta": true,
+  "identity_generator_and_check_exit": 0,
+  "identity_first_failure": "atomic-parent-directory permission; oldpair archived and invalidated by unchanged failclosed generator before authorized successful retry",
+  "current_source_native_acceptance": "PENDING freshcomplete053",
+  "performance_speedup_or_RSS_acceptance": false,
+  "fresh_run_manifest_sha256": "1941ea9f6cc653024a1db5accd817cfb66e4910568d9b7db3076bc75b4934496",
+  "run_from_frozen_source_snapshot": true,
+  "PHP_comparison_or_live_migration": false
+}

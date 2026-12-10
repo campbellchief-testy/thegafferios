@@ -67,6 +67,18 @@
     "counts_not_summed": true,
     "overall_exit": null,
     "active_at_snapshot": "named-deletion",
-    "wallet500_started_at_snapshot": false
+    "wallet500_started_at_snapshot": false,
+    "status": "OLD_SOURCE_PERFORMANCE_ABORTED143_PARTIAL74",
+    "source_era": "before059"
+  },
+  "current_source_storage": {
+    "source": "372c3d6",
+    "identity": "d5e4998",
+    "AST130_exit": 0,
+    "generation_check_exit": 0,
+    "fresh_default_all": "ACTIVE",
+    "functional_performance_RSS_acceptance": "PENDING",
+    "wallet500_runs_planned": 1,
+    "frozen_physical_execution_inputs": true
   }
 }
