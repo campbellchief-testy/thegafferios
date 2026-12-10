@@ -5,6 +5,8 @@ internal enum LocalBackendRequest {
     case create(seed:Int64,name:String,country:String)
     case createNamed(seed:Int64,careerName:String,clubName:String,country:String)
     case save
+    case adoptLegacy(sourceReference:LocalCareerReference)
+    case legacyContinuation(action:LocalLegacyContinuationAction)
     case manualSave(slotName:String,savedAt:String)
     case match(fixtureIndex:Int,selection:LocalMatchSelection,mode:LocalPlaybackMode)
     case economy(LocalEconomyCommand), living(LocalLivingCommand)
@@ -22,7 +24,7 @@ internal enum LocalBackendRequest {
         }
     }
     var family:String {
-        switch self {case .create,.createNamed:return "create";case .save:return "save";case .manualSave:return "manual-save";case .match:return "match";case .economy:return "economy";case .living:return "living";case .live:return "live";case .completeSeason:return "complete-season";case .weekly:return "weekly";case .decision:return "decision";case .keepOffersOpen:return "offer-review"}
+        switch self {case .create,.createNamed:return "create";case .save:return "save";case .adoptLegacy:return "legacy-adoption";case .legacyContinuation:return "legacy-continuation";case .manualSave:return "manual-save";case .match:return "match";case .economy:return "economy";case .living:return "living";case .live:return "live";case .completeSeason:return "complete-season";case .weekly:return "weekly";case .decision:return "decision";case .keepOffersOpen:return "offer-review"}
     }
 }
 /// Computational arguments, not an account/ownership proof or a new creation framework.
@@ -58,7 +60,7 @@ internal struct LocalBackendOutcome {
     let value:LocalJSONValue
     init(_ value:LocalJSONValue) throws {
         let d=try LocalStoreCodec.object(value,keys:["family","fixture_index","report_identity","source_match","source_weekly","season_advanced","detail","active_match","active_weekly"])
-        guard let family=d["family"]?.string,["create","save","manual-save","match","economy","living","live","complete-season","weekly","decision","offer-review"].contains(family),case .bool(_)?=d["season_advanced"],d["detail"]?.object != nil else{throw LocalBackendFailure.invalidEvidence}
+        guard let family=d["family"]?.string,["create","save","manual-save","legacy-adoption","legacy-continuation","match","economy","living","live","complete-season","weekly","decision","offer-review"].contains(family),case .bool(_)?=d["season_advanced"],d["detail"]?.object != nil else{throw LocalBackendFailure.invalidEvidence}
         for key in ["source_match","source_weekly"] {guard d[key] == .null || d[key]?.string != nil else{throw LocalBackendFailure.invalidEvidence}}
         for key in ["source_match","source_weekly"] {if let value=d[key]?.string{_=try LocalBackendOperationCodec.operationParts(value)}}
         for key in ["active_match","active_weekly"] {
@@ -86,6 +88,19 @@ internal struct LocalBackendOutcome {
         if family == "manual-save" {
             let detail=try LocalStoreCodec.object(d["detail"]!,keys:["slot_name","saved_at"])
             _=try LocalNamedManualSaves.detail(name:LocalStoreCodec.string(detail,"slot_name"),savedAt:LocalStoreCodec.string(detail,"saved_at"))
+        }
+        if LocalLegacyContinuation.isBridgeFamily(family) {
+            guard activeMatch == .null,activeWeekly == .null else{throw LocalBackendFailure.invalidEvidence}
+            if family == "legacy-adoption" {
+                let detail=try LocalStoreCodec.object(d["detail"]!,keys:["adoption_version","source_reference","source_blob_sha256","source_record_sha256","source_world_sha256","adopted_rule_fingerprint"])
+                let ref=try LocalCareerReference(json:detail["source_reference"]!)
+                guard detail["adoption_version"] == .integer(1),detail["source_blob_sha256"] == .string(ref.blobHash)else{throw LocalBackendFailure.invalidEvidence}
+                for key in ["source_record_sha256","source_world_sha256","adopted_rule_fingerprint"]{guard let hash=detail[key]?.string,LocalStoreCodec.isHash(hash)else{throw LocalBackendFailure.invalidEvidence}}
+            }else{
+                let detail=try LocalStoreCodec.object(d["detail"]!,keys:["continuation_version","source_reference","action","effect"])
+                guard detail["continuation_version"] == .integer(1),detail["effect"]?.object != nil else{throw LocalBackendFailure.invalidEvidence}
+                _=try LocalCareerReference(json:detail["source_reference"]!);_=try LocalBackendOperationCodec.legacyAction(detail["action"]!)
+            }
         }
         _=try LocalStoreCodec.bytes(value,maximumBytes:LocalCareerRecord.detailLimit);self.value=value
     }

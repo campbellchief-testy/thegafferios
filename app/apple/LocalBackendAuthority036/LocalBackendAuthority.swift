@@ -48,31 +48,45 @@ internal final class LocalBackendAuthority {
         _=try LocalStoreCodec.bytes(value,maximumBytes:LocalCareerRecord.detailLimit)
         if let prior=try store.ownedBackendOperation(careerID:careerID,operationID:operationID) {
             guard prior.descriptor.context == context,try LocalBackendOperationCodec.request(prior.descriptor.request) == value else{throw LocalBackendFailure.conflict}
-            if case .createNamed=typed {
-                // Intent includes both original byte-exact names, seed and country.
+            switch typed {
+            case .createNamed,.adoptLegacy,.legacyContinuation:
                 guard try prior.descriptor.intent == GameDataBundle.hash(LocalStoreCodec.bytes(value,maximumBytes:LocalCareerRecord.detailLimit))else{throw LocalBackendFailure.conflict}
+            default:break
             }
             if case let .manualSave(name,savedAt)=typed {
                 guard case let .manualSave(originalName,originalDate)=prior.descriptor.request,LocalNamedManualSaves.sameName(name,originalName),savedAt == originalDate else{throw LocalBackendFailure.conflict}
             }
             return try reply(prior,.alreadyCompleted,authorize:authorize)
         }
-        let capture:SQLiteStoreCapture,current:SQLiteOwnedBackendOperation?
+        let capture:SQLiteStoreCapture,current:SQLiteOwnedBackendOperation?,sourceRecord:LocalCareerRecord?
         if typed.creationArguments != nil {
             capture=try store.captureCurrent(expectedAccountRevision:expectedAccountRevision)
             guard capture.account.pending == nil,!capture.account.careers.contains(where:{$0.careerID == careerID})else{throw LocalBackendFailure.conflict}
-            current=nil
+            current=nil;sourceRecord=nil
+        }else if case let .adoptLegacy(expected)=typed {
+            capture=try store.captureCurrent(expectedAccountRevision:expectedAccountRevision)
+            guard capture.account.pending == nil else{throw LocalLegacyContinuation.Failure.originalRecoveryRequired}
+            sourceRecord=try store.legacyAdoptionSource(capture:capture,expected:expected);current=nil
         }else{
             capture=try store.readForAction(careerID:careerID,expectedAccountRevision:expectedAccountRevision)
             current=try store.currentBackend(capture:capture)
             guard let current,current.descriptor.context == context else{throw LocalBackendFailure.incompatibleContext}
+            sourceRecord=current.record
         }
+        try LocalLegacyContinuation.requireOrdinaryAdmission(request:typed,record:sourceRecord,currentFamily:current?.descriptor.request.family)
         let active=try current.map{try store.activeBackendSources($0)}
-        let descriptor=try LocalBackendComputation.descriptor(operationID:operationID,request:typed,context:context,source:current?.record)
+        let descriptor=try LocalBackendComputation.descriptor(operationID:operationID,request:typed,context:context,source:sourceRecord)
         _=try LocalBackendOperationCodec.descriptor(descriptor)
-        let result=try LocalBackendComputation.compute(careerID:careerID,descriptor:descriptor,source:current?.record,current:current,match:active?.match,weekly:active?.weekly,factory:factory,catalogue:catalogue)
+        let result=try LocalBackendComputation.compute(careerID:careerID,descriptor:descriptor,source:sourceRecord,current:current,match:active?.match,weekly:active?.weekly,factory:factory,catalogue:catalogue)
         let prepared=try store.preflightBackend(capture:capture,descriptor:descriptor,result:result.record,outcome:result.outcome)
         return try publish(prepared,reserve:true,authorize:authorize)
+    }
+    /// Reference is an expectation only: Store verifies its exact current owned V1 source under lock.
+    func adoptLegacy(careerID:String,operationID:String,expectedAccountRevision:Int64,sourceReference:LocalCareerReference,authorize:()throws->Void)throws->LocalBackendReply {
+        try perform(careerID:careerID,operationID:operationID,expectedAccountRevision:expectedAccountRevision,request:.adoptLegacy(sourceReference:sourceReference),authorize:authorize)
+    }
+    func continueLegacy(careerID:String,operationID:String,expectedAccountRevision:Int64,action:LocalLegacyContinuationAction,authorize:()throws->Void)throws->LocalBackendReply {
+        try perform(careerID:careerID,operationID:operationID,expectedAccountRevision:expectedAccountRevision,request:.legacyContinuation(action:action),authorize:authorize)
     }
     /// Explicit native IDs/seed and original labels: no account opening, new ID or grant on retry.
     func createNamed(careerID:String,operationID:String,expectedAccountRevision:Int64,seed:Int64,careerName:String,clubName:String,country:String,authorize:()throws->Void)throws->LocalBackendReply {
@@ -132,13 +146,19 @@ internal final class LocalBackendAuthority {
             guard let attempt=uncertainty,case let .mutation(_,original,_,_)=attempt,attempt.proves(capture),let completed=try store.ownedBackendOperation(careerID:original.careerID,operationID:original.candidateKey)else{throw LocalBackendFailure.unavailable}
             uncertainty=nil;return try reply(completed,.alreadyCompleted,authorize:authorize)
         }
+        guard LocalBackendOperationCodec.isBackend(command.input)else{throw LocalLegacyContinuation.Failure.originalRecoveryRequired}
         let descriptor=try LocalBackendOperationCodec.descriptor(command.input)
         guard descriptor.context == context,descriptor.operationID == command.candidateKey else{throw LocalBackendFailure.incompatibleContext}
         if let staged=try store.stagedBackend(capture:capture){return try publish(staged,reserve:false,authorize:authorize)}
-        let source=try store.pendingBackendSource(capture:capture)
-        if let source{guard source.descriptor.context == context else{throw LocalBackendFailure.incompatibleContext}}
+        let source:SQLiteOwnedBackendOperation?,sourceRecord:LocalCareerRecord?
+        if case .adoptLegacy=descriptor.request {source=nil;sourceRecord=try store.pendingLegacyAdoptionSource(capture:capture)}
+        else {
+            source=try store.pendingBackendSource(capture:capture)
+            if let source{guard source.descriptor.context == context else{throw LocalBackendFailure.incompatibleContext}}
+            sourceRecord=source?.record
+        }
         let active=try source.map{try store.activeBackendSources($0)}
-        let result=try LocalBackendComputation.compute(careerID:command.careerID,descriptor:descriptor,source:source?.record,current:source,match:active?.match,weekly:active?.weekly,factory:factory,catalogue:catalogue)
+        let result=try LocalBackendComputation.compute(careerID:command.careerID,descriptor:descriptor,source:sourceRecord,current:source,match:active?.match,weekly:active?.weekly,factory:factory,catalogue:catalogue)
         let prepared=try store.preflightRecoveryBackend(capture:capture,result:result.record,outcome:result.outcome)
         return try publish(prepared,reserve:false,authorize:authorize)
     }

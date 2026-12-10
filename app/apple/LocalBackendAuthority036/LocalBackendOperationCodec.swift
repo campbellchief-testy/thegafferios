@@ -148,6 +148,27 @@ internal enum LocalBackendOperationCodec {
         guard let tactics=try optionalStrings(d,"tactics")else{throw LocalBackendFailure.invalidRequest}
         return try LocalMatchSelection(starting:integers(d,"starting"),bench:integers(d,"bench"),formation:text(d,"formation"),mentality:text(d,"mentality"),tactics:tactics,individualTactics:individual,plannedSubstitutions:planned,userControlled:boolean(d,"user_controlled"),compactFrames:boolean(d,"compact_frames"))
     }
+    static func legacyAction(_ action:LocalLegacyContinuationAction)throws->V {
+        switch action {
+        case .settleWeekly:return .object(["operation":.string("settle-weekly")])
+        case .acknowledgeWeekly:return .object(["operation":.string("acknowledge-weekly")])
+        case let .resolve(c):return .object(["operation":.string("resolve"),"decision":decision(c)])
+        case let .keepOffersOpen(keys):return .object(["operation":.string("keep-offers-open"),"keys":.array(keys.map(V.string))])
+        }
+    }
+    static func legacyAction(_ value:V)throws->LocalLegacyContinuationAction {
+        guard let raw=value.object else{throw LocalBackendFailure.invalidRequest}
+        switch try text(raw,"operation") {
+        case "settle-weekly":_=try fields(value,["operation"]);return .settleWeekly
+        case "acknowledge-weekly":_=try fields(value,["operation"]);return .acknowledgeWeekly
+        case "resolve":let d=try fields(value,["operation","decision"]);return try .resolve(decision(d["decision"]!))
+        case "keep-offers-open":
+            let d=try fields(value,["operation","keys"]),keys=try strings(d,"keys")
+            guard (1...10).contains(keys.count),Set(keys).count==keys.count,keys.allSatisfy(LocalAcademyDecisions.validKey)else{throw LocalBackendFailure.invalidRequest}
+            return .keepOffersOpen(keys)
+        default:throw LocalBackendFailure.invalidRequest
+        }
+    }
     static func request(_ r:LocalBackendRequest)throws->V {
         switch r {
         case let .create(seed,name,country):return .object(["family":.string("create"),"seed":.integer(seed),"name":.string(name),"country":.string(country)])
@@ -155,6 +176,8 @@ internal enum LocalBackendOperationCodec {
             try LocalBackendCreationArguments.validateNamedLabels(careerName:careerName,clubName:clubName)
             return .object(["family":.string("create"),"seed":.integer(seed),"career_name":.string(careerName),"club_name":.string(clubName),"country":.string(country)])
         case .save:return .object(["family":.string("save")])
+        case let .adoptLegacy(reference):return .object(["family":.string("legacy-adoption"),"source_reference":reference.json])
+        case let .legacyContinuation(action):return .object(["family":.string("legacy-continuation"),"action":try legacyAction(action)])
         case let .manualSave(name,date):
             _=try LocalNamedManualSaves.detail(name:name,savedAt:date)
             return .object(["family":.string("manual-save"),"slot_name":.string(name),"saved_at":.string(date)])
@@ -182,6 +205,8 @@ internal enum LocalBackendOperationCodec {
             try LocalBackendCreationArguments.validateNamedLabels(careerName:careerName,clubName:clubName)
             return try .createNamed(seed:seed,careerName:careerName,clubName:clubName,country:text(d,"country"))
         case "save":_=try fields(v,["family"]);return .save
+        case "legacy-adoption":let d=try fields(v,["family","source_reference"]);return try .adoptLegacy(sourceReference:LocalCareerReference(json:d["source_reference"]!))
+        case "legacy-continuation":let d=try fields(v,["family","action"]);return try .legacyContinuation(action:legacyAction(d["action"]!))
         case "manual-save":
             let d=try fields(v,["family","slot_name","saved_at"]),name=try text(d,"slot_name"),date=try text(d,"saved_at")
             _=try LocalNamedManualSaves.detail(name:name,savedAt:date);return .manualSave(slotName:name,savedAt:date)

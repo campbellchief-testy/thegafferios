@@ -16,6 +16,20 @@ internal enum LocalBackendComputation {
             let expected=try descriptor(operationID:d.operationID,request:d.request,context:d.context,source:source)
             guard try LocalBackendOperationCodec.descriptor(expected) == LocalBackendOperationCodec.descriptor(d) else{throw LocalBackendFailure.invalidEvidence}
         }else{guard d.sourceWorldHash == nil,d.request.creationArguments != nil else{throw LocalBackendFailure.invalidEvidence}}
+        if case let .adoptLegacy(reference)=d.request {
+            guard let source,current == nil,match == nil,weekly == nil else{throw LocalBackendFailure.invalidEvidence}
+            let detail=try LocalLegacyContinuation.adoptionDetail(record:source,reference:reference,context:d.context)
+            let outcome=try LocalBackendOutcome(.object(["family":.string("legacy-adoption"),"fixture_index":.null,"report_identity":.null,"source_match":.null,"source_weekly":.null,"season_advanced":.bool(false),"detail":detail,"active_match":.null,"active_weekly":.null]))
+            return Result(record:source,outcome:outcome)
+        }
+        try LocalLegacyContinuation.requireOrdinaryAdmission(request:d.request,record:source,currentFamily:current?.descriptor.request.family)
+        if case let .legacyContinuation(action)=d.request {
+            guard let source,let current,LocalLegacyContinuation.isBridgeFamily(current.descriptor.request.family),current.record == source else{throw LocalBackendFailure.invalidEvidence}
+            let result=try LocalLegacyContinuation.apply(record:source,action:action,catalogue:catalogue)
+            let detail=try LocalLegacyContinuation.bridgeDetail(source:current.reference,action:action,effect:result.effect)
+            let outcome=try LocalBackendOutcome(.object(["family":.string("legacy-continuation"),"fixture_index":.null,"report_identity":.null,"source_match":.null,"source_weekly":.null,"season_advanced":.bool(false),"detail":detail,"active_match":.null,"active_weekly":.null]))
+            return Result(record:result.record,outcome:outcome)
+        }
         try LocalBackendProgressionAdmission.require(request:d.request,currentRecord:source,activeMatch:match.map{LocalBackendProgressionAdmission.projection($0)},activeWeekly:weekly.map{LocalBackendProgressionAdmission.projection($0)})
         var world:LocalWorldState
         var name=source?.name ?? "",selection=source?.selection,report=source?.report,compact=source?.compact,finance=source?.weekly,continuation=source?.continuation ?? .office
@@ -56,6 +70,7 @@ internal enum LocalBackendComputation {
         }
         switch d.request {
         case .create,.createNamed:guard source == nil,current == nil else{throw LocalBackendFailure.invalidRequest};activeMatch = .null;activeWeekly = .null
+        case .adoptLegacy,.legacyContinuation:throw LocalBackendFailure.invalidRequest // handled without ordinary game recomputation above
         case .manualSave:throw LocalBackendFailure.invalidRequest // handled without game computation above
         case .save:guard source != nil else{throw LocalBackendFailure.invalidRequest}
         case let .match(fixtureIndex,s,mode):
