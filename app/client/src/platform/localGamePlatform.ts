@@ -110,6 +110,14 @@ const managedEconomyCapabilityKeys = [
   "rejectIncomingOffer",
   "moveToReserves",
   "moveToMainSquad",
+  "bidPlayer",
+  "offerTransferContract",
+  "reopenTransferContract",
+  "cancelTransferContract",
+  "negotiateFreeAgent",
+  "offerFreeAgentContract",
+  "reopenFreeAgentContract",
+  "cancelFreeAgentContract",
 ] as const;
 export type LocalLibraryCapabilities = Record<
   (typeof libraryCapabilityKeys)[number],
@@ -1479,6 +1487,14 @@ export type LocalGamePlatform = {
   rejectLocalIncomingOffer?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, offerKey: string) => Promise<LocalSnapshot>;
   moveLocalPlayerToReserves?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, selectionKey: number) => Promise<LocalSnapshot>;
   moveLocalPlayerToMainSquad?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, selectionKey: number) => Promise<LocalSnapshot>;
+  submitLocalTransferBid?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, selectionKey: number, amountMinorUnits: number) => Promise<LocalSnapshot>;
+  offerLocalTransferContract?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, selectionKey: number, weeklyWageMinorUnits: number, years: number, signingFeeMinorUnits: number, agentFeeMinorUnits: number, promisedRole: string) => Promise<LocalSnapshot>;
+  reopenLocalTransferContract?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, selectionKey: number) => Promise<LocalSnapshot>;
+  cancelLocalTransferContract?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, selectionKey: number) => Promise<LocalSnapshot>;
+  negotiateLocalFreeAgent?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, freeAgentKey: string) => Promise<LocalSnapshot>;
+  offerLocalFreeAgentContract?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, freeAgentKey: string, weeklyWageMinorUnits: number, years: number, signingFeeMinorUnits: number, agentFeeMinorUnits: number, promisedRole: string) => Promise<LocalSnapshot>;
+  reopenLocalFreeAgentContract?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, freeAgentKey: string) => Promise<LocalSnapshot>;
+  cancelLocalFreeAgentContract?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, freeAgentKey: string) => Promise<LocalSnapshot>;
 };
 export function localDraftStorage(storage: Storage, scope?: string) {
   const prefix = scope ? `local-${scope}:` : undefined;

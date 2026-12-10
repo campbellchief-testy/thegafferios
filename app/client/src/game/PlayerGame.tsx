@@ -1958,6 +1958,22 @@ export default function PlayerGame({
         result=await runLocalSnapshot((api,origin)=>api.moveLocalPlayerToReserves!(origin,source.career.id,source.accountRevision,command.player_key as number));
       else if (command.operation === "move-to-main-squad" && source.capabilities.moveToMainSquad && local?.moveLocalPlayerToMainSquad)
         result=await runLocalSnapshot((api,origin)=>api.moveLocalPlayerToMainSquad!(origin,source.career.id,source.accountRevision,command.player_key as number));
+      else if (command.operation === "bid" && source.capabilities.bidPlayer && local?.submitLocalTransferBid)
+        result=await runLocalSnapshot((api,origin)=>api.submitLocalTransferBid!(origin,source.career.id,source.accountRevision,command.player_key as number,command.amount_minor_units as number));
+      else if (command.operation === "offer-transfer-contract" && source.capabilities.offerTransferContract && local?.offerLocalTransferContract)
+        result=await runLocalSnapshot((api,origin)=>api.offerLocalTransferContract!(origin,source.career.id,source.accountRevision,command.player_key as number,command.weekly_wage_minor_units as number,command.years as number,command.signing_fee_minor_units as number,command.agent_fee_minor_units as number,command.promised_role as string));
+      else if (command.operation === "reopen-transfer-contract" && source.capabilities.reopenTransferContract && local?.reopenLocalTransferContract)
+        result=await runLocalSnapshot((api,origin)=>api.reopenLocalTransferContract!(origin,source.career.id,source.accountRevision,command.player_key as number));
+      else if (command.operation === "cancel-transfer-contract" && source.capabilities.cancelTransferContract && local?.cancelLocalTransferContract)
+        result=await runLocalSnapshot((api,origin)=>api.cancelLocalTransferContract!(origin,source.career.id,source.accountRevision,command.player_key as number));
+      else if (command.operation === "negotiate-free-agent" && source.capabilities.negotiateFreeAgent && local?.negotiateLocalFreeAgent)
+        result=await runLocalSnapshot((api,origin)=>api.negotiateLocalFreeAgent!(origin,source.career.id,source.accountRevision,command.free_agent_key as string));
+      else if (command.operation === "offer-free-agent-contract" && source.capabilities.offerFreeAgentContract && local?.offerLocalFreeAgentContract)
+        result=await runLocalSnapshot((api,origin)=>api.offerLocalFreeAgentContract!(origin,source.career.id,source.accountRevision,command.free_agent_key as string,command.weekly_wage_minor_units as number,command.years as number,command.signing_fee_minor_units as number,command.agent_fee_minor_units as number,command.promised_role as string));
+      else if (command.operation === "reopen-free-agent-contract" && source.capabilities.reopenFreeAgentContract && local?.reopenLocalFreeAgentContract)
+        result=await runLocalSnapshot((api,origin)=>api.reopenLocalFreeAgentContract!(origin,source.career.id,source.accountRevision,command.free_agent_key as string));
+      else if (command.operation === "cancel-free-agent-contract" && source.capabilities.cancelFreeAgentContract && local?.cancelLocalFreeAgentContract)
+        result=await runLocalSnapshot((api,origin)=>api.cancelLocalFreeAgentContract!(origin,source.career.id,source.accountRevision,command.free_agent_key as string));
       else {
         unavailableLocalAction();
         onError?.("This instruction is unavailable in the current local game.");
@@ -10608,9 +10624,6 @@ function Market({
             <button
               key={item}
               aria-pressed={section === item}
-              disabled={
-                Boolean(localCapabilities) && item === "negotiations"
-              }
               onClick={() => setSection(item)}
             >
               {item === "free" ? "FREE AGENTS" : item.toUpperCase()}
@@ -11024,6 +11037,7 @@ function Market({
             </label>
             <button
               disabled={
+                Boolean(localCapabilities && !localCapabilities.bidPlayer) ||
                 economy.finance.embargo ||
                 submittingBid !== null ||
                 scoutingOfferPlayer.signing_eligibility?.eligible === false
@@ -11180,6 +11194,7 @@ function Market({
                         </button>
                         <button
                           disabled={
+                            Boolean(localCapabilities && !localCapabilities.bidPlayer) ||
                             economy.finance.embargo ||
                             !canBidForPlayer(player.age) ||
                             player.signing_eligibility?.eligible === false
@@ -11461,6 +11476,7 @@ function Market({
                     <button
                       type="button"
                       disabled={
+                        Boolean(localCapabilities && !localCapabilities.bidPlayer) ||
                         economy.finance.embargo ||
                         submittingBid !== null ||
                         !canBidForPlayer(player.age) ||
@@ -11626,6 +11642,7 @@ function Market({
                     </button>
                     <button
                       disabled={
+                        Boolean(localCapabilities && !localCapabilities.negotiateFreeAgent) ||
                         processing ||
                         player.age < 18 ||
                         player.signing_eligibility?.eligible === false
@@ -11758,7 +11775,7 @@ function Market({
                   )}
                   {bid.status === "contract_rejected" && (
                     <button
-                      disabled={processing}
+                      disabled={processing || Boolean(localCapabilities && !localCapabilities.reopenTransferContract)}
                       onClick={() =>
                         void command({
                           operation: "reopen-transfer-contract",
@@ -11915,7 +11932,7 @@ function Market({
                         </p>
                       )}
                       <button
-                        disabled={processing || wageCovenantBreached}
+                        disabled={processing || wageCovenantBreached || Boolean(localCapabilities && !localCapabilities.offerTransferContract)}
                         aria-busy={savingContract}
                         title={
                           wageCovenantBreached
@@ -11950,7 +11967,7 @@ function Market({
                     <button
                       className="cancel-deal"
                       type="button"
-                      disabled={processing}
+                      disabled={processing || Boolean(localCapabilities && !localCapabilities.cancelTransferContract)}
                       onClick={() =>
                         void command({
                           operation: "cancel-transfer-contract",
@@ -12031,7 +12048,7 @@ function Market({
                         {contractOfferResponse(negotiation.rejection_reason)}
                       </p>
                       <button
-                        disabled={processing}
+                        disabled={processing || Boolean(localCapabilities && !localCapabilities.reopenFreeAgentContract)}
                         onClick={() =>
                           void command({
                             operation: "reopen-free-agent-contract",
@@ -12197,7 +12214,7 @@ function Market({
                         </p>
                       )}
                       <button
-                        disabled={processing || wageCovenantBreached}
+                        disabled={processing || wageCovenantBreached || Boolean(localCapabilities && !localCapabilities.offerFreeAgentContract)}
                         aria-busy={savingContract}
                         title={
                           wageCovenantBreached
@@ -12235,7 +12252,7 @@ function Market({
                     <button
                       className="cancel-deal"
                       type="button"
-                      disabled={processing}
+                      disabled={processing || Boolean(localCapabilities && !localCapabilities.cancelFreeAgentContract)}
                       onClick={() =>
                         void command({
                           operation: "cancel-free-agent-contract",

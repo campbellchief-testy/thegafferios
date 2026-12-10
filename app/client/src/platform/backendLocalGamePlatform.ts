@@ -163,6 +163,8 @@ export function createBackendLocalGamePlatform(bridge: Bridge, onContextInvalid:
     input(player || (shortlistKey.startsWith("free-") && text(shortlistKey,4096) && shortlistKey.length>5));return general(action,origin,id,r,{shortlistKey});
   }
   function offer(action: string, origin: LocalOrigin, id: CareerID, r: number, offerKey: string) {input(/^[A-Za-z0-9._-]{1,50}$/.test(offerKey));return general(action,origin,id,r,{offerKey});}
+  const bounded = (value: number, minimum = 0) => integer(value, minimum) && value <= 1_000_000_000_000;
+  const role = (value: string) => ["Key player", "First team", "Squad player", "Prospect"].includes(value);
   return {
     localLibrary: async (origin?: LocalOrigin) => await perform("localLibrary", origin) as LocalLibrary,
     resumeLocalCareer: async (origin: LocalOrigin) => await perform("resumeLocalCareer", origin) as LocalSnapshot | LocalLibrary,
@@ -195,6 +197,14 @@ export function createBackendLocalGamePlatform(bridge: Bridge, onContextInvalid:
       rejectLocalIncomingOffer:(origin:LocalOrigin,id:CareerID,r:number,key:string)=>offer("rejectLocalIncomingOffer",origin,id,r,key),
       moveLocalPlayerToReserves:(origin:LocalOrigin,id:CareerID,r:number,key:number)=>selection("moveLocalPlayerToReserves",origin,id,r,key),
       moveLocalPlayerToMainSquad:(origin:LocalOrigin,id:CareerID,r:number,key:number)=>selection("moveLocalPlayerToMainSquad",origin,id,r,key),
+      submitLocalTransferBid:(origin:LocalOrigin,id:CareerID,r:number,selectionKey:number,amountMinorUnits:number)=>{input(bounded(selectionKey)&&bounded(amountMinorUnits,1));return general("submitLocalTransferBid",origin,id,r,{selectionKey,amountMinorUnits});},
+      offerLocalTransferContract:(origin:LocalOrigin,id:CareerID,r:number,selectionKey:number,weeklyWageMinorUnits:number,years:number,signingFeeMinorUnits:number,agentFeeMinorUnits:number,promisedRole:string)=>{input(bounded(selectionKey)&&bounded(weeklyWageMinorUnits,1)&&bounded(years,1)&&years<=5&&bounded(signingFeeMinorUnits)&&bounded(agentFeeMinorUnits)&&role(promisedRole));return general("offerLocalTransferContract",origin,id,r,{selectionKey,weeklyWageMinorUnits,years,signingFeeMinorUnits,agentFeeMinorUnits,promisedRole});},
+      reopenLocalTransferContract:(origin:LocalOrigin,id:CareerID,r:number,selectionKey:number)=>{input(bounded(selectionKey));return general("reopenLocalTransferContract",origin,id,r,{selectionKey});},
+      cancelLocalTransferContract:(origin:LocalOrigin,id:CareerID,r:number,selectionKey:number)=>{input(bounded(selectionKey));return general("cancelLocalTransferContract",origin,id,r,{selectionKey});},
+      negotiateLocalFreeAgent:(origin:LocalOrigin,id:CareerID,r:number,freeAgentKey:string)=>{input(text(freeAgentKey,4096));return general("negotiateLocalFreeAgent",origin,id,r,{freeAgentKey});},
+      offerLocalFreeAgentContract:(origin:LocalOrigin,id:CareerID,r:number,freeAgentKey:string,weeklyWageMinorUnits:number,years:number,signingFeeMinorUnits:number,agentFeeMinorUnits:number,promisedRole:string)=>{input(text(freeAgentKey,4096)&&bounded(weeklyWageMinorUnits,1)&&bounded(years,1)&&years<=5&&bounded(signingFeeMinorUnits)&&bounded(agentFeeMinorUnits)&&role(promisedRole));return general("offerLocalFreeAgentContract",origin,id,r,{freeAgentKey,weeklyWageMinorUnits,years,signingFeeMinorUnits,agentFeeMinorUnits,promisedRole});},
+      reopenLocalFreeAgentContract:(origin:LocalOrigin,id:CareerID,r:number,freeAgentKey:string)=>{input(text(freeAgentKey,4096));return general("reopenLocalFreeAgentContract",origin,id,r,{freeAgentKey});},
+      cancelLocalFreeAgentContract:(origin:LocalOrigin,id:CareerID,r:number,freeAgentKey:string)=>{input(text(freeAgentKey,4096));return general("cancelLocalFreeAgentContract",origin,id,r,{freeAgentKey});},
       playLocalMatch: (origin: LocalOrigin, id: CareerID, r: number, fixtureIndex: number, selection: import("./localGamePlatform").LocalSelection, playbackMode: string) => {
         input(integer(fixtureIndex, -4) && ["full", "key-actions", "critical-only", "instant"].includes(playbackMode));
         const source = lastSnapshot, fixture = source?.football.fixtures.find(f => f.fixture_index === fixtureIndex);

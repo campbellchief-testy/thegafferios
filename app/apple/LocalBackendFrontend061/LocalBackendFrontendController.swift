@@ -133,9 +133,9 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
                 let selection=LocalJSONValue.object(selected);_=try LocalGameAction.selection(selection)
                 let value=try LocalBackendFrontendProjection.advice(capture,origin:captured,selection:selection)
                 try authorize(captured);try store.requireCurrent(capture);try authorize(captured);return .success("advice",value)
-            case "playLocalMatch","advanceLocalPreseasonWeek","processLocalWeekly","acknowledgeLocalWeekly","renewLocalExpiredPlayer","releaseLocalExpiredPlayer","signLocalTrialist","retainLocalTrialist","releaseLocalTrialist","keepLocalOffersOpen","listLocalPlayer","withdrawLocalPlayerListing","shortlistLocalPlayer","removeLocalShortlistPlayer","acceptLocalIncomingOffer","rejectLocalIncomingOffer","moveLocalPlayerToReserves","moveLocalPlayerToMainSquad":
+            case "playLocalMatch","advanceLocalPreseasonWeek","processLocalWeekly","acknowledgeLocalWeekly","renewLocalExpiredPlayer","releaseLocalExpiredPlayer","signLocalTrialist","retainLocalTrialist","releaseLocalTrialist","keepLocalOffersOpen","listLocalPlayer","withdrawLocalPlayerListing","shortlistLocalPlayer","removeLocalShortlistPlayer","acceptLocalIncomingOffer","rejectLocalIncomingOffer","moveLocalPlayerToReserves","moveLocalPlayerToMainSquad","submitLocalTransferBid","offerLocalTransferContract","reopenLocalTransferContract","cancelLocalTransferContract","negotiateLocalFreeAgent","offerLocalFreeAgentContract","reopenLocalFreeAgentContract","cancelLocalFreeAgentContract":
                 let capture=try store.readForAction(careerID:request.careerID!,expectedAccountRevision:request.revision!),state=try availability(capture,version:2)
-                let caps=["playLocalMatch":"playMatch","advanceLocalPreseasonWeek":"advancePreseasonWeek","processLocalWeekly":"processWeekly","acknowledgeLocalWeekly":"acknowledgeWeekly","renewLocalExpiredPlayer":"renewExpiredPlayer","releaseLocalExpiredPlayer":"releaseExpiredPlayer","signLocalTrialist":"signTrialist","retainLocalTrialist":"retainTrialist","releaseLocalTrialist":"releaseTrialist","keepLocalOffersOpen":"keepOffersOpen","listLocalPlayer":"listPlayer","withdrawLocalPlayerListing":"withdrawListing","shortlistLocalPlayer":"shortlistPlayer","removeLocalShortlistPlayer":"removeShortlistPlayer","acceptLocalIncomingOffer":"acceptIncomingOffer","rejectLocalIncomingOffer":"rejectIncomingOffer","moveLocalPlayerToReserves":"moveToReserves","moveLocalPlayerToMainSquad":"moveToMainSquad"]
+                let caps=["playLocalMatch":"playMatch","advanceLocalPreseasonWeek":"advancePreseasonWeek","processLocalWeekly":"processWeekly","acknowledgeLocalWeekly":"acknowledgeWeekly","renewLocalExpiredPlayer":"renewExpiredPlayer","releaseLocalExpiredPlayer":"releaseExpiredPlayer","signLocalTrialist":"signTrialist","retainLocalTrialist":"retainTrialist","releaseLocalTrialist":"releaseTrialist","keepLocalOffersOpen":"keepOffersOpen","listLocalPlayer":"listPlayer","withdrawLocalPlayerListing":"withdrawListing","shortlistLocalPlayer":"shortlistPlayer","removeLocalShortlistPlayer":"removeShortlistPlayer","acceptLocalIncomingOffer":"acceptIncomingOffer","rejectLocalIncomingOffer":"rejectIncomingOffer","moveLocalPlayerToReserves":"moveToReserves","moveLocalPlayerToMainSquad":"moveToMainSquad","submitLocalTransferBid":"bidPlayer","offerLocalTransferContract":"offerTransferContract","reopenLocalTransferContract":"reopenTransferContract","cancelLocalTransferContract":"cancelTransferContract","negotiateLocalFreeAgent":"negotiateFreeAgent","offerLocalFreeAgentContract":"offerFreeAgentContract","reopenLocalFreeAgentContract":"reopenFreeAgentContract","cancelLocalFreeAgentContract":"cancelFreeAgentContract"]
                 guard state.pending == .null,let cap=caps[request.action],state.enabled.contains(cap)else{throw LocalBackendFrontendFailure.unsupportedProgression}
                 let action=try generalRequest(request,capture:capture,state:state),key=try LocalBackendOperationCodec.operationKey(careerID:request.careerID!,reservedRevision:request.revision!+1)
                 let reply=try authority.perform(careerID:request.careerID!,operationID:key,expectedAccountRevision:request.revision!,request:action,authorize:{try self.authorize(captured)})
@@ -199,6 +199,16 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
             if !bridge && status == "employed" {
                 result.formUnion(["listPlayer","withdrawListing","shortlistPlayer","removeShortlistPlayer","moveToReserves","moveToMainSquad"])
                 if world.state["economy"]?["incoming_offers"]?.array?.contains(where:{$0["status"] == .string("pending")}) == true{result.formUnion(["acceptIncomingOffer","rejectIncomingOffer"])}
+                if try LocalPublicViews.economy(world:world)["market"]?.array != nil{result.insert("bidPlayer")}
+                if world.state["economy"]?["free_agents"]?.array != nil{result.insert("negotiateFreeAgent")}
+                for row in world.state["economy"]?["pending_bids"]?.array ?? [] {
+                    if row["status"] == .string("contract_pending"){result.formUnion(["offerTransferContract","cancelTransferContract"])}
+                    if row["status"] == .string("contract_rejected"){result.formUnion(["reopenTransferContract","cancelTransferContract"])}
+                }
+                for row in world.state["economy"]?["free_agent_negotiations"]?.array ?? [] {
+                    if row["status"] == .string("contract_pending"){result.formUnion(["offerFreeAgentContract","cancelFreeAgentContract"])}
+                    if row["status"] == .string("contract_rejected"){result.formUnion(["reopenFreeAgentContract","cancelFreeAgentContract"])}
+                }
             }
             if status == "employed"{result.insert("teamAdvice")}
             if status == "employed",try !LocalContinuationRules.requiresChoices(world),try progressionAllowed(capture,state) {
@@ -242,6 +252,14 @@ internal final class LocalBackendFrontendController:@unchecked Sendable {
         case "rejectLocalIncomingOffer":return .economy(.rejectOffer(key:try LocalBackendFrontendRequest.rawText(d["offerKey"],limit:50)))
         case "moveLocalPlayerToReserves":return .economy(.moveToReserves(playerKey:try n("selectionKey")))
         case "moveLocalPlayerToMainSquad":return .economy(.moveToMainSquad(playerKey:try n("selectionKey")))
+        case "submitLocalTransferBid":return .economy(.bid(playerKey:try n("selectionKey"),amount:try n("amountMinorUnits")))
+        case "offerLocalTransferContract":return .economy(.offerTransferContract(playerKey:try n("selectionKey"),weeklyWage:try n("weeklyWageMinorUnits"),years:try n("years"),signingFee:try n("signingFeeMinorUnits"),agentFee:try n("agentFeeMinorUnits"),promisedRole:try LocalBackendFrontendRequest.rawText(d["promisedRole"],limit:32)))
+        case "reopenLocalTransferContract":return .economy(.reopenTransferContract(playerKey:try n("selectionKey")))
+        case "cancelLocalTransferContract":return .economy(.cancelTransferContract(playerKey:try n("selectionKey")))
+        case "negotiateLocalFreeAgent":return .economy(.negotiateFreeAgent(key:try LocalBackendFrontendRequest.rawText(d["freeAgentKey"],limit:4096)))
+        case "offerLocalFreeAgentContract":return .economy(.offerFreeAgentContract(key:try LocalBackendFrontendRequest.rawText(d["freeAgentKey"],limit:4096),weeklyWage:try n("weeklyWageMinorUnits"),years:try n("years"),signingFee:try n("signingFeeMinorUnits"),agentFee:try n("agentFeeMinorUnits"),promisedRole:try LocalBackendFrontendRequest.rawText(d["promisedRole"],limit:32)))
+        case "reopenLocalFreeAgentContract":return .economy(.reopenFreeAgentContract(key:try LocalBackendFrontendRequest.rawText(d["freeAgentKey"],limit:4096)))
+        case "cancelLocalFreeAgentContract":return .economy(.cancelFreeAgentContract(key:try LocalBackendFrontendRequest.rawText(d["freeAgentKey"],limit:4096)))
         case "playLocalMatch":
             guard let target=try nextFixture(record),request.fields["fixtureIndex"] == .integer(Int64(target.index)),let raw=request.fields["selection"],let mode=request.fields["playbackMode"]?.string,let playback=LocalPlaybackMode(rawValue:mode)else{throw LocalBackendFrontendFailure.unsupportedProgression}
             let selection=try LocalBackendFrontendRequest.selection(raw,requiresXI:target.managed)

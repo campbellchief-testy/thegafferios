@@ -26,6 +26,12 @@ internal struct LocalBackendFrontendRequest {
         "shortlistLocalPlayer":["careerID","expectedAccountRevision","shortlistKey"],"removeLocalShortlistPlayer":["careerID","expectedAccountRevision","shortlistKey"],
         "acceptLocalIncomingOffer":["careerID","expectedAccountRevision","offerKey"],"rejectLocalIncomingOffer":["careerID","expectedAccountRevision","offerKey"],
         "moveLocalPlayerToReserves":["careerID","expectedAccountRevision","selectionKey"],"moveLocalPlayerToMainSquad":["careerID","expectedAccountRevision","selectionKey"],
+        "submitLocalTransferBid":["careerID","expectedAccountRevision","selectionKey","amountMinorUnits"],
+        "offerLocalTransferContract":["careerID","expectedAccountRevision","selectionKey","weeklyWageMinorUnits","years","signingFeeMinorUnits","agentFeeMinorUnits","promisedRole"],
+        "reopenLocalTransferContract":["careerID","expectedAccountRevision","selectionKey"],"cancelLocalTransferContract":["careerID","expectedAccountRevision","selectionKey"],
+        "negotiateLocalFreeAgent":["careerID","expectedAccountRevision","freeAgentKey"],
+        "offerLocalFreeAgentContract":["careerID","expectedAccountRevision","freeAgentKey","weeklyWageMinorUnits","years","signingFeeMinorUnits","agentFeeMinorUnits","promisedRole"],
+        "reopenLocalFreeAgentContract":["careerID","expectedAccountRevision","freeAgentKey"],"cancelLocalFreeAgentContract":["careerID","expectedAccountRevision","freeAgentKey"],
         "signLocalTrialist":["careerID","expectedAccountRevision","trialistKey"],"retainLocalTrialist":["careerID","expectedAccountRevision","trialistKey"],"releaseLocalTrialist":["careerID","expectedAccountRevision","trialistKey"],
         "keepLocalOffersOpen":["careerID","expectedAccountRevision"]],uniquingKeysWith:{$1})
     private static let echoes:Set<String>=["expectedNativeAccountEpoch","expectedViewEpoch"]
@@ -81,6 +87,16 @@ internal struct LocalBackendFrontendRequest {
             else{guard key.hasPrefix("free-"),key.utf8.count>5 else{throw LocalBackendFrontendFailure.invalidRequest}}
         case "acceptLocalIncomingOffer","rejectLocalIncomingOffer":
             let key=try Self.rawText(d["offerKey"],limit:50);guard key.range(of:"^[A-Za-z0-9._-]{1,50}$",options:.regularExpression) != nil else{throw LocalBackendFrontendFailure.invalidRequest}
+        case "submitLocalTransferBid":
+            for(key,minimum)in [("selectionKey",Int64(0)),("amountMinorUnits",Int64(1))]{let n=try Self.integer(d[key],minimum:minimum);guard n<=1_000_000_000_000 else{throw LocalBackendFrontendFailure.invalidRequest}}
+        case "offerLocalTransferContract","offerLocalFreeAgentContract":
+            if action == "offerLocalTransferContract"{let n=try Self.integer(d["selectionKey"],minimum:0);guard n<=1_000_000_000_000 else{throw LocalBackendFrontendFailure.invalidRequest}}
+            else{_=try Self.rawText(d["freeAgentKey"],limit:4096)}
+            for(key,minimum)in [("weeklyWageMinorUnits",Int64(1)),("signingFeeMinorUnits",Int64(0)),("agentFeeMinorUnits",Int64(0))]{let n=try Self.integer(d[key],minimum:minimum);guard n<=1_000_000_000_000 else{throw LocalBackendFrontendFailure.invalidRequest}}
+            guard let years=d["years"]?.integer,(1...5).contains(years),let role=d["promisedRole"]?.string,["Key player","First team","Squad player","Prospect"].contains(role)else{throw LocalBackendFrontendFailure.invalidRequest}
+        case "reopenLocalTransferContract","cancelLocalTransferContract":
+            let n=try Self.integer(d["selectionKey"],minimum:0);guard n<=1_000_000_000_000 else{throw LocalBackendFrontendFailure.invalidRequest}
+        case "negotiateLocalFreeAgent","reopenLocalFreeAgentContract","cancelLocalFreeAgentContract":_=try Self.rawText(d["freeAgentKey"],limit:4096)
         case "signLocalTrialist","retainLocalTrialist","releaseLocalTrialist":
             let key=try Self.text(d["trialistKey"],limit:50);guard key.range(of:"^[A-Za-z0-9._-]{1,50}$",options:.regularExpression) != nil else{throw LocalBackendFrontendFailure.invalidRequest}
         default:break
