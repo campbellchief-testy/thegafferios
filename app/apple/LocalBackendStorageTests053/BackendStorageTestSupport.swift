@@ -125,12 +125,12 @@ enum Storage053 {
         _=try file.openAccount()
         var record=try LocalCareerRecord(careerID:career,name:"Original V1 label",world:assets.bootstrap.factory.create(baseSeed:18241,humanClubName:"Liverpool",country:"England"))
         var command=try file.reserve(action:.createCareer,careerID:career,expectedRevision:file.library().revision,input:.object(["native_test_fixture":.string("real factory V1")]))
-        try file.stage(command,record:record);_=try file.finish(command)
+        try file.stage(record,for:command);_=try file.finish(command)
         if postMatch {
             let played=try LocalFirstFriendly.play(world:record.world,selection:assets.selection(record.world),mode:.full,catalogue:assets.bootstrap.catalogue)
             record=try LocalCareerRecord(careerID:career,name:record.name,world:played.world,selection:LocalGameAction.selectionJSON(assets.selection(record.world)),report:played.report,compact:played.compact,continuation:.matchPresentation)
             command=try file.reserve(action:.playFirstFriendly,careerID:career,expectedRevision:file.library().revision,input:.object(["native_test_fixture":.string("real friendly V1")]))
-            try file.stage(command,record:record);_=try file.finish(command)
+            try file.stage(record,for:command);_=try file.finish(command)
         }
         var derivedKey:Int?
         if deriveExpiry {
@@ -139,7 +139,7 @@ enum Storage053 {
             record=try LocalContinuationRules.replacing(record,world:LocalWorldState(state:.object(state)),continuation:record.continuation)
             try LocalContinuationRules.validate(record)
             command=try file.reserve(action:.saveCareer,careerID:career,expectedRevision:file.library().revision,input:.object(["native_test_fixture":.string("explicit derived expired senior from real post-match")]))
-            try file.stage(command,record:record);_=try file.finish(command)
+            try file.stage(record,for:command);_=try file.finish(command)
         }
         return Legacy(root:root,claims:claims,file:file,record:record,derivedExpiredKey:derivedKey)
     }

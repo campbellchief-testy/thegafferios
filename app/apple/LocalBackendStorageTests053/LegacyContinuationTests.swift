@@ -69,7 +69,7 @@ enum LegacyContinuationTests053 {
         for point in [SQLiteStoreFaultPoint.afterHeadCommit,.afterCandidateCommit] {
             let h=try T.Harness(assets);defer{h.close()}
             let old=try h.store.reserve(action:.createCareer,careerID:T.career,expectedRevision:h.store.library().revision,input:.object(["test_fixture":.string("actual generated V1 record")]))
-            try h.store.stage(old,record:record);_=try h.store.finish(old)
+            try h.store.stage(record,for:old);_=try h.store.finish(old)
             let source=try h.store.captureCurrent().currentReference!,revision=try h.store.library().revision
             h.fault.point=point
             try T.reject("interrupted original adoption \(point)"){_=try h.authority.adoptLegacy(careerID:T.career,operationID:LocalBackendOperationCodec.operationKey(careerID:T.career,reservedRevision:revision+1),expectedAccountRevision:revision,sourceReference:source,authorize:{})}
@@ -79,7 +79,7 @@ enum LegacyContinuationTests053 {
             if point == .afterHeadCommit {
                 let legacy=try T.Harness(assets);defer{legacy.close()}
                 let create=try legacy.store.reserve(action:.createCareer,careerID:T.career,expectedRevision:legacy.store.library().revision,input:.object(["test_fixture":.string("V1 original command")]))
-                try legacy.store.stage(create,record:record);_=try legacy.store.finish(create)
+                try legacy.store.stage(record,for:create);_=try legacy.store.finish(create)
                 let ref=try legacy.store.captureCurrent().currentReference!
                 let reserved=try legacy.store.reserve(action:.saveCareer,careerID:T.career,expectedRevision:legacy.store.library().revision,input:.object(["old_original":.string("must not reinterpret")]))
                 let before=try legacy.evidence()
