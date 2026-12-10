@@ -2124,6 +2124,8 @@ export default function PlayerGame({
         result=await runLocalSnapshot((api,origin)=>api.respondLocalJobOffer!(origin,source.career.id,source.accountRevision,command.offer_id as string,command.accept as boolean));
       else if (command.operation === "respond-approach" && source.capabilities.respondApproach && local?.respondLocalApproach)
         result=await runLocalSnapshot((api,origin)=>api.respondLocalApproach!(origin,source.career.id,source.accountRevision,command.approach_id as string,command.accept as boolean));
+      else if (command.operation === "request-stadium" && source.capabilities.requestStadium && local?.requestLocalStadium)
+        result=await runLocalSnapshot((api,origin)=>api.requestLocalStadium!(origin,source.career.id,source.accountRevision,command.capacity as number));
       else unavailableLocalAction();
       if (result) onCompleted?.(result.living);
     } finally {
@@ -4019,6 +4021,7 @@ export default function PlayerGame({
                   players={football.squad.players}
                   applyRecoveryPlan={applyRecoveryPlan}
                   living={living}
+                  cashMinorUnits={economy?.finance.cash_minor_units ?? 0}
                   command={livingCommand}
                   localCapabilities={snapshot?.capabilities}
                   section={livingSection}
@@ -13077,6 +13080,7 @@ function LivingCareerScreen({
   players,
   applyRecoveryPlan,
   living,
+  cashMinorUnits,
   command,
   section,
   setSection,
@@ -13091,6 +13095,7 @@ function LivingCareerScreen({
   players: Player[];
   applyRecoveryPlan: (plan: RecoveryPlan) => boolean;
   living: LivingCareer;
+  cashMinorUnits: number;
   command: (command: Record<string, unknown>) => Promise<void>;
   section: LivingSection;
   setSection: (section: LivingSection) => void;
@@ -13103,6 +13108,14 @@ function LivingCareerScreen({
   const [capacity, setCapacity] = useState(living.stadium.capacity + 5000);
   const [addingTrialist, setAddingTrialist] = useState(false);
   const approachRef = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    setCapacity(living.stadium.capacity + 5000);
+  }, [living.manager.club_name, living.stadium.capacity]);
+  const expansionCostPerSeat = living.stadium.estimated_expansion_cost_minor_units / 5000;
+  const expansionSeats = capacity-living.stadium.capacity;
+  const expansionQuote = expansionSeats*expansionCostPerSeat;
+  const invalidStadiumTarget = !Number.isSafeInteger(capacity) || capacity<=living.stadium.capacity || capacity>living.stadium.capacity+20000 || !Number.isSafeInteger(expansionCostPerSeat) || expansionCostPerSeat!==85000 || !Number.isSafeInteger(expansionQuote);
+  const unaffordableStadiumTarget = !invalidStadiumTarget && expansionQuote>cashMinorUnits;
   useEffect(() => {
     if (section !== "manager" || attention === null) return;
     const target = approachRef.current;
@@ -13503,13 +13516,15 @@ function LivingCareerScreen({
                 type="number"
                 min={living.stadium.capacity + 1}
                 max={living.stadium.capacity + 20000}
+                step={1}
                 value={capacity}
                 onChange={(event) => setCapacity(Number(event.target.value))}
               />
             </label>
+            <p>Exact commitment {invalidStadiumTarget ? "—" : money(expansionQuote)} · available cash {money(cashMinorUnits)}</p>
             <button
               disabled={
-                Boolean(localCapabilities) || living.stadium.project !== null
+                processing || Boolean(localCapabilities && !localCapabilities.requestStadium) || living.stadium.project !== null || invalidStadiumTarget || unaffordableStadiumTarget
               }
               onClick={() =>
                 void command({ operation: "request-stadium", capacity })
@@ -13530,6 +13545,9 @@ function LivingCareerScreen({
               </p>
               <p>
                 Committed cost {money(living.stadium.project.cost_minor_units)}
+              </p>
+              <p>
+                Temporary match capacity {Math.floor(living.stadium.capacity*0.9).toLocaleString()} seats during construction
               </p>
             </article>
           )}

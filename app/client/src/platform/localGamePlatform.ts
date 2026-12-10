@@ -130,6 +130,7 @@ const managedEconomyCapabilityKeys = [
   "applyJob",
   "respondJobOffer",
   "respondApproach",
+  "requestStadium",
 ] as const;
 export type LocalLibraryCapabilities = Record<
   (typeof libraryCapabilityKeys)[number],
@@ -1519,6 +1520,7 @@ export type LocalGamePlatform = {
   applyLocalJob?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, clubName: string) => Promise<LocalSnapshot>;
   respondLocalJobOffer?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, offerID: string, accept: boolean) => Promise<LocalSnapshot>;
   respondLocalApproach?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, approachID: string, accept: boolean) => Promise<LocalSnapshot>;
+  requestLocalStadium?: (origin: LocalOrigin, careerID: CareerID, expectedAccountRevision: number, capacity: number) => Promise<LocalSnapshot>;
 };
 export function localDraftStorage(storage: Storage, scope?: string) {
   const prefix = scope ? `local-${scope}:` : undefined;

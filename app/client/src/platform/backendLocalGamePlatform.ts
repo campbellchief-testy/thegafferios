@@ -219,6 +219,7 @@ export function createBackendLocalGamePlatform(bridge: Bridge, onContextInvalid:
       applyLocalJob:(origin:LocalOrigin,id:CareerID,r:number,clubName:string)=>{input(text(clubName,4096)&&clubName.trim().length>0);return general("applyLocalJob",origin,id,r,{clubName});},
       respondLocalJobOffer:(origin:LocalOrigin,id:CareerID,r:number,offerID:string,accept:boolean)=>{input(typeof accept === "boolean");return general("respondLocalJobOffer",origin,id,r,{offerID:employmentID(offerID),accept});},
       respondLocalApproach:(origin:LocalOrigin,id:CareerID,r:number,approachID:string,accept:boolean)=>{input(typeof accept === "boolean");return general("respondLocalApproach",origin,id,r,{approachID:employmentID(approachID),accept});},
+      requestLocalStadium:(origin:LocalOrigin,id:CareerID,r:number,capacity:number)=>{input(integer(capacity,1));return general("requestLocalStadium",origin,id,r,{capacity});},
       playLocalMatch: (origin: LocalOrigin, id: CareerID, r: number, fixtureIndex: number, selection: import("./localGamePlatform").LocalSelection, playbackMode: string) => {
         input(integer(fixtureIndex, -4) && ["full", "key-actions", "critical-only", "instant"].includes(playbackMode));
         const source = lastSnapshot, fixture = source?.football.fixtures.find(f => f.fixture_index === fixtureIndex);

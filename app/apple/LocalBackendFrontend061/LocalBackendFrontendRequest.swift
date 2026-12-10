@@ -44,6 +44,7 @@ internal struct LocalBackendFrontendRequest {
         "applyLocalJob":["careerID","expectedAccountRevision","clubName"],
         "respondLocalJobOffer":["careerID","expectedAccountRevision","offerID","accept"],
         "respondLocalApproach":["careerID","expectedAccountRevision","approachID","accept"],
+        "requestLocalStadium":["careerID","expectedAccountRevision","capacity"],
         "signLocalTrialist":["careerID","expectedAccountRevision","trialistKey"],"retainLocalTrialist":["careerID","expectedAccountRevision","trialistKey"],"releaseLocalTrialist":["careerID","expectedAccountRevision","trialistKey"],
         "keepLocalOffersOpen":["careerID","expectedAccountRevision"]],uniquingKeysWith:{$1})
     private static let echoes:Set<String>=["expectedNativeAccountEpoch","expectedViewEpoch"]
@@ -126,6 +127,7 @@ internal struct LocalBackendFrontendRequest {
             if action != "acknowledgeLocalAppointment"{guard d["accept"]?.bool != nil else{throw LocalBackendFrontendFailure.invalidRequest}}
         case "setLocalJobInterest":guard d["consideringMoves"]?.bool != nil else{throw LocalBackendFrontendFailure.invalidRequest}
         case "applyLocalJob":_=try Self.text(d["clubName"],limit:4096)
+        case "requestLocalStadium":guard let capacity=d["capacity"]?.integer,capacity>=1,Int(exactly:capacity) != nil else{throw LocalBackendFrontendFailure.invalidRequest}
         case "signLocalTrialist","retainLocalTrialist","releaseLocalTrialist":
             let key=try Self.text(d["trialistKey"],limit:50);guard key.range(of:"^[A-Za-z0-9._-]{1,50}$",options:.regularExpression) != nil else{throw LocalBackendFrontendFailure.invalidRequest}
         default:break
