@@ -2,18 +2,6 @@ import SwiftUI
 import WebKit
 import AuthenticationServices
 
-private struct LocalHostResources {
-    let bundle:GameDataBundle,catalogue:LocalCountryCatalogue,binding:LocalRuleBinding,resolver:LocalSetupResolver,webRoot:URL
-    static func load()throws->LocalHostResources {
-        let app = Bundle.main
-        guard let world = app.url(forResource:"next-world-v1",withExtension:"json"),let countries = app.url(forResource:"countries-v1",withExtension:"json"),let base = app.resourceURL else {throw LocalHostFailure.ruleManifestUnavailable}
-        let bundle = try GameDataBundle(fileURL:world),catalogue = try LocalCountryCatalogue(fileURL:countries),rules = try LocalRuleManifest(bundle:app)
-        let web = base.appendingPathComponent("Web",isDirectory:true)
-        guard FileManager.default.fileExists(atPath:try LocalBundledResourcePolicy.file(for:LocalBundledResourcePolicy.document,root:web).path) else {throw LocalHostFailure.invalidConfiguration}
-        return try LocalHostResources(bundle:bundle,catalogue:catalogue,binding:rules.binding,resolver:LocalSetupResolver(bundle:bundle,catalogue:catalogue),webRoot:web)
-    }
-}
-
 /// Serialized native marker transaction, shared by production signout and failure/readback tests.
 enum LocalSignOutCommit {
     static func persist(worker:LocalNativeIdentityWorker,ticket:LocalIdentityTicket)async throws {
@@ -37,15 +25,23 @@ enum LocalSignOutCommit {
     private(set) var ownerScene:UUID?
     private let mode:LocalHostMode?,authority:LocalIdentityAuthority
     private let marker:LocalNativeIdentityWorker?
-    private var apple:LocalAppleAuthorization?,resources:LocalHostResources?,controller:LocalGameController?,bridge:LocalGameWebBridge?
-    private struct ReadRecovery {let game:LocalGameController,user:String,resources:LocalHostResources,needsMarker:Bool,expectedMarker:LocalNativeIdentityRecord?}
+    private let composition=LocalBackendComposition()
+    private var apple:LocalAppleAuthorization?,controller:LocalBackendFrontendController?,bridge:LocalBackendWebBridge?
+    private struct ReadRecovery {let user:String,needsMarker:Bool,expectedMarker:LocalNativeIdentityRecord?,code:String}
     private var readRecovery:ReadRecovery?
     private var currentUser:String?,ticket:LocalIdentityTicket?,transitionInFlight = false,tombstoneBarrier = false
     private var revocationObserver:NSObjectProtocol?
     var isAuthorizing:Bool {apple?.isPresenting == true}
-    var canSignIn:Bool {mode != nil && !transitionInFlight && !tombstoneBarrier && controller == nil && phase != .ready}
+    var canSignIn:Bool {mode != nil && !transitionInFlight && !tombstoneBarrier && controller == nil && readRecovery == nil && phase != .ready}
     var needsSignOutRepair:Bool {tombstoneBarrier && !transitionInFlight}
     var canRefreshLocalRead:Bool {readRecovery != nil && !transitionInFlight && !tombstoneBarrier}
+    var canInitializeDisposable:Bool {
+        #if DEBUG && targetEnvironment(simulator)
+        return mode == .simulatorDevelopment && readRecovery?.code == "disposableInitializationRequired" && !transitionInFlight && !tombstoneBarrier
+        #else
+        return false
+        #endif
+    }
     // Native-only dependency seam for marker fault tests. Production constructs without an override.
     init(markerStore:LocalNativeIdentityStoring? = nil) {
         let authority = LocalIdentityAuthority();self.authority = authority
@@ -66,7 +62,7 @@ enum LocalSignOutCommit {
     }
     func releaseScene(_ id:UUID) {guard ownerScene == id else {return};suspend();ownerScene = nil}
     private func revokeDocument() {
-        controller?.context.invalidate();bridge?.invalidate();bridge = nil;webView = nil;controller = nil;currentUser = nil;readRecovery = nil
+        composition.invalidateDocument();bridge?.invalidate();bridge = nil;webView = nil;controller = nil;currentUser = nil;readRecovery = nil
     }
     /// Synchronous invalidation happens before any worker/await or queued callback can publish.
     func suspend() {
@@ -87,20 +83,9 @@ enum LocalSignOutCommit {
     private func require(_ expected:LocalIdentityTicket,scene:UUID)throws {
         try authority.require(expected);guard ticket == expected,ownerScene == scene else {throw LocalHostFailure.staleTransition}
     }
-    private func loadResources()async throws->LocalHostResources {
-        if let ready = resources {return ready}
-        let loaded = try await Task.detached(priority:.userInitiated){try LocalHostResources.load()}.value
-        resources = loaded;return loaded
-    }
-    private func makeController(user:String,resources:LocalHostResources)async throws->LocalGameController {
-        guard let mode = mode else {throw LocalHostFailure.identityUnavailable}
-        // fixed-development-subject guard runs BEFORE any claimed profile/root binding.
-        let key = try mode.accountKey(userID:user)
-        return try await Task.detached(priority:.userInitiated) {
-            let root = try LocalGameStoragePolicy.applicationRoot(mode:mode)
-            let store = try LocalGameStore(root:root,accountKey:key,claims:LocalKeychainAccountClaims())
-            return LocalGameController(store:store,bundle:resources.bundle,catalogue:resources.catalogue,binding:resources.binding)
-        }.value
+    private func openDocument(user:String,ticket t:LocalIdentityTicket,initializeDisposable:Bool=false)async throws->LocalBackendComposition.Document {
+        guard let mode else{throw LocalHostFailure.identityUnavailable}
+        return try await composition.open(mode:mode,user:user,initializeDisposable:initializeDisposable,authorize:{try self.authority.require(t)})
     }
     /// Offline cached identity only inspects the original account. It NEVER falls back to open/grant.
     func restoreCached(scene:UUID)async {
@@ -111,14 +96,8 @@ enum LocalSignOutCommit {
             guard let saved = try await marker.read(ticket:t),saved.mode == .active,let user = saved.userID else {
                 try require(t,scene:scene);transitionInFlight = false;phase = .signedOut;return
             }
-            let loaded = try await loadResources();try require(t,scene:scene)
-            let game = try await makeController(user:user,resources:loaded);try require(t,scene:scene)
-            let origin = game.context.current(),reply = await game.inspect(origin:origin,library:true)
-            try require(t,scene:scene)
-            guard case let .library(value) = reply else {
-                retainCoreFailure(reply,game:game,user:user,resources:loaded,needsMarker:false,expectedMarker:nil);return
-            }
-            try bind(game:game,user:user,resources:loaded,library:value,ticket:t,scene:scene)
+            do {let document=try await openDocument(user:user,ticket:t);try require(t,scene:scene);try bind(document:document,user:user,ticket:t,scene:scene)}
+            catch LocalBackendCompositionFailure.blocked(let code){retainBlocked(code,user:user,needsMarker:false,expectedMarker:nil)}
         } catch {finishFailure(error,ticket:t,scene:scene)}
     }
     /// Official native button (or explicitly badged fixed simulator profile), never a JS credential.
@@ -136,18 +115,16 @@ enum LocalSignOutCommit {
                     user = try await provider.authorize();self.apple = nil
                 }
                 try self.require(t,scene:scene)
-                let loaded = try await self.loadResources();try self.require(t,scene:scene)
-                let game = try await self.makeController(user:user,resources:loaded);try self.require(t,scene:scene)
-                let reply = await game.open(origin:game.context.current());try self.require(t,scene:scene)
-                guard case let .library(value) = reply else {
-                    self.retainCoreFailure(reply,game:game,user:user,resources:loaded,needsMarker:true,expectedMarker:expected);return
-                }
+                let document:LocalBackendComposition.Document
+                do {document=try await self.openDocument(user:user,ticket:t)}
+                catch LocalBackendCompositionFailure.blocked(let code){self.retainBlocked(code,user:user,needsMarker:true,expectedMarker:expected);return}
+                try self.require(t,scene:scene)
                 let active = try LocalNativeIdentityRecord(mode:.active,userID:user,transitionID:t.id)
                 do {try await marker.write(active,expected:expected,ticket:t)} catch {
                     // Do not permit a newer sign-in to skip an ambiguously persisted marker.
-                    if self.authority.isCurrent(t) {self.tombstoneBarrier = true};game.context.invalidate();throw error
+                    if self.authority.isCurrent(t) {self.tombstoneBarrier = true};self.composition.invalidateDocument();throw error
                 }
-                try self.require(t,scene:scene);try self.bind(game:game,user:user,resources:loaded,library:value,ticket:t,scene:scene)
+                try self.require(t,scene:scene);try self.bind(document:document,user:user,ticket:t,scene:scene)
             } catch {self.finishFailure(error,ticket:t,scene:scene)}
         }
     }
@@ -159,10 +136,9 @@ enum LocalSignOutCommit {
     nonisolated static func coreFailureCode(_ reply:LocalControllerReply)->String {
         reply.wireEnvelope["error"]?["code"]?.string ?? "projectionUnavailable"
     }
-    private func retainCoreFailure(_ reply:LocalControllerReply,game:LocalGameController,user:String,resources:LocalHostResources,needsMarker:Bool,expectedMarker:LocalNativeIdentityRecord?) {
-        controller = game;currentUser = user;failure = reply;transitionInFlight = false
-        readRecovery = ReadRecovery(game:game,user:user,resources:resources,needsMarker:needsMarker,expectedMarker:expectedMarker)
-        phase = .unavailable(Self.coreFailureCode(reply))
+    private func retainBlocked(_ code:String,user:String,needsMarker:Bool,expectedMarker:LocalNativeIdentityRecord?) {
+        currentUser=user;failure = .readUnavailable(code);transitionInFlight=false
+        readRecovery=ReadRecovery(user:user,needsMarker:needsMarker,expectedMarker:expectedMarker,code:code);phase = .unavailable(code)
     }
     /// Valid identity plus blocked local data is a free original-account inspect, not a new sign-in/grant.
     func refreshLocalRead(scene:UUID)async {
@@ -170,18 +146,32 @@ enum LocalSignOutCommit {
         transitionInFlight = true;phase = .working
         do {
             try require(t,scene:scene)
-            let reply = await recovery.game.inspect(origin:recovery.game.context.current(),library:true);try require(t,scene:scene)
-            guard case let .library(value) = reply else {
-                retainCoreFailure(reply,game:recovery.game,user:recovery.user,resources:recovery.resources,needsMarker:recovery.needsMarker,expectedMarker:recovery.expectedMarker);return
-            }
+            let document:LocalBackendComposition.Document
+            do {document=try await openDocument(user:recovery.user,ticket:t)}
+            catch LocalBackendCompositionFailure.blocked(let code){retainBlocked(code,user:recovery.user,needsMarker:recovery.needsMarker,expectedMarker:recovery.expectedMarker);return}
+            try require(t,scene:scene)
             if recovery.needsMarker {
                 let active = try LocalNativeIdentityRecord(mode:.active,userID:recovery.user,transitionID:t.id)
                 do {try await marker.write(active,expected:recovery.expectedMarker,ticket:t)} catch {
                     if authority.isCurrent(t) {tombstoneBarrier = true};throw error
                 }
             }
-            try require(t,scene:scene);try bind(game:recovery.game,user:recovery.user,resources:recovery.resources,library:value,ticket:t,scene:scene)
+            try require(t,scene:scene);try bind(document:document,user:recovery.user,ticket:t,scene:scene)
         } catch {finishFailure(error,ticket:t,scene:scene)}
+    }
+    func initializeDisposable(scene:UUID) {
+        guard canInitializeDisposable,ownerScene==scene,let recovery=readRecovery,let t=ticket,let marker else{return}
+        transitionInFlight=true;phase = .working
+        Task { @MainActor in
+            do {
+                let document=try await openDocument(user:recovery.user,ticket:t,initializeDisposable:true);try require(t,scene:scene)
+                if recovery.needsMarker {
+                    let active=try LocalNativeIdentityRecord(mode:.active,userID:recovery.user,transitionID:t.id)
+                    try await marker.write(active,expected:recovery.expectedMarker,ticket:t)
+                }
+                try require(t,scene:scene);try bind(document:document,user:recovery.user,ticket:t,scene:scene)
+            }catch{finishFailure(error,ticket:t,scene:scene)}
+        }
     }
     /// Starts synchronously, invalidates old WK first, and gates all later sign-in until tombstone readback.
     @discardableResult func signOut(scene:UUID)->Task<LocalControllerReply?,Never> {
@@ -192,7 +182,7 @@ enum LocalSignOutCommit {
             do {
                 // Worker observes any previously admitted write before the later tombstone.
                 try await LocalSignOutCommit.persist(worker:marker,ticket:t);try self.require(t,scene:scene)
-                self.transitionInFlight = false;self.tombstoneBarrier = false;self.failure = nil;self.phase = .signedOut
+                self.composition.releaseAccount();self.transitionInFlight = false;self.tombstoneBarrier = false;self.failure = nil;self.phase = .signedOut
                 return nil
             } catch {
                 self.finishFailure(error,ticket:t,scene:scene)
@@ -207,22 +197,14 @@ enum LocalSignOutCommit {
         let cancelled = error as? LocalHostFailure == .cancelled
         phase = cancelled && !tombstoneBarrier ? .signedOut : .unavailable(tombstoneBarrier ? "recoveryFailed" : error as? LocalHostFailure == .protectionUnavailable ? "protectedDataUnavailable" : "nativeIdentityRequired")
     }
-    private func bind(game:LocalGameController,user:String,resources:LocalHostResources,library:LocalJSONValue,ticket t:LocalIdentityTicket,scene:UUID)throws {
-        try require(t,scene:scene);guard !tombstoneBarrier,let mode = mode,let draft = library["draftScope"]?.string else {throw LocalHostFailure.identityUnavailable}
+    private func bind(document:LocalBackendComposition.Document,user:String,ticket t:LocalIdentityTicket,scene:UUID)throws {
+        try require(t,scene:scene);guard !tombstoneBarrier,let mode = mode else {throw LocalHostFailure.identityUnavailable}
         _ = try mode.accountKey(userID:user)
-        let origin = game.context.current(),configuration = WKWebViewConfiguration()
-        configuration.websiteDataStore = WKWebsiteDataStore(forIdentifier:try mode.websiteStoreID(draftScope:draft))
+        let b=LocalBackendWebBridge(controller:document.controller,current:{[weak self] in self?.authority.isCurrent(t) == true && self?.ownerScene == scene && self?.ticket == t && self?.composition.isCurrent(document.origin) == true})
+        let configuration=try b.configuration(resourceRoot:document.webRoot,dataStore:WKWebsiteDataStore(forIdentifier:try mode.websiteStoreID(draftScope:document.draftScope)))
         configuration.preferences.javaScriptCanOpenWindowsAutomatically = false
-        configuration.setURLSchemeHandler(try LocalBundledGame(root:resources.webRoot),forURLScheme:"gaffer")
-        let b = LocalGameWebBridge(controller:game,resolver:resources.resolver,origin:origin,current:{[weak self] in self?.authority.isCurrent(t) == true && self?.ownerScene == scene && self?.ticket == t},signOut:{[weak self] in
-            guard let self = self,self.authority.isCurrent(t),self.ticket == t,self.controller === game else {return .staleContext}
-            return await self.signOut(scene:scene).value
-        })
-        configuration.userContentController.addScriptMessageHandler(b,contentWorld:.page,name:LocalGameWebBridge.handler)
-        configuration.userContentController.add(b,contentWorld:.page,name:LocalGameWebBridge.attemptHandler)
-        configuration.userContentController.addUserScript(b.injection)
-        let view = WKWebView(frame:.zero,configuration:configuration);b.view = view;view.navigationDelegate = b;view.uiDelegate = b
-        try require(t,scene:scene);self.controller = game;self.bridge = b;currentUser = user;webView = view;readRecovery = nil;failure = nil;transitionInFlight = false;phase = .ready
+        let view=WKWebView(frame:.zero,configuration:configuration);try b.bind(view)
+        try require(t,scene:scene);self.controller=document.controller;self.bridge=b;currentUser=user;webView=view;readRecovery=nil;failure=nil;transitionInFlight=false;phase = .ready
         view.load(URLRequest(url:LocalBundledResourcePolicy.document))
     }
     /// Optional explicit provider-state check. Callback remains bound to the original credential/ticket.

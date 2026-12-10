@@ -3,6 +3,17 @@ import Darwin
 
 /// App-private native root. WebKit cache is deliberately outside this tree's protection/backup claims.
 enum LocalGameStoragePolicy {
+    /// Read-only production discovery. Missing paths stay missing; no profile directory is created or restamped.
+    static func existingApplicationRoot(mode:LocalHostMode)throws->URL? {
+        let base=try FileManager.default.url(for:.applicationSupportDirectory,in:.userDomainMask,appropriateFor:nil,create:false).standardizedFileURL
+        var current=base
+        for component in mode.rootComponents.split(separator:"/").map(String.init) {
+            current.appendPathComponent(component,isDirectory:true);var info=stat()
+            if lstat(current.path,&info) != 0 {if errno==ENOENT{return nil};throw LocalHostFailure.protectionUnavailable}
+            guard info.st_mode&S_IFMT == S_IFDIR,info.st_uid == getuid() else{throw LocalHostFailure.protectionUnavailable}
+        }
+        return current
+    }
     static func applicationRoot(mode:LocalHostMode) throws -> URL {
         let base = try FileManager.default.url(for:.applicationSupportDirectory,in:.userDomainMask,appropriateFor:nil,create:true)
         return try prepare(base:base,components:mode.rootComponents.split(separator:"/").map(String.init),mode:mode)

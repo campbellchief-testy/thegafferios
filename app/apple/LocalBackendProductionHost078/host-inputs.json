@@ -14,9 +14,10 @@
     "source_exclusions": [
       "app/apple/LocalBackendDevelopmentHost065/BackendDevelopmentApp.swift",
       "app/apple/LocalBackendDevelopmentHost065/BackendDevelopmentSession.swift",
-      "app/apple/LocalBackendDevelopmentHost065/BackendDevelopmentClaims.swift"
+      "app/apple/LocalBackendDevelopmentHost065/BackendDevelopmentClaims.swift",
+      "app/apple/TheGaffer/LocalGameWebBridge.swift"
     ],
-    "source_additions": ["TheGafferApp.swift"],
+    "source_additions": ["TheGafferApp.swift", "LocalBackendComposition078/LocalBackendComposition.swift"],
     "resource_paths": [
       "BackendProduction/Web",
       "BackendProduction/BackendRules-v1.json",
@@ -28,5 +29,11 @@
   "build_sources": [
     "app/apple/LocalBackendProductionHost078/host-inputs.json",
     "app/tools/prepare_backend_production_host.py"
-  ]
+  ],
+  "source_overrides": {
+    "app/apple/LocalBackendComposition078/LocalBackendComposition.swift": "c36d282738077217be746bd89ff85beea8e6e81ebb9cd26629de420f2bc1a2f0",
+    "app/apple/TheGaffer/LocalGameStoragePolicy.swift": "ad24cab96399d4f330a3b5aead43b15dc38bbf7f88d7a6840ddf3fb1f079a31e",
+    "app/apple/TheGaffer/LocalNativeConnection.swift": "8e8bec6c68677d20b894978a875ee50ec9028ae30ce969f2aac0164dfb5fec5d",
+    "app/apple/TheGaffer/TheGafferApp.swift": "c8d2fae4d136d7445c5c19e122b62ac257f731944fb61e18f61f9337b7b73eae"
+  }
 }

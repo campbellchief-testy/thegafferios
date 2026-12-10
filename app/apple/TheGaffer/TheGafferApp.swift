@@ -114,6 +114,11 @@ struct TheGafferApp:App {
             case "claimUnavailable","uninitializedStore":return "The device’s saved profile could not be verified."
             case "corruptStore":return "Saved career data could not be read safely."
             case "recoveryFailed","persistenceUnknown":return "The last local change needs a safe check."
+            case "sqliteMigrationRequired":return "This saved profile is preserved in its original format. SQLite activation needs a separately authorized migration decision."
+            case "sqliteInitializationRequired":return "No verified SQLite profile is ready. Existing careers, archives and credits have not been changed."
+            case "sqliteOriginalResumeRequired","sqliteRecoveryRequired":return "The original SQLite transition needs a separately authorized recovery decision. Saved data has not been replaced."
+            case "disposableInitializationRequired":return "The isolated simulator profile is empty. Initialize its disposable 500-credit account explicitly."
+            case "backendResourcesUnavailable":return "The verified offline game resources are unavailable."
             default:return "The local game is unavailable."
             }
         }
@@ -125,6 +130,9 @@ struct TheGafferApp:App {
         } else {
             if connection.canRefreshLocalRead {
                 Button("Refresh saved account"){Task {await connection.refreshLocalRead(scene:scene)}}.accessibilityIdentifier("local-refresh-saved-account")
+            }
+            if connection.canInitializeDisposable {
+                Button("Initialize disposable account"){connection.initializeDisposable(scene:scene)}.accessibilityIdentifier("local-initialize-disposable-account")
             }
             if connection.phase == .ready || connection.canRefreshLocalRead {
                 Button("Sign out"){connection.signOut(scene:scene)}.accessibilityIdentifier("local-native-signout")

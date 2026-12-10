@@ -51,7 +51,8 @@ def verify(root, spec):
     shared_path = common.file(root, spec['shared_inputs'])
     require(common.sha(shared_path.read_bytes()) == spec['shared_inputs_sha256'], 'shared input description changed')
     shared = json.loads(shared_path.read_bytes())
-    common.hashes(root, shared['accepted_source_hashes']);common.hashes(root, shared['client_hashes']);common.hashes(root, shared['reference_hashes'])
+    accepted={path:value for path,value in shared['accepted_source_hashes'].items() if path not in spec['source_overrides']}
+    common.hashes(root, accepted);common.hashes(root, spec['source_overrides']);common.hashes(root, shared['client_hashes']);common.hashes(root, shared['reference_hashes'])
     common.hashes(root, {path:value['sha256'] for path, value in shared['resources'].items()})
     backend = json.loads(common.file(root, shared['backend_manifest']).read_bytes())
     require(backend['sha256'] == shared['backend_payload_sha256'] == common.sha(common.canonical(backend['payload'])), 'backend payload changed')
