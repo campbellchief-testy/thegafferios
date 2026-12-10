@@ -86,6 +86,13 @@
       "runtime_diagnostics_bytes": 0,
       "active_next": "legacy",
       "overall_exit": null
+    },
+    "partial_legacy": {
+      "cumulative_assertions": 84,
+      "elapsed_seconds": 819.3057500123978,
+      "runtime_diagnostics_bytes": 0,
+      "active_next": "named-deletion",
+      "overall_exit": null
     }
   }
 }
