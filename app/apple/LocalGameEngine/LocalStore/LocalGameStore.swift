@@ -292,7 +292,9 @@ public final class LocalGameStore {
     }
     private struct State { let head: LocalAccountHead, hash: String, claim: LocalAccountClaim, bytes: Data }
     private func ready(allowInitialize: Bool = false, recordOpening: ((LocalAccountOpeningWitness) -> Void)? = nil) throws -> State {
-        var claim = try claims.load(accountKey:accountKey), data = try files.read("account",maximumBytes:Self.headLimit)
+        var claim = try claims.load(accountKey:accountKey)
+        guard claim == nil || claim?.origin == .file else{throw LocalStoreFailure.claimUnavailable}
+        var data = try files.read("account",maximumBytes:Self.headLimit)
         if claim == nil {
             guard data == nil else { throw LocalStoreFailure.claimUnavailable }; guard allowInitialize else { throw LocalStoreFailure.uninitialized }
             let added = try LocalAccountClaim(accountKey:accountKey,genesisID:UUID().uuidString.lowercased(),phase:.initializing,revision:0,headHash:nil)
@@ -323,7 +325,7 @@ public final class LocalGameStore {
             try validateTransition(previous,next:head)
         }
         recordOpening?(LocalAccountOpeningWitness(accountKey:accountKey,genesisID:head.genesisID,headHash:hash,revision:head.revision))
-        let next = try LocalAccountClaim(accountKey:accountKey,genesisID:old.genesisID,phase:.ready,revision:head.revision,headHash:hash)
+        let next = try old.followingReadyHead(revision:head.revision,headHash:hash)
         // A readable post-rename head is not yet proof of a successful durability barrier.
         try files.synchronize("account")
         if old.phase == .ready { try files.synchronize("predecessor") }
@@ -336,7 +338,7 @@ public final class LocalGameStore {
         // The sole direct predecessor is repair evidence only, never a current-state pointer.
         try files.write("predecessor",data:state.bytes,maximumBytes:Self.headLimit)
         try fault(.beforeHeadReplace); try files.write("account",data:data,maximumBytes:Self.headLimit); try fault(.afterHeadReplace)
-        let claim = try LocalAccountClaim(accountKey:accountKey,genesisID:state.head.genesisID,phase:.ready,revision:next.revision,headHash:GameDataBundle.hash(data))
+        let claim = try state.claim.followingReadyHead(revision:next.revision,headHash:GameDataBundle.hash(data))
         try fault(.beforeWitnessUpdate); try claims.replace(expected:state.claim,with:claim); try fault(.afterWitnessUpdate); return next
     }
     private func successor(_ changed: LocalAccountHead, after state: State, candidateData: Data? = nil) throws -> (head:LocalAccountHead,bytes:Data) {
