@@ -5,7 +5,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 repo="$(cd "$here/../../.." && pwd)"
 mode="${1:---core}"
 [[ "$#" -le 1 ]] || exit 2
-case "$mode" in --core|--all|--authority|--legacy|--named-deletion|--origin-bootstrap|--wallet|--access-only) ;; *) exit 2;; esac
+case "$mode" in --core|--all|--authority|--legacy|--named-deletion|--origin-bootstrap|--wallet|--access-only|--game-reentry) ;; *) exit 2;; esac
 export DEVELOPER_DIR="${DEVELOPER_DIR:-/Users/lukecampbell/Downloads/Xcode-beta.app/Contents/Developer}"
 swift="$DEVELOPER_DIR/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
 clang="$DEVELOPER_DIR/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
@@ -39,7 +39,7 @@ for p in ['app/apple/LocalBackendBootstrap037/LocalBackendBuildIdentity.swift','
 (out/'actual-input-pins.json').write_text(json.dumps(pins,indent=2)+'\n')
 PY_INPUTS
 production=();while IFS= read -r path;do production+=("$path");done < "$output/production-swift.txt"
-tests=("$here/AuthorityStoreTests.swift" "$here/LegacyContinuationTests.swift" "$here/NamedDeletionTests.swift" "$here/OriginAndBootstrapTests.swift" "$here/BackendStorageTestSupport.swift" "$here/BackendStorageTests.swift")
+tests=("$here/GameReentryTests.swift" "$here/AuthorityStoreTests.swift" "$here/LegacyContinuationTests.swift" "$here/NamedDeletionTests.swift" "$here/OriginAndBootstrapTests.swift" "$here/BackendStorageTestSupport.swift" "$here/BackendStorageTests.swift")
 common=(-swift-version 5 -parse-as-library -sdk "$sdk" -target arm64-apple-macosx14.0 -module-cache-path "$output/modules" -import-objc-header "$repo/app/apple/TheGaffer/LocalProtectedOpen.h")
 run_phase clang "$clang" -isysroot "$sdk" -target arm64-apple-macosx14.0 -c "$repo/app/apple/TheGaffer/LocalProtectedOpen.c" -o "$output/protected-open.o"
 run_phase compile "$swift" "${common[@]}" "${production[@]}" "${tests[@]}" "$output/protected-open.o" -lsqlite3 -o "$output/storage053"
