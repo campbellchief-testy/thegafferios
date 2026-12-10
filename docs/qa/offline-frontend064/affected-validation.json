@@ -1,0 +1,47 @@
+{
+  "status": "AFFECTED_INDEPENDENT_QA_PASS_WITH_BOUNDED_CLIENT_FIX",
+  "native_revision": "986ad89a9b02c1a39bcafd875cffb4fea370f431",
+  "client_candidate": "ce87d58574ed220ee408f70064af80c61b64a903",
+  "native": {
+    "runner_started_utc": "2026-12-10T19:50:50Z",
+    "runtime_started_utc": "2026-12-10T19:51:43Z",
+    "runner_ended_utc": "2026-12-10T20:04:23Z",
+    "clang_exit": 0,
+    "compile_exit": 0,
+    "runtime_exit": 0,
+    "runner_exit": 0,
+    "cases": 6,
+    "assertions": 145,
+    "runtime_stderr_bytes": 0,
+    "postpins": "ALL EXACT",
+    "actual_input_pins_sha256": "b6ad1556da78c754cad7b0ea2b81c60fee25de2acf8d65fa21b38fbad1b3b942",
+    "runtime_stdout_sha256": "06a8e29df84b17244d27e39813024e6b60ba8119e853af173a59d87883adf048"
+  },
+  "fixture": {
+    "stages": 10,
+    "fragments": 47,
+    "bytes": 25583647,
+    "public_sha256": "93208abe0ad6b289d5c79a4a0d2d5ac7c97f4408c11e213e71c962b1f726407b",
+    "provenance_sha256": "46aa621d6bf279e5c2adc5e63c0f90ae74b544cdb6a912a88887fdfd8690c71c",
+    "private_world_exported": false,
+    "php_comparison": false,
+    "owned_final_or_neutral_acceptance": false
+  },
+  "client": {
+    "package_lock_sha256": "72ba84a443ac958c19e458ec14115dfe59cf7f1b230c2aba655423a33b59d59f",
+    "vitest": { "files": 1, "passed": 16, "failed": 0, "exit": 0 },
+    "playwright": { "files": 1, "workers": 1, "passed": 5, "failed": 0, "elapsed_seconds": 11.7, "exit": 0 },
+    "source_hashes": {
+      "app/client/src/platform/backendLocalGamePlatform.ts": "2e826aa243b0e950f6cf39ec67a00970b86d9897adc1abd45b7ddb5cffdb3ae2",
+      "app/client/src/platform/backendLocalGamePlatformV2.test.ts": "e631d47e8735959b44e2d4e3f003698bf7f92d751c32510ed4a031568c0be215",
+      "app/client/e2e/backend-managed-game.spec.ts": "d4151978e62631cfe774b60f143364be00a63b3242523cd0e3179e18018e116b"
+    }
+  },
+  "limits": [
+    "No PHP comparison or alternate equivalence experiment",
+    "No wallet500 repeat",
+    "No live profile, Keychain, migration or production adoption",
+    "No real WK lifecycle, physical-device or release acceptance",
+    "No owned final-season or Store-owned neutral positive"
+  ]
+}

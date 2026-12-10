@@ -1,0 +1,38 @@
+## Native final
+revision: 986ad89a9b02c1a39bcafd875cffb4fea370f431
+command: bash app/apple/LocalBackendFrontendTests064/test-native-backend-managed-frontend.sh --export-public "$TMPDIR_CHILD/backend-managed064-public.json"
+started: Thu Dec 10 19:50:50 UTC 2026
+ended: Thu Dec 10 20:04:23 UTC 2026
+clang-exit: 0
+compile-exit: 0
+runtime-exit: 0
+runner-exit: 0
+runtime-stderr-bytes: 0
+postpins: ALL EXACT
+stdout:
+CASE064 strict general requests and neutral structural admission
+INPUT064 one real controller friendly, instant playback, actual source selection
+EXPORT064 bytes=25583647 sha256=93208abe0ad6b289d5c79a4a0d2d5ac7c97f4408c11e213e71c962b1f726407b stages=10 fragments=47
+PASS064 cases=6 assertions=145 noPHP/no-live-profile
+
+## Focused TypeScript final
+candidate: ce87d58574ed220ee408f70064af80c61b64a903
+command: app/client/node_modules/.bin/vitest run app/client/src/platform/backendLocalGamePlatformV2.test.ts
+result: 1 file passed; 16 tests passed; exit 0
+
+## Focused browser final
+candidate: ce87d58574ed220ee408f70064af80c61b64a903
+command: app/client/node_modules/.bin/playwright test app/client/e2e/backend-managed-game.spec.ts --config app/client/playwright.config.ts --workers=1
+result: 5 passed; 11.7 seconds; exit 0
+cases:
+- schema2 advice and general match keep the actual renderer and require explicit weekly then ACK (3.0s)
+- genuine weekly Resume renders accounts without automatic settlement or ACK (2.3s)
+- genuine required-choice snapshot does not masquerade as a ready match (2.7s)
+- malformed present v2 never falls back to a legacy writer (129ms)
+- malformed schema2 public body fails closed instead of rendering schema1 (2.5s)
+
+## Retained boundaries
+- First corrected native run: full flow, fixed physical export guard exit 133 from a non-NSTemporaryDirectory caller path; no fixture published.
+- Second compliant native run: full flow, repeated exact envelopes exceeded 32 MiB; no fixture published.
+- First client run: 15/16, exposed invalid managed-XI error classification.
+- First browser attempts retained matcher, stale locator/label, shared-shell and timeout assumptions; final coherent packet above passed.
