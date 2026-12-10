@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "format": "backend-production-host-inputs-v1",
+  "bundle_id": "uk.co.thegafferfootballgame.preview",
+  "shared_inputs": "app/apple/LocalBackendDevelopmentHost065/host-inputs.json",
+  "shared_inputs_sha256": "4747d8eca9a54e1b06038d83fda992a470fc3bb4f2f08d6ef9671ddc6bfaabe3",
+  "target": {
+    "name": "TheGaffer",
+    "id": "A00000000000000000000030",
+    "phase_ids": ["76B11C1455035C58D4656E33", "A00000000000000000000020", "A00000000000000000000022", "A00000000000000000000021"],
+    "source_phase_id": "A00000000000000000000020",
+    "resource_phase_id": "A00000000000000000000021",
+    "source_count": 139,
+    "source_exclusions": [
+      "app/apple/LocalBackendDevelopmentHost065/BackendDevelopmentApp.swift",
+      "app/apple/LocalBackendDevelopmentHost065/BackendDevelopmentSession.swift",
+      "app/apple/LocalBackendDevelopmentHost065/BackendDevelopmentClaims.swift"
+    ],
+    "source_additions": ["TheGafferApp.swift"],
+    "resource_paths": [
+      "BackendProduction/Web",
+      "BackendProduction/BackendRules-v1.json",
+      "BackendProduction/next-world-v1.json",
+      "BackendProduction/countries-v1.json",
+      "BackendProduction/BackendProductionBuildReceipt.json"
+    ]
+  },
+  "build_sources": [
+    "app/apple/LocalBackendProductionHost078/host-inputs.json",
+    "app/tools/prepare_backend_production_host.py"
+  ]
+}
