@@ -7,7 +7,8 @@
     "backend_operation_codec": 1,
     "career_record_inner": 2,
     "world_envelope": 1,
-    "sqlite_schema": 1
+    "sqlite_schema": 1,
+    "account_head_max": 3
   },
   "sources": [
     "app/apple/LocalBackendAuthority036/LocalBackendAuthority.swift",
@@ -18,7 +19,10 @@
     "app/apple/LocalBackendAuthority036/LocalOwnedMatchSummary.swift",
     "app/apple/LocalBackendBootstrap037/LocalBackendBootstrap.swift",
     "app/apple/LocalBackendBootstrap037/backend-source-inputs.json",
+    "app/apple/LocalBackendProgression038/LocalBackendProgressionAdmission.swift",
     "app/apple/LocalCPUCompetition020/LocalCPUCompetitionDays.swift",
+    "app/apple/LocalCareerDeletion042/LocalCareerDeletion.swift",
+    "app/apple/LocalCareerDeletion042/LocalCareerDeletionAuthority.swift",
     "app/apple/LocalCompetitiveRecord013/LocalCompetitiveRecord.swift",
     "app/apple/LocalCompetitiveRecord013/LocalCompetitiveRecordSupport.swift",
     "app/apple/LocalDevelopmentPlans018/LocalPlayerDevelopmentPlans.swift",
@@ -108,7 +112,9 @@
     "app/apple/LocalMatchComputation032/LocalManagedMatchComputation.swift",
     "app/apple/LocalMatchComputation032/LocalManagedMatchSupport.swift",
     "app/apple/LocalMatchNarrative022/LocalMatchNarrative.swift",
+    "app/apple/LocalNamedManualSaves039/LocalNamedManualSaves.swift",
     "app/apple/LocalNextFriendly012/LocalNextFriendly.swift",
+    "app/apple/LocalPreparedFootballReads040/LocalPreparedFootballReads.swift",
     "app/apple/LocalSQLitePersistence016/LocalSQLiteConnection.swift",
     "app/apple/LocalSQLitePersistence016/LocalSQLiteSchema.swift",
     "app/apple/LocalSQLiteStore017/LocalSQLiteGameStore.swift",
