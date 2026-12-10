@@ -1,15 +1,13 @@
 {
-  "status": "CURRENT_SOURCE_AUTHORITY_AND_LEGACY_PASS_FULL053_PENDING",
-  "observed_utc": "2026-12-10T13:15:51.907648+00:00",
+  "status": "CURRENT_SOURCE_FOUR_GROUPS_PASS_WALLET500_ACTIVE_FULL053_PENDING",
+  "observed_utc": "2026-12-10T14:53:35.699032+00:00",
   "source_Store_sha256": "c0a40b74d51bbb5e76eb60502d860f84197c8bf062f6725af66fd43ac2a517f1",
   "identity_payload": "23ff532acc8ad2c44b294dd9746f826953a7cac5b046dba16ba8a0e2ef662711",
-  "cumulative_assertions": 84,
+  "cumulative_assertions": 147,
   "includes_new_warm_return_corruption_assertions": 10,
-  "active_group": "named-deletion",
+  "active_group": "wallet500",
   "overall_exit": null,
   "remaining": [
-    "named-deletion",
-    "origin-bootstrap",
     "wallet500"
   ],
   "runtime_stderr_bytes_at_snapshot": 0,
@@ -175,6 +173,16 @@
       "group": "legacy",
       "cumulative_assertions": 84,
       "elapsed_seconds": 819.3057500123978
+    },
+    {
+      "group": "named-deletion",
+      "cumulative_assertions": 113,
+      "elapsed_seconds": 5017.079804062843
+    },
+    {
+      "group": "origin-bootstrap",
+      "cumulative_assertions": 147,
+      "elapsed_seconds": 15.57378602027893
     }
   ],
   "counts_not_summed": true,
@@ -184,5 +192,6 @@
     "same_fixture_case_scope_and_compiler_mode": true,
     "observed_elapsed_ratio": 2.4232076291313502,
     "general_gameplay_performance_claim": false
-  }
+  },
+  "wallet500_executions_started": 1
 }

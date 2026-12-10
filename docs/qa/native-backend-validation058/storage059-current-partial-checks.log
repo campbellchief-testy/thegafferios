@@ -2,3 +2,8 @@ START053 authority
 END053 authority assertions=49 elapsed=568.4584920406342
 START053 legacy
 END053 legacy assertions=84 elapsed=819.3057500123978
+START053 named-deletion
+END053 named-deletion assertions=113 elapsed=5017.079804062843
+START053 origin-bootstrap
+END053 origin-bootstrap assertions=147 elapsed=15.57378602027893
+START053 wallet
