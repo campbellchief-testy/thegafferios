@@ -127,8 +127,15 @@ enum SelectionAndKernelTests {
             }
         }
         try t.test("fitness actual conditional precedence covers used sub new existing injury and rest") {
-            let input=try LocalWorldState(state:.object(["players":.array((0..<6).map{i in V.object(["player_key":.integer(Int64(i)),"club_key":.integer(i==5 ? 1:0),"fitness":.integer(i==0 ? 30:i==4 ? 250:200),"injury_matches":.integer(i==3 ? 3:0)])})]))
-            let result:V = .object(["substitutions":.array([.object(["side":.string("away"),"player_key":.integer(1)])]),"injuries":.array([.object(["side":.string("away"),"player_key":.integer(2)])])
+            let fixturePlayers:[V] = (0..<6).map { i in
+                let club:Int64 = i == 5 ? 1:0
+                let fitness:Int64 = i == 0 ? 30:(i == 4 ? 250:200)
+                let injury:Int64 = i == 3 ? 3:0
+                let row:[String:V] = ["player_key":.integer(Int64(i)),"club_key":.integer(club),"fitness":.integer(fitness),"injury_matches":.integer(injury)]
+                return .object(row)
+            }
+            let input=try LocalWorldState(state:.object(["players":.array(fixturePlayers)]))
+            let result:V = .object(["substitutions":.array([.object(["side":.string("away"),"player_key":.integer(1)])]),"injuries":.array([.object(["side":.string("away"),"player_key":.integer(2)])])])
             let output=try LocalPlayerFitness.settle(input,clubKey:0,starting:[0],result:result,side:"away"),players=output.state["players"]!.array!
             try t.check(players[0]["fitness"] == .integer(20) && players[1]["fitness"] == .integer(186),"participant clamp and used substitute")
             try t.check(players[2]["fitness"] == .integer(165) && players[2]["injury_matches"] == .integer(2),"new injury precedence")

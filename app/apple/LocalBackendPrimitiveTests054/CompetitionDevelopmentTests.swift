@@ -24,8 +24,14 @@ enum CompetitionDevelopmentTests {
         }
         try t.test("domestic actual semifinal winners append final then record supplied final winner") {
             // Explicit derived completed semifinals and later completed final INPUTS, not simulated reports.
+            let semifinals:[V] = (0..<2).map { i in
+                let home:Int64 = Int64(i*2)
+                let away:Int64 = Int64(i*2+1)
+                let row:[String:V] = ["competition":.string("FA Cup"),"round":.integer(6),"date":.string("2027-02-10"),"home_club_key":.integer(home),"away_club_key":.integer(away),"home_goals":.integer(1),"away_goals":.integer(0),"winner_club_key":.integer(home),"knockout":.bool(true),"is_final":.bool(false)]
+                return .object(row)
+            }
             let w=try t.edit(base){w in
-                w["fixtures"] = .array((0..<2).map{i in V.object(["competition":.string("FA Cup"),"round":.integer(6),"date":.string("2027-02-10"),"home_club_key":.integer(Int64(i*2)),"away_club_key":.integer(Int64(i*2+1)),"home_goals":.integer(1),"away_goals":.integer(0),"winner_club_key":.integer(Int64(i*2)),"knockout":.bool(true),"is_final":.bool(false)])})
+                w["fixtures"] = .array(semifinals)
                 var cups=w["cups"]!.object!,fa=cups["FA Cup"]!.object!,league=cups["League Cup"]!.object!
                 fa["winner"] = .null;fa["current_round"] = .integer(6);fa["fixture_indexes"] = .array([.integer(0),.integer(1)]);fa["byes"] = .array([]);fa["rounds"] = .object([:]);cups["FA Cup"] = .object(fa)
                 league["fixture_indexes"] = .array([]);cups["League Cup"] = .object(league);w["cups"] = .object(cups)
