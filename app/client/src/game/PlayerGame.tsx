@@ -3766,7 +3766,7 @@ export default function PlayerGame({
                     localRefreshRequired.current ||
                     !canPrepareLocalFriendly
                   }
-                  jobsDisabled={Boolean(snapshot?.capabilities && !snapshot.capabilities.applyJob)}
+                  jobsDisabled={localBusy || localRefreshRequired.current || Boolean(uncertainWrite) || recoveringCareer || Boolean(snapshot?.capabilities && !snapshot.capabilities.applyJob)}
                   onPlay={() => void playNextMatch()}
                 />
               )}
@@ -3863,6 +3863,8 @@ export default function PlayerGame({
                   command={economyCommand}
                   targetClub={clubBrowserTarget}
                   living={living}
+                  localCapabilities={snapshot?.capabilities}
+                  employmentBusy={localBusy || localRefreshRequired.current || processingLivingCommand || Boolean(uncertainWrite) || recoveringCareer}
                   respondToApproach={(command) => livingCommand(command)}
                 />
               )}
@@ -4022,7 +4024,7 @@ export default function PlayerGame({
                   section={livingSection}
                   setSection={setLivingSection}
                   attention={careerAttention}
-                  processing={processingLivingCommand}
+                  processing={localBusy || localRefreshRequired.current || processingLivingCommand || Boolean(uncertainWrite) || recoveringCareer}
                   openSeasonSquad={setHistoricalSeason}
                   clearAttention={() => setCareerAttention(null)}
                   viewClub={(club) => {
@@ -4078,7 +4080,7 @@ export default function PlayerGame({
         <JobOfferDialog
           key={living.job_search.offer.offer_id}
           club={living.job_search.offer.club_name}
-          processing={processingLivingCommand}
+          processing={localBusy || localRefreshRequired.current || processingLivingCommand || !snapshot?.capabilities.respondJobOffer}
           respond={(accept) =>
             void livingCommand({
               operation: "respond-job-offer",
@@ -9470,6 +9472,8 @@ function ClubBrowser({
   command,
   targetClub,
   living,
+  localCapabilities,
+  employmentBusy,
   respondToApproach,
 }: {
   divisions: Football["divisions"];
@@ -9482,6 +9486,8 @@ function ClubBrowser({
   ) => Promise<Economy | null>;
   targetClub: string | null;
   living: LivingCareer | null;
+  localCapabilities?: LocalSnapshot["capabilities"];
+  employmentBusy: boolean;
   respondToApproach: (command: Record<string, unknown>) => Promise<void>;
 }) {
   const browserDivisions: {
@@ -9789,6 +9795,7 @@ function ClubBrowser({
               </div>
               <div className="club-approach-actions">
                 <button
+                  disabled={employmentBusy || Boolean(localCapabilities && !localCapabilities.respondApproach)}
                   onClick={() =>
                     void respondToApproach({
                       operation: "respond-approach",
@@ -9801,6 +9808,7 @@ function ClubBrowser({
                 </button>
                 <button
                   className="secondary"
+                  disabled={employmentBusy || Boolean(localCapabilities && !localCapabilities.respondApproach)}
                   onClick={() =>
                     void respondToApproach({
                       operation: "respond-approach",
@@ -9831,7 +9839,7 @@ function ClubBrowser({
                 </div>
                 <div className="club-approach-actions">
                   <button
-                    disabled={Boolean(activeOffer)}
+                    disabled={employmentBusy || Boolean(activeOffer) || Boolean(localCapabilities && !localCapabilities.applyJob)}
                     onClick={() =>
                       void respondToApproach({
                         operation: "apply-job",
@@ -13369,7 +13377,7 @@ function LivingCareerScreen({
                   VIEW CLUB
                 </button>
                 <button
-                  disabled={Boolean(localCapabilities && !localCapabilities.respondApproach)}
+                  disabled={processing || Boolean(localCapabilities && !localCapabilities.respondApproach)}
                   onClick={() =>
                     void command({
                       operation: "respond-approach",
@@ -13382,7 +13390,7 @@ function LivingCareerScreen({
                 </button>
                 <button
                   className="secondary"
-                  disabled={Boolean(localCapabilities && !localCapabilities.respondApproach)}
+                  disabled={processing || Boolean(localCapabilities && !localCapabilities.respondApproach)}
                   onClick={() =>
                     void command({
                       operation: "respond-approach",
