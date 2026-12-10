@@ -131,7 +131,7 @@
     "app/apple/LocalSeasonRuntime028/LocalSeasonRuntime.swift": "76fc351def14ac310cffe6f4ea978a76c28235adbd335a3271e7529fde322e46",
     "app/apple/LocalSelectionResponse025/LocalSelectionConfidenceResponse.swift": "62622c4e720db0b168551c24d140a952bff3ab290ce4f050fc571fc573971d5b",
     "app/apple/LocalBackendBootstrap037/LocalBackendBuildIdentity.swift": "d8d8d2e3e5715c618324685437e4fdf11c140e4a700cae0568c15a248da8e02b",
-    "app/apple/LocalBackendFrontend061/LocalBackendFrontendController.swift": "56658814dacc0eaf3b10ef71ab3870b14a5af4fdfd89019a8e23ff38bab03a26",
+    "app/apple/LocalBackendFrontend061/LocalBackendFrontendController.swift": "08c0953ebd14627a642227a05b1fa9bf5d36effc65b981cc49733e4d13a2fb3f",
     "app/apple/LocalBackendFrontend061/LocalBackendFrontendProjection.swift": "ed2962daccf082a1b991a68ca0696b69f4bfa0806bc1ee42b230bfb5f6598e73",
     "app/apple/LocalBackendFrontend061/LocalBackendFrontendRequest.swift": "35b1c5d67806208ecade6f31dfd033cf274e3ec692a8c363303f84cff2d77a74",
     "app/apple/LocalBackendFrontend061/LocalBackendWebBridge.swift": "02b88982ed038d571d779c90e1a40302514a225715ca2c5fb9a90d6c4264610c",
