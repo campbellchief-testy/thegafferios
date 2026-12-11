@@ -34,6 +34,11 @@ internal enum LocalIntervalEffectSupport {
         for field in ["tick","season","contract_tick","stage"] { if world.state["calendar"]?[field] != original.state["calendar"]?[field] { return false } }
         return world.state["human_club_key"] == original.state["human_club_key"] && (!includeMarket || world.state["economy"]?["market_tick"] == original.state["economy"]?["market_tick"])
     }
+    static func weeklyContext(_ world: LocalWorldState,_ original: LocalWorldState) throws {
+        try assertIntervalWorld(world); try assertIntervalWorld(original)
+        let status=world.state["living"]?["manager"]?["status"]?.string
+        guard sameInterval(world,original,includeMarket:true), ["employed","unemployed"].contains(status) else { throw Failure.notCurrent("Accounts for this original match are no longer an unsettled current interval.") }
+    }
     static func decisionContext(_ world: LocalWorldState,_ settled: LocalWorldState) throws {
         try assertIntervalWorld(world); try assertIntervalWorld(settled)
         guard sameInterval(world,settled,includeMarket:true), world.state["living"]?["manager"]?["status"] == .string("employed") else { throw Failure.notCurrent("This decision no longer belongs to the settled first-friendly interval.") }

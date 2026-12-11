@@ -178,7 +178,7 @@ internal enum LocalBackendComputation {
             guard let slot=Int(exactly:index),try LocalOwnedMatchSummary.identity(report:LocalOwnedMatchSummary.retained(source.record,slot),home:identity["home_club_key"]!,away:identity["away_club_key"]!) == identity,
                   try LocalWeeklyIntervalComputation.projectLedger(world:weekly.record.world,originalMatchWorld:match.record.world,sourceMatchOperationID:requestedMatch) == weekly.outcome.value["detail"],
                   try LocalStoreCodec.bytes(payload,maximumBytes:LocalCareerRecord.detailLimit) == LocalStoreCodec.bytes(originalPayload,maximumBytes:LocalCareerRecord.detailLimit)else{throw LocalBackendFailure.invalidEvidence}
-            try LocalIntervalEffectSupport.decisionContext(source.record.world,weekly.record.world)
+            try LocalIntervalEffectSupport.weeklyContext(source.record.world,weekly.record.world)
             matchID=requestedMatch;weeklyID = .string(requestedWeekly);mode="weekly"
         case let .seasonAdvancedMatch(requestedMatch):
             guard source.record.continuation == .matchPresentation,source.record.weekly == nil,weekly == nil,

@@ -92,7 +92,7 @@ internal enum LocalBackendFrontendProjection {
                 guard let saved=record.weekly else{throw LocalBackendFrontendFailure.projectionUnavailable}
                 if !LocalLegacyContinuation.isBridgeFamily(current.descriptor.request.family) {
                     guard let match,let weekly,try LocalStoreCodec.bytes(saved,maximumBytes:LocalCareerRecord.detailLimit) == LocalStoreCodec.bytes(weekly.record.weekly ?? .null,maximumBytes:LocalCareerRecord.detailLimit),try LocalWeeklyIntervalComputation.projectLedger(world:weekly.record.world,originalMatchWorld:match.record.world,sourceMatchOperationID:match.descriptor.operationID) == weekly.outcome.value["detail"]else{throw LocalBackendFrontendFailure.projectionUnavailable}
-                    try LocalIntervalEffectSupport.decisionContext(record.world,weekly.record.world)
+                    try LocalIntervalEffectSupport.weeklyContext(record.world,weekly.record.world)
                 }
             }
             if [.matchPresentation,.weeklyDue].contains(record.continuation),d["presentation"] == .null{throw LocalBackendFrontendFailure.projectionUnavailable}
