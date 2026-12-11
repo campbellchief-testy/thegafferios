@@ -10,7 +10,8 @@ public enum LocalWeeklyIntervalComputation {
     public static func settle(current: LocalWorldState, originalMatchWorld: LocalWorldState, sourceMatchOperationID: String) throws -> LocalWeeklyIntervalResult {
         typealias S = LocalIntervalEffectSupport
         try S.assertIntervalWorld(current); try S.assertIntervalWorld(originalMatchWorld)
-        guard S.sameInterval(current,originalMatchWorld,includeMarket:true), current.state["living"]?["manager"]?["status"] == .string("employed") else { throw LocalIntervalComputationFailure.notCurrent("Accounts for this original match are no longer an unsettled current interval.") }
+        let status=current.state["living"]?["manager"]?["status"]?.string
+        guard S.sameInterval(current,originalMatchWorld,includeMarket:true), ["employed","unemployed"].contains(status) else { throw LocalIntervalComputationFailure.notCurrent("Accounts for this original match are no longer an unsettled current interval.") }
         // Reuse actual rule admission before inherited unchecked arithmetic. No game state is normalized here.
         try S.assertDomainAdmission(current)
         var world = current; let finance = try LocalWeeklyEconomy.processWeeklyTick(world:&world)
