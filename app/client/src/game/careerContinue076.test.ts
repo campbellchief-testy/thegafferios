@@ -37,4 +37,28 @@ describe("capability-driven career continue integration", () => {
     expect(source).toContain('"CONTINUE → WATCH GAME"');
     expect(source).toContain('"CONTINUE → SIMULATE GAME"');
   });
+
+  it("keeps the atomic rollover visible through review before the final acknowledgement", () => {
+    const finance = source.slice(
+      source.indexOf("async function continueAfterFinance"),
+      source.indexOf("async function processWeeklyFinances"),
+    );
+    const launch = source.slice(
+      source.indexOf("function continueFromSeasonLaunch"),
+      source.indexOf("const nextPostMatchDestinationLabel"),
+    );
+
+    expect(source).toContain(
+      'matchCompletedSeason(report) ? "season-review" : "office"',
+    );
+    expect(finance).toContain(
+      'if (report?.season_review) { setMatchDayStage("season-review")',
+    );
+    expect(source).toContain('"CONTINUE · PROMOTIONS & RELEGATIONS →"');
+    expect(source).toContain('setMatchDayStage("season-launch")');
+    expect(launch.indexOf("acknowledgeLocalWeekly")).toBeGreaterThan(-1);
+    expect(launch.indexOf("acknowledgeLocalWeekly")).toBeLessThan(
+      launch.indexOf("setReport(null)"),
+    );
+  });
 });
